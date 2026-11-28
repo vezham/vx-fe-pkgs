@@ -54,10 +54,16 @@
   ],
   "references": [
     {
+      "path": "../../packages/auth-ui/react/tsconfig.lib.json"
+    },
+    {
       "path": "../../packages/core/utils/tsconfig.lib.json"
     },
     {
       "path": "../../packages/template/tsconfig.lib.json"
+    },
+    {
+      "path": "../../packages/core/env/tsconfig.lib.json"
     },
     {
       "path": "../../packages/devtools/tsconfig.lib.json"
@@ -70,9 +76,6 @@
     },
     {
       "path": "../../packages/core/react/tsconfig.lib.json"
-    },
-    {
-      "path": "../../packages/core/env/tsconfig.lib.json"
     },
     {
       "path": "../../packages/start/tsconfig.lib.json"
