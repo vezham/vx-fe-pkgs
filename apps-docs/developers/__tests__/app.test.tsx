@@ -151,10 +151,13 @@ describe('App', () => {
   it.each([
     ['/docs/packages', 'Getting Started - @vezham/env'],
     ['/cn/docs/packages', 'Getting Started - @vezham/env'],
-    ['/docs/ui/react/web/getting-started', 'Getting Started - Vezham Web'],
+    [
+      '/docs/ui/react/web/getting-started',
+      'Getting Started - Vezham React Web'
+    ],
     [
       '/docs/ui/react/native/getting-started',
-      'Getting Started - Vezham Native'
+      'Getting Started - Vezham React Native'
     ],
     ['/docs/ui/react-v3/web/getting-started', 'Introduction - Vezham v3 Web'],
     [

@@ -78,6 +78,13 @@ const resolveSignInFallback = (plugins: AuthPluginList) =>
   plugins.find(plugin => plugin.fallbackViews?.auth?.signIn)?.fallbackViews
     ?.auth?.signIn
 
+const PluginAuthView = ({
+  component: Component,
+  ...props
+}: AuthProps & { component: ComponentType<AuthProps> }) => (
+  <Component {...props} />
+)
+
 /**
  * Render the appropriate authentication view based on the provided `view` or `path`.
  *
@@ -134,7 +141,8 @@ export const Auth = ({
   const PluginView = resolvePluginAuthView(plugins, view, authView, path)
   if (PluginView) {
     return (
-      <PluginView
+      <PluginAuthView
+        component={PluginView}
         className={className}
         socialLayout={socialLayout}
         socialPosition={socialPosition}
@@ -147,7 +155,8 @@ export const Auth = ({
     const Fallback = resolveSignInFallback(plugins)
     if (Fallback) {
       return (
-        <Fallback
+        <PluginAuthView
+          component={Fallback}
           className={className}
           socialLayout={socialLayout}
           socialPosition={socialPosition}

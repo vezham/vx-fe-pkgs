@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
+
+const subscribe = () => () => undefined
+const getServerSnapshot = () => ''
 
 export const useSessionStorageValue = (key: string) => {
-  const [value, setValue] = useState('')
-
-  useEffect(() => {
-    setValue(window.sessionStorage.getItem(key) ?? '')
-  }, [key])
-
-  return value
+  return useSyncExternalStore(
+    subscribe,
+    () => window.sessionStorage.getItem(key) ?? '',
+    getServerSnapshot
+  )
 }

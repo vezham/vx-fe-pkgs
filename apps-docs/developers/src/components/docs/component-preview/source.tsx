@@ -136,7 +136,7 @@ export const PreviewSource = ({ children }: { children?: ReactNode }) => {
     <>
       {nodes.filter(child => !isValidElement(child))}
       <Tabs
-        defaultSelectedKey={`file-${files[0]?.key}`}
+        defaultSelectedKey="file-0"
         variant="primary"
         className="bg-background gap-0 overflow-hidden rounded-xl border">
         <div className="min-w-0 border-b px-2 py-1.5">
@@ -144,8 +144,8 @@ export const PreviewSource = ({ children }: { children?: ReactNode }) => {
             <Tabs.List aria-label="Source files" className="p-0.5">
               {files.map((file, index) => (
                 <Tabs.Tab
-                  key={file.key}
-                  id={`file-${file.key}`}
+                  key={index}
+                  id={`file-${index}`}
                   className="h-7 w-auto px-2.5 text-xs font-normal whitespace-nowrap">
                   {file.props.title || `File ${index + 1}`}
                   <Tabs.Indicator />
@@ -154,10 +154,10 @@ export const PreviewSource = ({ children }: { children?: ReactNode }) => {
             </Tabs.List>
           </Tabs.ListContainer>
         </div>
-        {files.map(file => (
+        {files.map((file, index) => (
           <Tabs.Panel
-            key={file.key}
-            id={`file-${file.key}`}
+            key={index}
+            id={`file-${index}`}
             className="m-0 min-w-0 p-0">
             <PreviewCodeBlock
               {...file.props}

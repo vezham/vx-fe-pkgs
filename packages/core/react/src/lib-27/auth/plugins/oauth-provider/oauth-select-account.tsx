@@ -206,7 +206,8 @@ export const OAuthSelectAccount = ({
 
   const { data: session, isPending: isSessionPending } = useSession(oauthClient)
   const search = useBrowserSearch()
-  const request = search ? parseOAuthAuthorizationRequest(search) : undefined
+  const request =
+    search === null ? undefined : parseOAuthAuthorizationRequest(search)
   const [pendingSessionId, setPendingSessionId] = useState<string>()
 
   const publicClient = usePublicOAuthClient(oauthClient, request?.clientId, {

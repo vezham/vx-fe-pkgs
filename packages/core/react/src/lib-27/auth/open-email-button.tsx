@@ -56,6 +56,7 @@ export const OpenEmailButton = ({
   return (
     <Tooltip delay={0}>
       <Tooltip.Trigger<'a'>
+        role="link"
         render={({ children, ...triggerProps }) => (
           <a
             {...triggerProps}
