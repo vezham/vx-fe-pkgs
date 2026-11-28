@@ -88,9 +88,9 @@ const [selected, setSelected] = useState<DateTimePickerOption | undefined>({
   value: '2026-06-01T14:30:00',
   label: 'Jun 1, 2026, 2:30 PM'
 })
-const [isOpen, setIsOpen] = useState(false)
+const [isOpen, setIsOpen] = useState(false);
 
-;<DateTimePicker
+<DateTimePicker
   value={selected}
   onValueChange={setSelected}
   isOpen={isOpen}
@@ -117,9 +117,9 @@ Limit the selectable days with `minValue` / `maxValue`, forwarded to the wheel.
 ```tsx
 import { getLocalTimeZone, today } from '@internationalized/date'
 
-const start = today(getLocalTimeZone())
+const start = today(getLocalTimeZone());
 
-;<DateTimePicker minValue={start} maxValue={start.add({ months: 6 })}>
+<DateTimePicker minValue={start} maxValue={start.add({ months: 6 })}>
   <DateTimePicker.Select>
     <DateTimePicker.Trigger>
       <DateTimePicker.Value />

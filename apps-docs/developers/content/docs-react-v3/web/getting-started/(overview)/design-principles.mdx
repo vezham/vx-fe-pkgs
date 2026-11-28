@@ -42,7 +42,7 @@ Built on [React Aria Components](https://react-spectrum.adobe.com/react-aria/) f
 ```tsx
 import { Tab, TabList, TabPanel, Tabs } from '@heroui/react'
 
-;<Tabs defaultSelectedKey="profile">
+<Tabs defaultSelectedKey="profile">
   <TabList aria-label="Settings">
     <Tab id="profile">Profile</Tab>
     <Tab id="security">Security</Tab>
@@ -68,7 +68,7 @@ import {
   AccordionTrigger
 } from '@heroui/react'
 
-;<Accordion>
+<Accordion>
   <AccordionItem id="1">
     <AccordionHeading>
       <AccordionTrigger>
@@ -135,7 +135,7 @@ Full TypeScript support with IntelliSense, auto-completion, and compile-time err
 import type { ButtonProps } from '@heroui/react'
 
 // Type-safe props and event handlers
-;<Button
+<Button
   variant="primary" // Autocomplete: primary | secondary | tertiary | danger | ghost
   size="md" // Type checked: sm | md | lg
   onPress={e => {
@@ -165,7 +165,7 @@ or with React:
 // Apply styles to any component
 import { buttonVariants } from '@heroui/styles'
 
-;<Link className={buttonVariants({ variant: 'primary' })} href="/home">
+<Link className={buttonVariants({ variant: 'primary' })} href="/home">
   Home
 </Link>
 ```
@@ -211,7 +211,7 @@ import NextLink from 'next/link'
 // Use variant functions to style framework-specific components
 const slots = linkVariants({ underline: 'hover' })
 
-;<NextLink className={slots.base()} href="/about">
+<NextLink className={slots.base()} href="/about">
   About Page
   <Link.Icon className={slots.icon()} />
 </NextLink>
@@ -223,7 +223,7 @@ const slots = linkVariants({ underline: 'hover' })
 import Link from 'next/link'
 
 // Apply HeroUI's BEM classes directly to any element
-;<Link className="button button--primary" href="/dashboard">
+<Link className="button button--primary" href="/dashboard">
   Dashboard
 </Link>
 ```

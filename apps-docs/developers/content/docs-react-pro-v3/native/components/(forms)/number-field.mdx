@@ -84,9 +84,9 @@ Add context below the input with a Description component.
 Use `value` and `onChange` to control the numeric state externally.
 
 ```tsx
-const [value, setValue] = useState(1024)
+const [value, setValue] = useState(1024);
 
-;<NumberField minValue={0} value={value} onChange={setValue}>
+<NumberField minValue={0} value={value} onChange={setValue}>
   <Label>Width</Label>
   <NumberField.Group>
     <NumberField.DecrementButton />

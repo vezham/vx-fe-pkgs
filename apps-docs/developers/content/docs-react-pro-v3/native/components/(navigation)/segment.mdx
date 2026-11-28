@@ -105,9 +105,9 @@ Use the `size` prop to scale padding, indicator radius, and label typography acr
 Drive selection externally with `value` and `onValueChange`.
 
 ```tsx
-const [selected, setSelected] = useState('dashboard')
+const [selected, setSelected] = useState('dashboard');
 
-;<Segment value={selected} onValueChange={setSelected}>
+<Segment value={selected} onValueChange={setSelected}>
   <Segment.Group>
     <Segment.Indicator />
     <Segment.Item value="dashboard">

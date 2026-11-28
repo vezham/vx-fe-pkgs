@@ -140,7 +140,7 @@ export default function App() {
 ```tsx
 import { Avatar, AvatarGroup } from '@heroui/react'
 
-;<AvatarGroup max={3} size="md">
+<AvatarGroup max={3} size="md">
   <Avatar>
     <Avatar.Image src="https://example.com/1.jpg" alt="User 1" />
     <Avatar.Fallback>U1</Avatar.Fallback>
@@ -402,10 +402,10 @@ function getInitials(name: string): string {
     .join('')
     .toUpperCase()
     .slice(0, 2)
-}
+};
 
 // Usage
-;<Avatar>
+<Avatar>
   <Avatar.Fallback>{getInitials('John Doe')}</Avatar.Fallback>
 </Avatar>
 ```

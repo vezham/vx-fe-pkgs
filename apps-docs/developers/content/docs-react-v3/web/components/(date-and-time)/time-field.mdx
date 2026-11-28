@@ -793,7 +793,7 @@ Each of these components has its own props API. Use them directly within TimeFie
 import { Description, FieldError, Label, TimeField } from '@heroui/react'
 import { parseTime } from '@internationalized/date'
 
-;<TimeField
+<TimeField
   isRequired
   isInvalid={hasError}
   minValue={parseTime('09:00')}
@@ -836,7 +836,7 @@ const timeValue = new Time(
 )
 
 // Use in TimeField
-;<TimeField value={time} onChange={setTime}>
+<TimeField value={time} onChange={setTime}>
   {/* ... */}
 </TimeField>
 ```

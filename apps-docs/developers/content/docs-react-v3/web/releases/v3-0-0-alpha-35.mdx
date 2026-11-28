@@ -93,7 +93,7 @@ To support React Server Components, the compound component pattern has been rest
 ```tsx
 import { Avatar } from '@heroui/react'
 
-;<Avatar>
+<Avatar>
   <Avatar.Image src="/images/avatar.jpeg" alt="Junior Garcia" />
   <Avatar.Fallback>JR</Avatar.Fallback>
 </Avatar>
@@ -104,7 +104,7 @@ import { Avatar } from '@heroui/react'
 ```tsx
 import { Avatar } from '@heroui/react'
 
-;<Avatar.Root>
+<Avatar.Root>
   <Avatar.Image src="/images/avatar.jpeg" alt="Junior Garcia" />
   <Avatar.Fallback>JR</Avatar.Fallback>
 </Avatar.Root>
@@ -121,7 +121,7 @@ The Switch component grouping API has been restructured to match the Radio/Radio
 ```tsx
 import { Switch } from '@heroui/react'
 
-;<Switch.Group orientation="horizontal">
+<Switch.Group orientation="horizontal">
   <Switch.GroupItems>
     <Switch.Root name="notifications">
       <Switch.Control>
@@ -144,7 +144,7 @@ import { Switch } from '@heroui/react'
 ```tsx
 import { Switch, SwitchGroup } from '@heroui/react'
 
-;<SwitchGroup orientation="horizontal">
+<SwitchGroup orientation="horizontal">
   <Switch.Root name="notifications">
     <Switch.Control>
       <Switch.Thumb />
@@ -204,7 +204,7 @@ If you're using the compound pattern (dot notation), update your code to use `.R
 ```tsx
 import { Card } from '@heroui/react'
 
-;<Card.Root>
+<Card.Root>
   <Card.Header>
     <Card.Title>Card Title</Card.Title>
     <Card.Description>Card description</Card.Description>
@@ -219,7 +219,7 @@ import { Card } from '@heroui/react'
 ```tsx
 import { Tabs } from '@heroui/react'
 
-;<Tabs.Root>
+<Tabs.Root>
   <Tabs.ListWrapper>
     <Tabs.List>
       <Tabs.Tab id="tab1">
@@ -242,7 +242,7 @@ import { Tabs } from '@heroui/react'
 ```tsx
 import { Avatar } from '@heroui/react'
 
-;<Avatar.Root>
+<Avatar.Root>
   <Avatar.Image alt="John Doe" src="..." />
   <Avatar.Fallback>JD</Avatar.Fallback>
 </Avatar.Root>
@@ -266,7 +266,7 @@ import {
   CardTitle
 } from '@heroui/react'
 
-;<CardRoot>
+<CardRoot>
   <CardHeader>
     <CardTitle>Card Title</CardTitle>
     <CardDescription>Card description</CardDescription>
@@ -288,7 +288,7 @@ import {
   TabsRoot
 } from '@heroui/react'
 
-;<TabsRoot>
+<TabsRoot>
   <TabListContainer>
     <TabList>
       <Tab id="tab1">
@@ -309,7 +309,7 @@ import {
 ```tsx
 import { Avatar, AvatarFallback, AvatarImage } from '@heroui/react'
 
-;<Avatar>
+<Avatar>
   <AvatarImage alt="John Doe" src="..." />
   <AvatarFallback>JD</AvatarFallback>
 </Avatar>

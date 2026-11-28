@@ -1,6 +1,6 @@
 # Icon library
 
-Icons use the pinned `@vezham/icons@1.0.7` npm/jsDelivr runtime. Their metadata
+Icons use the pinned `@vezham/icons@27.0.4` npm/jsDelivr runtime. Their metadata
 and downloadable ZIP archive remain in `public/icon-catalog`.
 
 Asset library pages live under `/docs/assets`: `icons`, `illustrations`,
@@ -64,7 +64,7 @@ in the build cache key.
 ## Importing the original collection
 
 ```sh
-node apps-docs/developers/scripts/import-icon-library.mjs /path/to/reicon /path/to/vx-fe-apps-cdns
+node apps-docs/developers/scripts/import-icon-library.mjs /path/to/icon /path/to/vx-fe-apps-cdns
 ```
 
 This imports icon metadata and framework guides into this app, and writes
@@ -92,15 +92,14 @@ preserve aspect ratio inside the chosen square; embed snippets use absolute
 URLs. CDN origins come from the app environment.
 
 Set `logo: javascript` (or another logo catalog slug) in a guide's frontmatter
-to display a plain 24px logo beside its page title. The import script preserves
-the framework and tool logo mappings.
+to display a plain 24px logo beside its page title.
 
 Use `<InstallTabs packages="@vezham/icons" />` for package installation commands.
 The shared `components/docs/install-tabs.tsx` component provides npm, pnpm, Yarn,
 and Bun tabs with CDN logos and clipboard support. Pass several packages as a
 space-separated string or array, and add `dev` for development dependencies.
 Icon guides receive it through their MDX component map; other guides can import
-it from `@components/docs/install-tabs`. The import script preserves this usage.
+it from `@components/docs/install-tabs`.
 
 Detail pages provide HeroUI color pickers for primary and duotone colors,
 export sizes from 16px, integration tabs with framework logos, and prop

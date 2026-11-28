@@ -124,9 +124,9 @@ const [selected, setSelected] = useState<DateFieldOption | undefined>({
   value: '2026-06-15',
   label: '15/06/2026'
 })
-const [isOpen, setIsOpen] = useState(false)
+const [isOpen, setIsOpen] = useState(false);
 
-;<DateField
+<DateField
   value={selected}
   onValueChange={setSelected}
   isOpen={isOpen}

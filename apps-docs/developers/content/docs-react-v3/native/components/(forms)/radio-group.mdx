@@ -69,7 +69,7 @@ Add descriptive text below each radio option for additional context.
 import { Description, Label, Radio, RadioGroup } from 'heroui-native'
 import { View } from 'react-native'
 
-;<RadioGroup value={value} onValueChange={setValue}>
+<RadioGroup value={value} onValueChange={setValue}>
   <RadioGroup.Item value="standard">
     <View>
       <Label>Standard Shipping</Label>
@@ -94,7 +94,7 @@ Replace the default indicator thumb with custom content using `Radio` sub-compon
 ```tsx
 import { Label, Radio, RadioGroup } from 'heroui-native'
 
-;<RadioGroup value={value} onValueChange={setValue}>
+<RadioGroup value={value} onValueChange={setValue}>
   <RadioGroup.Item value="custom">
     {({ isSelected }) => (
       <>
@@ -121,7 +121,7 @@ Use a render function on RadioGroup.Item to access state and customize the entir
 ```tsx
 import { Label, Radio, RadioGroup } from 'heroui-native'
 
-;<RadioGroup value={value} onValueChange={setValue}>
+<RadioGroup value={value} onValueChange={setValue}>
   <RadioGroup.Item value="option1">
     {({ isSelected, isInvalid, isDisabled }) => (
       <>

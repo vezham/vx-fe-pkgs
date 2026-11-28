@@ -211,9 +211,9 @@ The [Menu](/docs/ui/react-v3/native/components/menu), [Popover](/docs/ui/react-v
 import { Popover } from 'heroui-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-const insets = useSafeAreaInsets()
+const insets = useSafeAreaInsets();
 
-;<Popover.Content presentation="popover" offset={insets.top + 20}>
+<Popover.Content presentation="popover" offset={insets.top + 20}>
   {/* ... */}
 </Popover.Content>
 ```
@@ -252,9 +252,9 @@ import {
   typographyClassNames
 } from 'heroui-native'
 
-;<Text.Heading type="h1">Welcome</Text.Heading>
+<Text.Heading type="h1">Welcome</Text.Heading>
 
-;<Typography.Heading type="h1">Welcome</Typography.Heading>
+<Typography.Heading type="h1">Welcome</Typography.Heading>
 ```
 
 **Related PR:** [#417](https://github.com/heroui-inc/heroui-native/pull/417)

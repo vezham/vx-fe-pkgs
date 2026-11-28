@@ -173,9 +173,9 @@ Pass an `animate` config to `BarChart.Bar` (or `BarChart.BarGroupItem` / `BarCha
 When the X field is a `string`, the default tick generator can return fractional positions and render the literal `"undefined"` for labels at those ticks. Generate integer indices for `xAxis.tickValues` to keep labels aligned.
 
 ```tsx
-const tickValues = Array.from({ length: DATA.length }, (_, index) => index)
+const tickValues = Array.from({ length: DATA.length }, (_, index) => index);
 
-;<BarChart
+<BarChart
   data={DATA}
   xKey="month"
   yKeys={['sales']}

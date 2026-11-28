@@ -189,10 +189,10 @@ The v3 Autocomplete uses the `useFilter` hook (from React Aria, re-exported by `
 ```tsx
 import { useFilter } from '@heroui/react'
 
-const { contains } = useFilter({ sensitivity: 'base' })
+const { contains } = useFilter({ sensitivity: 'base' });
 
 // Pass to Autocomplete.Filter
-;<Autocomplete.Filter filter={contains}>...</Autocomplete.Filter>
+<Autocomplete.Filter filter={contains}>...</Autocomplete.Filter>
 ```
 
 The hook returns `contains`, `startsWith`, and `endsWith` functions. The `sensitivity` option controls locale-aware matching (`"base"`, `"accent"`, `"case"`, `"variant"`).

@@ -123,9 +123,9 @@ Wrap the triggers in `SwipeableTabs.ScrollView` when they don't fit. The selecte
 Control the selected page with `value` and `onValueChange`. Swipes and trigger presses request changes through `onValueChange`; setting `value` from outside slides the pager to that page.
 
 ```tsx
-const [tab, setTab] = useState('overview')
+const [tab, setTab] = useState('overview');
 
-;<SwipeableTabs value={tab} onValueChange={setTab}>
+<SwipeableTabs value={tab} onValueChange={setTab}>
   ...
 </SwipeableTabs>
 ```

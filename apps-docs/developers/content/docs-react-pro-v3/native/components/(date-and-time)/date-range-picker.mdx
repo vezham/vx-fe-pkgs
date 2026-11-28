@@ -112,9 +112,9 @@ const [selected, setSelected] = useState<DateRangePickerOption | undefined>({
   value: '{"start":"2026-04-01","end":"2026-04-07"}',
   label: 'Apr 1, 2026 – Apr 7, 2026'
 })
-const [isOpen, setIsOpen] = useState(false)
+const [isOpen, setIsOpen] = useState(false);
 
-;<DateRangePicker
+<DateRangePicker
   value={selected}
   onValueChange={setSelected}
   isOpen={isOpen}
@@ -230,9 +230,9 @@ function formatSpanishRange(start: CalendarDate, end: CalendarDate): string {
   const b = fmt.format(end.toDate(getLocalTimeZone()))
   if (start.compare(end) === 0) return a
   return `${a} – ${b}`
-}
+};
 
-;<DateRangePicker formatDateRange={formatSpanishRange} locale="es-ES">
+<DateRangePicker formatDateRange={formatSpanishRange} locale="es-ES">
   <Label>Custom range label</Label>
   <DateRangePicker.Select>
     <DateRangePicker.Trigger>

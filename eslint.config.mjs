@@ -26,6 +26,9 @@ const ignores = [
   'packages/tamizhi/ui/src/lib/vendor/**',
   'apps-docs/developers/src/demos/heroui/**',
   'apps-docs/developers/src/demos/heroui-pro/**',
+  // vx-bot/NOTE: Preserve upstream HeroUI sample code without applying repo-specific lint rewrites.
+  '**/src/demos/heroui/**',
+  '**/src/demos/heroui-pro/**',
   '**/coverage',
   '**/.next',
   '**/.next/**',

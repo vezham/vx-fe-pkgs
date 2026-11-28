@@ -304,7 +304,7 @@ Primitive colors are mode agnostic values used as foundations for semantic color
 ```tsx
 import { Text, View } from 'react-native'
 
-;<View className="bg-background flex-1 p-4">
+<View className="bg-background flex-1 p-4">
   <Text className="text-foreground mb-4">Content</Text>
   <Button variant="primary" className="bg-accent">
     <Button.Label className="text-accent-foreground">Click me</Button.Label>
@@ -518,7 +518,7 @@ Now you can use it:
 ```tsx
 import { Text, View } from 'react-native'
 
-;<View className="bg-info rounded-lg p-4">
+<View className="bg-info rounded-lg p-4">
   <Text className="text-info-foreground">Info message</Text>
 </View>
 ```
@@ -542,10 +542,10 @@ const [accent, accentForeground, success, danger] = useThemeColor([
   'accentForeground',
   'success',
   'danger'
-])
+]);
 
 // Use the selected colors
-;<View style={{ backgroundColor: accent }}>
+<View style={{ backgroundColor: accent }}>
   <Text style={{ color: accentForeground }}>Accent Text</Text>
 </View>
 ```

@@ -48,9 +48,9 @@ import { Rating } from 'heroui-native-pro'
 Auto-renders 5 items and calls `onValueChange` with the selected integer value.
 
 ```tsx
-const [value, setValue] = useState(3)
+const [value, setValue] = useState(3);
 
-;<Rating value={value} onValueChange={setValue} />
+<Rating value={value} onValueChange={setValue} />
 ```
 
 ### Uncontrolled
@@ -121,9 +121,9 @@ const HeartIconBase: FC<HeartIconProps> = ({
 
 const HeartIcon = withUniwind(HeartIconBase, {
   color: { fromClassName: 'colorClassName', styleProperty: 'accentColor' }
-})
+});
 
-;<Rating icon={<HeartIcon />} defaultValue={3} />
+<Rating icon={<HeartIcon />} defaultValue={3} />
 ```
 
 ### Customizing icon size and colors

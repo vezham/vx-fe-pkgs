@@ -98,7 +98,7 @@ Nest a Skia `DashPathEffect` as a child of `LineChart.Line` for dashed strokes.
 ```tsx
 import { DashPathEffect } from 'react-native-skia'
 
-;<LineChart.Line points={points.target} colorClassName="accent-chart-1">
+<LineChart.Line points={points.target} colorClassName="accent-chart-1">
   <DashPathEffect intervals={[5, 5]} />
 </LineChart.Line>
 ```
@@ -154,9 +154,9 @@ Pass an `animate` config to `LineChart.Line` to morph between datasets when the 
 > Skia can only interpolate (and hence animate) paths with the same number of points. If the number of samples changes between renders (e.g. swapping datasets of different lengths), the path snaps instead of animating. Keep each dataset's point count consistent when driving `Line.animate` from variable-length data.
 
 ```tsx
-const [timeframe, setTimeframe] = useState<'month' | 'year'>('month')
+const [timeframe, setTimeframe] = useState<'month' | 'year'>('month');
 
-;<LineChart
+<LineChart
   data={DATA[timeframe]}
   xKey="index"
   yKeys={['value']}
@@ -223,9 +223,9 @@ import {
 const { state, isActive } = useChartPressState({
   x: '' as string,
   y: { revenue: 0 }
-})
+});
 
-;<LineChart
+<LineChart
   data={DATA}
   xKey="month"
   yKeys={['revenue']}

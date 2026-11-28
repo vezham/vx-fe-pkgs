@@ -118,9 +118,9 @@ Set `selectionMode="multiple"`. The input acts as a search field and is cleared 
 import type { ComboBoxOption } from 'heroui-native-pro'
 import { useState } from 'react'
 
-const [selected, setSelected] = useState<ComboBoxOption[]>([])
+const [selected, setSelected] = useState<ComboBoxOption[]>([]);
 
-;<ComboBox
+<ComboBox
   selectionMode="multiple"
   value={selected}
   onValueChange={setSelected}>
@@ -161,9 +161,9 @@ const [selected, setSelected] = useState<ComboBoxOption | undefined>({
   label: 'Cat'
 })
 const [isOpen, setIsOpen] = useState(false)
-const [query, setQuery] = useState('')
+const [query, setQuery] = useState('');
 
-;<ComboBox
+<ComboBox
   value={selected}
   onValueChange={setSelected}
   isOpen={isOpen}

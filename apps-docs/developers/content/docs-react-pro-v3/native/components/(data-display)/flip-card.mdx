@@ -79,9 +79,9 @@ Spin the opposite way around the chosen axis with `rotation="reverse"`.
 Drive the flip externally with `isFlipped` and `onFlipChange`. Set `isPressDisabled` when the card should not toggle on tap.
 
 ```tsx
-const [isFlipped, setIsFlipped] = useState(false)
+const [isFlipped, setIsFlipped] = useState(false);
 
-;<FlipCard isFlipped={isFlipped} onFlipChange={setIsFlipped} isPressDisabled>
+<FlipCard isFlipped={isFlipped} onFlipChange={setIsFlipped} isPressDisabled>
   <FlipCard.Front>...</FlipCard.Front>
   <FlipCard.Back>...</FlipCard.Back>
 </FlipCard>

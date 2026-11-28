@@ -74,7 +74,7 @@ import { ApiKey } from '@vezham/react/auth/plugins/api-key'
 
 import { authClient } from '@/lib/auth-client'
 
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   plugins={[
     ApiKey.plugin() // [!code highlight]
@@ -435,7 +435,7 @@ The `<ApiKey.Item />` security card is automatically rendered in `<Auth.Settings
 ```tsx
 import { ApiKey } from '@vezham/react/auth/plugins/api-key'
 
-;<ApiKey />
+<ApiKey />
 ```
 
 **Props**
@@ -503,7 +503,7 @@ See the [Better Auth docs](https://www.better-auth.com/docs/plugins/api-key/adva
 ```tsx
 import { ApiKey } from '@vezham/react/auth/plugins/api-key'
 
-;<ApiKey.Organization />
+<ApiKey.Organization />
 ```
 
 **Props**

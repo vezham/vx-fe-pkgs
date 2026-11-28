@@ -140,9 +140,9 @@ Use `value` and `onChange` to control the selected range externally.
 const [range, setRange] = useState({
   start: parseDate('2026-04-01'),
   end: parseDate('2026-04-07')
-})
+});
 
-;<RangeCalendar value={range} onChange={setRange}>
+<RangeCalendar value={range} onChange={setRange}>
   <RangeCalendar.Header>
     <RangeCalendar.Heading />
     <RangeCalendar.NavButton slot="previous" />
@@ -164,9 +164,9 @@ const [range, setRange] = useState({
 Restrict navigation and selection to a date range using `minValue` and `maxValue`.
 
 ```tsx
-const now = today(getLocalTimeZone())
+const now = today(getLocalTimeZone());
 
-;<RangeCalendar minValue={now} maxValue={now.add({ months: 2 })}>
+<RangeCalendar minValue={now} maxValue={now.add({ months: 2 })}>
   <RangeCalendar.Header>
     <RangeCalendar.Heading />
     <RangeCalendar.NavButton slot="previous" />
@@ -192,9 +192,9 @@ const isDateUnavailable = (date: DateValue) => {
   return blockedRanges.some(
     ([start, end]) => date.compare(start) >= 0 && date.compare(end) <= 0
   )
-}
+};
 
-;<RangeCalendar allowsNonContiguousRanges isDateUnavailable={isDateUnavailable}>
+<RangeCalendar allowsNonContiguousRanges isDateUnavailable={isDateUnavailable}>
   <RangeCalendar.Header>
     <RangeCalendar.Heading />
     <RangeCalendar.NavButton slot="previous" />

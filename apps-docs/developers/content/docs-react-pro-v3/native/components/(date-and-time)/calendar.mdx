@@ -154,9 +154,9 @@ Set an initial selected date with `defaultValue` using `@internationalized/date`
 Use `value` and `onChange` to control the selected date externally.
 
 ```tsx
-const [date, setDate] = useState(today(getLocalTimeZone()))
+const [date, setDate] = useState(today(getLocalTimeZone()));
 
-;<Calendar value={date} onChange={setDate}>
+<Calendar value={date} onChange={setDate}>
   <Calendar.Header>
     <Calendar.Heading />
     <Calendar.NavButton slot="previous" />
@@ -178,9 +178,9 @@ const [date, setDate] = useState(today(getLocalTimeZone()))
 Restrict navigation and selection to a date range using `minValue` and `maxValue`.
 
 ```tsx
-const now = today(getLocalTimeZone())
+const now = today(getLocalTimeZone());
 
-;<Calendar minValue={now} maxValue={now.add({ months: 2 })}>
+<Calendar minValue={now} maxValue={now.add({ months: 2 })}>
   <Calendar.Header>
     <Calendar.Heading />
     <Calendar.NavButton slot="previous" />
@@ -202,9 +202,9 @@ const now = today(getLocalTimeZone())
 Mark specific dates as unavailable using the `isDateUnavailable` callback.
 
 ```tsx
-const isDateUnavailable = (date: DateValue) => isWeekend(date, 'en-US')
+const isDateUnavailable = (date: DateValue) => isWeekend(date, 'en-US');
 
-;<Calendar isDateUnavailable={isDateUnavailable}>
+<Calendar isDateUnavailable={isDateUnavailable}>
   <Calendar.Header>
     <Calendar.Heading />
     <Calendar.NavButton slot="previous" />

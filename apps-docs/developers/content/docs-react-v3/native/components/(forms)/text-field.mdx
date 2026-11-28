@@ -69,7 +69,7 @@ Display error messages when the field is invalid.
 ```tsx
 import { FieldError, Input, Label, TextField } from 'heroui-native'
 
-;<TextField isRequired isInvalid={true}>
+<TextField isRequired isInvalid={true}>
   <Label>Email</Label>
   <Input placeholder="Enter your email" />
   <FieldError>Please enter a valid email</FieldError>
@@ -83,7 +83,7 @@ Override the context's invalid state for individual components.
 ```tsx
 import { Description, FieldError, Input, Label, TextField } from 'heroui-native'
 
-;<TextField isInvalid={true}>
+<TextField isInvalid={true}>
   <Label isInvalid={false}>Email</Label>
   <Input placeholder="Enter your email" isInvalid={false} />
   <Description isInvalid={false}>

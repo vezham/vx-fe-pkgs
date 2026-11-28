@@ -464,9 +464,9 @@ Framer Motion, Motion One, or any CSS animation library works alongside HeroUI's
 import { Button } from '@heroui/react'
 import { motion } from 'framer-motion'
 
-const MotionButton = motion(Button)
+const MotionButton = motion(Button);
 
-;<MotionButton whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+<MotionButton whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
   Animated
 </MotionButton>
 ```
@@ -1196,7 +1196,7 @@ Forms, navigation, overlays, feedback, layout. From Button, Input, and Checkbox 
 ```tsx
 import { Button, Dialog } from 'heroui-native'
 
-;<Dialog>
+<Dialog>
   <Dialog.Trigger asChild>
     <Button variant="primary">Open</Button>
   </Dialog.Trigger>
@@ -1244,7 +1244,7 @@ Both platforms read from the same token set. Colors like `accent`, `surface`, `d
 ```tsx
 import { Text, View } from 'react-native'
 
-;<View className="bg-surface rounded-lg p-4">
+<View className="bg-surface rounded-lg p-4">
   <Text className="text-foreground text-lg font-semibold">Card Title</Text>
   <Text className="text-muted text-sm">Consistent on web and mobile.</Text>
 </View>
@@ -1265,7 +1265,7 @@ Every animated native component exposes a single `animation` prop. Values, timin
 ```tsx
 import { Switch } from 'heroui-native'
 
-;<Switch
+<Switch
   animation={{
     scale: { value: [1, 0.9] },
     backgroundColor: { value: ['#172554', '#eab308'] }

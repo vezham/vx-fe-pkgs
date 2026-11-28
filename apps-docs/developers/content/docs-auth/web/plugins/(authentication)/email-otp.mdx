@@ -89,7 +89,7 @@ import { Auth } from '@vezham/react/auth'
 import { EmailOtp } from '@vezham/react/auth/plugins/email-otp'
 
 // [!code highlight]
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   navigate={navigate}
   plugins={[EmailOtp.plugin()]} // [!code highlight]
@@ -222,7 +222,7 @@ The form has two states. First, enter an email. Then enter the code:
 ```tsx
 import { EmailOtp } from '@vezham/react/auth/plugins/email-otp'
 
-;<EmailOtp />
+<EmailOtp />
 ```
 
 ```tsx title="EmailOtpProps"
@@ -241,7 +241,7 @@ Rendered at `/auth/verify-email` when `emailVerification` is on. Reads the pendi
 ```tsx
 import { EmailOtp } from '@vezham/react/auth/plugins/email-otp'
 
-;<EmailOtp.VerifyEmail />
+<EmailOtp.VerifyEmail />
 ```
 
 ```tsx title="VerifyEmailOtpProps"
@@ -273,7 +273,7 @@ With `changeEmail` on, this replaces the built-in change-email card inside `<Aut
 ```tsx
 import { EmailOtp } from '@vezham/react/auth/plugins/email-otp'
 
-;<EmailOtp.ChangeEmail />
+<EmailOtp.ChangeEmail />
 ```
 
 ```tsx title="ChangeEmailOtpProps"

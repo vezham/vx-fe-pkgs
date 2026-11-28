@@ -23,7 +23,7 @@ Modify animation values like scale, opacity, or colors:
 ```tsx
 import { Switch } from 'heroui-native'
 
-;<Switch
+<Switch
   animation={{
     scale: {
       value: [1, 0.9] // [unpressed, pressed]
@@ -43,7 +43,7 @@ Customize animation timing and easing:
 ```tsx
 import { Accordion } from 'heroui-native'
 
-;<Accordion>
+<Accordion>
   <Accordion.Item value="1">
     <Accordion.Trigger>
       <Accordion.Indicator
@@ -72,7 +72,7 @@ import { Accordion } from 'heroui-native'
 import { FadeInLeft, FadeInRight, ZoomIn } from 'react-native-reanimated'
 import { Easing } from 'react-native-reanimated'
 
-;<Accordion>
+<Accordion>
   <Accordion.Item value="1">
     <Accordion.Content
       animation={{
@@ -93,7 +93,7 @@ The `state` prop allows you to disable animations while still customizing animat
 ```tsx
 import { Switch } from 'heroui-native'
 
-;<Switch
+<Switch
   animation={{
     state: 'disabled', // Disable animations but allow property customization
     scale: {
@@ -162,7 +162,7 @@ You can disable all HeroUI Native animations globally using the `HeroUINativePro
 ```tsx
 import { HeroUINativeProvider } from 'heroui-native'
 
-;<HeroUINativeProvider
+<HeroUINativeProvider
   config={{
     animation: 'disable-all'
   }}>
@@ -189,7 +189,7 @@ Many components support a render function pattern for children, which is particu
 ```tsx
 import { Switch } from 'heroui-native'
 
-;<Switch isSelected={isSelected} onSelectedChange={setIsSelected}>
+<Switch isSelected={isSelected} onSelectedChange={setIsSelected}>
   {({ isSelected, isDisabled }) => (
     <Switch.Thumb>{isSelected ? <CheckIcon /> : <XIcon />}</Switch.Thumb>
   )}

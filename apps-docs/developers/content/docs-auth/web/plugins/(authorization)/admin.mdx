@@ -65,7 +65,7 @@ import { Auth } from '@vezham/react/auth'
 import { Admin } from '@vezham/react/auth/plugins/admin'
 
 // [!code highlight]
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   navigate={navigate}
   plugins={[Admin.plugin()]} // [!code highlight]
@@ -165,7 +165,7 @@ cached session before the pending state completes.
 ```tsx
 import { Admin } from '@vezham/react/auth/plugins/admin'
 
-;<Admin.StopImpersonating />
+<Admin.StopImpersonating />
 ```
 
 ```tsx title="StopImpersonatingProps"

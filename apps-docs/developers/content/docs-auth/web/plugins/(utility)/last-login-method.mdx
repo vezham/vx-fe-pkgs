@@ -65,7 +65,7 @@ import { Auth } from '@vezham/react/auth'
 import { LastLoginMethod } from '@vezham/react/auth/plugins/last-login-method'
 
 // [!code highlight]
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   navigate={navigate}
   plugins={[
@@ -115,7 +115,7 @@ Better Auth tracks email and social providers by default. If `customResolveMetho
 ```tsx
 import { LastLoginMethod } from '@vezham/react/auth/plugins/last-login-method'
 
-;<LastLoginMethod.Badge method="magic-link" />
+<LastLoginMethod.Badge method="magic-link" />
 ```
 
 Pass an array when one control represents more than one stored method:

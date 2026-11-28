@@ -925,7 +925,7 @@ Each of these components has its own props API. Use them directly within DateFie
 import { DateField, Description, FieldError, Label } from '@heroui/react'
 import { parseDate } from '@internationalized/date'
 
-;<DateField
+<DateField
   isRequired
   isInvalid={hasError}
   minValue={today(getLocalTimeZone())}
@@ -963,7 +963,7 @@ const date = parseDate('2024-01-15')
 const todayDate = today(getLocalTimeZone())
 
 // Use in DateField
-;<DateField value={date} onChange={setDate}>
+<DateField value={date} onChange={setDate}>
   {/* ... */}
 </DateField>
 ```

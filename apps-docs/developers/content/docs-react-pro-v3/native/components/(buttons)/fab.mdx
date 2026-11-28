@@ -133,7 +133,7 @@ Drive the open state externally with `isOpen` and `onOpenChange`.
 ```tsx
 const [isOpen, setIsOpen] = useState(false)
 
-;<FAB isOpen={isOpen} onOpenChange={setIsOpen}>
+<FAB isOpen={isOpen} onOpenChange={setIsOpen}>
   <FAB.Trigger>...</FAB.Trigger>
   <FAB.Portal>
     <FAB.Overlay />
@@ -191,7 +191,7 @@ function FABBlurBackdrop() {
   )
 }
 
-;<FAB.Portal>
+<FAB.Portal>
   <FABBlurBackdrop />
   <FAB.Content>...</FAB.Content>
 </FAB.Portal>

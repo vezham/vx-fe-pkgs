@@ -56,9 +56,9 @@ Bind `value` / `onValueChange` to a `CalendarDateTime`. With no children the pic
 ```tsx
 import { CalendarDateTime } from '@internationalized/date'
 
-const [value, setValue] = useState(new CalendarDateTime(2026, 6, 1, 9, 30))
+const [value, setValue] = useState(new CalendarDateTime(2026, 6, 1, 9, 30));
 
-;<WheelDateTimePicker value={value} onValueChange={setValue} />
+<WheelDateTimePicker value={value} onValueChange={setValue} />
 ```
 
 ### Uncontrolled
@@ -68,7 +68,7 @@ Pass `defaultValue` to seed the initial selection without managing external stat
 ```tsx
 import { CalendarDateTime } from '@internationalized/date'
 
-;<WheelDateTimePicker
+<WheelDateTimePicker
   defaultValue={new CalendarDateTime(2026, 6, 1, 9, 30)}
   onValueChange={next => console.log(next)}
 />
@@ -81,9 +81,9 @@ Limit the selectable days with `minValue` / `maxValue` (`CalendarDate`). When om
 ```tsx
 import { getLocalTimeZone, today } from '@internationalized/date'
 
-const start = today(getLocalTimeZone())
+const start = today(getLocalTimeZone());
 
-;<WheelDateTimePicker
+<WheelDateTimePicker
   minValue={start}
   maxValue={start.add({ months: 3 })}
   value={value}

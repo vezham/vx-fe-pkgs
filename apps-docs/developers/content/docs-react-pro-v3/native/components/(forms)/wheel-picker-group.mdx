@@ -50,9 +50,9 @@ import { WheelPicker, WheelPickerGroup } from 'heroui-native-pro'
 Compose a row of `WheelPicker` instances inside the group. Each child wheel declares a unique `name` and the group keys the shared values record by that name.
 
 ```tsx
-const [values, setValues] = useState({ currency: 'USD', amount: 100 })
+const [values, setValues] = useState({ currency: 'USD', amount: 100 });
 
-;<WheelPickerGroup values={values} onValuesChange={setValues}>
+<WheelPickerGroup values={values} onValuesChange={setValues}>
   <WheelPicker name="currency" items={CURRENCY_ITEMS} />
   <WheelPicker name="amount" items={AMOUNT_ITEMS} />
   <WheelPickerGroup.Indicator />
@@ -114,9 +114,9 @@ Style the shared selection band via `classNames` on `WheelPickerGroup.Indicator`
 Override the fade color when the group sits on a non-`background` surface. Combine with `height` (number or percentage) to control how far the fade extends.
 
 ```tsx
-const overlayColor = useThemeColor('overlay')
+const overlayColor = useThemeColor('overlay');
 
-;<WheelPickerGroup defaultValues={{ currency: 'USD', amount: 100 }}>
+<WheelPickerGroup defaultValues={{ currency: 'USD', amount: 100 }}>
   <WheelPicker name="currency" items={CURRENCY_ITEMS} />
   <WheelPicker name="amount" items={AMOUNT_ITEMS} />
   <WheelPickerGroup.Indicator />

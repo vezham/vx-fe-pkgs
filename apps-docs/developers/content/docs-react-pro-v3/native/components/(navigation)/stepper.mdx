@@ -119,9 +119,9 @@ Display steps in a horizontal layout.
 Control the active step externally and respond to step changes.
 
 ```tsx
-const [currentStep, setCurrentStep] = useState(0)
+const [currentStep, setCurrentStep] = useState(0);
 
-;<Stepper currentStep={currentStep} onStepChange={setCurrentStep}>
+<Stepper currentStep={currentStep} onStepChange={setCurrentStep}>
   <Stepper.Step>
     <Stepper.Rail />
     <Stepper.Content>

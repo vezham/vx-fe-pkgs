@@ -136,15 +136,15 @@ If your app defines custom `--font-*` families, each weight resolves to the matc
 Use the `truncate` boolean prop to limit the text to a single line with an ellipsis. It is mapped to React Native's `numberOfLines={1}`. An explicit `numberOfLines` prop, if provided, takes precedence.
 
 ```tsx
-;<Typography truncate>
+<Typography truncate>
   A long line of text that will be cut off with an ellipsis when it overflows
   the container.
 </Typography>
 
 {
   /* Multi-line truncation via the underlying RN prop */
-}
-;<Typography numberOfLines={2}>
+};
+<Typography numberOfLines={2}>
   Two-line truncation works through React Native's standard `numberOfLines`
   prop.
 </Typography>

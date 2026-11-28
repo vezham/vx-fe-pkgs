@@ -104,9 +104,9 @@ const scrollHandler = useAnimatedScrollHandler({
   onScroll: event => {
     console.log(event.contentOffset.y)
   }
-})
+});
 
-;<ScrollShadow LinearGradientComponent={LinearGradient}>
+<ScrollShadow LinearGradientComponent={LinearGradient}>
   <Animated.ScrollView onScroll={scrollHandler}>...</Animated.ScrollView>
 </ScrollShadow>
 ```

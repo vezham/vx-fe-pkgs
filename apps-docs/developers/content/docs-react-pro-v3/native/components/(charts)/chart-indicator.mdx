@@ -37,9 +37,9 @@ Render `ChartIndicator` inside the chart's render callback. Drive `x` and `y` fr
 const { state, isActive } = useChartPressState({
   x: 0,
   y: { value: 0 }
-})
+});
 
-;<LineChart
+<LineChart
   data={DATA}
   xKey="day"
   yKeys={['value']}

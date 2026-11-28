@@ -76,7 +76,7 @@ Plus all standard `react-native-svg` props like `onPress`, `testID`, etc.
 ```tsx
 import { Home } from '@vezham/icons-react-native'
 
-;<Home />
+<Home />
 ```
 
 ### Custom Size and Color
@@ -84,7 +84,7 @@ import { Home } from '@vezham/icons-react-native'
 ```tsx
 import { ShieldCheck } from '@vezham/icons-react-native'
 
-;<ShieldCheck size={48} color="#10b981" />
+<ShieldCheck size={48} color="#10b981" />
 ```
 
 ### Filled and Duotone Weights
@@ -109,7 +109,7 @@ import { Heart } from '@vezham/icons-react-native';
 ```tsx
 import { Settings } from '@vezham/icons-react-native'
 
-;<TouchableOpacity onPress={() => console.log('Settings pressed')}>
+<TouchableOpacity onPress={() => console.log('Settings pressed')}>
   <Settings size={28} color="#6366F1" />
 </TouchableOpacity>
 ```
@@ -119,7 +119,7 @@ import { Settings } from '@vezham/icons-react-native'
 ```tsx
 import { Menu } from '@vezham/icons-react-native'
 
-;<Menu strokeWidth={1.5} size={32} />
+<Menu strokeWidth={1.5} size={32} />
 ```
 
 ### Dual-Tone Icons
@@ -129,7 +129,7 @@ Some icons support secondary colors:
 ```tsx
 import { UserCircle } from '@vezham/icons-react-native'
 
-;<UserCircle color="#3b82f6" secondaryColor="#93c5fd" />
+<UserCircle color="#3b82f6" secondaryColor="#93c5fd" />
 ```
 
 ---
@@ -139,8 +139,8 @@ import { UserCircle } from '@vezham/icons-react-native'
 Import specific icons for optimal bundle size:
 
 ```tsx
-import Home from '@vezham/icons-react-native/icons/Home'
-import Settings from '@vezham/icons-react-native/icons/Settings'
+import Home from '@vezham/icons-react-native/Home'
+import Settings from '@vezham/icons-react-native/Settings'
 
 function App() {
   return (
@@ -203,7 +203,7 @@ Browse the full [icon gallery](/docs/assets/icons).
 ```tsx
 import { Home } from '@vezham/icons-react-native'
 
-;<Home
+<Home
   style={{
     marginRight: 8,
     opacity: 0.8
@@ -246,7 +246,7 @@ Every icon is a separate module, ensuring only imported icons are bundled:
 import { Home } from '@vezham/icons-react-native';
 
 // ✅ Also good - explicit path
-import Home from '@vezham/icons-react-native/icons/Home';
+import Home from '@vezham/icons-react-native/Home';
 ```
 
 ### Memoization
@@ -295,7 +295,7 @@ function IconButton({
   )
 }
 
-;<IconButton icon={Settings} onPress={() => console.log('Settings')} />
+<IconButton icon={Settings} onPress={() => console.log('Settings')} />
 ```
 
 ### Navigation Tab Icons
@@ -378,5 +378,5 @@ Make sure your `tsconfig.json` includes:
 - 🌐 [Browse all icons](/docs/assets/icons)
 - 📖 [Full documentation](/docs/assets/guides)
 - 📦 [npm package](https://npmjs.com/package/@vezham/icons-react-native)
-- 🐙 [GitHub repository](https://github.com/vezham-oss/reicon)
-- 🐛 [Report issues](https://github.com/vezham-oss/reicon/issues)
+- 🐙 [GitHub repository](https://github.com/vezham/vx-fe-assets-pkgs/tree/HEAD/packages/icons-react-native)
+- 🐛 [Report issues](https://github.com/vezham/vx-fe-assets-pkgs/issues)

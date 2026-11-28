@@ -91,7 +91,7 @@ import { Auth } from '@vezham/react/auth'
 import { TurnstileWidget } from '@/components/turnstile-widget'
 
 // [!code highlight]
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   navigate={navigate}
   plugins={[captchaPlugin({ render: TurnstileWidget })]} // [!code highlight]
@@ -151,7 +151,7 @@ import { Auth } from '@vezham/react/auth'
 
 import { TurnstileWidget } from '@/components/turnstile-widget'
 
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   plugins={[captchaPlugin({ render: TurnstileWidget })]}>
   {children}
@@ -203,7 +203,7 @@ import { Auth } from '@vezham/react/auth'
 
 import { HCaptchaWidget } from '@/components/hcaptcha-widget'
 
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   plugins={[captchaPlugin({ render: HCaptchaWidget })]}>
   {children}
@@ -256,7 +256,7 @@ import { Auth } from '@vezham/react/auth'
 
 import { CaptchaFoxWidget } from '@/components/captchafox-widget'
 
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   plugins={[captchaPlugin({ render: CaptchaFoxWidget })]}>
   {children}

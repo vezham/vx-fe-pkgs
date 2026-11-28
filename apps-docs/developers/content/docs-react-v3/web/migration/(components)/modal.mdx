@@ -180,9 +180,9 @@ const state = useOverlayState({ isOpen, onOpenChange: setIsOpen });
 Pass `state` to the `Modal` root to connect it:
 
 ```tsx
-const state = useOverlayState()
+const state = useOverlayState();
 
-;<Modal state={state}>
+<Modal state={state}>
   <Button onPress={state.open}>Open</Button>
   <Modal.Backdrop>
     <Modal.Container>

@@ -124,15 +124,15 @@ Disable animations entirely or only for specific components.
 ```tsx
 {
   /* Disable all animations including children */
-}
-;<Switch animation="disable-all">
+};
+<Switch animation="disable-all">
   <Switch.Thumb />
 </Switch>
 
 {
   /* Disable only root animations, thumb can still animate */
-}
-;<Switch>
+};
+<Switch>
   <Switch.Thumb animation={false} />
 </Switch>
 ```
@@ -314,10 +314,10 @@ function CustomSwitchContent() {
       {isDisabled && <Text>Disabled</Text>}
     </View>
   )
-}
+};
 
 // Usage
-;<Switch>
+<Switch>
   <CustomSwitchContent />
   <Switch.Thumb />
 </Switch>
@@ -344,7 +344,7 @@ The Switch component integrates seamlessly with ControlField for press state sha
 ```tsx
 import { ControlField, Description, Label } from 'heroui-native'
 
-;<ControlField isSelected={isSelected} onSelectedChange={setIsSelected}>
+<ControlField isSelected={isSelected} onSelectedChange={setIsSelected}>
   <View className="flex-1">
     <Label>Enable notifications</Label>
     <Description>Receive push notifications</Description>

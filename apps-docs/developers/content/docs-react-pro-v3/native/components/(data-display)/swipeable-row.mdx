@@ -130,9 +130,9 @@ Tune the corner animation with the root `animation` prop, or pass `value: [0, 0]
 Use `openSide` and `onOpenSideChange` to store which logical rail is open. Pass `null` to close the row.
 
 ```tsx
-const [openSide, setOpenSide] = useState<SwipeableRowOpenSide>(null)
+const [openSide, setOpenSide] = useState<SwipeableRowOpenSide>(null);
 
-;<SwipeableRow openSide={openSide} onOpenSideChange={setOpenSide}>
+<SwipeableRow openSide={openSide} onOpenSideChange={setOpenSide}>
   <SwipeableRow.Actions side="end">
     <SwipeableRow.Action variant="danger">Delete</SwipeableRow.Action>
   </SwipeableRow.Actions>
@@ -149,9 +149,9 @@ Use `defaultOpenSide` for an uncontrolled initial state.
 The root ref includes the underlying view ref plus `open`, `close`, and `reset`. `reset` clears the gesture and animation state immediately.
 
 ```tsx
-const rowRef = useRef<SwipeableRowRootRef>(null)
+const rowRef = useRef<SwipeableRowRootRef>(null);
 
-;<SwipeableRow ref={rowRef}>{/* compound parts */}</SwipeableRow>
+<SwipeableRow ref={rowRef}>{/* compound parts */}</SwipeableRow>
 
 rowRef.current?.open('end')
 rowRef.current?.close()
@@ -233,9 +233,9 @@ function AnimatedArchiveAction({
       </Animated.View>
     </SwipeableRow.Action>
   )
-}
+};
 
-;<SwipeableRow.Actions side="end">
+<SwipeableRow.Actions side="end">
   {({ progress }) => <AnimatedArchiveAction progress={progress} />}
 </SwipeableRow.Actions>
 ```

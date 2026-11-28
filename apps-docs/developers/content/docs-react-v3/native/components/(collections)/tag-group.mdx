@@ -89,9 +89,9 @@ Allow multiple tags to be selected simultaneously.
 Control selection state with `selectedKeys` and `onSelectionChange`.
 
 ```tsx
-const [selected, setSelected] = useState(new Set(['news']))
+const [selected, setSelected] = useState(new Set(['news']));
 
-;<TagGroup
+<TagGroup
   selectionMode="single"
   selectedKeys={selected}
   onSelectionChange={setSelected}>
@@ -159,9 +159,9 @@ const [tags, setTags] = useState([
 
 const onRemove = keys => {
   setTags(prev => prev.filter(tag => !keys.has(tag.id)))
-}
+};
 
-;<TagGroup selectionMode="single" onRemove={onRemove}>
+<TagGroup selectionMode="single" onRemove={onRemove}>
   <TagGroup.List>
     {tags.map(tag => (
       <TagGroup.Item key={tag.id} id={tag.id}>

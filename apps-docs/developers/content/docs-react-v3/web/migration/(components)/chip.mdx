@@ -36,13 +36,13 @@ v3 introduces a compound component pattern with the `Chip.Label` subcomponent:
 ```tsx
 {
   /* Implicit label -- plain text is auto-wrapped in Chip.Label */
-}
-;<Chip>Badge</Chip>
+};
+<Chip>Badge</Chip>
 
 {
   /* Explicit label -- useful when you need a custom className */
-}
-;<Chip>
+};
+<Chip>
   <Chip.Label className="tracking-wide uppercase">Badge</Chip.Label>
 </Chip>
 ```

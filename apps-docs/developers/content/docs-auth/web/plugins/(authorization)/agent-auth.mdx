@@ -75,7 +75,7 @@ The native adapter combines the agent record, pending grants, and capability cat
 import { Auth } from '@vezham/react/auth'
 import { AgentAuth } from '@vezham/react/auth/plugins/agent-auth'
 
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   navigate={navigate}
   plugins={[AgentAuth.plugin({ adapter: agentAuthAdapter })]}>

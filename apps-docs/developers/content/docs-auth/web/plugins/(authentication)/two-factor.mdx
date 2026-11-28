@@ -106,7 +106,7 @@ import { Auth } from '@vezham/react/auth'
 import { TwoFactor } from '@vezham/react/auth/plugins/two-factor'
 
 // [!code highlight]
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   navigate={navigate}
   plugins={[TwoFactor.plugin()]} // [!code highlight]
@@ -244,7 +244,7 @@ Rendered at `/auth/two-factor`. Offers the methods the sign-in response reported
 ```tsx
 import { TwoFactor } from '@vezham/react/auth/plugins/two-factor'
 
-;<TwoFactor.Challenge />
+<TwoFactor.Challenge />
 ```
 
 ```tsx title="TwoFactorChallengeProps"
@@ -261,7 +261,7 @@ Added to `<Auth.Settings.Security />` automatically. Users can enroll with an au
 ```tsx
 import { TwoFactor } from '@vezham/react/auth/plugins/two-factor'
 
-;<TwoFactor />
+<TwoFactor />
 ```
 
 ```tsx title="TwoFactorSettingsProps"

@@ -118,9 +118,9 @@ const sortedItems = useMemo(() => {
     return sortDescriptor.direction === 'descending' ? -comparison : comparison
   })
   return sorted
-}, [items, sortDescriptor])
+}, [items, sortDescriptor]);
 
-;<Table sortDescriptor={sortDescriptor} onSortChange={setSortDescriptor}>
+<Table sortDescriptor={sortDescriptor} onSortChange={setSortDescriptor}>
   ...
   <Table.Header>
     <Table.Column id="name" allowsSorting>

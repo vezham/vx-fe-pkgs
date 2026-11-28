@@ -82,7 +82,7 @@ import { Auth } from '@vezham/react/auth'
 import { DeviceAuthorization } from '@vezham/react/auth/plugins/device-authorization'
 
 // [!code highlight]
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   navigate={navigate}
   plugins={[DeviceAuthorization.plugin()]} // [!code highlight]
@@ -440,7 +440,7 @@ The component is rendered automatically at `/auth/device` when the plugin is reg
 ```tsx
 import { DeviceAuthorization } from '@vezham/react/auth/plugins/device-authorization'
 
-;<DeviceAuthorization />
+<DeviceAuthorization />
 ```
 
 ```tsx title="DeviceAuthorizationProps"

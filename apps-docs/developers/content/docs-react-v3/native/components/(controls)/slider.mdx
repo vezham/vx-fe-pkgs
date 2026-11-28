@@ -121,9 +121,9 @@ Pass an array as the value and use a render function on `Slider.Track` to create
 Use `value` and `onChange` for controlled mode. The `onChangeEnd` callback fires when a drag or tap interaction completes.
 
 ```tsx
-const [volume, setVolume] = useState(50)
+const [volume, setVolume] = useState(50);
 
-;<Slider value={volume} onChange={setVolume} onChangeEnd={v => save(v)}>
+<Slider value={volume} onChange={setVolume} onChangeEnd={v => save(v)}>
   <Slider.Output />
   <Slider.Track>
     <Slider.Fill />

@@ -4,7 +4,7 @@ import type { LoaderPlugin } from '@vezham/docs-core/source'
 import { metaSchema, pageSchema } from '@vezham/docs-core/source/schema'
 
 export const defaultDocsIconAssetBaseUrl =
-  'https://cdn.jsdelivr.net/npm/@vezham/icons@1.0.7/dist/cdn/icons'
+  'https://cdn.jsdelivr.net/npm/@vezham/icons@27.0.4/dist/cdn/icons'
 
 export type DocsIconName = string
 

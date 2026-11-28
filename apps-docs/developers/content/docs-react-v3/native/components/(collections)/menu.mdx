@@ -126,9 +126,9 @@ Add secondary description text to menu items alongside titles.
 Use `Menu.Group` with `selectionMode="single"` to allow one selected item at a time.
 
 ```tsx
-const [theme, setTheme] = useState<Set<MenuKey>>(() => new Set(['system']))
+const [theme, setTheme] = useState<Set<MenuKey>>(() => new Set(['system']));
 
-;<Menu>
+<Menu>
   <Menu.Trigger>...</Menu.Trigger>
   <Menu.Portal>
     <Menu.Overlay />
@@ -163,9 +163,9 @@ Use `selectionMode="multiple"` to allow selecting multiple items simultaneously.
 ```tsx
 const [textStyles, setTextStyles] = useState<Set<MenuKey>>(
   () => new Set(['bold', 'italic'])
-)
+);
 
-;<Menu>
+<Menu>
   <Menu.Trigger>...</Menu.Trigger>
   <Menu.Portal>
     <Menu.Overlay />
@@ -833,9 +833,9 @@ When a `Menu` is opened inside a screen presented as a native modal (`presentati
 ```tsx
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-const insets = useSafeAreaInsets()
+const insets = useSafeAreaInsets();
 
-;<Menu.Content presentation="popover" offset={insets.top}>
+<Menu.Content presentation="popover" offset={insets.top}>
   ...
 </Menu.Content>
 ```

@@ -85,7 +85,7 @@ import { Auth } from '@vezham/react/auth'
 import { MagicLink } from '@vezham/react/auth/plugins/magic-link'
 
 // [!code highlight]
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   navigate={navigate}
   plugins={[MagicLink.plugin()]} // [!code highlight]
@@ -490,7 +490,7 @@ The `<MagicLink />` view is automatically rendered at `/auth/magic-link` when th
 ```tsx
 import { MagicLink } from '@vezham/react/auth/plugins/magic-link'
 
-;<MagicLink />
+<MagicLink />
 ```
 
 **Props**
@@ -511,7 +511,7 @@ After a magic-link request succeeds, the form stores the submitted email in sess
 ```tsx
 import { MagicLink } from '@vezham/react/auth/plugins/magic-link'
 
-;<MagicLink.Sent />
+<MagicLink.Sent />
 ```
 
 ```tsx title="MagicLinkSentProps"

@@ -70,7 +70,7 @@ import { Auth } from '@vezham/react/auth'
 import { MultiSession } from '@vezham/react/auth/plugins/multi-session'
 
 // [!code highlight]
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   navigate={navigate}
   plugins={[MultiSession.plugin()]} // [!code highlight]
@@ -396,7 +396,7 @@ Users can switch accounts, add an account, and identify the current account.
 ```tsx
 import { MultiSession } from '@vezham/react/auth/plugins/multi-session'
 
-;<MultiSession.Switcher.Submenu />
+<MultiSession.Switcher.Submenu />
 ```
 
 **Props**
@@ -718,7 +718,7 @@ The `<MultiSession />` card is automatically rendered in account settings when t
 ```tsx
 import { MultiSession } from '@vezham/react/auth/plugins/multi-session'
 
-;<MultiSession />
+<MultiSession />
 ```
 
 **Props**

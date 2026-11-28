@@ -28,7 +28,7 @@ import { Button, Label } from 'heroui-native'
 import { DatePicker } from 'heroui-native-pro'
 import { View } from 'react-native'
 
-;<View className="bg-background flex-1 p-4">
+<View className="bg-background flex-1 p-4">
   <DatePicker>
     <Label className="text-foreground">Event date</Label>
     <DatePicker.Select>
@@ -90,9 +90,9 @@ Pass a single color name to get back a resolved color string:
 ```tsx
 import { useThemeColorPro } from 'heroui-native-pro'
 
-const chart1 = useThemeColorPro('chart-1')
+const chart1 = useThemeColorPro('chart-1');
 
-;<View style={{ backgroundColor: chart1 }} />
+<View style={{ backgroundColor: chart1 }} />
 ```
 
 **Multiple Colors Selection:**
@@ -108,9 +108,9 @@ const [chart1, chart2, chart3, chart4, chart5] = useThemeColorPro([
   'chart-3',
   'chart-4',
   'chart-5'
-])
+]);
 
-;<View style={{ backgroundColor: chart1 }}>
+<View style={{ backgroundColor: chart1 }}>
   <Text style={{ color: chart5 }}>Series label</Text>
 </View>
 ```

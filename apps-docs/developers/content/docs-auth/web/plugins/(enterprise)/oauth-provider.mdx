@@ -153,7 +153,7 @@ export const authClient = createAuthClient({
 import { Auth } from '@vezham/react/auth'
 import { OAuthProvider } from '@vezham/react/auth/plugins/oauth-provider'
 
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   navigate={navigate}
   plugins={[OAuthProvider.plugin()]}>

@@ -122,8 +122,8 @@ Control the width of the select content using the `width` prop. This only works 
 ```tsx
 {
   /* Fixed width in pixels */
-}
-;<Select>
+};
+<Select>
   <Select.Trigger>...</Select.Trigger>
   <Select.Portal>
     <Select.Overlay />
@@ -135,8 +135,8 @@ Control the width of the select content using the `width` prop. This only works 
 
 {
   /* Match trigger width */
-}
-;<Select>
+};
+<Select>
   <Select.Trigger>...</Select.Trigger>
   <Select.Portal>
     <Select.Overlay />
@@ -148,8 +148,8 @@ Control the width of the select content using the `width` prop. This only works 
 
 {
   /* Full width (100%) */
-}
-;<Select>
+};
+<Select>
   <Select.Trigger>...</Select.Trigger>
   <Select.Portal>
     <Select.Overlay />
@@ -161,8 +161,8 @@ Control the width of the select content using the `width` prop. This only works 
 
 {
   /* Auto-size to content (default) */
-}
-;<Select>
+};
+<Select>
   <Select.Trigger>...</Select.Trigger>
   <Select.Portal>
     <Select.Overlay />
@@ -355,9 +355,9 @@ Control the select state programmatically.
 
 ```tsx
 const [value, setValue] = useState()
-const [isOpen, setIsOpen] = useState(false)
+const [isOpen, setIsOpen] = useState(false);
 
-;<Select
+<Select
   value={value}
   onValueChange={setValue}
   isOpen={isOpen}
@@ -815,9 +815,9 @@ When a `Select` is opened inside a screen presented as a native modal (`presenta
 ```tsx
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-const insets = useSafeAreaInsets()
+const insets = useSafeAreaInsets();
 
-;<Select.Content presentation="popover" offset={insets.top + 10}>
+<Select.Content presentation="popover" offset={insets.top + 10}>
   ...
 </Select.Content>
 ```

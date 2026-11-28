@@ -70,7 +70,7 @@ Nest Skia `LinearGradient` as a child of `AreaChart.Area` for web-style gradient
 ```tsx
 import { LinearGradient, vec } from 'react-native-skia'
 
-;<AreaChart.Area points={points.revenue} y0={chartBounds.bottom}>
+<AreaChart.Area points={points.revenue} y0={chartBounds.bottom}>
   <LinearGradient
     start={vec(0, chartBounds.top)}
     end={vec(0, chartBounds.bottom)}
@@ -98,9 +98,9 @@ Pass an `animate` config to `AreaChart.Area` (or `StackedArea` / `AreaRange`) so
 > Skia can only interpolate (and hence animate) paths with the same number of points. If the number of samples changes between renders, the path snaps instead of animating. Keep each dataset's point count consistent when driving `Area.animate` from variable-length data.
 
 ```tsx
-const [timeframe, setTimeframe] = useState<'month' | 'year'>('month')
+const [timeframe, setTimeframe] = useState<'month' | 'year'>('month');
 
-;<AreaChart
+<AreaChart
   data={DATA[timeframe]}
   xKey="index"
   yKeys={['value']}
@@ -123,7 +123,7 @@ Use `AreaChart.StackedArea` with `points={[points.a, points.b, ...]}` (bottom-mo
 ```tsx
 import { DashPathEffect, LinearGradient, vec } from 'react-native-skia'
 
-;<AreaChart
+<AreaChart
   data={STACKED_DATA}
   xKey="month"
   yKeys={['low', 'med', 'high']}
@@ -194,7 +194,7 @@ Use `AreaChart.AreaRange` with `upperPoints` / `lowerPoints` (sourced from the c
 ```tsx
 import { LineChart } from 'heroui-native-pro'
 
-;<AreaChart
+<AreaChart
   data={TEMPERATURE_DATA}
   xKey="month"
   yKeys={['low', 'avg', 'high']}

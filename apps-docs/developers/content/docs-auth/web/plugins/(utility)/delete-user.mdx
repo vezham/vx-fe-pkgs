@@ -53,7 +53,7 @@ import { Auth } from '@vezham/react/auth'
 import { DeleteUser } from '@vezham/react/auth/plugins/delete-user'
 
 // [!code highlight]
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   navigate={navigate}
   plugins={[DeleteUser.plugin()]} // [!code highlight]
@@ -379,7 +379,7 @@ The `<DeleteUser.DangerZone />` card is automatically rendered in `<Auth.Setting
 ```tsx
 import { DeleteUser } from '@vezham/react/auth/plugins/delete-user'
 
-;<DeleteUser.DangerZone />
+<DeleteUser.DangerZone />
 ```
 
 **Props**
@@ -402,7 +402,7 @@ When credential confirmation is required, the password starts masked and include
 ```tsx
 import { DeleteUser } from '@vezham/react/auth/plugins/delete-user'
 
-;<DeleteUser />
+<DeleteUser />
 ```
 
 **Props**

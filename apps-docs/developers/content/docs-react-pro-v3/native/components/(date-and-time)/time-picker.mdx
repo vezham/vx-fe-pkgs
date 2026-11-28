@@ -170,9 +170,9 @@ function formatCompactTime(time: Time): string {
   const minute = String(time.minute).padStart(2, '0')
   const marker = time.hour < 12 ? 'a.m.' : 'p.m.'
   return `${hour12}:${minute} ${marker}`
-}
+};
 
-;<TimePicker formatTime={formatCompactTime}>
+<TimePicker formatTime={formatCompactTime}>
   <Label>Custom format</Label>
   <TimePicker.Select>
     <TimePicker.Trigger>

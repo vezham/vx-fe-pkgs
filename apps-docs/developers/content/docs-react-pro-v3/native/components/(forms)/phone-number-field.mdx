@@ -104,9 +104,9 @@ The field resolves its initial country from `defaultCountry`, then the device lo
 const [details, setDetails] = useState<PhoneNumberFieldValueDetails>()
 
 const isInvalid =
-  details !== undefined && details.nationalNumber !== '' && !details.isValid
+  details !== undefined && details.nationalNumber !== '' && !details.isValid;
 
-;<PhoneNumberField isRequired isInvalid={isInvalid} onValueChange={setDetails}>
+<PhoneNumberField isRequired isInvalid={isInvalid} onValueChange={setDetails}>
   <Label>Phone number</Label>
   <PhoneNumberField.InputGroup>...</PhoneNumberField.InputGroup>
   <Description hideOnInvalid>We'll text a verification code.</Description>
@@ -133,9 +133,9 @@ The national number digits, the country, and the picker open state can each be c
 ```tsx
 const [digits, setDigits] = useState('')
 const [country, setCountry] = useState('DE')
-const [isOpen, setIsOpen] = useState(false)
+const [isOpen, setIsOpen] = useState(false);
 
-;<PhoneNumberField
+<PhoneNumberField
   value={digits}
   country={country}
   isOpen={isOpen}
@@ -155,9 +155,9 @@ import { PHONE_NUMBER_FIELD_COUNTRIES } from 'heroui-native-pro'
 
 const NORTH_AMERICA = PHONE_NUMBER_FIELD_COUNTRIES.filter(country =>
   ['US', 'CA', 'MX'].includes(country.code)
-)
+);
 
-;<PhoneNumberField defaultCountry="CA" countries={NORTH_AMERICA}>
+<PhoneNumberField defaultCountry="CA" countries={NORTH_AMERICA}>
   ...
 </PhoneNumberField>
 ```

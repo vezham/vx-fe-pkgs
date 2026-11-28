@@ -114,23 +114,23 @@ The `feedbackVariant` prop controls which press feedback effects are rendered:
 ```tsx
 {
   /* Scale + Highlight (default) */
-}
-;<Button feedbackVariant="scale-highlight">Highlight Effect</Button>
+};
+<Button feedbackVariant="scale-highlight">Highlight Effect</Button>
 
 {
   /* Scale + Ripple */
-}
-;<Button feedbackVariant="scale-ripple">Ripple Effect</Button>
+};
+<Button feedbackVariant="scale-ripple">Ripple Effect</Button>
 
 {
   /* Scale only */
-}
-;<Button feedbackVariant="scale">Scale Only</Button>
+};
+<Button feedbackVariant="scale">Scale Only</Button>
 
 {
   /* No feedback */
-}
-;<Button feedbackVariant="none">No Feedback</Button>
+};
+<Button feedbackVariant="none">No Feedback</Button>
 ```
 
 ### Custom Animation
@@ -140,8 +140,8 @@ The `animation` prop controls individual sub-animations. Its shape depends on th
 ```tsx
 {
   /* Customize scale and highlight (default feedbackVariant) */
-}
-;<Button
+};
+<Button
   animation={{
     scale: { value: 0.97 },
     highlight: {
@@ -154,8 +154,8 @@ The `animation` prop controls individual sub-animations. Its shape depends on th
 
 {
   /* Customize scale and ripple */
-}
-;<Button
+};
+<Button
   feedbackVariant="scale-ripple"
   animation={{
     scale: { value: 0.97 },
@@ -175,18 +175,18 @@ Disable specific sub-animations by setting them to `false`:
 ```tsx
 {
   /* Disable scale, keep highlight */
-}
-;<Button animation={{ scale: false }}>No Scale</Button>
+};
+<Button animation={{ scale: false }}>No Scale</Button>
 
 {
   /* Disable highlight, keep scale */
-}
-;<Button animation={{ highlight: false }}>No Highlight</Button>
+};
+<Button animation={{ highlight: false }}>No Highlight</Button>
 
 {
   /* Disable both */
-}
-;<Button animation={{ scale: false, highlight: false }}>No Animations</Button>
+};
+<Button animation={{ scale: false, highlight: false }}>No Animations</Button>
 ```
 
 ### Disable All Animations
@@ -203,9 +203,9 @@ Use `animation={false}` to disable all feedback, or `animation="disable-all"` fo
 Transform button to loading state with spinner animation.
 
 ```tsx
-const themeColorAccentForeground = useThemeColor('accent-foreground')
+const themeColorAccentForeground = useThemeColor('accent-foreground');
 
-;<Button
+<Button
   layout={LinearTransition.springify()}
   variant="primary"
   onPress={() => {
@@ -235,8 +235,8 @@ import { StyleSheet } from 'react-native'
 
 {
   /* Gradient with no feedback overlay */
-}
-;<Button feedbackVariant="none">
+};
+<Button feedbackVariant="none">
   <LinearGradient
     colors={['#9333ea', '#ec4899']}
     start={{ x: 0, y: 0 }}
@@ -248,8 +248,8 @@ import { StyleSheet } from 'react-native'
 
 {
   /* Gradient with custom ripple effect */
-}
-;<Button
+};
+<Button
   feedbackVariant="scale-ripple"
   animation={{
     ripple: {

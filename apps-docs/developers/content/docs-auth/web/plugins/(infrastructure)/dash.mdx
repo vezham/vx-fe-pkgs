@@ -67,7 +67,7 @@ import { Auth } from '@vezham/react/auth'
 import { Activity } from '@vezham/react/auth/plugins/dash'
 import { Organization } from '@vezham/react/auth/plugins/organization'
 
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   navigate={navigate}
   plugins={[Organization.plugin(), Activity.plugin()]}>

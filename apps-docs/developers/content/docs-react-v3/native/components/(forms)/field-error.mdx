@@ -43,9 +43,9 @@ The FieldError component displays error messages when validation fails.
 Control when the error appears using the `isInvalid` prop. When used inside a form field component (like TextField), FieldError automatically consumes the form-item-state context.
 
 ```tsx
-const [isInvalid, setIsInvalid] = useState(false)
+const [isInvalid, setIsInvalid] = useState(false);
 
-;<FieldError isInvalid={isInvalid}>
+<FieldError isInvalid={isInvalid}>
   Please enter a valid email address
 </FieldError>
 ```
@@ -57,7 +57,7 @@ FieldError automatically consumes form state from TextField via the form-item-st
 ```tsx
 import { FieldError, Label, TextField } from 'heroui-native'
 
-;<TextField isRequired isInvalid={true}>
+<TextField isRequired isInvalid={true}>
   <Label>Email</Label>
   <Input placeholder="Enter your email" />
   <FieldError>Please enter a valid email address</FieldError>
@@ -84,7 +84,7 @@ Override default entering and exiting animations using the `animation` prop.
 ```tsx
 import { SlideInDown, SlideOutUp } from 'react-native-reanimated'
 
-;<FieldError
+<FieldError
   isInvalid={true}
   animation={{
     entering: { value: SlideInDown.duration(200) },

@@ -74,7 +74,7 @@ import { Auth } from '@vezham/react/auth'
 import { Passkey } from '@vezham/react/auth/plugins/passkey'
 
 // [!code highlight]
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   navigate={navigate}
   plugins={[Passkey.plugin()]} // [!code highlight]
@@ -398,7 +398,7 @@ A "Continue with Passkey" button is automatically rendered on the `<Auth.SignIn 
 ```tsx
 import { Passkey } from '@vezham/react/auth/plugins/passkey'
 
-;<Passkey.Button />
+<Passkey.Button />
 ```
 
 **Props**
@@ -721,7 +721,7 @@ The `<Passkey.Item />` security card is automatically rendered on the security s
 ```tsx
 import { Passkey } from '@vezham/react/auth/plugins/passkey'
 
-;<Passkey />
+<Passkey />
 ```
 
 **Props**

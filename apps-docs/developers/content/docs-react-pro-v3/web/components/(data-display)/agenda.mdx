@@ -448,9 +448,9 @@ The Agenda supports three views controlled via the `ViewSelector` or programmati
 Set `allowsSwipe` to slide through the days with a horizontal swipe in Day and Week views, on a trackpad or with a finger. The days follow the swipe and snap to the nearest day when it ends, so a week can start on any day. A trackpad's momentum carries them further, and so does a flick: it goes on to the next day at least. The previous, next, and Today buttons slide to their new days too.
 
 ```tsx
-const agenda = useAgenda({ events, allowsSwipe: true })
+const agenda = useAgenda({ events, allowsSwipe: true });
 
-;<Agenda.TimeGrid>
+<Agenda.TimeGrid>
   <Agenda.CurrentTimeIndicator />
   <>
     {agenda.visibleDays.map(day => (

@@ -784,7 +784,7 @@ Import the RichTextEditor component and arrange its parts with dot notation.
 ```tsx
 import { RichTextEditor } from '@vezham/react-pro-v3/rich-text-editor'
 
-;<RichTextEditor defaultValue={documentJson} onValueChange={setDocumentJson}>
+<RichTextEditor defaultValue={documentJson} onValueChange={setDocumentJson}>
   <RichTextEditor.Shell>
     <RichTextEditor.Toolbar>
       <RichTextEditor.ToolbarGroup>
@@ -4622,9 +4622,9 @@ const slashItems = ({ query }) =>
       }
     ],
     query
-  )
+  );
 
-;<RichTextEditor extensions={customExtensions}>
+<RichTextEditor extensions={customExtensions}>
   <RichTextEditor.Shell>
     <RichTextEditor.Toolbar>
       <RichTextEditor.CommandButton

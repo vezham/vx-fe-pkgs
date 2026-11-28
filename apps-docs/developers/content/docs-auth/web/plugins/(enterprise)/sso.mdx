@@ -59,7 +59,7 @@ Place `Sso.plugin()` before another plugin that replaces the sign-in view.
 import { Auth } from '@vezham/react/auth'
 import { Sso } from '@vezham/react/auth/plugins/sso'
 
-;<Auth.Provider
+<Auth.Provider
   authClient={authClient}
   navigate={navigate}
   plugins={[Sso.plugin(), MagicLink.plugin(), EmailOtp.plugin()]}>
@@ -89,7 +89,7 @@ Sso.plugin({
 ```tsx
 import { Sso } from '@vezham/react/auth/plugins/sso'
 
-;<Sso />
+<Sso />
 ```
 
 ```tsx title="EmailFirstSignInProps"

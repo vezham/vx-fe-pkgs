@@ -119,9 +119,9 @@ Set `selectionMode="multiple"`. The trigger shows a formatted list of the select
 import type { AutocompleteOption } from 'heroui-native-pro'
 import { useState } from 'react'
 
-const [selected, setSelected] = useState<AutocompleteOption[]>([])
+const [selected, setSelected] = useState<AutocompleteOption[]>([]);
 
-;<Autocomplete
+<Autocomplete
   selectionMode="multiple"
   value={selected}
   onValueChange={setSelected}>
@@ -147,9 +147,9 @@ const [selected, setSelected] = useState<AutocompleteOption | undefined>({
   label: 'California'
 })
 const [isOpen, setIsOpen] = useState(false)
-const [search, setSearch] = useState('')
+const [search, setSearch] = useState('');
 
-;<Autocomplete
+<Autocomplete
   value={selected}
   onValueChange={setSelected}
   isOpen={isOpen}
@@ -240,9 +240,9 @@ For the dialog presentation, position the content below the top safe-area inset 
 ```tsx
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-const insets = useSafeAreaInsets()
+const insets = useSafeAreaInsets();
 
-;<Autocomplete.Content
+<Autocomplete.Content
   presentation="dialog"
   classNames={{ wrapper: 'justify-start' }}
   styles={{ wrapper: { paddingTop: insets.top + 12 } }}>

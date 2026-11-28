@@ -101,7 +101,7 @@ To make scrollable content work correctly inside `BottomSheet.Content`, follow t
 ```tsx
 import { BottomSheetScrollView } from '@gorhom/bottom-sheet'
 
-;<BottomSheet>
+<BottomSheet>
   <BottomSheet.Trigger>...</BottomSheet.Trigger>
   <BottomSheet.Portal>
     <BottomSheet.Overlay />
@@ -192,9 +192,9 @@ const BottomSheetTextInput = () => {
   const { onFocus, onBlur } = useBottomSheetAwareHandlers()
 
   return <Input placeholder="Type here..." onFocus={onFocus} onBlur={onBlur} />
-}
+};
 
-;<BottomSheet>
+<BottomSheet>
   <BottomSheet.Trigger>...</BottomSheet.Trigger>
   <BottomSheet.Portal>
     <BottomSheet.Overlay />

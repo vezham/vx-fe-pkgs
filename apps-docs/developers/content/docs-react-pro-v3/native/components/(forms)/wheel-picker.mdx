@@ -50,9 +50,9 @@ import { WheelPicker } from 'heroui-native-pro'
 Pass a list of `{ value, label }` items and bind `value` / `onValueChange`. The root renders a default indicator when no compound children are present.
 
 ```tsx
-const [year, setYear] = useState(1995)
+const [year, setYear] = useState(1995);
 
-;<WheelPicker value={year} onValueChange={setYear} items={YEAR_ITEMS} />
+<WheelPicker value={year} onValueChange={setYear} items={YEAR_ITEMS} />
 ```
 
 ### With mask
@@ -135,9 +135,9 @@ Style the selection band via `classNames` on `WheelPicker.Indicator`, or pass an
 Override the fade color when the wheel sits on a non-`background` surface. Combine with `height` (number or percentage) to control how far the fade extends.
 
 ```tsx
-const overlayColor = useThemeColor('overlay')
+const overlayColor = useThemeColor('overlay');
 
-;<WheelPicker items={TIME_ITEMS} defaultValue="09:00">
+<WheelPicker items={TIME_ITEMS} defaultValue="09:00">
   <WheelPicker.Indicator />
   <WheelPicker.Mask color={overlayColor} height="75%" />
 </WheelPicker>
@@ -172,9 +172,9 @@ Block interaction and dim the wheel with `isDisabled`.
 Use the ref to drive the selection imperatively. `scrollToValue` finds the matching row via `Object.is` equality and is a no-op when the value is not in `items`.
 
 ```tsx
-const ref = useRef<WheelPickerRootRef>(null)
+const ref = useRef<WheelPickerRootRef>(null);
 
-;<WheelPicker ref={ref} items={YEAR_ITEMS} defaultValue={1995} />
+<WheelPicker ref={ref} items={YEAR_ITEMS} defaultValue={1995} />
 
 ref.current?.scrollToValue(2000)
 ref.current?.scrollToIndex({ index: 0, animated: false })

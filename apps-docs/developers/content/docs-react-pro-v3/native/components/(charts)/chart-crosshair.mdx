@@ -61,9 +61,9 @@ Render `ChartCrosshair` inside the chart's render callback. Drive `x` from `useC
 const { state, isActive } = useChartPressState({
   x: '' as string,
   y: { revenue: 0 }
-})
+});
 
-;<LineChart
+<LineChart
   data={DATA}
   xKey="month"
   yKeys={['revenue']}
@@ -101,7 +101,7 @@ Override the dashed pattern by nesting your own Skia `DashPathEffect` as a child
 ```tsx
 import { DashPathEffect } from 'react-native-skia'
 
-;<ChartCrosshair
+<ChartCrosshair
   x={state.x.position}
   top={chartBounds.top}
   bottom={chartBounds.bottom}>
@@ -137,9 +137,9 @@ const { state, isActive } = useChartPressState({
 
 const [chartBounds, setChartBounds] = useState<ChartBounds | null>(null)
 
-const labelText = useDerivedValue(() => `${state.y.revenue.value.get()}`)
+const labelText = useDerivedValue(() => `${state.y.revenue.value.get()}`);
 
-;<ChartCrosshair.Anchor
+<ChartCrosshair.Anchor
   chartBounds={chartBounds ?? undefined}
   isActive={state.isActive}
   x={state.x.position}>

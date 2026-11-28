@@ -160,10 +160,10 @@ The `isBottomSheetAware` prop has been removed from `Input` and `InputOTP`. Prev
 import { useBottomSheetAwareHandlers } from 'heroui-native'
 
 // Before
-;<Input isBottomSheetAware placeholder="Type here..." />
+<Input isBottomSheetAware placeholder="Type here..." />
 
-const { onFocus, onBlur } = useBottomSheetAwareHandlers()
-;<Input onFocus={onFocus} onBlur={onBlur} placeholder="Type here..." />
+const { onFocus, onBlur } = useBottomSheetAwareHandlers();
+<Input onFocus={onFocus} onBlur={onBlur} placeholder="Type here..." />
 ```
 
 This applies to any `Input` or `InputOTP` rendered inside a `BottomSheet`. Components used outside of bottom sheets are unaffected.

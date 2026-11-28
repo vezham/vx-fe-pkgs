@@ -281,8 +281,8 @@ In v3, both `ListBox` and `ListBox.Item` accept a `variant` prop with values `"d
 ```tsx
 {
   /* Root-level variant — all items inherit "danger" styling */
-}
-;<ListBox variant="danger">
+};
+<ListBox variant="danger">
   <ListBox.Item id="delete" textValue="Delete">
     <Label>Delete</Label>
   </ListBox.Item>
@@ -290,8 +290,8 @@ In v3, both `ListBox` and `ListBox.Item` accept a `variant` prop with values `"d
 
 {
   /* Per-item variant */
-}
-;<ListBox>
+};
+<ListBox>
   <ListBox.Item id="edit" textValue="Edit">
     <Label>Edit</Label>
   </ListBox.Item>
@@ -355,7 +355,7 @@ Virtualization is **still supported** in v3 via React Aria's `<Virtualizer>` com
 ```tsx
 import { Virtualizer } from 'react-aria-components'
 
-;<ListBox aria-label="Large list" items={items} selectionMode="multiple">
+<ListBox aria-label="Large list" items={items} selectionMode="multiple">
   <Virtualizer>
     {item => (
       <ListBox.Item id={item.id} textValue={item.name}>

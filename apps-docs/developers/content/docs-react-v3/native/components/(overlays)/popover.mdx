@@ -108,8 +108,8 @@ Control the width of the popover content using the `width` prop.
 ```tsx
 {
   /* Fixed width in pixels */
-}
-;<Popover>
+};
+<Popover>
   <Popover.Trigger>...</Popover.Trigger>
   <Popover.Portal>
     <Popover.Overlay />
@@ -121,8 +121,8 @@ Control the width of the popover content using the `width` prop.
 
 {
   /* Match trigger width */
-}
-;<Popover>
+};
+<Popover>
   <Popover.Trigger>...</Popover.Trigger>
   <Popover.Portal>
     <Popover.Overlay />
@@ -134,8 +134,8 @@ Control the width of the popover content using the `width` prop.
 
 {
   /* Full width (100%) */
-}
-;<Popover>
+};
+<Popover>
   <Popover.Trigger>...</Popover.Trigger>
   <Popover.Portal>
     <Popover.Overlay />
@@ -147,8 +147,8 @@ Control the width of the popover content using the `width` prop.
 
 {
   /* Auto-size to content (default) */
-}
-;<Popover>
+};
+<Popover>
   <Popover.Trigger>...</Popover.Trigger>
   <Popover.Portal>
     <Popover.Overlay />
@@ -243,10 +243,10 @@ const popoverRef = useRef<PopoverTriggerRef>(null)
 popoverRef.current?.open()
 
 // Close programmatically
-popoverRef.current?.close()
+popoverRef.current?.close();
 
 // Full example
-;<Popover>
+<Popover>
   <Popover.Trigger ref={popoverRef} asChild>
     <Button>Trigger</Button>
   </Popover.Trigger>
@@ -524,9 +524,9 @@ When a `Popover` is opened inside a screen presented as a native modal (`present
 ```tsx
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-const insets = useSafeAreaInsets()
+const insets = useSafeAreaInsets();
 
-;<Popover.Content presentation="popover" offset={insets.top + 20}>
+<Popover.Content presentation="popover" offset={insets.top + 20}>
   ...
 </Popover.Content>
 ```

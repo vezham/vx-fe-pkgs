@@ -112,9 +112,9 @@ const [selected, setSelected] = useState<DatePickerOption | undefined>({
   value: '2026-06-15',
   label: 'Jun 15, 2026'
 })
-const [isOpen, setIsOpen] = useState(false)
+const [isOpen, setIsOpen] = useState(false);
 
-;<DatePicker
+<DatePicker
   value={selected}
   onValueChange={setSelected}
   isOpen={isOpen}
@@ -227,9 +227,9 @@ function formatSpanishDate(date: CalendarDate): string {
     month: 'long',
     year: 'numeric'
   }).format(date.toDate(getLocalTimeZone()))
-}
+};
 
-;<DatePicker formatDate={formatSpanishDate} locale="es-ES">
+<DatePicker formatDate={formatSpanishDate} locale="es-ES">
   <Label>Custom format</Label>
   <DatePicker.Select>
     <DatePicker.Trigger>

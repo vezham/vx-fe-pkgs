@@ -30,7 +30,7 @@ Input can be used standalone or within a TextField component.
 ```tsx
 import { Input } from 'heroui-native'
 
-;<Input placeholder="Enter your email" />
+<Input placeholder="Enter your email" />
 ```
 
 ### Within TextField
@@ -40,7 +40,7 @@ Input works seamlessly with TextField for complete form structure.
 ```tsx
 import { Input, Label, TextField } from 'heroui-native'
 
-;<TextField>
+<TextField>
   <Label>Email</Label>
   <Input placeholder="Enter your email" />
 </TextField>
@@ -53,7 +53,7 @@ Display error state when the input is invalid.
 ```tsx
 import { FieldError, Input, Label, TextField } from 'heroui-native'
 
-;<TextField isRequired isInvalid={true}>
+<TextField isRequired isInvalid={true}>
   <Label>Email</Label>
   <Input placeholder="Enter your email" />
   <FieldError>Please enter a valid email</FieldError>
@@ -67,7 +67,7 @@ Override the context's invalid state for the input.
 ```tsx
 import { FieldError, Input, Label, TextField } from 'heroui-native'
 
-;<TextField isInvalid={true}>
+<TextField isInvalid={true}>
   <Label isInvalid={false}>Email</Label>
   <Input placeholder="Enter your email" isInvalid={false} />
   <FieldError>Email format is incorrect</FieldError>
@@ -81,7 +81,7 @@ Disable the input to prevent interaction.
 ```tsx
 import { Input, Label, TextField } from 'heroui-native'
 
-;<TextField isDisabled>
+<TextField isDisabled>
   <Label>Disabled Field</Label>
   <Input placeholder="Cannot edit" value="Read only value" />
 </TextField>
@@ -112,7 +112,7 @@ Customize the input appearance using className.
 ```tsx
 import { Input, Label, TextField } from 'heroui-native'
 
-;<TextField>
+<TextField>
   <Label>Custom Styled</Label>
   <Input
     placeholder="Custom colors"

@@ -54,9 +54,9 @@ Bind `value` / `onValueChange` to a `Time`. With no children the picker renders 
 ```tsx
 import { Time } from '@internationalized/date'
 
-const [time, setTime] = useState(new Time(9, 30))
+const [time, setTime] = useState(new Time(9, 30));
 
-;<WheelTimePicker value={time} onValueChange={setTime} />
+<WheelTimePicker value={time} onValueChange={setTime} />
 ```
 
 ### Uncontrolled
@@ -66,7 +66,7 @@ Pass `defaultValue` to seed the initial selection without managing external stat
 ```tsx
 import { Time } from '@internationalized/date'
 
-;<WheelTimePicker
+<WheelTimePicker
   defaultValue={new Time(9, 30)}
   onValueChange={next => console.log(next)}
 />

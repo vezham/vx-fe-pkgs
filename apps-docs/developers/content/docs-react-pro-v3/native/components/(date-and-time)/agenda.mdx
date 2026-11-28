@@ -36,9 +36,9 @@ State is built by the `useAgenda(options)` hook and spread into the root:
 const agenda = useAgenda({
   events,
   defaultView: 'week'
-})
+});
 
-;<Agenda {...agenda}>
+<Agenda {...agenda}>
   <Agenda.Header>
     <Agenda.Calendar>
       <Agenda.CalendarHeader>
@@ -131,9 +131,9 @@ const agenda = useAgenda({
   events,
   onEventMove: applyChange,
   onEventResize: applyChange
-})
+});
 
-;<Agenda {...agenda} />
+<Agenda {...agenda} />
 ```
 
 The hook return is also your window into the agenda from outside the component tree: read `agenda.heading`, `agenda.selectedEventId`, or `agenda.visibleDays`, and drive it with `agenda.setView`, `agenda.setDate`, or `agenda.goToToday` from any surrounding UI.

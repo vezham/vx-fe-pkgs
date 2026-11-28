@@ -750,7 +750,7 @@ import {
   parseColor
 } from '@heroui/react'
 
-;<ColorField isRequired isInvalid={hasError} value={color} onChange={setColor}>
+<ColorField isRequired isInvalid={hasError} value={color} onChange={setColor}>
   <Label>Brand Color</Label>
   <ColorField.Group>
     <ColorField.Prefix>
@@ -780,7 +780,7 @@ const hex = color.toString('hex') // "#3b82f6"
 const rgb = color.toString('rgb') // "rgb(59, 130, 246)"
 
 // Use in ColorField
-;<ColorField value={color} onChange={setColor}>
+<ColorField value={color} onChange={setColor}>
   {/* ... */}
 </ColorField>
 ```

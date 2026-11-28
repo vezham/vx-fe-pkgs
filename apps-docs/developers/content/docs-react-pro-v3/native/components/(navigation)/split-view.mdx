@@ -93,9 +93,9 @@ By default (`skipInitialAnimation` is `true`) the divider appears already positi
 Control the active snap index externally with `snapIndex` and `onSnapIndexChange`.
 
 ```tsx
-const [snapIndex, setSnapIndex] = useState(1)
+const [snapIndex, setSnapIndex] = useState(1);
 
-;<SplitView snapIndex={snapIndex} onSnapIndexChange={setSnapIndex}>
+<SplitView snapIndex={snapIndex} onSnapIndexChange={setSnapIndex}>
   <SplitView.TopSection>...</SplitView.TopSection>
   <SplitView.DragArea>
     <SplitView.DragHandle />

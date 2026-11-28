@@ -177,7 +177,7 @@ Use `Accordion.Trigger` with `asChild` prop and wrap content with `PressableFeed
 import { Accordion, PressableFeedback } from 'heroui-native'
 import { View } from 'react-native'
 
-;<Accordion>
+<Accordion>
   <Accordion.Item value="1">
     <Accordion.Trigger asChild>
       <PressableFeedback animation={{ scale: false }}>
@@ -436,7 +436,7 @@ When using the Accordion component alongside other components in the same view, 
 import { Accordion, AccordionLayoutTransition } from 'heroui-native'
 import Animated from 'react-native-reanimated'
 
-;<Animated.ScrollView layout={AccordionLayoutTransition}>
+<Animated.ScrollView layout={AccordionLayoutTransition}>
   <Animated.View layout={AccordionLayoutTransition}>
     {/* Other content */}
   </Animated.View>

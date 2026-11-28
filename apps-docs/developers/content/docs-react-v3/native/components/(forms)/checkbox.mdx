@@ -73,8 +73,8 @@ Customize or disable animations for both the root checkbox and indicator.
 ```tsx
 {
   /* Disable all animations (root and indicator) */
-}
-;<Checkbox
+};
+<Checkbox
   animation="disable-all"
   isSelected={isSelected}
   onSelectedChange={setIsSelected}>
@@ -83,8 +83,8 @@ Customize or disable animations for both the root checkbox and indicator.
 
 {
   /* Disable only root animation */
-}
-;<Checkbox
+};
+<Checkbox
   animation="disabled"
   isSelected={isSelected}
   onSelectedChange={setIsSelected}>
@@ -93,15 +93,15 @@ Customize or disable animations for both the root checkbox and indicator.
 
 {
   /* Disable only indicator animation */
-}
-;<Checkbox isSelected={isSelected} onSelectedChange={setIsSelected}>
+};
+<Checkbox isSelected={isSelected} onSelectedChange={setIsSelected}>
   <Checkbox.Indicator animation="disabled" />
 </Checkbox>
 
 {
   /* Custom animation configuration */
-}
-;<Checkbox
+};
+<Checkbox
   animation={{ scale: { value: [1, 0.9], timingConfig: { duration: 200 } } }}
   isSelected={isSelected}
   onSelectedChange={setIsSelected}>

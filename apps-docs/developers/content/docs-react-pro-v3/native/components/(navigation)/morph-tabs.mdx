@@ -115,9 +115,9 @@ Anything that is not a trigger keeps its natural size; the triggers share the re
 Control the selected page with `value` and `onValueChange`. Swipes and trigger presses request changes through `onValueChange`; setting `value` from outside slides the pager to that page.
 
 ```tsx
-const [tab, setTab] = useState('home')
+const [tab, setTab] = useState('home');
 
-;<MorphTabs value={tab} onValueChange={setTab}>
+<MorphTabs value={tab} onValueChange={setTab}>
   ...
 </MorphTabs>
 ```

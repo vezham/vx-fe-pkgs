@@ -55,7 +55,7 @@ import Link from 'next/link';
 import Link from 'next/link'
 
 // Apply button styles directly using BEM classes
-;<Link className="button button--primary" href="/about">
+<Link className="button button--primary" href="/about">
   About
 </Link>
 ```
@@ -94,7 +94,7 @@ The simplest way to style links or other elements is to apply HeroUI's [BEM](htt
 ```tsx
 import Link from 'next/link'
 
-;<Link className="button button--tertiary" href="/">
+<Link className="button button--tertiary" href="/">
   Return Home
 </Link>
 ```
@@ -129,7 +129,7 @@ import NextLink from 'next/link'
 
 const slots = linkVariants()
 
-;<NextLink className={slots.base()} href="/about">
+<NextLink className={slots.base()} href="/about">
   About Page
   <Link.Icon className={slots.icon()} />
 </NextLink>
@@ -141,7 +141,7 @@ const slots = linkVariants()
 import { buttonVariants } from '@heroui/styles'
 import Link from 'next/link'
 
-;<Link
+<Link
   className={buttonVariants({ variant: 'primary', size: 'md' })}
   href="/dashboard">
   Dashboard
@@ -159,7 +159,7 @@ HeroUI components are built as compound components—they export multiple parts 
 ```tsx
 import { Alert } from '@heroui/react'
 
-;<Alert>
+<Alert>
   <Alert.Icon />
   <Alert.Content>
     <Alert.Title>Success</Alert.Title>
@@ -174,7 +174,7 @@ import { Alert } from '@heroui/react'
 ```tsx
 import { Alert } from '@heroui/react'
 
-;<Alert.Root>
+<Alert.Root>
   <Alert.Icon />
   <Alert.Content>
     <Alert.Title>Success</Alert.Title>
@@ -196,7 +196,7 @@ import {
   AlertTitle
 } from '@heroui/react'
 
-;<AlertRoot>
+<AlertRoot>
   <AlertIcon />
   <AlertContent>
     <AlertTitle>Success</AlertTitle>
@@ -211,7 +211,7 @@ import {
 ```tsx
 import { Alert, AlertDescription, AlertTitle } from '@heroui/react'
 
-;<Alert>
+<Alert>
   <Alert.Icon />
   <Alert.Content>
     <AlertTitle>Success</AlertTitle>
@@ -250,7 +250,7 @@ import { buttonVariants, linkVariants } from '@heroui/styles'
 // Link styled with button variants
 const buttonStyles = buttonVariants({ variant: 'tertiary', size: 'md' })
 
-;<Link className={buttonStyles} href="https://heroui.com">
+<Link className={buttonStyles} href="https://heroui.com">
   HeroUI
 </Link>
 ```
@@ -374,7 +374,7 @@ For example, you can render a [Motion](https://motion.dev/) button and use the s
 import { Button } from '@heroui/react'
 import { motion } from 'motion/react'
 
-;<Button
+<Button
   render={(domProps, { isPressed }) => (
     <motion.button {...domProps} animate={{ scale: isPressed ? 0.9 : 1 }} />
   )}>
@@ -388,7 +388,7 @@ The `render` prop is also useful for rendering link components from client-side 
 import { Link } from '@heroui/react'
 import NextLink from 'next/link'
 
-;<Link
+<Link
   render={({ ref, ...domProps }) => (
     <NextLink
       {...domProps}
@@ -416,7 +416,7 @@ Use variant functions for type-safe styling:
 import { buttonVariants } from '@heroui/styles'
 import Link from 'next/link'
 
-;<Link className={buttonVariants({ variant: 'primary' })} href="/dashboard">
+<Link className={buttonVariants({ variant: 'primary' })} href="/dashboard">
   Dashboard
 </Link>
 ```
@@ -426,7 +426,7 @@ Or apply BEM classes directly (simplest):
 ```tsx
 import Link from 'next/link'
 
-;<Link className="button button--primary" href="/dashboard">
+<Link className="button button--primary" href="/dashboard">
   Dashboard
 </Link>
 ```
@@ -439,7 +439,7 @@ Use variant functions:
 import { buttonVariants } from '@heroui/styles'
 import { Link } from 'react-router-dom'
 
-;<Link className={buttonVariants({ variant: 'primary' })} to="/dashboard">
+<Link className={buttonVariants({ variant: 'primary' })} to="/dashboard">
   Dashboard
 </Link>
 ```
@@ -449,7 +449,7 @@ Or apply BEM classes directly (simplest):
 ```tsx
 import { Link } from 'react-router-dom'
 
-;<Link className="button button--primary" to="/dashboard">
+<Link className="button button--primary" to="/dashboard">
   Dashboard
 </Link>
 ```

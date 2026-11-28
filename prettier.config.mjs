@@ -1,4 +1,10 @@
 export default {
+  overrides: [
+    {
+      files: 'apps-docs/developers/content/**/*.mdx',
+      options: { embeddedLanguageFormatting: 'off' }
+    }
+  ],
   singleAttributePerLine: false,
   tabWidth: 2,
   printWidth: 80,

@@ -41,7 +41,7 @@ Accessibility follows mobile development best practices with proper touch access
 ```tsx
 import { Tabs } from 'heroui-native'
 
-;<Tabs value="profile" onValueChange={setActiveTab}>
+<Tabs value="profile" onValueChange={setActiveTab}>
   <Tabs.List>
     <Tabs.Indicator />
     <Tabs.Trigger value="profile">
@@ -64,7 +64,7 @@ Compound components let you rearrange, customize, or omit parts as needed. Use d
 // Compose parts to build exactly what you need
 import { Accordion } from 'heroui-native'
 
-;<Accordion>
+<Accordion>
   <Accordion.Item value="1">
     <Accordion.Trigger>
       Question Text
@@ -132,7 +132,7 @@ Full TypeScript support with IntelliSense, auto-completion, and compile-time err
 import type { ButtonRootProps } from 'heroui-native'
 
 // Type-safe props and event handlers
-;<Button
+<Button
   variant="primary" // Autocomplete: primary | secondary | tertiary | ghost | danger | danger-soft
   size="md" // Type checked: sm | md | lg
   onPress={() => {

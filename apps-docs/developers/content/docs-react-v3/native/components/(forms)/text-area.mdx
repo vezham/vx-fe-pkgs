@@ -30,7 +30,7 @@ TextArea can be used standalone or within a TextField component.
 ```tsx
 import { TextArea } from 'heroui-native'
 
-;<TextArea placeholder="Enter your message" />
+<TextArea placeholder="Enter your message" />
 ```
 
 ### Within TextField
@@ -40,7 +40,7 @@ TextArea works seamlessly with TextField for complete form structure.
 ```tsx
 import { Description, Label, TextArea, TextField } from 'heroui-native'
 
-;<TextField>
+<TextField>
   <Label>Message</Label>
   <TextArea placeholder="Enter your message here..." />
   <Description>Please provide as much detail as possible.</Description>
@@ -54,7 +54,7 @@ Display error state when the text area is invalid.
 ```tsx
 import { FieldError, Label, TextArea, TextField } from 'heroui-native'
 
-;<TextField isRequired isInvalid={true}>
+<TextField isRequired isInvalid={true}>
   <Label>Message</Label>
   <TextArea placeholder="Enter your message" />
   <FieldError>Please enter a valid message</FieldError>
@@ -68,7 +68,7 @@ Disable the text area to prevent interaction.
 ```tsx
 import { Label, TextArea, TextField } from 'heroui-native'
 
-;<TextField isDisabled>
+<TextField isDisabled>
   <Label>Disabled Field</Label>
   <TextArea placeholder="Cannot edit" value="Read only value" />
 </TextField>
@@ -99,7 +99,7 @@ Customize the text area appearance using className.
 ```tsx
 import { Label, TextArea, TextField } from 'heroui-native'
 
-;<TextField>
+<TextField>
   <Label>Custom Styled</Label>
   <TextArea
     placeholder="Custom colors"

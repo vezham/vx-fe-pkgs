@@ -651,7 +651,7 @@ export function Basic() {
 ```tsx
 import { Description, Label, Switch } from '@heroui/react'
 
-;<Switch>
+<Switch>
   <Switch.Control>
     <Switch.Thumb />
   </Switch.Control>
@@ -745,8 +745,8 @@ The `hideSeparator` prop has been removed from the Tabs component. Separators ar
 ```tsx
 {
   /* Separators shown by default, hidden via prop */
-}
-;<Tabs hideSeparator>
+};
+<Tabs hideSeparator>
   <Tabs.List>
     <Tabs.Tab id="tab1">
       Tab 1<Tabs.Indicator />
@@ -763,8 +763,8 @@ The `hideSeparator` prop has been removed from the Tabs component. Separators ar
 ```tsx
 {
   /* No separators by default — explicitly add them where needed */
-}
-;<Tabs>
+};
+<Tabs>
   <Tabs.List>
     <Tabs.Tab id="tab1">
       <Tabs.Indicator />
@@ -795,7 +795,7 @@ The `hideSeparator` prop has been removed from the Tabs component. Separators ar
 ```tsx
 import { DateField, DateInputGroup, Description, Label } from '@heroui/react'
 
-;<DateField>
+<DateField>
   <Label>Date</Label>
   <DateInputGroup>
     <DateInputGroup.Prefix>...</DateInputGroup.Prefix>
@@ -813,7 +813,7 @@ import { DateField, DateInputGroup, Description, Label } from '@heroui/react'
 ```tsx
 import { DateField, Description, Label } from '@heroui/react'
 
-;<DateField>
+<DateField>
   <Label>Date</Label>
   <DateField.Group>
     <DateField.Prefix>...</DateField.Prefix>
@@ -852,7 +852,7 @@ Same pattern as DateField:
 ```tsx
 import { ColorField, ColorInputGroup, ColorSwatch, Label } from '@heroui/react'
 
-;<ColorField>
+<ColorField>
   <Label>Color</Label>
   <ColorInputGroup>
     <ColorInputGroup.Prefix>
@@ -868,7 +868,7 @@ import { ColorField, ColorInputGroup, ColorSwatch, Label } from '@heroui/react'
 ```tsx
 import { ColorField, ColorSwatch, Label } from '@heroui/react'
 
-;<ColorField>
+<ColorField>
   <Label>Color</Label>
   <ColorField.Group>
     <ColorField.Prefix>
