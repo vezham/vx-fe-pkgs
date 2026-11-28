@@ -41,9 +41,14 @@
     // vx-bot/NOTE: Shared styles are consumed by future generated apps.
     "packages/vx/styles/**"
   ],
+  "ignoreExports": [
+    // vx-bot/NOTE: Imported standalone demos intentionally share component names.
+    {
+      "file": "apps-docs/developers/src/demos/**/*.tsx",
+      "exports": ["Default"]
+    }
+  ],
   "ignoreFindings": [
-    // vx-bot/NOTE: Retained as a reference until separate versioned docs are available.
-    "apps-docs/developers/src/components/docs/version-selector.tsx",
     // vx-bot/NOTE: Preserve demo dependency tracking while hiding intentional upstream export duplication.
     "apps-docs/developers/src/demos/heroui/**",
     "apps-docs/developers/src/demos/heroui-pro/**"
@@ -83,7 +88,9 @@
     "packages/tamizhi/ui/e2e/{browser.config.ts,provider-fixture.mjs}",
     // vx-bot/NOTE: Nx launches this verifier, and Vitest loads these setup paths dynamically.
     "packages/tamizhi/client/tools/verify-companion.mjs",
-    "packages/core/{hooks,react}/test-setup.ts"
+    "packages/core/{hooks,react}/test-setup.ts",
+    // vx-bot/NOTE: Compile-only fixture checked by the core package's TypeScript configuration.
+    "packages/auth-ui/core/tests/types/organization-client.ts"
   ],
   "framework": [
     {

@@ -308,7 +308,6 @@
     "@vezham/styles-v3": "npm:@heroui/styles@3.2.7",
     "@vezham/tamizhi-ui": "workspace:*",
     "bowser": "^2.15.0",
-    "libphonenumber-js": "^1.13.16",
     "react-aria-components": "catalog:"
   },
   "devDependencies": {

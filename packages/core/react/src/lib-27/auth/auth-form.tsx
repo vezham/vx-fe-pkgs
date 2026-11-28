@@ -101,10 +101,7 @@ export const clearAuthFormServerError = (form: AnyFormApi) => {
   form.setErrorMap({ onServer: { fields: {} } })
 }
 
-export const clearAuthFormFieldServerError = (
-  form: AnyFormApi,
-  fieldName: string
-) => {
+const clearAuthFormFieldServerError = (form: AnyFormApi, fieldName: string) => {
   form.setErrorMap({ onServer: undefined })
   if (!fieldName) return
 
@@ -298,11 +295,7 @@ const AuthFormAdditionalField = (props: AuthFormAdditionalFieldProps) => {
   )
 }
 
-export const {
-  useAppForm: useAuthForm,
-  withFieldGroup: withAuthFieldGroup,
-  withForm: withAuthForm
-} = createFormHook({
+export const { useAppForm: useAuthForm } = createFormHook({
   fieldComponents: {
     AuthFormAdditionalField,
     AuthFormFieldError,

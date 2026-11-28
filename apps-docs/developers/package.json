@@ -9,6 +9,7 @@
     "@react-stately/data": "3.16.1",
     "@tanstack/react-table": "9.3.1",
     "@vezham/auth": "catalog:",
+    "@vezham/auth-ui-react": "workspace:^",
     "@vezham/hooks": "catalog:",
     "clsx": "2.1.1",
     "embla-carousel-autoplay": "8.6.0",

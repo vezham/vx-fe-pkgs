@@ -13,10 +13,10 @@ import { PageMetadata } from './page-metadata'
 export { Callout, Tab, Tabs }
 export { InstallTabs } from '@vezham/react/components/install-tabs'
 export { ComponentPreview } from '@components/docs/component-preview'
+export { DocsVideoPlayer as VideoPlayer } from './docs-video-player'
 
 export {
   DocsImage,
-  VideoPlayer,
   NativeVideoPlayerView,
   NativeImageHeroView,
   NativeTryOnDevice

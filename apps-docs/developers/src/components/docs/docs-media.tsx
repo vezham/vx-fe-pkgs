@@ -6,8 +6,6 @@ import { Link } from '@vezham/react-v3'
 
 import { DocsVideoPlayer, type DocsVideoPlayerProps } from './docs-video-player'
 
-export { DocsVideoPlayer as VideoPlayer } from './docs-video-player'
-
 type Props = ComponentProps<'img'> & {
   darkSrc?: string
   href?: string

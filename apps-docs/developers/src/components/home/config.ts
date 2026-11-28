@@ -15,7 +15,7 @@ export type HomeSection = {
   visual?: 'ui' | 'handbook'
 }
 
-export type HomeFeatureSection = HomeSection & {
+type HomeFeatureSection = HomeSection & {
   visual: 'ui' | 'handbook'
 }
 
