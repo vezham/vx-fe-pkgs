@@ -1,19 +1,20 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Key} from "@vezham/react-v3";
 
-import { CellSelect } from '@vezham/react-pro-v3'
-import type { Key } from '@vezham/react-v3'
-import { ListBox } from '@vezham/react-v3'
+import {ListBox} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {CellSelect} from "@vezham/react-pro-v3";
 
 export function Variants() {
-  const variants = ['default', 'secondary'] as const
+  const variants = ["default", "secondary"] as const;
 
   return (
     <div className="flex w-[252px] flex-col gap-3">
-      {variants.map(variant => {
-        const [theme, setTheme] = useState<Key | null>('default')
+      {variants.map((variant) => {
+        const [theme, setTheme] = useState<Key | null>("default");
 
         return (
           <div key={variant} className="flex flex-col gap-1">
@@ -22,7 +23,8 @@ export function Variants() {
               aria-label="Theme"
               value={theme}
               variant={variant}
-              onChange={v => setTheme(v as Key | null)}>
+              onChange={(v) => setTheme(v as Key | null)}
+            >
               <CellSelect.Trigger>
                 <CellSelect.Label>Theme</CellSelect.Label>
                 <CellSelect.Value />
@@ -46,8 +48,8 @@ export function Variants() {
               </CellSelect.Popover>
             </CellSelect>
           </div>
-        )
+        );
       })}
     </div>
-  )
+  );
 }

@@ -1,17 +1,15 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Gear, Plus, ShoppingCart, TrashBin } from '@gravity-ui/icons'
+import {Gear, Plus, ShoppingCart, TrashBin} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
 
-import { PressableFeedback } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
+import {PressableFeedback} from "@vezham/react-pro-v3";
 
 export function WithProgressFeedback() {
   return (
     <div className="flex flex-col gap-6">
-      <p className="text-muted text-xs">
-        Click once — the overlay sweeps in automatically.
-      </p>
+      <p className="text-muted text-xs">Click once — the overlay sweeps in automatically.</p>
       <div className="flex flex-wrap gap-3">
         <Button variant="secondary">
           <PressableFeedback.ProgressFeedback className="bg-accent text-accent-foreground">
@@ -42,7 +40,8 @@ export function WithProgressFeedback() {
         <Button isIconOnly variant="danger-soft">
           <PressableFeedback.ProgressFeedback
             className="bg-danger text-danger-foreground"
-            sweep="up">
+            sweep="up"
+          >
             <TrashBin />
           </PressableFeedback.ProgressFeedback>
           <TrashBin />
@@ -55,5 +54,5 @@ export function WithProgressFeedback() {
         </Button>
       </div>
     </div>
-  )
+  );
 }

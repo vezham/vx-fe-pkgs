@@ -1,29 +1,18 @@
 ---
-title: 'Segment'
-description: 'A React Native segmented control for switching between a small set of mutually exclusive mobile options.'
+title: "Segment"
+description: "A React Native segmented control for switching between a small set of mutually exclusive mobile options."
 sourceUrl: https://heroui.pro/docs/native/components/segment
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/segment-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/segment-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/segment"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="Segment preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/segment-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/segment-docs-dark.mp4" href="https://heroui.pro/docs/native/components/segment" linkLabel="Preview on HeroUI Pro" aria-label="Segment preview" />
 
 ## Import
 
 ```tsx
-import { Segment } from 'heroui-native-pro'
+import { Segment } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -40,15 +29,16 @@ import { Segment } from 'heroui-native-pro'
     </Segment.ScrollView>
   </Segment.Group>
 </Segment>
+
 ```
 
-- **Segment**: Root container. Manages controlled / uncontrolled selection through `value`, `defaultValue`, and `onValueChange`, cascades `size` and `isDisabled` through context, and forwards animation settings to the underlying `Tabs`.
-- **Segment.Group**: Row container for items, indicator, and separators. Wraps `Tabs.List` and applies size-aware padding and rounding.
-- **Segment.ScrollView**: Optional horizontally scrollable wrapper for items, used when the row exceeds the available width. Wraps `Tabs.ScrollView`.
-- **Segment.Indicator**: Animated pill that slides between selected items. Width, height, position, and opacity are driven by `react-native-reanimated`.
-- **Segment.Item**: Selectable trigger for a single segment. Wraps `Tabs.Trigger`; merges its own `isDisabled` with the root `isDisabled` flag.
-- **Segment.Label**: Text label rendered inside an item. Wraps `Tabs.Label`.
-- **Segment.Separator**: Vertical divider between items. Visibility is driven by `betweenValues` relative to the current selection.
+* **Segment**: Root container. Manages controlled / uncontrolled selection through `value`, `defaultValue`, and `onValueChange`, cascades `size` and `isDisabled` through context, and forwards animation settings to the underlying `Tabs`.
+* **Segment.Group**: Row container for items, indicator, and separators. Wraps `Tabs.List` and applies size-aware padding and rounding.
+* **Segment.ScrollView**: Optional horizontally scrollable wrapper for items, used when the row exceeds the available width. Wraps `Tabs.ScrollView`.
+* **Segment.Indicator**: Animated pill that slides between selected items. Width, height, position, and opacity are driven by `react-native-reanimated`.
+* **Segment.Item**: Selectable trigger for a single segment. Wraps `Tabs.Trigger`; merges its own `isDisabled` with the root `isDisabled` flag.
+* **Segment.Label**: Text label rendered inside an item. Wraps `Tabs.Label`.
+* **Segment.Separator**: Vertical divider between items. Visibility is driven by `betweenValues` relative to the current selection.
 
 ## Usage
 
@@ -68,6 +58,7 @@ Wrap items inside `Segment.Group` with an `Indicator` and per-item `Label`s. Eac
     </Segment.Item>
   </Segment.Group>
 </Segment>
+
 ```
 
 ### With separators
@@ -87,6 +78,7 @@ Insert `Segment.Separator`s between items and pass `betweenValues` so the divide
     </Segment.Item>
   </Segment.Group>
 </Segment>
+
 ```
 
 ### Sizes
@@ -117,7 +109,8 @@ const [selected, setSelected] = useState('dashboard');
       <Segment.Label>Analytics</Segment.Label>
     </Segment.Item>
   </Segment.Group>
-</Segment>
+</Segment>;
+
 ```
 
 ### Scrollable
@@ -144,6 +137,7 @@ Wrap items in `Segment.ScrollView` to enable horizontal scrolling when the row o
     </Segment.ScrollView>
   </Segment.Group>
 </Segment>
+
 ```
 
 ### With icons
@@ -167,6 +161,7 @@ Items accept arbitrary children, including icon-only or icon-with-label composit
     </Segment.Item>
   </Segment.Group>
 </Segment>
+
 ```
 
 ### Disabled
@@ -185,6 +180,7 @@ Set `isDisabled` on the root to dim and block presses on every item.
     </Segment.Item>
   </Segment.Group>
 </Segment>
+
 ```
 
 ### Disabled item
@@ -203,21 +199,22 @@ Disable an individual item with its own `isDisabled` while keeping the rest inte
     </Segment.Item>
   </Segment.Group>
 </Segment>
+
 ```
 
 ## Example
 
 ```tsx
-import Feather from '@expo/vector-icons/Feather'
-import { Segment } from 'heroui-native-pro'
-import { useState } from 'react'
-import { View } from 'react-native'
-import { withUniwind } from 'uniwind'
+import Feather from '@expo/vector-icons/Feather';
+import { Segment } from 'heroui-native-pro';
+import { useState } from 'react';
+import { View } from 'react-native';
+import { withUniwind } from 'uniwind';
 
-const StyledFeather = withUniwind(Feather)
+const StyledFeather = withUniwind(Feather);
 
 export default function ThemeSwitcher() {
-  const [theme, setTheme] = useState('system')
+  const [theme, setTheme] = useState('system');
 
   return (
     <View className="flex-1 items-center justify-center px-5">
@@ -238,8 +235,9 @@ export default function ThemeSwitcher() {
         </Segment.Group>
       </Segment>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -295,9 +293,10 @@ Same API as [`Tabs.Separator`](https://heroui.com/docs/native/components/tabs#ta
 Hook to access the segment root context. Must be used within a `Segment` component.
 
 ```tsx
-import { useSegment } from 'heroui-native-pro'
+import { useSegment } from 'heroui-native-pro';
 
-const { value, onValueChange, size, isDisabled } = useSegment()
+const { value, onValueChange, size, isDisabled } = useSegment();
+
 ```
 
 #### Returns: SegmentContextValue

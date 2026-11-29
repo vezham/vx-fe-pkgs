@@ -1,12 +1,12 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import {useState} from "react";
 
-import { NumberStepper } from '@vezham/react-pro-v3/number-stepper'
+import {NumberStepper} from "@vezham/react-pro-v3/number-stepper";
 
 export function Controlled() {
-  const [value, setValue] = useState(5)
+  const [value, setValue] = useState(5);
 
   return (
     <div className="flex flex-col items-center gap-4">
@@ -15,7 +15,8 @@ export function Controlled() {
         maxValue={20}
         minValue={0}
         value={value}
-        onChange={setValue}>
+        onChange={setValue}
+      >
         <NumberStepper.Group>
           <NumberStepper.DecrementButton />
           <NumberStepper.Value />
@@ -24,5 +25,5 @@ export function Controlled() {
       </NumberStepper>
       <span className="text-muted text-sm">Value: {value}</span>
     </div>
-  )
+  );
 }

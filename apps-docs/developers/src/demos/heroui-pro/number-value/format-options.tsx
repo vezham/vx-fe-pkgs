@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { NumberValue } from '@vezham/react-pro-v3'
+import {NumberValue} from "@vezham/react-pro-v3";
 
 export function FormatOptions() {
   return (
@@ -12,10 +12,10 @@ export function FormatOptions() {
           className="text-foreground text-2xl font-semibold"
           value={1234567}
           formatOptions={{
-            currency: 'USD',
+            currency: "USD",
             maximumFractionDigits: 1,
-            notation: 'compact',
-            style: 'currency'
+            notation: "compact",
+            style: "currency",
           }}
         />
       </div>
@@ -25,12 +25,12 @@ export function FormatOptions() {
           className="text-foreground text-2xl font-semibold"
           value={-1234.56}
           formatOptions={{
-            currency: 'USD',
-            currencySign: 'accounting',
-            style: 'currency'
+            currency: "USD",
+            currencySign: "accounting",
+            style: "currency",
           }}
         />
       </div>
     </div>
-  )
+  );
 }

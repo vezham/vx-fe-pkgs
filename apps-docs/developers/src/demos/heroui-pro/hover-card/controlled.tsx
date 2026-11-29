@@ -1,32 +1,29 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import {Avatar, Button, Link} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { HoverCard } from '@vezham/react-pro-v3'
-import { Avatar, Button, Link } from '@vezham/react-v3'
+import {HoverCard} from "@vezham/react-pro-v3";
 
 export function Controlled() {
-  const [isOpen, setOpen] = useState(false)
+  const [isOpen, setOpen] = useState(false);
 
   return (
     <div className="px-10 py-24">
       <div className="mb-4 flex items-center gap-2">
-        <Button size="sm" variant="outline" onPress={() => setOpen(v => !v)}>
-          {isOpen ? 'Close' : 'Open'} HoverCard
+        <Button size="sm" variant="outline" onPress={() => setOpen((v) => !v)}>
+          {isOpen ? "Close" : "Open"} HoverCard
         </Button>
         <span className="text-[13px] opacity-60">
-          State: <strong>{isOpen ? 'open' : 'closed'}</strong>
+          State: <strong>{isOpen ? "open" : "closed"}</strong>
         </span>
       </div>
       <p className="text-sm leading-8">
-        This card is controlled:{' '}
+        This card is controlled:{" "}
         <HoverCard open={isOpen} onOpenChange={setOpen}>
           <HoverCard.Trigger>
-            <Link
-              className="underline"
-              href="https://x.com/hero_ui"
-              target="_blank">
+            <Link className="underline" href="https://x.com/hero_ui" target="_blank">
               @hero_ui
             </Link>
           </HoverCard.Trigger>
@@ -42,13 +39,13 @@ export function Controlled() {
               </Avatar>
               <div className="flex flex-col items-start justify-center">
                 <span className="text-sm leading-4 font-semibold">HeroUI</span>
-                <span className="text-muted text-sm tracking-tight">
-                  @hero_ui
-                </span>
+                <span className="text-muted text-sm tracking-tight">@hero_ui</span>
               </div>
             </div>
             <p className="mt-3 pl-px text-sm font-medium">
               Building the future of UI for web & mobile.&nbsp;
+
+
               <span aria-label="confetti" role="img">
                 🚀
               </span>
@@ -68,5 +65,5 @@ export function Controlled() {
         </HoverCard>
       </p>
     </div>
-  )
+  );
 }

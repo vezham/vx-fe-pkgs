@@ -1,82 +1,80 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
 import {
   CirclePlus,
   CodeCommits,
   CodePullRequest,
   CodePullRequestCheck,
-  Eye
-} from '@gravity-ui/icons'
+  Eye,
+} from "@gravity-ui/icons";
+import {Card, Chip, Link} from "@vezham/react-v3";
 
-import { Timeline } from '@vezham/react-pro-v3'
-import { Card, Chip, Link } from '@vezham/react-v3'
+import {Timeline} from "@vezham/react-pro-v3";
 
 const repositoryActivity = [
   {
-    actor: 'Rina Sol',
+    actor: "Rina Sol",
     icon: CodeCommits,
     repositories: [
-      { commits: '126 commits', name: 'lumenforge/interface' },
-      { commits: '32 commits', name: 'mistral-bench/checkout' },
-      { commits: '18 commits', name: 'pixelwell/cli' },
-      { commits: '7 commits', name: 'signalnest/webhooks' }
+      {commits: "126 commits", name: "lumenforge/interface"},
+      {commits: "32 commits", name: "mistral-bench/checkout"},
+      {commits: "18 commits", name: "pixelwell/cli"},
+      {commits: "7 commits", name: "signalnest/webhooks"},
     ],
-    status: 'success',
-    title: 'Committed across 4 product workspaces'
+    status: "success",
+    title: "Committed across 4 product workspaces",
   },
   {
-    actor: 'Theo Park',
-    date: 'May 19',
+    actor: "Theo Park",
+    date: "May 19",
     icon: CodePullRequest,
     pullRequest: {
-      comments: '8 comments',
+      comments: "8 comments",
       description:
-        'Reworked focus rings, empty states, and column resize handles for audit tables.',
-      title: 'Tighten keyboard states in reporting grids'
+        "Reworked focus rings, empty states, and column resize handles for audit tables.",
+      title: "Tighten keyboard states in reporting grids",
     },
-    status: 'current',
-    title: 'Merged a pull request in lumenforge/interface'
+    status: "current",
+    title: "Merged a pull request in lumenforge/interface",
   },
   {
-    actor: 'Iris Moon',
+    actor: "Iris Moon",
     icon: CirclePlus,
     repositories: [
-      { commits: '16 triaged', name: 'lumenforge/interface' },
-      { commits: '9 resolved', name: 'pixelwell/cli' },
-      { commits: '6 open', name: 'signalnest/webhooks' }
+      {commits: "16 triaged", name: "lumenforge/interface"},
+      {commits: "9 resolved", name: "pixelwell/cli"},
+      {commits: "6 open", name: "signalnest/webhooks"},
     ],
-    status: 'warning',
-    title: 'Opened 31 issues across 3 workspaces'
+    status: "warning",
+    title: "Opened 31 issues across 3 workspaces",
   },
   {
-    actor: 'Mara Voss',
-    date: 'May 28',
+    actor: "Mara Voss",
+    date: "May 28",
     icon: Eye,
     repositories: [
-      { commits: '24 reviews', name: 'lumenforge/interface' },
-      { commits: '13 reviews', name: 'mistral-bench/checkout' },
-      { commits: '9 reviews', name: 'pixelwell/cli' },
-      { commits: '5 reviews', name: 'signalnest/webhooks' }
+      {commits: "24 reviews", name: "lumenforge/interface"},
+      {commits: "13 reviews", name: "mistral-bench/checkout"},
+      {commits: "9 reviews", name: "pixelwell/cli"},
+      {commits: "5 reviews", name: "signalnest/webhooks"},
     ],
-    status: 'default',
-    title: 'Reviewed 51 pull requests in 4 workspaces'
-  }
-] as const
+    status: "default",
+    title: "Reviewed 51 pull requests in 4 workspaces",
+  },
+] as const;
 
 export function RepositoryActivity() {
   return (
     <div className="w-full max-w-[620px] min-w-0">
       <div className="mb-4 flex items-center gap-4">
-        <h3 className="text-foreground m-0 shrink-0 text-sm font-semibold">
-          May 2026
-        </h3>
+        <h3 className="text-foreground m-0 shrink-0 text-sm font-semibold">May 2026</h3>
         <div className="bg-separator h-px flex-1" />
       </div>
 
       <Timeline size="sm">
-        {repositoryActivity.map(event => {
-          const Icon = event.icon
+        {repositoryActivity.map((event) => {
+          const Icon = event.icon;
 
           return (
             <Timeline.Item key={event.title} status={event.status}>
@@ -89,35 +87,30 @@ export function RepositoryActivity() {
                     <h3 className="text-foreground m-0 text-sm leading-5 font-medium">
                       {event.title}
                     </h3>
-                    <p className="text-muted m-0 text-xs leading-5">
-                      {event.actor}
-                    </p>
+                    <p className="text-muted m-0 text-xs leading-5">{event.actor}</p>
                   </div>
-                  {'date' in event ? (
-                    <time className="text-muted shrink-0 text-xs leading-5">
-                      {event.date}
-                    </time>
+                  {"date" in event ? (
+                    <time className="text-muted shrink-0 text-xs leading-5">{event.date}</time>
                   ) : null}
                 </div>
 
-                {'repositories' in event ? (
+                {"repositories" in event ? (
                   <div className="grid gap-1">
-                    {event.repositories.map(repository => (
+                    {event.repositories.map((repository) => (
                       <div
                         key={repository.name}
-                        className="grid min-w-0 grid-cols-1 gap-0.5 sm:grid-cols-[minmax(0,200px)_auto] sm:items-center sm:gap-3">
+                        className="grid min-w-0 grid-cols-1 gap-0.5 sm:grid-cols-[minmax(0,200px)_auto] sm:items-center sm:gap-3"
+                      >
                         <Link className="truncate text-xs" href="#">
                           {repository.name}
                         </Link>
-                        <span className="text-muted text-xs">
-                          {repository.commits}
-                        </span>
+                        <span className="text-muted text-xs">{repository.commits}</span>
                       </div>
                     ))}
                   </div>
                 ) : null}
 
-                {'pullRequest' in event ? (
+                {"pullRequest" in event ? (
                   <Card className="w-full min-w-0 p-3">
                     <Card.Header className="gap-2.5 p-0">
                       <CodePullRequestCheck className="text-accent size-4 shrink-0" />
@@ -137,23 +130,19 @@ export function RepositoryActivity() {
                       <Chip color="danger" size="sm" variant="soft">
                         -4
                       </Chip>
-                      <div
-                        aria-hidden="true"
-                        className="flex items-center gap-0.5">
+                      <div aria-hidden="true" className="flex items-center gap-0.5">
                         <span className="bg-success size-2" />
                         <span className="bg-success size-2" />
                         <span className="bg-success size-2" />
                         <span className="bg-danger size-2" />
                         <span className="bg-separator size-2" />
                       </div>
-                      <span className="text-muted text-xs">
-                        - {event.pullRequest.comments}
-                      </span>
+                      <span className="text-muted text-xs">- {event.pullRequest.comments}</span>
                     </Card.Footer>
                   </Card>
                 ) : null}
 
-                {event.title.startsWith('Opened') ? (
+                {event.title.startsWith("Opened") ? (
                   <div className="flex flex-wrap gap-2">
                     <Chip color="success" size="sm" variant="soft">
                       16 triaged
@@ -168,9 +157,9 @@ export function RepositoryActivity() {
                 ) : null}
               </Timeline.Content>
             </Timeline.Item>
-          )
+          );
         })}
       </Timeline>
     </div>
-  )
+  );
 }

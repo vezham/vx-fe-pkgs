@@ -1,5 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
+
+import type {CSSProperties, ReactNode} from "react";
 
 import {
   ArrowsRotateRight,
@@ -18,88 +20,80 @@ import {
   Person,
   Persons,
   Plus,
-  Smartphone
-} from '@gravity-ui/icons'
-import type { CSSProperties, ReactNode } from 'react'
-import { useCallback, useEffect, useState } from 'react'
+  Smartphone,
+} from "@gravity-ui/icons";
+import {Breadcrumbs, Button, Dropdown, Kbd, Label, Separator} from "@vezham/react-v3";
+import {useCallback, useEffect, useState} from "react";
 
-import { Command, Sidebar, useSidebar } from '@vezham/react-pro-v3'
-import {
-  Breadcrumbs,
-  Button,
-  Dropdown,
-  Kbd,
-  Label,
-  Separator
-} from '@vezham/react-v3'
+import {Command, Sidebar, useSidebar} from "@vezham/react-pro-v3";
 
 const SidebarStoryHeader = ({
-  items
+  items,
 }: {
   items: Array<{
-    icon?: ReactNode
-    label: string
-  }>
+    icon?: ReactNode;
+    label: string;
+  }>;
 }) => (
   <div className="flex items-center gap-3 p-4">
     <Sidebar.Trigger />
     <Breadcrumbs className="min-w-0">
       {items.map((item, index) => {
-        const isLast = index === items.length - 1
+        const isLast = index === items.length - 1;
 
         return (
           <Breadcrumbs.Item
             key={`${item.label}-${index}`}
-            className={`min-w-0 ${isLast ? 'font-semibold' : 'text-muted'}`}
-            href={isLast ? undefined : '#'}>
+            className={`min-w-0 ${isLast ? "font-semibold" : "text-muted"}`}
+            href={isLast ? undefined : "#"}
+          >
             <span className="flex min-w-0 items-center gap-2 overflow-hidden">
               {item.icon}
               <span className="truncate">{item.label}</span>
             </span>
           </Breadcrumbs.Item>
-        )
+        );
       })}
     </Breadcrumbs>
   </div>
-)
+);
 
-const WorkspaceLogo = ({ className = 'size-6' }: { className?: string }) => (
-  <div
-    className={`${className} flex shrink-0 items-center justify-center rounded-lg bg-black`}>
+const WorkspaceLogo = ({className = "size-6"}: {className?: string}) => (
+  <div className={`${className} flex shrink-0 items-center justify-center rounded-lg bg-black`}>
     <Code className="size-3/5 text-white" />
   </div>
-)
+);
 
 const topNav = [
-  { icon: House, label: 'Home' },
-  { icon: Persons, label: 'Shared with me' }
-]
+  {icon: House, label: "Home"},
+  {icon: Persons, label: "Shared with me"},
+];
 
 const chatItems = [
-  { label: 'Call Prep Notes for Upco...', time: '4m' },
-  { label: 'Q2 Marketing Strategy', time: '12m' },
-  { label: 'Design System Migration', time: '1h' },
-  { label: 'Sprint Retro Action Items', time: '3h' }
-]
+  {label: "Call Prep Notes for Upco...", time: "4m"},
+  {label: "Q2 Marketing Strategy", time: "12m"},
+  {label: "Design System Migration", time: "1h"},
+  {label: "Sprint Retro Action Items", time: "3h"},
+];
 
 const spaces = [
   {
-    children: [{ icon: FileText, label: 'Personal' }],
-    color: 'bg-neutral-400',
+    children: [{icon: FileText, label: "Personal"}],
+    color: "bg-neutral-400",
     icon: Lock,
-    label: 'My notes'
+    label: "My notes",
   },
-  { color: 'bg-indigo-600', icon: Persons, isTeam: true, label: 'Design team' }
-]
+  {color: "bg-indigo-600", icon: Persons, isTeam: true, label: "Design team"},
+];
 
 const MeetingNotesInner = ({
   idPrefix,
-  onOpenSearch
+  onOpenSearch,
 }: {
-  idPrefix: string
-  onOpenSearch: () => void
+  idPrefix: string;
+  onOpenSearch: () => void;
 }) => {
-  const { isMobile } = useSidebar()
+  const {isMobile} = useSidebar();
 
   return (
     <>
@@ -110,7 +104,8 @@ const MeetingNotesInner = ({
               className="text-muted w-full justify-start gap-2 text-sm"
               size="sm"
               variant="outline"
-              onPress={onOpenSearch}>
+              onPress={onOpenSearch}
+            >
               <Magnifier className="size-3.5" />
               <span className="flex-1 text-left text-xs">Search</span>
               <Kbd className="bg-transparent text-xs leading-none">
@@ -119,16 +114,15 @@ const MeetingNotesInner = ({
               </Kbd>
             </Button>
           </div>
-          <Sidebar.Menu
-            aria-label="Main navigation"
-            defaultExpandedKeys={[`${idPrefix}-nav-Chat`]}>
-            {topNav.map(item => (
+          <Sidebar.Menu aria-label="Main navigation" defaultExpandedKeys={[`${idPrefix}-nav-Chat`]}>
+            {topNav.map((item) => (
               <Sidebar.MenuItem
                 key={item.label}
                 href="#"
                 id={`${idPrefix}-nav-${item.label}`}
-                isCurrent={item.label === 'Home'}
-                textValue={item.label}>
+                isCurrent={item.label === "Home"}
+                textValue={item.label}
+              >
                 <Sidebar.MenuIcon>
                   <item.icon className="size-4" />
                 </Sidebar.MenuIcon>
@@ -146,17 +140,16 @@ const MeetingNotesInner = ({
                 </Sidebar.MenuTrigger>
               </Sidebar.MenuLabel>
               <Sidebar.Submenu>
-                {chatItems.map(chat => (
+                {chatItems.map((chat) => (
                   <Sidebar.MenuItem
                     key={chat.label}
                     href="#"
                     id={`${idPrefix}-chat-${chat.label}`}
-                    textValue={chat.label}>
+                    textValue={chat.label}
+                  >
                     <Sidebar.MenuLabel>{chat.label}</Sidebar.MenuLabel>
                     <Sidebar.MenuChip>
-                      <span className="text-muted text-[10px] leading-none">
-                        {chat.time}
-                      </span>
+                      <span className="text-muted text-[10px] leading-none">{chat.time}</span>
                     </Sidebar.MenuChip>
                   </Sidebar.MenuItem>
                 ))}
@@ -167,19 +160,19 @@ const MeetingNotesInner = ({
 
         <Sidebar.Group>
           <Sidebar.GroupLabel>Spaces</Sidebar.GroupLabel>
-          <Sidebar.Menu
-            aria-label="Spaces"
-            defaultExpandedKeys={[`${idPrefix}-space-My notes`]}>
-            {spaces.map(space => (
+          <Sidebar.Menu aria-label="Spaces" defaultExpandedKeys={[`${idPrefix}-space-My notes`]}>
+            {spaces.map((space) => (
               <Sidebar.MenuItem
                 key={space.label}
-                href={space.children ? undefined : '#'}
+                href={space.children ? undefined : "#"}
                 id={`${idPrefix}-space-${space.label}`}
-                textValue={space.label}>
+                textValue={space.label}
+              >
                 <Sidebar.MenuIcon>
                   {space.isTeam ? (
                     <div
-                      className={`flex size-4 items-center justify-center rounded ${space.color}`}>
+                      className={`flex size-4 items-center justify-center rounded ${space.color}`}
+                    >
                       <space.icon className="size-2.5 text-white" />
                     </div>
                   ) : (
@@ -196,12 +189,13 @@ const MeetingNotesInner = ({
                 </Sidebar.MenuLabel>
                 {space.children ? (
                   <Sidebar.Submenu>
-                    {space.children.map(child => (
+                    {space.children.map((child) => (
                       <Sidebar.MenuItem
                         key={child.label}
                         href="#"
                         id={`${idPrefix}-space-${child.label}`}
-                        textValue={child.label}>
+                        textValue={child.label}
+                      >
                         <Sidebar.MenuIcon>
                           <child.icon className="size-4" />
                         </Sidebar.MenuIcon>
@@ -212,15 +206,11 @@ const MeetingNotesInner = ({
                 ) : null}
               </Sidebar.MenuItem>
             ))}
-            <Sidebar.MenuItem
-              id={`${idPrefix}-add-folder`}
-              textValue="Add folder">
+            <Sidebar.MenuItem id={`${idPrefix}-add-folder`} textValue="Add folder">
               <Sidebar.MenuIcon>
                 <FolderPlus className="size-4" />
               </Sidebar.MenuIcon>
-              <Sidebar.MenuLabel className="text-muted">
-                Add folder
-              </Sidebar.MenuLabel>
+              <Sidebar.MenuLabel className="text-muted">Add folder</Sidebar.MenuLabel>
             </Sidebar.MenuItem>
           </Sidebar.Menu>
         </Sidebar.Group>
@@ -247,33 +237,27 @@ const MeetingNotesInner = ({
           <Dropdown>
             <Dropdown.Trigger className="hover:bg-default flex w-full items-center gap-2.5 rounded-xl px-1.5 py-1.5 text-left outline-none">
               <WorkspaceLogo />
-              <span
-                className="text-foreground text-sm font-medium"
-                data-sidebar="label">
+              <span className="text-foreground text-sm font-medium" data-sidebar="label">
                 Sarah
               </span>
-              <ChevronsExpandVertical
-                className="text-muted size-3"
-                data-sidebar="label"
-              />
+              <ChevronsExpandVertical className="text-muted size-3" data-sidebar="label" />
             </Dropdown.Trigger>
             <Dropdown.Popover
               className="w-64"
               placement="top start"
               style={
                 {
-                  '--radius': '0.2rem',
-                  '--spacing': '0.2rem',
-                  '--text-sm': '0.80rem',
-                  '--text-xs': '0.70rem'
+                  "--radius": "0.2rem",
+                  "--spacing": "0.2rem",
+                  "--text-sm": "0.80rem",
+                  "--text-xs": "0.70rem",
                 } as CSSProperties
-              }>
+              }
+            >
               <div className="flex items-center gap-3 px-3 pt-3 pb-2">
                 <WorkspaceLogo className="size-8" />
                 <div className="flex flex-col">
-                  <span className="text-foreground text-sm font-semibold">
-                    Sarah
-                  </span>
+                  <span className="text-foreground text-sm font-semibold">Sarah</span>
                   <span className="text-muted text-xs">1 member</span>
                 </div>
               </div>
@@ -285,53 +269,39 @@ const MeetingNotesInner = ({
               </div>
               <Dropdown.Menu>
                 <Dropdown.Section>
-                  <Dropdown.Item
-                    id={`${idPrefix}-dd-email`}
-                    textValue="sarah@acme.com">
+                  <Dropdown.Item id={`${idPrefix}-dd-email`} textValue="sarah@acme.com">
                     <div className="flex w-full items-center justify-between gap-2">
                       <Label className="text-muted">sarah@acme.com</Label>
                       <ArrowsRotateRight className="text-muted size-3.5" />
                     </div>
                   </Dropdown.Item>
-                  <Dropdown.Item
-                    id={`${idPrefix}-dd-workspace`}
-                    textValue="Sarah">
+                  <Dropdown.Item id={`${idPrefix}-dd-workspace`} textValue="Sarah">
                     <WorkspaceLogo className="size-4" />
                     <div className="flex w-full items-center justify-between gap-2">
                       <Label>Sarah</Label>
                       <Check className="text-foreground size-3.5" />
                     </div>
                   </Dropdown.Item>
-                  <Dropdown.Item
-                    id={`${idPrefix}-dd-add-workspace`}
-                    textValue="Add workspace">
+                  <Dropdown.Item id={`${idPrefix}-dd-add-workspace`} textValue="Add workspace">
                     <Plus className="text-muted size-4 shrink-0" />
                     <Label>Add workspace</Label>
                   </Dropdown.Item>
                 </Dropdown.Section>
                 <Separator />
                 <Dropdown.Section>
-                  <Dropdown.Item
-                    id={`${idPrefix}-dd-templates`}
-                    textValue="Manage templates">
+                  <Dropdown.Item id={`${idPrefix}-dd-templates`} textValue="Manage templates">
                     <LayoutCellsLarge className="text-muted size-4 shrink-0" />
                     <Label>Manage templates</Label>
                   </Dropdown.Item>
-                  <Dropdown.Item
-                    id={`${idPrefix}-dd-mobile`}
-                    textValue="Get app for iPhone">
+                  <Dropdown.Item id={`${idPrefix}-dd-mobile`} textValue="Get app for iPhone">
                     <Smartphone className="text-muted size-4 shrink-0" />
                     <Label>Get app for iPhone</Label>
                   </Dropdown.Item>
-                  <Dropdown.Item
-                    id={`${idPrefix}-dd-help`}
-                    textValue="Help Center">
+                  <Dropdown.Item id={`${idPrefix}-dd-help`} textValue="Help Center">
                     <CircleQuestion className="text-muted size-4 shrink-0" />
                     <Label>Help Center</Label>
                   </Dropdown.Item>
-                  <Dropdown.Item
-                    id={`${idPrefix}-dd-settings`}
-                    textValue="Settings">
+                  <Dropdown.Item id={`${idPrefix}-dd-settings`} textValue="Settings">
                     <Gear className="text-muted size-4 shrink-0" />
                     <div className="flex w-full items-center justify-between gap-2">
                       <Label>Settings</Label>
@@ -348,54 +318,50 @@ const MeetingNotesInner = ({
         </div>
       </Sidebar.Footer>
     </>
-  )
-}
+  );
+};
 
 export function MeetingNotes() {
-  const [isCommandOpen, setCommandOpen] = useState(false)
+  const [isCommandOpen, setCommandOpen] = useState(false);
 
-  const openSearch = useCallback(() => setCommandOpen(true), [])
+  const openSearch = useCallback(() => setCommandOpen(true), []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
-        e.preventDefault()
-        setCommandOpen(true)
+      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        setCommandOpen(true);
       }
-    }
+    };
 
-    document.addEventListener('keydown', handleKeyDown)
+    document.addEventListener("keydown", handleKeyDown);
 
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [])
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   return (
     <Sidebar.Provider collapsible="offcanvas">
       <Sidebar
         style={
           {
-            '--radius': '0.2rem',
-            '--spacing': '0.2rem',
-            '--text-sm': '0.80rem',
-            '--text-xs': '0.70rem'
+            "--radius": "0.2rem",
+            "--spacing": "0.2rem",
+            "--text-sm": "0.80rem",
+            "--text-xs": "0.70rem",
           } as CSSProperties
-        }>
+        }
+      >
         <MeetingNotesInner idPrefix="meeting-notes" onOpenSearch={openSearch} />
       </Sidebar>
       <Sidebar.Mobile>
-        <MeetingNotesInner
-          idPrefix="meeting-notes-m"
-          onOpenSearch={openSearch}
-        />
+        <MeetingNotesInner idPrefix="meeting-notes-m" onOpenSearch={openSearch} />
       </Sidebar.Mobile>
       <Sidebar.Main>
-        <SidebarStoryHeader
-          items={[{ icon: <House className="size-4" />, label: 'Home' }]}
-        />
+        <SidebarStoryHeader items={[{icon: <House className="size-4" />, label: "Home"}]} />
         <div className="p-6">
           <p className="text-muted">
-            Meeting notes sidebar with search, spaces, and user menu. Uses
-            offcanvas collapsible mode.
+            Meeting notes sidebar with search, spaces, and user menu. Uses offcanvas collapsible
+            mode.
           </p>
         </div>
       </Sidebar.Main>
@@ -426,10 +392,7 @@ export function MeetingNotes() {
                 </Command.Group>
                 <Command.Group heading="Companies">
                   <Command.Item textValue="Acme Corp">
-                    <svg
-                      className="size-6 shrink-0"
-                      fill="none"
-                      viewBox="0 0 40 40">
+                    <svg className="size-6 shrink-0" fill="none" viewBox="0 0 40 40">
                       <path
                         d="M20 28.4356C16.5306 28.4357 13.3035 30.2166 11.4521 33.1512L9.1543 36.7934L10.0371 37.3511C10.3132 37.5101 10.5937 37.6622 10.8779 37.8082L13.1436 34.2188C14.6285 31.8648 17.2171 30.437 20 30.4369C22.783 30.4369 25.3714 31.8647 26.8564 34.2188L29.1211 37.8082C29.4053 37.6623 29.6858 37.5101 29.9619 37.3511L30.8457 36.7934L28.5479 33.1512C26.6964 30.2165 23.4695 28.4356 20 28.4356ZM20.123 36.4428L20 36.4379C19.3855 36.4381 18.8239 36.774 18.5312 37.3072L18.4766 37.4166L17.3691 39.834C18.0662 39.9256 18.7744 39.9821 19.4922 40L20 38.8914L20.5068 40C21.2249 39.9821 21.9335 39.9256 22.6309 39.834L21.5244 37.4166L21.4697 37.3072C21.1966 36.8096 20.689 36.4842 20.123 36.4428ZM21 12.4063V0H19V12.4063L15.7891.422921L13.8574.940585L17.0674 12.923L10.8662 2.18005L9.13379 3.18021L15.335 13.9222L6.56543 5.15124L5.15039 6.56651L13.9199 15.3375L3.17969 9.13529L2.17969 10.868L12.9209 17.0702L.94043 13.8597L.422852 15.7917L12.4053 19.0031H0V21.0035H12.4053L.422852 24.2149L.94043 26.1469L12.9209 22.9354L2.17969 29.1386L3.17969 30.8713L13.9199 24.6681L5.15039 33.4401L6.56543 34.8554L13.1216 28.2964C13.684 27.7337 14 26.9706 14 26.175V20.435C14 17.1209 16.6865 14.4342 20 14.434C23.3137 14.434 26 17.1208 26 20.435V26.1759C26 26.9716 26.316 27.7347 26.8785 28.2974L33.4346 34.8554L34.8496 33.4401L26.0801 24.6691L36.8203 30.8713L37.8203 29.1386L27.0791 22.9354L39.0596 26.1469L39.5771 24.2149L27.5957 21.0035H40V19.0031H27.5947L39.5771 15.7917L39.0596 13.8597L27.0791 17.0692L37.8203 10.868L36.8203 9.13529L26.0781 15.3375L34.8496 6.56554L33.4355 5.15124L24.6641 13.9232L30.8662 3.18021L29.1338 2.18005L22.9316 12.923L26.1426.940585L24.2109.422921L21 12.4063ZM20 32.4372C18.0122 32.4374 16.1792 33.5112 15.207 35.2453L13.2021 38.8201C13.8407 39.051 14.4942 39.2501 15.1611 39.4159L16.9512 36.224C17.5694 35.1209 18.7357 34.4377 20 34.4376C21.2645 34.4376 22.4305 35.1208 23.0488 36.224L24.8379 39.4159C25.5048 39.2502 26.1583 39.0509 26.7969 38.8201L24.793 35.2453C23.8208 33.5111 21.9879 32.4372 20 32.4372Z"
                         fill="#FF2121"
@@ -439,10 +402,7 @@ export function MeetingNotes() {
                     <span className="text-muted text-sm">acme.com</span>
                   </Command.Item>
                   <Command.Item textValue="Truewind">
-                    <svg
-                      className="size-6 shrink-0"
-                      fill="none"
-                      viewBox="0 0 40 40">
+                    <svg className="size-6 shrink-0" fill="none" viewBox="0 0 40 40">
                       <path
                         d="M20 0C25.3043 0 30.3919 2.10669 34.1426 5.85742C34.8157 6.53058 35.4354 7.24719 36 8H20C16.8174 8 13.7651 9.26421 11.5146 11.5146C9.26421 13.7651 8 16.8174 8 20H20L36.9102 9.31934C38.1656 11.3074 39.0611 13.5027 39.5547 15.8027L32 20H40L39.9941 20.4971C39.8669 25.6213 37.776 30.5092 34.1426 34.1426C30.3919 37.8933 25.3043 40 20 40C14.6957 40 9.60815 37.8933 5.85742 34.1426C5.18426 33.4694 4.56459 32.7528 4 32H20C23.1826 32 26.2349 30.7358 28.4854 28.4854C30.5952 26.3755 31.8383 23.5608 31.9854 20.5947L32 20H20L3.08984 30.6787C1.83452 28.6906.941002 26.4951.447266 24.1953L8 20H0C0 14.6957 2.1067 9.60815 5.85742 5.85742C9.60815 2.1067 14.6957 0 20 0Z"
                         fill="#0094F7"
@@ -452,10 +412,7 @@ export function MeetingNotes() {
                     <span className="text-muted text-sm">truewind.com</span>
                   </Command.Item>
                   <Command.Item textValue="Polaris">
-                    <svg
-                      className="size-6 shrink-0"
-                      fill="none"
-                      viewBox="0 0 40 40">
+                    <svg className="size-6 shrink-0" fill="none" viewBox="0 0 40 40">
                       <path
                         d="M0 20C0 12.5231 0 8.78461 1.60769 6C2.66091 4.17577 4.17577 2.66091 6 1.60769C8.78461 0 12.5231 0 20 0C27.4769 0 31.2154 0 34 1.60769C35.8242 2.66091 37.3391 4.17577 38.3923 6C40 8.78461 40 12.5231 40 20C40 27.4769 40 31.2154 38.3923 34C37.3391 35.8242 35.8242 37.3391 34 38.3923C31.2154 40 27.4769 40 20 40C12.5231 40 8.78461 40 6 38.3923C4.17577 37.3391 2.66091 35.8242 1.60769 34C0 31.2154 0 27.4769 0 20Z"
                         fill="#00DC33"
@@ -471,10 +428,7 @@ export function MeetingNotes() {
                     <span className="text-muted text-sm">polaris.io</span>
                   </Command.Item>
                   <Command.Item textValue="Vertix">
-                    <svg
-                      className="size-6 shrink-0"
-                      fill="none"
-                      viewBox="0 0 51 40">
+                    <svg className="size-6 shrink-0" fill="none" viewBox="0 0 51 40">
                       <path
                         d="M12.446 0L22.7801 8.82887C23.3936 9.35302 23.7473 10.1222 23.7473 10.9323V17.5862L13.4131 8.75734C12.7996 8.23319 12.446 7.464 12.446 6.65386V0Z"
                         fill="#7B19D8"
@@ -512,10 +466,7 @@ export function MeetingNotes() {
                     <span className="text-muted text-sm">vertix.dev</span>
                   </Command.Item>
                   <Command.Item textValue="Orbitl">
-                    <svg
-                      className="size-6 shrink-0"
-                      fill="none"
-                      viewBox="0 0 43 41">
+                    <svg className="size-6 shrink-0" fill="none" viewBox="0 0 43 41">
                       <path
                         clipRule="evenodd"
                         d="M23.8054 9.04883C22.4346 9.04883 21.0772 9.31863 19.8107 9.84277C18.5443 10.3669 17.3935 11.1351 16.4243 12.1037C15.4549 13.0721 14.686 14.2219 14.1614 15.4873C13.6949 16.6127 13.4297 17.8099 13.3768 19.0246C13.3646 19.3026 13.2098 19.5571 12.9612 19.6812L9.59712 21.3619C9.34853 21.4861 9.18921 21.7405 9.20133 22.0186C9.25429 23.2332 9.51947 24.4304 9.98602 25.5558C10.5106 26.8212 11.2795 27.971 12.2488 28.9395C13.2181 29.908 14.3689 30.6762 15.6353 31.2004C16.9018 31.7245 18.2592 31.9943 19.63 31.9943C21.0008 31.9943 22.3582 31.7245 23.6247 31.2004C24.8911 30.6762 26.0419 29.908 27.0112 28.9395C27.9805 27.971 28.7494 26.8212 29.274 25.5558C29.7405 24.4304 30.0057 23.2332 30.0587 22.0186C30.0708 21.7405 30.2256 21.4861 30.4742 21.3619L33.8383 19.6812C34.0869 19.5571 34.2462 19.3026 34.2341 19.0246C34.1811 17.8099 33.9159 16.6127 33.4494 15.4873C32.9248 14.2219 32.1559 13.0721 31.1866 12.1037C30.2173 11.1351 29.0666 10.3669 27.8001 9.84277C26.5336 9.31863 25.1762 9.04883 23.8054 9.04883ZM28.6274 17.483C28.8316 17.9755 28.9587 18.4956 29.0049 19.025C29.0291 19.3022 28.8676 19.5571 28.619 19.6812L25.2549 21.3619C25.0064 21.4861 24.8537 21.7409 24.8295 22.0181C24.7832 22.5475 24.6562 23.0676 24.452 23.5602C24.1897 24.1929 23.8052 24.7678 23.3206 25.252C22.8359 25.7362 22.2605 26.1204 21.6273 26.3824C20.9941 26.6445 20.3154 26.7794 19.63 26.7794C18.9446 26.7794 18.2659 26.6445 17.6327 26.3824C16.9994 26.1204 16.4241 25.7362 15.9394 25.252C15.4548 24.7678 15.0703 24.1929 14.808 23.5602C14.6038 23.0676 14.4768 22.5475 14.4305 22.0181C14.4063 21.7409 14.5678 21.4861 14.8164 21.3619L18.1805 19.6812C18.429 19.5571 18.5817 19.3022 18.6059 19.025C18.6522 18.4956 18.7792 17.9755 18.9834 17.483C19.2457 16.8503 19.6302 16.2754 20.1148 15.7911C20.5995 15.3069 21.1749 14.9227 21.8081 14.6607C22.4413 14.3986 23.12 14.2637 23.8054 14.2637C24.4908 14.2637 25.1695 14.3986 25.8027 14.6607C26.436 14.9227 27.0113 15.3069 27.496 15.7911C27.9807 16.2754 28.3651 16.8503 28.6274 17.483Z"
@@ -571,5 +522,5 @@ export function MeetingNotes() {
         </Command.Backdrop>
       </Command>
     </Sidebar.Provider>
-  )
+  );
 }

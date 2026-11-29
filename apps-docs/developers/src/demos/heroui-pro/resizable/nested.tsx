@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Resizable } from '@vezham/react-pro-v3/resizable'
+import {Resizable} from "@vezham/react-pro-v3/resizable";
 
 export function Nested() {
   return (
@@ -9,9 +9,7 @@ export function Nested() {
       <Resizable orientation="horizontal">
         <Resizable.Panel defaultSize={25} minSize={15}>
           <div className="bg-surface flex h-full items-center justify-center p-6">
-            <span className="text-surface-foreground text-sm font-medium">
-              Sidebar
-            </span>
+            <span className="text-surface-foreground text-sm font-medium">Sidebar</span>
           </div>
         </Resizable.Panel>
         <Resizable.Handle />
@@ -19,9 +17,7 @@ export function Nested() {
           <Resizable orientation="vertical">
             <Resizable.Panel defaultSize={65} minSize={20}>
               <div className="flex h-full items-center justify-center p-6">
-                <span className="text-foreground text-sm font-medium">
-                  Editor
-                </span>
+                <span className="text-foreground text-sm font-medium">Editor</span>
               </div>
             </Resizable.Panel>
             <Resizable.Handle />
@@ -36,5 +32,5 @@ export function Nested() {
         </Resizable.Panel>
       </Resizable>
     </div>
-  )
+  );
 }

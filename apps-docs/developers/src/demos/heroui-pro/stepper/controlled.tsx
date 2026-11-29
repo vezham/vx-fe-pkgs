@@ -1,26 +1,26 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import {Button} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { Stepper } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
+import {Stepper} from "@vezham/react-pro-v3";
 
 const steps = [
-  { description: 'Create your account', title: 'Account' },
-  { description: 'Set up your profile', title: 'Profile' },
-  { description: 'Configure preferences', title: 'Settings' },
-  { description: 'Review and confirm', title: 'Review' }
-]
+  {description: "Create your account", title: "Account"},
+  {description: "Set up your profile", title: "Profile"},
+  {description: "Configure preferences", title: "Settings"},
+  {description: "Review and confirm", title: "Review"},
+];
 
 export function Controlled() {
-  const [step, setStep] = useState(0)
-  const totalSteps = steps.length
+  const [step, setStep] = useState(0);
+  const totalSteps = steps.length;
 
   return (
     <div className="flex w-[600px] flex-col gap-6">
       <Stepper currentStep={step} onStepChange={setStep}>
-        {steps.map(s => (
+        {steps.map((s) => (
           <Stepper.Step key={s.title}>
             <Stepper.Indicator />
             <Stepper.Content>
@@ -36,7 +36,8 @@ export function Controlled() {
           isDisabled={step === 0}
           size="sm"
           variant="outline"
-          onPress={() => setStep(s => Math.max(0, s - 1))}>
+          onPress={() => setStep((s) => Math.max(0, s - 1))}
+        >
           Previous
         </Button>
         <span className="text-muted text-sm">
@@ -45,10 +46,11 @@ export function Controlled() {
         <Button
           isDisabled={step === totalSteps - 1}
           size="sm"
-          onPress={() => setStep(s => Math.min(totalSteps - 1, s + 1))}>
+          onPress={() => setStep((s) => Math.min(totalSteps - 1, s + 1))}
+        >
           Next
         </Button>
       </div>
     </div>
-  )
+  );
 }

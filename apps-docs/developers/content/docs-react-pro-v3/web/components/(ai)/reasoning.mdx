@@ -1,0 +1,642 @@
+---
+title: "Reasoning"
+description: "A collapsible block that shows the model's thinking and collapses when it is done."
+sourceUrl: https://heroui.pro/docs/react/components/reasoning
+status: new
+---
+
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
+## Usage
+
+Set `status="streaming"` while the model thinks, and pass `duration` as text, such as `"3s"`.
+
+<ComponentPreview name="pro-reasoning-default">
+
+````tsx
+"use client";
+
+import {Reasoning} from "@vezham/react-pro-v3";
+
+import {useMockStream} from "./mock-stream";
+
+const THINKING =
+  "The user wants the headline changes in Tailwind CSS v4.0. I will read the release post, then the upgrade guide, and summarize both.";
+
+export function Default() {
+  const {ref, status, text} = useMockStream(THINKING);
+
+  return (
+    <Reasoning ref={ref} duration="3s" status={status}>
+      <Reasoning.Trigger />
+      <Reasoning.Content>
+        <Reasoning.Text>{text}</Reasoning.Text>
+      </Reasoning.Content>
+    </Reasoning>
+  );
+}
+````
+
+</ComponentPreview>
+
+packages/react/src/components/reasoning/demos/mock-stream.ts
+
+```tsx
+import {useEffect, useRef, useState} from "react";
+
+// Streams `fullText` word by word once it is on screen, pausing while off screen.
+
+const FIRST_WORD_MS = 1200;
+const WORD_MS = 80;
+
+export function useMockStream(fullText: string) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const [received, setReceived] = useState(0);
+  const words = fullText.split(/(?<= )/);
+  const isDone = received === words.length;
+  const status = isDone ? "complete" : "streaming";
+
+  useEffect(() => {
+    const element = ref.current;
+
+    if (!element) return;
+
+    const observer = new IntersectionObserver(([entry]) => setIsVisible(!!entry?.isIntersecting));
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible || isDone) return;
+
+    const timer = setTimeout(
+      () => setReceived(received + 1),
+      received === 0 ? FIRST_WORD_MS : WORD_MS,
+    );
+
+    return () => clearTimeout(timer);
+  }, [isDone, isVisible, received]);
+
+  return {ref, status, text: words.slice(0, received).join("")} as const;
+}
+```
+
+## Anatomy
+
+```tsx
+import {Reasoning} from "@vezham/react-pro-v3";
+
+<Reasoning>
+  <Reasoning.Trigger>
+    <Reasoning.Loader /> {/* Optional */}
+    <Reasoning.Label />
+    <Reasoning.Indicator />
+  </Reasoning.Trigger>
+  <Reasoning.Content>
+    <Reasoning.Text>{/* ... */}</Reasoning.Text>
+  </Reasoning.Content>
+</Reasoning>;
+```
+
+## Status
+
+Set `status="stopped"` when the run is stopped or cut off, and `status="error"` when it fails. Both keep the trace open or collapsed as it was, even if `complete` follows.
+
+<ComponentPreview name="pro-reasoning-status">
+
+````tsx
+"use client";
+
+import {Reasoning} from "@vezham/react-pro-v3";
+
+export function Status() {
+  return (
+    <div className="flex w-full flex-col gap-6">
+      <Reasoning duration="5s" status="stopped">
+        <Reasoning.Trigger />
+        <Reasoning.Content>
+          <Reasoning.Text>
+            The user wants the headline changes in Tailwind CSS v4.0. The release post covers the
+            new engine and
+          </Reasoning.Text>
+        </Reasoning.Content>
+      </Reasoning>
+      <Reasoning defaultExpanded status="error">
+        <Reasoning.Trigger />
+        <Reasoning.Content>
+          <Reasoning.Text>
+            The user wants the headline changes in Tailwind CSS v4.0. I will read the release post
+            first, then
+          </Reasoning.Text>
+        </Reasoning.Content>
+      </Reasoning>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+To list an agent's steps in the trace, place a [Chain Of Thought](https://heroui.pro/docs/react/components/chain-of-thought) inside `Reasoning.Content`. It takes the same `status`.
+
+## With AI SDK
+
+Join a run of `reasoning` parts into one `Reasoning`, and read the `state` of the last part.
+
+<ComponentPreview name="pro-reasoning-with-ai-sdk">
+
+````tsx
+"use client";
+
+import type {UIMessage} from "./mock-chat";
+import type {ReasoningStatus} from "@vezham/react-pro-v3";
+
+import {Button} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {Reasoning} from "@vezham/react-pro-v3";
+
+import {useChat} from "./mock-chat";
+
+type Message = UIMessage<{duration?: string}>;
+
+export function WithAiSdk() {
+  const [endedEarly, setEndedEarly] = useState<Record<string, "error" | "stopped">>({});
+  const {messages, ref, status, stop} = useChat<Message>({
+    // Also runs after a stop or an error.
+    onFinish: ({isAbort, isError, message}) => {
+      if (isAbort || isError) {
+        setEndedEarly((current) => ({...current, [message.id]: isAbort ? "stopped" : "error"}));
+      }
+    },
+  });
+  const lastId = messages[messages.length - 1]?.id;
+
+  const toStatus = (message: Message, state?: "done" | "streaming"): ReasoningStatus => {
+    if (state !== "streaming") return "complete";
+    // A stop or an error leaves the part at `streaming`, so the recorded outcome wins.
+    const ended = endedEarly[message.id];
+
+    if (ended) return ended;
+    if (message.id !== lastId) return "complete";
+    if (status === "error") return "error";
+
+    return status === "streaming" ? "streaming" : "complete";
+  };
+
+  return (
+    <div ref={ref} className="flex w-full flex-col gap-4">
+      <Button
+        className="self-start"
+        isDisabled={status !== "submitted" && status !== "streaming"}
+        size="sm"
+        variant="secondary"
+        onPress={stop}
+      >
+        Stop
+      </Button>
+      {messages.map((message) => {
+        const text = message.parts
+          .filter((part) => part.type === "text")
+          .map((part) => part.text)
+          .join("");
+        const reasoning = message.parts.filter((part) => part.type === "reasoning");
+
+        return (
+          <div key={message.id} className="flex flex-col gap-2">
+            {reasoning.length > 0 ? (
+              <Reasoning
+                duration={message.metadata?.duration}
+                status={toStatus(message, reasoning[reasoning.length - 1]?.state)}
+              >
+                <Reasoning.Trigger />
+                <Reasoning.Content>
+                  <Reasoning.Text>{reasoning.map((part) => part.text).join("\n\n")}</Reasoning.Text>
+                </Reasoning.Content>
+              </Reasoning>
+            ) : null}
+            {text ? (
+              <p className={message.role === "user" ? "text-sm font-medium" : "text-sm"}>{text}</p>
+            ) : null}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+packages/react/src/components/reasoning/demos/mock-chat.ts
+
+```tsx
+import {useEffect, useRef, useState} from "react";
+
+// A stand-in for `useChat` from `@ai-sdk/react` (AI SDK 5 and later) that replays one scripted reply on screen.
+
+type PartState = "done" | "streaming";
+
+type UIPart =
+  | {state?: PartState; text: string; type: "reasoning"}
+  | {state?: PartState; text: string; type: "text"}
+  | {type: "step-start"};
+
+export type UIMessage<METADATA = unknown> = {
+  id: string;
+  metadata?: METADATA;
+  parts: UIPart[];
+  role: "assistant" | "user";
+};
+
+type ChatStatus = "error" | "ready" | "streaming" | "submitted";
+
+type UseChatOptions<MESSAGE> = {
+  onFinish?: (options: {isAbort: boolean; isError: boolean; message: MESSAGE}) => void;
+};
+
+const PROMPT = "What are the headline changes in Tailwind CSS v4.0?";
+const REASONING =
+  "The user wants the headline changes in Tailwind CSS v4.0. The release post covers the new engine and CSS-first configuration, so I will summarize both.";
+const ANSWER =
+  "Tailwind CSS v4.0 ships a faster engine, CSS-first configuration with @theme, and automatic content detection.";
+
+const prefixes = (text: string) => {
+  const words = text.split(/(?<= )/);
+
+  return words.map((_, index) => words.slice(0, index).join("")).concat(text);
+};
+
+const STEP_START: UIPart = {type: "step-start"};
+const REASONING_DONE: UIPart = {state: "done", text: REASONING, type: "reasoning"};
+
+// The reply after each streamed chunk.
+const FRAMES: UIPart[][] = [
+  ...prefixes(REASONING).map((text): UIPart[] => [
+    STEP_START,
+    {state: "streaming", text, type: "reasoning"},
+  ]),
+  ...prefixes(ANSWER).map((text): UIPart[] => [
+    STEP_START,
+    REASONING_DONE,
+    {state: "streaming", text, type: "text"},
+  ]),
+  [STEP_START, REASONING_DONE, {state: "done", text: ANSWER, type: "text"}],
+];
+
+const ANSWER_START = prefixes(REASONING).length;
+const SUBMIT_MS = 400;
+const FIRST_CHUNK_MS = 1200;
+const CHUNK_MS = 80;
+
+const getDelay = (received: number) => {
+  if (received === 0) return SUBMIT_MS;
+
+  return received === 1 ? FIRST_CHUNK_MS : CHUNK_MS;
+};
+
+const toDuration = (chunks: number) =>
+  `${Math.max(1, Math.round((SUBMIT_MS + FIRST_CHUNK_MS + chunks * CHUNK_MS) / 1000))}s`;
+
+export function useChat<MESSAGE extends UIMessage = UIMessage>({
+  onFinish,
+}: UseChatOptions<MESSAGE> = {}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const [received, setReceived] = useState(0);
+  const [status, setStatus] = useState<ChatStatus>("submitted");
+  const isRunning = status === "submitted" || status === "streaming";
+
+  const prompt = {
+    id: "message-1",
+    parts: [{state: "done", text: PROMPT, type: "text"}],
+    role: "user",
+  } as MESSAGE;
+  // Your server sends the thinking time as message metadata.
+  const reply = {
+    id: "message-2",
+    metadata: {duration: toDuration(Math.min(received, ANSWER_START))},
+    parts: FRAMES[received - 1] ?? [],
+    role: "assistant",
+  } as MESSAGE;
+
+  useEffect(() => {
+    const element = ref.current;
+
+    if (!element) return;
+
+    const observer = new IntersectionObserver(([entry]) => setIsVisible(!!entry?.isIntersecting));
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible || !isRunning) return;
+
+    const timer = setTimeout(() => {
+      if (received < FRAMES.length) {
+        setReceived(received + 1);
+        setStatus("streaming");
+      } else {
+        setStatus("ready");
+        onFinish?.({isAbort: false, isError: false, message: reply});
+      }
+    }, getDelay(received));
+
+    return () => clearTimeout(timer);
+  }, [isVisible, received, status]);
+
+  const stop = () => {
+    if (!isRunning) return;
+    setStatus("ready");
+    onFinish?.({isAbort: true, isError: false, message: reply});
+  };
+
+  return {messages: received > 0 ? [prompt, reply] : [prompt], ref, status, stop};
+}
+```
+
+A stop or an error leaves the part at `streaming`, so record each message's outcome in `onFinish`, which runs in both cases. Send `duration` as message metadata from your server, and map a server cutoff, such as a `finishReason` of `"length"` or `"content-filter"`, to `"stopped"`. Save the outcome in `message.metadata` to keep it after a reload.
+
+**Custom backend.** With your own stream, keep one status per block and set it from your events.
+
+```ts
+const [status, setStatus] = useState<ReasoningStatus>("streaming");
+
+useEffect(() => {
+  const events = new EventSource(url);
+  // Closing also stops EventSource from reconnecting after an error.
+  const end = (next: ReasoningStatus) => {
+    events.close();
+    setStatus(next);
+  };
+
+  events.addEventListener("thinking_delta", (event) => setText((text) => text + event.data));
+  events.addEventListener("thinking_end", () => end("complete"));
+  events.addEventListener("aborted", () => end("stopped"));
+  events.addEventListener("error", () => end("error"));
+
+  return () => events.close();
+}, [url]);
+```
+
+## History
+
+Saved messages need no status. The default, `complete`, reads "Thought for 9s" and never collapses on its own.
+
+```tsx
+<Reasoning duration="9s">
+  <Reasoning.Trigger />
+  <Reasoning.Content>
+    <Reasoning.Text>{text}</Reasoning.Text>
+  </Reasoning.Content>
+</Reasoning>
+```
+
+## Custom Loader
+
+Use `Reasoning.Loader` to pick another [Loader](https://heroui.pro/docs/react/components/loader) variant, or pass your own indicator, such as a [Spinner](https://heroui.com/docs/react/components/spinner), as its children.
+
+<ComponentPreview name="pro-reasoning-custom-loader">
+
+````tsx
+"use client";
+
+import {Spinner} from "@vezham/react-v3";
+
+import {Reasoning} from "@vezham/react-pro-v3";
+
+import {useMockStream} from "./mock-stream";
+
+const THINKING =
+  "The user wants the headline changes in Tailwind CSS v4.0. I will read the release post, then the upgrade guide, and summarize both.";
+
+export function CustomLoader() {
+  const {ref, status, text} = useMockStream(THINKING);
+
+  return (
+    <div ref={ref} className="flex w-full flex-col gap-6">
+      <Reasoning duration="3s" status={status}>
+        <Reasoning.Trigger>
+          <Reasoning.Loader variant="sparkle" />
+          <Reasoning.Label />
+          <Reasoning.Indicator />
+        </Reasoning.Trigger>
+        <Reasoning.Content>
+          <Reasoning.Text>{text}</Reasoning.Text>
+        </Reasoning.Content>
+      </Reasoning>
+      <Reasoning duration="3s" status={status}>
+        <Reasoning.Trigger>
+          <Reasoning.Loader>
+            <Spinner color="current" size="sm" />
+          </Reasoning.Loader>
+          <Reasoning.Label />
+          <Reasoning.Indicator />
+        </Reasoning.Trigger>
+        <Reasoning.Content>
+          <Reasoning.Text>{text}</Reasoning.Text>
+        </Reasoning.Content>
+      </Reasoning>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+packages/react/src/components/reasoning/demos/mock-stream.ts
+
+```tsx
+import {useEffect, useRef, useState} from "react";
+
+// Streams `fullText` word by word once it is on screen, pausing while off screen.
+
+const FIRST_WORD_MS = 1200;
+const WORD_MS = 80;
+
+export function useMockStream(fullText: string) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const [received, setReceived] = useState(0);
+  const words = fullText.split(/(?<= )/);
+  const isDone = received === words.length;
+  const status = isDone ? "complete" : "streaming";
+
+  useEffect(() => {
+    const element = ref.current;
+
+    if (!element) return;
+
+    const observer = new IntersectionObserver(([entry]) => setIsVisible(!!entry?.isIntersecting));
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible || isDone) return;
+
+    const timer = setTimeout(
+      () => setReceived(received + 1),
+      received === 0 ? FIRST_WORD_MS : WORD_MS,
+    );
+
+    return () => clearTimeout(timer);
+  }, [isDone, isVisible, received]);
+
+  return {ref, status, text: words.slice(0, received).join("")} as const;
+}
+```
+
+`Reasoning.Label` already shows the status, so don't add `Loader.Label` or `label` here.
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+The Reasoning component uses these CSS classes:
+
+#### Base Classes
+
+* `.reasoning`: Root disclosure
+* `.reasoning__heading`: Heading around the trigger
+* `.reasoning__trigger`: Trigger button
+* `.reasoning__loader`: Loader slot
+* `.reasoning__label`: Trigger label
+* `.reasoning__duration`: Emphasized duration
+* `.reasoning__indicator`: Chevron
+* `.reasoning__content`: Collapsible panel
+* `.reasoning__body`: Content wrapper
+* `.reasoning__text`: Thinking text
+
+### Interactive States
+
+* **Hover and pressed**: `[data-hovered="true"]` and `[data-pressed="true"]` on `.reasoning__trigger` (fill and foreground text)
+* **Focus visible**: `[data-focus-visible="true"]` on `.reasoning__trigger` (focus ring)
+
+### Data Attributes
+
+* `[data-status="streaming|complete|stopped|error"]` on `.reasoning` and `.reasoning__label`: Run status
+* `[data-streaming]` on `.reasoning` and `.reasoning__label`: Thinking is in progress
+* `[data-exiting]` on `.reasoning__loader`: Loader is fading out
+
+### CSS Variables
+
+The panel and chevron use the HeroUI `Disclosure` timing. Under `prefers-reduced-motion: reduce`, the panel, chevron, trigger fill, loader, and label change without a transition, like `Disclosure`.
+
+* `--reasoning-duration`: Loader exit, label fade, and trigger colors (default: `150ms`)
+* `--reasoning-ease`: Easing for those transitions (default: `var(--ease-out-quint)`)
+* `--reasoning-trigger-inset`: Trigger padding, pulled back so the text lines up with the content (default: `calc(var(--spacing) * 2)`)
+* `--reasoning-trigger-gap`: Gap between the loader, label, and chevron (default: `calc(var(--spacing) * 2)`)
+
+## API Reference
+
+### Reasoning
+
+Extends HeroUI `Disclosure` props. The root fills its container and has no background.
+
+| Prop               | Type                                                | Default      | Description                                                                       |
+| ------------------ | --------------------------------------------------- | ------------ | --------------------------------------------------------------------------------- |
+| `status`           | `"streaming" \| "complete" \| "stopped" \| "error"` | `"complete"` | Run status of this block                                                          |
+| `duration`         | `string`                                            | -            | Formatted thinking time, such as `"9s"`, shown once complete or stopped           |
+| `autoExpand`       | `boolean`                                           | `true`       | Opens the trace when the first content streams in                                 |
+| `collapseDelay`    | `number`                                            | `1000`       | Milliseconds before the automatic collapse. `Infinity` never collapses            |
+| `defaultExpanded`  | `boolean`                                           | `false`      | Initial state when uncontrolled                                                   |
+| `isExpanded`       | `boolean`                                           | -            | Controlled expanded state                                                         |
+| `onExpandedChange` | `(isExpanded: boolean) => void`                     | -            | Called when the expanded state changes, including the automatic open and collapse |
+| `children`         | `ReactNode`                                         | -            | `Reasoning.Trigger` and `Reasoning.Content`                                       |
+
+The trace opens on the first text and collapses `collapseDelay` after `complete`, unless the user toggled it. The automatic collapse waits until focus leaves the trace. When controlled, the automatic open and collapse only call `onExpandedChange`. An uncontrolled root that mounts mid-stream with content starts open without calling it. The automatic open waits for visible content in `Reasoning.Content`. With `autoExpand={false}`, the trace stays as it is while streaming, but a trace that is open when the run completes still collapses after `collapseDelay` unless the user toggled it.
+
+### Reasoning.Trigger
+
+Extends HeroUI `Disclosure.Trigger` props. Renders the loader, label, and chevron by default; children replace them. The trigger is a button inside a heading.
+
+| Prop           | Type     | Default | Description                             |
+| -------------- | -------- | ------- | --------------------------------------- |
+| `headingLevel` | `number` | `3`     | Level of the heading around the trigger |
+
+### Reasoning.Loader
+
+Shown while streaming, then fades out. Extends [Loader](https://heroui.pro/docs/react/components/loader) props.
+
+| Prop       | Type                                                                                                                                                        | Default  | Description                              |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------------------------------------- |
+| `variant`  | `"ring" \| "classic" \| "dots" \| "pulse" \| "scan" \| "grid" \| "shuffle" \| "wave" \| "sparkle" \| "atom" \| "morph" \| "helix" \| "twist" \| "infinity"` | `"grid"` | Indicator style                          |
+| `size`     | `"sm" \| "md" \| "lg"`                                                                                                                                      | `"sm"`   | Indicator size: 16, 20 or 24px           |
+| `children` | `ReactNode`                                                                                                                                                 | -        | `Loader.Indicator` or a custom indicator |
+
+### Reasoning.Label
+
+Supports native `span` props.
+
+| Prop       | Type                                                                   | Default | Description                                                        |
+| ---------- | ---------------------------------------------------------------------- | ------- | ------------------------------------------------------------------ |
+| `children` | `ReactNode \| ((renderProps: ReasoningLabelRenderProps) => ReactNode)` | -       | Replaces the default text. A function can return `defaultChildren` |
+
+`ReasoningLabelRenderProps` is `{status, isStreaming, duration, defaultChildren}`. The default texts are listed under [Localization](#localization).
+
+### Reasoning.Duration
+
+Renders `duration`, or nothing when it is empty. Children replace the text. Supports native `span` props.
+
+### Reasoning.Indicator
+
+Extends HeroUI `Disclosure.Indicator` props.
+
+### Reasoning.Content
+
+Extends HeroUI `Disclosure.Content` props. A collapsed panel uses `hidden="until-found"`, so find in page can open it. To cap a long trace, add `max-h-96 overflow-y-auto`.
+
+### Reasoning.Text
+
+Thinking text that keeps its line breaks. Renders nothing while empty, and works outside a `Reasoning`. Supports native `div` props.
+
+### Localization
+
+| Default text                | Where                                                | Override                            |
+| --------------------------- | ---------------------------------------------------- | ----------------------------------- |
+| "Thinking"                  | `Reasoning.Label` while `streaming`                  | Function child of `Reasoning.Label` |
+| "Thought for 9s"            | `Reasoning.Label` when `complete` with `duration`    | Function child of `Reasoning.Label` |
+| "Thought for a few seconds" | `Reasoning.Label` when `complete` without `duration` | Function child of `Reasoning.Label` |
+| "Stopped after 5s"          | `Reasoning.Label` when `stopped` with `duration`     | Function child of `Reasoning.Label` |
+| "Stopped thinking"          | `Reasoning.Label` when `stopped` without `duration`  | Function child of `Reasoning.Label` |
+| "Couldn't finish thinking"  | `Reasoning.Label` when `error`                       | Function child of `Reasoning.Label` |
+
+Return `defaultChildren` for statuses you don't handle, and render `Reasoning.Duration` where the time belongs. `duration` is shown as given, so format it for the user's locale yourself, for example with `Intl.DurationFormat`.
+
+```tsx
+<Reasoning duration={duration} status={status}>
+  <Reasoning.Trigger>
+    <Reasoning.Loader />
+    <Reasoning.Label>
+      {({defaultChildren, duration, status}) =>
+        status === "complete" && duration ? (
+          <>
+            Reasoned for <Reasoning.Duration />
+          </>
+        ) : (
+          defaultChildren
+        )
+      }
+    </Reasoning.Label>
+    <Reasoning.Indicator />
+  </Reasoning.Trigger>
+  <Reasoning.Content>
+    <Reasoning.Text>{text}</Reasoning.Text>
+  </Reasoning.Content>
+</Reasoning>
+```
+
+## Accessibility
+
+* The body has `aria-busy` while streaming. `Reasoning` adds no live region, since the chat log announces the answer, so place it inside a [Chat Conversation](https://heroui.pro/docs/react/components/chat-conversation).

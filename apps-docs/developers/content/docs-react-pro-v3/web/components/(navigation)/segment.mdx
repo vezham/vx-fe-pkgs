@@ -1,274 +1,19 @@
 ---
-title: 'Segment'
-description: 'A React segmented control for switching between a small set of mutually exclusive web options.'
+title: "Segment"
+description: "A React segmented control for switching between a small set of mutually exclusive web options."
 sourceUrl: https://heroui.pro/docs/react/components/segment
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
-<ComponentPreview name="pro-segment-default">
-
-```tsx
-'use client'
-
-import { Segment } from '@vezham/react-pro-v3'
-
-const tabs = [
-  { id: 'dashboard', label: 'Dashboard' },
-  { id: 'analytics', label: 'Analytics' },
-  { id: 'reports', label: 'Reports' },
-  { id: 'settings', label: 'Settings' }
-]
-
-export function Default() {
-  return (
-    <Segment defaultSelectedKey="dashboard">
-      {tabs.map(tab => (
-        <Segment.Item key={tab.id} id={tab.id}>
-          {tab.label}
-        </Segment.Item>
-      ))}
-    </Segment>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Anatomy
-
-Import the Segment component and access all parts using dot notation.
-Separators are optional; prefer omitting them by default and add them only when requested or
-when the control benefits from extra visual division.
-
-```tsx
-import { Segment } from '@vezham/react-pro-v3'
-
-<Segment>
-  <Segment.Item id="monthly">Monthly</Segment.Item>
-  <Segment.Item id="yearly">Yearly</Segment.Item>
-</Segment>
-```
-
-Place `Segment.Separator` inside each `Segment.Item` before the item content. Do not render
-separators directly under `Segment` or between `Segment.Item` siblings.
-
-## Ghost
-
-Use `variant="ghost"` for a transparent container with an accent-colored selection indicator — ideal for inline or minimal UI contexts where the segment shouldn't draw attention to itself.
-
-<ComponentPreview name="pro-segment-ghost">
-
-```tsx
-'use client'
-
-import { Segment } from '@vezham/react-pro-v3'
-
-const tabs = [
-  { id: '1w', label: '1W' },
-  { id: '4w', label: '4W' },
-  { id: '1y', label: '1Y' },
-  { id: 'mtd', label: 'MTD' },
-  { id: 'qtd', label: 'QTD' },
-  { id: 'ytd', label: 'YTD' },
-  { id: 'all', label: 'ALL' }
-]
-
-export function Ghost() {
-  return (
-    <Segment defaultSelectedKey="mtd" size="sm" variant="ghost">
-      {tabs.map(tab => (
-        <Segment.Item key={tab.id} id={tab.id}>
-          {tab.label}
-        </Segment.Item>
-      ))}
-    </Segment>
-  )
-}
-```
-
-</ComponentPreview>
-
-## With Separators
-
-<ComponentPreview name="pro-segment-with-separators">
-
-```tsx
-'use client'
-
-import { Segment } from '@vezham/react-pro-v3'
-
-const tabs = [
-  { id: 'dashboard', label: 'Dashboard' },
-  { id: 'analytics', label: 'Analytics' },
-  { id: 'reports', label: 'Reports' },
-  { id: 'settings', label: 'Settings' }
-]
-
-export function WithSeparators() {
-  return (
-    <Segment defaultSelectedKey="dashboard">
-      {tabs.map(tab => (
-        <Segment.Item key={tab.id} id={tab.id}>
-          <Segment.Separator />
-          {tab.label}
-        </Segment.Item>
-      ))}
-    </Segment>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Controlled
-
-<ComponentPreview name="pro-segment-controlled">
-
-```tsx
-'use client'
-
-import { useState } from 'react'
-import type { Key } from 'react-aria-components/Breadcrumbs'
-
-import { Segment } from '@vezham/react-pro-v3'
-
-const tabs = [
-  { id: 'dashboard', label: 'Dashboard' },
-  { id: 'analytics', label: 'Analytics' },
-  { id: 'reports', label: 'Reports' },
-  { id: 'settings', label: 'Settings' }
-]
-
-export function Controlled() {
-  const [selected, setSelected] = useState<Key>('analytics')
-
-  return (
-    <div className="flex flex-col items-start gap-4">
-      <Segment selectedKey={selected} onSelectionChange={setSelected}>
-        {tabs.map(tab => (
-          <Segment.Item key={tab.id} id={tab.id}>
-            {tab.label}
-          </Segment.Item>
-        ))}
-      </Segment>
-      <span className="text-muted text-sm">
-        Selected:{' '}
-        <strong className="text-foreground">{String(selected)}</strong>
-      </span>
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Disabled
-
-<ComponentPreview name="pro-segment-disabled">
-
-```tsx
-'use client'
-
-import { Segment } from '@vezham/react-pro-v3'
-
-const tabs = [
-  { id: 'dashboard', label: 'Dashboard' },
-  { id: 'analytics', label: 'Analytics' },
-  { id: 'reports', label: 'Reports' },
-  { id: 'settings', label: 'Settings' }
-]
-
-export function Disabled() {
-  return (
-    <Segment isDisabled defaultSelectedKey="dashboard">
-      {tabs.map(tab => (
-        <Segment.Item key={tab.id} id={tab.id}>
-          {tab.label}
-        </Segment.Item>
-      ))}
-    </Segment>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Disabled Item
-
-<ComponentPreview name="pro-segment-disabled-item">
-
-```tsx
-'use client'
-
-import { Segment } from '@vezham/react-pro-v3'
-
-export function DisabledItem() {
-  return (
-    <Segment defaultSelectedKey="dashboard">
-      <Segment.Item id="dashboard">Dashboard</Segment.Item>
-      <Segment.Item isDisabled id="analytics">
-        Analytics
-      </Segment.Item>
-      <Segment.Item id="reports">Reports</Segment.Item>
-    </Segment>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Sizes
-
-<ComponentPreview name="pro-segment-sizes">
-
-```tsx
-'use client'
-
-import { Segment } from '@vezham/react-pro-v3'
-
-const tabs = [
-  { id: 'dashboard', label: 'Dashboard' },
-  { id: 'analytics', label: 'Analytics' },
-  { id: 'reports', label: 'Reports' },
-  { id: 'settings', label: 'Settings' }
-]
-
-export function Sizes() {
-  return (
-    <div className="flex flex-col items-start gap-6">
-      {(['sm', 'md', 'lg'] as const).map(size => (
-        <div key={size} className="flex flex-col gap-2">
-          <span className="text-muted text-xs">{size}</span>
-          <Segment defaultSelectedKey="dashboard" size={size}>
-            {tabs.map(tab => (
-              <Segment.Item key={tab.id} id={tab.id}>
-                {tab.label}
-              </Segment.Item>
-            ))}
-          </Segment>
-        </div>
-      ))}
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Theme Switcher
-
 <ComponentPreview name="pro-segment-theme-switcher">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Segment } from '@vezham/react-pro-v3'
+import {Segment} from "@vezham/react-pro-v3";
 
 export function ThemeSwitcher() {
   return (
@@ -292,74 +37,30 @@ export function ThemeSwitcher() {
           strokeLinejoin="round"
           strokeWidth="2"
           viewBox="0 0 24 24"
-          width="16">
+          width="16"
+        >
           <path d="M3 5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm4 15h10m-8-4v4m6-4v4" />
         </svg>
       </Segment.Item>
     </Segment>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## Two Items
-
-<ComponentPreview name="pro-segment-two-items">
+## Anatomy
 
 ```tsx
-'use client'
+import {Segment} from "@vezham/react-pro-v3";
 
-import { Segment } from '@vezham/react-pro-v3'
-
-export function TwoItems() {
-  return (
-    <Segment defaultSelectedKey="monthly" size="sm">
-      <Segment.Item id="monthly">Monthly</Segment.Item>
-      <Segment.Item id="yearly">Yearly</Segment.Item>
-    </Segment>
-  )
-}
+<Segment>
+  <Segment.Item id="monthly">
+    <Segment.Separator /> {/* Optional */}
+    Monthly
+  </Segment.Item>
+</Segment>;
 ```
-
-</ComponentPreview>
-
-## With Icons
-
-<ComponentPreview name="pro-segment-with-icons">
-
-```tsx
-'use client'
-
-import ChartColumn from '@gravity-ui/icons/ChartColumn'
-import Gear from '@gravity-ui/icons/Gear'
-import LayoutList from '@gravity-ui/icons/LayoutList'
-import PersonFill from '@gravity-ui/icons/PersonFill'
-
-import { Segment } from '@vezham/react-pro-v3'
-
-const iconTabs = [
-  { icon: <LayoutList />, id: 'dashboard', label: 'Dashboard' },
-  { icon: <ChartColumn />, id: 'analytics', label: 'Analytics' },
-  { icon: <PersonFill />, id: 'team', label: 'Team' },
-  { icon: <Gear />, id: 'settings', label: 'Settings' }
-]
-
-export function WithIcons() {
-  return (
-    <Segment defaultSelectedKey="dashboard">
-      {iconTabs.map(tab => (
-        <Segment.Item key={tab.id} id={tab.id}>
-          {tab.icon}
-          {tab.label}
-        </Segment.Item>
-      ))}
-    </Segment>
-  )
-}
-```
-
-</ComponentPreview>
 
 ## Icon Expand
 
@@ -367,48 +68,46 @@ Use render props on `Segment.Item` to show only icons for unselected items and i
 
 <ComponentPreview name="pro-segment-icon-expand">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import Archive from '@gravity-ui/icons/Archive'
-import Comment from '@gravity-ui/icons/Comment'
-import House from '@gravity-ui/icons/House'
-import Video from '@gravity-ui/icons/Video'
+import Archive from "@gravity-ui/icons/Archive";
+import Comment from "@gravity-ui/icons/Comment";
+import House from "@gravity-ui/icons/House";
+import Video from "@gravity-ui/icons/Video";
 
-import { Segment } from '@vezham/react-pro-v3'
+import {Segment} from "@vezham/react-pro-v3";
 
 const tabs = [
-  { icon: <House />, id: 'home', label: 'Home' },
-  { icon: <Comment />, id: 'chat', label: 'Chat' },
-  { icon: <Video />, id: 'meetings', label: 'Meetings' },
-  { icon: <Archive />, id: 'inbox', label: 'Inbox' }
-]
+  {icon: <House />, id: "home", label: "Home"},
+  {icon: <Comment />, id: "chat", label: "Chat"},
+  {icon: <Video />, id: "meetings", label: "Meetings"},
+  {icon: <Archive />, id: "inbox", label: "Inbox"},
+];
 
 export function IconExpand() {
   return (
     <Segment defaultSelectedKey="meetings" variant="ghost">
-      {tabs.map(tab => (
-        <Segment.Item
-          key={tab.id}
-          className="w-auto"
-          id={tab.id}
-          style={{ gap: 0 }}>
-          {({ isSelected }) => (
+      {tabs.map((tab) => (
+        <Segment.Item key={tab.id} className="w-auto" id={tab.id} style={{gap: 0}}>
+          {({isSelected}) => (
             <>
               {tab.icon}
               <span
                 className="inline-grid transition-all duration-200 ease-out motion-reduce:transition-none"
                 style={{
-                  gridTemplateColumns: isSelected ? '1fr' : '0fr',
+                  gridTemplateColumns: isSelected ? "1fr" : "0fr",
                   minWidth: 0,
-                  opacity: isSelected ? 1 : 0
-                }}>
+                  opacity: isSelected ? 1 : 0,
+                }}
+              >
                 <span
                   className="overflow-hidden whitespace-nowrap transition-[padding] duration-200 ease-out motion-reduce:transition-none"
                   style={{
                     minWidth: 0,
-                    paddingInlineStart: isSelected ? '0.375rem' : 0
-                  }}>
+                    paddingInlineStart: isSelected ? "0.375rem" : 0,
+                  }}
+                >
                   {tab.label}
                 </span>
               </span>
@@ -417,40 +116,342 @@ export function IconExpand() {
         </Segment.Item>
       ))}
     </Segment>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## CSS Classes
+## Basic
 
-### Base & Size Classes
+Four text items with `defaultSelectedKey` setting the initial selection.
 
-- `.segment` - Base container with inline-flex layout and rounded corners
-- `.segment--sm` - Small size (28px height, smaller padding)
-- `.segment--md` - Medium size (32px height, default)
-- `.segment--lg` - Large size (40px height, larger padding)
+<ComponentPreview name="pro-segment-default">
 
-### Variant Classes
+````tsx
+"use client";
 
-- `.segment--ghost` - Ghost variant (transparent container, accent-colored indicator)
-- `.segment__item--ghost` - Ghost item (accent-foreground text when selected)
-- `.segment__indicator--ghost` - Ghost indicator (accent background, no shadow)
+import {Segment} from "@vezham/react-pro-v3";
 
-### Element Classes
+const tabs = [
+  {id: "dashboard", label: "Dashboard"},
+  {id: "analytics", label: "Analytics"},
+  {id: "reports", label: "Reports"},
+  {id: "settings", label: "Settings"},
+];
 
-- `.segment__item` - Individual toggle button
-- `.segment__item--sm` / `.segment__item--md` / `.segment__item--lg` - Item size variants
-- `.segment__indicator` - Animated selection indicator (positioned behind the selected item)
-- `.segment__separator` - Decorative divider between items (auto-hidden when adjacent to selected item)
+export function Default() {
+  return (
+    <Segment defaultSelectedKey="dashboard">
+      {tabs.map((tab) => (
+        <Segment.Item key={tab.id} id={tab.id}>
+          {tab.label}
+        </Segment.Item>
+      ))}
+    </Segment>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Two Items
+
+<ComponentPreview name="pro-segment-two-items">
+
+````tsx
+"use client";
+
+import {Segment} from "@vezham/react-pro-v3";
+
+export function TwoItems() {
+  return (
+    <Segment defaultSelectedKey="monthly" size="sm">
+      <Segment.Item id="monthly">Monthly</Segment.Item>
+      <Segment.Item id="yearly">Yearly</Segment.Item>
+    </Segment>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Ghost
+
+Use `variant="ghost"` for a transparent container with an accent-colored selection indicator: ideal for inline or minimal UI contexts where the segment shouldn't draw attention to itself.
+
+<ComponentPreview name="pro-segment-ghost">
+
+````tsx
+"use client";
+
+import {Segment} from "@vezham/react-pro-v3";
+
+const tabs = [
+  {id: "1w", label: "1W"},
+  {id: "4w", label: "4W"},
+  {id: "1y", label: "1Y"},
+  {id: "mtd", label: "MTD"},
+  {id: "qtd", label: "QTD"},
+  {id: "ytd", label: "YTD"},
+  {id: "all", label: "ALL"},
+];
+
+export function Ghost() {
+  return (
+    <Segment defaultSelectedKey="mtd" size="sm" variant="ghost">
+      {tabs.map((tab) => (
+        <Segment.Item key={tab.id} id={tab.id}>
+          {tab.label}
+        </Segment.Item>
+      ))}
+    </Segment>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Sizes
+
+<ComponentPreview name="pro-segment-sizes">
+
+````tsx
+"use client";
+
+import {Segment} from "@vezham/react-pro-v3";
+
+const tabs = [
+  {id: "dashboard", label: "Dashboard"},
+  {id: "analytics", label: "Analytics"},
+  {id: "reports", label: "Reports"},
+  {id: "settings", label: "Settings"},
+];
+
+export function Sizes() {
+  return (
+    <div className="flex flex-col items-start gap-6">
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <div key={size} className="flex flex-col gap-2">
+          <span className="text-muted text-xs">{size}</span>
+          <Segment defaultSelectedKey="dashboard" size={size}>
+            {tabs.map((tab) => (
+              <Segment.Item key={tab.id} id={tab.id}>
+                {tab.label}
+              </Segment.Item>
+            ))}
+          </Segment>
+        </div>
+      ))}
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## With Icons
+
+<ComponentPreview name="pro-segment-with-icons">
+
+````tsx
+"use client";
+
+import ChartColumn from "@gravity-ui/icons/ChartColumn";
+import Gear from "@gravity-ui/icons/Gear";
+import LayoutList from "@gravity-ui/icons/LayoutList";
+import PersonFill from "@gravity-ui/icons/PersonFill";
+
+import {Segment} from "@vezham/react-pro-v3";
+
+const iconTabs = [
+  {icon: <LayoutList />, id: "dashboard", label: "Dashboard"},
+  {icon: <ChartColumn />, id: "analytics", label: "Analytics"},
+  {icon: <PersonFill />, id: "team", label: "Team"},
+  {icon: <Gear />, id: "settings", label: "Settings"},
+];
+
+export function WithIcons() {
+  return (
+    <Segment defaultSelectedKey="dashboard">
+      {iconTabs.map((tab) => (
+        <Segment.Item key={tab.id} id={tab.id}>
+          {tab.icon}
+          {tab.label}
+        </Segment.Item>
+      ))}
+    </Segment>
+  );
+}
+````
+
+</ComponentPreview>
+
+## With Separators
+
+Separators are optional. Omit them by default and add them only when the control benefits from extra visual division. Place `Segment.Separator` inside each `Segment.Item`, before the item content. Do not render separators directly under `Segment` or between `Segment.Item` siblings.
+
+<ComponentPreview name="pro-segment-with-separators">
+
+````tsx
+"use client";
+
+import {Segment} from "@vezham/react-pro-v3";
+
+const tabs = [
+  {id: "dashboard", label: "Dashboard"},
+  {id: "analytics", label: "Analytics"},
+  {id: "reports", label: "Reports"},
+  {id: "settings", label: "Settings"},
+];
+
+export function WithSeparators() {
+  return (
+    <Segment defaultSelectedKey="dashboard">
+      {tabs.map((tab) => (
+        <Segment.Item key={tab.id} id={tab.id}>
+          <Segment.Separator />
+          {tab.label}
+        </Segment.Item>
+      ))}
+    </Segment>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Disabled
+
+<ComponentPreview name="pro-segment-disabled">
+
+````tsx
+"use client";
+
+import {Segment} from "@vezham/react-pro-v3";
+
+const tabs = [
+  {id: "dashboard", label: "Dashboard"},
+  {id: "analytics", label: "Analytics"},
+  {id: "reports", label: "Reports"},
+  {id: "settings", label: "Settings"},
+];
+
+export function Disabled() {
+  return (
+    <Segment isDisabled defaultSelectedKey="dashboard">
+      {tabs.map((tab) => (
+        <Segment.Item key={tab.id} id={tab.id}>
+          {tab.label}
+        </Segment.Item>
+      ))}
+    </Segment>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Disabled Item
+
+<ComponentPreview name="pro-segment-disabled-item">
+
+````tsx
+"use client";
+
+import {Segment} from "@vezham/react-pro-v3";
+
+export function DisabledItem() {
+  return (
+    <Segment defaultSelectedKey="dashboard">
+      <Segment.Item id="dashboard">Dashboard</Segment.Item>
+      <Segment.Item isDisabled id="analytics">
+        Analytics
+      </Segment.Item>
+      <Segment.Item id="reports">Reports</Segment.Item>
+    </Segment>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Controlled
+
+<ComponentPreview name="pro-segment-controlled">
+
+````tsx
+"use client";
+
+import type {Key} from "react-aria-components/Breadcrumbs";
+
+import {useState} from "react";
+
+import {Segment} from "@vezham/react-pro-v3";
+
+const tabs = [
+  {id: "dashboard", label: "Dashboard"},
+  {id: "analytics", label: "Analytics"},
+  {id: "reports", label: "Reports"},
+  {id: "settings", label: "Settings"},
+];
+
+export function Controlled() {
+  const [selected, setSelected] = useState<Key>("analytics");
+
+  return (
+    <div className="flex flex-col items-start gap-4">
+      <Segment selectedKey={selected} onSelectionChange={setSelected}>
+        {tabs.map((tab) => (
+          <Segment.Item key={tab.id} id={tab.id}>
+            {tab.label}
+          </Segment.Item>
+        ))}
+      </Segment>
+      <span className="text-muted text-sm">
+        Selected: <strong className="text-foreground">{String(selected)}</strong>
+      </span>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+The Segment component uses these CSS classes:
+
+#### Base Classes
+
+* `.segment`: Base container with inline-flex layout and rounded corners
+* `.segment__item`: Individual toggle button
+* `.segment__indicator`: Animated selection indicator (positioned behind the selected item)
+* `.segment__separator`: Decorative divider between items (auto-hidden when adjacent to selected item)
+
+#### Size Classes
+
+* `.segment--sm`: Small size (28px height, smaller padding)
+* `.segment--md`: Medium size (32px height, default)
+* `.segment--lg`: Large size (40px height, larger padding)
+* `.segment__item--sm` / `.segment__item--md` / `.segment__item--lg`: Item size variants
+
+#### Variant Classes
+
+* `.segment--ghost`: Ghost variant (transparent container, accent-colored indicator)
+* `.segment__item--ghost`: Ghost item (accent-foreground text when selected)
+* `.segment__indicator--ghost`: Ghost indicator (accent background, no shadow)
 
 ### Interactive States
 
-- **Selected**: `[data-selected="true"]` on `.segment__item` (foreground color change)
-- **Hover**: `:hover` or `[data-hovered="true"]` on unselected `.segment__item` (opacity reduction)
-- **Focus visible**: `:focus-visible` or `[data-focus-visible="true"]` on `.segment__item` (focus ring)
-- **Disabled**: `:disabled` or `[data-disabled="true"]` or `[aria-disabled="true"]` on `.segment__item` (reduced opacity)
+* **Selected**: `[data-selected="true"]` on `.segment__item` (foreground color change)
+* **Hover**: `:hover` or `[data-hovered="true"]` on unselected `.segment__item` (opacity reduction)
+* **Focus visible**: `:focus-visible` or `[data-focus-visible="true"]` on `.segment__item` (focus ring)
+* **Disabled**: `:disabled` or `[data-disabled="true"]` or `[aria-disabled="true"]` on `.segment__item` (reduced opacity)
 
 ## API Reference
 

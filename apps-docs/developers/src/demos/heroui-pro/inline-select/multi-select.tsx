@@ -1,21 +1,23 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Key} from "@vezham/react-v3";
 
-import { InlineSelect } from '@vezham/react-pro-v3'
-import type { Key } from '@vezham/react-v3'
-import { ListBox } from '@vezham/react-v3'
+import {ListBox} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {InlineSelect} from "@vezham/react-pro-v3";
 
 export function MultiSelect() {
-  const [channels, setChannels] = useState<Key[]>(['email', 'push'])
+  const [channels, setChannels] = useState<Key[]>(["email", "push"]);
 
   return (
     <InlineSelect
       aria-label="Notification channels"
       selectionMode="multiple"
       value={channels}
-      onChange={keys => setChannels(keys as Key[])}>
+      onChange={(keys) => setChannels(keys as Key[])}
+    >
       <InlineSelect.Trigger>
         <InlineSelect.Value />
         <InlineSelect.Indicator />
@@ -37,5 +39,5 @@ export function MultiSelect() {
         </ListBox>
       </InlineSelect.Popover>
     </InlineSelect>
-  )
+  );
 }

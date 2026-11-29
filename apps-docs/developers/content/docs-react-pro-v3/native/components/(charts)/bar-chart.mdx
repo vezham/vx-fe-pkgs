@@ -1,399 +1,230 @@
 ---
-title: 'BarChart'
-description: 'A bar chart for visualizing categorical data with single, grouped, and stacked column layouts.'
+title: "BarChart"
+description: "A bar chart for comparing categories with single, grouped, stacked, and horizontal bar layouts."
 sourceUrl: https://heroui.pro/docs/native/components/bar-chart
-status: updated
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/bar-chart-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/bar-chart-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/bar-chart"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="BarChart preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/bar-chart-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/bar-chart-docs-dark.mp4" href="https://heroui.pro/docs/native/components/bar-chart" linkLabel="Preview on HeroUI Pro" aria-label="BarChart preview" />
 
-> `BarChart` renders a Skia cartesian chart with themed `Bar`, `BarGroup`, and `StackedBar` parts and an animation cascade. Rendering a chart requires the optional `react-native-skia` peer (`>=3.0.0`).
+> `BarChart` runs on the UI thread. React renders the parts once; data changes, layout, animations, scrubbing and labels update through Reanimated shared values without re-rendering. Rendering a chart requires the optional `react-native-skia` peer (`>=3.0.0`).
 
 ## Import
 
 ```tsx
-import { BarChart } from 'heroui-native-pro'
+import { BarChart } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
 
 ```tsx
-<BarChart data={...} xKey="..." yKeys={[...]}>
-  {({ points, chartBounds }) => (
-    <>
-      <BarChart.Bar points={...} chartBounds={chartBounds} />
-      <BarChart.BarGroup chartBounds={chartBounds}>
-        <BarChart.BarGroupItem points={...} />
-      </BarChart.BarGroup>
-      <BarChart.StackedBar points={[...]} chartBounds={chartBounds} />
-    </>
-  )}
+<BarChart data={...} xKey="...">
+  <BarChart.Grid />
+  <BarChart.XAxis />
+  <BarChart.YAxis />
+  <BarChart.Bar dataKey="..." />
+  <BarChart.Crosshair />
+  <BarChart.Tooltip dataKey="..." />
 </BarChart>
 
 ```
 
-- **BarChart**: Root container that wraps the Skia cartesian chart in a themed outer `View`. Applies a default `domainPadding` and accepts an `animation` prop for cascading `"disable-all"` to animated compound parts through `AnimationSettingsProvider`. Forwards `ref` to the underlying chart.
-- **BarChart.Bar**: Themed Skia bar series for a single `yKey`. Uniwind-wrapped Skia primitive whose fill is driven by `colorClassName`. Defaults `roundedCorners` to small top radii and respects cascaded `isAllAnimationsDisabled`: when disabled, the `animate` prop is dropped.
-- **BarChart.BarGroup**: Clustered (side-by-side) bars for multiple series per category. Reads child `BarChart.BarGroupItem` props, computes per-series Skia paths with `useBarGroupPaths`, and renders themed bars while reporting the resolved `barWidth`, `groupWidth`, and `gapWidth` through `onBarSizeChange`.
-- **BarChart.BarGroupItem**: One series inside a `BarChart.BarGroup`. Same Uniwind `colorClassName` and `animate` cascade as `BarChart.Bar`.
-- **BarChart.StackedBar**: Stacked columns built from an ordered array of `PointsArray` entries (bottom of the stack first). Gates `animate` through the same animation cascade.
+* **BarChart**: Root. Takes the rows, the category field `xKey` and the parts. Every category gets an equal slot.
+* **BarChart.Bar**: One series. Bars without a `stack` id stand side by side in each category; bars sharing one stack in render order.
+* **BarChart.Grid**: Lines at the value ticks.
+* **BarChart.XAxis**, **BarChart.YAxis**: Category and value labels (swapped when horizontal).
+* **BarChart.Crosshair**, **BarChart.Tooltip**: Press-and-drag inspection, same as on `LineChart`.
 
 ## Usage
 
 ### Basic usage
 
-Provide `data`, `xKey`, and `yKeys`, then render a `BarChart.Bar` for the series in the children render function. Pass `chartBounds` from the render args so the chart can size the columns.
-
 ```tsx
-<BarChart data={DATA} xKey="month" yKeys={['sales']} wrapperClassName="h-52">
-  {({ points, chartBounds }) => (
-    <BarChart.Bar points={points.sales} chartBounds={chartBounds} />
-  )}
+<BarChart data={SALES} xKey="month" className="h-[220px]">
+  <BarChart.Grid />
+  <BarChart.XAxis />
+  <BarChart.YAxis />
+  <BarChart.Bar dataKey="sales" />
 </BarChart>
+
 ```
 
-### Custom bar width and rounded corners
+### Bar size and corners
 
-Tune column thickness with `barWidth` and round individual corners through `roundedCorners`.
+By default the bars of a category fill `barRatio` (60%) of its slot. `barSize` sets a fixed thickness instead. `radius` rounds the value end of each bar.
 
 ```tsx
-<BarChart.Bar
-  points={points.sales}
-  chartBounds={chartBounds}
-  barWidth={12}
-  roundedCorners={{
-    topLeft: 12,
-    topRight: 12,
-    bottomLeft: 12,
-    bottomRight: 12
-  }}
-/>
+<BarChart.Bar dataKey="sales" barSize={12} radius={12} />
+
 ```
 
 ### Grouped bars
 
-Render `BarChart.BarGroup` with one `BarChart.BarGroupItem` per series. Pass distinct `colorClassName` values so the clustered columns are visually separable.
+Bars without a `stack` id stand side by side, `barGap` apart, in render order.
 
 ```tsx
-<BarChart
-  data={DATA}
-  xKey="month"
-  yKeys={['online', 'retail', 'direct']}
-  wrapperClassName="h-52">
-  {({ points, chartBounds }) => (
-    <BarChart.BarGroup chartBounds={chartBounds} barWidth={10}>
-      <BarChart.BarGroupItem
-        points={points.online}
-        colorClassName="accent-chart-3"
-      />
-      <BarChart.BarGroupItem
-        points={points.retail}
-        colorClassName="accent-chart-2"
-      />
-      <BarChart.BarGroupItem
-        points={points.direct}
-        colorClassName="accent-chart-1"
-      />
-    </BarChart.BarGroup>
-  )}
+<BarChart data={REVENUE_BY_CHANNEL} xKey="month" className="h-[220px]">
+  <BarChart.YAxis format={formatThousands} />
+  <BarChart.Bar dataKey="online" colorClassName="accent-chart-3" />
+  <BarChart.Bar dataKey="retail" colorClassName="accent-chart-2" />
+  <BarChart.Bar dataKey="direct" colorClassName="accent-chart-1" />
 </BarChart>
+
 ```
 
 ### Stacked bars
 
-Compute the per-row stack maximum and pass it as the `y` domain so each stack matches the data scale. `points` for `BarChart.StackedBar` is an ordered array — index `0` is the bottom of the stack.
+Give every layer the same `stack` id. The first one rendered is the bottom layer, and only the top layer gets rounded corners.
+
+```tsx
+<BarChart.Bar dataKey="starter" stack="plan" colorClassName="accent-chart-1" />
+<BarChart.Bar dataKey="pro" stack="plan" colorClassName="accent-chart-3" />
+<BarChart.Bar dataKey="enterprise" stack="plan" colorClassName="accent-chart-4" />
+
+```
+
+Different stack ids stand side by side, so grouped stacks work too.
+
+### Horizontal bars
+
+`orientation="horizontal"` lists the categories down the left side, in row order from the top. The `YAxis` then shows the categories and the `XAxis` the values; the grid draws vertical lines.
 
 ```tsx
 <BarChart
-  data={DATA}
-  xKey="quarter"
-  yKeys={['starter', 'pro', 'enterprise']}
-  domain={{ y: [0, maxStackTotal] }}
-  wrapperClassName="h-52">
-  {({ points, chartBounds }) => (
-    <BarChart.StackedBar
-      chartBounds={chartBounds}
-      points={[points.starter, points.pro, points.enterprise]}
-      colors={[starterColor, proColor, enterpriseColor]}
-      barWidth={32}
-    />
-  )}
+  data={TOP_PRODUCTS}
+  xKey="product"
+  orientation="horizontal"
+  className="h-[220px]"
+>
+  <BarChart.Grid />
+  <BarChart.XAxis />
+  <BarChart.YAxis />
+  <BarChart.Bar dataKey="units" barSize={12} radius={12} />
 </BarChart>
+
 ```
 
-### Round only the top of a stack
+### Gradient fill
 
-Use `barOptions` to receive each segment's position in the stack. Apply `roundedCorners` only when `isTop` is true so the cap of the column is rounded while inner segments stay square.
+`colors` takes gradient stops from the base of the plot to its far end (bottom to top, or left to right when horizontal). Read theme colors with `useCSSVariable`.
 
 ```tsx
-<BarChart.StackedBar
-  chartBounds={chartBounds}
-  points={[points.starter, points.pro, points.enterprise]}
-  colors={[starterColor, proColor, enterpriseColor]}
-  barOptions={({ isTop }) => ({
-    roundedCorners: isTop
-      ? { topLeft: 10, topRight: 10, bottomLeft: 0, bottomRight: 0 }
-      : undefined
-  })}
-/>
+const colors = [chart1, chart3, chart5];
+
+<BarChart.Bar dataKey="sales" colors={colors} radius={8} />;
+
 ```
 
-### Animate data transitions
+### Animations
 
-Pass an `animate` config to `BarChart.Bar` (or `BarChart.BarGroupItem` / `BarChart.StackedBar`) to interpolate the Skia bar paths when the underlying `points` change. Useful for timeframe toggles, filter swaps, or live-updating series.
-
-> Skia can only interpolate paths with the same number of points. If the number of bars changes between renders, the path snaps instead of animating. Keep each dataset's row count consistent when driving `animate` from variable-length data.
-
-> To get an enter animation on first paint, render the chart with placeholder values close to `0` (same row count as the real data) and swap to the actual values once you're ready — for example on screen focus, after a fetch resolves, or behind a loading flag. Because the bar count stays the same, each column animates from the near-zero baseline up to its real height.
+A new `data` array animates the bars to their new values (`animate` on the root). `animateIn` grows the bars out of the baseline on mount (down for negative values); change `resetKey` to replay it.
 
 ```tsx
-<BarChart.Bar
-  points={points.sales}
-  chartBounds={chartBounds}
-  animate={{ type: 'timing', duration: 500 }}
-/>
+<BarChart.Bar dataKey="sales" animateIn={600} resetKey={replay} />
+
 ```
 
-### Categorical X-axis tick values
+### Value axis
 
-When the X field is a `string`, the default tick generator can return fractional positions and render the literal `"undefined"` for labels at those ticks. Generate integer indices for `xAxis.tickValues` to keep labels aligned.
+The value axis always includes zero, and its ends are rounded out to whole ticks, so the top and bottom grid lines frame the bars. `yDomain` fixes either end.
 
 ```tsx
-const tickValues = Array.from({ length: DATA.length }, (_, index) => index);
+<BarChart data={SALES} xKey="month" yDomain={{ max: 100 }}>
 
-<BarChart
-  data={DATA}
-  xKey="month"
-  yKeys={['sales']}
-  xAxis={{ tickValues }}
-  wrapperClassName="h-52">
-  {({ points, chartBounds }) => (
-    <BarChart.Bar points={points.sales} chartBounds={chartBounds} />
-  )}
+```
+
+### Category labels
+
+Every category label is shown when they fit. Otherwise every n-th label is shown, evenly spaced, so neighbours keep at least `gap` pixels between them.
+
+### Press-and-drag inspection
+
+```tsx
+<BarChart data={SALES} xKey="month" className="h-[220px]">
+  <BarChart.Bar dataKey="sales" />
+  <BarChart.Crosshair />
+  <BarChart.Tooltip dataKey="sales" followPoint />
 </BarChart>
+
 ```
 
-### Gradient fill with useBarPath
-
-`BarChart.Bar` does not pass children through to its Skia `Path`. To paint a shader on a column, build the bar path with `useBarPath` and render a Skia `<Path>` directly with a `<LinearGradient>` child.
-
-```tsx
-import { useBarPath } from 'heroui-native-pro'
-import { LinearGradient, Path, vec } from 'react-native-skia'
-
-function GradientBars({ points, chartBounds }) {
-  const { path } = useBarPath(
-    points,
-    chartBounds,
-    0.25,
-    { topLeft: 8, topRight: 8, bottomLeft: 0, bottomRight: 0 },
-    16
-  )
-
-  const cx = (chartBounds.left + chartBounds.right) / 2
-
-  return (
-    <Path path={path} style="fill">
-      <LinearGradient
-        colors={[bottomColor, midColor, topColor]}
-        start={vec(cx, chartBounds.bottom)}
-        end={vec(cx, chartBounds.top)}
-      />
-    </Path>
-  )
-}
-```
+See `LineChart` for formatters, `onSelect` and custom tooltip content; they work the same way.
 
 ## Example
 
 ```tsx
-import { Card } from 'heroui-native'
-import { BarChart } from 'heroui-native-pro'
-import { View } from 'react-native'
+import { Card } from 'heroui-native';
+import { BarChart } from 'heroui-native-pro';
+import { View } from 'react-native';
 
-const SALES_DATA = [
+const DATA = [
   { month: 'Jan', sales: 18 },
   { month: 'Feb', sales: 32 },
   { month: 'Mar', sales: 28 },
   { month: 'Apr', sales: 45 },
   { month: 'May', sales: 38 },
   { month: 'Jun', sales: 52 },
-  { month: 'Jul', sales: 42 },
-  { month: 'Aug', sales: 55 },
-  { month: 'Sep', sales: 48 },
-  { month: 'Oct', sales: 60 },
-  { month: 'Nov', sales: 53 },
-  { month: 'Dec', sales: 58 }
-]
+];
 
-const categoryAxisTickValues = (count: number): number[] =>
-  Array.from({ length: count }, (_, index) => index)
+const formatWhole = (value: number) => {
+  'worklet';
+  return `${Math.round(value)}`;
+};
 
-export default function DailySalesChart() {
+export default function SalesChart() {
   return (
-    <View className="w-full flex-1 justify-center px-5">
+    <View className="flex-1 justify-center px-5">
       <Card>
-        <Card.Header className="mb-3">
-          <Card.Title className="text-sm">Daily sales</Card.Title>
-          <Card.Description className="text-muted text-xs">
-            Units sold per month
-          </Card.Description>
+        <Card.Header>
+          <Card.Title>Daily sales</Card.Title>
         </Card.Header>
         <Card.Body>
-          <BarChart
-            data={SALES_DATA}
-            xKey="month"
-            yKeys={['sales']}
-            domain={{ y: [0, 60] }}
-            xAxis={{ tickValues: categoryAxisTickValues(SALES_DATA.length) }}
-            yAxis={[
-              { formatYLabel: (value: number) => `${Math.round(value)}` }
-            ]}
-            wrapperClassName="h-[220px]">
-            {({ points, chartBounds }) => (
-              <BarChart.Bar
-                points={points.sales}
-                chartBounds={chartBounds}
-                barWidth={12}
-                colorClassName="accent-chart-3"
-                roundedCorners={{
-                  topLeft: 12,
-                  topRight: 12,
-                  bottomLeft: 12,
-                  bottomRight: 12
-                }}
-                animate={{ type: 'timing', duration: 1000 }}
-              />
-            )}
+          <BarChart data={DATA} xKey="month" className="h-[220px]">
+            <BarChart.Grid />
+            <BarChart.XAxis />
+            <BarChart.YAxis format={formatWhole} />
+            <BarChart.Bar dataKey="sales" barSize={16} radius={8} />
+            <BarChart.Crosshair />
+            <BarChart.Tooltip dataKey="sales" followPoint />
           </BarChart>
         </Card.Body>
       </Card>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
 
 ### BarChart
 
-| prop               | type                    | default                                      | description                                                                                                                      |
-| ------------------ | ----------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `wrapperClassName` | `string`                | -                                            | Additional Tailwind classes for the outer `View` that wraps the chart. Required for chart height (e.g. `h-52`)                   |
-| `domainPadding`    | `SidedNumber`           | `{ top: 8, bottom: 8, left: 12, right: 12 }` | Padding (in pixels) added inside the chart bounds. A caller-supplied value replaces the default object in full                   |
-| `animation`        | `BarChartRootAnimation` | -                                            | Animation configuration for the chart root. Accepts `"disable-all"` to cascade animation skipping to all animated compound parts |
+Same props as [`LineChart`](/docs/ui/react-pro-v3/native/components/line-chart#linechart), plus:
 
-Accepts `CartesianChart` props (`data`, `xKey`, `yKeys`, `children`, `xAxis`, `yAxis`, `domain`, `chartPressState`, `axisOptions`, `ref`, etc.) in addition to the BarChart-specific props above.
-
-#### BarChartRootAnimation
-
-Animation configuration for the root component. Can be:
-
-- `false` or `"disabled"`: Disable only root animations
-- `"disable-all"`: Disable all animations including animated compound parts
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration with a `state` field for the same disabling semantics
-
-The root does not drive any of its own animated styles; its sole animation responsibility is cascading `isAllAnimationsDisabled` to compound parts that do animate.
+| prop            | type                         | default      | description                                                            |
+| --------------- | ---------------------------- | ------------ | ---------------------------------------------------------------------- |
+| `orientation`   | `'vertical' \| 'horizontal'` | `'vertical'` | `horizontal` lists the categories down the side and draws bars across. |
+| `domainPadding` | `number`                     | `0`          | Pixels between the plot edges and the outermost values.                |
 
 ### BarChart.Bar
 
-| prop             | type                  | default                       | description                                                                                                           |
-| ---------------- | --------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `colorClassName` | `string`              | `'accent-chart-3'`            | Uniwind `accent-*` class for the bar fill. Resolves to the Skia `color` prop; pass `color` directly to bypass Uniwind |
-| `roundedCorners` | `RoundedCorners`      | `{ topLeft: 4, topRight: 4 }` | Per-corner radii for the bar path                                                                                     |
-| `animate`        | `PathAnimationConfig` | -                             | Path-interpolation config applied when `points` change. Dropped when cascaded `isAllAnimationsDisabled` is true       |
-| `className`      | `string`              | -                             | Uniwind class forwarded to the underlying Skia `Bar`                                                                  |
+| prop             | type                | default            | description                                                                                                 |
+| ---------------- | ------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `dataKey`        | `string`            | -                  | Field of each row to plot.                                                                                  |
+| `colorClassName` | `string`            | `'accent-chart-3'` | Uniwind color class for the fill.                                                                           |
+| `colors`         | `string[]`          | -                  | Gradient stops from the base of the plot to its far end; replaces color.                                    |
+| `opacity`        | `number`            | `1`                | Fill opacity.                                                                                               |
+| `stack`          | `string`            | -                  | Bars with the same id stack in render order; others stand side by side.                                     |
+| `radius`         | `number`            | `4`                | Corner radius at the value end. Only the top of a stack is rounded.                                         |
+| `barSize`        | `number`            | -                  | Fixed bar thickness in pixels.                                                                              |
+| `barRatio`       | `number`            | `0.6`              | Share of each category's slot its bars fill together.                                                       |
+| `barGap`         | `number`            | `4`                | Space between bars standing side by side.                                                                   |
+| `animateIn`      | `boolean \| number` | -                  | Grows the series out of its baseline on mount (down for values below it); a number sets the duration in ms. |
+| `resetKey`       | `unknown`           | -                  | Changing it replays `animateIn`.                                                                            |
+| `axis`           | `'left' \| 'right'` | `'left'`           | Y-axis the bars are plotted against (see `ComposedChart`).                                                  |
 
-Only the props affected by the HeroUI Native wrapper are listed above. These props pass through: `points`, `chartBounds`, `barWidth`, `innerPadding`, and Skia paint props.
+### BarChart.Grid, XAxis, YAxis, Crosshair, Tooltip
 
-### BarChart.BarGroup
-
-| prop                  | type        | default | description                                                  |
-| --------------------- | ----------- | ------- | ------------------------------------------------------------ |
-| `children`            | `ReactNode` | -       | One or more `BarChart.BarGroupItem` children, one per series |
-| `betweenGroupPadding` | `number`    | `0.25`  | Fractional padding between adjacent groups (`0`–`1`)         |
-| `withinGroupPadding`  | `number`    | `0.25`  | Fractional padding between bars inside a group (`0`–`1`)     |
-
-Grouped bars are laid out with `useBarGroupPaths`. The bar paths and themed fills come from rendering one styled `BarGroup.Bar` per child, which is why children must be `BarChart.BarGroupItem` elements. These props pass through: `chartBounds`, `barWidth`, `barCount`, `roundedCorners`, and `onBarSizeChange`.
-
-### BarChart.BarGroupItem
-
-| prop             | type                  | default            | description                                                                                                           |
-| ---------------- | --------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `colorClassName` | `string`              | `'accent-chart-3'` | Uniwind `accent-*` class for the bar fill. Resolves to the Skia `color` prop; pass `color` directly to bypass Uniwind |
-| `animate`        | `PathAnimationConfig` | -                  | Path-interpolation config applied when `points` change. Dropped when cascaded `isAllAnimationsDisabled` is true       |
-| `className`      | `string`              | -                  | Uniwind class forwarded to the underlying Skia `Bar`                                                                  |
-
-Only the props affected by the HeroUI Native wrapper are listed above. The `chartBounds`, `barWidth`, and `roundedCorners` props are computed by the parent `BarChart.BarGroup` and should not be supplied directly on the item. Other paint props pass through.
-
-### BarChart.StackedBar
-
-| prop      | type                  | default | description                                                                                                     |
-| --------- | --------------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
-| `animate` | `PathAnimationConfig` | -       | Path-interpolation config applied when `points` change. Dropped when cascaded `isAllAnimationsDisabled` is true |
-
-Only the props affected by the HeroUI Native wrapper are listed above. These props pass through: `points`, `chartBounds`, `colors`, `barWidth`, `innerPadding`, and `barOptions`. For correct stacking, callers typically set `domain={{ y: [0, maxStackSum] }}` on the root when auto-domain is insufficient.
-
-## Hooks
-
-### useBarPath
-
-Build custom Skia `<Path />` renderings on the same `PointsArray` `BarChart.Bar` consumes — useful for layering shaders, gradients, or custom strokes on top of standard bars.
-
-```tsx
-import { useBarPath } from 'heroui-native-pro'
-import { Path } from 'react-native-skia'
-
-function CustomBar({ points, chartBounds }) {
-  const { path } = useBarPath(points, chartBounds, 0.2, {
-    topLeft: 4,
-    topRight: 4
-  })
-
-  return <Path path={path} style="fill" color="red" />
-}
-```
-
-### useBarGroupPaths
-
-Computes clustered-group bar paths outside of `BarChart.BarGroup` — useful when rendering custom Skia primitives per series while keeping the same layout the themed group uses internally.
-
-```tsx
-import { useBarGroupPaths } from 'heroui-native-pro'
-
-const { paths, barWidth, groupWidth, gapWidth } = useBarGroupPaths(
-  [points.online, points.retail, points.direct],
-  chartBounds,
-  0.25,
-  0.25
-)
-```
-
-### useStackedBarPaths
-
-Computes stacked-segment paths outside of `BarChart.StackedBar` — useful when each segment needs its own shader or post-processing while staying aligned with the standard stack layout.
-
-```tsx
-import { useStackedBarPaths } from 'heroui-native-pro'
-
-const { paths } = useStackedBarPaths(
-  [points.starter, points.pro, points.enterprise],
-  chartBounds,
-  0.2
-)
-```
+Same as on [`LineChart`](/docs/ui/react-pro-v3/native/components/line-chart#api-reference).

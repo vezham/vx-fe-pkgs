@@ -95,7 +95,7 @@
           "slug": "agenda",
           "title": "Agenda",
           "variants": 1,
-          "status": null,
+          "status": "updated",
           "images": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-agenda.png",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-agenda.png"
@@ -165,7 +165,7 @@
           "slug": "holo-card",
           "title": "Holo Card",
           "variants": 8,
-          "status": "new",
+          "status": null,
           "images": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-holoCard.png",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-holoCard.png"
@@ -175,7 +175,7 @@
           "slug": "hover-card",
           "title": "Hover Card",
           "variants": 6,
-          "status": "updated",
+          "status": null,
           "images": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-hoverCard.png",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-hoverCard.png"
@@ -245,7 +245,7 @@
           "slug": "map",
           "title": "Map",
           "variants": 10,
-          "status": "new",
+          "status": "updated",
           "images": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-map.png",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-map.png"
@@ -278,10 +278,20 @@
       "title": "AI",
       "components": [
         {
+          "slug": "approval-card",
+          "title": "Approval Card",
+          "variants": 3,
+          "status": "new",
+          "images": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-approvalCard.png",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-approvalCard.png"
+          }
+        },
+        {
           "slug": "chain-of-thought",
           "title": "Chain Of Thought",
-          "variants": 4,
-          "status": null,
+          "variants": 2,
+          "status": "updated",
           "images": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-chainOfThought.png",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-chainOfThought.png"
@@ -301,7 +311,7 @@
           "slug": "chat-conversation",
           "title": "Chat Conversation",
           "variants": 3,
-          "status": null,
+          "status": "updated",
           "images": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-chatConversation.png",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-chatConversation.png"
@@ -321,7 +331,7 @@
           "slug": "chat-loader",
           "title": "Chat Loader",
           "variants": 1,
-          "status": null,
+          "status": "updated",
           "images": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-chatLoader.png",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-chatLoader.png"
@@ -330,8 +340,8 @@
         {
           "slug": "chat-message",
           "title": "Chat Message",
-          "variants": 3,
-          "status": null,
+          "variants": 4,
+          "status": "updated",
           "images": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-chatMessage.png",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-chatMessage.png"
@@ -341,7 +351,7 @@
           "slug": "chat-message-actions",
           "title": "Chat Message Actions",
           "variants": 3,
-          "status": null,
+          "status": "updated",
           "images": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-chatMessageActions.png",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-chatMessageActions.png"
@@ -350,8 +360,8 @@
         {
           "slug": "chat-source",
           "title": "Chat Source",
-          "variants": 5,
-          "status": null,
+          "variants": 4,
+          "status": "updated",
           "images": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-chatSource.png",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-chatSource.png"
@@ -378,6 +388,16 @@
           }
         },
         {
+          "slug": "loader",
+          "title": "Loader",
+          "variants": 4,
+          "status": "new",
+          "images": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-loader.png",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-loader.png"
+          }
+        },
+        {
           "slug": "markdown",
           "title": "Markdown",
           "variants": 3,
@@ -388,10 +408,20 @@
           }
         },
         {
+          "slug": "model-selector",
+          "title": "Model Selector",
+          "variants": 4,
+          "status": "new",
+          "images": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-modelSelector.png",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-modelSelector.png"
+          }
+        },
+        {
           "slug": "prompt-input",
           "title": "Prompt Input",
           "variants": 9,
-          "status": "new",
+          "status": "updated",
           "images": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-promptInput.png",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-promptInput.png"
@@ -401,10 +431,20 @@
           "slug": "prompt-suggestion",
           "title": "Prompt Suggestion",
           "variants": 2,
-          "status": null,
+          "status": "updated",
           "images": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-promptSuggestion.png",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-promptSuggestion.png"
+          }
+        },
+        {
+          "slug": "reasoning",
+          "title": "Reasoning",
+          "variants": 4,
+          "status": "new",
+          "images": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-reasoning.png",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-reasoning.png"
           }
         },
         {
@@ -569,7 +609,7 @@
           "slug": "native-select",
           "title": "Native Select",
           "variants": 12,
-          "status": null,
+          "status": "updated",
           "images": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-nativeSelect.png",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-nativeSelect.png"
@@ -599,7 +639,7 @@
           "slug": "rich-text-editor",
           "title": "Rich Text Editor",
           "variants": 8,
-          "status": "updated",
+          "status": null,
           "images": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-richTextEditor.png",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-richTextEditor.png"
@@ -635,7 +675,7 @@
           "slug": "context-menu",
           "title": "Context Menu",
           "variants": 7,
-          "status": "updated",
+          "status": null,
           "images": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-contextMenu.png",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/dark-contextMenu.png"

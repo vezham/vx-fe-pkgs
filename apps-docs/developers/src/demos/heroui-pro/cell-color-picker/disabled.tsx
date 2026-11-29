@@ -1,8 +1,9 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { CellColorPicker } from '@vezham/react-pro-v3'
-import { ColorArea } from '@vezham/react-v3'
+import {ColorArea} from "@vezham/react-v3";
+
+import {CellColorPicker} from "@vezham/react-pro-v3";
 
 export function Disabled() {
   return (
@@ -19,11 +20,12 @@ export function Disabled() {
             className="max-w-full"
             colorSpace="hsb"
             xChannel="saturation"
-            yChannel="brightness">
+            yChannel="brightness"
+          >
             <ColorArea.Thumb />
           </ColorArea>
         </CellColorPicker.Popover>
       </CellColorPicker>
     </div>
-  )
+  );
 }

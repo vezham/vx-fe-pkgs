@@ -1,29 +1,18 @@
 ---
-title: 'Carousel'
-description: 'A horizontal snap pager with navigation buttons, dot indicators, and a thumbnail strip.'
+title: "Carousel"
+description: "A horizontal snap pager with navigation buttons, dot indicators, and a thumbnail strip."
 sourceUrl: https://heroui.pro/docs/native/components/carousel
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/carousel-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/carousel-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/carousel"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="Carousel preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/carousel-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/carousel-docs-dark.mp4" href="https://heroui.pro/docs/native/components/carousel" linkLabel="Preview on HeroUI Pro" aria-label="Carousel preview" />
 
 ## Import
 
 ```tsx
-import { Carousel, useCarousel } from 'heroui-native-pro'
+import { Carousel, useCarousel } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -45,13 +34,13 @@ import { Carousel, useCarousel } from 'heroui-native-pro'
 
 ```
 
-- **Carousel**: Root container. Owns the snap engine — the selected index, the snap offsets computed from the measured viewport, and autoplay — and provides it to all parts via context.
-- **Carousel.Content**: Measured slide viewport hosting the horizontal snap FlatList with the `Carousel.Item` children (fed to the list as data).
-- **Carousel.Item**: One slide. Its width is computed by the engine from the measured viewport, `itemsPerView`, `gap`, and `sidePadding`.
-- **Carousel.Previous** / **Carousel.Next**: Navigation buttons, disabled at the ends. Positioned per the root `type`: overlaid on the slide area (`in-place`), outside it (`modal`), or inline (`miniatures`). Default chevrons mirror in RTL.
-- **Carousel.Dots**: Indication-only dots (not pressable), one per snap point. The selected pill interpolates against root `progress` as the strip is dragged. Hidden when there is at most one snap point.
-- **Carousel.Thumbnails**: Horizontal FlatList strip of thumbnails that auto-scrolls the selection toward its center.
-- **Carousel.Thumbnail**: Pressable thumbnail navigating to a slide (`index` required). Renders an image `source` or custom children, plus an animated selection ring.
+* **Carousel**: Root container. Owns the snap engine - the selected index, the snap offsets computed from the measured viewport, and autoplay - and provides it to all parts via context.
+* **Carousel.Content**: Measured slide viewport hosting the horizontal snap FlatList with the `Carousel.Item` children (fed to the list as data).
+* **Carousel.Item**: One slide. Its width is computed by the engine from the measured viewport, `itemsPerView`, `gap`, and `sidePadding`.
+* **Carousel.Previous** / **Carousel.Next**: Navigation buttons, disabled at the ends. Positioned per the root `type`: overlaid on the slide area (`in-place`), outside it (`modal`), or inline (`miniatures`). Default chevrons mirror in RTL.
+* **Carousel.Dots**: Indication-only dots (not pressable), one per snap point. The selected pill interpolates against root `progress` as the strip is dragged. Hidden when there is at most one snap point.
+* **Carousel.Thumbnails**: Horizontal FlatList strip of thumbnails that auto-scrolls the selection toward its center.
+* **Carousel.Thumbnail**: Pressable thumbnail navigating to a slide (`index` required). Renders an image `source` or custom children, plus an animated selection ring.
 
 ## Usage
 
@@ -62,10 +51,11 @@ One full-width slide per view with navigation buttons and dots.
 ```tsx
 <Carousel>
   <Carousel.Content>
-    {SLIDES.map(slide => (
+    {SLIDES.map((slide) => (
       <Carousel.Item
         key={slide.id}
-        className="aspect-4/3 overflow-hidden rounded-3xl">
+        className="aspect-4/3 rounded-3xl overflow-hidden"
+      >
         <Image
           source={{ uri: slide.uri }}
           className="absolute inset-0 size-full"
@@ -77,6 +67,7 @@ One full-width slide per view with navigation buttons and dots.
   <Carousel.Next />
   <Carousel.Dots />
 </Carousel>
+
 ```
 
 ### Multiple slides per view
@@ -88,6 +79,7 @@ Fractional `itemsPerView` values peek the next slide. `gap` controls the spacing
   <Carousel.Content>{items}</Carousel.Content>
   <Carousel.Dots />
 </Carousel>
+
 ```
 
 ### Full-bleed with side padding
@@ -99,6 +91,7 @@ For an edge-to-edge carousel with breathing room, use `sidePadding` instead of p
   <Carousel.Content>{items}</Carousel.Content>
   <Carousel.Dots />
 </Carousel>
+
 ```
 
 ### Autoplay
@@ -110,6 +103,7 @@ Autoplay advances to the next snap point on an interval and wraps back to the fi
   <Carousel.Content>{items}</Carousel.Content>
   <Carousel.Dots />
 </Carousel>
+
 ```
 
 ### Thumbnails
@@ -133,6 +127,7 @@ The `miniatures` type renders the navigation buttons inline, typically in a row 
     <Carousel.Next />
   </View>
 </Carousel>
+
 ```
 
 ### Custom dots
@@ -148,15 +143,16 @@ The `miniatures` type renders the navigation buttons inline, typically in a row 
     )}
   />
 </Carousel>
+
 ```
 
 ```tsx
 const MyDot = ({
   index,
-  progress
+  progress,
 }: {
-  index: number
-  progress: SharedValue<number>
+  index: number;
+  progress: SharedValue<number>;
 }) => {
   const rStyle = useAnimatedStyle(() => {
     const amount = interpolate(
@@ -164,14 +160,15 @@ const MyDot = ({
       [index - 1, index, index + 1],
       [0, 1, 0],
       Extrapolation.CLAMP
-    )
-    return { opacity: 0.35 + amount * 0.65 }
-  })
+    );
+    return { opacity: 0.35 + amount * 0.65 };
+  });
 
   return (
-    <Animated.View className="bg-accent size-2 rounded-full" style={rStyle} />
-  )
-}
+    <Animated.View className="size-2 rounded-full bg-accent" style={rStyle} />
+  );
+};
+
 ```
 
 ### Scroll-driven effects
@@ -179,7 +176,7 @@ const MyDot = ({
 `useCarousel()` exposes `scrollX` (physical offset) and `progress` (continuous snap index) as shared values for parallax and indicator effects. `progress` is logical: interpolating a physical `translateX` from it must be mirrored off `useIsRTL()`, while interpolating `start` needs no mirroring.
 
 ```tsx
-const { progress, snapCount } = useCarousel()
+const { progress, snapCount } = useCarousel();
 
 const rStyle = useAnimatedStyle(() => ({
   transform: [
@@ -188,34 +185,36 @@ const rStyle = useAnimatedStyle(() => ({
         progress.get(),
         [0, snapCount - 1],
         [0, trackWidth]
-      )
-    }
-  ]
-}))
+      ),
+    },
+  ],
+}));
+
 ```
 
 ## Example
 
 ```tsx
-import { Carousel } from 'heroui-native-pro'
-import { Image, View } from 'react-native'
+import { Carousel } from 'heroui-native-pro';
+import { Image, View } from 'react-native';
 
 const SLIDE_URIS = [
   'https://example.com/photo-1.jpg',
   'https://example.com/photo-2.jpg',
   'https://example.com/photo-3.jpg',
-  'https://example.com/photo-4.jpg'
-]
+  'https://example.com/photo-4.jpg',
+];
 
 export default function GalleryCarousel() {
   return (
     <View className="flex-1 items-center justify-center">
       <Carousel sidePadding={20} type="miniatures">
         <Carousel.Content>
-          {SLIDE_URIS.map(uri => (
+          {SLIDE_URIS.map((uri) => (
             <Carousel.Item
               key={uri}
-              className="aspect-4/3 overflow-hidden rounded-3xl">
+              className="aspect-4/3 rounded-3xl overflow-hidden"
+            >
               <Image
                 source={{ uri }}
                 className="absolute inset-0 size-full"
@@ -224,7 +223,7 @@ export default function GalleryCarousel() {
             </Carousel.Item>
           ))}
         </Carousel.Content>
-        <View className="mt-4 w-full flex-row items-center gap-2">
+        <View className="flex-row items-center gap-2 mt-4 w-full">
           <Carousel.Thumbnails classNames={{ content: 'px-5' }}>
             {SLIDE_URIS.map((uri, index) => (
               <Carousel.Thumbnail key={uri} index={index} source={{ uri }} />
@@ -233,8 +232,9 @@ export default function GalleryCarousel() {
         </View>
       </Carousel>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -363,9 +363,9 @@ The `dot` slot animates `width` and `backgroundColor`, interpolated from root `p
 
 Animation configuration for the default dots. Can be:
 
-- `false` or `"disabled"`: Disable the width and background-color interpolation (dots snap through the `--is-selected` modifier class)
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable the width and background-color interpolation (dots snap through the `--is-selected` modifier class)
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop                    | type               | default                          | description                                    |
 | ----------------------- | ------------------ | -------------------------------- | ---------------------------------------------- |
@@ -436,9 +436,9 @@ The `container` slot animates `transform` (scale) for press feedback and the `ri
 
 Animation configuration for the thumbnail. Can be:
 
-- `false` or `"disabled"`: Disable press scale and ring opacity animations
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable press scale and ring opacity animations
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop                       | type               | default             | description                                       |
 | -------------------------- | ------------------ | ------------------- | ------------------------------------------------- |
@@ -454,9 +454,10 @@ Animation configuration for the thumbnail. Can be:
 Hook to access the carousel context. Must be used within a `Carousel` component.
 
 ```tsx
-import { useCarousel } from 'heroui-native-pro'
+import { useCarousel } from 'heroui-native-pro';
 
-const { selectedIndex, snapCount, scrollTo, progress } = useCarousel()
+const { selectedIndex, snapCount, scrollTo, progress } = useCarousel();
+
 ```
 
 #### Returns: CarouselContextValue

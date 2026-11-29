@@ -1,39 +1,39 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { TrendChip } from '@vezham/react-pro-v3'
-import { AreaChart } from '@vezham/react-pro-v3/area-chart'
-import { KPI } from '@vezham/react-pro-v3/kpi'
+import {TrendChip} from "@vezham/react-pro-v3";
+import {AreaChart} from "@vezham/react-pro-v3/area-chart";
+import {KPI} from "@vezham/react-pro-v3/kpi";
 
 const sparklineUp = [
-  { value: 30 },
-  { value: 35 },
-  { value: 28 },
-  { value: 42 },
-  { value: 38 },
-  { value: 45 },
-  { value: 50 },
-  { value: 48 },
-  { value: 55 },
-  { value: 60 },
-  { value: 58 },
-  { value: 65 }
-]
+  {value: 30},
+  {value: 35},
+  {value: 28},
+  {value: 42},
+  {value: 38},
+  {value: 45},
+  {value: 50},
+  {value: 48},
+  {value: 55},
+  {value: 60},
+  {value: 58},
+  {value: 65},
+];
 
 const sparklineDown = [
-  { value: 65 },
-  { value: 60 },
-  { value: 62 },
-  { value: 55 },
-  { value: 58 },
-  { value: 52 },
-  { value: 50 },
-  { value: 48 },
-  { value: 45 },
-  { value: 42 },
-  { value: 44 },
-  { value: 40 }
-]
+  {value: 65},
+  {value: 60},
+  {value: 62},
+  {value: 55},
+  {value: 58},
+  {value: 52},
+  {value: 50},
+  {value: 48},
+  {value: 45},
+  {value: 42},
+  {value: 44},
+  {value: 40},
+];
 
 export function KPIWithAreaChart() {
   return (
@@ -60,19 +60,12 @@ export function KPIWithAreaChart() {
             <AreaChart
               data={sparklineUp}
               height={70}
-              margin={{ bottom: 0, left: 0, right: 0, top: 4 }}>
+              margin={{bottom: 0, left: 0, right: 0, top: 4}}
+            >
               <defs>
                 <linearGradient id="kpi-revenue" x1="0" x2="0" y1="0" y2="1">
-                  <stop
-                    offset="0%"
-                    stopColor="var(--chart-3)"
-                    stopOpacity={0.2}
-                  />
-                  <stop
-                    offset="100%"
-                    stopColor="var(--chart-3)"
-                    stopOpacity={0.02}
-                  />
+                  <stop offset="0%" stopColor="var(--chart-3)" stopOpacity={0.2} />
+                  <stop offset="100%" stopColor="var(--chart-3)" stopOpacity={0.02} />
                 </linearGradient>
               </defs>
               <AreaChart.Area
@@ -109,19 +102,12 @@ export function KPIWithAreaChart() {
             <AreaChart
               data={sparklineDown}
               height={70}
-              margin={{ bottom: 0, left: 0, right: 0, top: 4 }}>
+              margin={{bottom: 0, left: 0, right: 0, top: 4}}
+            >
               <defs>
                 <linearGradient id="kpi-bounce" x1="0" x2="0" y1="0" y2="1">
-                  <stop
-                    offset="0%"
-                    stopColor="var(--color-danger)"
-                    stopOpacity={0.2}
-                  />
-                  <stop
-                    offset="100%"
-                    stopColor="var(--color-danger)"
-                    stopOpacity={0.02}
-                  />
+                  <stop offset="0%" stopColor="var(--color-danger)" stopOpacity={0.2} />
+                  <stop offset="100%" stopColor="var(--color-danger)" stopOpacity={0.02} />
                 </linearGradient>
               </defs>
               <AreaChart.Area
@@ -158,19 +144,12 @@ export function KPIWithAreaChart() {
             <AreaChart
               data={sparklineUp}
               height={70}
-              margin={{ bottom: 0, left: 0, right: 0, top: 4 }}>
+              margin={{bottom: 0, left: 0, right: 0, top: 4}}
+            >
               <defs>
                 <linearGradient id="kpi-users" x1="0" x2="0" y1="0" y2="1">
-                  <stop
-                    offset="0%"
-                    stopColor="var(--color-success)"
-                    stopOpacity={0.2}
-                  />
-                  <stop
-                    offset="100%"
-                    stopColor="var(--color-success)"
-                    stopOpacity={0.02}
-                  />
+                  <stop offset="0%" stopColor="var(--color-success)" stopOpacity={0.2} />
+                  <stop offset="100%" stopColor="var(--color-success)" stopOpacity={0.02} />
                 </linearGradient>
               </defs>
               <AreaChart.Area
@@ -186,5 +165,5 @@ export function KPIWithAreaChart() {
         </KPI.Content>
       </KPI>
     </div>
-  )
+  );
 }

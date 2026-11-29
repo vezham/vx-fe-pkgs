@@ -1,24 +1,13 @@
 ---
-title: 'MorphTabs'
-description: 'Tabs that expand from an icon to an icon and label as you swipe between pages.'
+title: "MorphTabs"
+description: "Tabs that expand from an icon to an icon and label as you swipe between pages."
 sourceUrl: https://heroui.pro/docs/native/components/morph-tabs
+status: updated
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/morph-tabs-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/morph-tabs-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/morph-tabs"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="MorphTabs preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/morph-tabs-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/morph-tabs-docs-dark.mp4" href="https://heroui.pro/docs/native/components/morph-tabs" linkLabel="Preview on HeroUI Pro" aria-label="MorphTabs preview" />
 
 Tabs that expand from an icon to an icon and label as you swipe between pages.
 
@@ -34,7 +23,8 @@ npx expo install react-native-pager-view
 ## Import
 
 ```tsx
-import { MorphTabs } from 'heroui-native-pro'
+import { MorphTabs } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -51,16 +41,17 @@ import { MorphTabs } from 'heroui-native-pro'
     <MorphTabs.Content>...</MorphTabs.Content>
   </MorphTabs.Pager>
 </MorphTabs>
+
 ```
 
-- **MorphTabs**: Root container owning the selected value (controlled or uncontrolled), the continuous pager position that drives the header morph, and lazy-mount state. Its ref is the root `View` with a merged `goTo(value, animated?)` method.
-- **MorphTabs.List**: Header row (`tablist`). Hosts the triggers and any other content (e.g. an avatar), which keeps its natural size. Place it above or below the pager.
-- **MorphTabs.Trigger**: Pill (`tab`) that selects its page on press. Its `flexGrow` follows the pager position: the active pill fills the leftover row space, and neighbouring pills split it mid-swipe.
-- **MorphTabs.TriggerBackground**: Optional absolute-fill background container behind a pill. With no children, the active library theme decides the default content (a frosted blur layer under `glass`).
-- **MorphTabs.Icon**: Trigger icon wrapper. Stays visible in both states and brightens as its page becomes active.
-- **MorphTabs.Label**: Single-line trigger label inside a clipping container that shrinks to zero width in a collapsed pill and fades in as the pill expands. Its text also becomes the trigger's accessibility label.
-- **MorphTabs.Pager**: Native swipeable pager. Every direct `MorphTabs.Content` child is one page, in order.
-- **MorphTabs.Content**: One page, identified by `value` and matched against `MorphTabs.Trigger` values. Host a plain `ScrollView` / `FlatList` inside for vertically scrollable content.
+* **MorphTabs**: Root container owning the selected value (controlled or uncontrolled), the continuous pager position that drives the header morph, and lazy-mount state. Its ref is the root `View` with a merged `goTo(value, animated?)` method.
+* **MorphTabs.List**: Header row (`tablist`). Hosts the triggers and any other content (e.g. an avatar), which keeps its natural size. Place it above or below the pager.
+* **MorphTabs.Trigger**: Pill (`tab`) that selects its page on press. Its `flexGrow` follows the pager position: the active pill fills the leftover row space, and neighbouring pills split it mid-swipe.
+* **MorphTabs.TriggerBackground**: Optional absolute-fill background container behind a pill. With no children, the active library theme decides the default content (a frosted blur layer under `glass`).
+* **MorphTabs.Icon**: Trigger icon wrapper. Stays visible in both states and brightens as its page becomes active.
+* **MorphTabs.Label**: Single-line trigger label inside a clipping container that shrinks to zero width in a collapsed pill and fades in as the pill expands. Its text also becomes the trigger's accessibility label.
+* **MorphTabs.Pager**: Native swipeable pager. Every direct `MorphTabs.Content` child is one page, in order.
+* **MorphTabs.Content**: One page, identified by `value` and matched against `MorphTabs.Trigger` values. Host a plain `ScrollView` / `FlatList` inside for vertically scrollable content.
 
 ## Usage
 
@@ -89,6 +80,7 @@ Triggers and pages are matched by `value`. The pages' order defines the swipe or
     <MorphTabs.Content value="today">...</MorphTabs.Content>
   </MorphTabs.Pager>
 </MorphTabs>
+
 ```
 
 ### Extra header content
@@ -100,7 +92,7 @@ Anything that is not a trigger keeps its natural size; the triggers share the re
   <Avatar size="sm" alt="Profile">
     <Avatar.Image
       source={{
-        uri: 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg'
+        uri: 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg',
       }}
     />
     <Avatar.Fallback>A</Avatar.Fallback>
@@ -108,6 +100,7 @@ Anything that is not a trigger keeps its natural size; the triggers share the re
   <MorphTabs.Trigger value="home">...</MorphTabs.Trigger>
   <MorphTabs.Trigger value="today">...</MorphTabs.Trigger>
 </MorphTabs.List>
+
 ```
 
 ### Controlled
@@ -119,7 +112,8 @@ const [tab, setTab] = useState('home');
 
 <MorphTabs value={tab} onValueChange={setTab}>
   ...
-</MorphTabs>
+</MorphTabs>;
+
 ```
 
 ### Imperative navigation
@@ -127,9 +121,10 @@ const [tab, setTab] = useState('home');
 The root ref exposes `goTo(value, animated?)`.
 
 ```tsx
-const tabsRef = useRef<MorphTabsRootRef>(null)
+const tabsRef = useRef<MorphTabsRootRef>(null);
 
-tabsRef.current?.goTo('notes', false)
+tabsRef.current?.goTo('notes', false);
+
 ```
 
 ### Lazy pages
@@ -140,6 +135,7 @@ With `lazy`, a page mounts the first time it is shown (the selected page, both n
 <MorphTabs lazy renderLazyPlaceholder={() => <Spinner />}>
   ...
 </MorphTabs>
+
 ```
 
 ### List below the pager
@@ -151,6 +147,7 @@ Place `MorphTabs.List` after `MorphTabs.Pager` for a bottom tab bar.
   <MorphTabs.Pager>...</MorphTabs.Pager>
   <MorphTabs.List>...</MorphTabs.List>
 </MorphTabs>
+
 ```
 
 ### Pager behavior
@@ -161,6 +158,7 @@ Disable swiping with `swipeEnabled={false}`, or jump between pages without the n
 <MorphTabs.Pager swipeEnabled={false} isPageAnimationEnabled={false}>
   ...
 </MorphTabs.Pager>
+
 ```
 
 ### Render function
@@ -178,6 +176,7 @@ Trigger children can be a function receiving `{ isSelected, value, index, isDisa
     </>
   )}
 </MorphTabs.Trigger>
+
 ```
 
 ### Custom morph
@@ -199,13 +198,13 @@ Tune the morph per part through `animation`, or pass `animation="disable-all"` o
 ## Example
 
 ```tsx
-import { Avatar, ListGroup } from 'heroui-native'
-import { MorphTabs } from 'heroui-native-pro'
-import { useState } from 'react'
-import { ScrollView, Text } from 'react-native'
+import { Avatar, ListGroup } from 'heroui-native';
+import { MorphTabs } from 'heroui-native-pro';
+import { useState } from 'react';
+import { ScrollView, Text } from 'react-native';
 
 export default function HomeTabs() {
-  const [tab, setTab] = useState('home')
+  const [tab, setTab] = useState('home');
 
   return (
     <MorphTabs value={tab} onValueChange={setTab} lazy>
@@ -213,7 +212,7 @@ export default function HomeTabs() {
         <Avatar size="sm" alt="Profile">
           <Avatar.Image
             source={{
-              uri: 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg'
+              uri: 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg',
             }}
           />
           <Avatar.Fallback>A</Avatar.Fallback>
@@ -247,12 +246,13 @@ export default function HomeTabs() {
           <ScrollView contentContainerClassName="p-4">...</ScrollView>
         </MorphTabs.Content>
         <MorphTabs.Content value="notes">
-          <Text className="text-foreground p-4">Notes</Text>
+          <Text className="p-4 text-foreground">Notes</Text>
         </MorphTabs.Content>
       </MorphTabs.Pager>
     </MorphTabs>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -314,9 +314,9 @@ The root `View` ref with a merged method:
 
 Value tuples read `[inactive, active]` and are interpolated against the pager position. Can be:
 
-- `false` or `"disabled"`: Snap to the selected state
-- `true` or `undefined`: Follow the pager position
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Snap to the selected state
+* `true` or `undefined`: Follow the pager position
+* `object`: Custom animation configuration
 
 | prop       | type                           | default  | description                     |
 | ---------- | ------------------------------ | -------- | ------------------------------- |
@@ -392,9 +392,10 @@ The ref is the `PagerView` instance (`setPage`, `setPageWithoutAnimation`). Pref
 Hook to access the MorphTabs context. Must be used within a `MorphTabs` component.
 
 ```tsx
-import { useMorphTabs } from 'heroui-native-pro'
+import { useMorphTabs } from 'heroui-native-pro';
 
-const { value, values, selectedIndex, progress, goTo } = useMorphTabs()
+const { value, values, selectedIndex, progress, goTo } = useMorphTabs();
+
 ```
 
 #### Returns

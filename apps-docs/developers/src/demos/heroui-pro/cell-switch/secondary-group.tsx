@@ -1,13 +1,13 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import {useState} from "react";
 
-import { CellSwitch } from '@vezham/react-pro-v3'
+import {CellSwitch} from "@vezham/react-pro-v3";
 
 export function SecondaryGroup() {
-  const [notifications, setNotifications] = useState(true)
-  const [marketing, setMarketing] = useState(false)
+  const [notifications, setNotifications] = useState(true);
+  const [marketing, setMarketing] = useState(false);
 
   return (
     <div className="flex w-[252px] flex-col gap-2">
@@ -15,7 +15,8 @@ export function SecondaryGroup() {
         aria-label="Notifications"
         isSelected={notifications}
         variant="secondary"
-        onChange={setNotifications}>
+        onChange={setNotifications}
+      >
         <CellSwitch.Trigger>
           <CellSwitch.Label>Notifications</CellSwitch.Label>
           <CellSwitch.Control />
@@ -26,12 +27,13 @@ export function SecondaryGroup() {
         aria-label="Marketing emails"
         isSelected={marketing}
         variant="secondary"
-        onChange={setMarketing}>
+        onChange={setMarketing}
+      >
         <CellSwitch.Trigger>
           <CellSwitch.Label>Marketing emails</CellSwitch.Label>
           <CellSwitch.Control />
         </CellSwitch.Trigger>
       </CellSwitch>
     </div>
-  )
+  );
 }

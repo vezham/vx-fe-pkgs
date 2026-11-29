@@ -1,12 +1,12 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import {useState} from "react";
 
-import { CellSlider } from '@vezham/react-pro-v3'
+import {CellSlider} from "@vezham/react-pro-v3";
 
 export function IntegerStep() {
-  const [volume, setVolume] = useState(75)
+  const [volume, setVolume] = useState(75);
 
   return (
     <div className="w-[252px]">
@@ -16,7 +16,8 @@ export function IntegerStep() {
         minValue={0}
         step={1}
         value={volume}
-        onChange={v => setVolume(v as number)}>
+        onChange={(v) => setVolume(v as number)}
+      >
         <CellSlider.Track>
           <CellSlider.Fill />
           <CellSlider.Thumb />
@@ -25,5 +26,5 @@ export function IntegerStep() {
         </CellSlider.Track>
       </CellSlider>
     </div>
-  )
+  );
 }

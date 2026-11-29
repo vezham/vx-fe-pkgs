@@ -1,9 +1,9 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import HeartFill from '@gravity-ui/icons/HeartFill'
+import HeartFill from "@gravity-ui/icons/HeartFill";
 
-import { Rating } from '@vezham/react-pro-v3'
+import {Rating} from "@vezham/react-pro-v3";
 
 export function CustomIconHeart() {
   return (
@@ -14,5 +14,5 @@ export function CustomIconHeart() {
       <Rating.Item value={4} />
       <Rating.Item value={5} />
     </Rating>
-  )
+  );
 }

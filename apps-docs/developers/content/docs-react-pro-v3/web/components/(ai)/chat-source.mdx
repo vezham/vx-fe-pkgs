@@ -1,816 +1,37 @@
 ---
-title: 'Chat Source'
-description: 'Citation chips and grouped source lists for AI responses.'
+title: "Chat Source"
+description: "Citation chips and grouped source lists for AI responses."
 sourceUrl: https://heroui.pro/docs/react/components/chat-source
+status: updated
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
-Use `ChatSource` to cite a URL or uploaded document inline with an assistant answer.
+Use `ChatSource` to cite a link or a file next to an answer.
 
 <ComponentPreview name="pro-chat-source-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import type { ReactNode } from 'react'
-
-import { ChatMessage, ChatSource, ChatSources } from '@vezham/react-pro-v3'
-
-function getFaviconUrl(href: string): string {
-  return `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(href)}&sz=64`
-}
-
-function AssistantMessage({ children }: { children: ReactNode }) {
-  return (
-    <ChatMessage.Assistant>
-      <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
-      <ChatMessage.Body>{children}</ChatMessage.Body>
-    </ChatMessage.Assistant>
-  )
-}
+import {ChatSource} from "@vezham/react-pro-v3";
 
 export function Default() {
   return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Here is an answer backed by a single web source.
-      </ChatMessage.Content>
+    <div className="flex flex-wrap items-center gap-2">
       <ChatSource
-        description="HeroUI Pro ships presentation-only AI chat compounds for React."
-        faviconUrl={getFaviconUrl('https://heroui.com')}
+        description="Beautiful, fast, and modern React UI components."
+        faviconUrl="https://www.google.com/s2/favicons?domain_url=https://heroui.com&sz=64"
         href="https://heroui.com"
-        title="HeroUI Pro"
+        title="HeroUI"
       />
-    </AssistantMessage>
-  )
+      <ChatSource title="Q3-launch-brief.pdf" />
+    </div>
+  );
 }
-
-export function Document() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Referenced an uploaded document.
-      </ChatMessage.Content>
-      <ChatSource sourceType="document" title="Q3-launch-brief.pdf" />
-    </AssistantMessage>
-  )
-}
-
-export function Grouped() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Answer synthesized from multiple sources.
-      </ChatMessage.Content>
-      <ChatSources defaultExpanded={false}>
-        <ChatSources.Trigger>3 sources</ChatSources.Trigger>
-        <ChatSources.Content>
-          <ChatSources.List>
-            <ChatSource
-              faviconUrl={getFaviconUrl('https://heroui.com')}
-              href="https://heroui.com"
-              title="HeroUI"
-            />
-            <ChatSource
-              description="Tailwind Variants powers slot-based styling in Pro components."
-              faviconUrl={getFaviconUrl('https://tailwind-variants.org')}
-              href="https://tailwind-variants.org"
-              title="Tailwind Variants"
-            />
-            <ChatSource sourceType="document" title="design-system-audit.pdf" />
-          </ChatSources.List>
-        </ChatSources.Content>
-      </ChatSources>
-    </AssistantMessage>
-  )
-}
-
-export function Composable() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        React&apos;s documentation has a clear explanation of component
-        composition and state-driven rendering. The source chip below uses
-        custom trigger content with a fetched favicon.
-      </ChatMessage.Content>
-      <ChatSource enablePreview href="https://react.dev">
-        <ChatSource.Trigger>
-          <ChatSource.Icon faviconUrl={getFaviconUrl('https://react.dev')} />
-          <ChatSource.Title>React docs</ChatSource.Title>
-        </ChatSource.Trigger>
-        <ChatSource.Preview>
-          <div className="flex max-w-72 flex-col gap-2">
-            <div className="flex items-center gap-2">
-              <ChatSource.Icon
-                faviconUrl={getFaviconUrl('https://react.dev')}
-              />
-              <span className="text-foreground text-sm font-medium">
-                react.dev
-              </span>
-            </div>
-            <p className="text-muted text-sm">
-              Official React documentation for learning modern React patterns.
-            </p>
-          </div>
-        </ChatSource.Preview>
-      </ChatSource>
-    </AssistantMessage>
-  )
-}
-
-export function StackedFavicons() {
-  const sources = [
-    { href: 'https://www.reuters.com', label: 'Reuters' },
-    { href: 'https://nypost.com', label: 'New York Post' },
-    { href: 'https://www.foxsports.com', label: 'Fox Sports' }
-  ]
-
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Answer synthesized from multiple sources.
-      </ChatMessage.Content>
-      <ChatSources defaultExpanded={false}>
-        <ChatSources.Trigger>
-          <span className="inline-flex -space-x-1.5">
-            {sources.map(source => (
-              <img
-                key={source.href}
-                alt=""
-                className="border-background size-5 rounded-full border object-cover"
-                src={getFaviconUrl(source.href)}
-              />
-            ))}
-          </span>
-          <span>Sources</span>
-        </ChatSources.Trigger>
-        <ChatSources.Content>
-          <ChatSources.List>
-            {sources.map(source => (
-              <ChatSource
-                key={source.href}
-                faviconUrl={getFaviconUrl(source.href)}
-                href={source.href}
-                title={source.label}
-              />
-            ))}
-          </ChatSources.List>
-        </ChatSources.Content>
-      </ChatSources>
-    </AssistantMessage>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Document
-
-Set `sourceType="document"` for uploaded or local files.
-
-<ComponentPreview name="pro-chat-source-document">
-
-```tsx
-'use client'
-
-import type { ReactNode } from 'react'
-
-import { ChatMessage, ChatSource, ChatSources } from '@vezham/react-pro-v3'
-
-function getFaviconUrl(href: string): string {
-  return `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(href)}&sz=64`
-}
-
-function AssistantMessage({ children }: { children: ReactNode }) {
-  return (
-    <ChatMessage.Assistant>
-      <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
-      <ChatMessage.Body>{children}</ChatMessage.Body>
-    </ChatMessage.Assistant>
-  )
-}
-
-export function Default() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Here is an answer backed by a single web source.
-      </ChatMessage.Content>
-      <ChatSource
-        description="HeroUI Pro ships presentation-only AI chat compounds for React."
-        faviconUrl={getFaviconUrl('https://heroui.com')}
-        href="https://heroui.com"
-        title="HeroUI Pro"
-      />
-    </AssistantMessage>
-  )
-}
-
-export function Document() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Referenced an uploaded document.
-      </ChatMessage.Content>
-      <ChatSource sourceType="document" title="Q3-launch-brief.pdf" />
-    </AssistantMessage>
-  )
-}
-
-export function Grouped() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Answer synthesized from multiple sources.
-      </ChatMessage.Content>
-      <ChatSources defaultExpanded={false}>
-        <ChatSources.Trigger>3 sources</ChatSources.Trigger>
-        <ChatSources.Content>
-          <ChatSources.List>
-            <ChatSource
-              faviconUrl={getFaviconUrl('https://heroui.com')}
-              href="https://heroui.com"
-              title="HeroUI"
-            />
-            <ChatSource
-              description="Tailwind Variants powers slot-based styling in Pro components."
-              faviconUrl={getFaviconUrl('https://tailwind-variants.org')}
-              href="https://tailwind-variants.org"
-              title="Tailwind Variants"
-            />
-            <ChatSource sourceType="document" title="design-system-audit.pdf" />
-          </ChatSources.List>
-        </ChatSources.Content>
-      </ChatSources>
-    </AssistantMessage>
-  )
-}
-
-export function Composable() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        React&apos;s documentation has a clear explanation of component
-        composition and state-driven rendering. The source chip below uses
-        custom trigger content with a fetched favicon.
-      </ChatMessage.Content>
-      <ChatSource enablePreview href="https://react.dev">
-        <ChatSource.Trigger>
-          <ChatSource.Icon faviconUrl={getFaviconUrl('https://react.dev')} />
-          <ChatSource.Title>React docs</ChatSource.Title>
-        </ChatSource.Trigger>
-        <ChatSource.Preview>
-          <div className="flex max-w-72 flex-col gap-2">
-            <div className="flex items-center gap-2">
-              <ChatSource.Icon
-                faviconUrl={getFaviconUrl('https://react.dev')}
-              />
-              <span className="text-foreground text-sm font-medium">
-                react.dev
-              </span>
-            </div>
-            <p className="text-muted text-sm">
-              Official React documentation for learning modern React patterns.
-            </p>
-          </div>
-        </ChatSource.Preview>
-      </ChatSource>
-    </AssistantMessage>
-  )
-}
-
-export function StackedFavicons() {
-  const sources = [
-    { href: 'https://www.reuters.com', label: 'Reuters' },
-    { href: 'https://nypost.com', label: 'New York Post' },
-    { href: 'https://www.foxsports.com', label: 'Fox Sports' }
-  ]
-
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Answer synthesized from multiple sources.
-      </ChatMessage.Content>
-      <ChatSources defaultExpanded={false}>
-        <ChatSources.Trigger>
-          <span className="inline-flex -space-x-1.5">
-            {sources.map(source => (
-              <img
-                key={source.href}
-                alt=""
-                className="border-background size-5 rounded-full border object-cover"
-                src={getFaviconUrl(source.href)}
-              />
-            ))}
-          </span>
-          <span>Sources</span>
-        </ChatSources.Trigger>
-        <ChatSources.Content>
-          <ChatSources.List>
-            {sources.map(source => (
-              <ChatSource
-                key={source.href}
-                faviconUrl={getFaviconUrl(source.href)}
-                href={source.href}
-                title={source.label}
-              />
-            ))}
-          </ChatSources.List>
-        </ChatSources.Content>
-      </ChatSources>
-    </AssistantMessage>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Grouped
-
-Use `ChatSources` to group multiple citations behind a collapsible trigger.
-
-<ComponentPreview name="pro-chat-source-grouped">
-
-```tsx
-'use client'
-
-import type { ReactNode } from 'react'
-
-import { ChatMessage, ChatSource, ChatSources } from '@vezham/react-pro-v3'
-
-function getFaviconUrl(href: string): string {
-  return `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(href)}&sz=64`
-}
-
-function AssistantMessage({ children }: { children: ReactNode }) {
-  return (
-    <ChatMessage.Assistant>
-      <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
-      <ChatMessage.Body>{children}</ChatMessage.Body>
-    </ChatMessage.Assistant>
-  )
-}
-
-export function Default() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Here is an answer backed by a single web source.
-      </ChatMessage.Content>
-      <ChatSource
-        description="HeroUI Pro ships presentation-only AI chat compounds for React."
-        faviconUrl={getFaviconUrl('https://heroui.com')}
-        href="https://heroui.com"
-        title="HeroUI Pro"
-      />
-    </AssistantMessage>
-  )
-}
-
-export function Document() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Referenced an uploaded document.
-      </ChatMessage.Content>
-      <ChatSource sourceType="document" title="Q3-launch-brief.pdf" />
-    </AssistantMessage>
-  )
-}
-
-export function Grouped() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Answer synthesized from multiple sources.
-      </ChatMessage.Content>
-      <ChatSources defaultExpanded={false}>
-        <ChatSources.Trigger>3 sources</ChatSources.Trigger>
-        <ChatSources.Content>
-          <ChatSources.List>
-            <ChatSource
-              faviconUrl={getFaviconUrl('https://heroui.com')}
-              href="https://heroui.com"
-              title="HeroUI"
-            />
-            <ChatSource
-              description="Tailwind Variants powers slot-based styling in Pro components."
-              faviconUrl={getFaviconUrl('https://tailwind-variants.org')}
-              href="https://tailwind-variants.org"
-              title="Tailwind Variants"
-            />
-            <ChatSource sourceType="document" title="design-system-audit.pdf" />
-          </ChatSources.List>
-        </ChatSources.Content>
-      </ChatSources>
-    </AssistantMessage>
-  )
-}
-
-export function Composable() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        React&apos;s documentation has a clear explanation of component
-        composition and state-driven rendering. The source chip below uses
-        custom trigger content with a fetched favicon.
-      </ChatMessage.Content>
-      <ChatSource enablePreview href="https://react.dev">
-        <ChatSource.Trigger>
-          <ChatSource.Icon faviconUrl={getFaviconUrl('https://react.dev')} />
-          <ChatSource.Title>React docs</ChatSource.Title>
-        </ChatSource.Trigger>
-        <ChatSource.Preview>
-          <div className="flex max-w-72 flex-col gap-2">
-            <div className="flex items-center gap-2">
-              <ChatSource.Icon
-                faviconUrl={getFaviconUrl('https://react.dev')}
-              />
-              <span className="text-foreground text-sm font-medium">
-                react.dev
-              </span>
-            </div>
-            <p className="text-muted text-sm">
-              Official React documentation for learning modern React patterns.
-            </p>
-          </div>
-        </ChatSource.Preview>
-      </ChatSource>
-    </AssistantMessage>
-  )
-}
-
-export function StackedFavicons() {
-  const sources = [
-    { href: 'https://www.reuters.com', label: 'Reuters' },
-    { href: 'https://nypost.com', label: 'New York Post' },
-    { href: 'https://www.foxsports.com', label: 'Fox Sports' }
-  ]
-
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Answer synthesized from multiple sources.
-      </ChatMessage.Content>
-      <ChatSources defaultExpanded={false}>
-        <ChatSources.Trigger>
-          <span className="inline-flex -space-x-1.5">
-            {sources.map(source => (
-              <img
-                key={source.href}
-                alt=""
-                className="border-background size-5 rounded-full border object-cover"
-                src={getFaviconUrl(source.href)}
-              />
-            ))}
-          </span>
-          <span>Sources</span>
-        </ChatSources.Trigger>
-        <ChatSources.Content>
-          <ChatSources.List>
-            {sources.map(source => (
-              <ChatSource
-                key={source.href}
-                faviconUrl={getFaviconUrl(source.href)}
-                href={source.href}
-                title={source.label}
-              />
-            ))}
-          </ChatSources.List>
-        </ChatSources.Content>
-      </ChatSources>
-    </AssistantMessage>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Stacked Favicons
-
-For a compact source button, render stacked favicon avatars in the `ChatSources.Trigger`.
-
-<ComponentPreview name="pro-chat-source-stacked-favicons">
-
-```tsx
-'use client'
-
-import type { ReactNode } from 'react'
-
-import { ChatMessage, ChatSource, ChatSources } from '@vezham/react-pro-v3'
-
-function getFaviconUrl(href: string): string {
-  return `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(href)}&sz=64`
-}
-
-function AssistantMessage({ children }: { children: ReactNode }) {
-  return (
-    <ChatMessage.Assistant>
-      <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
-      <ChatMessage.Body>{children}</ChatMessage.Body>
-    </ChatMessage.Assistant>
-  )
-}
-
-export function Default() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Here is an answer backed by a single web source.
-      </ChatMessage.Content>
-      <ChatSource
-        description="HeroUI Pro ships presentation-only AI chat compounds for React."
-        faviconUrl={getFaviconUrl('https://heroui.com')}
-        href="https://heroui.com"
-        title="HeroUI Pro"
-      />
-    </AssistantMessage>
-  )
-}
-
-export function Document() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Referenced an uploaded document.
-      </ChatMessage.Content>
-      <ChatSource sourceType="document" title="Q3-launch-brief.pdf" />
-    </AssistantMessage>
-  )
-}
-
-export function Grouped() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Answer synthesized from multiple sources.
-      </ChatMessage.Content>
-      <ChatSources defaultExpanded={false}>
-        <ChatSources.Trigger>3 sources</ChatSources.Trigger>
-        <ChatSources.Content>
-          <ChatSources.List>
-            <ChatSource
-              faviconUrl={getFaviconUrl('https://heroui.com')}
-              href="https://heroui.com"
-              title="HeroUI"
-            />
-            <ChatSource
-              description="Tailwind Variants powers slot-based styling in Pro components."
-              faviconUrl={getFaviconUrl('https://tailwind-variants.org')}
-              href="https://tailwind-variants.org"
-              title="Tailwind Variants"
-            />
-            <ChatSource sourceType="document" title="design-system-audit.pdf" />
-          </ChatSources.List>
-        </ChatSources.Content>
-      </ChatSources>
-    </AssistantMessage>
-  )
-}
-
-export function Composable() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        React&apos;s documentation has a clear explanation of component
-        composition and state-driven rendering. The source chip below uses
-        custom trigger content with a fetched favicon.
-      </ChatMessage.Content>
-      <ChatSource enablePreview href="https://react.dev">
-        <ChatSource.Trigger>
-          <ChatSource.Icon faviconUrl={getFaviconUrl('https://react.dev')} />
-          <ChatSource.Title>React docs</ChatSource.Title>
-        </ChatSource.Trigger>
-        <ChatSource.Preview>
-          <div className="flex max-w-72 flex-col gap-2">
-            <div className="flex items-center gap-2">
-              <ChatSource.Icon
-                faviconUrl={getFaviconUrl('https://react.dev')}
-              />
-              <span className="text-foreground text-sm font-medium">
-                react.dev
-              </span>
-            </div>
-            <p className="text-muted text-sm">
-              Official React documentation for learning modern React patterns.
-            </p>
-          </div>
-        </ChatSource.Preview>
-      </ChatSource>
-    </AssistantMessage>
-  )
-}
-
-export function StackedFavicons() {
-  const sources = [
-    { href: 'https://www.reuters.com', label: 'Reuters' },
-    { href: 'https://nypost.com', label: 'New York Post' },
-    { href: 'https://www.foxsports.com', label: 'Fox Sports' }
-  ]
-
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Answer synthesized from multiple sources.
-      </ChatMessage.Content>
-      <ChatSources defaultExpanded={false}>
-        <ChatSources.Trigger>
-          <span className="inline-flex -space-x-1.5">
-            {sources.map(source => (
-              <img
-                key={source.href}
-                alt=""
-                className="border-background size-5 rounded-full border object-cover"
-                src={getFaviconUrl(source.href)}
-              />
-            ))}
-          </span>
-          <span>Sources</span>
-        </ChatSources.Trigger>
-        <ChatSources.Content>
-          <ChatSources.List>
-            {sources.map(source => (
-              <ChatSource
-                key={source.href}
-                faviconUrl={getFaviconUrl(source.href)}
-                href={source.href}
-                title={source.label}
-              />
-            ))}
-          </ChatSources.List>
-        </ChatSources.Content>
-      </ChatSources>
-    </AssistantMessage>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Composable
-
-Use compound parts when you need custom trigger content.
-
-<ComponentPreview name="pro-chat-source-composable">
-
-```tsx
-'use client'
-
-import type { ReactNode } from 'react'
-
-import { ChatMessage, ChatSource, ChatSources } from '@vezham/react-pro-v3'
-
-function getFaviconUrl(href: string): string {
-  return `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(href)}&sz=64`
-}
-
-function AssistantMessage({ children }: { children: ReactNode }) {
-  return (
-    <ChatMessage.Assistant>
-      <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
-      <ChatMessage.Body>{children}</ChatMessage.Body>
-    </ChatMessage.Assistant>
-  )
-}
-
-export function Default() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Here is an answer backed by a single web source.
-      </ChatMessage.Content>
-      <ChatSource
-        description="HeroUI Pro ships presentation-only AI chat compounds for React."
-        faviconUrl={getFaviconUrl('https://heroui.com')}
-        href="https://heroui.com"
-        title="HeroUI Pro"
-      />
-    </AssistantMessage>
-  )
-}
-
-export function Document() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Referenced an uploaded document.
-      </ChatMessage.Content>
-      <ChatSource sourceType="document" title="Q3-launch-brief.pdf" />
-    </AssistantMessage>
-  )
-}
-
-export function Grouped() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Answer synthesized from multiple sources.
-      </ChatMessage.Content>
-      <ChatSources defaultExpanded={false}>
-        <ChatSources.Trigger>3 sources</ChatSources.Trigger>
-        <ChatSources.Content>
-          <ChatSources.List>
-            <ChatSource
-              faviconUrl={getFaviconUrl('https://heroui.com')}
-              href="https://heroui.com"
-              title="HeroUI"
-            />
-            <ChatSource
-              description="Tailwind Variants powers slot-based styling in Pro components."
-              faviconUrl={getFaviconUrl('https://tailwind-variants.org')}
-              href="https://tailwind-variants.org"
-              title="Tailwind Variants"
-            />
-            <ChatSource sourceType="document" title="design-system-audit.pdf" />
-          </ChatSources.List>
-        </ChatSources.Content>
-      </ChatSources>
-    </AssistantMessage>
-  )
-}
-
-export function Composable() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        React&apos;s documentation has a clear explanation of component
-        composition and state-driven rendering. The source chip below uses
-        custom trigger content with a fetched favicon.
-      </ChatMessage.Content>
-      <ChatSource enablePreview href="https://react.dev">
-        <ChatSource.Trigger>
-          <ChatSource.Icon faviconUrl={getFaviconUrl('https://react.dev')} />
-          <ChatSource.Title>React docs</ChatSource.Title>
-        </ChatSource.Trigger>
-        <ChatSource.Preview>
-          <div className="flex max-w-72 flex-col gap-2">
-            <div className="flex items-center gap-2">
-              <ChatSource.Icon
-                faviconUrl={getFaviconUrl('https://react.dev')}
-              />
-              <span className="text-foreground text-sm font-medium">
-                react.dev
-              </span>
-            </div>
-            <p className="text-muted text-sm">
-              Official React documentation for learning modern React patterns.
-            </p>
-          </div>
-        </ChatSource.Preview>
-      </ChatSource>
-    </AssistantMessage>
-  )
-}
-
-export function StackedFavicons() {
-  const sources = [
-    { href: 'https://www.reuters.com', label: 'Reuters' },
-    { href: 'https://nypost.com', label: 'New York Post' },
-    { href: 'https://www.foxsports.com', label: 'Fox Sports' }
-  ]
-
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Answer synthesized from multiple sources.
-      </ChatMessage.Content>
-      <ChatSources defaultExpanded={false}>
-        <ChatSources.Trigger>
-          <span className="inline-flex -space-x-1.5">
-            {sources.map(source => (
-              <img
-                key={source.href}
-                alt=""
-                className="border-background size-5 rounded-full border object-cover"
-                src={getFaviconUrl(source.href)}
-              />
-            ))}
-          </span>
-          <span>Sources</span>
-        </ChatSources.Trigger>
-        <ChatSources.Content>
-          <ChatSources.List>
-            {sources.map(source => (
-              <ChatSource
-                key={source.href}
-                faviconUrl={getFaviconUrl(source.href)}
-                href={source.href}
-                title={source.label}
-              />
-            ))}
-          </ChatSources.List>
-        </ChatSources.Content>
-      </ChatSources>
-    </AssistantMessage>
-  )
-}
-```
+````
 
 </ComponentPreview>
 
@@ -819,84 +40,295 @@ export function StackedFavicons() {
 ```tsx
 import {ChatSource, ChatSources} from "@vezham/react-pro-v3";
 
-<ChatSource
-  faviconUrl="https://www.google.com/s2/favicons?domain_url=https://heroui.com&sz=64"
-  href="https://heroui.com"
-  title="HeroUI"
-/>
+<ChatSource href={href} title={title}>
+  <ChatSource.Trigger>
+    <ChatSource.Icon /> {/* Optional */}
+    <ChatSource.Title />
+  </ChatSource.Trigger>
+  <ChatSource.Preview /> {/* Optional */}
+</ChatSource>;
 
-<ChatSources defaultExpanded={false}>
-  <ChatSources.Trigger>3 sources</ChatSources.Trigger>
+<ChatSources>
+  <ChatSources.Trigger>{/* ... */}</ChatSources.Trigger>
   <ChatSources.Content>
-    <ChatSources.List>
-      <ChatSource href="https://heroui.com" title="HeroUI" />
-    </ChatSources.List>
+    <ChatSources.List>{/* ... */}</ChatSources.List>
   </ChatSources.Content>
-</ChatSources>
+</ChatSources>;
 ```
 
-## CSS Classes
+## Grouped
 
-- `.chat-source` - Source root
-- `.chat-source__trigger` - Trigger wrapper
-- `.chat-source__trigger-link` - Link or document pill
-- `.chat-source__icon` - Favicon image or custom icon
-- `.chat-source__icon-fallback` - Initial fallback for URL sources
-- `.chat-source__document-icon` - Document source icon
-- `.chat-source__preview` - Hover preview popover
-- `.chat-sources` - Grouped source disclosure
-- `.chat-sources__trigger` - Group trigger
-- `.chat-sources__list` - Expanded source list
+Use `ChatSources` to fold many sources behind a trigger, such as stacked favicons and a count.
+
+<ComponentPreview name="pro-chat-source-grouped">
+
+````tsx
+"use client";
+
+import {ChatSource, ChatSources} from "@vezham/react-pro-v3";
+
+const SOURCES = [
+  {href: "https://heroui.com", title: "HeroUI"},
+  {href: "https://react.dev", title: "React"},
+  {href: "https://tailwindcss.com", title: "Tailwind CSS"},
+];
+
+const getFaviconUrl = (href: string) =>
+  `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(href)}&sz=64`;
+
+export function Grouped() {
+  return (
+    <ChatSources>
+      <ChatSources.Trigger>
+        <span className="inline-flex -space-x-1.5">
+          {SOURCES.map((source) => (
+            <img
+              key={source.href}
+              alt=""
+              className="border-background size-5 rounded-full border object-cover"
+              src={getFaviconUrl(source.href)}
+            />
+          ))}
+        </span>
+        {SOURCES.length} sources
+      </ChatSources.Trigger>
+      <ChatSources.Content>
+        <ChatSources.List>
+          {SOURCES.map((source) => (
+            <ChatSource
+              key={source.href}
+              faviconUrl={getFaviconUrl(source.href)}
+              href={source.href}
+              title={source.title}
+            />
+          ))}
+        </ChatSources.List>
+      </ChatSources.Content>
+    </ChatSources>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Show More
+
+Set `maxVisible` on `ChatSources.List` to show the first sources and a "+N more" chip. The chip reveals the rest and turns into "Show less".
+
+<ComponentPreview name="pro-chat-source-max-visible">
+
+````tsx
+"use client";
+
+import {ChatSource, ChatSources} from "@vezham/react-pro-v3";
+
+const SOURCES = [
+  {href: "https://heroui.com", title: "HeroUI"},
+  {href: "https://react.dev", title: "React"},
+  {href: "https://tailwindcss.com", title: "Tailwind CSS"},
+  {href: "https://developer.mozilla.org", title: "MDN"},
+  {href: "https://web.dev", title: "web.dev"},
+];
+
+const getFaviconUrl = (href: string) =>
+  `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(href)}&sz=64`;
+
+export function MaxVisible() {
+  return (
+    <ChatSources.List maxVisible={3}>
+      {SOURCES.map((source) => (
+        <ChatSource
+          key={source.href}
+          faviconUrl={getFaviconUrl(source.href)}
+          href={source.href}
+          title={source.title}
+        />
+      ))}
+    </ChatSources.List>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Composable
+
+Compose `ChatSource.Trigger` and `ChatSource.Preview` for a custom chip or preview. Set `enablePreview` when the source has no `title` or `description`.
+
+<ComponentPreview name="pro-chat-source-composable">
+
+````tsx
+"use client";
+
+import {ChatSource} from "@vezham/react-pro-v3";
+
+const FAVICON_URL = "https://www.google.com/s2/favicons?domain_url=https://react.dev&sz=64";
+
+export function Composable() {
+  return (
+    <ChatSource enablePreview href="https://react.dev">
+      <ChatSource.Trigger>
+        <ChatSource.Icon faviconUrl={FAVICON_URL} />
+        <ChatSource.Title>React docs</ChatSource.Title>
+      </ChatSource.Trigger>
+      <ChatSource.Preview>
+        <div className="flex max-w-72 flex-col gap-2">
+          <div className="flex items-center gap-2">
+            <ChatSource.Icon faviconUrl={FAVICON_URL} />
+            <span className="text-foreground text-sm font-medium">react.dev</span>
+          </div>
+          <p className="text-muted text-sm">
+            Official React documentation for learning modern React patterns.
+          </p>
+        </div>
+      </ChatSource.Preview>
+    </ChatSource>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+The Chat Source component uses these CSS classes:
+
+#### ChatSource Classes
+
+* `.chat-source`: Source root
+* `.chat-source__trigger`, `.chat-source__trigger-link`: Link or document chip
+* `.chat-source__icon`: Favicon or custom logo
+* `.chat-source__icon-fallback`: First-letter fallback
+* `.chat-source__document-icon`: Document icon
+* `.chat-source__title`: Chip label
+* `.chat-source__preview`: Hover preview
+* `.chat-source__preview-link`: Default preview link
+* `.chat-source__preview-header`: Logo and domain row of the preview
+* `.chat-source__preview-domain`: Domain in the preview header
+* `.chat-source__preview-title`: Preview title
+* `.chat-source__preview-description`: Preview description
+
+#### ChatSources Classes
+
+* `.chat-sources`: Grouped source disclosure
+* `.chat-sources__trigger`: Group trigger
+* `.chat-sources__trigger-label`: Trigger content before the chevron
+* `.chat-sources__indicator`: Trigger chevron
+* `.chat-sources__content`: Collapsible panel
+* `.chat-sources__content-body`: Panel padding
+* `.chat-sources__list`: Wrapping source list
+* `.chat-sources__toggle`: "+N more" / "Show less" chip
+
+### Data Attributes
+
+* `[data-source-type="url|document"]` on `.chat-source`: Source type
 
 ## API Reference
 
 ### ChatSource
 
-| Prop            | Type                  | Default                 | Description                                                                |
-| --------------- | --------------------- | ----------------------- | -------------------------------------------------------------------------- |
-| `href`          | `string`              | -                       | URL source link                                                            |
-| `title`         | `string`              | domain                  | Display title                                                              |
-| `description`   | `string`              | -                       | Enables and populates the hover preview                                    |
-| `enablePreview` | `boolean`             | auto                    | Force-enable custom preview content or disable the automatic hover preview |
-| `faviconUrl`    | `string`              | -                       | Favicon image shown in trigger and preview                                 |
-| `sourceType`    | `'url' \| 'document'` | inferred                | Source type                                                                |
-| `children`      | `ReactNode`           | default trigger/preview | Custom source composition                                                  |
+Renders a `span`. A source with `href` is a link, with a hover preview when it has a `title` or `description`. A source without `href` is a document. The chip renders only inline elements, so it can sit inside a paragraph. Supports native `span` props.
+
+| Prop            | Type                  | Default                            | Description                                                      |
+| --------------- | --------------------- | ---------------------------------- | ---------------------------------------------------------------- |
+| `href`          | `string`              | -                                  | URL the chip links to                                            |
+| `title`         | `string`              | domain of `href`                   | Label of the chip                                                |
+| `description`   | `string`              | -                                  | Text shown in the hover preview                                  |
+| `faviconUrl`    | `string`              | -                                  | Logo in the chip and the preview; falls back to the first letter |
+| `sourceType`    | `"url" \| "document"` | `"url"` when `href` is set         | Link or file                                                     |
+| `enablePreview` | `boolean`             | `true` with a title or description | Mounts the hover preview for URL sources                         |
+| `children`      | `ReactNode`           | trigger and preview                | Custom composition                                               |
 
 ### ChatSource.Trigger
 
-Renders the source pill trigger. Extends native anchor props for URL sources.
+The chip: an `a` for a URL source, or a `span` for a document. Link chips open in a new tab with `rel="noopener noreferrer"`; document chips are plain text. `className`, `ref`, and native props go to the chip, and `children` replace the default icon and title. Extends native `a` props.
 
 ### ChatSource.Icon
 
-Renders a custom icon or favicon.
+A bare 16px logo. Draw monochrome SVG logos with `currentColor`, so they follow the label color in both themes.
 
-| Prop         | Type        | Default          | Description         |
-| ------------ | ----------- | ---------------- | ------------------- |
-| `faviconUrl` | `string`    | -                | Favicon image URL   |
-| `children`   | `ReactNode` | fallback initial | Custom icon element |
+| Prop         | Type        | Default        | Description                                                 |
+| ------------ | ----------- | -------------- | ----------------------------------------------------------- |
+| `faviconUrl` | `string`    | source favicon | Overrides the source's `faviconUrl`                         |
+| `children`   | `ReactNode` | first letter   | Custom logo element; it receives the icon class on its root |
 
 ### ChatSource.Title
 
-Renders the source title.
+The chip label: `title`, or the domain of `href`. Supports native `span` props.
 
 ### ChatSource.Preview
 
-Renders the hover preview content for URL sources with title or description. If you provide a
-custom preview without root `title` or `description`, set `enablePreview` on `ChatSource` so the
-required hover-card wrapper is mounted.
+Hover preview content. Extends [Hover Card](https://heroui.pro/docs/react/components/hover-card) `HoverCard.Content` props.
+
+| Prop          | Type        | Default              | Description                        |
+| ------------- | ----------- | -------------------- | ---------------------------------- |
+| `title`       | `ReactNode` | source `title`       | Overrides the source's title       |
+| `description` | `ReactNode` | source `description` | Overrides the source's description |
 
 ### ChatSources
 
-Grouped source disclosure. Extends HeroUI `Disclosure` props.
+Extends HeroUI `Disclosure` props.
 
 ### ChatSources.Trigger
 
-Renders the grouped source trigger.
+A button inside a heading, with `aria-expanded`. Extends HeroUI `Disclosure.Trigger` props.
 
 ### ChatSources.Content
 
-Renders the expanded grouped source content.
+Extends HeroUI `Disclosure.Content` props.
 
 ### ChatSources.List
 
-Renders the flex-wrapped source list.
+Supports native `div` props. The "+N more" chip is a button with `aria-expanded`. Toggling the list keeps the visible chips mounted, so focus and open previews stay.
+
+| Prop              | Type                                                            | Default                     | Description                                    |
+| ----------------- | --------------------------------------------------------------- | --------------------------- | ---------------------------------------------- |
+| `maxVisible`      | `number`                                                        | -                           | Shows this many sources, then a "+N more" chip |
+| `defaultShowAll`  | `boolean`                                                       | `false`                     | Whether every source shows at first            |
+| `showAll`         | `boolean`                                                       | -                           | Whether every source shows (controlled)        |
+| `onShowAllChange` | `(showAll: boolean) => void`                                    | -                           | Called when the chip toggles the list          |
+| `renderToggle`    | `(state: {hiddenCount: number; showAll: boolean}) => ReactNode` | `"+N more"` / `"Show less"` | Label of the chip                              |
+
+These props only show or hide the extra sources. The `ChatSources` panel opens and closes with its own `isExpanded`, `defaultExpanded`, and `onExpandedChange`. `maxVisible` is rounded down, and values below `0` count as `0`.
+
+### Localization
+
+| Default text                  | Where                                                            | Override                                              |
+| ----------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------- |
+| "+N more"                     | `ChatSources.List` toggle chip while sources are hidden          | `renderToggle` receiving `{hiddenCount, showAll}`     |
+| "Show less"                   | `ChatSources.List` toggle chip while every source shows          | `renderToggle` receiving `{hiddenCount, showAll}`     |
+| "+2 more sources" (announced) | Accessible name of the toggle chip; "sources" is visually hidden | `renderToggle`; its label becomes the accessible name |
+| "Source"                      | `ChatSource.Title` when the source has no `title` or `href`      | `title`                                               |
+
+The `renderToggle` label is also the chip's accessible name, so mention the sources, for example `${hiddenCount} weitere Quellen`.
+
+```tsx
+<ChatSources.List
+  maxVisible={3}
+  renderToggle={({hiddenCount, showAll}) =>
+    showAll ? "Weniger anzeigen" : `${hiddenCount} weitere Quellen`
+  }
+>
+  {sources}
+</ChatSources.List>
+```
+
+### Deprecated API
+
+| API                          | Use instead |
+| ---------------------------- | ----------- |
+| `ChatSource.Trigger` `label` | `children`  |
+
+`label` still renders when the trigger has no `children`. See [v1.0.0](https://heroui.pro/docs/react/releases/v1-0-0) for the full migration.
+
+## Accessibility
+
+* Link chips open in a new tab with `rel="noopener noreferrer"`. Document chips are plain text.
+* Favicons and the first-letter fallback are decorative; the title names the chip.
+* The `ChatSources` trigger is a button inside a heading, with `aria-expanded`.
+* The "+N more" chip is a button with `aria-expanded`. Its accessible name starts with the visible text, so voice control can match it: "+2 more sources", where "sources" is visually hidden.
+* Toggling the list keeps the visible chips mounted, so focus and open previews stay.

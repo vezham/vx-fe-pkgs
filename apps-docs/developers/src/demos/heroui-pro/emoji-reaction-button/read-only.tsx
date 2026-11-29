@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { EmojiReactionButton } from '@vezham/react-pro-v3'
+import {EmojiReactionButton} from "@vezham/react-pro-v3";
 
 export function ReadOnly() {
   return (
@@ -15,5 +15,5 @@ export function ReadOnly() {
         <EmojiReactionButton.Count>3</EmojiReactionButton.Count>
       </EmojiReactionButton>
     </div>
-  )
+  );
 }

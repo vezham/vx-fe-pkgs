@@ -1,43 +1,36 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import {
-  ChartLine,
-  Clock,
-  Flag,
-  LayoutList,
-  PersonPencil,
-  TrashBin
-} from '@gravity-ui/icons'
-import { useState } from 'react'
+import {ChartLine, Clock, Flag, LayoutList, PersonPencil, TrashBin} from "@gravity-ui/icons";
+import {Button, Kbd} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { Command } from '@vezham/react-pro-v3'
-import { Button, Kbd } from '@vezham/react-v3'
+import {Command} from "@vezham/react-pro-v3";
 
 const minimalItemClass = [
-  '!rounded-none !gap-3',
-  'before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:bg-[#5f6ad2] before:opacity-0',
-  'data-[focused=true]:before:opacity-100',
-  'data-[focused=true]:!bg-zinc-100 dark:data-[focused=true]:!bg-zinc-800/50'
-].join(' ')
+  "!rounded-none !gap-3",
+  "before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:bg-[#5f6ad2] before:opacity-0",
+  "data-[focused=true]:before:opacity-100",
+  "data-[focused=true]:!bg-zinc-100 dark:data-[focused=true]:!bg-zinc-800/50",
+].join(" ");
 
 const items = [
-  { icon: <PersonPencil />, keys: ['A'], label: 'Assign to...' },
-  { icon: <PersonPencil />, keys: ['I'], label: 'Assign to me' },
-  { icon: <LayoutList />, keys: ['S'], label: 'Change status...' },
-  { icon: <ChartLine />, keys: ['P'], label: 'Change priority...' },
-  { icon: <Flag />, keys: ['L'], label: 'Change labels...' },
-  { icon: <TrashBin />, keys: ['⇧', 'L'], label: 'Remove label...' },
-  { icon: <Clock />, keys: ['⇧', 'D'], label: 'Set due date...' }
-]
+  {icon: <PersonPencil />, keys: ["A"], label: "Assign to..."},
+  {icon: <PersonPencil />, keys: ["I"], label: "Assign to me"},
+  {icon: <LayoutList />, keys: ["S"], label: "Change status..."},
+  {icon: <ChartLine />, keys: ["P"], label: "Change priority..."},
+  {icon: <Flag />, keys: ["L"], label: "Change labels..."},
+  {icon: <TrashBin />, keys: ["⇧", "L"], label: "Remove label..."},
+  {icon: <Clock />, keys: ["⇧", "D"], label: "Set due date..."},
+];
 
 export function Minimal() {
-  const [isOpen, setOpen] = useState(false)
+  const [isOpen, setOpen] = useState(false);
 
   return (
     <>
       <Button variant="outline" onPress={() => setOpen(true)}>
-        Minimal{' '}
+        Minimal{" "}
         <Kbd>
           <Kbd.Abbr keyValue="command" />
           <Kbd.Content>K</Kbd.Content>
@@ -64,19 +57,15 @@ export function Minimal() {
                   <div className="text-muted flex h-16 items-center justify-center text-sm">
                     No results found.
                   </div>
-                )}>
-                {items.map(({ icon, keys, label }) => (
-                  <Command.Item
-                    key={label}
-                    className={minimalItemClass}
-                    textValue={label}>
+                )}
+              >
+                {items.map(({icon, keys, label}) => (
+                  <Command.Item key={label} className={minimalItemClass} textValue={label}>
                     {icon}
                     <span>{label}</span>
                     <div className="ml-auto flex gap-2">
-                      {keys.map(k => (
-                        <kbd
-                          key={k}
-                          className="text-[13px] text-zinc-500 dark:text-zinc-400">
+                      {keys.map((k) => (
+                        <kbd key={k} className="text-[13px] text-zinc-500 dark:text-zinc-400">
                           {k}
                         </kbd>
                       ))}
@@ -89,5 +78,5 @@ export function Minimal() {
         </Command.Backdrop>
       </Command>
     </>
-  )
+  );
 }

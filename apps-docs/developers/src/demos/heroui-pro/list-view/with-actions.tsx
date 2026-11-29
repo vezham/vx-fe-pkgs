@@ -1,37 +1,29 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import {
-  Archive,
-  ArrowDownToLine,
-  File,
-  Folder,
-  Pencil,
-  TrashBin,
-  Xmark
-} from '@gravity-ui/icons'
-import { useState } from 'react'
-import type { Selection } from 'react-aria-components/GridList'
+import type {Selection} from "react-aria-components/GridList";
 
-import { ActionBar, ListView } from '@vezham/react-pro-v3'
-import { Button, Chip, Separator, Tooltip } from '@vezham/react-v3'
+import {Archive, ArrowDownToLine, File, Folder, Pencil, TrashBin, Xmark} from "@gravity-ui/icons";
+import {Button, Chip, Separator, Tooltip} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {ActionBar, ListView} from "@vezham/react-pro-v3";
 
 const files = [
-  { icon: 'folder', id: '1', name: 'Design System', updated: '2 days ago' },
-  { icon: 'folder', id: '2', name: 'Photos', updated: '1 week ago' },
-  { icon: 'file', id: '3', name: 'README.md', updated: '3 hours ago' },
-  { icon: 'file', id: '4', name: 'package.json', updated: 'Yesterday' },
-  { icon: 'folder', id: '5', name: 'src', updated: 'Just now' },
-  { icon: 'file', id: '6', name: '.gitignore', updated: '2 weeks ago' },
-  { icon: 'file', id: '7', name: 'tsconfig.json', updated: '3 days ago' },
-  { icon: 'folder', id: '8', name: 'node_modules', updated: '1 day ago' }
-]
+  {icon: "folder", id: "1", name: "Design System", updated: "2 days ago"},
+  {icon: "folder", id: "2", name: "Photos", updated: "1 week ago"},
+  {icon: "file", id: "3", name: "README.md", updated: "3 hours ago"},
+  {icon: "file", id: "4", name: "package.json", updated: "Yesterday"},
+  {icon: "folder", id: "5", name: "src", updated: "Just now"},
+  {icon: "file", id: "6", name: ".gitignore", updated: "2 weeks ago"},
+  {icon: "file", id: "7", name: "tsconfig.json", updated: "3 days ago"},
+  {icon: "folder", id: "8", name: "node_modules", updated: "1 day ago"},
+];
 
 export function WithActions() {
-  const [selected, setSelected] = useState<Selection>(new Set())
+  const [selected, setSelected] = useState<Selection>(new Set());
 
-  const selectionCount =
-    selected === 'all' ? files.length : (selected as Set<string>).size
+  const selectionCount = selected === "all" ? files.length : (selected as Set<string>).size;
 
   return (
     <div className="w-full max-w-md">
@@ -40,16 +32,15 @@ export function WithActions() {
         items={files}
         selectedKeys={selected}
         selectionMode="multiple"
-        onSelectionChange={setSelected}>
-        {file => (
+        onSelectionChange={setSelected}
+      >
+        {(file) => (
           <ListView.Item id={file.id} textValue={file.name}>
             <ListView.ItemContent>
-              {file.icon === 'folder' ? <Folder /> : <File />}
+              {file.icon === "folder" ? <Folder /> : <File />}
               <div className="flex min-w-0 flex-col">
                 <ListView.Title>{file.name}</ListView.Title>
-                <ListView.Description>
-                  Updated {file.updated}
-                </ListView.Description>
+                <ListView.Description>Updated {file.updated}</ListView.Description>
               </div>
             </ListView.ItemContent>
           </ListView.Item>
@@ -81,7 +72,8 @@ export function WithActions() {
             aria-label="Delete"
             className="text-danger bg-danger/10"
             size="sm"
-            variant="ghost">
+            variant="ghost"
+          >
             <TrashBin />
             <span className="action-bar__label">Delete</span>
           </Button>
@@ -94,7 +86,8 @@ export function WithActions() {
               aria-label="Clear selection"
               size="sm"
               variant="ghost"
-              onPress={() => setSelected(new Set())}>
+              onPress={() => setSelected(new Set())}
+            >
               <Xmark />
             </Button>
             <Tooltip.Content>Clear selection</Tooltip.Content>
@@ -102,5 +95,5 @@ export function WithActions() {
         </ActionBar.Suffix>
       </ActionBar>
     </div>
-  )
+  );
 }

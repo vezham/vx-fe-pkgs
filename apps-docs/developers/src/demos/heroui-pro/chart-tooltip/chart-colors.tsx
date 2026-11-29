@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { ChartTooltip } from '@vezham/react-pro-v3'
+import {ChartTooltip} from "@vezham/react-pro-v3";
 
 export function ChartColors() {
   return (
@@ -54,5 +54,5 @@ export function ChartColors() {
         </ChartTooltip.Item>
       </ChartTooltip>
     </div>
-  )
+  );
 }

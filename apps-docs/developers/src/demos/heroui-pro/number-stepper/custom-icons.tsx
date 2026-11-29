@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { NumberStepper } from '@vezham/react-pro-v3/number-stepper'
+import {NumberStepper} from "@vezham/react-pro-v3/number-stepper";
 
 export function CustomIcons() {
   return (
@@ -10,7 +10,8 @@ export function CustomIcons() {
       defaultValue={100}
       maxValue={200}
       minValue={50}
-      step={10}>
+      step={10}
+    >
       <NumberStepper.Group>
         <NumberStepper.DecrementButton>
           <svg
@@ -20,7 +21,8 @@ export function CustomIcons() {
             strokeLinecap="round"
             strokeWidth="2"
             viewBox="0 0 24 24"
-            width="16">
+            width="16"
+          >
             <circle cx="11" cy="11" r="8" />
             <line x1="21" x2="16.65" y1="21" y2="16.65" />
             <line x1="8" x2="14" y1="11" y2="11" />
@@ -35,7 +37,8 @@ export function CustomIcons() {
             strokeLinecap="round"
             strokeWidth="2"
             viewBox="0 0 24 24"
-            width="16">
+            width="16"
+          >
             <circle cx="11" cy="11" r="8" />
             <line x1="21" x2="16.65" y1="21" y2="16.65" />
             <line x1="11" x2="11" y1="8" y2="14" />
@@ -44,5 +47,5 @@ export function CustomIcons() {
         </NumberStepper.IncrementButton>
       </NumberStepper.Group>
     </NumberStepper>
-  )
+  );
 }

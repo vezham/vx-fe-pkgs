@@ -1,31 +1,21 @@
 ---
-title: 'Autocomplete'
-description: 'An autocomplete combines a select with filtering, allowing users to search and select from a list of options.'
+title: "Autocomplete"
+description: "An autocomplete combines a select with filtering, allowing users to search and select from a list of options."
 sourceUrl: https://heroui.pro/docs/native/components/autocomplete
+status: updated
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/autocomplete-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/autocomplete-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/autocomplete"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="Autocomplete preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/autocomplete-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/autocomplete-docs-dark.mp4" href="https://heroui.pro/docs/native/components/autocomplete" linkLabel="Preview on HeroUI Pro" aria-label="Autocomplete preview" />
 
-> `Autocomplete` extends the heroui-native `Select` (selection, open state, and presentation) and `SearchField` (in-content filtering). Selection lives on the trigger while the search input is rendered inside the portaled content — it is a searchable select, not a free-text combo box.
+> `Autocomplete` extends the heroui-native `Select` (selection, open state, and presentation) and `SearchField` (in-content filtering). Selection lives on the trigger while the search input is rendered inside the portaled content: it is a searchable select, not a free-text combo box.
 
 ## Import
 
 ```tsx
-import { Autocomplete } from 'heroui-native-pro'
+import { Autocomplete } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -50,23 +40,24 @@ import { Autocomplete } from 'heroui-native-pro'
   </Autocomplete.Portal>
   <Description>...</Description>
 </Autocomplete>
+
 ```
 
-- **Autocomplete**: Root that wraps `Select` and manages the search text, item filtering, clear behavior, and form field context (for Label, Description, FieldError). Supports single and multiple selection, controlled and uncontrolled modes.
-- **Autocomplete.Trigger**: Pressable field surface that toggles the overlay. Inherits invalid border styling from the root.
-- **Autocomplete.Value**: Selected label(s) or placeholder (defaults to `"Select an item"`).
-- **Autocomplete.ClearButton**: Optional close button inside the trigger row that clears the selection and calls `onClear`. Hidden while nothing is selected.
-- **Autocomplete.TriggerIndicator**: Chevron indicator that rotates with the open state.
-- **Autocomplete.Portal**: Portal wrapper that re-provides the Autocomplete context across the portal boundary.
-- **Autocomplete.Overlay**: Backdrop overlay behind the content. Tinted for the dialog and bottom-sheet presentations; transparent for popovers, where it only provides tap-outside dismissal.
-- **Autocomplete.Content**: Content container. Supports `"popover"`, `"dialog"`, and `"bottom-sheet"` presentations.
-- **Autocomplete.SearchField**: Search input wired to the autocomplete search text. Renders a default `SearchField` composition when no children are given.
-- **Autocomplete.List**: Scrollable list container (`keyboardShouldPersistTaps="handled"`) with a capped height.
-- **Autocomplete.Item**: Selectable option filtered by the search text. `textValue` overrides `label` for matching.
-- **Autocomplete.ItemLabel / ItemDescription / ItemIndicator**: Item content parts (same as `Select`).
-- **Autocomplete.ListLabel**: Section label for grouped items.
-- **Autocomplete.Empty**: Fallback shown when no item matches the search text (also covers an empty collection).
-- **Autocomplete.Close**: Close button for the overlay (useful for dialog and bottom-sheet presentations).
+* **Autocomplete**: Root that wraps `Select` and manages the search text, item filtering, clear behavior, and form field context (for Label, Description, FieldError). Supports single and multiple selection, controlled and uncontrolled modes.
+* **Autocomplete.Trigger**: Pressable field surface that toggles the overlay. Inherits invalid border styling from the root.
+* **Autocomplete.Value**: Selected label(s) or placeholder (defaults to `"Select an item"`).
+* **Autocomplete.ClearButton**: Optional close button inside the trigger row that clears the selection and calls `onClear`. Hidden while nothing is selected.
+* **Autocomplete.TriggerIndicator**: Chevron indicator that rotates with the open state.
+* **Autocomplete.Portal**: Portal wrapper that re-provides the Autocomplete context across the portal boundary.
+* **Autocomplete.Overlay**: Backdrop overlay behind the content. Tinted for the dialog and bottom-sheet presentations; transparent for popovers, where it only provides tap-outside dismissal.
+* **Autocomplete.Content**: Content container. Supports `"popover"`, `"dialog"`, and `"bottom-sheet"` presentations.
+* **Autocomplete.SearchField**: Search input wired to the autocomplete search text. Renders a default `SearchField` composition when no children are given.
+* **Autocomplete.List**: Scrollable list container (`keyboardShouldPersistTaps="handled"`) with a capped height.
+* **Autocomplete.Item**: Selectable option filtered by the search text. `textValue` overrides `label` for matching.
+* **Autocomplete.ItemLabel / ItemDescription / ItemIndicator**: Item content parts (same as `Select`).
+* **Autocomplete.ListLabel**: Section label for grouped items.
+* **Autocomplete.Empty**: Fallback shown when no item matches the search text (also covers an empty collection).
+* **Autocomplete.Close**: Close button for the overlay (useful for dialog and bottom-sheet presentations).
 
 ## Usage
 
@@ -94,6 +85,7 @@ The autocomplete uses a popover presentation by default. Items are filtered as t
     </Autocomplete.Content>
   </Autocomplete.Portal>
 </Autocomplete>
+
 ```
 
 ### With Clear Button
@@ -109,6 +101,7 @@ Add `Autocomplete.ClearButton` to the trigger row. It stays hidden while nothing
   </Autocomplete.Trigger>
   <Autocomplete.Portal>...</Autocomplete.Portal>
 </Autocomplete>
+
 ```
 
 ### Multiple Selection
@@ -116,22 +109,24 @@ Add `Autocomplete.ClearButton` to the trigger row. It stays hidden while nothing
 Set `selectionMode="multiple"`. The trigger shows a formatted list of the selected labels, and items stay open on press.
 
 ```tsx
-import type { AutocompleteOption } from 'heroui-native-pro'
-import { useState } from 'react'
+import type { AutocompleteOption } from 'heroui-native-pro';
+import { useState } from 'react';
 
 const [selected, setSelected] = useState<AutocompleteOption[]>([]);
 
 <Autocomplete
   selectionMode="multiple"
   value={selected}
-  onValueChange={setSelected}>
+  onValueChange={setSelected}
+>
   <Autocomplete.Trigger>
     <Autocomplete.Value placeholder="Select states" />
     <Autocomplete.ClearButton />
     <Autocomplete.TriggerIndicator />
   </Autocomplete.Trigger>
   <Autocomplete.Portal>...</Autocomplete.Portal>
-</Autocomplete>
+</Autocomplete>;
+
 ```
 
 ### Controlled
@@ -139,14 +134,14 @@ const [selected, setSelected] = useState<AutocompleteOption[]>([]);
 Control the selected option with `value` / `onValueChange`, the overlay with `isOpen` / `onOpenChange`, and the search text with `inputValue` / `onInputChange`.
 
 ```tsx
-import type { AutocompleteOption } from 'heroui-native-pro'
-import { useState } from 'react'
+import type { AutocompleteOption } from 'heroui-native-pro';
+import { useState } from 'react';
 
 const [selected, setSelected] = useState<AutocompleteOption | undefined>({
   value: 'ca',
-  label: 'California'
-})
-const [isOpen, setIsOpen] = useState(false)
+  label: 'California',
+});
+const [isOpen, setIsOpen] = useState(false);
 const [search, setSearch] = useState('');
 
 <Autocomplete
@@ -155,23 +150,27 @@ const [search, setSearch] = useState('');
   isOpen={isOpen}
   onOpenChange={setIsOpen}
   inputValue={search}
-  onInputChange={setSearch}>
+  onInputChange={setSearch}
+>
   <Autocomplete.Trigger>...</Autocomplete.Trigger>
   <Autocomplete.Portal>...</Autocomplete.Portal>
-</Autocomplete>
+</Autocomplete>;
+
 ```
 
 ### Custom Filter
 
-Pass a `filter` predicate to replace the default "contains" match — e.g. a "starts with" match, or an always-true filter when the item collection is filtered externally (async search).
+Pass a `filter` predicate to replace the default "contains" match: e.g. a "starts with" match, or an always-true filter when the item collection is filtered externally (async search).
 
 ```tsx
 <Autocomplete
   filter={(textValue, inputValue) =>
     textValue.toLowerCase().startsWith(inputValue.trim().toLowerCase())
-  }>
+  }
+>
   ...
 </Autocomplete>
+
 ```
 
 ### Filter Text Override
@@ -179,11 +178,8 @@ Pass a `filter` predicate to replace the default "contains" match — e.g. a "st
 Use `textValue` on items to match against different text than the visible label (e.g. keywords).
 
 ```tsx
-<Autocomplete.Item
-  value="ny"
-  label="New York"
-  textValue="New York NYC Big Apple"
-/>
+<Autocomplete.Item value="ny" label="New York" textValue="New York NYC Big Apple" />
+
 ```
 
 ### Sections
@@ -198,6 +194,7 @@ Group items with `Autocomplete.ListLabel`.
   <Autocomplete.ListLabel>East Coast</Autocomplete.ListLabel>
   <Autocomplete.Item value="ny" label="New York" />
 </Autocomplete.List>
+
 ```
 
 ### Empty State
@@ -210,13 +207,14 @@ Group items with `Autocomplete.ListLabel`.
   <Autocomplete.List>...</Autocomplete.List>
   <Autocomplete.Empty>No matching states.</Autocomplete.Empty>
 </Autocomplete.Content>
+
 ```
 
 ### Dialog and Bottom Sheet Presentations
 
 Match `presentation` between the root and `Autocomplete.Content`, exactly like `Select`.
 
-The default `Autocomplete.SearchField` input autofocuses when the overlay opens, for every presentation. Because of that, the bottom sheet defaults to a fixed `snapPoints={['90%']}` with `enableDynamicSizing={false}` so its content sits above the keyboard from the start, together with `keyboardBehavior="extend"`, `keyboardBlurBehavior="restore"`, `android_keyboardInputMode="adjustResize"`, and bottom-sheet-aware focus/blur handlers on the input. Selecting an item that closes the overlay also dismisses the keyboard. All of these props can be overridden (e.g. `autoFocus={false}` on `Autocomplete.SearchField`).
+The default `Autocomplete.SearchField` input autofocuses when the overlay opens, for every presentation. Because of that, the bottom sheet defaults to a single fixed `detents={[0.9]}` so it keeps its height while the keyboard opens and the list filters; the sheet moves with the keyboard natively. Selecting an item that closes the overlay also dismisses the keyboard. All of these props can be overridden (e.g. `autoFocus={false}` on `Autocomplete.SearchField`).
 
 ```tsx
 <Autocomplete presentation="bottom-sheet">
@@ -233,21 +231,24 @@ The default `Autocomplete.SearchField` input autofocuses when the overlay opens,
     </Autocomplete.Content>
   </Autocomplete.Portal>
 </Autocomplete>
+
 ```
 
 For the dialog presentation, position the content below the top safe-area inset (instead of the centered default) so the keyboard cannot cover it:
 
 ```tsx
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const insets = useSafeAreaInsets();
 
 <Autocomplete.Content
   presentation="dialog"
   classNames={{ wrapper: 'justify-start' }}
-  styles={{ wrapper: { paddingTop: insets.top + 12 } }}>
+  styles={{ wrapper: { paddingTop: insets.top + 12 } }}
+>
   ...
-</Autocomplete.Content>
+</Autocomplete.Content>;
+
 ```
 
 ### Field States
@@ -265,22 +266,23 @@ Use root props for required, invalid, and disabled states. Combine `isInvalid` w
   <Description hideOnInvalid>Where you currently live.</Description>
   <FieldError>Please select a state.</FieldError>
 </Autocomplete>
+
 ```
 
 ## Example
 
 ```tsx
-import { Label } from 'heroui-native'
-import { Autocomplete } from 'heroui-native-pro'
-import { View } from 'react-native'
+import { Label } from 'heroui-native';
+import { Autocomplete } from 'heroui-native-pro';
+import { View } from 'react-native';
 
 const STATES = [
   { value: 'ca', label: 'California' },
   { value: 'tx', label: 'Texas' },
   { value: 'fl', label: 'Florida' },
   { value: 'ny', label: 'New York' },
-  { value: 'wa', label: 'Washington' }
-]
+  { value: 'wa', label: 'Washington' },
+];
 
 export default function AutocompleteExample() {
   return (
@@ -297,7 +299,7 @@ export default function AutocompleteExample() {
           <Autocomplete.Content presentation="popover" width="trigger">
             <Autocomplete.SearchField placeholder="Search states..." />
             <Autocomplete.List>
-              {STATES.map(state => (
+              {STATES.map((state) => (
                 <Autocomplete.Item
                   key={state.value}
                   value={state.value}
@@ -310,8 +312,9 @@ export default function AutocompleteExample() {
         </Autocomplete.Portal>
       </Autocomplete>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -354,7 +357,8 @@ Extends all `Select` root props (generic on `selectionMode`).
 #### AutocompleteFilter
 
 ```ts
-type AutocompleteFilter = (textValue: string, inputValue: string) => boolean
+type AutocompleteFilter = (textValue: string, inputValue: string) => boolean;
+
 ```
 
 The default filter is a case- and diacritic-insensitive "contains" match (exported as `defaultAutocompleteFilter`).
@@ -379,7 +383,7 @@ The default filter is a case- and diacritic-insensitive "contains" match (export
 
 ### Autocomplete.TriggerIndicator
 
-Same as `Select.TriggerIndicator` — an animated chevron that rotates with the open state (`animation`, `iconProps`, `isAnimatedStyleActive`).
+Same as `Select.TriggerIndicator`: an animated chevron that rotates with the open state (`animation`, `iconProps`, `isAnimatedStyleActive`).
 
 ### Autocomplete.ClearButton
 
@@ -399,7 +403,7 @@ Extends `CloseButton` (which extends `Button`). Hidden while nothing is selected
 
 Same props as the corresponding `Select` parts. `Autocomplete.Content` is a union type discriminated by `presentation` (`'popover'` with `width`, `'dialog'` with `isSwipeable`, `'bottom-sheet'` with `BottomSheetProps`).
 
-For the bottom-sheet presentation, the sheet defaults to a fixed `snapPoints={['90%']}` with `enableDynamicSizing={false}` — the search input autofocuses on open, so the sheet must be tall enough from the start to keep the content above the keyboard. Keyboard props default to `keyboardBehavior="extend"`, `keyboardBlurBehavior="restore"`, and `android_keyboardInputMode="adjustResize"`. Pass any of these props explicitly to override.
+For the bottom-sheet presentation, the sheet defaults to a single fixed `detents={[0.9]}` instead of sizing to its content: the search input autofocuses on open and the list shrinks while filtering, so a fixed height keeps the sheet from jumping. The sheet moves with the keyboard natively. Pass `detents` explicitly to override.
 
 ### Autocomplete.SearchField
 
@@ -461,9 +465,10 @@ Same props as the corresponding `Select` parts.
 Hook to access the Autocomplete context. Must be used within an `Autocomplete` component.
 
 ```tsx
-import { useAutocomplete } from 'heroui-native-pro'
+import { useAutocomplete } from 'heroui-native-pro';
 
-const { inputValue, onInputChange, visibleItemCount } = useAutocomplete()
+const { inputValue, onInputChange, visibleItemCount } = useAutocomplete();
+
 ```
 
 #### Returns: AutocompleteContextValue
@@ -479,4 +484,4 @@ const { inputValue, onInputChange, visibleItemCount } = useAutocomplete()
 | `onClear`          | `(() => void) \| undefined`                  | Root `onClear` callback                                     |
 | `isDisabledRoot`   | `boolean`                                    | Whether the root is disabled                                |
 
-> Selection and open state live in the wrapped `Select` — read them with `useSelect` from `heroui-native` inside the autocomplete subtree.
+> Selection and open state live in the wrapped `Select`: read them with `useSelect` from `heroui-native` inside the autocomplete subtree.

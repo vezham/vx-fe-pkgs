@@ -1,267 +1,227 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { CalendarDateTime } from '@internationalized/date'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import type {AgendaEventType} from "@vezham/react-pro-v3";
 
-import type { AgendaEventType } from '@vezham/react-pro-v3'
-import { Agenda, useAgenda } from '@vezham/react-pro-v3'
+import {CalendarDateTime} from "@internationalized/date";
+import {useCallback, useEffect, useMemo, useState} from "react";
+
+import {Agenda, useAgenda} from "@vezham/react-pro-v3";
 
 function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState(false)
+  const [matches, setMatches] = useState(false);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return
-    const mql = window.matchMedia(query)
-    const listener = (e: MediaQueryListEvent | MediaQueryList) =>
-      setMatches(e.matches)
+    if (typeof window === "undefined") return;
+    const mql = window.matchMedia(query);
+    const listener = (e: MediaQueryListEvent | MediaQueryList) => setMatches(e.matches);
 
-    listener(mql)
-    mql.addEventListener('change', listener)
+    listener(mql);
+    mql.addEventListener("change", listener);
 
-    return () => mql.removeEventListener('change', listener)
-  }, [query])
+    return () => mql.removeEventListener("change", listener);
+  }, [query]);
 
-  return matches
+  return matches;
 }
 
-function dt(
-  year: number,
-  month: number,
-  day: number,
-  hour: number,
-  minute = 0
-) {
+function dt(year: number, month: number, day: number, hour: number, minute = 0) {
   // `day` can run past either end of the month, so it's added rather than set.
-  return new CalendarDateTime(year, month, 1, hour, minute).add({
-    days: day - 1
-  })
+  return new CalendarDateTime(year, month, 1, hour, minute).add({days: day - 1});
 }
 
 function generateEvents(): AgendaEventType[] {
-  const now = new Date()
-  const y = now.getFullYear()
-  const m = now.getMonth() + 1
-  const d = now.getDate()
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = now.getMonth() + 1;
+  const d = now.getDate();
 
   return [
     {
-      color: '#10b981',
+      color: "#10b981",
       end: dt(y, m, d + 2, 23, 59),
-      id: 'allday-1',
+      id: "allday-1",
       isAllDay: true,
       start: dt(y, m, d, 0),
-      title: 'Company Holiday'
+      title: "Company Holiday",
     },
     {
-      color: '#3b82f6',
+      color: "#3b82f6",
       end: dt(y, m, d, 23, 59),
-      id: 'allday-2',
+      id: "allday-2",
       isAllDay: true,
       start: dt(y, m, d, 0),
-      title: 'Team Offsite'
+      title: "Team Offsite",
     },
+    {end: dt(y, m, d, 9, 30), id: "1", start: dt(y, m, d, 9, 0), title: "Team Standup"},
+    {color: "#d946ef", end: dt(y, m, d, 13, 0), id: "2", start: dt(y, m, d, 12, 0), title: "Lunch"},
     {
-      end: dt(y, m, d, 9, 30),
-      id: '1',
-      start: dt(y, m, d, 9, 0),
-      title: 'Team Standup'
-    },
-    {
-      color: '#d946ef',
-      end: dt(y, m, d, 13, 0),
-      id: '2',
-      start: dt(y, m, d, 12, 0),
-      title: 'Lunch'
-    },
-    {
-      color: '#3b82f6',
+      color: "#3b82f6",
       end: dt(y, m, d, 15, 30),
-      id: '3',
+      id: "3",
       start: dt(y, m, d, 14, 0),
-      title: 'Design Review'
+      title: "Design Review",
     },
     {
-      color: '#10b981',
+      color: "#10b981",
       end: dt(y, m, d, 16, 30),
-      id: '4',
+      id: "4",
       start: dt(y, m, d, 16, 0),
-      title: '1:1 with Manager'
+      title: "1:1 with Manager",
     },
     {
-      color: '#f59e0b',
+      color: "#f59e0b",
       end: dt(y, m, d, 10, 0),
-      id: '5',
+      id: "5",
       start: dt(y, m, d, 9, 0),
-      title: 'Product Sync'
+      title: "Product Sync",
     },
     {
-      color: '#8b5cf6',
+      color: "#8b5cf6",
       end: dt(y, m, d, 10, 15),
-      id: '6',
+      id: "6",
       start: dt(y, m, d, 9, 15),
-      title: 'Eng Huddle'
+      title: "Eng Huddle",
     },
     {
-      color: '#ef4444',
+      color: "#ef4444",
       end: dt(y, m, d, 15, 30),
-      id: '7',
+      id: "7",
       start: dt(y, m, d, 14, 30),
-      title: 'Client Call'
+      title: "Client Call",
     },
     {
-      color: '#06b6d4',
+      color: "#06b6d4",
       end: dt(y, m, d, 14, 20),
-      id: '8',
+      id: "8",
       start: dt(y, m, d, 14, 0),
-      title: 'Quick Check-in'
+      title: "Quick Check-in",
     },
     {
-      color: '#84cc16',
+      color: "#84cc16",
       end: dt(y, m, d, 15, 0),
-      id: '9',
+      id: "9",
       start: dt(y, m, d, 14, 40),
-      title: 'Wrap-up Notes'
+      title: "Wrap-up Notes",
     },
     {
-      color: '#f59e0b',
+      color: "#f59e0b",
       end: dt(y, m, d - 1, 11, 30),
-      id: '10',
+      id: "10",
       start: dt(y, m, d - 1, 10, 0),
-      title: 'Sprint Planning'
+      title: "Sprint Planning",
     },
     {
-      color: '#8b5cf6',
+      color: "#8b5cf6",
       end: dt(y, m, d + 3, 16, 0),
-      id: '11',
+      id: "11",
       start: dt(y, m, d + 3, 15, 0),
-      title: 'Retro'
+      title: "Retro",
     },
     {
-      color: '#ef4444',
+      color: "#ef4444",
       end: dt(y, m, d + 9, 16, 30),
-      id: '12',
+      id: "12",
       start: dt(y, m, d + 9, 16, 0),
-      title: '1:1 with Manager'
+      title: "1:1 with Manager",
     },
     {
-      color: '#10b981',
+      color: "#10b981",
       end: dt(y, m, d + 13, 23, 59),
-      id: '13',
+      id: "13",
       isAllDay: true,
       start: dt(y, m, d + 13, 0),
-      title: 'Holiday'
+      title: "Holiday",
     },
     {
-      color: '#10b981',
+      color: "#10b981",
       end: dt(y, m, d + 2, 12, 0),
-      id: '14',
+      id: "14",
       start: dt(y, m, d + 2, 11, 0),
-      title: 'Code Review'
+      title: "Code Review",
     },
     {
-      color: '#3b82f6',
+      color: "#3b82f6",
       end: dt(y, m, d + 8, 10, 30),
-      id: '15',
+      id: "15",
       start: dt(y, m, d + 8, 9, 0),
-      title: 'Board Meeting'
+      title: "Board Meeting",
     },
     {
-      color: '#3b82f6',
+      color: "#3b82f6",
       end: dt(y, m, d, 11, 15),
-      id: '16',
+      id: "16",
       start: dt(y, m, d, 10, 15),
-      status: 'unconfirmed' as const,
-      title: 'Planning'
+      status: "unconfirmed" as const,
+      title: "Planning",
     },
     {
-      color: '#6b7280',
+      color: "#6b7280",
       end: dt(y, m, d + 1, 10, 0),
-      id: '17',
+      id: "17",
       isReadOnly: true,
       start: dt(y, m, d + 1, 9, 0),
-      title: 'Company All-Hands'
+      title: "Company All-Hands",
     },
     {
-      color: '#f59e0b',
+      color: "#f59e0b",
       end: dt(y, m, d + 1, 14, 0),
-      id: '18',
+      id: "18",
       start: dt(y, m, d + 1, 13, 0),
-      status: 'unconfirmed' as const,
-      title: 'Vendor Demo'
-    }
-  ]
+      status: "declined" as const,
+      title: "Vendor Demo",
+    },
+  ];
 }
 
-let nextId = 100
+let nextId = 100;
 
-const EVENT_COLORS = [
-  '#3b82f6',
-  '#10b981',
-  '#f59e0b',
-  '#d946ef',
-  '#8b5cf6',
-  '#ef4444',
-  '#06b6d4'
-]
+const EVENT_COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#d946ef", "#8b5cf6", "#ef4444", "#06b6d4"];
 
 export function Default() {
-  const initialEvents = useMemo(() => generateEvents(), [])
-  const [events, setEvents] = useState<AgendaEventType[]>(initialEvents)
-  const isMobile = useMediaQuery('(max-width: 639px)')
+  const initialEvents = useMemo(() => generateEvents(), []);
+  const [events, setEvents] = useState<AgendaEventType[]>(initialEvents);
+  const isMobile = useMediaQuery("(max-width: 639px)");
 
-  const handleCreate = useCallback(
-    (newEvent: { start: CalendarDateTime; end: CalendarDateTime }) => {
-      const id = String(nextId++)
-      const color = EVENT_COLORS[nextId % EVENT_COLORS.length]
+  const handleCreate = useCallback((newEvent: {start: CalendarDateTime; end: CalendarDateTime}) => {
+    const id = String(nextId++);
+    const color = EVENT_COLORS[nextId % EVENT_COLORS.length];
 
-      setEvents(prev => [
-        ...prev,
-        {
-          color,
-          end: newEvent.end,
-          id,
-          start: newEvent.start,
-          title: 'New Event'
-        }
-      ])
-    },
-    []
-  )
+    setEvents((prev) => [
+      ...prev,
+      {color, end: newEvent.end, id, start: newEvent.start, title: "New Event"},
+    ]);
+  }, []);
 
-  const handleMove = useCallback(
-    (id: string, start: CalendarDateTime, end: CalendarDateTime) => {
-      setEvents(prev => prev.map(e => (e.id === id ? { ...e, end, start } : e)))
-    },
-    []
-  )
+  const handleMove = useCallback((id: string, start: CalendarDateTime, end: CalendarDateTime) => {
+    setEvents((prev) => prev.map((e) => (e.id === id ? {...e, end, start} : e)));
+  }, []);
 
-  const handleResize = useCallback(
-    (id: string, start: CalendarDateTime, end: CalendarDateTime) => {
-      setEvents(prev => prev.map(e => (e.id === id ? { ...e, end, start } : e)))
-    },
-    []
-  )
+  const handleResize = useCallback((id: string, start: CalendarDateTime, end: CalendarDateTime) => {
+    setEvents((prev) => prev.map((e) => (e.id === id ? {...e, end, start} : e)));
+  }, []);
 
   const handleDelete = useCallback((id: string) => {
-    setEvents(prev => prev.filter(e => e.id !== id))
-  }, [])
+    setEvents((prev) => prev.filter((e) => e.id !== id));
+  }, []);
 
   const agenda = useAgenda({
-    defaultView: 'week',
+    allowsSwipe: true,
+    defaultView: "week",
     events,
     onEventCreate: isMobile ? undefined : handleCreate,
     onEventDelete: handleDelete,
     onEventMove: isMobile ? undefined : handleMove,
     onEventResize: isMobile ? undefined : handleResize,
-    slotDuration: 15,
-    weekDays: isMobile ? 3 : 7
-  })
+    snapMinutes: 15,
+    weekDays: isMobile ? 3 : 7,
+  });
 
   return (
     <div
       // className="border-border overflow-hidden rounded-2xl border"
-      style={{ height: 600, width: '100%' }}>
+      style={{height: 600, width: "100%"}}
+    >
       <Agenda {...agenda}>
         <Agenda.Header>
           <Agenda.Heading />
@@ -273,12 +233,12 @@ export function Default() {
           </Agenda.Navigation>
         </Agenda.Header>
         <Agenda.Body>
-          {agenda.view !== 'month' ? (
+          {agenda.view !== "month" ? (
             <>
               <Agenda.WeekHeader />
               <Agenda.AllDaySection>
                 <Agenda.AllDayLabel>all-day</Agenda.AllDayLabel>
-                {agenda.allDayLayout.map(item => (
+                {agenda.allDayLayout.map((item) => (
                   <Agenda.AllDayEvent
                     key={item.event.id}
                     colSpan={item.colSpan}
@@ -290,27 +250,25 @@ export function Default() {
               </Agenda.AllDaySection>
               <Agenda.TimeGrid>
                 <Agenda.CurrentTimeIndicator />
-                <>
-                  {agenda.visibleDays.map(day => (
+                <Agenda.DayColumns>
+                  {agenda.renderedDays.map((day) => (
                     <Agenda.DayColumn key={day.toString()} date={day}>
-                      {agenda.getEventsForDay(day).map(event => (
+                      {agenda.getEventsForDay(day).map((event) => (
                         <Agenda.Event key={event.id} event={event} />
                       ))}
                     </Agenda.DayColumn>
                   ))}
-                </>
+                </Agenda.DayColumns>
               </Agenda.TimeGrid>
             </>
           ) : (
             <Agenda.MonthGrid>
               {agenda.visibleWeeks.map((week, i) => {
-                const rowLayout = agenda.getMonthRowLayout(week)
+                const rowLayout = agenda.getMonthRowLayout(week);
 
                 return (
-                  <Agenda.MonthRow
-                    key={i}
-                    spanningRowCount={rowLayout.rowCount}>
-                    {rowLayout.items.map(item => (
+                  <Agenda.MonthRow key={i} spanningRowCount={rowLayout.rowCount}>
+                    {rowLayout.items.map((item) => (
                       <Agenda.MonthSpanningEvent
                         key={item.event.id}
                         colSpan={item.colSpan}
@@ -324,21 +282,20 @@ export function Default() {
                         key={day.toString()}
                         date={day}
                         maxEvents={isMobile ? 1 : 2}
-                        spanningRowCount={
-                          rowLayout.rowCountPerCol[colIdx] ?? 0
-                        }>
-                        {agenda.getPerCellEvents(day, week).map(event => (
+                        spanningRowCount={rowLayout.rowCountPerCol[colIdx] ?? 0}
+                      >
+                        {agenda.getPerCellEvents(day, week).map((event) => (
                           <Agenda.MonthEvent key={event.id} event={event} />
                         ))}
                       </Agenda.MonthCell>
                     ))}
                   </Agenda.MonthRow>
-                )
+                );
               })}
             </Agenda.MonthGrid>
           )}
         </Agenda.Body>
       </Agenda>
     </div>
-  )
+  );
 }

@@ -1,25 +1,22 @@
 ---
-title: 'Empty State'
-description: 'A React empty-state component with icon, title, description, and action for guiding web users.'
+title: "Empty State"
+description: "A React empty-state component with icon, title, description, and action for guiding web users."
 sourceUrl: https://heroui.pro/docs/react/components/empty-state
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
 <ComponentPreview name="pro-empty-state-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { FolderOpen } from '@gravity-ui/icons'
+import {FolderOpen} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
 
-import { EmptyState } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
+import {EmptyState} from "@vezham/react-pro-v3";
 
 export function Default() {
   return (
@@ -31,8 +28,7 @@ export function Default() {
           </EmptyState.Media>
           <EmptyState.Title>No Projects Yet</EmptyState.Title>
           <EmptyState.Description>
-            You haven&apos;t created any projects yet. Get started by creating
-            your first project.
+            You haven&apos;t created any projects yet. Get started by creating your first project.
           </EmptyState.Description>
         </EmptyState.Header>
         <EmptyState.Content className="flex-row gap-2">
@@ -41,67 +37,38 @@ export function Default() {
         </EmptyState.Content>
       </EmptyState>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 ## Anatomy
 
-Import the EmptyState component and access all parts using dot notation.
-
 ```tsx
-import { EmptyState } from '@vezham/react-pro-v3'
+import {EmptyState} from "@vezham/react-pro-v3";
 
 <EmptyState>
-  <EmptyState.Media />
   <EmptyState.Header>
+    <EmptyState.Media variant="icon">{/* ... */}</EmptyState.Media> {/* Optional */}
     <EmptyState.Title />
     <EmptyState.Description />
   </EmptyState.Header>
-  <EmptyState.Content />
-</EmptyState>
+  <EmptyState.Content>{/* ... */}</EmptyState.Content> {/* Optional: actions */}
+</EmptyState>;
 ```
-
-## Minimal
-
-<ComponentPreview name="pro-empty-state-minimal">
-
-```tsx
-'use client'
-
-import { EmptyState } from '@vezham/react-pro-v3'
-
-export function Minimal() {
-  return (
-    <div className="w-[420px]">
-      <EmptyState>
-        <EmptyState.Header>
-          <EmptyState.Title>Nothing here yet</EmptyState.Title>
-          <EmptyState.Description>
-            Content will appear here once it becomes available.
-          </EmptyState.Description>
-        </EmptyState.Header>
-      </EmptyState>
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
 
 ## Outline
 
 <ComponentPreview name="pro-empty-state-outline">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Cloud } from '@gravity-ui/icons'
+import {Cloud} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
 
-import { EmptyState } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
+import {EmptyState} from "@vezham/react-pro-v3";
 
 export function Outline() {
   return (
@@ -123,9 +90,9 @@ export function Outline() {
         </EmptyState.Content>
       </EmptyState>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -133,18 +100,18 @@ export function Outline() {
 
 <ComponentPreview name="pro-empty-state-sizes">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { FolderOpen } from '@gravity-ui/icons'
+import {FolderOpen} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
 
-import { EmptyState } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
+import {EmptyState} from "@vezham/react-pro-v3";
 
 export function Sizes() {
   return (
     <div className="flex flex-wrap items-start gap-6">
-      {(['sm', 'md', 'lg'] as const).map(size => (
+      {(["sm", "md", "lg"] as const).map((size) => (
         <div key={size} className="flex flex-col gap-2">
           <span className="text-muted text-center text-xs">{size}</span>
           <div className="border-border w-[300px] rounded-2xl border border-dashed">
@@ -155,8 +122,8 @@ export function Sizes() {
                 </EmptyState.Media>
                 <EmptyState.Title>No Projects Yet</EmptyState.Title>
                 <EmptyState.Description>
-                  You haven&apos;t created any projects yet. Get started by
-                  creating your first project.
+                  You haven&apos;t created any projects yet. Get started by creating your first
+                  project.
                 </EmptyState.Description>
               </EmptyState.Header>
               <EmptyState.Content className="flex-row gap-2">
@@ -170,48 +137,36 @@ export function Sizes() {
         </div>
       ))}
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## Full Height
+## Minimal
 
-<ComponentPreview name="pro-empty-state-full-height">
+<ComponentPreview name="pro-empty-state-minimal">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Person } from '@gravity-ui/icons'
+import {EmptyState} from "@vezham/react-pro-v3";
 
-import { EmptyState } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
-
-export function FullHeight() {
+export function Minimal() {
   return (
-    <div className="border-border flex h-[400px] w-[500px] items-center justify-center rounded-2xl border border-dashed">
+    <div className="w-[420px]">
       <EmptyState>
         <EmptyState.Header>
-          <EmptyState.Media variant="icon">
-            <Person />
-          </EmptyState.Media>
-          <EmptyState.Title>No Results Found</EmptyState.Title>
-          <EmptyState.Description className="max-w-xs text-pretty">
-            We couldn&apos;t find anything matching your search. Try adjusting
-            your filters.
+          <EmptyState.Title>Nothing here yet</EmptyState.Title>
+          <EmptyState.Description>
+            Content will appear here once it becomes available.
           </EmptyState.Description>
         </EmptyState.Header>
-        <EmptyState.Content>
-          <Button size="sm" variant="outline">
-            Clear Filters
-          </Button>
-        </EmptyState.Content>
       </EmptyState>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -219,11 +174,12 @@ export function FullHeight() {
 
 <ComponentPreview name="pro-empty-state-with-avatar">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { EmptyState } from '@vezham/react-pro-v3'
-import { Avatar, Badge, Button } from '@vezham/react-v3'
+import {Avatar, Badge, Button} from "@vezham/react-v3";
+
+import {EmptyState} from "@vezham/react-pro-v3";
 
 export function WithAvatar() {
   return (
@@ -249,8 +205,8 @@ export function WithAvatar() {
           </EmptyState.Media>
           <EmptyState.Title>User Offline</EmptyState.Title>
           <EmptyState.Description>
-            This user is currently offline. You can leave a message to notify
-            them or try again later.
+            This user is currently offline. You can leave a message to notify them or try again
+            later.
           </EmptyState.Description>
         </EmptyState.Header>
         <EmptyState.Content>
@@ -260,9 +216,9 @@ export function WithAvatar() {
         </EmptyState.Content>
       </EmptyState>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -270,13 +226,13 @@ export function WithAvatar() {
 
 <ComponentPreview name="pro-empty-state-with-avatar-group">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Plus } from '@gravity-ui/icons'
+import {Plus} from "@gravity-ui/icons";
+import {Avatar, Button} from "@vezham/react-v3";
 
-import { EmptyState } from '@vezham/react-pro-v3'
-import { Avatar, Button } from '@vezham/react-v3'
+import {EmptyState} from "@vezham/react-pro-v3";
 
 export function WithAvatarGroup() {
   return (
@@ -321,9 +277,9 @@ export function WithAvatarGroup() {
         </EmptyState.Content>
       </EmptyState>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -331,22 +287,20 @@ export function WithAvatarGroup() {
 
 <ComponentPreview name="pro-empty-state-with-background">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Bell } from '@gravity-ui/icons'
+import {Bell} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
 
-import { EmptyState } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
+import {EmptyState} from "@vezham/react-pro-v3";
 
 export function WithBackground() {
   return (
     <div className="w-[420px]">
       <EmptyState className="bg-surface-secondary rounded-2xl">
         <EmptyState.Header>
-          <EmptyState.Media
-            className="bg-surface-tertiary border"
-            variant="icon">
+          <EmptyState.Media className="bg-surface-tertiary border" variant="icon">
             <Bell />
           </EmptyState.Media>
           <EmptyState.Title>No Notifications</EmptyState.Title>
@@ -359,33 +313,77 @@ export function WithBackground() {
         </EmptyState.Content>
       </EmptyState>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## CSS Classes
+## Full Height
 
-### Base & Size Classes
+<ComponentPreview name="pro-empty-state-full-height">
 
-- `.empty-state` - Base centered column layout
-- `.empty-state--sm` - Small size (less padding and gap)
-- `.empty-state--md` - Medium size (default)
-- `.empty-state--lg` - Large size (more padding and gap)
+````tsx
+"use client";
 
-### Element Classes
+import {Person} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
 
-- `.empty-state__header` - Groups media, title, and description
-- `.empty-state__media` - Icon or avatar container
-- `.empty-state__title` - Primary heading text
-- `.empty-state__description` - Secondary descriptive text
-- `.empty-state__content` - Action area for buttons, inputs, or links
+import {EmptyState} from "@vezham/react-pro-v3";
+
+export function FullHeight() {
+  return (
+    <div className="border-border flex h-[400px] w-[500px] items-center justify-center rounded-2xl border border-dashed">
+      <EmptyState>
+        <EmptyState.Header>
+          <EmptyState.Media variant="icon">
+            <Person />
+          </EmptyState.Media>
+          <EmptyState.Title>No Results Found</EmptyState.Title>
+          <EmptyState.Description className="max-w-xs text-pretty">
+            We couldn&apos;t find anything matching your search. Try adjusting your filters.
+          </EmptyState.Description>
+        </EmptyState.Header>
+        <EmptyState.Content>
+          <Button size="sm" variant="outline">
+            Clear Filters
+          </Button>
+        </EmptyState.Content>
+      </EmptyState>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+The Empty State component uses these CSS classes:
+
+#### Base Classes
+
+* `.empty-state`: Base centered column layout
+* `.empty-state__header`: Groups media, title, and description
+* `.empty-state__media`: Icon or avatar container
+* `.empty-state__title`: Primary heading text
+* `.empty-state__description`: Secondary descriptive text
+* `.empty-state__content`: Action area for buttons, inputs, or links
+
+#### Size Classes
+
+* `.empty-state--sm`: Small size (less padding and gap)
+* `.empty-state--md`: Medium size (default)
+* `.empty-state--lg`: Large size (more padding and gap)
 
 ### Data Attributes
 
-- `[data-variant="icon"]` on `.empty-state__media` - Adds circular muted background for icon display
-- `[data-variant="default"]` on `.empty-state__media` - Default media styling (no background)
+* `[data-variant="icon"]` on `.empty-state__media`: Adds circular muted background for icon display
+* `[data-variant="default"]` on `.empty-state__media`: Default media styling (no background)
 
 ## API Reference
 

@@ -1,14 +1,10 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import {
-  ShoppingCart,
-  SquareChartBar,
-  SquareDashedCircle
-} from '@gravity-ui/icons'
+import {ShoppingCart, SquareChartBar, SquareDashedCircle} from "@gravity-ui/icons";
 
-import { NumberValue } from '@vezham/react-pro-v3'
-import { KPI } from '@vezham/react-pro-v3/kpi'
+import {NumberValue} from "@vezham/react-pro-v3";
+import {KPI} from "@vezham/react-pro-v3/kpi";
 
 export function WithActions() {
   return (
@@ -57,5 +53,5 @@ export function WithActions() {
         </KPI.Content>
       </KPI>
     </div>
-  )
+  );
 }

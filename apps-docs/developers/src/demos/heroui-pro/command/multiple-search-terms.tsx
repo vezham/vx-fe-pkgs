@@ -1,18 +1,11 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import {
-  Clock,
-  FileText,
-  Gear,
-  Magnifier,
-  Persons,
-  Sparkles
-} from '@gravity-ui/icons'
-import { useState } from 'react'
+import {Clock, FileText, Gear, Magnifier, Persons, Sparkles} from "@gravity-ui/icons";
+import {Button, Chip, CloseButton, Kbd} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { Command, EmptyState } from '@vezham/react-pro-v3'
-import { Button, Chip, CloseButton, Kbd } from '@vezham/react-v3'
+import {Command, EmptyState} from "@vezham/react-pro-v3";
 
 function MultipleSearchTermsContent() {
   return (
@@ -32,17 +25,15 @@ function MultipleSearchTermsContent() {
       </Command.InputGroup>
       <Command.Header className="flex flex-col items-start gap-2 px-4">
         <div className="flex flex-wrap gap-1.5">
-          {['Projects', 'Tasks', 'People', 'Documents', 'Channels'].map(
-            label => (
-              <Chip key={label} color="default" size="sm" variant="soft">
-                <Chip.Label>{label}</Chip.Label>
-                <CloseButton
-                  aria-label={`Remove ${label}`}
-                  className="-mr-px size-4 [&_svg]:size-3"
-                />
-              </Chip>
-            )
-          )}
+          {["Projects", "Tasks", "People", "Documents", "Channels"].map((label) => (
+            <Chip key={label} color="default" size="sm" variant="soft">
+              <Chip.Label>{label}</Chip.Label>
+              <CloseButton
+                aria-label={`Remove ${label}`}
+                className="-mr-px size-4 [&_svg]:size-3"
+              />
+            </Chip>
+          ))}
         </div>
       </Command.Header>
       <Command.List
@@ -53,12 +44,11 @@ function MultipleSearchTermsContent() {
                 <Magnifier />
               </EmptyState.Media>
               <EmptyState.Title>No results found</EmptyState.Title>
-              <EmptyState.Description>
-                Try a different search term.
-              </EmptyState.Description>
+              <EmptyState.Description>Try a different search term.</EmptyState.Description>
             </EmptyState.Header>
           </EmptyState>
-        )}>
+        )}
+      >
         <Command.Group heading="Smart Prompt Examples">
           <Command.Item textValue="Summarize this week's progress">
             <Sparkles />
@@ -85,7 +75,8 @@ function MultipleSearchTermsContent() {
                 See All
               </button>
             </span>
-          }>
+          }
+        >
           <Command.Item textValue="View recent activity">
             <Clock />
             <span>View recent activity</span>
@@ -125,23 +116,23 @@ function MultipleSearchTermsContent() {
           </div>
         </div>
         <span className="text-muted text-xs">
-          Not what you&apos;re looking for? Try the{' '}
+          Not what you&apos;re looking for? Try the{" "}
           <button className="text-accent font-medium" type="button">
             Help Center
           </button>
         </span>
       </Command.Footer>
     </>
-  )
+  );
 }
 
 export function MultipleSearchTerms() {
-  const [isOpen, setOpen] = useState(false)
+  const [isOpen, setOpen] = useState(false);
 
   return (
     <>
       <Button variant="outline" onPress={() => setOpen(true)}>
-        Multiple Search Terms{' '}
+        Multiple Search Terms{" "}
         <Kbd>
           <Kbd.Abbr keyValue="command" />
           <Kbd.Content>K</Kbd.Content>
@@ -157,5 +148,5 @@ export function MultipleSearchTerms() {
         </Command.Backdrop>
       </Command>
     </>
-  )
+  );
 }

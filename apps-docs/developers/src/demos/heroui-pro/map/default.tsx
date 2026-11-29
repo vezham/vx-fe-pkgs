@@ -1,12 +1,12 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import {Card} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { Map } from '@vezham/react-pro-v3/map'
-import { Card } from '@vezham/react-v3'
+import {Map} from "@vezham/react-pro-v3/map";
 
-import { mapStyles, mapWorkerUrl } from './map-styles'
+import {mapStyles, mapWorkerUrl} from "./map-styles";
 
 const dispatchRoute: [number, number][] = [
   [-122.39385, 37.79519],
@@ -79,42 +79,40 @@ const dispatchRoute: [number, number][] = [
   [-122.38941, 37.76882],
   [-122.38919, 37.76884],
   [-122.38873, 37.76886],
-  [-122.38779, 37.76892]
-]
+  [-122.38779, 37.76892],
+];
 
 const stops = [
   {
-    kind: 'start',
-    label: 'Ferry Building',
+    kind: "start",
+    label: "Ferry Building",
     latitude: 37.79519,
     longitude: -122.39385,
-    status: 'Pickup ready',
-    time: '9:12 AM'
+    status: "Pickup ready",
+    time: "9:12 AM",
   },
   {
-    kind: 'stop',
-    label: 'Market Street',
+    kind: "stop",
+    label: "Market Street",
     latitude: 37.7896,
     longitude: -122.3887,
-    status: 'Next stop',
-    time: '9:19 AM'
+    status: "Next stop",
+    time: "9:19 AM",
   },
   {
-    kind: 'finish',
-    label: 'Chase Center',
+    kind: "finish",
+    label: "Chase Center",
     latitude: 37.76892,
     longitude: -122.38779,
-    status: 'Dropoff',
-    time: '9:27 AM'
-  }
-]
+    status: "Dropoff",
+    time: "9:27 AM",
+  },
+];
 
-const initialStop = stops[1]!
+const initialStop = stops[1]!;
 
 export function Default() {
-  const [selectedStop, setSelectedStop] = useState<
-    (typeof stops)[number] | null
-  >(initialStop)
+  const [selectedStop, setSelectedStop] = useState<(typeof stops)[number] | null>(initialStop);
 
   return (
     <div className="relative h-[420px] w-full overflow-hidden rounded-lg border">
@@ -123,23 +121,23 @@ export function Default() {
         pitch={26}
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
-        zoom={13.25}>
+        zoom={13.25}
+      >
         <Map.Route coordinates={dispatchRoute} />
 
-        {stops.map(stop => (
+        {stops.map((stop) => (
           <Map.Marker
             key={stop.label}
             latitude={stop.latitude}
             longitude={stop.longitude}
-            onClick={() => setSelectedStop(stop)}>
+            onClick={() => setSelectedStop(stop)}
+          >
             <Map.MarkerContent>
               <Map.MarkerDot
-                color={stop.kind === 'start' ? '#22c55e' : undefined}
-                ringColor={stop.kind === 'start' ? '#bbf7d0' : undefined}
+                color={stop.kind === "start" ? "#22c55e" : undefined}
+                ringColor={stop.kind === "start" ? "#bbf7d0" : undefined}
               />
-              <Map.MarkerLabel>
-                {stop.kind === 'start' ? 'Start' : stop.label}
-              </Map.MarkerLabel>
+              <Map.MarkerLabel>{stop.kind === "start" ? "Start" : stop.label}</Map.MarkerLabel>
             </Map.MarkerContent>
             <Map.MarkerTooltip>
               <span className="font-medium">{stop.label}</span>
@@ -156,7 +154,8 @@ export function Default() {
             latitude={selectedStop.latitude}
             longitude={selectedStop.longitude}
             offset={18}
-            onClose={() => setSelectedStop(null)}>
+            onClose={() => setSelectedStop(null)}
+          >
             <div className="space-y-1 pr-4 text-xs">
               <p className="font-medium">{selectedStop.label}</p>
               <p className="text-muted">{selectedStop.status}</p>
@@ -193,5 +192,5 @@ export function Default() {
         </Card.Content>
       </Card>
     </div>
-  )
+  );
 }

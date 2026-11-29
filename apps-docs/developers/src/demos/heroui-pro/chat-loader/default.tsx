@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { ChatLoader } from '@vezham/react-pro-v3'
+import {ChatLoader} from "@vezham/react-pro-v3";
 
 export function Default() {
   return (
@@ -20,5 +20,5 @@ export function Default() {
       </div>
       <ChatLoader.Skeleton />
     </div>
-  )
+  );
 }

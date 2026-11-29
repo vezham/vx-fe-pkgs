@@ -1,288 +1,240 @@
 ---
-title: 'Agenda'
-description: 'A composable calendar component with day, week, and month views for displaying and managing events with drag interactions.'
+title: "Agenda"
+description: "A composable calendar component with day, week, and month views for displaying and managing events with drag interactions."
 sourceUrl: https://heroui.pro/docs/react/components/agenda
+status: updated
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
-
-<Callout type="info">
-  The live example targets the installed 1.0.0-beta.10 package and uses
-  `visibleDays` and `slotDuration`. Swipe navigation, time-zone overrides, and
-  declined event status in the upstream reference require a newer package.
-</Callout>
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
 <ComponentPreview name="pro-agenda-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { CalendarDateTime } from '@internationalized/date'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import type {AgendaEventType} from "@vezham/react-pro-v3";
 
-import type { AgendaEventType } from '@vezham/react-pro-v3'
-import { Agenda, useAgenda } from '@vezham/react-pro-v3'
+import {CalendarDateTime} from "@internationalized/date";
+import {useCallback, useEffect, useMemo, useState} from "react";
+
+import {Agenda, useAgenda} from "@vezham/react-pro-v3";
 
 function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState(false)
+  const [matches, setMatches] = useState(false);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return
-    const mql = window.matchMedia(query)
-    const listener = (e: MediaQueryListEvent | MediaQueryList) =>
-      setMatches(e.matches)
+    if (typeof window === "undefined") return;
+    const mql = window.matchMedia(query);
+    const listener = (e: MediaQueryListEvent | MediaQueryList) => setMatches(e.matches);
 
-    listener(mql)
-    mql.addEventListener('change', listener)
+    listener(mql);
+    mql.addEventListener("change", listener);
 
-    return () => mql.removeEventListener('change', listener)
-  }, [query])
+    return () => mql.removeEventListener("change", listener);
+  }, [query]);
 
-  return matches
+  return matches;
 }
 
-function dt(
-  year: number,
-  month: number,
-  day: number,
-  hour: number,
-  minute = 0
-) {
+function dt(year: number, month: number, day: number, hour: number, minute = 0) {
   // `day` can run past either end of the month, so it's added rather than set.
-  return new CalendarDateTime(year, month, 1, hour, minute).add({
-    days: day - 1
-  })
+  return new CalendarDateTime(year, month, 1, hour, minute).add({days: day - 1});
 }
 
 function generateEvents(): AgendaEventType[] {
-  const now = new Date()
-  const y = now.getFullYear()
-  const m = now.getMonth() + 1
-  const d = now.getDate()
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = now.getMonth() + 1;
+  const d = now.getDate();
 
   return [
     {
-      color: '#10b981',
+      color: "#10b981",
       end: dt(y, m, d + 2, 23, 59),
-      id: 'allday-1',
+      id: "allday-1",
       isAllDay: true,
       start: dt(y, m, d, 0),
-      title: 'Company Holiday'
+      title: "Company Holiday",
     },
     {
-      color: '#3b82f6',
+      color: "#3b82f6",
       end: dt(y, m, d, 23, 59),
-      id: 'allday-2',
+      id: "allday-2",
       isAllDay: true,
       start: dt(y, m, d, 0),
-      title: 'Team Offsite'
+      title: "Team Offsite",
     },
+    {end: dt(y, m, d, 9, 30), id: "1", start: dt(y, m, d, 9, 0), title: "Team Standup"},
+    {color: "#d946ef", end: dt(y, m, d, 13, 0), id: "2", start: dt(y, m, d, 12, 0), title: "Lunch"},
     {
-      end: dt(y, m, d, 9, 30),
-      id: '1',
-      start: dt(y, m, d, 9, 0),
-      title: 'Team Standup'
-    },
-    {
-      color: '#d946ef',
-      end: dt(y, m, d, 13, 0),
-      id: '2',
-      start: dt(y, m, d, 12, 0),
-      title: 'Lunch'
-    },
-    {
-      color: '#3b82f6',
+      color: "#3b82f6",
       end: dt(y, m, d, 15, 30),
-      id: '3',
+      id: "3",
       start: dt(y, m, d, 14, 0),
-      title: 'Design Review'
+      title: "Design Review",
     },
     {
-      color: '#10b981',
+      color: "#10b981",
       end: dt(y, m, d, 16, 30),
-      id: '4',
+      id: "4",
       start: dt(y, m, d, 16, 0),
-      title: '1:1 with Manager'
+      title: "1:1 with Manager",
     },
     {
-      color: '#f59e0b',
+      color: "#f59e0b",
       end: dt(y, m, d, 10, 0),
-      id: '5',
+      id: "5",
       start: dt(y, m, d, 9, 0),
-      title: 'Product Sync'
+      title: "Product Sync",
     },
     {
-      color: '#8b5cf6',
+      color: "#8b5cf6",
       end: dt(y, m, d, 10, 15),
-      id: '6',
+      id: "6",
       start: dt(y, m, d, 9, 15),
-      title: 'Eng Huddle'
+      title: "Eng Huddle",
     },
     {
-      color: '#ef4444',
+      color: "#ef4444",
       end: dt(y, m, d, 15, 30),
-      id: '7',
+      id: "7",
       start: dt(y, m, d, 14, 30),
-      title: 'Client Call'
+      title: "Client Call",
     },
     {
-      color: '#06b6d4',
+      color: "#06b6d4",
       end: dt(y, m, d, 14, 20),
-      id: '8',
+      id: "8",
       start: dt(y, m, d, 14, 0),
-      title: 'Quick Check-in'
+      title: "Quick Check-in",
     },
     {
-      color: '#84cc16',
+      color: "#84cc16",
       end: dt(y, m, d, 15, 0),
-      id: '9',
+      id: "9",
       start: dt(y, m, d, 14, 40),
-      title: 'Wrap-up Notes'
+      title: "Wrap-up Notes",
     },
     {
-      color: '#f59e0b',
+      color: "#f59e0b",
       end: dt(y, m, d - 1, 11, 30),
-      id: '10',
+      id: "10",
       start: dt(y, m, d - 1, 10, 0),
-      title: 'Sprint Planning'
+      title: "Sprint Planning",
     },
     {
-      color: '#8b5cf6',
+      color: "#8b5cf6",
       end: dt(y, m, d + 3, 16, 0),
-      id: '11',
+      id: "11",
       start: dt(y, m, d + 3, 15, 0),
-      title: 'Retro'
+      title: "Retro",
     },
     {
-      color: '#ef4444',
+      color: "#ef4444",
       end: dt(y, m, d + 9, 16, 30),
-      id: '12',
+      id: "12",
       start: dt(y, m, d + 9, 16, 0),
-      title: '1:1 with Manager'
+      title: "1:1 with Manager",
     },
     {
-      color: '#10b981',
+      color: "#10b981",
       end: dt(y, m, d + 13, 23, 59),
-      id: '13',
+      id: "13",
       isAllDay: true,
       start: dt(y, m, d + 13, 0),
-      title: 'Holiday'
+      title: "Holiday",
     },
     {
-      color: '#10b981',
+      color: "#10b981",
       end: dt(y, m, d + 2, 12, 0),
-      id: '14',
+      id: "14",
       start: dt(y, m, d + 2, 11, 0),
-      title: 'Code Review'
+      title: "Code Review",
     },
     {
-      color: '#3b82f6',
+      color: "#3b82f6",
       end: dt(y, m, d + 8, 10, 30),
-      id: '15',
+      id: "15",
       start: dt(y, m, d + 8, 9, 0),
-      title: 'Board Meeting'
+      title: "Board Meeting",
     },
     {
-      color: '#3b82f6',
+      color: "#3b82f6",
       end: dt(y, m, d, 11, 15),
-      id: '16',
+      id: "16",
       start: dt(y, m, d, 10, 15),
-      status: 'unconfirmed' as const,
-      title: 'Planning'
+      status: "unconfirmed" as const,
+      title: "Planning",
     },
     {
-      color: '#6b7280',
+      color: "#6b7280",
       end: dt(y, m, d + 1, 10, 0),
-      id: '17',
+      id: "17",
       isReadOnly: true,
       start: dt(y, m, d + 1, 9, 0),
-      title: 'Company All-Hands'
+      title: "Company All-Hands",
     },
     {
-      color: '#f59e0b',
+      color: "#f59e0b",
       end: dt(y, m, d + 1, 14, 0),
-      id: '18',
+      id: "18",
       start: dt(y, m, d + 1, 13, 0),
-      status: 'unconfirmed' as const,
-      title: 'Vendor Demo'
-    }
-  ]
+      status: "declined" as const,
+      title: "Vendor Demo",
+    },
+  ];
 }
 
-let nextId = 100
+let nextId = 100;
 
-const EVENT_COLORS = [
-  '#3b82f6',
-  '#10b981',
-  '#f59e0b',
-  '#d946ef',
-  '#8b5cf6',
-  '#ef4444',
-  '#06b6d4'
-]
+const EVENT_COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#d946ef", "#8b5cf6", "#ef4444", "#06b6d4"];
 
 export function Default() {
-  const initialEvents = useMemo(() => generateEvents(), [])
-  const [events, setEvents] = useState<AgendaEventType[]>(initialEvents)
-  const isMobile = useMediaQuery('(max-width: 639px)')
+  const initialEvents = useMemo(() => generateEvents(), []);
+  const [events, setEvents] = useState<AgendaEventType[]>(initialEvents);
+  const isMobile = useMediaQuery("(max-width: 639px)");
 
-  const handleCreate = useCallback(
-    (newEvent: { start: CalendarDateTime; end: CalendarDateTime }) => {
-      const id = String(nextId++)
-      const color = EVENT_COLORS[nextId % EVENT_COLORS.length]
+  const handleCreate = useCallback((newEvent: {start: CalendarDateTime; end: CalendarDateTime}) => {
+    const id = String(nextId++);
+    const color = EVENT_COLORS[nextId % EVENT_COLORS.length];
 
-      setEvents(prev => [
-        ...prev,
-        {
-          color,
-          end: newEvent.end,
-          id,
-          start: newEvent.start,
-          title: 'New Event'
-        }
-      ])
-    },
-    []
-  )
+    setEvents((prev) => [
+      ...prev,
+      {color, end: newEvent.end, id, start: newEvent.start, title: "New Event"},
+    ]);
+  }, []);
 
-  const handleMove = useCallback(
-    (id: string, start: CalendarDateTime, end: CalendarDateTime) => {
-      setEvents(prev => prev.map(e => (e.id === id ? { ...e, end, start } : e)))
-    },
-    []
-  )
+  const handleMove = useCallback((id: string, start: CalendarDateTime, end: CalendarDateTime) => {
+    setEvents((prev) => prev.map((e) => (e.id === id ? {...e, end, start} : e)));
+  }, []);
 
-  const handleResize = useCallback(
-    (id: string, start: CalendarDateTime, end: CalendarDateTime) => {
-      setEvents(prev => prev.map(e => (e.id === id ? { ...e, end, start } : e)))
-    },
-    []
-  )
+  const handleResize = useCallback((id: string, start: CalendarDateTime, end: CalendarDateTime) => {
+    setEvents((prev) => prev.map((e) => (e.id === id ? {...e, end, start} : e)));
+  }, []);
 
   const handleDelete = useCallback((id: string) => {
-    setEvents(prev => prev.filter(e => e.id !== id))
-  }, [])
+    setEvents((prev) => prev.filter((e) => e.id !== id));
+  }, []);
 
   const agenda = useAgenda({
-    defaultView: 'week',
+    allowsSwipe: true,
+    defaultView: "week",
     events,
     onEventCreate: isMobile ? undefined : handleCreate,
     onEventDelete: handleDelete,
     onEventMove: isMobile ? undefined : handleMove,
     onEventResize: isMobile ? undefined : handleResize,
-    slotDuration: 15,
-    weekDays: isMobile ? 3 : 7
-  })
+    snapMinutes: 15,
+    weekDays: isMobile ? 3 : 7,
+  });
 
   return (
     <div
       // className="border-border overflow-hidden rounded-2xl border"
-      style={{ height: 600, width: '100%' }}>
+      style={{height: 600, width: "100%"}}
+    >
       <Agenda {...agenda}>
         <Agenda.Header>
           <Agenda.Heading />
@@ -294,12 +246,12 @@ export function Default() {
           </Agenda.Navigation>
         </Agenda.Header>
         <Agenda.Body>
-          {agenda.view !== 'month' ? (
+          {agenda.view !== "month" ? (
             <>
               <Agenda.WeekHeader />
               <Agenda.AllDaySection>
                 <Agenda.AllDayLabel>all-day</Agenda.AllDayLabel>
-                {agenda.allDayLayout.map(item => (
+                {agenda.allDayLayout.map((item) => (
                   <Agenda.AllDayEvent
                     key={item.event.id}
                     colSpan={item.colSpan}
@@ -311,27 +263,25 @@ export function Default() {
               </Agenda.AllDaySection>
               <Agenda.TimeGrid>
                 <Agenda.CurrentTimeIndicator />
-                <>
-                  {agenda.visibleDays.map(day => (
+                <Agenda.DayColumns>
+                  {agenda.renderedDays.map((day) => (
                     <Agenda.DayColumn key={day.toString()} date={day}>
-                      {agenda.getEventsForDay(day).map(event => (
+                      {agenda.getEventsForDay(day).map((event) => (
                         <Agenda.Event key={event.id} event={event} />
                       ))}
                     </Agenda.DayColumn>
                   ))}
-                </>
+                </Agenda.DayColumns>
               </Agenda.TimeGrid>
             </>
           ) : (
             <Agenda.MonthGrid>
               {agenda.visibleWeeks.map((week, i) => {
-                const rowLayout = agenda.getMonthRowLayout(week)
+                const rowLayout = agenda.getMonthRowLayout(week);
 
                 return (
-                  <Agenda.MonthRow
-                    key={i}
-                    spanningRowCount={rowLayout.rowCount}>
-                    {rowLayout.items.map(item => (
+                  <Agenda.MonthRow key={i} spanningRowCount={rowLayout.rowCount}>
+                    {rowLayout.items.map((item) => (
                       <Agenda.MonthSpanningEvent
                         key={item.event.id}
                         colSpan={item.colSpan}
@@ -345,39 +295,33 @@ export function Default() {
                         key={day.toString()}
                         date={day}
                         maxEvents={isMobile ? 1 : 2}
-                        spanningRowCount={
-                          rowLayout.rowCountPerCol[colIdx] ?? 0
-                        }>
-                        {agenda.getPerCellEvents(day, week).map(event => (
+                        spanningRowCount={rowLayout.rowCountPerCol[colIdx] ?? 0}
+                      >
+                        {agenda.getPerCellEvents(day, week).map((event) => (
                           <Agenda.MonthEvent key={event.id} event={event} />
                         ))}
                       </Agenda.MonthCell>
                     ))}
                   </Agenda.MonthRow>
-                )
+                );
               })}
             </Agenda.MonthGrid>
           )}
         </Agenda.Body>
       </Agenda>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 ## Anatomy
 
-Import the Agenda component and the `useAgenda` hook. Access all subcomponents using dot notation.
-
 ```tsx
 import {Agenda, useAgenda} from "@vezham/react-pro-v3";
 
-const agenda = useAgenda({
-  events: [...],
-  defaultView: "week",
-});
+const agenda = useAgenda({events, defaultView: "week"});
 
 <Agenda {...agenda}>
   <Agenda.Header>
@@ -390,207 +334,144 @@ const agenda = useAgenda({
     </Agenda.Navigation>
   </Agenda.Header>
   <Agenda.Body>
-    {/* Day / Week view */}
+    {/* Day and Week views */}
     <Agenda.WeekHeader />
     <Agenda.AllDaySection>
       <Agenda.AllDayLabel>all-day</Agenda.AllDayLabel>
-      {agenda.allDayLayout.map((item) => (
-        <Agenda.AllDayEvent key={item.event.id} event={item.event} colStart={item.colStart} colSpan={item.colSpan} row={item.row} />
-      ))}
+      <Agenda.AllDayEvent event={event} colStart={0} colSpan={1} row={0} />
     </Agenda.AllDaySection>
     <Agenda.TimeGrid>
       <Agenda.CurrentTimeIndicator />
-      <>
-        {agenda.visibleDays.map((day) => (
-          <Agenda.DayColumn key={day.toString()} date={day}>
-            {agenda.getEventsForDay(day).map((event) => (
-              <Agenda.Event key={event.id} event={event} />
-            ))}
-          </Agenda.DayColumn>
-        ))}
-      </>
+      <Agenda.DayColumns>
+        <Agenda.DayColumn date={day}>
+          <Agenda.Event event={event} />
+        </Agenda.DayColumn>
+      </Agenda.DayColumns>
     </Agenda.TimeGrid>
-
     {/* Month view */}
     <Agenda.MonthGrid>
-      {agenda.visibleWeeks.map((week, i) => {
-        const rowLayout = agenda.getMonthRowLayout(week);
-        return (
-          <Agenda.MonthRow key={i} spanningRowCount={rowLayout.rowCount}>
-            {rowLayout.items.map((item) => (
-              <Agenda.MonthSpanningEvent key={item.event.id} event={item.event} colStart={item.colStart} colSpan={item.colSpan} row={item.row} />
-            ))}
-            {week.map((day, colIdx) => (
-              <Agenda.MonthCell key={day.toString()} date={day} spanningRowCount={rowLayout.rowCountPerCol[colIdx] ?? 0}>
-                {agenda.getPerCellEvents(day, week).map((event) => (
-                  <Agenda.MonthEvent key={event.id} event={event} />
-                ))}
-              </Agenda.MonthCell>
-            ))}
-          </Agenda.MonthRow>
-        );
-      })}
+      <Agenda.MonthRow spanningRowCount={rowCount}>
+        <Agenda.MonthSpanningEvent event={event} colStart={0} colSpan={1} row={0} />
+        <Agenda.MonthCell date={day}>
+          <Agenda.MonthEvent event={event} />
+        </Agenda.MonthCell>
+      </Agenda.MonthRow>
     </Agenda.MonthGrid>
   </Agenda.Body>
-</Agenda>
+</Agenda>;
 ```
 
 ## Views
 
 The Agenda supports three views controlled via the `ViewSelector` or programmatically through `setView`:
 
-- **Day** — single day with full time grid
-- **Week** — 7-day (or custom count) view with shared time grid
-- **Month** — calendar grid with spanning multi-day events
+* **Day**: single day with full time grid
+* **Week**: 7-day (or custom count) view with shared time grid
+* **Month**: calendar grid with spanning multi-day events
 
-### Swipe Through Days
+In Day and Week views, render one `Agenda.DayColumn` per entry of `agenda.renderedDays` inside `Agenda.DayColumns`, and one `Agenda.Event` per entry of `agenda.getEventsForDay(day)`. Place `agenda.allDayLayout` items in `Agenda.AllDaySection` with their `event`, `colStart`, `colSpan`, and `row`. In Month view, render one `Agenda.MonthRow` per week of `agenda.visibleWeeks`, using `getMonthRowLayout(week)` for its spanning events and `getPerCellEvents(day, week)` for each cell's events.
+
+## Swipe Through Days
 
 Set `allowsSwipe` to slide through the days with a horizontal swipe in Day and Week views, on a trackpad or with a finger. The days follow the swipe and snap to the nearest day when it ends, so a week can start on any day. A trackpad's momentum carries them further, and so does a flick: it goes on to the next day at least. The previous, next, and Today buttons slide to their new days too.
 
 ```tsx
-const agenda = useAgenda({ events, allowsSwipe: true });
+const agenda = useAgenda({events, allowsSwipe: true});
 
 <Agenda.TimeGrid>
   <Agenda.CurrentTimeIndicator />
-  <>
-    {agenda.visibleDays.map(day => (
+  <Agenda.DayColumns>
+    {agenda.renderedDays.map((day) => (
       <Agenda.DayColumn key={day.toString()} date={day}>
         {/* events */}
       </Agenda.DayColumn>
     ))}
-  </>
+  </Agenda.DayColumns>
 </Agenda.TimeGrid>
 ```
 
 The swipe draws days past each side of the screen: a week on each side in Week view and three days in Day view. Render `renderedDays` instead of `visibleDays` in `Agenda.DayColumns`. `Agenda.WeekHeader` and `Agenda.AllDaySection` handle this on their own. `visibleDays` stays the days on screen, which suits range labels and data fetching. Vertical scrolling still moves the hours, and the days stay put while an event is dragged, resized, or created. A finger swipe starts on the days, not the hour labels. The days' tracks set `touch-action: pan-y pinch-zoom`, so sideways finger moves go to the swipe while the browser keeps scrolling the hours and zooming the page.
 
-### Time Zone, Week Start, and Clock
+## Time Zone, Week Start, and Clock
 
-```tsx
+```ts
 const agenda = useAgenda({
   events,
-  timeZone: 'America/New_York',
-  firstDayOfWeek: 'mon',
-  hourCycle: 24
-})
+  timeZone: "America/New_York",
+  firstDayOfWeek: "mon",
+  hourCycle: 24,
+});
 ```
 
-- `timeZone` sets today, the current time indicator, past events, and event time labels. It defaults to the local time zone. Event times are wall-clock times in this zone.
-- `firstDayOfWeek` starts Week and Month views on a given day (`"sun"` to `"sat"`) instead of the locale's.
-- `hourCycle` shows hour labels and event times on a 12- or 24-hour clock instead of the locale's.
+* `timeZone` sets today, the current time indicator, past events, and event time labels. It defaults to the local time zone. Event times are wall-clock times in this zone.
+* `firstDayOfWeek` starts Week and Month views on a given day (`"sun"` to `"sat"`) instead of the locale's.
+* `hourCycle` shows hour labels and event times on a 12- or 24-hour clock instead of the locale's.
 
 ## Events
 
 Events are defined as an array of `AgendaEvent` objects:
 
-```tsx
+```ts
 interface AgendaEvent {
-  id: string
-  title: string
-  start: CalendarDateTime
-  end: CalendarDateTime
-  color?: string
-  isAllDay?: boolean
-  isReadOnly?: boolean
-  status?: 'confirmed' | 'unconfirmed' | 'declined'
+  id: string;
+  title: string;
+  start: CalendarDateTime;
+  end: CalendarDateTime;
+  color?: string;
+  isAllDay?: boolean;
+  isReadOnly?: boolean;
+  status?: "confirmed" | "unconfirmed" | "declined";
 }
 ```
 
-### Unconfirmed Events
-
-Set `status: "unconfirmed"` to render an event with a dashed border on the Agenda's background, indicating a tentative or pending event.
-
-### Declined Events
-
-Set `status: "declined"` to keep an event on the calendar with an outline, muted text, and a struck-through title.
-
-### Past Events
-
-Events that ended before the current time get `data-past` and fade toward `--agenda-surface`, unless selected. Set `--agenda-past-fade` to change how far they fade, or to `0%` to turn it off.
-
-### Back-to-Back Events
-
-Each timed event stops `--agenda-event-gap` short of its end, so one that starts as another ends doesn't touch it. Events shorter than `snapMinutes`, including zero-length ones, are laid out for the time they're drawn, beside any event that starts with them.
-
-### Event Fills
-
-Event fills are mixed onto `--agenda-surface`, so hour lines, weekend shading, and other events never show through them. It defaults to `var(--color-background)`; set it to the color behind the Agenda when that differs, such as a card's.
-
-### Short Events
-
-Events too short for two lines get `data-short` and show their title and start time on one line. Narrow events, such as overlapping ones, hide their time.
-
-### Events Past Midnight
-
-A timed event that ends on a later day is drawn on its start day and stops at midnight.
-
-### Read-Only Events
-
-Set `isReadOnly: true` to prevent an event from being moved or resized. The event can still be selected but drag interactions are disabled and the resize handle is hidden.
+* **Unconfirmed events**: set `status: "unconfirmed"` to render an event with a dashed border on the Agenda's background, indicating a tentative or pending event.
+* **Declined events**: set `status: "declined"` to keep an event on the calendar with an outline, muted text, and a struck-through title.
+* **Read-only events**: set `isReadOnly: true` to prevent an event from being moved or resized. The event can still be selected but drag interactions are disabled and the resize handle is hidden.
+* **Past events**: events that ended before the current time get `data-past` and fade toward `--agenda-surface`, unless selected. Set `--agenda-past-fade` to change how far they fade, or to `0%` to turn it off.
+* **Back-to-back events**: each timed event stops `--agenda-event-gap` short of its end, so one that starts as another ends doesn't touch it. Events shorter than `snapMinutes`, including zero-length ones, are laid out for the time they're drawn, beside any event that starts with them.
+* **Event fills**: fills are mixed onto `--agenda-surface`, so hour lines, weekend shading, and other events never show through them. It defaults to `var(--color-background)`; set it to the color behind the Agenda when that differs, such as a card's.
+* **Short events**: events too short for two lines get `data-short` and show their title and start time on one line. Narrow events, such as overlapping ones, hide their time.
+* **Events past midnight**: a timed event that ends on a later day is drawn on its start day and stops at midnight.
 
 ## Drag Interactions
 
-All drag interactions work out of the box when callbacks are provided:
+Drag interactions are enabled when you pass their callbacks:
 
-- **Drag to create** — click and drag on an empty time slot to create a new event
-- **Drag to move** — drag an event to a different time or day
-- **Drag to resize** — drag the bottom edge of an event to change its duration
-- **Cross-day move** — drag an event horizontally to move it to a different day
+* **Drag to create**: drag on an empty time slot to create an event
+* **Drag to move**: drag an event to a different time or day
+* **Drag to resize**: drag the bottom edge of an event to change its duration
+* **Cross-day move**: drag an event horizontally to another day
 
-On mobile, drag interactions (create, move, resize) are disabled by default. The consumer controls this by passing `undefined` for the drag callbacks when on a small screen.
+On mobile, drag interactions (create, move, resize) are disabled by default. Pass `undefined` for the drag callbacks on small screens to control this.
 
-### Snapping
+**Snapping and callbacks.** Creating, moving, and resizing snap to `snapMinutes` (default `5`). A drag to create snaps its start down and its end up. A click creates an event of `defaultEventDuration` minutes (default `60`) in the slot it lands in.
 
-Creating, moving, and resizing snap to `snapMinutes` (default `5`). A drag to create snaps its start down and its end up. A click creates an event of `defaultEventDuration` minutes (default `60`) in the slot it lands in.
-
-```tsx
-const agenda = useAgenda({ events, slotDuration: 15, defaultEventDuration: 30 })
-```
-
-### Event Callbacks
-
-```tsx
+```ts
 const agenda = useAgenda({
   events,
-  onEventCreate: event => {
-    /* { start, end } */
-  },
-  onEventMove: (id, start, end) => {
-    /* moved */
-  },
-  onEventResize: (id, start, end) => {
-    /* resized */
-  },
-  onEventDelete: id => {
-    /* deleted via Delete/Backspace key */
-  },
-  onEventSelect: id => {
-    /* selected */
-  }
-})
+  snapMinutes: 15,
+  defaultEventDuration: 30,
+  onEventCreate: (event) => { /* { start, end } */ },
+  onEventMove: (id, start, end) => { /* moved */ },
+  onEventResize: (id, start, end) => { /* resized */ },
+  onEventDelete: (id) => { /* deleted via Delete/Backspace key */ },
+  onEventSelect: (id) => { /* selected */ },
+});
 ```
 
 ## All-Day Events
 
 All-day events appear in a collapsible section above the time grid. Multi-day all-day events span across day columns.
 
-The section includes an expand/collapse toggle beside the hour labels. `Agenda.AllDayLabel` renders inside the toggle, so clicking the label also collapses the section. When collapsed, event counts are shown per day (e.g. "2 events"). Customize the collapsed label with the `collapsedLabel` prop on `Agenda.AllDaySection`.
+The section includes an expand/collapse toggle beside the hour labels. `Agenda.AllDayLabel` renders inside the toggle, so clicking the label also collapses the section. When collapsed, event counts are shown per day (e.g. "2 events"). Customize the collapsed label with the `collapsedLabel` prop on `Agenda.AllDaySection`, and the toggle's accessible name with `expandLabel` and `collapseLabel`.
 
 All-day events are packed into rows earliest first, then longest first.
 
 ## Month View Features
 
-### Spanning Events
-
-Multi-day all-day events render as bars spanning across the month grid row. Use `getMonthRowLayout(week)` to compute layout positions and `getPerCellEvents(day, week)` for per-cell events.
-
-### Event Overflow
-
-`Agenda.MonthCell` limits visible events via the `maxEvents` prop (default: 2). Overflow shows a "N more" link that navigates to the day view. Customize the label with the `moreLabel` prop.
-
-### Date Navigation
-
-Clicking a date number in the month grid navigates to that date in day view. The first day of each month shows the month name (e.g. "May 1").
+* **Spanning events**: multi-day all-day events render as bars spanning across the month grid row. Use `getMonthRowLayout(week)` to compute layout positions and `getPerCellEvents(day, week)` for per-cell events.
+* **Event overflow**: `Agenda.MonthCell` limits visible events via the `maxEvents` prop (default: 2). Overflow shows a "N more" link that navigates to the day view. Customize the label with the `moreLabel` prop.
+* **Date navigation**: clicking a date number in the month grid navigates to that date in day view. The first day of each month shows the month name (e.g. "May 1").
 
 ## Weekend Highlighting
 
@@ -600,129 +481,121 @@ Saturday and Sunday columns automatically receive a subtle gray background (`dat
 
 A live indicator shows the current time in the time grid:
 
-- Displays a time label badge (e.g. "10:30 AM") in the time column
-- In week view, a faded line spans all columns with an active highlight on today's column, which slides with the column on a swipe
-- Nearby hour labels auto-hide to avoid overlap
-- Updates every minute
+* Displays a time label badge (e.g. "10:30 AM") in the time column
+* In week view, a faded line spans all columns with an active highlight on today's column, which slides with the column on a swipe
+* Nearby hour labels auto-hide to avoid overlap
+* Updates every minute
 
-## CSS Classes
+## Styling Reference
 
-### Base
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-- `.agenda` — Root container. Sets CSS custom properties for sizing.
+### CSS Classes
 
-### CSS Variables
+The Agenda component uses these CSS classes:
 
-- `--agenda-slot-height` — Height of each hour slot (default: `60px`).
-- `--agenda-time-column-width` — Width of the time labels column (default: `58px`).
-- `--agenda-current-time-color` — Color of the current time indicator (default: `var(--color-danger)`).
-- `--agenda-event-radius` — Border radius of event cards (default: `var(--radius-md)`).
-- `--agenda-event-gap` — Space left under each timed event, so back-to-back events don't touch (default: `2px`).
-- `--agenda-surface` — The color behind the Agenda, which event fills and the past fade are mixed onto (default: `var(--color-background)`).
-- `--agenda-past-fade` — How far past events fade toward `--agenda-surface` (default: `40%`).
+#### Base Classes
 
-### Header
+* `.agenda`: Root container. Sets CSS custom properties for sizing.
+* `.agenda--day` / `.agenda--week` / `.agenda--month`: Active view, from `view`
+* `.agenda__create-preview`: Dashed preview rectangle during drag-to-create.
+* `.agenda__drop-preview`: Outlined preview at the target position during drag-to-move.
 
-- `.agenda__header` — Flex container for heading, view selector, and navigation.
-- `.agenda__heading` — Month/year title text.
-- `.agenda__navigation` — Wrapper for nav buttons and today button.
-- `.agenda__nav-button` — Override hook for navigation arrow buttons (uses HeroUI Button).
-- `.agenda__today-button` — Override hook for the Today button (uses HeroUI Button).
-- `.agenda__view-selector` — Override hook for the view selector (uses HeroUI Segment).
+#### Header Classes
 
-### Day/Week View
+* `.agenda__header`: Flex container for heading, view selector, and navigation.
+* `.agenda__heading`: Month/year title text.
+* `.agenda__navigation`: Wrapper for nav buttons and today button.
+* `.agenda__nav-button`: Override hook for navigation arrow buttons (uses HeroUI Button).
+* `.agenda__today-button`: Override hook for the Today button (uses HeroUI Button).
+* `.agenda__view-selector`: Override hook for the view selector (uses HeroUI Segment).
 
-- `.agenda__week-header` — Row of day headers above the time grid.
-- `.agenda__day-header` — Individual day header with name and date.
-- `.agenda__time-grid` — Scrollable time grid container.
-- `.agenda__time-labels` — Sticky column of hour labels.
-- `.agenda__time-label` — Individual hour label.
-- `.agenda__day-columns` — Clips the day columns to the days on screen.
-- `.agenda__day-column` — Column for a single day's events.
-- `.agenda__time-slot` — Individual hour slot row.
-- `.agenda__days` — Clips a row (day headers, all-day events, current time) to the days on screen.
-- `.agenda__days-track` — Holds a row's rendered days. With `allowsSwipe`, it is wider than the screen, moves with the swipe, and sets `touch-action: pan-y pinch-zoom`.
+#### Body Classes
 
-### Events
+* `.agenda__body`: Wrapper around the active view's grid
+* `.agenda__body--month`: Body layout in month view
 
-- `.agenda__event` — Positioned event card in the time grid.
-- `.agenda__event-title` — Event title text.
-- `.agenda__event-time` — Event time range text.
-- `.agenda__resize-handle` — Bottom resize handle with hover indicator.
+#### WeekHeader Classes
 
-### All-Day Section
+* `.agenda__week-header`: Row of day headers above the time grid.
+* `.agenda__day-header`: Individual day header with name and date.
+* `.agenda__day-header-name` / `.agenda__day-header-date`: Weekday name and date number in a day header
 
-- `.agenda__all-day-section` — Row of all-day events.
-- `.agenda__all-day-gutter` — Holds the toggle beside the hour labels.
-- `.agenda__all-day-grid` — Grid of all-day events, one column per rendered day.
-- `.agenda__all-day-toggle` — Expand/collapse button with the chevron and label.
-- `.agenda__all-day-label` — "all-day" label text.
-- `.agenda__all-day-event` — All-day event bar.
-- `.agenda__all-day-summary` — Collapsed event count per day.
+#### AllDaySection Classes
 
-### Month View
+* `.agenda__all-day-section`: Row of all-day events.
+* `.agenda__all-day-gutter`: Holds the toggle beside the hour labels.
+* `.agenda__all-day-grid`: Grid of all-day events, one column per rendered day.
+* `.agenda__all-day-toggle`: Expand/collapse button with the chevron and label.
+* `.agenda__all-day-label`: "all-day" label text.
+* `.agenda__all-day-event`: All-day event bar.
+* `.agenda__all-day-summary`: Collapsed event count per day.
+* `.agenda__all-day-dividers` / `.agenda__all-day-divider`: Column dividers behind all-day events
 
-- `.agenda__month-grid` — Month grid container.
-- `.agenda__month-weekday-header` — Sticky weekday names row.
-- `.agenda__month-row` — Week row in the month grid.
-- `.agenda__month-cell` — Individual day cell.
-- `.agenda__month-cell-date` — Date number button (navigates to day view).
-- `.agenda__month-cell-more` — "N more" overflow link.
-- `.agenda__month-event` — Per-cell event in month view.
-- `.agenda__month-spanning-event` — Multi-day event bar spanning across cells.
+#### TimeGrid Classes
+
+* `.agenda__time-grid`: Scrollable time grid container.
+* `.agenda__time-grid--day` / `.agenda__time-grid--week`: Time grid layout for day and week views
+* `.agenda__time-labels`: Sticky column of hour labels.
+* `.agenda__time-label`: Individual hour label.
+* `.agenda__days`: Clips a row (day headers, all-day events, current time) to the days on screen.
+* `.agenda__days-track`: Holds a row's rendered days. With `allowsSwipe`, it is wider than the screen, moves with the swipe, and sets `touch-action: pan-y pinch-zoom`.
+
+#### CurrentTimeIndicator Classes
+
+* `.agenda__current-time-indicator`: Row marking the current time
+* `.agenda__current-time-label-wrap` / `.agenda__current-time-label`: Current time label in the hour column
+* `.agenda__current-time-track`: Holds the current time line across the day columns
+* `.agenda__current-time-line--faded` / `.agenda__current-time-line--active`: Faint line across visible days, and the solid segment over today
+
+#### DayColumns Classes
+
+* `.agenda__day-columns`: Clips the day columns to the days on screen.
+* `.agenda__day-column`: Column for a single day's events.
+* `.agenda__time-slot`: Individual hour slot row.
+* `.agenda__event`: Positioned event card in the time grid.
+* `.agenda__event-title`: Event title text.
+* `.agenda__event-time`: Event time range text.
+* `.agenda__resize-handle`: Bottom resize handle with hover indicator.
+
+#### MonthGrid Classes
+
+* `.agenda__month-grid`: Month grid container.
+* `.agenda__month-weekday-header`: Sticky weekday names row.
+* `.agenda__month-weekday`: Single weekday name in the weekday header
+* `.agenda__month-row`: Week row in the month grid.
+* `.agenda__month-cell`: Individual day cell.
+* `.agenda__month-cell-date`: Date number button (navigates to day view).
+* `.agenda__month-cell-more`: "N more" overflow link.
+* `.agenda__month-event`: Per-cell event in month view.
+* `.agenda__month-spanning-event`: Multi-day event bar spanning across cells.
 
 ### Interactive States
 
-- `[data-dragging]` — Applied during drag interactions.
-- `[data-resizing]` — Applied during resize.
-- `[data-selected="true"]` — Applied to selected events.
-- `[data-status="unconfirmed"]` — Dashed border style for tentative events.
-- `[data-status="declined"]` — Outlined, struck-through style for declined events.
-- `[data-past]` — Applied to events that have ended.
-- `[data-short]` — Applied to timed events too short for two lines.
-- `[data-readonly]` — Applied to read-only events.
-- `[data-weekend]` — Applied to weekend columns and cells.
-- `[data-today]` — Applied to today's date elements.
-- `[data-drop-target]` — Applied to the target cell during drag.
+* `[data-dragging]`: Applied during drag interactions.
+* `[data-resizing]`: Applied during resize.
+* `[data-selected="true"]`: Applied to selected events.
+* `[data-status="unconfirmed"]`: Dashed border style for tentative events.
+* `[data-status="declined"]`: Outlined, struck-through style for declined events.
+* `[data-past]`: Applied to events that have ended.
+* `[data-short]`: Applied to timed events too short for two lines.
+* `[data-readonly]`: Applied to read-only events.
+* `[data-weekend]`: Applied to weekend columns and cells.
+* `[data-today]`: Applied to today's date elements.
+* `[data-drop-target]`: Applied to the target cell during drag.
 
-### Previews
+### CSS Variables
 
-- `.agenda__create-preview` — Dashed preview rectangle during drag-to-create.
-- `.agenda__drop-preview` — Outlined preview at the target position during drag-to-move.
+* `--agenda-slot-height`: Height of each hour slot (default: `60px`).
+* `--agenda-time-column-width`: Width of the time labels column (default: `58px`).
+* `--agenda-current-time-color`: Color of the current time indicator (default: `var(--color-danger)`).
+* `--agenda-event-radius`: Border radius of event cards (default: `var(--radius-md)`).
+* `--agenda-event-gap`: Space left under each timed event, so back-to-back events don't touch (default: `2px`).
+* `--agenda-event-foreground`: Text color of all-day and multi-day month events without a `color`. Events with a `color` use white (default: `var(--color-accent-foreground)`).
+* `--agenda-surface`: The color behind the Agenda, which event fills and the past fade are mixed onto (default: `var(--color-background)`).
+* `--agenda-past-fade`: How far past events fade toward `--agenda-surface` (default: `40%`).
 
 ## API Reference
-
-### useAgenda
-
-The main hook for managing agenda state. Returns all data and methods needed by the component.
-
-| Option                 | Type                                                          | Default  | Description                                                                              |
-| ---------------------- | ------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------- |
-| `events`               | `AgendaEvent[]`                                               | —        | Array of events to display. Required.                                                    |
-| `defaultView`          | `"day" \| "week" \| "month"`                                  | `"week"` | Initial view.                                                                            |
-| `view`                 | `"day" \| "week" \| "month"`                                  | —        | Controlled view state.                                                                   |
-| `onViewChange`         | `(view: AgendaView) => void`                                  | —        | Called when the view changes.                                                            |
-| `defaultDate`          | `CalendarDate`                                                | today    | Initial focused date.                                                                    |
-| `date`                 | `CalendarDate`                                                | —        | Controlled date state.                                                                   |
-| `onDateChange`         | `(date: CalendarDate) => void`                                | —        | Called when the date changes.                                                            |
-| `startHour`            | `number`                                                      | `0`      | First visible hour in the time grid.                                                     |
-| `endHour`              | `number`                                                      | `24`     | Last visible hour in the time grid.                                                      |
-| `slotDuration`         | `number`                                                      | `60`     | Duration of each time slot in minutes.                                                   |
-| `onEventCreate`        | `(event: {start, end}) => void`                               | —        | Called when dragging to create a new event.                                              |
-| `onEventDelete`        | `(id: string) => void`                                        | —        | Called when Delete/Backspace is pressed on a selected event.                             |
-| `onEventMove`          | `(id, start, end) => void`                                    | —        | Called when an event is dragged to a new position.                                       |
-| `onEventResize`        | `(id, start, end) => void`                                    | —        | Called when an event is resized.                                                         |
-| `onEventSelect`        | `(id: string \| null) => void`                                | —        | Called when an event is selected or deselected.                                          |
-| `selectedEventId`      | `string \| null`                                              | —        | Controlled selected event state.                                                         |
-| `weekDays`             | `number`                                                      | `7`      | Days in Week view. Fewer than 7 are centered on the date.                                |
-| `allowsSwipe`          | `boolean`                                                     | `false`  | Slides through the days with a horizontal trackpad or touch swipe in Day and Week views. |
-| `timeZone`             | `string`                                                      | local    | Time zone for today, the current time, and event times.                                  |
-| `firstDayOfWeek`       | `"sun" \| "mon" \| "tue" \| "wed" \| "thu" \| "fri" \| "sat"` | locale   | First day of the week in Week and Month views.                                           |
-| `hourCycle`            | `12 \| 24`                                                    | locale   | Clock for hour labels and event times.                                                   |
-| `snapMinutes`          | `number`                                                      | `5`      | Minutes that creating, moving, and resizing snap to.                                     |
-| `defaultEventDuration` | `number`                                                      | `60`     | Length in minutes of an event created with a click.                                      |
-
-Besides the state above, `useAgenda` returns `visibleDays` (the days on screen), `renderedDays` (`visibleDays` plus the days drawn past each side for `allowsSwipe`), and `setVisibleStart(day)`, which moves the days so `day` is the first one on screen.
 
 ### Agenda
 
@@ -754,9 +627,10 @@ Segmented control for switching between day, week, and month views. Built on the
 
 Navigation button for previous/next. Built on the HeroUI Button component.
 
-| Prop   | Type                   | Default | Description              |
-| ------ | ---------------------- | ------- | ------------------------ |
-| `slot` | `"previous" \| "next"` | —       | Direction of navigation. |
+| Prop         | Type                   | Default                 | Description                    |
+| ------------ | ---------------------- | ----------------------- | ------------------------------ |
+| `slot`       | `"previous" \| "next"` | -                       | Direction of navigation.       |
+| `aria-label` | `string`               | `"Previous"` / `"Next"` | Accessible name of the button. |
 
 ### Agenda.TodayButton
 
@@ -766,9 +640,11 @@ Button to navigate to today's date. Built on the HeroUI Button component.
 
 Collapsible section for all-day events with a CSS grid layout for spanning events.
 
-| Prop             | Type                        | Default      | Description                              |
-| ---------------- | --------------------------- | ------------ | ---------------------------------------- |
-| `collapsedLabel` | `(count: number) => string` | `"N events"` | Custom label for collapsed event counts. |
+| Prop             | Type                        | Default                     | Description                                                   |
+| ---------------- | --------------------------- | --------------------------- | ------------------------------------------------------------- |
+| `collapsedLabel` | `(count: number) => string` | `"N events"`                | Custom label for collapsed event counts.                      |
+| `expandLabel`    | `string`                    | `"Expand all-day events"`   | Accessible name of the toggle while the section is collapsed. |
+| `collapseLabel`  | `string`                    | `"Collapse all-day events"` | Accessible name of the toggle while the section is expanded.  |
 
 ### Agenda.AllDayEvent
 
@@ -776,10 +652,10 @@ An all-day event bar positioned in the grid.
 
 | Prop       | Type          | Default | Description                        |
 | ---------- | ------------- | ------- | ---------------------------------- |
-| `event`    | `AgendaEvent` | —       | The event data. Required.          |
-| `colStart` | `number`      | —       | Grid column start index (0-based). |
-| `colSpan`  | `number`      | —       | Number of columns to span.         |
-| `row`      | `number`      | —       | Row index for stacking.            |
+| `event`    | `AgendaEvent` | -       | The event data. Required.          |
+| `colStart` | `number`      | -       | Grid column start index (0-based). |
+| `colSpan`  | `number`      | -       | Number of columns to span.         |
+| `row`      | `number`      | -       | Row index for stacking.            |
 
 ### Agenda.DayColumns
 
@@ -793,7 +669,7 @@ A timed event card positioned absolutely in a day column. Supports drag-to-move 
 
 | Prop    | Type          | Default | Description               |
 | ------- | ------------- | ------- | ------------------------- |
-| `event` | `AgendaEvent` | —       | The event data. Required. |
+| `event` | `AgendaEvent` | -       | The event data. Required. |
 
 Also supports HTML `div` props and `ref`, such as `data-*`, `aria-*`, and `onContextMenu`.
 
@@ -803,7 +679,7 @@ A day cell in the month grid. Limits visible events and shows overflow.
 
 | Prop               | Type                        | Default    | Description                                       |
 | ------------------ | --------------------------- | ---------- | ------------------------------------------------- |
-| `date`             | `CalendarDate`              | —          | The date for this cell. Required.                 |
+| `date`             | `CalendarDate`              | -          | The date for this cell. Required.                 |
 | `maxEvents`        | `number`                    | `2`        | Maximum number of events to show before overflow. |
 | `moreLabel`        | `(count: number) => string` | `"N more"` | Custom label for the overflow link.               |
 | `spanningRowCount` | `number`                    | `0`        | Number of spanning event rows above this cell.    |
@@ -814,10 +690,10 @@ A multi-day event bar in the month grid, positioned absolutely across cells.
 
 | Prop       | Type          | Default | Description                      |
 | ---------- | ------------- | ------- | -------------------------------- |
-| `event`    | `AgendaEvent` | —       | The event data. Required.        |
-| `colStart` | `number`      | —       | Column start index (0-based).    |
-| `colSpan`  | `number`      | —       | Number of columns to span.       |
-| `row`      | `number`      | —       | Row index for vertical stacking. |
+| `event`    | `AgendaEvent` | -       | The event data. Required.        |
+| `colStart` | `number`      | -       | Column start index (0-based).    |
+| `colSpan`  | `number`      | -       | Number of columns to span.       |
+| `row`      | `number`      | -       | Row index for vertical stacking. |
 
 ### Agenda.MonthEvent
 
@@ -825,6 +701,55 @@ A per-cell event in the month grid. Supports drag-to-move across cells.
 
 | Prop    | Type          | Default | Description               |
 | ------- | ------------- | ------- | ------------------------- |
-| `event` | `AgendaEvent` | —       | The event data. Required. |
+| `event` | `AgendaEvent` | -       | The event data. Required. |
 
 Also supports HTML `div` props and `ref`.
+
+### useAgenda
+
+The main hook for managing agenda state. Returns all data and methods needed by the component.
+
+| Option                 | Type                                                          | Default  | Description                                                                              |
+| ---------------------- | ------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------- |
+| `events`               | `AgendaEvent[]`                                               | -        | Array of events to display. Required.                                                    |
+| `defaultView`          | `"day" \| "week" \| "month"`                                  | `"week"` | Initial view.                                                                            |
+| `view`                 | `"day" \| "week" \| "month"`                                  | -        | Controlled view state.                                                                   |
+| `onViewChange`         | `(view: AgendaView) => void`                                  | -        | Called when the view changes.                                                            |
+| `defaultDate`          | `CalendarDate`                                                | today    | Initial focused date.                                                                    |
+| `date`                 | `CalendarDate`                                                | -        | Controlled date state.                                                                   |
+| `onDateChange`         | `(date: CalendarDate) => void`                                | -        | Called when the date changes.                                                            |
+| `startHour`            | `number`                                                      | `0`      | First visible hour in the time grid.                                                     |
+| `endHour`              | `number`                                                      | `24`     | Last visible hour in the time grid.                                                      |
+| `slotDuration`         | `number`                                                      | `60`     | Duration of each time slot in minutes.                                                   |
+| `onEventCreate`        | `(event: {start, end}) => void`                               | -        | Called when dragging to create a new event.                                              |
+| `onEventDelete`        | `(id: string) => void`                                        | -        | Called when Delete/Backspace is pressed on a selected event.                             |
+| `onEventMove`          | `(id, start, end) => void`                                    | -        | Called when an event is dragged to a new position.                                       |
+| `onEventResize`        | `(id, start, end) => void`                                    | -        | Called when an event is resized.                                                         |
+| `onEventSelect`        | `(id: string \| null) => void`                                | -        | Called when an event is selected or deselected.                                          |
+| `selectedEventId`      | `string \| null`                                              | -        | Controlled selected event state.                                                         |
+| `weekDays`             | `number`                                                      | `7`      | Days in Week view. Fewer than 7 are centered on the date.                                |
+| `allowsSwipe`          | `boolean`                                                     | `false`  | Slides through the days with a horizontal trackpad or touch swipe in Day and Week views. |
+| `timeZone`             | `string`                                                      | local    | Time zone for today, the current time, and event times.                                  |
+| `firstDayOfWeek`       | `"sun" \| "mon" \| "tue" \| "wed" \| "thu" \| "fri" \| "sat"` | locale   | First day of the week in Week and Month views.                                           |
+| `hourCycle`            | `12 \| 24`                                                    | locale   | Clock for hour labels and event times.                                                   |
+| `snapMinutes`          | `number`                                                      | `5`      | Minutes that creating, moving, and resizing snap to.                                     |
+| `defaultEventDuration` | `number`                                                      | `60`     | Length in minutes of an event created with a click.                                      |
+
+Besides the state above, `useAgenda` returns `visibleDays` (the days on screen), `renderedDays` (`visibleDays` plus the days drawn past each side for `allowsSwipe`), and `setVisibleStart(day)`, which moves the days so `day` is the first one on screen.
+
+## Accessibility
+
+| Key                                                   | Action                                                                                                                         |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `Enter` / `Space`                                     | On an event: selects it (`onEventSelect`)                                                                                      |
+| `Delete` / `Backspace`                                | Deletes the selected event (`onEventDelete`)                                                                                   |
+| `ArrowUp` / `ArrowDown`                               | On a timed event: moves it by `snapMinutes`. On a month event: moves it by a week (`onEventMove`)                              |
+| `ArrowLeft` / `ArrowRight`                            | On a timed event: moves it to the previous or next day in view. On a month event: moves it by a day (`onEventMove`)            |
+| `Shift` + `ArrowUp` / `ArrowDown`                     | On a timed event: shortens or extends it by `snapMinutes` (`onEventResize`)                                                    |
+| `Enter`                                               | On the time grid: creates an event of `defaultEventDuration` on the agenda's date, at the first slot in view (`onEventCreate`) |
+| Arrow keys / `Page Up` / `Page Down` / `Home` / `End` | On the time grid: scrolls it                                                                                                   |
+
+* Every event in view is a tab stop, and so is the time grid.
+* After a delete, focus moves to the time grid. After a keyboard move or create, focus follows the event once `events` updates.
+* Keyboard moves stay on the days and hours in view, and read-only events can't be moved or resized.
+* Left and right are mirrored in right-to-left locales.

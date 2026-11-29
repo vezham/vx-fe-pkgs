@@ -1,17 +1,13 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Bell, Magnifier } from '@gravity-ui/icons'
+import {Bell, Magnifier} from "@gravity-ui/icons";
+import {Avatar} from "@vezham/react-v3";
 
-import { Navbar } from '@vezham/react-pro-v3'
-import { Avatar } from '@vezham/react-v3'
+import {Navbar} from "@vezham/react-pro-v3";
 
 const BrandLogo = () => (
-  <svg
-    fill="none"
-    height="22"
-    viewBox="0 0 83 26"
-    xmlns="http://www.w3.org/2000/svg">
+  <svg fill="none" height="22" viewBox="0 0 83 26" xmlns="http://www.w3.org/2000/svg">
     <path
       d="M0.536865 6.72737V14.2058C0.536865 14.5593 0.718555 14.8878 1.01747 15.0747L6.11609 18.2631C6.79552 18.688 7.67556 18.1977 7.67556 17.3942V11.108C7.67556 10.7463 7.86565 10.4115 8.1757 10.2271L11.2858 8.37825V24.4895C11.2858 25.2902 12.1606 25.781 12.8402 25.3616L18.1026 22.1136C18.4045 21.9273 18.5883 21.5972 18.5883 21.2415V5.77018C18.5883 4.97334 17.7212 4.48199 17.0414 4.89359L11.2858 8.37825V1.51066C11.2858 0.715978 10.4229 0.224316 9.74303 0.631596L1.03414 5.84829C0.725738 6.03305 0.536865 6.36691 0.536865 6.72737Z"
       fill="currentColor"
@@ -33,14 +29,14 @@ const BrandLogo = () => (
       fill="currentColor"
     />
   </svg>
-)
+);
 
 const navItems = [
-  { href: '#features', label: 'Features' },
-  { href: '#customers', label: 'Customers' },
-  { href: '#integrations', label: 'Integrations' },
-  { href: '#pricing', label: 'Pricing' }
-]
+  {href: "#features", label: "Features"},
+  {href: "#customers", label: "Customers"},
+  {href: "#integrations", label: "Integrations"},
+  {href: "#pricing", label: "Pricing"},
+];
 
 export function Default() {
   return (
@@ -55,11 +51,8 @@ export function Default() {
           <Navbar.Spacer />
 
           <Navbar.Content>
-            {navItems.map(item => (
-              <Navbar.Item
-                key={item.href}
-                href={item.href}
-                isCurrent={item.href === '#customers'}>
+            {navItems.map((item) => (
+              <Navbar.Item key={item.href} href={item.href} isCurrent={item.href === "#customers"}>
                 {item.label}
               </Navbar.Item>
             ))}
@@ -88,5 +81,5 @@ export function Default() {
         </Navbar.Header>
       </Navbar>
     </div>
-  )
+  );
 }

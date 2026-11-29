@@ -1,5 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
+
+import type {ReactNode} from "react";
 
 import {
   ArrowRightFromSquare,
@@ -12,66 +14,67 @@ import {
   Gear,
   House,
   ListCheck,
-  TrashBin
-} from '@gravity-ui/icons'
-import type { ReactNode } from 'react'
+  TrashBin,
+} from "@gravity-ui/icons";
+import {Breadcrumbs, Chip, Dropdown, Label} from "@vezham/react-v3";
 
-import { Sidebar } from '@vezham/react-pro-v3'
-import { Breadcrumbs, Chip, Dropdown, Label } from '@vezham/react-v3'
+import {Sidebar} from "@vezham/react-pro-v3";
 
-const sidebarBrandName = 'HeroUI'
+const sidebarBrandName = "HeroUI";
 
 const nestedNavItems = [
-  { icon: House, label: 'Dashboard' },
+  {icon: House, label: "Dashboard"},
   {
     icon: ChartColumn,
-    items: ['Overview', 'Reports', 'Conversions'],
-    label: 'Analytics'
+    items: ["Overview", "Reports", "Conversions"],
+    label: "Analytics",
   },
-  { badge: 'New', icon: ListCheck, label: 'Tracker' },
+  {badge: "New", icon: ListCheck, label: "Tracker"},
   {
     icon: Gear,
-    items: ['General', 'Team', 'Notifications'],
-    label: 'Settings'
-  }
-]
+    items: ["General", "Team", "Notifications"],
+    label: "Settings",
+  },
+];
 
 const SidebarStoryHeader = ({
-  items
+  items,
 }: {
   items: Array<{
-    icon?: ReactNode
-    label: string
-  }>
+    icon?: ReactNode;
+    label: string;
+  }>;
 }) => (
   <div className="flex items-center gap-3 p-4">
     <Sidebar.Trigger />
     <Breadcrumbs className="min-w-0">
       {items.map((item, index) => {
-        const isLast = index === items.length - 1
+        const isLast = index === items.length - 1;
 
         return (
           <Breadcrumbs.Item
             key={`${item.label}-${index}`}
-            className={`min-w-0 ${isLast ? 'font-semibold' : 'text-muted'}`}
-            href={isLast ? undefined : '#'}>
+            className={`min-w-0 ${isLast ? "font-semibold" : "text-muted"}`}
+            href={isLast ? undefined : "#"}
+          >
             <span className="flex min-w-0 items-center gap-2 overflow-hidden">
               {item.icon}
               <span className="truncate">{item.label}</span>
             </span>
           </Breadcrumbs.Item>
-        )
+        );
       })}
     </Breadcrumbs>
   </div>
-)
+);
 
-const SidebarItemActions = ({ label }: { label: string }) => (
+const SidebarItemActions = ({label}: {label: string}) => (
   <Dropdown>
     <Dropdown.Trigger
       aria-label={`More actions for ${label}`}
       className="sidebar__menu-action"
-      data-slot="sidebar-menu-action">
+      data-slot="sidebar-menu-action"
+    >
       <EllipsisVertical className="size-4" />
     </Dropdown.Trigger>
     <Dropdown.Popover className="w-44" offset={6} placement="right top">
@@ -91,7 +94,7 @@ const SidebarItemActions = ({ label }: { label: string }) => (
       </Dropdown.Menu>
     </Dropdown.Popover>
   </Dropdown>
-)
+);
 
 export function Default() {
   return (
@@ -102,25 +105,22 @@ export function Default() {
             <div className="bg-accent flex size-6 shrink-0 items-center justify-center rounded-md">
               <span className="text-sm font-bold text-white">H</span>
             </div>
-            <span
-              className="text-foreground text-sm font-semibold"
-              data-sidebar="label">
+            <span className="text-foreground text-sm font-semibold" data-sidebar="label">
               {sidebarBrandName}
             </span>
           </div>
         </Sidebar.Header>
         <Sidebar.Content>
           <Sidebar.Group>
-            <Sidebar.Menu
-              aria-label="Navigation"
-              defaultExpandedKeys={['Analytics']}>
-              {nestedNavItems.map(item => (
+            <Sidebar.Menu aria-label="Navigation" defaultExpandedKeys={["Analytics"]}>
+              {nestedNavItems.map((item) => (
                 <Sidebar.MenuItem
                   key={item.label}
-                  href={item.items ? undefined : '#'}
+                  href={item.items ? undefined : "#"}
                   id={item.label}
-                  isCurrent={item.label === 'Dashboard'}
-                  textValue={item.label}>
+                  isCurrent={item.label === "Dashboard"}
+                  textValue={item.label}
+                >
                   <Sidebar.MenuIcon>
                     <item.icon className="size-4" />
                   </Sidebar.MenuIcon>
@@ -141,12 +141,13 @@ export function Default() {
                   ) : null}
                   {item.items ? (
                     <Sidebar.Submenu>
-                      {item.items.map(subitem => (
+                      {item.items.map((subitem) => (
                         <Sidebar.MenuItem
                           key={subitem}
                           href="#"
                           id={`${item.label}-${subitem}`}
-                          textValue={subitem}>
+                          textValue={subitem}
+                        >
                           <Sidebar.MenuLabel>{subitem}</Sidebar.MenuLabel>
                           <Sidebar.MenuActions className="ml-auto">
                             <SidebarItemActions label={subitem} />
@@ -184,22 +185,19 @@ export function Default() {
             <div className="bg-accent flex size-6 shrink-0 items-center justify-center rounded-md">
               <span className="text-sm font-bold text-white">H</span>
             </div>
-            <span className="text-foreground text-sm font-semibold">
-              {sidebarBrandName}
-            </span>
+            <span className="text-foreground text-sm font-semibold">{sidebarBrandName}</span>
           </div>
         </Sidebar.Header>
         <Sidebar.Content>
           <Sidebar.Group>
-            <Sidebar.Menu
-              aria-label="Navigation"
-              defaultExpandedKeys={['Analytics']}>
-              {nestedNavItems.map(item => (
+            <Sidebar.Menu aria-label="Navigation" defaultExpandedKeys={["Analytics"]}>
+              {nestedNavItems.map((item) => (
                 <Sidebar.MenuItem
                   key={item.label}
-                  href={item.items ? undefined : '#'}
+                  href={item.items ? undefined : "#"}
                   id={item.label}
-                  textValue={item.label}>
+                  textValue={item.label}
+                >
                   <Sidebar.MenuIcon>
                     <item.icon className="size-4" />
                   </Sidebar.MenuIcon>
@@ -225,12 +223,13 @@ export function Default() {
                         <Sidebar.MenuIndicator />
                       </Sidebar.MenuTrigger>
                       <Sidebar.Submenu>
-                        {item.items.map(subitem => (
+                        {item.items.map((subitem) => (
                           <Sidebar.MenuItem
                             key={subitem}
                             href="#"
                             id={`${item.label}-${subitem}`}
-                            textValue={subitem}>
+                            textValue={subitem}
+                          >
                             <Sidebar.MenuLabel>{subitem}</Sidebar.MenuLabel>
                             <Sidebar.MenuActions className="ml-auto">
                               <SidebarItemActions label={subitem} />
@@ -247,9 +246,7 @@ export function Default() {
         </Sidebar.Content>
       </Sidebar.Mobile>
       <Sidebar.Main>
-        <SidebarStoryHeader
-          items={[{ icon: <House className="size-4" />, label: 'Dashboard' }]}
-        />
+        <SidebarStoryHeader items={[{icon: <House className="size-4" />, label: "Dashboard"}]} />
         <div className="p-6">
           <p className="text-muted">
             Main content area. Resize to mobile to see the Sheet sidebar.
@@ -257,5 +254,5 @@ export function Default() {
         </div>
       </Sidebar.Main>
     </Sidebar.Provider>
-  )
+  );
 }

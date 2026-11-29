@@ -1,25 +1,23 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { FolderOpen, Person, Receipt } from '@gravity-ui/icons'
-import { useState } from 'react'
+import {FolderOpen, Person, Receipt} from "@gravity-ui/icons";
+import {ListBox} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { InlineSelect, ItemCard, ItemCardGroup } from '@vezham/react-pro-v3'
-import { ListBox } from '@vezham/react-v3'
+import {InlineSelect, ItemCard, ItemCardGroup} from "@vezham/react-pro-v3";
 
 export function PermissionLevels() {
-  const [docs, setDocs] = useState('edit')
-  const [billing, setBilling] = useState('view')
-  const [members, setMembers] = useState('manage')
+  const [docs, setDocs] = useState("edit");
+  const [billing, setBilling] = useState("view");
+  const [members, setMembers] = useState("manage");
 
   return (
     <div className="w-[500px] rounded-2xl p-6">
       <ItemCardGroup variant="transparent">
         <ItemCardGroup.Header>
           <ItemCardGroup.Title>Permissions</ItemCardGroup.Title>
-          <ItemCardGroup.Description>
-            Control access levels for your team
-          </ItemCardGroup.Description>
+          <ItemCardGroup.Description>Control access levels for your team</ItemCardGroup.Description>
         </ItemCardGroup.Header>
 
         <ItemCard>
@@ -34,7 +32,8 @@ export function PermissionLevels() {
             <InlineSelect
               aria-label="Documents permission"
               value={docs}
-              onChange={value => setDocs(value as string)}>
+              onChange={(value) => setDocs(value as string)}
+            >
               <InlineSelect.Trigger>
                 <InlineSelect.Value />
                 <InlineSelect.Indicator />
@@ -71,7 +70,8 @@ export function PermissionLevels() {
             <InlineSelect
               aria-label="Billing permission"
               value={billing}
-              onChange={value => setBilling(value as string)}>
+              onChange={(value) => setBilling(value as string)}
+            >
               <InlineSelect.Trigger>
                 <InlineSelect.Value />
                 <InlineSelect.Indicator />
@@ -108,7 +108,8 @@ export function PermissionLevels() {
             <InlineSelect
               aria-label="Members permission"
               value={members}
-              onChange={value => setMembers(value as string)}>
+              onChange={(value) => setMembers(value as string)}
+            >
               <InlineSelect.Trigger>
                 <InlineSelect.Value />
                 <InlineSelect.Indicator />
@@ -134,5 +135,5 @@ export function PermissionLevels() {
         </ItemCard>
       </ItemCardGroup>
     </div>
-  )
+  );
 }

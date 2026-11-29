@@ -1,23 +1,23 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Gem } from '@gravity-ui/icons'
+import {Gem} from "@gravity-ui/icons";
 
-import { HoloCard } from '@vezham/react-pro-v3'
+import {HoloCard} from "@vezham/react-pro-v3";
 
 const MEMBER = {
-  joinedAt: Date.parse('2026-03-12'),
+  joinedAt: Date.parse("2026-03-12"),
   memberNumber: 999,
-  name: 'Marcus Wong',
-  plan: 'Lifetime'
-}
+  name: "Marcus Wong",
+  plan: "Lifetime",
+};
 
 function formatJoinedDate(timestamp: number) {
-  return new Date(timestamp).toLocaleDateString('en-US', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric'
-  })
+  return new Date(timestamp).toLocaleDateString("en-US", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
 }
 
 export function MembershipCard() {
@@ -34,31 +34,24 @@ export function MembershipCard() {
             </HoloCard.Content>
 
             <HoloCard.Content className="flex-col items-center justify-center">
-              <span className="text-3xl font-bold text-white">
-                {MEMBER.name}
-              </span>
+              <span className="text-3xl font-bold text-white">{MEMBER.name}</span>
               <span className="text-[10px] font-medium text-white/40">
-                {MEMBER.plan} member since{' '}
-                {new Date(MEMBER.joinedAt).getFullYear()}
+                {MEMBER.plan} member since {new Date(MEMBER.joinedAt).getFullYear()}
               </span>
             </HoloCard.Content>
 
             <HoloCard.Content className="items-end justify-center pb-10">
               <div className="flex w-[220px] justify-between">
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-medium text-white/30">
-                    Joined
-                  </span>
+                  <span className="text-[10px] font-medium text-white/30">Joined</span>
                   <span className="text-sm font-semibold text-white/40">
                     {formatJoinedDate(MEMBER.joinedAt)}
                   </span>
                 </div>
                 <div className="flex flex-col items-end">
-                  <span className="text-[10px] font-medium text-white/30">
-                    Member
-                  </span>
+                  <span className="text-[10px] font-medium text-white/30">Member</span>
                   <span className="text-sm font-semibold text-white/40">
-                    #{String(MEMBER.memberNumber).padStart(4, '0')}
+                    #{String(MEMBER.memberNumber).padStart(4, "0")}
                   </span>
                 </div>
               </div>
@@ -69,5 +62,5 @@ export function MembershipCard() {
         </HoloCard.Frame>
       </HoloCard.Rotator>
     </HoloCard>
-  )
+  );
 }

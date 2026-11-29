@@ -1,5 +1,5 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
 import {
   ChartColumn,
@@ -10,22 +10,23 @@ import {
   House,
   Persons,
   Pulse,
-  Receipt
-} from '@gravity-ui/icons'
+  Receipt,
+} from "@gravity-ui/icons";
 
-import { Sidebar, useSidebarPages } from '@vezham/react-pro-v3'
+import {Sidebar, useSidebarPages} from "@vezham/react-pro-v3";
 
-const sidebarBrandName = 'HeroUI'
+const sidebarBrandName = "HeroUI";
 
-function MainMenu({ idPrefix = '' }: { idPrefix?: string }) {
-  const { setActiveValue } = useSidebarPages()
+function MainMenu({idPrefix = ""}: {idPrefix?: string}) {
+  const {setActiveValue} = useSidebarPages();
 
   return (
     <Sidebar.Menu aria-label="Main navigation">
       <Sidebar.MenuItem
         id={`${idPrefix}overview`}
         textValue="Overview"
-        onAction={() => setActiveValue('overview')}>
+        onAction={() => setActiveValue("overview")}
+      >
         <Sidebar.MenuIcon>
           <House className="size-4" />
         </Sidebar.MenuIcon>
@@ -34,7 +35,8 @@ function MainMenu({ idPrefix = '' }: { idPrefix?: string }) {
       <Sidebar.MenuItem
         id={`${idPrefix}analytics`}
         textValue="Analytics"
-        onAction={() => setActiveValue('analytics')}>
+        onAction={() => setActiveValue("analytics")}
+      >
         <Sidebar.MenuIcon>
           <ChartPie className="size-4" />
         </Sidebar.MenuIcon>
@@ -43,70 +45,61 @@ function MainMenu({ idPrefix = '' }: { idPrefix?: string }) {
       <Sidebar.MenuItem
         id={`${idPrefix}settings`}
         textValue="Settings"
-        onAction={() => setActiveValue('settings')}>
+        onAction={() => setActiveValue("settings")}
+      >
         <Sidebar.MenuIcon>
           <Gear className="size-4" />
         </Sidebar.MenuIcon>
         <Sidebar.MenuLabel>Settings</Sidebar.MenuLabel>
       </Sidebar.MenuItem>
     </Sidebar.Menu>
-  )
+  );
 }
 
-function BackItem({ idPrefix = '' }: { idPrefix?: string }) {
-  const { setActiveValue } = useSidebarPages()
+function BackItem({idPrefix = ""}: {idPrefix?: string}) {
+  const {setActiveValue} = useSidebarPages();
 
   return (
     <Sidebar.MenuItem
       id={`${idPrefix}back`}
       textValue="Back to menu"
-      onAction={() => setActiveValue('main')}>
+      onAction={() => setActiveValue("main")}
+    >
       <Sidebar.MenuIcon>
         <ChevronLeft className="size-4" />
       </Sidebar.MenuIcon>
       <Sidebar.MenuLabel>Back</Sidebar.MenuLabel>
     </Sidebar.MenuItem>
-  )
+  );
 }
 
-function OverviewMenu({ idPrefix = '' }: { idPrefix?: string }) {
+function OverviewMenu({idPrefix = ""}: {idPrefix?: string}) {
   return (
     <Sidebar.Menu aria-label="Overview navigation">
       <BackItem idPrefix={`${idPrefix}overview-`} />
       <Sidebar.Separator />
-      <Sidebar.MenuItem
-        isCurrent
-        href="#"
-        id={`${idPrefix}summary`}
-        textValue="Summary">
+      <Sidebar.MenuItem isCurrent href="#" id={`${idPrefix}summary`} textValue="Summary">
         <Sidebar.MenuIcon>
           <CircleInfo className="size-4" />
         </Sidebar.MenuIcon>
         <Sidebar.MenuLabel>Summary</Sidebar.MenuLabel>
       </Sidebar.MenuItem>
-      <Sidebar.MenuItem
-        href="#"
-        id={`${idPrefix}activity`}
-        textValue="Activity">
+      <Sidebar.MenuItem href="#" id={`${idPrefix}activity`} textValue="Activity">
         <Sidebar.MenuIcon>
           <Pulse className="size-4" />
         </Sidebar.MenuIcon>
         <Sidebar.MenuLabel>Activity</Sidebar.MenuLabel>
       </Sidebar.MenuItem>
     </Sidebar.Menu>
-  )
+  );
 }
 
-function AnalyticsMenu({ idPrefix = '' }: { idPrefix?: string }) {
+function AnalyticsMenu({idPrefix = ""}: {idPrefix?: string}) {
   return (
     <Sidebar.Menu aria-label="Analytics navigation">
       <BackItem idPrefix={`${idPrefix}analytics-`} />
       <Sidebar.Separator />
-      <Sidebar.MenuItem
-        isCurrent
-        href="#"
-        id={`${idPrefix}reports`}
-        textValue="Reports">
+      <Sidebar.MenuItem isCurrent href="#" id={`${idPrefix}reports`} textValue="Reports">
         <Sidebar.MenuIcon>
           <ChartColumn className="size-4" />
         </Sidebar.MenuIcon>
@@ -119,19 +112,15 @@ function AnalyticsMenu({ idPrefix = '' }: { idPrefix?: string }) {
         <Sidebar.MenuLabel>Traffic</Sidebar.MenuLabel>
       </Sidebar.MenuItem>
     </Sidebar.Menu>
-  )
+  );
 }
 
-function SettingsMenu({ idPrefix = '' }: { idPrefix?: string }) {
+function SettingsMenu({idPrefix = ""}: {idPrefix?: string}) {
   return (
     <Sidebar.Menu aria-label="Settings navigation">
       <BackItem idPrefix={`${idPrefix}settings-`} />
       <Sidebar.Separator />
-      <Sidebar.MenuItem
-        isCurrent
-        href="#"
-        id={`${idPrefix}general`}
-        textValue="General">
+      <Sidebar.MenuItem isCurrent href="#" id={`${idPrefix}general`} textValue="General">
         <Sidebar.MenuIcon>
           <Gear className="size-4" />
         </Sidebar.MenuIcon>
@@ -150,10 +139,10 @@ function SettingsMenu({ idPrefix = '' }: { idPrefix?: string }) {
         <Sidebar.MenuLabel>Billing</Sidebar.MenuLabel>
       </Sidebar.MenuItem>
     </Sidebar.Menu>
-  )
+  );
 }
 
-function NavPages({ idPrefix = '' }: { idPrefix?: string }) {
+function NavPages({idPrefix = ""}: {idPrefix?: string}) {
   return (
     <Sidebar.Pages defaultValue="main">
       <Sidebar.Page value="main">
@@ -177,7 +166,7 @@ function NavPages({ idPrefix = '' }: { idPrefix?: string }) {
         </Sidebar.Group>
       </Sidebar.Page>
     </Sidebar.Pages>
-  )
+  );
 }
 
 function Brand() {
@@ -186,13 +175,11 @@ function Brand() {
       <div className="bg-accent flex size-6 shrink-0 items-center justify-center rounded-md">
         <span className="text-sm font-bold text-white">H</span>
       </div>
-      <span
-        className="text-foreground text-sm font-semibold"
-        data-sidebar="label">
+      <span className="text-foreground text-sm font-semibold" data-sidebar="label">
         {sidebarBrandName}
       </span>
     </div>
-  )
+  );
 }
 
 export function Pages() {
@@ -222,13 +209,12 @@ export function Pages() {
         </div>
         <div className="p-6">
           <p className="text-muted">
-            Click <strong>Overview</strong>, <strong>Analytics</strong>, or{' '}
-            <strong>Settings</strong> to slide to that page, then{' '}
-            <strong>Back</strong> to return. The active page persists its state
-            across transitions.
+            Click <strong>Overview</strong>, <strong>Analytics</strong>, or{" "}
+            <strong>Settings</strong> to slide to that page, then <strong>Back</strong> to return.
+            The active page persists its state across transitions.
           </p>
         </div>
       </Sidebar.Main>
     </Sidebar.Provider>
-  )
+  );
 }

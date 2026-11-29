@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { TrendChip } from '@vezham/react-pro-v3'
+import {TrendChip} from "@vezham/react-pro-v3";
 
 export function PrefixAndSuffix() {
   return (
@@ -22,5 +22,5 @@ export function PrefixAndSuffix() {
         <TrendChip.Suffix>MoM</TrendChip.Suffix>
       </TrendChip>
     </div>
-  )
+  );
 }

@@ -1,39 +1,39 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { TrendChip } from '@vezham/react-pro-v3'
-import { KPI } from '@vezham/react-pro-v3/kpi'
-import { LineChart } from '@vezham/react-pro-v3/line-chart'
+import {TrendChip} from "@vezham/react-pro-v3";
+import {KPI} from "@vezham/react-pro-v3/kpi";
+import {LineChart} from "@vezham/react-pro-v3/line-chart";
 
 const sparklineUp = [
-  { value: 30 },
-  { value: 35 },
-  { value: 28 },
-  { value: 42 },
-  { value: 38 },
-  { value: 45 },
-  { value: 50 },
-  { value: 48 },
-  { value: 55 },
-  { value: 60 },
-  { value: 58 },
-  { value: 65 }
-]
+  {value: 30},
+  {value: 35},
+  {value: 28},
+  {value: 42},
+  {value: 38},
+  {value: 45},
+  {value: 50},
+  {value: 48},
+  {value: 55},
+  {value: 60},
+  {value: 58},
+  {value: 65},
+];
 
 const sparklineDown = [
-  { value: 65 },
-  { value: 60 },
-  { value: 62 },
-  { value: 55 },
-  { value: 58 },
-  { value: 52 },
-  { value: 50 },
-  { value: 48 },
-  { value: 45 },
-  { value: 42 },
-  { value: 44 },
-  { value: 40 }
-]
+  {value: 65},
+  {value: 60},
+  {value: 62},
+  {value: 55},
+  {value: 58},
+  {value: 52},
+  {value: 50},
+  {value: 48},
+  {value: 45},
+  {value: 42},
+  {value: 44},
+  {value: 40},
+];
 
 export function KPIWithChart() {
   return (
@@ -56,10 +56,7 @@ export function KPIWithChart() {
               <TrendChip.Suffix>last 30d</TrendChip.Suffix>
             </TrendChip>
           </div>
-          <LineChart
-            data={sparklineUp}
-            height={70}
-            margin={{ bottom: 0, left: 0, right: 0, top: 4 }}>
+          <LineChart data={sparklineUp} height={70} margin={{bottom: 0, left: 0, right: 0, top: 4}}>
             <LineChart.Line
               dataKey="value"
               dot={false}
@@ -91,7 +88,8 @@ export function KPIWithChart() {
           <LineChart
             data={sparklineDown}
             height={70}
-            margin={{ bottom: 0, left: 0, right: 0, top: 4 }}>
+            margin={{bottom: 0, left: 0, right: 0, top: 4}}
+          >
             <LineChart.Line
               dataKey="value"
               dot={false}
@@ -109,20 +107,13 @@ export function KPIWithChart() {
         </KPI.Header>
         <KPI.Content className="grid-cols-[1fr_1fr] items-end">
           <div className="flex flex-col gap-1">
-            <KPI.Value
-              className="text-3xl"
-              maximumFractionDigits={0}
-              value={1234}
-            />
+            <KPI.Value className="text-3xl" maximumFractionDigits={0} value={1234} />
             <TrendChip trend="up" variant="tertiary">
               1.0%
               <TrendChip.Suffix>this week</TrendChip.Suffix>
             </TrendChip>
           </div>
-          <LineChart
-            data={sparklineUp}
-            height={70}
-            margin={{ bottom: 0, left: 0, right: 0, top: 4 }}>
+          <LineChart data={sparklineUp} height={70} margin={{bottom: 0, left: 0, right: 0, top: 4}}>
             <LineChart.Line
               dataKey="value"
               dot={false}
@@ -134,5 +125,5 @@ export function KPIWithChart() {
         </KPI.Content>
       </KPI>
     </div>
-  )
+  );
 }

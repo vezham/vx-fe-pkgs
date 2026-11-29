@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { TextShimmer } from '@vezham/react-pro-v3'
+import {TextShimmer} from "@vezham/react-pro-v3";
 
 export function Default() {
   return (
@@ -9,5 +9,5 @@ export function Default() {
       <TextShimmer>Thinking...</TextShimmer>
       <TextShimmer>Generating response...</TextShimmer>
     </div>
-  )
+  );
 }

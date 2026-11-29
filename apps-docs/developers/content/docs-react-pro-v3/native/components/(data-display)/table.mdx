@@ -1,29 +1,18 @@
 ---
-title: 'Table'
-description: 'A data table for structured tabular content with row selection, controlled sorting, and an opt-in virtualized body.'
+title: "Table"
+description: "A data table for structured tabular content with row selection, controlled sorting, and an opt-in virtualized body."
 sourceUrl: https://heroui.pro/docs/native/components/table
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/table-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/table-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/table"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="Table preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/table-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/table-docs-dark.mp4" href="https://heroui.pro/docs/native/components/table" linkLabel="Preview on HeroUI Pro" aria-label="Table preview" />
 
 ## Import
 
 ```tsx
-import { Table } from 'heroui-native-pro'
+import { Table } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -44,20 +33,21 @@ import { Table } from 'heroui-native-pro'
   </Table.ScrollContainer>
   <Table.Footer>...</Table.Footer>
 </Table>
+
 ```
 
-- **Table**: Root shell. Owns the visual variant, selection state, and sort descriptor. Cascades `disable-all` to animated descendants. The table never reorders data itself.
-- **Table.Background**: Absolute-fill layer behind the shell. With no children, the active library theme decides the content (glass renders a blur layer). Mounted for the primary variant only; replaceable via the `background` prop on Table.
-- **Table.ScrollContainer**: Horizontal `ScrollView` so wide tables scroll while the shell and footer keep the available width.
-- **Table.Content**: Vertical column hosting the header row and the body. Grows to fill the scroll content width.
-- **Table.Header**: Header row hosting `Table.Column` and optionally `Table.SelectAllCell` parts. Injects column positions so body cells align with their columns.
-- **Table.Column**: Header cell. Declares the column width behavior (`width`, or `flex` + `minWidth`). With `allowsSorting`, pressing it toggles the sort descriptor and an animated chevron reflects the direction.
-- **Table.Body**: Body container. Renders static `Table.Row` children, an `items` collection through a render function, or a virtualized `FlatList`. Shows `renderEmptyState` when there are no rows.
-- **Table.Row**: Body row. Pressing it toggles selection when `selectionMode` is not `"none"`. `disabledKeys` and `isDisabled` block interaction and dim the row.
-- **Table.Cell**: Body cell. Resolves its width from the header column at the same position. Plain string/number children are wrapped in a styled `Text`.
-- **Table.SelectAllCell**: Header checkbox cell for `selectionMode="multiple"` tables. Registers a fixed-width selection column.
-- **Table.SelectionCell**: Row checkbox cell bound to the row's selection state. Place it at the same position as `Table.SelectAllCell`.
-- **Table.Footer**: Row below the table content, outside the horizontal scroll area, for load-more actions or summaries.
+* **Table**: Root shell. Owns the visual variant, selection state, and sort descriptor. Cascades `disable-all` to animated descendants. The table never reorders data itself.
+* **Table.Background**: Absolute-fill layer behind the shell. With no children, the active library theme decides the content (glass renders a blur layer). Mounted for the primary variant only; replaceable via the `background` prop on Table.
+* **Table.ScrollContainer**: Horizontal `ScrollView` so wide tables scroll while the shell and footer keep the available width.
+* **Table.Content**: Vertical column hosting the header row and the body. Grows to fill the scroll content width.
+* **Table.Header**: Header row hosting `Table.Column` and optionally `Table.SelectAllCell` parts. Injects column positions so body cells align with their columns.
+* **Table.Column**: Header cell. Declares the column width behavior (`width`, or `flex` + `minWidth`). With `allowsSorting`, pressing it toggles the sort descriptor and an animated chevron reflects the direction.
+* **Table.Body**: Body container. Renders static `Table.Row` children, an `items` collection through a render function, or a virtualized `FlatList`. Shows `renderEmptyState` when there are no rows.
+* **Table.Row**: Body row. Pressing it toggles selection when `selectionMode` is not `"none"`. `disabledKeys` and `isDisabled` block interaction and dim the row.
+* **Table.Cell**: Body cell. Resolves its width from the header column at the same position. Plain string/number children are wrapped in a styled `Text`.
+* **Table.SelectAllCell**: Header checkbox cell for `selectionMode="multiple"` tables. Registers a fixed-width selection column.
+* **Table.SelectionCell**: Row checkbox cell bound to the row's selection state. Place it at the same position as `Table.SelectAllCell`.
+* **Table.Footer**: Row below the table content, outside the horizontal scroll area, for load-more actions or summaries.
 
 ## Usage
 
@@ -89,6 +79,7 @@ Compose a header of columns and a body of rows. Wrap the content in `Table.Scrol
     </Table.Content>
   </Table.ScrollContainer>
 </Table>
+
 ```
 
 ### Secondary variant
@@ -97,6 +88,7 @@ Set `variant="secondary"` for a flat root with a rounded header band and border-
 
 ```tsx
 <Table variant="secondary">...</Table>
+
 ```
 
 ### Sorting
@@ -106,18 +98,18 @@ Sorting is controlled. The table never reorders data itself. Mark columns with `
 ```tsx
 const [sortDescriptor, setSortDescriptor] = useState<TableSortDescriptor>({
   column: 'name',
-  direction: 'ascending'
-})
+  direction: 'ascending',
+});
 
 const sortedItems = useMemo(() => {
   const sorted = [...items].sort((a, b) => {
     const comparison =
       sortDescriptor.column === 'tasks'
         ? a.tasks - b.tasks
-        : a.name.localeCompare(b.name)
-    return sortDescriptor.direction === 'descending' ? -comparison : comparison
-  })
-  return sorted
+        : a.name.localeCompare(b.name);
+    return sortDescriptor.direction === 'descending' ? -comparison : comparison;
+  });
+  return sorted;
 }, [items, sortDescriptor]);
 
 <Table sortDescriptor={sortDescriptor} onSortChange={setSortDescriptor}>
@@ -131,7 +123,7 @@ const sortedItems = useMemo(() => {
     </Table.Column>
   </Table.Header>
   <Table.Body items={sortedItems}>
-    {item => (
+    {(item) => (
       <Table.Row id={item.id}>
         <Table.Cell>{item.name}</Table.Cell>
         <Table.Cell>{item.tasks}</Table.Cell>
@@ -139,7 +131,8 @@ const sortedItems = useMemo(() => {
     )}
   </Table.Body>
   ...
-</Table>
+</Table>;
+
 ```
 
 ### Multiple selection
@@ -150,15 +143,16 @@ Enable `selectionMode="multiple"` and add the checkbox cells. Rows also toggle o
 <Table
   selectionMode="multiple"
   defaultSelectedKeys={['1']}
-  onSelectionChange={keys => console.log([...keys])}
-  disabledKeys={['3']}>
+  onSelectionChange={(keys) => console.log([...keys])}
+  disabledKeys={['3']}
+>
   ...
   <Table.Header>
     <Table.SelectAllCell />
     <Table.Column>Name</Table.Column>
   </Table.Header>
   <Table.Body items={items}>
-    {item => (
+    {(item) => (
       <Table.Row id={item.id}>
         <Table.SelectionCell />
         <Table.Cell>{item.name}</Table.Cell>
@@ -167,6 +161,7 @@ Enable `selectionMode="multiple"` and add the checkbox cells. Rows also toggle o
   </Table.Body>
   ...
 </Table>
+
 ```
 
 ### Single selection
@@ -177,6 +172,7 @@ Set `selectionMode="single"`. Pressing a row selects it. Checkbox cells are not 
 <Table selectionMode="single" defaultSelectedKeys={['2']}>
   ...
 </Table>
+
 ```
 
 ### Column widths
@@ -189,6 +185,7 @@ Columns are flexible (`flex: 1`) by default. Fixed and minimum widths push wide 
   <Table.Column minWidth={140}>Role</Table.Column>
   <Table.Column flex={2}>Notes</Table.Column>
 </Table.Header>
+
 ```
 
 ### Empty state
@@ -197,6 +194,7 @@ Pass `renderEmptyState` to show centered content when the body has no rows.
 
 ```tsx
 <Table.Body renderEmptyState={() => <EmptyState>...</EmptyState>} />
+
 ```
 
 ### Virtualized body
@@ -208,13 +206,15 @@ For large collections, render rows through a `FlatList`. Requires `items` with t
   virtualized
   className="h-96"
   items={manyItems}
-  keyExtractor={item => item.id}>
-  {item => (
+  keyExtractor={(item) => item.id}
+>
+  {(item) => (
     <Table.Row id={item.id}>
       <Table.Cell>{item.name}</Table.Cell>
     </Table.Row>
   )}
 </Table.Body>
+
 ```
 
 ### Footer
@@ -226,14 +226,15 @@ For large collections, render rows through a `FlatList`. Requires `items` with t
   <Table.ScrollContainer>...</Table.ScrollContainer>
   <Table.Footer>...</Table.Footer>
 </Table>
+
 ```
 
 ## Example
 
 ```tsx
-import { Chip } from 'heroui-native'
-import { Table } from 'heroui-native-pro'
-import { View } from 'react-native'
+import { Chip } from 'heroui-native';
+import { Table } from 'heroui-native-pro';
+import { View } from 'react-native';
 
 const MEMBERS = [
   {
@@ -241,27 +242,27 @@ const MEMBERS = [
     name: 'Ava Thompson',
     role: 'Design',
     status: 'Active',
-    statusColor: 'success' as const
+    statusColor: 'success' as const,
   },
   {
     id: '2',
     name: 'Liam Nguyen',
     role: 'Engineering',
     status: 'Paused',
-    statusColor: 'warning' as const
+    statusColor: 'warning' as const,
   },
   {
     id: '3',
     name: 'Maya Patel',
     role: 'Product',
     status: 'Active',
-    statusColor: 'success' as const
-  }
-]
+    statusColor: 'success' as const,
+  },
+];
 
 export default function TableExample() {
   return (
-    <View className="flex-1 justify-center px-5">
+    <View className="flex-1 px-5 justify-center">
       <Table>
         <Table.ScrollContainer>
           <Table.Content>
@@ -271,7 +272,7 @@ export default function TableExample() {
               <Table.Column width={110}>Status</Table.Column>
             </Table.Header>
             <Table.Body>
-              {MEMBERS.map(member => (
+              {MEMBERS.map((member) => (
                 <Table.Row key={member.id} id={member.id}>
                   <Table.Cell>{member.name}</Table.Cell>
                   <Table.Cell textProps={{ numberOfLines: 1 }}>
@@ -289,8 +290,9 @@ export default function TableExample() {
         </Table.ScrollContainer>
       </Table>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -350,8 +352,8 @@ export default function TableExample() {
 
 Animation configuration for the Table root. Can be:
 
-- `"disable-all"`: Disable all animations including children (cascades down through `AnimationSettingsProvider`)
-- `undefined`: Use default animations
+* `"disable-all"`: Disable all animations including children (cascades down through `AnimationSettingsProvider`)
+* `undefined`: Use default animations
 
 ### Table.Background
 
@@ -431,9 +433,9 @@ The `indicator` slot has animated style properties that cannot be set via `class
 
 Animation configuration for the column sort indicator. Can be:
 
-- `false` or `"disabled"`: Disable the sort indicator animation
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable the sort indicator animation
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop       | type             | default | description                                                                |
 | ---------- | ---------------- | ------- | -------------------------------------------------------------------------- |

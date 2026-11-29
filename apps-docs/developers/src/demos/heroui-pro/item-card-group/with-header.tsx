@@ -1,10 +1,10 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Globe, Moon, Palette } from '@gravity-ui/icons'
+import {Globe, Moon, Palette} from "@gravity-ui/icons";
+import {Button, Switch} from "@vezham/react-v3";
 
-import { ItemCard, ItemCardGroup } from '@vezham/react-pro-v3'
-import { Button, Switch } from '@vezham/react-v3'
+import {ItemCard, ItemCardGroup} from "@vezham/react-pro-v3";
 
 export function WithHeader() {
   return (
@@ -12,9 +12,7 @@ export function WithHeader() {
       <ItemCardGroup>
         <ItemCardGroup.Header>
           <ItemCardGroup.Title>General</ItemCardGroup.Title>
-          <ItemCardGroup.Description>
-            Manage your basic account settings
-          </ItemCardGroup.Description>
+          <ItemCardGroup.Description>Manage your basic account settings</ItemCardGroup.Description>
         </ItemCardGroup.Header>
 
         <ItemCard>
@@ -23,9 +21,7 @@ export function WithHeader() {
           </ItemCard.Icon>
           <ItemCard.Content>
             <ItemCard.Title>Language</ItemCard.Title>
-            <ItemCard.Description>
-              Choose your preferred language
-            </ItemCard.Description>
+            <ItemCard.Description>Choose your preferred language</ItemCard.Description>
           </ItemCard.Content>
           <ItemCard.Action>
             <Button size="sm" variant="outline">
@@ -40,9 +36,7 @@ export function WithHeader() {
           </ItemCard.Icon>
           <ItemCard.Content>
             <ItemCard.Title>Theme</ItemCard.Title>
-            <ItemCard.Description>
-              Choose light or dark mode
-            </ItemCard.Description>
+            <ItemCard.Description>Choose light or dark mode</ItemCard.Description>
           </ItemCard.Content>
           <ItemCard.Action>
             <Button size="sm" variant="outline">
@@ -71,5 +65,5 @@ export function WithHeader() {
         </ItemCard>
       </ItemCardGroup>
     </div>
-  )
+  );
 }

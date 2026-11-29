@@ -1,31 +1,20 @@
 ---
-title: 'MorphButton'
-description: 'A pressable surface that morphs between auto-measured collapsed and expanded content, growing toward one of eight logical directions.'
+title: "MorphButton"
+description: "A pressable surface that morphs between auto-measured collapsed and expanded content, growing toward one of eight logical directions."
 sourceUrl: https://heroui.pro/docs/native/components/morph-button
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/morph-button-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/morph-button-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/morph-button"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="MorphButton preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/morph-button-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/morph-button-docs-dark.mp4" href="https://heroui.pro/docs/native/components/morph-button" linkLabel="Preview on HeroUI Pro" aria-label="MorphButton preview" />
 
 A pressable surface that morphs between auto-measured collapsed and expanded content, growing toward one of eight logical directions.
 
 ## Import
 
 ```tsx
-import { MorphButton } from 'heroui-native-pro'
+import { MorphButton } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -35,11 +24,12 @@ import { MorphButton } from 'heroui-native-pro'
   <MorphButton.CollapsedContent>...</MorphButton.CollapsedContent>
   <MorphButton.ExpandedContent>...</MorphButton.ExpandedContent>
 </MorphButton>
+
 ```
 
-- **MorphButton**: Root container managing the open state. Its layout footprint always equals the collapsed content, so the expanding surface overflows without shifting surrounding layout. Tapping toggles the open state. Supports controlled and uncontrolled open state.
-- **MorphButton.CollapsedContent**: In-flow content shown while collapsed. Its natural size defines the root footprint and the collapsed morph target. Fades and scales out while open.
-- **MorphButton.ExpandedContent**: Panel content shown while expanded. Always mounted and measured at its natural size while hidden, so the morph target is known before the first open and the content never reflows mid-morph. Fades and scales in while open.
+* **MorphButton**: Root container managing the open state. Its layout footprint always equals the collapsed content, so the expanding surface overflows without shifting surrounding layout. Tapping toggles the open state. Supports controlled and uncontrolled open state.
+* **MorphButton.CollapsedContent**: In-flow content shown while collapsed. Its natural size defines the root footprint and the collapsed morph target. Fades and scales out while open.
+* **MorphButton.ExpandedContent**: Panel content shown while expanded. Always mounted and measured at its natural size while hidden, so the morph target is known before the first open and the content never reflows mid-morph. Fades and scales in while open.
 
 ## Usage
 
@@ -54,6 +44,7 @@ Both content parts are measured automatically; the surface springs between their
     ...
   </MorphButton.ExpandedContent>
 </MorphButton>
+
 ```
 
 ### Variants
@@ -85,9 +76,10 @@ Choose which way the surface grows with the `direction` prop. The opposite corne
 The root's footprint stays at the collapsed size, so position it like any static element. Give the expanding side enough room; the panel overflows the root without shifting siblings.
 
 ```tsx
-<View className="absolute inset-x-0 bottom-6 items-center">
+<View className="absolute bottom-6 inset-x-0 items-center">
   <MorphButton direction="top">...</MorphButton>
 </View>
+
 ```
 
 ### Panel width
@@ -101,6 +93,7 @@ The expanded size is measured from the content. For panel layouts, set an explic
     ...
   </MorphButton.ExpandedContent>
 </MorphButton>
+
 ```
 
 ### Controlled
@@ -108,11 +101,12 @@ The expanded size is measured from the content. For panel layouts, set an explic
 Control the open state externally with `isOpen` and `onOpenChange`. Taps on the surface still request a toggle through `onOpenChange`.
 
 ```tsx
-const [isOpen, setIsOpen] = useState(false)
+const [isOpen, setIsOpen] = useState(false);
 
 <MorphButton isOpen={isOpen} onOpenChange={setIsOpen}>
   ...
-</MorphButton>
+</MorphButton>;
+
 ```
 
 ### Disabled
@@ -121,6 +115,7 @@ Disable the toggle interaction with `isDisabled`.
 
 ```tsx
 <MorphButton isDisabled>...</MorphButton>
+
 ```
 
 ### Custom morph spring
@@ -139,43 +134,43 @@ Customize the width/height spring through the `animation` prop, or pass `"disabl
 ## Example
 
 ```tsx
-import { Button, Separator } from 'heroui-native'
-import { MorphButton } from 'heroui-native-pro'
-import { useState } from 'react'
-import { Text, View } from 'react-native'
+import { Button, Separator } from 'heroui-native';
+import { MorphButton } from 'heroui-native-pro';
+import { useState } from 'react';
+import { Text, View } from 'react-native';
 
 export default function CartMorphButton() {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <View className="absolute inset-x-0 bottom-6 items-center">
+    <View className="absolute bottom-6 inset-x-0 items-center">
       <MorphButton direction="top" isOpen={isOpen} onOpenChange={setIsOpen}>
         <MorphButton.CollapsedContent>
-          <Text className="text-background text-sm font-medium">
+          <Text className="text-sm font-medium text-background">
             2 products in bag
           </Text>
-          <View className="bg-accent-soft rounded-2xl px-2 py-0.5">
-            <Text className="text-accent-soft-foreground text-xs font-medium">
+          <View className="rounded-2xl bg-accent-soft px-2 py-0.5">
+            <Text className="text-xs font-medium text-accent-soft-foreground">
               View
             </Text>
           </View>
         </MorphButton.CollapsedContent>
         <MorphButton.ExpandedContent className="w-80">
-          <Text className="text-background text-base font-semibold">
+          <Text className="text-base font-semibold text-background">
             Order summary
           </Text>
           <View className="flex-row items-center justify-between">
-            <Text className="text-background/70 text-sm">
+            <Text className="text-sm text-background/70">
               2 × Gazelle Indoor
             </Text>
-            <Text className="text-background text-sm font-medium">$208</Text>
+            <Text className="text-sm font-medium text-background">$208</Text>
           </View>
           <Separator className="bg-background/15" />
           <View className="flex-row items-center justify-between">
-            <Text className="text-background text-sm font-medium">
+            <Text className="text-sm font-medium text-background">
               Subtotal
             </Text>
-            <Text className="text-background text-base font-semibold">
+            <Text className="text-base font-semibold text-background">
               $208
             </Text>
           </View>
@@ -183,8 +178,9 @@ export default function CartMorphButton() {
             <Button
               size="sm"
               variant="tertiary"
-              className="bg-background/10 flex-1"
-              onPress={() => setIsOpen(false)}>
+              className="flex-1 bg-background/10"
+              onPress={() => setIsOpen(false)}
+            >
               <Button.Label className="text-background">
                 Keep shopping
               </Button.Label>
@@ -192,15 +188,17 @@ export default function CartMorphButton() {
             <Button
               size="sm"
               variant="tertiary"
-              className="bg-background flex-1">
+              className="flex-1 bg-background"
+            >
               <Button.Label className="text-foreground">Buy now</Button.Label>
             </Button>
           </View>
         </MorphButton.ExpandedContent>
       </MorphButton>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -241,10 +239,10 @@ export default function CartMorphButton() {
 
 Animation configuration for the root component. Can be:
 
-- `false` or `"disabled"`: Disable only root animations
-- `"disable-all"`: Disable all animations including children
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable only root animations
+* `"disable-all"`: Disable all animations including children
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop                | type               | default                                                                                                                           | description                                                                             |
 | ------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
@@ -278,9 +276,9 @@ Always-mounted panel content measured at its natural size while hidden, so the e
 
 Animation configuration for the content parts. Value tuples read `[closed, open]`. Can be:
 
-- `false` or `"disabled"`: Disable the part's animations
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable the part's animations
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop      | type                                                            | default                                                                             | description                     |
 | --------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------- |
@@ -294,7 +292,7 @@ Animation configuration for the content parts. Value tuples read `[closed, open]
 Hook to access the morph button context. Must be used within a `MorphButton` component.
 
 ```tsx
-import { useMorphButton } from 'heroui-native-pro'
+import { useMorphButton } from 'heroui-native-pro';
 
 const {
   isOpen,
@@ -310,8 +308,9 @@ const {
   surfaceHeight,
   open,
   close,
-  toggle
-} = useMorphButton()
+  toggle,
+} = useMorphButton();
+
 ```
 
 #### Returns

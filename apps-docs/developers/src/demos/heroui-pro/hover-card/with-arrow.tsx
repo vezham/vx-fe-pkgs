@@ -1,20 +1,18 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { HoverCard } from '@vezham/react-pro-v3'
-import { Avatar, Link } from '@vezham/react-v3'
+import {Avatar, Link} from "@vezham/react-v3";
+
+import {HoverCard} from "@vezham/react-pro-v3";
 
 export function WithArrow() {
   return (
     <div className="px-10 py-24">
       <p className="text-sm leading-8">
-        Hover over{' '}
+        Hover over{" "}
         <HoverCard>
           <HoverCard.Trigger>
-            <Link
-              className="underline"
-              href="https://x.com/hero_ui"
-              target="_blank">
+            <Link className="underline" href="https://x.com/hero_ui" target="_blank">
               @hero_ui
             </Link>
           </HoverCard.Trigger>
@@ -30,13 +28,13 @@ export function WithArrow() {
               </Avatar>
               <div className="flex flex-col items-start justify-center">
                 <span className="text-sm leading-4 font-semibold">HeroUI</span>
-                <span className="text-muted text-sm tracking-tight">
-                  @hero_ui
-                </span>
+                <span className="text-muted text-sm tracking-tight">@hero_ui</span>
               </div>
             </div>
             <p className="mt-3 pl-px text-sm font-medium">
               Building the future of UI for web & mobile.&nbsp;
+
+
               <span aria-label="confetti" role="img">
                 🚀
               </span>
@@ -53,9 +51,9 @@ export function WithArrow() {
               </div>
             </div>
           </HoverCard.Content>
-        </HoverCard>{' '}
+        </HoverCard>{" "}
         to see a preview with an arrow.
       </p>
     </div>
-  )
+  );
 }

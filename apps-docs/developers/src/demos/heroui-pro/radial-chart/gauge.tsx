@@ -1,30 +1,31 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import type { ReactNode } from 'react'
+import type {ReactNode} from "react";
 
-import { ChartTooltip } from '@vezham/react-pro-v3'
-import { RadialChart } from '@vezham/react-pro-v3/radial-chart'
-import { Card } from '@vezham/react-v3'
+import {Card} from "@vezham/react-v3";
+
+import {ChartTooltip} from "@vezham/react-pro-v3";
+import {RadialChart} from "@vezham/react-pro-v3/radial-chart";
 
 function RadialTooltip({
-  payload
+  payload,
 }: {
-  active?: boolean
+  active?: boolean;
   payload?: Array<{
-    name?: string
-    payload?: Record<string, unknown>
-    value?: number | string
-  }>
-  valueFormatter?: (value: number | string) => ReactNode
+    name?: string;
+    payload?: Record<string, unknown>;
+    value?: number | string;
+  }>;
+  valueFormatter?: (value: number | string) => ReactNode;
 }) {
-  const entry = payload?.[0]
+  const entry = payload?.[0];
 
-  if (!entry?.payload) return null
+  if (!entry?.payload) return null;
 
-  const name = (entry.payload['name'] as string) ?? entry.name
-  const value = (entry.payload['value'] as number) ?? entry.value
-  const fill = entry.payload['fill'] as string
+  const name = (entry.payload["name"] as string) ?? entry.name;
+  const value = (entry.payload["value"] as number) ?? entry.value;
+  const fill = entry.payload["fill"] as string;
 
   return (
     <ChartTooltip>
@@ -34,15 +35,13 @@ function RadialTooltip({
         <ChartTooltip.Value>{value}</ChartTooltip.Value>
       </ChartTooltip.Item>
     </ChartTooltip>
-  )
+  );
 }
 
 export function Gauge() {
-  const total = 1358
-  const current = 780
-  const gaugeData = [
-    { fill: 'var(--chart-3)', name: 'Active Users', value: current }
-  ]
+  const total = 1358;
+  const current = 780;
+  const gaugeData = [{fill: "var(--chart-3)", name: "Active Users", value: current}];
 
   return (
     <Card className="w-[280px] rounded-2xl">
@@ -59,29 +58,18 @@ export function Gauge() {
             innerRadius="70%"
             outerRadius="90%"
             startAngle={225}
-            width={200}>
-            <RadialChart.AngleAxis
-              angleAxisId={0}
-              domain={[0, total]}
-              tick={false}
-              type="number"
-            />
-            <RadialChart.Bar
-              background
-              angleAxisId={0}
-              cornerRadius={12}
-              dataKey="value"
-            />
+            width={200}
+          >
+            <RadialChart.AngleAxis angleAxisId={0} domain={[0, total]} tick={false} type="number" />
+            <RadialChart.Bar background angleAxisId={0} cornerRadius={12} dataKey="value" />
             <RadialChart.Tooltip content={<RadialTooltip />} />
           </RadialChart>
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
             <span className="text-muted text-xs">Active Users</span>
-            <span className="text-foreground text-xl font-bold">
-              {total.toLocaleString()}
-            </span>
+            <span className="text-foreground text-xl font-bold">{total.toLocaleString()}</span>
           </div>
         </div>
       </Card.Content>
     </Card>
-  )
+  );
 }

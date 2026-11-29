@@ -1,10 +1,10 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Cloud } from '@gravity-ui/icons'
+import {Cloud} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
 
-import { EmptyState } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
+import {EmptyState} from "@vezham/react-pro-v3";
 
 export function Outline() {
   return (
@@ -26,5 +26,5 @@ export function Outline() {
         </EmptyState.Content>
       </EmptyState>
     </div>
-  )
+  );
 }

@@ -17,8 +17,8 @@ catalog:
   '@vezham/auth-sso': 'npm:@better-auth/sso@1.7.2'
   '@vezham/auth-stripe': 'npm:@better-auth/stripe@1.7.2'
   '@vezham/icons-react': 27.0.4
-  '@vezham/react-pro-v3': 'npm:@heroui-pro/react@1.0.0-beta.11'
-  '@vezham/react-v3': 'npm:@heroui/react@3.2.7'
+  '@vezham/react-pro-v3': 'npm:@heroui-pro/react@1.0.0'
+  '@vezham/react-v3': 'npm:@heroui/react@3.2.8'
   # vx-bot/NOTE: Reserved for app keyboard shortcuts; keep the Fallow directive below intact.
   # fallow-ignore-next-line unused-catalog-entry
   '@tanstack/react-hotkeys': ^0.10.0
@@ -26,7 +26,7 @@ catalog:
   react-dom: 19.2.7
   react-aria-components: 1.22.1
   react-markdown: ^10.1.0
-  tailwind-variants: 3.3.1
+  tailwind-variants: 4.0.2
   vite: 8.1.6
   yaml: 2.9.1
   # vx-bot/NOTE: vx-pkgs
@@ -97,6 +97,9 @@ publicHoistPattern:
 
 minimumReleaseAge: 10080 # wjdlz/NOTE: days in minutes - 5 = 7200, 7 = 10080, 14 = 20160
 minimumReleaseAgeExclude:
+  - '@heroui-pro/react@1.0.0'
+  - '@heroui/react@3.2.8'
+  - '@heroui/styles@3.2.8'
   - '@vx-cli/*'
   - '@vx-oss/*'
   - '@vezham/*'

@@ -1,29 +1,18 @@
 ---
-title: 'NumberPad'
-description: 'A numeric keypad for entering PINs, codes, and amounts with subtle press animations.'
+title: "NumberPad"
+description: "A numeric keypad for entering PINs, codes, and amounts with subtle press animations."
 sourceUrl: https://heroui.pro/docs/native/components/number-pad
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/number-pad-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/number-pad-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/number-pad"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="NumberPad preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/number-pad-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/number-pad-docs-dark.mp4" href="https://heroui.pro/docs/native/components/number-pad" linkLabel="Preview on HeroUI Pro" aria-label="NumberPad preview" />
 
 ## Import
 
 ```tsx
-import { NumberPad } from 'heroui-native-pro'
+import { NumberPad } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -41,15 +30,16 @@ import { NumberPad } from 'heroui-native-pro'
     <NumberPad.Backspace />
   </NumberPad.Row>
 </NumberPad>
+
 ```
 
-- **NumberPad**: Root column container that manages the value state and provides context to sub-components. Auto-renders the default 3×4 digit layout when no children are provided. Supports both controlled and uncontrolled modes.
-- **NumberPad.Row**: Horizontal container that lays out a row of cells with equal widths. Required when composing keys manually.
-- **NumberPad.Key**: Pressable digit key with a subtle press animation. Appends its `value` to the pad value by default. Renders a default `NumberPad.KeyLabel` showing its value when no children are provided.
-- **NumberPad.KeyBackground**: Optional theme-aware background container rendered behind the key surface. Mounted automatically for keys when the active theme registers default background content (e.g. `glass`); `NumberPad.Backspace` and `NumberPad.Spacer` default it to `null` (transparent surfaces). Replace or remove it via the `background` prop.
-- **NumberPad.KeyLabel**: Text label rendered inside a key. Defaults to the parent key's value.
-- **NumberPad.Backspace**: Delete key. Press removes one character; long-press clears the entire value. Renders a backspace icon by default.
-- **NumberPad.Spacer**: Grid cell that preserves alignment. Renders an inert empty cell by default; behaves like a `NumberPad.Key` when given children.
+* **NumberPad**: Root column container that manages the value state and provides context to sub-components. Auto-renders the default 3×4 digit layout when no children are provided. Supports both controlled and uncontrolled modes.
+* **NumberPad.Row**: Horizontal container that lays out a row of cells with equal widths. Required when composing keys manually.
+* **NumberPad.Key**: Pressable digit key with a subtle press animation. Appends its `value` to the pad value by default. Renders a default `NumberPad.KeyLabel` showing its value when no children are provided.
+* **NumberPad.KeyBackground**: Optional theme-aware background container rendered behind the key surface. Mounted automatically for keys when the active theme registers default background content (e.g. `glass`); `NumberPad.Backspace` and `NumberPad.Spacer` default it to `null` (transparent surfaces). Replace or remove it via the `background` prop.
+* **NumberPad.KeyLabel**: Text label rendered inside a key. Defaults to the parent key's value.
+* **NumberPad.Backspace**: Delete key. Press removes one character; long-press clears the entire value. Renders a backspace icon by default.
+* **NumberPad.Spacer**: Grid cell that preserves alignment. Renders an inert empty cell by default; behaves like a `NumberPad.Key` when given children.
 
 ## Usage
 
@@ -60,7 +50,8 @@ Render the default 3×4 keypad by omitting children.
 ```tsx
 const [value, setValue] = useState('');
 
-<NumberPad value={value} onValueChange={setValue} />
+<NumberPad value={value} onValueChange={setValue} />;
+
 ```
 
 ### Manual Composition
@@ -81,6 +72,7 @@ Compose the keypad explicitly with rows and keys.
     <NumberPad.Backspace />
   </NumberPad.Row>
 </NumberPad>
+
 ```
 
 ### Max Length
@@ -92,8 +84,9 @@ Cap the input length and react when it fills up.
   value={value}
   onValueChange={setValue}
   maxLength={4}
-  onComplete={code => verify(code)}
+  onComplete={(code) => verify(code)}
 />
+
 ```
 
 ### Custom Key Content
@@ -106,7 +99,8 @@ Use a render function to access key state and style the label.
     <NumberPad.Key value="1">
       {({ isPressed }) => (
         <NumberPad.KeyLabel
-          className={isPressed ? 'text-accent-foreground' : 'text-foreground'}>
+          className={isPressed ? 'text-accent-foreground' : 'text-foreground'}
+        >
           1
         </NumberPad.KeyLabel>
       )}
@@ -115,6 +109,7 @@ Use a render function to access key state and style the label.
   </NumberPad.Row>
   ...
 </NumberPad>
+
 ```
 
 ### Spacer Action
@@ -132,6 +127,7 @@ Give the spacer cell children to turn it into an action key.
     <NumberPad.Backspace />
   </NumberPad.Row>
 </NumberPad>
+
 ```
 
 ### Disabled
@@ -140,38 +136,40 @@ Disable the entire keypad.
 
 ```tsx
 <NumberPad defaultValue="1234" isDisabled />
+
 ```
 
 ## Example
 
 ```tsx
-import { NumberPad } from 'heroui-native-pro'
-import { useState } from 'react'
-import { Text, View } from 'react-native'
+import { NumberPad } from 'heroui-native-pro';
+import { useState } from 'react';
+import { Text, View } from 'react-native';
 
 export default function NumberPadExample() {
-  const [value, setValue] = useState('')
-  const [isComplete, setIsComplete] = useState(false)
+  const [value, setValue] = useState('');
+  const [isComplete, setIsComplete] = useState(false);
 
   return (
-    <View className="flex-1 items-center justify-center px-5">
+    <View className="flex-1 px-5 items-center justify-center">
       <View className="w-full gap-6">
-        <Text className="text-foreground text-center text-2xl font-semibold tracking-[0.4em]">
+        <Text className="text-center text-2xl font-semibold tracking-[0.4em] text-foreground">
           {value.padEnd(4, '•')}
         </Text>
         <NumberPad
           value={value}
           maxLength={4}
-          onValueChange={next => {
-            setValue(next)
-            setIsComplete(false)
+          onValueChange={(next) => {
+            setValue(next);
+            setIsComplete(false);
           }}
           onComplete={() => setIsComplete(true)}
         />
       </View>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -199,8 +197,8 @@ export default function NumberPadExample() {
 
 Animation configuration for the number pad root component. Can be:
 
-- `"disable-all"`: Disable all animations including children
-- `undefined`: Use default animations
+* `"disable-all"`: Disable all animations including children
+* `undefined`: Use default animations
 
 ### NumberPad.Row
 
@@ -235,9 +233,9 @@ Animation configuration for the number pad root component. Can be:
 
 Animation configuration for the key press scale effect. Can be:
 
-- `false` or `"disabled"`: Disable all animations
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable all animations
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop    | type                                                  | default | description                                     |
 | ------- | ----------------------------------------------------- | ------- | ----------------------------------------------- |

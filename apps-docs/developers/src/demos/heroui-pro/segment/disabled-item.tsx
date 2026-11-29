@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Segment } from '@vezham/react-pro-v3'
+import {Segment} from "@vezham/react-pro-v3";
 
 export function DisabledItem() {
   return (
@@ -12,5 +12,5 @@ export function DisabledItem() {
       </Segment.Item>
       <Segment.Item id="reports">Reports</Segment.Item>
     </Segment>
-  )
+  );
 }

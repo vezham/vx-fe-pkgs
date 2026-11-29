@@ -1,15 +1,15 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useEffect, useState } from 'react'
+import {Avatar, Card} from "@vezham/react-v3";
+import {useEffect, useState} from "react";
 
-import { Map } from '@vezham/react-pro-v3/map'
-import { Avatar, Card } from '@vezham/react-v3'
+import {Map} from "@vezham/react-pro-v3/map";
 
-import { mapStyles, mapWorkerUrl } from './map-styles'
+import {mapStyles, mapWorkerUrl} from "./map-styles";
 
-const TRIP_DURATION_MS = 45000
-const TRIP_MINUTES = 9
+const TRIP_DURATION_MS = 45000;
+const TRIP_MINUTES = 9;
 
 const route: [number, number][] = [
   [-122.3937, 37.7955],
@@ -24,68 +24,60 @@ const route: [number, number][] = [
   [-122.4211, 37.7659],
   [-122.4208, 37.7626],
   [-122.4206, 37.7593],
-  [-122.4204, 37.7561]
-]
+  [-122.4204, 37.7561],
+];
 
-const destination = route[route.length - 1]!
+const destination = route[route.length - 1]!;
 
 const segmentLengths = route
   .slice(1)
-  .map((point, index) =>
-    Math.hypot(point[0] - route[index]![0], point[1] - route[index]![1])
-  )
-const totalLength = segmentLengths.reduce((sum, length) => sum + length, 0)
+  .map((point, index) => Math.hypot(point[0] - route[index]![0], point[1] - route[index]![1]));
+const totalLength = segmentLengths.reduce((sum, length) => sum + length, 0);
 
-function locateAlongRoute(progress: number): {
-  index: number
-  point: [number, number]
-} {
-  let remaining = progress * totalLength
+function locateAlongRoute(progress: number): {index: number; point: [number, number]} {
+  let remaining = progress * totalLength;
 
   for (let index = 0; index < segmentLengths.length; index++) {
-    const length = segmentLengths[index]!
+    const length = segmentLengths[index]!;
 
     if (remaining <= length) {
-      const fraction = length === 0 ? 0 : remaining / length
-      const [x1, y1] = route[index]!
-      const [x2, y2] = route[index + 1]!
+      const fraction = length === 0 ? 0 : remaining / length;
+      const [x1, y1] = route[index]!;
+      const [x2, y2] = route[index + 1]!;
 
       return {
         index,
-        point: [x1 + (x2 - x1) * fraction, y1 + (y2 - y1) * fraction]
-      }
+        point: [x1 + (x2 - x1) * fraction, y1 + (y2 - y1) * fraction],
+      };
     }
 
-    remaining -= length
+    remaining -= length;
   }
 
-  return { index: route.length - 2, point: destination }
+  return {index: route.length - 2, point: destination};
 }
 
 export function LiveTracking() {
-  const [progress, setProgress] = useState(0)
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    let frame: number
-    let start: number | null = null
+    let frame: number;
+    let start: number | null = null;
 
     const step = (timestamp: number) => {
-      if (start === null) start = timestamp
-      setProgress(((timestamp - start) % TRIP_DURATION_MS) / TRIP_DURATION_MS)
-      frame = requestAnimationFrame(step)
-    }
+      if (start === null) start = timestamp;
+      setProgress(((timestamp - start) % TRIP_DURATION_MS) / TRIP_DURATION_MS);
+      frame = requestAnimationFrame(step);
+    };
 
-    frame = requestAnimationFrame(step)
+    frame = requestAnimationFrame(step);
 
-    return () => cancelAnimationFrame(frame)
-  }, [])
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
-  const { index, point } = locateAlongRoute(progress)
-  const completedPath: [number, number][] = [
-    ...route.slice(0, index + 1),
-    point
-  ]
-  const etaMinutes = Math.max(1, Math.ceil((1 - progress) * TRIP_MINUTES))
+  const {index, point} = locateAlongRoute(progress);
+  const completedPath: [number, number][] = [...route.slice(0, index + 1), point];
+  const etaMinutes = Math.max(1, Math.ceil((1 - progress) * TRIP_MINUTES));
 
   return (
     <div className="relative h-[420px] w-full overflow-hidden rounded-lg border">
@@ -94,7 +86,8 @@ export function LiveTracking() {
         pitch={30}
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
-        zoom={13.1}>
+        zoom={13.1}
+      >
         <Map.Route
           color="#94a3b8"
           coordinates={route}
@@ -102,12 +95,7 @@ export function LiveTracking() {
           opacity={0.6}
           width={3}
         />
-        <Map.Route
-          color="#4285f4"
-          coordinates={completedPath}
-          opacity={0.9}
-          width={4}
-        />
+        <Map.Route color="#4285f4" coordinates={completedPath} opacity={0.9} width={4} />
 
         <Map.Marker latitude={point[1]} longitude={point[0]}>
           <Map.MarkerContent>
@@ -151,11 +139,11 @@ export function LiveTracking() {
           <div className="bg-surface-tertiary h-1.5 w-full overflow-hidden rounded-full">
             <div
               className="h-full rounded-full bg-[#4285f4] transition-[width] duration-150 ease-linear"
-              style={{ width: `${Math.round(progress * 100)}%` }}
+              style={{width: `${Math.round(progress * 100)}%`}}
             />
           </div>
         </Card.Content>
       </Card>
     </div>
-  )
+  );
 }

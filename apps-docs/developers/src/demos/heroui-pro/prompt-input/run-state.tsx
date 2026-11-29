@@ -1,44 +1,45 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import type {ChatStatus} from "@vezham/react-pro-v3";
 
-import type { ChatStatus } from '@vezham/react-pro-v3'
-import { PromptInput } from '@vezham/react-pro-v3'
+import {useCallback, useEffect, useRef, useState} from "react";
+
+import {PromptInput} from "@vezham/react-pro-v3";
 
 export function RunState() {
-  const [value, setValue] = useState('')
-  const [status, setStatus] = useState<ChatStatus>('ready')
-  const timersRef = useRef<number[]>([])
+  const [value, setValue] = useState("");
+  const [status, setStatus] = useState<ChatStatus>("ready");
+  const timersRef = useRef<number[]>([]);
 
   const clearTimers = useCallback(() => {
-    timersRef.current.forEach(timer => window.clearTimeout(timer))
-    timersRef.current = []
-  }, [])
+    timersRef.current.forEach((timer) => window.clearTimeout(timer));
+    timersRef.current = [];
+  }, []);
 
   useEffect(() => {
-    return () => clearTimers()
-  }, [clearTimers])
+    return () => clearTimers();
+  }, [clearTimers]);
 
   const handleStop = () => {
-    clearTimers()
-    setStatus('ready')
-  }
+    clearTimers();
+    setStatus("ready");
+  };
 
   const handleSubmit = () => {
-    const trimmed = value.trim()
+    const trimmed = value.trim();
 
-    if (!trimmed || status !== 'ready') return
+    if (!trimmed || status !== "ready") return;
 
-    setValue('')
-    setStatus('submitted')
-    clearTimers()
+    setValue("");
+    setStatus("submitted");
+    clearTimers();
 
     timersRef.current.push(
-      window.setTimeout(() => setStatus('streaming'), 400),
-      window.setTimeout(() => setStatus('ready'), 1800)
-    )
-  }
+      window.setTimeout(() => setStatus("streaming"), 400),
+      window.setTimeout(() => setStatus("ready"), 1800),
+    );
+  };
 
   return (
     <div className="w-full max-w-[640px]">
@@ -47,7 +48,8 @@ export function RunState() {
         value={value}
         onStop={handleStop}
         onSubmit={handleSubmit}
-        onValueChange={setValue}>
+        onValueChange={setValue}
+      >
         <PromptInput.Shell>
           <PromptInput.Content>
             <PromptInput.TextArea placeholder="Send to see submitted → streaming → ready" />
@@ -63,5 +65,5 @@ export function RunState() {
         </PromptInput.Footer>
       </PromptInput>
     </div>
-  )
+  );
 }

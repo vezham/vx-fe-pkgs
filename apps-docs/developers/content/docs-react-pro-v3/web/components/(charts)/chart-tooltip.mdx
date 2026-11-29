@@ -1,22 +1,19 @@
 ---
-title: 'Chart Tooltip'
-description: 'A composable React tooltip for chart data points with customizable indicators, labels, and value formatters.'
+title: "Chart Tooltip"
+description: "A composable React tooltip for chart data points with customizable indicators, labels, and value formatters."
 sourceUrl: https://heroui.pro/docs/react/components/chart-tooltip
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
 <ComponentPreview name="pro-chart-tooltip-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { ChartTooltip } from '@vezham/react-pro-v3'
+import {ChartTooltip} from "@vezham/react-pro-v3";
 
 export function Default() {
   return (
@@ -33,37 +30,35 @@ export function Default() {
         <ChartTooltip.Value>$8,200</ChartTooltip.Value>
       </ChartTooltip.Item>
     </ChartTooltip>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 ## Anatomy
 
-Import the ChartTooltip component and access all parts using dot notation.
-
 ```tsx
-import { ChartTooltip } from '@vezham/react-pro-v3'
+import {ChartTooltip} from "@vezham/react-pro-v3";
 
 <ChartTooltip>
-  <ChartTooltip.Header />
+  <ChartTooltip.Header /> {/* Optional */}
   <ChartTooltip.Item>
     <ChartTooltip.Indicator />
     <ChartTooltip.Label />
     <ChartTooltip.Value />
   </ChartTooltip.Item>
-</ChartTooltip>
+</ChartTooltip>;
 ```
 
 ## Auto Content
 
 <ComponentPreview name="pro-chart-tooltip-auto-content">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { ChartTooltip } from '@vezham/react-pro-v3'
+import {ChartTooltip} from "@vezham/react-pro-v3";
 
 export function AutoContent() {
   return (
@@ -73,8 +68,8 @@ export function AutoContent() {
         indicator="dot"
         label="February"
         payload={[
-          { color: 'var(--chart-3)', name: 'Revenue', value: 18200 },
-          { color: 'var(--chart-1)', name: 'Expenses', value: 9800 }
+          {color: "var(--chart-3)", name: "Revenue", value: 18200},
+          {color: "var(--chart-1)", name: "Expenses", value: 9800},
         ]}
       />
       <ChartTooltip.Content
@@ -82,15 +77,74 @@ export function AutoContent() {
         indicator="line"
         label="Q1 2025"
         payload={[
-          { name: 'Organic', stroke: 'var(--chart-3)', value: 22000 },
-          { name: 'Paid Ads', stroke: 'var(--chart-2)', value: 14500 },
-          { name: 'Referral', stroke: 'var(--chart-1)', value: 5200 }
+          {name: "Organic", stroke: "var(--chart-3)", value: 22000},
+          {name: "Paid Ads", stroke: "var(--chart-2)", value: 14500},
+          {name: "Referral", stroke: "var(--chart-1)", value: 5200},
         ]}
       />
     </div>
-  )
+  );
 }
-```
+````
+
+</ComponentPreview>
+
+## Line Indicator
+
+<ComponentPreview name="pro-chart-tooltip-line-indicator">
+
+````tsx
+"use client";
+
+import {ChartTooltip} from "@vezham/react-pro-v3";
+
+export function LineIndicator() {
+  return (
+    <ChartTooltip indicator="line">
+      <ChartTooltip.Header>March 2025</ChartTooltip.Header>
+      <ChartTooltip.Item>
+        <ChartTooltip.Indicator color="var(--chart-3)" />
+        <ChartTooltip.Label>Organic</ChartTooltip.Label>
+        <ChartTooltip.Value>15,200</ChartTooltip.Value>
+      </ChartTooltip.Item>
+      <ChartTooltip.Item>
+        <ChartTooltip.Indicator color="var(--chart-2)" />
+        <ChartTooltip.Label>Paid Ads</ChartTooltip.Label>
+        <ChartTooltip.Value>8,400</ChartTooltip.Value>
+      </ChartTooltip.Item>
+      <ChartTooltip.Item>
+        <ChartTooltip.Indicator color="var(--chart-1)" />
+        <ChartTooltip.Label>Referral</ChartTooltip.Label>
+        <ChartTooltip.Value>3,100</ChartTooltip.Value>
+      </ChartTooltip.Item>
+    </ChartTooltip>
+  );
+}
+````
+
+</ComponentPreview>
+
+## No Header
+
+<ComponentPreview name="pro-chart-tooltip-no-header">
+
+````tsx
+"use client";
+
+import {ChartTooltip} from "@vezham/react-pro-v3";
+
+export function NoHeader() {
+  return (
+    <ChartTooltip>
+      <ChartTooltip.Item>
+        <ChartTooltip.Indicator color="var(--chart-3)" />
+        <ChartTooltip.Label>Sales</ChartTooltip.Label>
+        <ChartTooltip.Value>458</ChartTooltip.Value>
+      </ChartTooltip.Item>
+    </ChartTooltip>
+  );
+}
+````
 
 </ComponentPreview>
 
@@ -98,10 +152,10 @@ export function AutoContent() {
 
 <ComponentPreview name="pro-chart-tooltip-chart-colors">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { ChartTooltip } from '@vezham/react-pro-v3'
+import {ChartTooltip} from "@vezham/react-pro-v3";
 
 export function ChartColors() {
   return (
@@ -154,44 +208,9 @@ export function ChartColors() {
         </ChartTooltip.Item>
       </ChartTooltip>
     </div>
-  )
+  );
 }
-```
-
-</ComponentPreview>
-
-## Custom Formatters
-
-<ComponentPreview name="pro-chart-tooltip-custom-formatters">
-
-```tsx
-'use client'
-
-import { ChartTooltip } from '@vezham/react-pro-v3'
-
-export function CustomFormatters() {
-  return (
-    <ChartTooltip.Content
-      active
-      label="2025-01-15"
-      valueFormatter={value => `${Number(value).toLocaleString()}`}
-      labelFormatter={label => {
-        const date = new Date(String(label))
-
-        return date.toLocaleDateString('en-US', {
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric'
-        })
-      }}
-      payload={[
-        { name: 'Portfolio', stroke: 'var(--chart-3)', value: 24801.32 },
-        { name: 'Benchmark', stroke: 'var(--chart-2)', value: 21500.0 }
-      ]}
-    />
-  )
-}
-```
+````
 
 </ComponentPreview>
 
@@ -199,10 +218,10 @@ export function CustomFormatters() {
 
 <ComponentPreview name="pro-chart-tooltip-inactive">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { ChartTooltip } from '@vezham/react-pro-v3'
+import {ChartTooltip} from "@vezham/react-pro-v3";
 
 export function Inactive() {
   return (
@@ -217,83 +236,64 @@ export function Inactive() {
         <span className="text-muted text-xs">(empty — tooltip hidden)</span>
       </div>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## Line Indicator
+## Custom Formatters
 
-<ComponentPreview name="pro-chart-tooltip-line-indicator">
+<ComponentPreview name="pro-chart-tooltip-custom-formatters">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { ChartTooltip } from '@vezham/react-pro-v3'
+import {ChartTooltip} from "@vezham/react-pro-v3";
 
-export function LineIndicator() {
+export function CustomFormatters() {
   return (
-    <ChartTooltip indicator="line">
-      <ChartTooltip.Header>March 2025</ChartTooltip.Header>
-      <ChartTooltip.Item>
-        <ChartTooltip.Indicator color="var(--chart-3)" />
-        <ChartTooltip.Label>Organic</ChartTooltip.Label>
-        <ChartTooltip.Value>15,200</ChartTooltip.Value>
-      </ChartTooltip.Item>
-      <ChartTooltip.Item>
-        <ChartTooltip.Indicator color="var(--chart-2)" />
-        <ChartTooltip.Label>Paid Ads</ChartTooltip.Label>
-        <ChartTooltip.Value>8,400</ChartTooltip.Value>
-      </ChartTooltip.Item>
-      <ChartTooltip.Item>
-        <ChartTooltip.Indicator color="var(--chart-1)" />
-        <ChartTooltip.Label>Referral</ChartTooltip.Label>
-        <ChartTooltip.Value>3,100</ChartTooltip.Value>
-      </ChartTooltip.Item>
-    </ChartTooltip>
-  )
+    <ChartTooltip.Content
+      active
+      label="2025-01-15"
+      valueFormatter={(value) => `${Number(value).toLocaleString()}`}
+      labelFormatter={(label) => {
+        const date = new Date(String(label));
+
+        return date.toLocaleDateString("en-US", {day: "numeric", month: "long", year: "numeric"});
+      }}
+      payload={[
+        {name: "Portfolio", stroke: "var(--chart-3)", value: 24801.32},
+        {name: "Benchmark", stroke: "var(--chart-2)", value: 21500.0},
+      ]}
+    />
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## No Header
+## Styling Reference
 
-<ComponentPreview name="pro-chart-tooltip-no-header">
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-```tsx
-'use client'
+### CSS Classes
 
-import { ChartTooltip } from '@vezham/react-pro-v3'
+The Chart Tooltip component uses these CSS classes:
 
-export function NoHeader() {
-  return (
-    <ChartTooltip>
-      <ChartTooltip.Item>
-        <ChartTooltip.Indicator color="var(--chart-3)" />
-        <ChartTooltip.Label>Sales</ChartTooltip.Label>
-        <ChartTooltip.Value>458</ChartTooltip.Value>
-      </ChartTooltip.Item>
-    </ChartTooltip>
-  )
-}
-```
+#### Base Classes
 
-</ComponentPreview>
+* `.chart-tooltip`: Root tooltip card container. Rounded border with surface background and overlay shadow.
+* `.chart-tooltip__header`: Optional title row (e.g., the X-axis label). Muted 12px medium text.
+* `.chart-tooltip__item`: A single series entry row. Flex layout with gap.
+* `.chart-tooltip__indicator`: Color marker next to the series name.
+* `.chart-tooltip__label`: Series name text. Muted 12px, fills available space.
+* `.chart-tooltip__value`: Series data value. Semibold 12px foreground text.
 
-## CSS Classes
+#### Indicator Classes
 
-### Element Classes
-
-- `.chart-tooltip` — Root tooltip card container. Rounded border with surface background and overlay shadow.
-- `.chart-tooltip__header` — Optional title row (e.g., the X-axis label). Muted 12px medium text.
-- `.chart-tooltip__item` — A single series entry row. Flex layout with gap.
-- `.chart-tooltip__indicator` — Color marker next to the series name.
-- `.chart-tooltip__indicator--dot` — Dot-shaped indicator. Small circle (8px).
-- `.chart-tooltip__indicator--line` — Line-shaped indicator. Tall narrow pill (12px × 4px).
-- `.chart-tooltip__label` — Series name text. Muted 12px, fills available space.
-- `.chart-tooltip__value` — Series data value. Semibold 12px foreground text.
+* `.chart-tooltip__indicator--dot`: Dot-shaped indicator. Small circle (8px).
+* `.chart-tooltip__indicator--line`: Line-shaped indicator. Tall narrow pill (12px × 4px).
 
 ## API Reference
 
@@ -301,31 +301,27 @@ export function NoHeader() {
 
 The root tooltip container. Controls visibility and indicator style via context.
 
-| Prop        | Type              | Default | Description                                                                                     |
-| ----------- | ----------------- | ------- | ----------------------------------------------------------------------------------------------- |
-| `active`    | `boolean`         | `true`  | Controls visibility. When `false`, the tooltip is not rendered.                                 |
-| `indicator` | `"dot" \| "line"` | `"dot"` | Shape of the color indicator next to each series name.                                          |
-| `children`  | `ReactNode`       | —       | Tooltip content — typically `Header`, `Item`, `Indicator`, `Label`, and `Value` sub-components. |
+| Prop        | Type              | Default | Description                                                                                    |
+| ----------- | ----------------- | ------- | ---------------------------------------------------------------------------------------------- |
+| `active`    | `boolean`         | `true`  | Controls visibility. When `false`, the tooltip is not rendered.                                |
+| `indicator` | `"dot" \| "line"` | `"dot"` | Shape of the color indicator next to each series name.                                         |
+| `children`  | `ReactNode`       | -       | Tooltip content: typically `Header`, `Item`, `Indicator`, `Label`, and `Value` sub-components. |
 
 Also supports all native `div` HTML attributes.
 
 ### ChartTooltip.Content
 
-Auto-renders a tooltip from Recharts payload data. Pass as the `content` prop of a Recharts `<Tooltip>`:
+Auto-renders a tooltip from Recharts payload data. Pass it as the `content` prop of a Recharts `<Tooltip>`: `<Tooltip content={<ChartTooltip.Content />} />`.
 
-```tsx
-<Tooltip content={<ChartTooltip.Content />} />
-```
-
-| Prop             | Type                                     | Default | Description                                                         |
-| ---------------- | ---------------------------------------- | ------- | ------------------------------------------------------------------- |
-| `active`         | `boolean`                                | —       | Provided by Recharts — whether the tooltip is active.               |
-| `label`          | `number \| string`                       | —       | Provided by Recharts — the X-axis label for the hovered data point. |
-| `payload`        | `RechartsPayloadEntry[]`                 | —       | Provided by Recharts — array of series data for the hovered point.  |
-| `hideHeader`     | `boolean`                                | `false` | Hide the header row.                                                |
-| `indicator`      | `"dot" \| "line"`                        | `"dot"` | Shape of the color indicator.                                       |
-| `labelFormatter` | `(label: number \| string) => ReactNode` | —       | Custom formatter for the header label.                              |
-| `valueFormatter` | `(value: number \| string) => ReactNode` | —       | Custom formatter for series values.                                 |
+| Prop             | Type                                     | Default | Description                                                        |
+| ---------------- | ---------------------------------------- | ------- | ------------------------------------------------------------------ |
+| `active`         | `boolean`                                | -       | Provided by Recharts - whether the tooltip is active.              |
+| `label`          | `number \| string`                       | -       | Provided by Recharts: the X-axis label for the hovered data point. |
+| `payload`        | `RechartsPayloadEntry[]`                 | -       | Provided by Recharts: array of series data for the hovered point.  |
+| `hideHeader`     | `boolean`                                | `false` | Hide the header row.                                               |
+| `indicator`      | `"dot" \| "line"`                        | `"dot"` | Shape of the color indicator.                                      |
+| `labelFormatter` | `(label: number \| string) => ReactNode` | -       | Custom formatter for the header label.                             |
+| `valueFormatter` | `(value: number \| string) => ReactNode` | -       | Custom formatter for series values.                                |
 
 ### ChartTooltip.Header
 
@@ -333,7 +329,7 @@ Optional title row rendered above the series items.
 
 | Prop       | Type        | Default | Description                                       |
 | ---------- | ----------- | ------- | ------------------------------------------------- |
-| `children` | `ReactNode` | —       | Header content (typically the X-axis label text). |
+| `children` | `ReactNode` | -       | Header content (typically the X-axis label text). |
 
 Also supports all native `div` HTML attributes.
 
@@ -341,9 +337,9 @@ Also supports all native `div` HTML attributes.
 
 A single series entry row containing an indicator, label, and value.
 
-| Prop       | Type        | Default | Description                                                               |
-| ---------- | ----------- | ------- | ------------------------------------------------------------------------- |
-| `children` | `ReactNode` | —       | Row content — typically `Indicator`, `Label`, and `Value` sub-components. |
+| Prop       | Type        | Default | Description                                                              |
+| ---------- | ----------- | ------- | ------------------------------------------------------------------------ |
+| `children` | `ReactNode` | -       | Row content: typically `Indicator`, `Label`, and `Value` sub-components. |
 
 Also supports all native `div` HTML attributes.
 
@@ -353,7 +349,7 @@ Color marker rendered next to the series name. Shape is controlled by the root `
 
 | Prop    | Type     | Default | Description                                   |
 | ------- | -------- | ------- | --------------------------------------------- |
-| `color` | `string` | —       | CSS color value for the indicator background. |
+| `color` | `string` | -       | CSS color value for the indicator background. |
 
 Also supports all native `span` HTML attributes.
 
@@ -363,7 +359,7 @@ Series name text displayed between the indicator and value.
 
 | Prop       | Type        | Default | Description                                             |
 | ---------- | ----------- | ------- | ------------------------------------------------------- |
-| `children` | `ReactNode` | —       | Label content (typically the series name or `dataKey`). |
+| `children` | `ReactNode` | -       | Label content (typically the series name or `dataKey`). |
 
 Also supports all native `span` HTML attributes.
 
@@ -373,6 +369,6 @@ Series data value displayed at the end of each item row.
 
 | Prop       | Type        | Default | Description                                            |
 | ---------- | ----------- | ------- | ------------------------------------------------------ |
-| `children` | `ReactNode` | —       | Value content (typically the formatted numeric value). |
+| `children` | `ReactNode` | -       | Value content (typically the formatted numeric value). |
 
 Also supports all native `span` HTML attributes.

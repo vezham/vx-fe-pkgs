@@ -1,16 +1,15 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { PressableFeedback } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
+import {Button} from "@vezham/react-v3";
+
+import {PressableFeedback} from "@vezham/react-pro-v3";
 
 export function Comparison() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <span className="text-muted mb-2 block text-xs font-medium">
-          Ripple
-        </span>
+        <span className="text-muted mb-2 block text-xs font-medium">Ripple</span>
         <div className="flex flex-wrap gap-3">
           <Button>
             <PressableFeedback.Ripple />
@@ -28,9 +27,7 @@ export function Comparison() {
       </div>
 
       <div>
-        <span className="text-muted mb-2 block text-xs font-medium">
-          Highlight
-        </span>
+        <span className="text-muted mb-2 block text-xs font-medium">Highlight</span>
         <div className="flex flex-wrap gap-3">
           <Button>
             <PressableFeedback.Highlight />
@@ -48,9 +45,7 @@ export function Comparison() {
       </div>
 
       <div>
-        <span className="text-muted mb-2 block text-xs font-medium">
-          Hold Confirm
-        </span>
+        <span className="text-muted mb-2 block text-xs font-medium">Hold Confirm</span>
         <div className="flex flex-wrap gap-3">
           <Button>
             <PressableFeedback.HoldConfirm className="bg-accent text-accent-foreground">
@@ -74,9 +69,7 @@ export function Comparison() {
       </div>
 
       <div>
-        <span className="text-muted mb-2 block text-xs font-medium">
-          Progress Feedback
-        </span>
+        <span className="text-muted mb-2 block text-xs font-medium">Progress Feedback</span>
         <div className="flex flex-wrap gap-3">
           <Button>
             <PressableFeedback.ProgressFeedback className="bg-accent text-accent-foreground">
@@ -99,5 +92,5 @@ export function Comparison() {
         </div>
       </div>
     </div>
-  )
+  );
 }

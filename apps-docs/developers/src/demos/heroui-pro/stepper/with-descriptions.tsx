@@ -1,24 +1,24 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import {useState} from "react";
 
-import { Stepper } from '@vezham/react-pro-v3'
+import {Stepper} from "@vezham/react-pro-v3";
 
 const steps = [
-  { description: 'Create your account', title: 'Account' },
-  { description: 'Set up your profile', title: 'Profile' },
-  { description: 'Configure preferences', title: 'Settings' },
-  { description: 'Review and confirm', title: 'Review' }
-]
+  {description: "Create your account", title: "Account"},
+  {description: "Set up your profile", title: "Profile"},
+  {description: "Configure preferences", title: "Settings"},
+  {description: "Review and confirm", title: "Review"},
+];
 
 export function WithDescriptions() {
-  const [step, setStep] = useState(1)
+  const [step, setStep] = useState(1);
 
   return (
     <div className="w-[600px]">
       <Stepper currentStep={step} onStepChange={setStep}>
-        {steps.map(s => (
+        {steps.map((s) => (
           <Stepper.Step key={s.title}>
             <Stepper.Indicator />
             <Stepper.Content>
@@ -30,5 +30,5 @@ export function WithDescriptions() {
         ))}
       </Stepper>
     </div>
-  )
+  );
 }

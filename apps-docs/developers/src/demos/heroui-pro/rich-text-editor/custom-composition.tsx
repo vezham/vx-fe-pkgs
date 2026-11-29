@@ -1,11 +1,12 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
-import { Bold, Italic, Link as LinkIcon, ListUl } from '@gravity-ui/icons'
-import type {} from '@tiptap/starter-kit'
+"use client";
+import type {} from "@tiptap/starter-kit";
 
-import { RichTextEditor } from '@vezham/react-pro-v3/rich-text-editor'
+import {Bold, Italic, Link as LinkIcon, ListUl} from "@gravity-ui/icons";
 
-import { compositionGuide } from './documents'
+import {RichTextEditor} from "@vezham/react-pro-v3/rich-text-editor";
+
+import {compositionGuide} from "./documents";
 
 export function CustomComposition() {
   return (
@@ -15,7 +16,8 @@ export function CustomComposition() {
         <RichTextEditor.Footer>
           <RichTextEditor.Toolbar
             aria-label="Compact editor toolbar"
-            className="min-h-0 border-0 p-0">
+            className="min-h-0 border-0 p-0"
+          >
             <RichTextEditor.ToolbarGroup>
               <RichTextEditor.ToggleButton command="bold" tooltip="Bold">
                 <Bold className="size-4" />
@@ -23,9 +25,7 @@ export function CustomComposition() {
               <RichTextEditor.ToggleButton command="italic" tooltip="Italic">
                 <Italic className="size-4" />
               </RichTextEditor.ToggleButton>
-              <RichTextEditor.ToggleButton
-                command="bulletList"
-                tooltip="Bulleted list">
+              <RichTextEditor.ToggleButton command="bulletList" tooltip="Bulleted list">
                 <ListUl className="size-4" />
               </RichTextEditor.ToggleButton>
               <RichTextEditor.LinkPopover>
@@ -46,5 +46,5 @@ export function CustomComposition() {
         </RichTextEditor.Footer>
       </RichTextEditor.Shell>
     </RichTextEditor>
-  )
+  );
 }

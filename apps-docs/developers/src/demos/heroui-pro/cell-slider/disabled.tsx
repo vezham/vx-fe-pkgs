@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { CellSlider } from '@vezham/react-pro-v3'
+import {CellSlider} from "@vezham/react-pro-v3";
 
 export function Disabled() {
   return (
@@ -10,10 +10,11 @@ export function Disabled() {
         isDisabled
         aria-label="Spacing"
         defaultValue={0.5}
-        formatOptions={{ maximumFractionDigits: 2, minimumFractionDigits: 2 }}
+        formatOptions={{maximumFractionDigits: 2, minimumFractionDigits: 2}}
         maxValue={1}
         minValue={0}
-        step={0.01}>
+        step={0.01}
+      >
         <CellSlider.Track>
           <CellSlider.Fill />
           <CellSlider.Thumb />
@@ -25,10 +26,11 @@ export function Disabled() {
         isDisabled
         aria-label="Font Size"
         defaultValue={0.3}
-        formatOptions={{ maximumFractionDigits: 2, minimumFractionDigits: 2 }}
+        formatOptions={{maximumFractionDigits: 2, minimumFractionDigits: 2}}
         maxValue={1}
         minValue={0}
-        step={0.01}>
+        step={0.01}
+      >
         <CellSlider.Track>
           <CellSlider.Fill />
           <CellSlider.Thumb />
@@ -37,5 +39,5 @@ export function Disabled() {
         </CellSlider.Track>
       </CellSlider>
     </div>
-  )
+  );
 }

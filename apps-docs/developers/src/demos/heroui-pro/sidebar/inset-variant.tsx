@@ -1,49 +1,43 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import {
-  Book,
-  Code,
-  Gear,
-  Globe,
-  House,
-  ListCheck,
-  SquareDashed
-} from '@gravity-ui/icons'
-import type { ReactNode } from 'react'
+import type {ReactNode} from "react";
 
-import { Sidebar } from '@vezham/react-pro-v3'
-import { Breadcrumbs } from '@vezham/react-v3'
+import {Book, Code, Gear, Globe, House, ListCheck, SquareDashed} from "@gravity-ui/icons";
+import {Breadcrumbs} from "@vezham/react-v3";
+
+import {Sidebar} from "@vezham/react-pro-v3";
 
 const SidebarStoryHeader = ({
-  items
+  items,
 }: {
   items: Array<{
-    icon?: ReactNode
-    label: string
-  }>
+    icon?: ReactNode;
+    label: string;
+  }>;
 }) => (
   <div className="flex items-center gap-3 p-4">
     <Sidebar.Trigger />
     <Breadcrumbs className="min-w-0">
       {items.map((item, index) => {
-        const isLast = index === items.length - 1
+        const isLast = index === items.length - 1;
 
         return (
           <Breadcrumbs.Item
             key={`${item.label}-${index}`}
-            className={`min-w-0 ${isLast ? 'font-semibold' : 'text-muted'}`}
-            href={isLast ? undefined : '#'}>
+            className={`min-w-0 ${isLast ? "font-semibold" : "text-muted"}`}
+            href={isLast ? undefined : "#"}
+          >
             <span className="flex min-w-0 items-center gap-2 overflow-hidden">
               {item.icon}
               <span className="truncate">{item.label}</span>
             </span>
           </Breadcrumbs.Item>
-        )
+        );
       })}
     </Breadcrumbs>
   </div>
-)
+);
 
 export function InsetVariant() {
   return (
@@ -58,9 +52,7 @@ export function InsetVariant() {
               <span className="text-foreground text-sm leading-tight font-semibold">
                 HeroUI Inc.
               </span>
-              <span className="text-muted text-xs leading-tight">
-                Enterprise
-              </span>
+              <span className="text-muted text-xs leading-tight">Enterprise</span>
             </div>
           </div>
         </Sidebar.Header>
@@ -98,17 +90,13 @@ export function InsetVariant() {
           <Sidebar.Group>
             <Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
             <Sidebar.Menu aria-label="Projects">
-              <Sidebar.MenuItem
-                id="design-engineering"
-                textValue="Design Engineering">
+              <Sidebar.MenuItem id="design-engineering" textValue="Design Engineering">
                 <Sidebar.MenuIcon>
                   <ListCheck className="size-4" />
                 </Sidebar.MenuIcon>
                 <Sidebar.MenuLabel>Design Engineering</Sidebar.MenuLabel>
               </Sidebar.MenuItem>
-              <Sidebar.MenuItem
-                id="sales-marketing"
-                textValue="Sales & Marketing">
+              <Sidebar.MenuItem id="sales-marketing" textValue="Sales & Marketing">
                 <Sidebar.MenuIcon>
                   <Globe className="size-4" />
                 </Sidebar.MenuIcon>
@@ -134,9 +122,7 @@ export function InsetVariant() {
               <span className="text-foreground text-sm leading-tight font-semibold">
                 HeroUI Labs
               </span>
-              <span className="text-muted text-xs leading-tight">
-                Enterprise
-              </span>
+              <span className="text-muted text-xs leading-tight">Enterprise</span>
             </div>
           </div>
         </Sidebar.Header>
@@ -144,9 +130,7 @@ export function InsetVariant() {
           <Sidebar.Group>
             <Sidebar.GroupLabel>Platform</Sidebar.GroupLabel>
             <Sidebar.Menu aria-label="Platform">
-              <Sidebar.MenuItem
-                id="playground-mobile-inset"
-                textValue="Playground">
+              <Sidebar.MenuItem id="playground-mobile-inset" textValue="Playground">
                 <Sidebar.MenuIcon>
                   <Code className="size-4" />
                 </Sidebar.MenuIcon>
@@ -158,9 +142,7 @@ export function InsetVariant() {
                 </Sidebar.MenuIcon>
                 <Sidebar.MenuLabel>Models</Sidebar.MenuLabel>
               </Sidebar.MenuItem>
-              <Sidebar.MenuItem
-                id="documentation-mobile-inset"
-                textValue="Documentation">
+              <Sidebar.MenuItem id="documentation-mobile-inset" textValue="Documentation">
                 <Sidebar.MenuIcon>
                   <Book className="size-4" />
                 </Sidebar.MenuIcon>
@@ -178,17 +160,13 @@ export function InsetVariant() {
           <Sidebar.Group>
             <Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
             <Sidebar.Menu aria-label="Projects">
-              <Sidebar.MenuItem
-                id="design-engineering-mobile-inset"
-                textValue="Design Engineering">
+              <Sidebar.MenuItem id="design-engineering-mobile-inset" textValue="Design Engineering">
                 <Sidebar.MenuIcon>
                   <ListCheck className="size-4" />
                 </Sidebar.MenuIcon>
                 <Sidebar.MenuLabel>Design Engineering</Sidebar.MenuLabel>
               </Sidebar.MenuItem>
-              <Sidebar.MenuItem
-                id="sales-marketing-mobile-inset"
-                textValue="Sales & Marketing">
+              <Sidebar.MenuItem id="sales-marketing-mobile-inset" textValue="Sales & Marketing">
                 <Sidebar.MenuIcon>
                   <Globe className="size-4" />
                 </Sidebar.MenuIcon>
@@ -207,11 +185,8 @@ export function InsetVariant() {
       <Sidebar.Main>
         <SidebarStoryHeader
           items={[
-            {
-              icon: <SquareDashed className="size-4" />,
-              label: 'Build Your Application'
-            },
-            { label: 'Data Fetching' }
+            {icon: <SquareDashed className="size-4" />, label: "Build Your Application"},
+            {label: "Data Fetching"},
           ]}
         />
         <div className="grid gap-4 p-4 pt-0">
@@ -224,5 +199,5 @@ export function InsetVariant() {
         </div>
       </Sidebar.Main>
     </Sidebar.Provider>
-  )
+  );
 }

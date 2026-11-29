@@ -1,0 +1,987 @@
+---
+title: "Model Selector"
+description: "A model picker for AI composers, with provider groups, search, model details, and per-model effort levels."
+sourceUrl: https://heroui.pro/docs/react/components/model-selector
+status: new
+---
+
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
+## Usage
+
+<ComponentPreview name="pro-model-selector-default">
+
+````tsx
+"use client";
+
+import {Microphone, Plus} from "@gravity-ui/icons";
+import {useState} from "react";
+
+import {ModelSelector, PromptInput} from "@vezham/react-pro-v3";
+
+import models from "./models";
+
+const providers = [...new Set(models.map((model) => model.provider))];
+
+export function Default() {
+  const [value, setValue] = useState("");
+
+  return (
+    <div className="w-full max-w-[640px]">
+      <PromptInput value={value} onSubmit={() => setValue("")} onValueChange={setValue}>
+        <PromptInput.Shell>
+          <PromptInput.Content>
+            <PromptInput.TextArea placeholder="Ask anything" />
+          </PromptInput.Content>
+          <PromptInput.Toolbar>
+            <PromptInput.ToolbarStart>
+              <PromptInput.Action aria-label="Add files" tooltip="Add files">
+                <Plus className="size-4" />
+              </PromptInput.Action>
+            </PromptInput.ToolbarStart>
+            <PromptInput.ToolbarEnd>
+              <ModelSelector defaultEffort="ultra" defaultValue="claude-opus-5-5" models={models}>
+                <ModelSelector.Trigger />
+                <ModelSelector.Popover>
+                  <ModelSelector.List>
+                    {providers.map((provider) => (
+                      <ModelSelector.Group key={provider} title={provider}>
+                        {models
+                          .filter((model) => model.provider === provider)
+                          .map((model) => (
+                            <ModelSelector.Item key={model.id} model={model} />
+                          ))}
+                      </ModelSelector.Group>
+                    ))}
+                  </ModelSelector.List>
+                  <ModelSelector.Effort />
+                  <ModelSelector.Detail />
+                </ModelSelector.Popover>
+              </ModelSelector>
+              <PromptInput.Action aria-label="Dictate" tooltip="Dictate">
+                <Microphone className="size-4" />
+              </PromptInput.Action>
+              <PromptInput.Send />
+            </PromptInput.ToolbarEnd>
+          </PromptInput.Toolbar>
+        </PromptInput.Shell>
+      </PromptInput>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+packages/react/src/components/model-selector/demos/models.tsx
+
+```tsx
+import type {ModelSelectorEffortLevel, ModelSelectorModel} from "@vezham/react-pro-v3";
+
+// Demo data for the examples. Logos are elements, not components, so this file stays data only.
+const anthropicLogo = (
+  <svg fill="#d97757" viewBox="0 0 256 257">
+    <path d="m50.228 170.321 50.357-28.257.843-2.463-.843-1.361h-2.462l-8.426-.518-28.775-.778-24.952-1.037-24.175-1.296-6.092-1.297L0 125.796l.583-3.759 5.12-3.434 7.324.648 16.202 1.101 24.304 1.685 17.629 1.037 26.118 2.722h4.148l.583-1.685-1.426-1.037-1.101-1.037-25.147-17.045-27.22-18.017-14.258-10.37-7.713-5.25-3.888-4.925-1.685-10.758 7-7.713 9.397.649 2.398.648 9.527 7.323 20.35 15.75L94.817 91.9l3.889 3.24 1.555-1.102.195-.777-1.75-2.917-14.453-26.118-15.425-26.572-6.87-11.018-1.814-6.61c-.648-2.723-1.102-4.991-1.102-7.778l7.972-10.823L71.42 0l10.63 1.426 4.472 3.888 6.61 15.101 10.694 23.786 16.591 32.34 4.861 9.592 2.592 8.879.973 2.722h1.685v-1.556l1.36-18.211 2.528-22.36 2.463-28.776.843-8.1 4.018-9.722 7.971-5.25 6.222 2.981 5.12 7.324-.713 4.73-3.046 19.768-5.962 30.98-3.889 20.739h2.268l2.593-2.593 10.499-13.934 17.628-22.036 7.778-8.749 9.073-9.657 5.833-4.601h11.018l8.1 12.055-3.628 12.443-11.342 14.388-9.398 12.184-13.48 18.147-8.426 14.518.778 1.166 2.01-.194 30.46-6.481 16.462-2.982 19.637-3.37 8.88 4.148.971 4.213-3.5 8.62-20.998 5.184-24.628 4.926-36.682 8.685-.454.324.519.648 16.526 1.555 7.065.389h17.304l32.21 2.398 8.426 5.574 5.055 6.805-.843 5.184-12.962 6.611-17.498-4.148-40.83-9.721-14-3.5h-1.944v1.167l11.666 11.406 21.387 19.314 26.767 24.887 1.36 6.157-3.434 4.86-3.63-.518-23.526-17.693-9.073-7.972-20.545-17.304h-1.36v1.814l4.73 6.935 25.017 37.59 1.296 11.536-1.814 3.76-6.481 2.268-7.13-1.297-14.647-20.544-15.1-23.138-12.185-20.739-1.49.843-7.194 77.448-3.37 3.953-7.778 2.981-6.48-4.925-3.436-7.972 3.435-15.749 4.148-20.544 3.37-16.333 3.046-20.285 1.815-6.74-.13-.454-1.49.194-15.295 20.999-23.267 31.433-18.406 19.702-4.407 1.75-7.648-3.954.713-7.064 4.277-6.286 25.47-32.405 15.36-20.092 9.917-11.6-.065-1.686h-.583L44.07 198.125l-12.055 1.555-5.185-4.86.648-7.972 2.463-2.593 20.35-13.999z" />
+  </svg>
+);
+
+const openAILogo = (
+  <svg fill="currentColor" viewBox="0 0 24 24">
+    <path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.911 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.182a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.096 5.98 5.98 0 0 0 .511 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073m-9.022 12.608a4.476 4.476 0 0 1-2.877-1.041l.142-.08 4.778-2.758a.795.795 0 0 0 .393-.682v-6.737l2.02 1.169a.07.07 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494M3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.758a.77.77 0 0 0 .781 0l5.843-3.368v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.141-1.646M2.341 7.896a4.485 4.485 0 0 1 2.365-1.973V11.6a.766.766 0 0 0 .388.677l5.814 3.354-2.02 1.169a.08.08 0 0 1-.071 0l-4.83-2.787A4.504 4.504 0 0 1 2.34 7.872zm16.596 3.856-5.833-3.388L15.119 7.2a.08.08 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.104v-5.677a.79.79 0 0 0-.407-.667m2.011-3.023-.142-.085-4.773-2.782a.776.776 0 0 0-.786 0L9.409 9.23V6.897a.07.07 0 0 1 .028-.061l4.83-2.787a4.499 4.499 0 0 1 6.68 4.66zM8.307 12.863l-2.02-1.164a.08.08 0 0 1-.038-.056V6.074a4.499 4.499 0 0 1 7.376-3.453l-.142.08-4.778 2.758a.795.795 0 0 0-.393.682zm1.098-2.365 2.602-1.5 2.607 1.5v2.999l-2.598 1.5-2.607-1.5Z" />
+  </svg>
+);
+
+const efforts: ModelSelectorEffortLevel[] = [
+  {id: "low", label: "Low"},
+  {id: "medium", label: "Medium"},
+  {id: "high", label: "High"},
+  {description: "Max uses your usage limit faster.", id: "max", label: "Max", tone: "max"},
+  {description: "Ultra uses your limit fastest.", id: "ultra", label: "Ultra", tone: "ultra"},
+];
+
+const models: ModelSelectorModel[] = [
+  {
+    badge: "New",
+    contextWindow: 1_000_000,
+    defaultEffort: "medium",
+    description: "For demanding reasoning and long-horizon agentic work.",
+    efforts,
+    icon: anthropicLogo,
+    id: "claude-fable-5-2",
+    intelligence: 5,
+    name: "Claude Fable 5.2",
+    provider: "Anthropic",
+    shortName: "Fable 5.2",
+    speed: 2,
+  },
+  {
+    contextWindow: 1_000_000,
+    defaultEffort: "medium",
+    description: "Frontier intelligence for complex coding and agents.",
+    efforts,
+    icon: anthropicLogo,
+    id: "claude-opus-5-5",
+    intelligence: 5,
+    name: "Claude Opus 5.5",
+    provider: "Anthropic",
+    shortName: "Opus 5.5",
+    speed: 3,
+  },
+  {
+    contextWindow: 1_000_000,
+    defaultEffort: "medium",
+    description: "Balanced speed and intelligence for everyday work.",
+    efforts: efforts.slice(0, 4),
+    icon: anthropicLogo,
+    id: "claude-sonnet-5-5",
+    intelligence: 4,
+    name: "Claude Sonnet 5.5",
+    provider: "Anthropic",
+    shortName: "Sonnet 5.5",
+    speed: 4,
+  },
+  {
+    contextWindow: 500_000,
+    defaultEffort: "low",
+    description: "The fastest model for quick answers.",
+    efforts: efforts.slice(0, 3),
+    icon: anthropicLogo,
+    id: "claude-haiku-5-5",
+    intelligence: 3,
+    name: "Claude Haiku 5.5",
+    provider: "Anthropic",
+    shortName: "Haiku 5.5",
+    speed: 5,
+  },
+  {
+    contextWindow: 1_050_000,
+    description: "Near-Astra performance for complex work at a lower cost.",
+    icon: openAILogo,
+    id: "gpt-6-1-sol",
+    intelligence: 4,
+    name: "GPT-6.1 Sol",
+    provider: "OpenAI",
+    speed: 3,
+  },
+];
+
+export default models;
+```
+
+## Anatomy
+
+```tsx
+import {ModelSelector} from "@vezham/react-pro-v3";
+
+<ModelSelector models={models}>
+  <ModelSelector.Trigger />
+  <ModelSelector.Popover>
+    <ModelSelector.Search /> {/* Optional */}
+    <ModelSelector.List>
+      <ModelSelector.Group title="Anthropic">
+        <ModelSelector.Item model={opus} />
+      </ModelSelector.Group>
+    </ModelSelector.List>
+    <ModelSelector.Effort /> {/* Optional */}
+    <ModelSelector.Detail /> {/* Optional */}
+  </ModelSelector.Popover>
+</ModelSelector>;
+```
+
+## Effort Levels
+
+Give each model its own `efforts`, and set `tone` to `"max"` or `"ultra"` on levels that use more of the usage limit.
+
+<ComponentPreview name="pro-model-selector-effort-levels">
+
+````tsx
+"use client";
+
+import {ModelSelector} from "@vezham/react-pro-v3";
+
+import models from "./models";
+
+const providers = [...new Set(models.map((model) => model.provider))];
+
+export function EffortLevels() {
+  return (
+    <ModelSelector defaultEffort="max" defaultValue="claude-sonnet-5-5" models={models}>
+      <ModelSelector.Trigger />
+      <ModelSelector.Popover>
+        <ModelSelector.List>
+          {providers.map((provider) => (
+            <ModelSelector.Group key={provider} title={provider}>
+              {models
+                .filter((model) => model.provider === provider)
+                .map((model) => (
+                  <ModelSelector.Item key={model.id} model={model} />
+                ))}
+            </ModelSelector.Group>
+          ))}
+        </ModelSelector.List>
+        <ModelSelector.Effort />
+        <ModelSelector.Detail />
+      </ModelSelector.Popover>
+    </ModelSelector>
+  );
+}
+````
+
+</ComponentPreview>
+
+packages/react/src/components/model-selector/demos/models.tsx
+
+```tsx
+import type {ModelSelectorEffortLevel, ModelSelectorModel} from "@vezham/react-pro-v3";
+
+// Demo data for the examples. Logos are elements, not components, so this file stays data only.
+const anthropicLogo = (
+  <svg fill="#d97757" viewBox="0 0 256 257">
+    <path d="m50.228 170.321 50.357-28.257.843-2.463-.843-1.361h-2.462l-8.426-.518-28.775-.778-24.952-1.037-24.175-1.296-6.092-1.297L0 125.796l.583-3.759 5.12-3.434 7.324.648 16.202 1.101 24.304 1.685 17.629 1.037 26.118 2.722h4.148l.583-1.685-1.426-1.037-1.101-1.037-25.147-17.045-27.22-18.017-14.258-10.37-7.713-5.25-3.888-4.925-1.685-10.758 7-7.713 9.397.649 2.398.648 9.527 7.323 20.35 15.75L94.817 91.9l3.889 3.24 1.555-1.102.195-.777-1.75-2.917-14.453-26.118-15.425-26.572-6.87-11.018-1.814-6.61c-.648-2.723-1.102-4.991-1.102-7.778l7.972-10.823L71.42 0l10.63 1.426 4.472 3.888 6.61 15.101 10.694 23.786 16.591 32.34 4.861 9.592 2.592 8.879.973 2.722h1.685v-1.556l1.36-18.211 2.528-22.36 2.463-28.776.843-8.1 4.018-9.722 7.971-5.25 6.222 2.981 5.12 7.324-.713 4.73-3.046 19.768-5.962 30.98-3.889 20.739h2.268l2.593-2.593 10.499-13.934 17.628-22.036 7.778-8.749 9.073-9.657 5.833-4.601h11.018l8.1 12.055-3.628 12.443-11.342 14.388-9.398 12.184-13.48 18.147-8.426 14.518.778 1.166 2.01-.194 30.46-6.481 16.462-2.982 19.637-3.37 8.88 4.148.971 4.213-3.5 8.62-20.998 5.184-24.628 4.926-36.682 8.685-.454.324.519.648 16.526 1.555 7.065.389h17.304l32.21 2.398 8.426 5.574 5.055 6.805-.843 5.184-12.962 6.611-17.498-4.148-40.83-9.721-14-3.5h-1.944v1.167l11.666 11.406 21.387 19.314 26.767 24.887 1.36 6.157-3.434 4.86-3.63-.518-23.526-17.693-9.073-7.972-20.545-17.304h-1.36v1.814l4.73 6.935 25.017 37.59 1.296 11.536-1.814 3.76-6.481 2.268-7.13-1.297-14.647-20.544-15.1-23.138-12.185-20.739-1.49.843-7.194 77.448-3.37 3.953-7.778 2.981-6.48-4.925-3.436-7.972 3.435-15.749 4.148-20.544 3.37-16.333 3.046-20.285 1.815-6.74-.13-.454-1.49.194-15.295 20.999-23.267 31.433-18.406 19.702-4.407 1.75-7.648-3.954.713-7.064 4.277-6.286 25.47-32.405 15.36-20.092 9.917-11.6-.065-1.686h-.583L44.07 198.125l-12.055 1.555-5.185-4.86.648-7.972 2.463-2.593 20.35-13.999z" />
+  </svg>
+);
+
+const openAILogo = (
+  <svg fill="currentColor" viewBox="0 0 24 24">
+    <path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.911 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.182a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.096 5.98 5.98 0 0 0 .511 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073m-9.022 12.608a4.476 4.476 0 0 1-2.877-1.041l.142-.08 4.778-2.758a.795.795 0 0 0 .393-.682v-6.737l2.02 1.169a.07.07 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494M3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.758a.77.77 0 0 0 .781 0l5.843-3.368v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.141-1.646M2.341 7.896a4.485 4.485 0 0 1 2.365-1.973V11.6a.766.766 0 0 0 .388.677l5.814 3.354-2.02 1.169a.08.08 0 0 1-.071 0l-4.83-2.787A4.504 4.504 0 0 1 2.34 7.872zm16.596 3.856-5.833-3.388L15.119 7.2a.08.08 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.104v-5.677a.79.79 0 0 0-.407-.667m2.011-3.023-.142-.085-4.773-2.782a.776.776 0 0 0-.786 0L9.409 9.23V6.897a.07.07 0 0 1 .028-.061l4.83-2.787a4.499 4.499 0 0 1 6.68 4.66zM8.307 12.863l-2.02-1.164a.08.08 0 0 1-.038-.056V6.074a4.499 4.499 0 0 1 7.376-3.453l-.142.08-4.778 2.758a.795.795 0 0 0-.393.682zm1.098-2.365 2.602-1.5 2.607 1.5v2.999l-2.598 1.5-2.607-1.5Z" />
+  </svg>
+);
+
+const efforts: ModelSelectorEffortLevel[] = [
+  {id: "low", label: "Low"},
+  {id: "medium", label: "Medium"},
+  {id: "high", label: "High"},
+  {description: "Max uses your usage limit faster.", id: "max", label: "Max", tone: "max"},
+  {description: "Ultra uses your limit fastest.", id: "ultra", label: "Ultra", tone: "ultra"},
+];
+
+const models: ModelSelectorModel[] = [
+  {
+    badge: "New",
+    contextWindow: 1_000_000,
+    defaultEffort: "medium",
+    description: "For demanding reasoning and long-horizon agentic work.",
+    efforts,
+    icon: anthropicLogo,
+    id: "claude-fable-5-2",
+    intelligence: 5,
+    name: "Claude Fable 5.2",
+    provider: "Anthropic",
+    shortName: "Fable 5.2",
+    speed: 2,
+  },
+  {
+    contextWindow: 1_000_000,
+    defaultEffort: "medium",
+    description: "Frontier intelligence for complex coding and agents.",
+    efforts,
+    icon: anthropicLogo,
+    id: "claude-opus-5-5",
+    intelligence: 5,
+    name: "Claude Opus 5.5",
+    provider: "Anthropic",
+    shortName: "Opus 5.5",
+    speed: 3,
+  },
+  {
+    contextWindow: 1_000_000,
+    defaultEffort: "medium",
+    description: "Balanced speed and intelligence for everyday work.",
+    efforts: efforts.slice(0, 4),
+    icon: anthropicLogo,
+    id: "claude-sonnet-5-5",
+    intelligence: 4,
+    name: "Claude Sonnet 5.5",
+    provider: "Anthropic",
+    shortName: "Sonnet 5.5",
+    speed: 4,
+  },
+  {
+    contextWindow: 500_000,
+    defaultEffort: "low",
+    description: "The fastest model for quick answers.",
+    efforts: efforts.slice(0, 3),
+    icon: anthropicLogo,
+    id: "claude-haiku-5-5",
+    intelligence: 3,
+    name: "Claude Haiku 5.5",
+    provider: "Anthropic",
+    shortName: "Haiku 5.5",
+    speed: 5,
+  },
+  {
+    contextWindow: 1_050_000,
+    description: "Near-Astra performance for complex work at a lower cost.",
+    icon: openAILogo,
+    id: "gpt-6-1-sol",
+    intelligence: 4,
+    name: "GPT-6.1 Sol",
+    provider: "OpenAI",
+    speed: 3,
+  },
+];
+
+export default models;
+```
+
+Switching to a model without the current level uses its `defaultEffort`, and switching back restores the user's level, including when you change a controlled `value`. A model with fewer than two `efforts` hides the slider.
+
+## Composition
+
+Add `ModelSelector.Search` to filter by model and provider name; without it, the list has no search. `ModelSelector.Item` children show after the model name, such as a price. Other popover children, such as a pricing note, sit between the list and the effort slider.
+
+`ModelSelector.Effort` children replace the "Faster" and "Smarter" row, and `{null}` removes it. `ModelSelector.Detail` takes a function that returns the card content, with the built-in body as `defaultChildren`.
+
+```tsx
+<ModelSelector.Effort>{null}</ModelSelector.Effort>
+<ModelSelector.Detail>
+  {({defaultChildren, model}) => (
+    <>
+      {defaultChildren}
+      <p>{prices[model.id]}</p>
+    </>
+  )}
+</ModelSelector.Detail>
+```
+
+<ComponentPreview name="pro-model-selector-composition">
+
+````tsx
+"use client";
+
+import {useId} from "react";
+
+import {ModelSelector} from "@vezham/react-pro-v3";
+
+import moreModels from "./more-models";
+
+// Example prices per 1M input and output tokens, not real rates.
+const prices: Record<string, string> = {
+  "claude-fable-5-2": "$12 / $60",
+  "claude-haiku-5-5": "$0.50 / $2.50",
+  "claude-opus-5-5": "$6 / $30",
+  "claude-sonnet-5-5": "$2 / $10",
+  "gemini-4-argon": "$4 / $20",
+  "gemini-4-flash": "$0.30 / $1.20",
+  "gpt-6-1-sol": "$3 / $18",
+  "grok-4-7": "$3 / $15",
+  "kimi-k3-1-pro": "$1 / $4",
+};
+
+export function Composition() {
+  const unitId = useId();
+  const providers = [...new Set(moreModels.map((model) => model.provider))];
+
+  return (
+    <ModelSelector defaultValue="claude-opus-5-5" models={moreModels}>
+      <ModelSelector.Trigger />
+      <ModelSelector.Popover className="[--model-selector-popover-width:288px]">
+        <ModelSelector.Search />
+        <ModelSelector.List aria-describedby={unitId}>
+          {providers.map((provider) => (
+            <ModelSelector.Group key={provider} title={provider}>
+              {moreModels
+                .filter((model) => model.provider === provider)
+                .map((model) => (
+                  <ModelSelector.Item key={model.id} model={model}>
+                    {prices[model.id]}
+                  </ModelSelector.Item>
+                ))}
+            </ModelSelector.Group>
+          ))}
+        </ModelSelector.List>
+        <p className="text-muted px-2 pt-1 pb-2 text-xs" id={unitId}>
+          Price per 1M tokens, input / output
+        </p>
+        <ModelSelector.Effort />
+        <ModelSelector.Detail />
+      </ModelSelector.Popover>
+    </ModelSelector>
+  );
+}
+````
+
+</ComponentPreview>
+
+packages/react/src/components/model-selector/demos/more-models.tsx
+
+```tsx
+import type {ModelSelectorModel} from "@vezham/react-pro-v3";
+
+import models from "./models";
+
+// Demo data for the composition example: a longer list, so search is useful.
+const geminiLogo = (
+  <svg fill="#3186ff" viewBox="0 0 24 24">
+    <path d="M12 2c0 5.523 4.477 10 10 10-5.523 0-10 4.477-10 10 0-5.523-4.477-10-10-10 5.523 0 10-4.477 10-10Z" />
+  </svg>
+);
+
+const grokLogo = (
+  <svg fill="currentColor" viewBox="0 0 1024 1024">
+    <path d="M395.479 633.828L735.91 381.105C752.599 368.715 776.454 373.548 784.406 392.792C826.26 494.285 807.561 616.253 724.288 699.996C641.016 783.739 525.151 802.104 419.247 760.277L303.556 814.143C469.49 928.202 670.987 899.995 796.901 773.282C896.776 672.843 927.708 535.937 898.785 412.476L899.047 412.739C857.105 231.37 909.358 158.874 1016.4 10.6326C1018.93 7.11771 1021.47 3.60279 1024 0L883.144 141.651V141.212L395.392 633.916" />
+    <path d="M325.226 695.251C206.128 580.84 226.662 403.776 328.285 301.668C403.431 226.097 526.549 195.254 634.026 240.596L749.454 186.994C728.657 171.88 702.007 155.623 671.424 144.2C533.19 86.9942 367.693 115.465 255.323 228.382C147.234 337.081 113.244 504.215 171.613 646.833C215.216 753.423 143.739 828.818 71.7385 904.916C46.2237 931.893 20.6216 958.87 0 987.429L325.139 695.339" />
+  </svg>
+);
+
+const kimiLogo = (
+  <svg fillRule="evenodd" viewBox="0 0 512 512">
+    <path d="M503 114.333v280c0 60.711-49.29 110-110 110H113c-60.711 0-110-49.289-110-110v-280c0-60.71 49.289-110 110-110h280c60.71 0 110 49.29 110 110z" />
+    <path
+      d="M342.065 189.759c1.886-2.42 3.541-4.63 5.289-6.77.81-1.007.74-1.771-.046-2.824-7.58-9.965-8.298-21.028-3.935-32.254 3.275-8.448 10.52-12.406 19.373-13.25 5.52-.521 10.936.046 15.959 2.73 6.596 3.53 10.438 8.912 11.688 16.341.995 5.926.81 11.712-.868 17.452-2.974 10.161-10.277 15.427-20.287 16.758-8.31 1.11-16.734 1.25-25.113 1.817-.648.046-1.308 0-2.06 0z"
+      fill="#027aff"
+    />
+    <path
+      d="M321.512 144.254h-50.064l-39.637 90.384h-56.036v-89.99H131v232.868h44.787v-98.103h78.973c13.598 0 26.015-7.927 31.744-20.252v118.355h44.787v-98.103c0-23.342-18.239-42.97-41.523-44.671v-.116h-24.593a45.577 45.577 0 0026.884-24.534l29.453-65.838z"
+      fill="#fff"
+    />
+  </svg>
+);
+
+const moreModels: ModelSelectorModel[] = [
+  ...models,
+  {
+    contextWindow: 2_000_000,
+    description: "Long-context reasoning across text, images and video.",
+    icon: geminiLogo,
+    id: "gemini-4-argon",
+    intelligence: 5,
+    name: "Gemini 4 Argon",
+    provider: "Google",
+    speed: 3,
+  },
+  {
+    contextWindow: 1_000_000,
+    description: "Low latency for everyday chat.",
+    icon: geminiLogo,
+    id: "gemini-4-flash",
+    intelligence: 3,
+    name: "Gemini 4 Flash",
+    provider: "Google",
+    speed: 5,
+  },
+  {
+    contextWindow: 256_000,
+    description: "Real-time knowledge with a direct voice.",
+    icon: grokLogo,
+    id: "grok-4-7",
+    intelligence: 4,
+    name: "Grok 4.7",
+    provider: "xAI",
+    speed: 4,
+  },
+  {
+    contextWindow: 256_000,
+    description: "Open weights tuned for agentic coding.",
+    icon: kimiLogo,
+    id: "kimi-k3-1-pro",
+    intelligence: 4,
+    name: "Kimi K3.1 Pro",
+    provider: "Moonshot AI",
+    speed: 3,
+  },
+];
+
+export default moreModels;
+```
+
+packages/react/src/components/model-selector/demos/models.tsx
+
+```tsx
+import type {ModelSelectorEffortLevel, ModelSelectorModel} from "@vezham/react-pro-v3";
+
+// Demo data for the examples. Logos are elements, not components, so this file stays data only.
+const anthropicLogo = (
+  <svg fill="#d97757" viewBox="0 0 256 257">
+    <path d="m50.228 170.321 50.357-28.257.843-2.463-.843-1.361h-2.462l-8.426-.518-28.775-.778-24.952-1.037-24.175-1.296-6.092-1.297L0 125.796l.583-3.759 5.12-3.434 7.324.648 16.202 1.101 24.304 1.685 17.629 1.037 26.118 2.722h4.148l.583-1.685-1.426-1.037-1.101-1.037-25.147-17.045-27.22-18.017-14.258-10.37-7.713-5.25-3.888-4.925-1.685-10.758 7-7.713 9.397.649 2.398.648 9.527 7.323 20.35 15.75L94.817 91.9l3.889 3.24 1.555-1.102.195-.777-1.75-2.917-14.453-26.118-15.425-26.572-6.87-11.018-1.814-6.61c-.648-2.723-1.102-4.991-1.102-7.778l7.972-10.823L71.42 0l10.63 1.426 4.472 3.888 6.61 15.101 10.694 23.786 16.591 32.34 4.861 9.592 2.592 8.879.973 2.722h1.685v-1.556l1.36-18.211 2.528-22.36 2.463-28.776.843-8.1 4.018-9.722 7.971-5.25 6.222 2.981 5.12 7.324-.713 4.73-3.046 19.768-5.962 30.98-3.889 20.739h2.268l2.593-2.593 10.499-13.934 17.628-22.036 7.778-8.749 9.073-9.657 5.833-4.601h11.018l8.1 12.055-3.628 12.443-11.342 14.388-9.398 12.184-13.48 18.147-8.426 14.518.778 1.166 2.01-.194 30.46-6.481 16.462-2.982 19.637-3.37 8.88 4.148.971 4.213-3.5 8.62-20.998 5.184-24.628 4.926-36.682 8.685-.454.324.519.648 16.526 1.555 7.065.389h17.304l32.21 2.398 8.426 5.574 5.055 6.805-.843 5.184-12.962 6.611-17.498-4.148-40.83-9.721-14-3.5h-1.944v1.167l11.666 11.406 21.387 19.314 26.767 24.887 1.36 6.157-3.434 4.86-3.63-.518-23.526-17.693-9.073-7.972-20.545-17.304h-1.36v1.814l4.73 6.935 25.017 37.59 1.296 11.536-1.814 3.76-6.481 2.268-7.13-1.297-14.647-20.544-15.1-23.138-12.185-20.739-1.49.843-7.194 77.448-3.37 3.953-7.778 2.981-6.48-4.925-3.436-7.972 3.435-15.749 4.148-20.544 3.37-16.333 3.046-20.285 1.815-6.74-.13-.454-1.49.194-15.295 20.999-23.267 31.433-18.406 19.702-4.407 1.75-7.648-3.954.713-7.064 4.277-6.286 25.47-32.405 15.36-20.092 9.917-11.6-.065-1.686h-.583L44.07 198.125l-12.055 1.555-5.185-4.86.648-7.972 2.463-2.593 20.35-13.999z" />
+  </svg>
+);
+
+const openAILogo = (
+  <svg fill="currentColor" viewBox="0 0 24 24">
+    <path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.911 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.182a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.096 5.98 5.98 0 0 0 .511 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073m-9.022 12.608a4.476 4.476 0 0 1-2.877-1.041l.142-.08 4.778-2.758a.795.795 0 0 0 .393-.682v-6.737l2.02 1.169a.07.07 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494M3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.758a.77.77 0 0 0 .781 0l5.843-3.368v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.141-1.646M2.341 7.896a4.485 4.485 0 0 1 2.365-1.973V11.6a.766.766 0 0 0 .388.677l5.814 3.354-2.02 1.169a.08.08 0 0 1-.071 0l-4.83-2.787A4.504 4.504 0 0 1 2.34 7.872zm16.596 3.856-5.833-3.388L15.119 7.2a.08.08 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.104v-5.677a.79.79 0 0 0-.407-.667m2.011-3.023-.142-.085-4.773-2.782a.776.776 0 0 0-.786 0L9.409 9.23V6.897a.07.07 0 0 1 .028-.061l4.83-2.787a4.499 4.499 0 0 1 6.68 4.66zM8.307 12.863l-2.02-1.164a.08.08 0 0 1-.038-.056V6.074a4.499 4.499 0 0 1 7.376-3.453l-.142.08-4.778 2.758a.795.795 0 0 0-.393.682zm1.098-2.365 2.602-1.5 2.607 1.5v2.999l-2.598 1.5-2.607-1.5Z" />
+  </svg>
+);
+
+const efforts: ModelSelectorEffortLevel[] = [
+  {id: "low", label: "Low"},
+  {id: "medium", label: "Medium"},
+  {id: "high", label: "High"},
+  {description: "Max uses your usage limit faster.", id: "max", label: "Max", tone: "max"},
+  {description: "Ultra uses your limit fastest.", id: "ultra", label: "Ultra", tone: "ultra"},
+];
+
+const models: ModelSelectorModel[] = [
+  {
+    badge: "New",
+    contextWindow: 1_000_000,
+    defaultEffort: "medium",
+    description: "For demanding reasoning and long-horizon agentic work.",
+    efforts,
+    icon: anthropicLogo,
+    id: "claude-fable-5-2",
+    intelligence: 5,
+    name: "Claude Fable 5.2",
+    provider: "Anthropic",
+    shortName: "Fable 5.2",
+    speed: 2,
+  },
+  {
+    contextWindow: 1_000_000,
+    defaultEffort: "medium",
+    description: "Frontier intelligence for complex coding and agents.",
+    efforts,
+    icon: anthropicLogo,
+    id: "claude-opus-5-5",
+    intelligence: 5,
+    name: "Claude Opus 5.5",
+    provider: "Anthropic",
+    shortName: "Opus 5.5",
+    speed: 3,
+  },
+  {
+    contextWindow: 1_000_000,
+    defaultEffort: "medium",
+    description: "Balanced speed and intelligence for everyday work.",
+    efforts: efforts.slice(0, 4),
+    icon: anthropicLogo,
+    id: "claude-sonnet-5-5",
+    intelligence: 4,
+    name: "Claude Sonnet 5.5",
+    provider: "Anthropic",
+    shortName: "Sonnet 5.5",
+    speed: 4,
+  },
+  {
+    contextWindow: 500_000,
+    defaultEffort: "low",
+    description: "The fastest model for quick answers.",
+    efforts: efforts.slice(0, 3),
+    icon: anthropicLogo,
+    id: "claude-haiku-5-5",
+    intelligence: 3,
+    name: "Claude Haiku 5.5",
+    provider: "Anthropic",
+    shortName: "Haiku 5.5",
+    speed: 5,
+  },
+  {
+    contextWindow: 1_050_000,
+    description: "Near-Astra performance for complex work at a lower cost.",
+    icon: openAILogo,
+    id: "gpt-6-1-sol",
+    intelligence: 4,
+    name: "GPT-6.1 Sol",
+    provider: "OpenAI",
+    speed: 3,
+  },
+];
+
+export default models;
+```
+
+## Controlled
+
+Control the model with `value` and `onChange`, and the level with `effort` and `onEffortChange`.
+
+<ComponentPreview name="pro-model-selector-controlled">
+
+````tsx
+"use client";
+
+import {useState} from "react";
+
+import {ModelSelector} from "@vezham/react-pro-v3";
+
+import models from "./models";
+
+const providers = [...new Set(models.map((model) => model.provider))];
+
+export function Controlled() {
+  const [model, setModel] = useState("claude-opus-5-5");
+  const [effort, setEffort] = useState("high");
+  const selected = models.find((item) => item.id === model);
+  const level = selected?.efforts?.find((item) => item.id === effort);
+
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <ModelSelector
+        effort={effort}
+        models={models}
+        value={model}
+        onChange={setModel}
+        onEffortChange={setEffort}
+      >
+        <ModelSelector.Trigger />
+        <ModelSelector.Popover>
+          <ModelSelector.List>
+            {providers.map((provider) => (
+              <ModelSelector.Group key={provider} title={provider}>
+                {models
+                  .filter((item) => item.provider === provider)
+                  .map((item) => (
+                    <ModelSelector.Item key={item.id} model={item} />
+                  ))}
+              </ModelSelector.Group>
+            ))}
+          </ModelSelector.List>
+          <ModelSelector.Effort />
+          <ModelSelector.Detail />
+        </ModelSelector.Popover>
+      </ModelSelector>
+      <p className="text-muted text-sm">
+        {selected?.name}
+        {level ? ` · ${level.label}` : null}
+      </p>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+packages/react/src/components/model-selector/demos/models.tsx
+
+```tsx
+import type {ModelSelectorEffortLevel, ModelSelectorModel} from "@vezham/react-pro-v3";
+
+// Demo data for the examples. Logos are elements, not components, so this file stays data only.
+const anthropicLogo = (
+  <svg fill="#d97757" viewBox="0 0 256 257">
+    <path d="m50.228 170.321 50.357-28.257.843-2.463-.843-1.361h-2.462l-8.426-.518-28.775-.778-24.952-1.037-24.175-1.296-6.092-1.297L0 125.796l.583-3.759 5.12-3.434 7.324.648 16.202 1.101 24.304 1.685 17.629 1.037 26.118 2.722h4.148l.583-1.685-1.426-1.037-1.101-1.037-25.147-17.045-27.22-18.017-14.258-10.37-7.713-5.25-3.888-4.925-1.685-10.758 7-7.713 9.397.649 2.398.648 9.527 7.323 20.35 15.75L94.817 91.9l3.889 3.24 1.555-1.102.195-.777-1.75-2.917-14.453-26.118-15.425-26.572-6.87-11.018-1.814-6.61c-.648-2.723-1.102-4.991-1.102-7.778l7.972-10.823L71.42 0l10.63 1.426 4.472 3.888 6.61 15.101 10.694 23.786 16.591 32.34 4.861 9.592 2.592 8.879.973 2.722h1.685v-1.556l1.36-18.211 2.528-22.36 2.463-28.776.843-8.1 4.018-9.722 7.971-5.25 6.222 2.981 5.12 7.324-.713 4.73-3.046 19.768-5.962 30.98-3.889 20.739h2.268l2.593-2.593 10.499-13.934 17.628-22.036 7.778-8.749 9.073-9.657 5.833-4.601h11.018l8.1 12.055-3.628 12.443-11.342 14.388-9.398 12.184-13.48 18.147-8.426 14.518.778 1.166 2.01-.194 30.46-6.481 16.462-2.982 19.637-3.37 8.88 4.148.971 4.213-3.5 8.62-20.998 5.184-24.628 4.926-36.682 8.685-.454.324.519.648 16.526 1.555 7.065.389h17.304l32.21 2.398 8.426 5.574 5.055 6.805-.843 5.184-12.962 6.611-17.498-4.148-40.83-9.721-14-3.5h-1.944v1.167l11.666 11.406 21.387 19.314 26.767 24.887 1.36 6.157-3.434 4.86-3.63-.518-23.526-17.693-9.073-7.972-20.545-17.304h-1.36v1.814l4.73 6.935 25.017 37.59 1.296 11.536-1.814 3.76-6.481 2.268-7.13-1.297-14.647-20.544-15.1-23.138-12.185-20.739-1.49.843-7.194 77.448-3.37 3.953-7.778 2.981-6.48-4.925-3.436-7.972 3.435-15.749 4.148-20.544 3.37-16.333 3.046-20.285 1.815-6.74-.13-.454-1.49.194-15.295 20.999-23.267 31.433-18.406 19.702-4.407 1.75-7.648-3.954.713-7.064 4.277-6.286 25.47-32.405 15.36-20.092 9.917-11.6-.065-1.686h-.583L44.07 198.125l-12.055 1.555-5.185-4.86.648-7.972 2.463-2.593 20.35-13.999z" />
+  </svg>
+);
+
+const openAILogo = (
+  <svg fill="currentColor" viewBox="0 0 24 24">
+    <path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.911 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.182a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.096 5.98 5.98 0 0 0 .511 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073m-9.022 12.608a4.476 4.476 0 0 1-2.877-1.041l.142-.08 4.778-2.758a.795.795 0 0 0 .393-.682v-6.737l2.02 1.169a.07.07 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494M3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.758a.77.77 0 0 0 .781 0l5.843-3.368v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.141-1.646M2.341 7.896a4.485 4.485 0 0 1 2.365-1.973V11.6a.766.766 0 0 0 .388.677l5.814 3.354-2.02 1.169a.08.08 0 0 1-.071 0l-4.83-2.787A4.504 4.504 0 0 1 2.34 7.872zm16.596 3.856-5.833-3.388L15.119 7.2a.08.08 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.104v-5.677a.79.79 0 0 0-.407-.667m2.011-3.023-.142-.085-4.773-2.782a.776.776 0 0 0-.786 0L9.409 9.23V6.897a.07.07 0 0 1 .028-.061l4.83-2.787a4.499 4.499 0 0 1 6.68 4.66zM8.307 12.863l-2.02-1.164a.08.08 0 0 1-.038-.056V6.074a4.499 4.499 0 0 1 7.376-3.453l-.142.08-4.778 2.758a.795.795 0 0 0-.393.682zm1.098-2.365 2.602-1.5 2.607 1.5v2.999l-2.598 1.5-2.607-1.5Z" />
+  </svg>
+);
+
+const efforts: ModelSelectorEffortLevel[] = [
+  {id: "low", label: "Low"},
+  {id: "medium", label: "Medium"},
+  {id: "high", label: "High"},
+  {description: "Max uses your usage limit faster.", id: "max", label: "Max", tone: "max"},
+  {description: "Ultra uses your limit fastest.", id: "ultra", label: "Ultra", tone: "ultra"},
+];
+
+const models: ModelSelectorModel[] = [
+  {
+    badge: "New",
+    contextWindow: 1_000_000,
+    defaultEffort: "medium",
+    description: "For demanding reasoning and long-horizon agentic work.",
+    efforts,
+    icon: anthropicLogo,
+    id: "claude-fable-5-2",
+    intelligence: 5,
+    name: "Claude Fable 5.2",
+    provider: "Anthropic",
+    shortName: "Fable 5.2",
+    speed: 2,
+  },
+  {
+    contextWindow: 1_000_000,
+    defaultEffort: "medium",
+    description: "Frontier intelligence for complex coding and agents.",
+    efforts,
+    icon: anthropicLogo,
+    id: "claude-opus-5-5",
+    intelligence: 5,
+    name: "Claude Opus 5.5",
+    provider: "Anthropic",
+    shortName: "Opus 5.5",
+    speed: 3,
+  },
+  {
+    contextWindow: 1_000_000,
+    defaultEffort: "medium",
+    description: "Balanced speed and intelligence for everyday work.",
+    efforts: efforts.slice(0, 4),
+    icon: anthropicLogo,
+    id: "claude-sonnet-5-5",
+    intelligence: 4,
+    name: "Claude Sonnet 5.5",
+    provider: "Anthropic",
+    shortName: "Sonnet 5.5",
+    speed: 4,
+  },
+  {
+    contextWindow: 500_000,
+    defaultEffort: "low",
+    description: "The fastest model for quick answers.",
+    efforts: efforts.slice(0, 3),
+    icon: anthropicLogo,
+    id: "claude-haiku-5-5",
+    intelligence: 3,
+    name: "Claude Haiku 5.5",
+    provider: "Anthropic",
+    shortName: "Haiku 5.5",
+    speed: 5,
+  },
+  {
+    contextWindow: 1_050_000,
+    description: "Near-Astra performance for complex work at a lower cost.",
+    icon: openAILogo,
+    id: "gpt-6-1-sol",
+    intelligence: 4,
+    name: "GPT-6.1 Sol",
+    provider: "OpenAI",
+    speed: 3,
+  },
+];
+
+export default models;
+```
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+The Model Selector component uses these CSS classes:
+
+#### Base Classes
+
+* `.model-selector`: Root
+
+#### Trigger Classes
+
+* `.model-selector__trigger`: Trigger button
+* `.model-selector__trigger-icon` / `.model-selector__trigger-name` / `.model-selector__trigger-indicator`: Logo, short name, and chevron
+
+#### Popover Classes
+
+* `.model-selector__popover`: Popover
+* `.model-selector__title`: Text above the list
+* `.model-selector__search`: `ModelSelector.Search`, a HeroUI `SearchField` with the `secondary` variant
+
+#### List Classes
+
+* `.model-selector__list`: Scrolling list, rendered as a HeroUI `ScrollShadow` that fades its edges
+* `.model-selector__group` / `.model-selector__group-title`: Provider group and its sticky title
+* `.model-selector__item`: Model row
+* `.model-selector__item-icon` / `.model-selector__item-name`: Row logo and name; the badge is a HeroUI `Chip` and the check a `ListBox.ItemIndicator`
+* `.model-selector__item-meta`: `ModelSelector.Item` children after the name, such as a price
+* `.model-selector__empty` / `.model-selector__empty-title` / `.model-selector__empty-hint`: Empty search result, its title, and hint
+
+#### Effort Classes
+
+* `.model-selector__effort`: Effort section, a HeroUI `Slider`
+* `.model-selector__effort-header`: Label and value row
+* `.model-selector__effort-label` / `.model-selector__effort-value`: "Effort" label and current level name
+* `.model-selector__effort-body`: Track and its ends
+* `.model-selector__effort-ends`: "Faster" and "Smarter" ends under the slider
+* `.model-selector__effort-track` / `.model-selector__effort-fill` / `.model-selector__effort-thumb` / `.model-selector__effort-ticks`: `Slider.Track`, `Slider.Fill`, `Slider.Thumb`, and `Slider.Steps`
+* `.model-selector__effort-rail`: The thumb's travel range inside the track; the fill reaches past it to the track's ends
+* `.model-selector__effort-sheen`: Light band over the fill on Max, dimmer on Ultra
+* `.model-selector__effort-glow`: Ultra glow around the track and halo behind the thumb
+* `.model-selector__effort-sparks` / `.model-selector__effort-spark`: Ultra particle layers (inside the fill, and above and below the track) and each particle
+* `.model-selector__effort-hint`: Level description row under the slider
+* `.model-selector__effort-hint-content` / `.model-selector__effort-hint-body`: Collapsing clip, and the icon and text inside it
+* `.model-selector__effort-hint-icon`: Info icon in the hint
+* `.model-selector__effort-hint-stack` / `.model-selector__effort-hint-text`: Stacked descriptions and each description
+
+#### Detail Classes
+
+* `.model-selector__detail`: Detail card beside the list
+* `.model-selector__detail-body`: Card content, replaced for each model
+* `.model-selector__detail-header` / `.model-selector__detail-title` / `.model-selector__detail-icon`: Name and description block, logo and name row, and logo
+* `.model-selector__detail-name` / `.model-selector__detail-description`: Card name and description
+* `.model-selector__detail-dot` / `.model-selector__detail-context`: Rating dot and context window line
+* `.model-selector__detail-ratings` / `.model-selector__detail-rating` / `.model-selector__detail-dots`: Ratings section, each rating row, and its dots
+
+### Interactive States
+
+* **Hover**: `[data-hovered="true"]` on `.model-selector__trigger` and `.model-selector__item` (fill only)
+* **Open**: `[aria-expanded="true"]` on `.model-selector__trigger` (pressed fill without the scale, and flipped chevron)
+* **Focus visible**: `[data-focus-visible="true"]` on `.model-selector__trigger` (ring), `.model-selector__item` (inset ring), and `.model-selector__effort-thumb` (Slider ring)
+* **Dragging**: `[data-dragging="true"]` on `.model-selector__effort-thumb`
+* **Disabled**: `[data-disabled]` on `.model-selector` and `.model-selector__effort`
+
+### Data Attributes
+
+* `[data-selected="true"]` on `.model-selector__item`: Selected model
+* `[data-searchable]` on `.model-selector__list`: `ModelSelector.Search` is composed
+* `[data-visible]` on `.model-selector__detail`: The card shows a model
+* `[data-glide]` on `.model-selector__detail`: The card moves from one row to the next instead of fading in
+* `[data-side="end|start|none"]` on `.model-selector__detail`: The side with room for the card
+* `[data-filled]` on `.model-selector__detail-dot`: Dot counted in the rating
+* `[data-effort]` on `.model-selector__effort`: Current level id
+* `[data-tone="max|ultra"]` on `.model-selector__effort`: Level tone
+* `[data-empty]` on `.model-selector__effort-hint`: The current level has no description, so the row is collapsed and hidden from screen readers
+* `[data-active]` on `.model-selector__effort-hint-text`: The current level's description
+* `[data-filled="true"]` on `.slider__step` inside `.model-selector__effort-ticks`: Tick at or before the thumb
+* `[data-layer="inner|outer"]` on `.model-selector__effort-sparks`: Particles inside the fill, or around the track; the glow and sparks show and move only while `[data-tone="ultra"]` is on an enabled slider
+* `[data-star]` on `.model-selector__effort-spark`: The particle is a four-point star
+
+### CSS Variables
+
+Motion, on `.model-selector` and `.model-selector__popover`:
+
+* `--model-selector-duration`: Chevron, check, card, and color transitions (default: `150ms`)
+* `--model-selector-exit-duration`: Card exit (default: `100ms`)
+* `--model-selector-crossfade-duration`: Detail card content swap and the effort color change under reduced motion (default: `120ms`)
+* `--model-selector-ease`: Easing for these transitions (default: `cubic-bezier(0.23, 1, 0.32, 1)`)
+
+The popover opens and closes with the HeroUI Select motion, and the popover and detail card use the theme's `--overlay-shadow`. Under `prefers-reduced-motion: reduce`, the popover and card only fade, the slider jumps between levels, and the Max sheen and every Ultra particle are removed; Max and Ultra keep their static gradients, and Ultra its glow.
+
+Layout:
+
+* `--model-selector-name-max-width`: Trigger name width before it truncates (default: `160px`)
+* `--model-selector-popover-width`: Popover width (default: `calc(var(--spacing) * 60)`)
+* `--model-selector-list-max-height`: List height before it scrolls, and its fixed height with search (default: 7.5 rows and two group titles, `calc(var(--spacing) * (9 * 7.5 + 7.5 * 2 + 1))`)
+* `--model-selector-popover-radius` / `--model-selector-popover-padding`: Popover corner radius and padding (default: `calc(var(--radius) * 2)` / `calc(var(--spacing) * 1.5)`)
+* `--model-selector-row-radius`: Row and search field radius, concentric with the popover (default: `max(0px, var(--model-selector-popover-radius) - var(--model-selector-popover-padding))`)
+* `--model-selector-detail-width`: Detail card width (default: `calc(var(--spacing) * 48)`)
+* `--model-selector-detail-gap`: Space between the popover and the detail card (default: `calc(var(--spacing) * 2)`)
+* `--model-selector-detail-nudge`: Lifts the card above the row top, so its title lines up with the row (default: `5px`)
+* `--model-selector-detail-margin`: Space the card keeps from the viewport edges; a taller card scrolls (default: `calc(var(--spacing) * 2)`)
+* `--model-selector-dot-size` / `--model-selector-dot-gap`: Rating dots in the detail card (default: `calc(var(--spacing) * 1.5)` / `calc(var(--spacing) * 0.75)`)
+
+Effort, on `.model-selector__effort`:
+
+* `--model-selector-effort-height`: Track height (default: `calc(var(--spacing) * 4)`)
+* `--model-selector-effort-radius`: Track and fill radius (default: `calc(var(--radius) * 0.75)`)
+* `--model-selector-effort-inset`: Space around the thumb inside the track (default: `calc(var(--spacing) * 0.5)`)
+* `--model-selector-effort-thumb-width`: Thumb width (default: `calc(var(--spacing) * 2.5)`)
+* `--model-selector-effort-thumb-radius`: Thumb radius, concentric with the track (default: `max(0px, var(--model-selector-effort-radius) - var(--model-selector-effort-inset))`)
+* `--model-selector-effort-hit-size`: Pointer target height (default: `calc(var(--spacing) * 6)`)
+* `--model-selector-effort-tick-width` / `--model-selector-effort-tick-height`: Level ticks (default: `2px` / `4px`)
+* `--model-selector-effort-step-duration`: Step between levels, and the hint row opening and swapping with it (default: `200ms`)
+* `--model-selector-effort-sheen-duration`: Max sheen loop, a pass then a rest (default: `8s`)
+* `--model-selector-effort-sheen-color` / `--model-selector-effort-sheen-strength`: Sheen band color and peak (default: `var(--model-selector-effort-on-accent)` at `18%`; the pale spark color on dark themes, `34%` in glass)
+* `--model-selector-effort-sheen-ultra-opacity`: Sheen strength on Ultra relative to Max (default: `0.25`)
+* `--model-selector-effort-accent` / `--model-selector-effort-on-accent`: Max and Ultra fill color, and the thumb, tick, and in-fill particle color on it (default: `var(--accent)` / `var(--accent-foreground)`)
+* `--model-selector-effort-glow` / `--model-selector-effort-thumb-glow`: Ultra's soft glow around the track, and the halo behind the thumb (default: the accent at `30%` / `22%`, `45%` / `32%` on dark themes)
+* `--model-selector-effort-glow-spread`: How far the glow reaches past the track; it fades out over twice this (default: `var(--model-selector-effort-spark-reach-end)`)
+* `--model-selector-effort-glow-duration`: Glow breathing loop (default: `10s`)
+* `--model-selector-effort-glow-rest`: Glow opacity at the low point of each breath (default: `0.75`)
+* `--model-selector-effort-glow-enter-scale`: Glow scale as Ultra fades it in (default: `0.96`)
+* `--model-selector-effort-spark-color`: Ultra particle color around the track (default: the accent, deeper on light themes and paler on dark themes)
+* `--model-selector-effort-star-color` / `--model-selector-effort-star-center`: Ultra star fill and its center (default: the accent; paler with a near-white center on dark themes)
+* `--model-selector-effort-spark-size` / `--model-selector-effort-glint-size` / `--model-selector-effort-star-size`: Particle, in-fill star, and outer star boxes; the glow is baked into the box (default: `4px` / `7px` / `9px`; `2px` particles in brutalism)
+* `--model-selector-effort-spark-speed` / `--model-selector-effort-spark-drift`: How far particles in the fill and around the track travel each second (default: `3.5px` / `1.2px`)
+* `--model-selector-effort-spark-rise`: How far particles around the track drift away from it (default: `2px`)
+* `--model-selector-effort-spark-floor`: Particle peak opacity at the track's start; it rises to full toward the thumb end (default: `0.45`)
+* `--model-selector-effort-spark-reach-start` / `--model-selector-effort-spark-reach-end`: Particle band above and below the track (default: `calc(var(--spacing) * 2.5)` / `calc(var(--spacing) * 1.5)`, the space to the header and to the ends row)
+
+On dark themes the glow, sheen, and sparks use `mix-blend-mode: plus-lighter`, so they add light. To remove the Ultra sparks, set `.model-selector__effort-sparks` to `display: none`, or pass `showOuterSparks={false}` to drop only the ones around the track. The glow's halo sits at the track's end, so give the `ultra` tone to the last level.
+
+## API Reference
+
+### ModelSelector
+
+Extends HeroUI `Select` props, except selection, placeholder, and field styling props.
+
+Pass your own `models`; the component ships no catalog or logos. With no children, `ModelSelector` renders the Anatomy layout without `ModelSelector.Search` and groups `models` by `provider`. Items must come from `models`, since the trigger, effort, and detail read the selected model from it.
+
+| Prop             | Type                           | Default                 | Description                                                                           |
+| ---------------- | ------------------------------ | ----------------------- | ------------------------------------------------------------------------------------- |
+| `models`         | `ModelSelectorModel[]`         | -                       | Models to pick from, in display order                                                 |
+| `value`          | `string`                       | -                       | Selected model id                                                                     |
+| `defaultValue`   | `string`                       | First enabled model     | Initial model id when uncontrolled                                                    |
+| `onChange`       | `(value: string) => void`      | -                       | Called when the user picks a model                                                    |
+| `effort`         | `string`                       | -                       | Selected effort level id                                                              |
+| `defaultEffort`  | `string`                       | Model's `defaultEffort` | Initial level id when uncontrolled                                                    |
+| `onEffortChange` | `(effort: string) => void`     | -                       | Called for each slider step, and when the level falls back because the model lacks it |
+| `labels`         | `Partial<ModelSelectorLabels>` | -                       | Replaces the visible copy, for example to localize it                                 |
+| `aria-label`     | `string`                       | `labels.trigger`        | Names the trigger before the model name; overrides `labels.trigger`                   |
+| `isDisabled`     | `boolean`                      | `false`                 | Disables the trigger                                                                  |
+| `children`       | `ReactNode`                    | Trigger and popover     | `ModelSelector.Trigger` and `ModelSelector.Popover`                                   |
+
+`ModelSelectorLabels` is `{trigger, title, searchPlaceholder, emptyTitle, emptyHint, effort, faster, smarter, intelligence, speed, rating, contextWindow}`, where `trigger` (default `"Model"`) names the trigger before the model name, and `emptyTitle(query)` and `rating(value, max)` are functions.
+
+### ModelSelector.Trigger
+
+Extends HeroUI `Button` props, with `variant="ghost"` and `size="md"` by default. Children replace the logo, name, and chevron. It reads the label and the full model name, such as "Model, Claude Opus 5.5". Inside `PromptInput`, the default trigger fits the toolbar of the default layout; in the compact and inline layouts, pass `size="sm"`.
+
+### ModelSelector.Popover
+
+Extends HeroUI `Select.Popover` props, with `placement="top end"`. Renders the list, effort, and detail parts when empty, without search. It keeps the side it opened on, so the effort hint row shrinks the list instead of flipping the popover.
+
+### ModelSelector.Search
+
+Extends HeroUI `SearchField` props, except `value`, `defaultValue`, and `onChange`, since the popover owns the query. Place it inside `ModelSelector.Popover`, usually before the list. It filters by model and provider names, shows the empty state for a query with no match, and clears the query each time the popover closes. A search with no match is announced, since focus stays in the search field.
+
+| Prop        | Type                       | Default                   | Description                              |
+| ----------- | -------------------------- | ------------------------- | ---------------------------------------- |
+| `autoFocus` | `boolean`                  | `true`                    | Focuses the field when the popover opens |
+| `variant`   | `"primary" \| "secondary"` | `"secondary"`             | Field style                              |
+| `fullWidth` | `boolean`                  | `true`                    | Fills the popover width                  |
+| `children`  | `ReactNode`                | Icon, input, clear button | Replaces the field group                 |
+
+The placeholder and accessible name come from `labels.searchPlaceholder`.
+
+### ModelSelector.List
+
+Extends HeroUI `ListBox` props.
+
+| Prop       | Type        | Default    | Description                                     |
+| ---------- | ----------- | ---------- | ----------------------------------------------- |
+| `title`    | `ReactNode` | `"Models"` | Text above the list; `null` removes it          |
+| `children` | `ReactNode` | -          | Groups and items; groups by provider when empty |
+
+### ModelSelector.Group
+
+Extends HeroUI `ListBox.Section` props. `title` renders a sticky heading.
+
+### ModelSelector.Item
+
+Extends HeroUI `ListBox.Item` props. Takes the `model` to render. `children` show after the name, such as a price. Each row describes its model to screen readers: the badge, description, ratings, context window ("1 million context window"), and any item children. Logos and the detail card are hidden from them.
+
+### ModelSelector.Effort
+
+Extends HeroUI `Slider` props, except `value`, `defaultValue`, `minValue`, `maxValue`, `step`, `orientation`, `formatOptions`, `onChange`, and `onChangeEnd`, since the levels drive the slider. Renders nothing for a model with fewer than two levels. The slider reads the level and its `description` as its value on every step.
+
+| Prop              | Type        | Default                | Description                                                                     |
+| ----------------- | ----------- | ---------------------- | ------------------------------------------------------------------------------- |
+| `showOuterSparks` | `boolean`   | `true`                 | Shows Ultra's particles and stars outside the track                             |
+| `children`        | `ReactNode` | "Faster" and "Smarter" | Replaces the row under the track, which describes the slider; `null` removes it |
+
+### ModelSelector.Detail
+
+Supports native `div` props. Shows the hovered or keyboard-focused model beside the list, on the side with room. The card stays open while the pointer is on it, so it can be read or zoomed.
+
+| Prop       | Type                                                                             | Default       | Description                                                            |
+| ---------- | -------------------------------------------------------------------------------- | ------------- | ---------------------------------------------------------------------- |
+| `children` | `(values: {model: ModelSelectorModel; defaultChildren: ReactNode}) => ReactNode` | Built-in body | Card content for a model; return `null` to keep the card hidden for it |
+
+`defaultChildren` is the built-in name, description, ratings, and context window, or `null` for a model with none of them.
+
+### ModelSelectorModel
+
+| Field           | Type                         | Description                                                    |
+| --------------- | ---------------------------- | -------------------------------------------------------------- |
+| `id`            | `string`                     | Unique id                                                      |
+| `name`          | `string`                     | Full name, shown in the list and detail card                   |
+| `shortName`     | `string`                     | Name in the trigger, such as "Opus 5.5"                        |
+| `provider`      | `string`                     | Groups the list                                                |
+| `icon`          | `ReactNode`                  | 16px logo                                                      |
+| `badge`         | `string`                     | Short label after the name, such as "New"                      |
+| `description`   | `string`                     | One line for the detail card                                   |
+| `intelligence`  | `number`                     | Rating from 1 to 5                                             |
+| `speed`         | `number`                     | Rating from 1 to 5                                             |
+| `contextWindow` | `number`                     | Tokens, shown in compact notation such as "1M"                 |
+| `efforts`       | `ModelSelectorEffortLevel[]` | Levels from lowest to highest; fewer than two hides the slider |
+| `defaultEffort` | `string`                     | Level used when the current level is not in `efforts`          |
+| `isDisabled`    | `boolean`                    | Shows the model but blocks picking it                          |
+
+`ModelSelectorEffortLevel` is `{id, label, description?, tone?}`, where `description` is the usage note under the slider and `tone` is `"max"` or `"ultra"`.
+
+## Accessibility
+
+| Key                      | Action                                                                                                                 |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Enter, Space, Down Arrow | On the trigger, open the popover and focus the selected row, or the search field when `ModelSelector.Search` is placed |
+| Typing                   | Filters the list with `ModelSelector.Search`; without it, jumps to a model                                             |
+| Up Arrow, Down Arrow     | Move through the rows; with search, focus stays in the field                                                           |
+| Tab                      | Moves from the list to the effort slider                                                                               |
+| Arrow keys, Home, End    | On the effort slider, step one level or jump to the ends; every step applies at once                                   |
+| Escape                   | Closes the popover and returns focus to the trigger                                                                    |
+
+* Set `labels.trigger` or `aria-label` to change "Model" in the trigger's spoken name. Keep `shortName` part of `name`, so the visible text stays within the spoken name.
+* Write each level `description` with the slider's reading in mind. A description that names the level is read as written ("Ultra uses your limit fastest."); any other follows the label ("Max, Uses your limit faster."), so the level name is read once.
+* The "Faster" and "Smarter" ends, or the `ModelSelector.Effort` children that replace them, describe the slider. Passing `{null}` leaves the slider with no description.

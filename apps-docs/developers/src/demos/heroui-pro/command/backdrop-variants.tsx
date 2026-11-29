@@ -1,5 +1,5 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
 import {
   FilePlus,
@@ -8,12 +8,12 @@ import {
   Magnifier,
   Palette,
   PersonNutHex,
-  PersonPencil
-} from '@gravity-ui/icons'
-import { useState } from 'react'
+  PersonPencil,
+} from "@gravity-ui/icons";
+import {Button, Chip, Kbd} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { Command, EmptyState } from '@vezham/react-pro-v3'
-import { Button, Chip, Kbd } from '@vezham/react-v3'
+import {Command, EmptyState} from "@vezham/react-pro-v3";
 
 function CommandDialogContent() {
   return (
@@ -41,12 +41,11 @@ function CommandDialogContent() {
                 <Magnifier />
               </EmptyState.Media>
               <EmptyState.Title>No results found</EmptyState.Title>
-              <EmptyState.Description>
-                Try a different search term.
-              </EmptyState.Description>
+              <EmptyState.Description>Try a different search term.</EmptyState.Description>
             </EmptyState.Header>
           </EmptyState>
-        )}>
+        )}
+      >
         <Command.Group heading="Actions">
           <Command.Item textValue="Create new file">
             <FilePlus />
@@ -77,35 +76,31 @@ function CommandDialogContent() {
         </Command.Group>
       </Command.List>
     </>
-  )
+  );
 }
 
 export function BackdropVariants() {
-  const [variant, setVariant] = useState<'transparent' | 'opaque' | 'blur'>(
-    'opaque'
-  )
-  const [isOpen, setOpen] = useState(false)
+  const [variant, setVariant] = useState<"transparent" | "opaque" | "blur">("opaque");
+  const [isOpen, setOpen] = useState(false);
 
   return (
     <div className="flex flex-col items-center gap-4">
       <div className="flex gap-2">
-        {(['transparent', 'opaque', 'blur'] as const).map(v => (
+        {(["transparent", "opaque", "blur"] as const).map((v) => (
           <Button
             key={v}
             variant="tertiary"
             onPress={() => {
-              setVariant(v)
-              setOpen(true)
-            }}>
+              setVariant(v);
+              setOpen(true);
+            }}
+          >
             {v}
           </Button>
         ))}
       </div>
       <Command>
-        <Command.Backdrop
-          isOpen={isOpen}
-          variant={variant}
-          onOpenChange={setOpen}>
+        <Command.Backdrop isOpen={isOpen} variant={variant} onOpenChange={setOpen}>
           <Command.Container>
             <Command.Dialog>
               <CommandDialogContent />
@@ -114,5 +109,5 @@ export function BackdropVariants() {
         </Command.Backdrop>
       </Command>
     </div>
-  )
+  );
 }

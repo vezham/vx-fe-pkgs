@@ -1,40 +1,30 @@
 ---
-title: 'Provider'
-description: 'Configure HeroUI Native provider with text, animation, and toast settings'
+title: "Provider"
+description: "Configure HeroUI Native provider with text, animation, and toast settings"
 sourceUrl: https://heroui.pro/docs/native/getting-started/provider
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../src/components/docs/heroui-mdx.tsx'
 
-HeroUI Native Pro components work directly with the [HeroUI Native OSS](https://heroui.com/docs/native/getting-started) `HeroUINativeProvider` — no additional provider or configuration is required. If your app already has the OSS provider set up, Pro components work out of the box.
+HeroUI Native Pro components work directly with the [HeroUI Native OSS](https://heroui.com/docs/native/getting-started) `HeroUINativeProvider`: no additional provider or configuration is required. If your app already has the OSS provider set up, Pro components work out of the box.
 
 <Callout type="info">
-  Read the full [Provider guide on
-  heroui.com](https://heroui.com/docs/native/getting-started/provider) to learn
-  about the provider setup, configuration options (text, animation, toast, dev
-  info), Expo Router integration, the raw provider variant, best practices, and
-  the full API reference.
+  Read the full [Provider guide on heroui.com](https://heroui.com/docs/native/getting-started/provider) to learn about the provider setup, configuration options (text, animation, toast, dev info), Expo Router integration, the raw provider variant, best practices, and the full API reference.
 </Callout>
 
-Pro components inherit all global settings from the same provider — animation configuration, text props, toast settings, and portal management all apply to both OSS and Pro components:
+Pro components inherit all global settings from the same provider - animation configuration, text props, toast settings, and portal management all apply to both OSS and Pro components:
 
 ```tsx
-import { HeroUINativeProvider } from 'heroui-native'
-import type { HeroUINativeConfig } from 'heroui-native'
-import { GestureHandlerRootView } from 'react-native-gesture-handler'
+import { HeroUINativeProvider } from 'heroui-native';
+import type { HeroUINativeConfig } from 'heroui-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 const config: HeroUINativeConfig = {
   textProps: {
-    maxFontSizeMultiplier: 1.5
+    maxFontSizeMultiplier: 1.5,
   },
-  animation: 'disable-all'
-}
+  animation: 'disable-all',
+};
 
 export default function App() {
   return (
@@ -44,6 +34,7 @@ export default function App() {
         <YourApp />
       </HeroUINativeProvider>
     </GestureHandlerRootView>
-  )
+  );
 }
+
 ```

@@ -1,29 +1,15 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { NumberValue, RadioButtonGroup } from '@vezham/react-pro-v3'
-import { Description, Label } from '@vezham/react-v3'
+import {Description, Label} from "@vezham/react-v3";
+
+import {NumberValue, RadioButtonGroup} from "@vezham/react-pro-v3";
 
 const deliveryOptions = [
-  {
-    description: '4-10 business days',
-    price: 5,
-    title: 'Standard',
-    value: 'standard'
-  },
-  {
-    description: '2-5 business days',
-    price: 16,
-    title: 'Express',
-    value: 'express'
-  },
-  {
-    description: '1 business day',
-    price: 25,
-    title: 'Super Fast',
-    value: 'super-fast'
-  }
-]
+  {description: "4-10 business days", price: 5, title: "Standard", value: "standard"},
+  {description: "2-5 business days", price: 16, title: "Express", value: "express"},
+  {description: "1 business day", price: 25, title: "Super Fast", value: "super-fast"},
+];
 
 export function GridLayout() {
   return (
@@ -32,9 +18,10 @@ export function GridLayout() {
       defaultValue="express"
       layout="grid"
       name="delivery"
-      variant="secondary">
+      variant="secondary"
+    >
       <Label className="col-span-full">Delivery method</Label>
-      {deliveryOptions.map(option => (
+      {deliveryOptions.map((option) => (
         <RadioButtonGroup.Item key={option.value} value={option.value}>
           <RadioButtonGroup.Indicator />
           <RadioButtonGroup.ItemContent>
@@ -52,5 +39,5 @@ export function GridLayout() {
         </RadioButtonGroup.Item>
       ))}
     </RadioButtonGroup>
-  )
+  );
 }

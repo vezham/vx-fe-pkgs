@@ -1,20 +1,18 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { HoverCard } from '@vezham/react-pro-v3'
-import { Link } from '@vezham/react-v3'
+import {Link} from "@vezham/react-v3";
+
+import {HoverCard} from "@vezham/react-pro-v3";
 
 export function WithImage() {
   return (
     <div className="px-10 py-24">
       <p className="text-sm leading-8">
-        Learn more about the{' '}
+        Learn more about the{" "}
         <HoverCard openDelay={0}>
           <HoverCard.Trigger>
-            <Link
-              className="underline"
-              href="https://heroui.com"
-              target="_blank">
+            <Link className="underline" href="https://heroui.com" target="_blank">
               Neo Brutalism
             </Link>
           </HoverCard.Trigger>
@@ -32,9 +30,9 @@ export function WithImage() {
               </p>
             </div>
           </HoverCard.Content>
-        </HoverCard>{' '}
+        </HoverCard>{" "}
         design trend.
       </p>
     </div>
-  )
+  );
 }

@@ -1,20 +1,21 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Key} from "@vezham/react-v3";
 
-import { CellSelect } from '@vezham/react-pro-v3'
-import type { Key } from '@vezham/react-v3'
-import { ListBox } from '@vezham/react-v3'
+import {ListBox} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {CellSelect} from "@vezham/react-pro-v3";
 
 export function SettingsGroup() {
-  const [theme, setTheme] = useState<Key | null>('default')
-  const [language, setLanguage] = useState<Key | null>('en')
-  const [fontSize, setFontSize] = useState<Key | null>('md')
+  const [theme, setTheme] = useState<Key | null>("default");
+  const [language, setLanguage] = useState<Key | null>("en");
+  const [fontSize, setFontSize] = useState<Key | null>("md");
 
   return (
     <div className="flex w-[252px] flex-col gap-2">
-      <CellSelect aria-label="Theme" value={theme} onChange={v => setTheme(v)}>
+      <CellSelect aria-label="Theme" value={theme} onChange={(v) => setTheme(v)}>
         <CellSelect.Trigger>
           <CellSelect.Label>Theme</CellSelect.Label>
           <CellSelect.Value />
@@ -38,10 +39,7 @@ export function SettingsGroup() {
         </CellSelect.Popover>
       </CellSelect>
 
-      <CellSelect
-        aria-label="Language"
-        value={language}
-        onChange={v => setLanguage(v)}>
+      <CellSelect aria-label="Language" value={language} onChange={(v) => setLanguage(v)}>
         <CellSelect.Trigger>
           <CellSelect.Label>Language</CellSelect.Label>
           <CellSelect.Value />
@@ -65,10 +63,7 @@ export function SettingsGroup() {
         </CellSelect.Popover>
       </CellSelect>
 
-      <CellSelect
-        aria-label="Font size"
-        value={fontSize}
-        onChange={v => setFontSize(v)}>
+      <CellSelect aria-label="Font size" value={fontSize} onChange={(v) => setFontSize(v)}>
         <CellSelect.Trigger>
           <CellSelect.Label>Font size</CellSelect.Label>
           <CellSelect.Value />
@@ -92,5 +87,5 @@ export function SettingsGroup() {
         </CellSelect.Popover>
       </CellSelect>
     </div>
-  )
+  );
 }

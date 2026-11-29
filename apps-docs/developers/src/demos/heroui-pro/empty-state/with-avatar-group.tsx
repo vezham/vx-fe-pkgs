@@ -1,10 +1,10 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Plus } from '@gravity-ui/icons'
+import {Plus} from "@gravity-ui/icons";
+import {Avatar, Button} from "@vezham/react-v3";
 
-import { EmptyState } from '@vezham/react-pro-v3'
-import { Avatar, Button } from '@vezham/react-v3'
+import {EmptyState} from "@vezham/react-pro-v3";
 
 export function WithAvatarGroup() {
   return (
@@ -49,5 +49,5 @@ export function WithAvatarGroup() {
         </EmptyState.Content>
       </EmptyState>
     </div>
-  )
+  );
 }

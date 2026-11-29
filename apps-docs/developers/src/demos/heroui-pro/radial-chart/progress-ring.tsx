@@ -1,31 +1,32 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import type { ReactNode } from 'react'
+import type {ReactNode} from "react";
 
-import { ChartTooltip } from '@vezham/react-pro-v3'
-import { RadialChart } from '@vezham/react-pro-v3/radial-chart'
-import { Card } from '@vezham/react-v3'
+import {Card} from "@vezham/react-v3";
+
+import {ChartTooltip} from "@vezham/react-pro-v3";
+import {RadialChart} from "@vezham/react-pro-v3/radial-chart";
 
 function RadialTooltip({
   payload,
-  valueFormatter
+  valueFormatter,
 }: {
-  active?: boolean
+  active?: boolean;
   payload?: Array<{
-    name?: string
-    payload?: Record<string, unknown>
-    value?: number | string
-  }>
-  valueFormatter?: (value: number | string) => ReactNode
+    name?: string;
+    payload?: Record<string, unknown>;
+    value?: number | string;
+  }>;
+  valueFormatter?: (value: number | string) => ReactNode;
 }) {
-  const entry = payload?.[0]
+  const entry = payload?.[0];
 
-  if (!entry?.payload) return null
+  if (!entry?.payload) return null;
 
-  const name = (entry.payload['name'] as string) ?? entry.name
-  const value = (entry.payload['value'] as number) ?? entry.value
-  const fill = entry.payload['fill'] as string
+  const name = (entry.payload["name"] as string) ?? entry.name;
+  const value = (entry.payload["value"] as number) ?? entry.value;
+  const fill = entry.payload["fill"] as string;
 
   return (
     <ChartTooltip>
@@ -37,16 +38,14 @@ function RadialTooltip({
         </ChartTooltip.Value>
       </ChartTooltip.Item>
     </ChartTooltip>
-  )
+  );
 }
 
 export function ProgressRing() {
-  const goal = 10000
-  const current = 7452
-  const pct = ((current / goal) * 100).toFixed(0)
-  const progressData = [
-    { fill: 'var(--chart-3)', name: 'Steps', value: current }
-  ]
+  const goal = 10000;
+  const current = 7452;
+  const pct = ((current / goal) * 100).toFixed(0);
+  const progressData = [{fill: "var(--chart-3)", name: "Steps", value: current}];
 
   return (
     <Card className="w-[300px] rounded-2xl">
@@ -61,25 +60,12 @@ export function ProgressRing() {
             height={200}
             innerRadius="86%"
             outerRadius="100%"
-            width={200}>
-            <RadialChart.AngleAxis
-              angleAxisId={0}
-              domain={[0, goal]}
-              tick={false}
-              type="number"
-            />
-            <RadialChart.Bar
-              background
-              angleAxisId={0}
-              cornerRadius={12}
-              dataKey="value"
-            />
+            width={200}
+          >
+            <RadialChart.AngleAxis angleAxisId={0} domain={[0, goal]} tick={false} type="number" />
+            <RadialChart.Bar background angleAxisId={0} cornerRadius={12} dataKey="value" />
             <RadialChart.Tooltip
-              content={
-                <RadialTooltip
-                  valueFormatter={v => Number(v).toLocaleString()}
-                />
-              }
+              content={<RadialTooltip valueFormatter={(v) => Number(v).toLocaleString()} />}
             />
           </RadialChart>
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
@@ -91,5 +77,5 @@ export function ProgressRing() {
         </div>
       </Card.Content>
     </Card>
-  )
+  );
 }

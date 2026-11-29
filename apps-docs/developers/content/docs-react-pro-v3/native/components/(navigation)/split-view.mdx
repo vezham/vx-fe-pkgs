@@ -1,29 +1,18 @@
 ---
-title: 'SplitView'
-description: 'A vertical split layout with a draggable divider between a top and bottom section.'
+title: "SplitView"
+description: "A vertical split layout with a draggable divider between a top and bottom section."
 sourceUrl: https://heroui.pro/docs/native/components/split-view
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/split-view-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/split-view-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/split-view"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="SplitView preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/split-view-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/split-view-docs-dark.mp4" href="https://heroui.pro/docs/native/components/split-view" linkLabel="Preview on HeroUI Pro" aria-label="SplitView preview" />
 
 ## Import
 
 ```tsx
-import { SplitView } from 'heroui-native-pro'
+import { SplitView } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -36,13 +25,14 @@ import { SplitView } from 'heroui-native-pro'
   </SplitView.DragArea>
   <SplitView.BottomSection>...</SplitView.BottomSection>
 </SplitView>
+
 ```
 
-- **SplitView**: Root container that manages snap points, drag state, and layout. Exposes layout state and snap controls via `useSplitView` and render props.
-- **SplitView\.TopSection**: Top pane with animated height driven by drag and snap state. Content should scroll internally when it exceeds the current height.
-- **SplitView\.DragArea**: Pan gesture hit region with an extended touch target. Typically wraps `SplitView.DragHandle`.
-- **SplitView\.DragHandle**: Visual pill handle. Scales slightly while dragging when animations are enabled.
-- **SplitView\.BottomSection**: Bottom pane that fills remaining space below the drag area.
+* **SplitView**: Root container that manages snap points, drag state, and layout. Exposes layout state and snap controls via `useSplitView` and render props.
+* **SplitView.TopSection**: Top pane with animated height driven by drag and snap state. Content should scroll internally when it exceeds the current height.
+* **SplitView.DragArea**: Pan gesture hit region with an extended touch target. Typically wraps `SplitView.DragHandle`.
+* **SplitView.DragHandle**: Visual pill handle. Scales slightly while dragging when animations are enabled.
+* **SplitView.BottomSection**: Bottom pane that fills remaining space below the drag area.
 
 ## Usage
 
@@ -58,6 +48,7 @@ The SplitView uses compound parts to build a vertical split layout with a dragga
   </SplitView.DragArea>
   <SplitView.BottomSection>...</SplitView.BottomSection>
 </SplitView>
+
 ```
 
 ### Custom snap points
@@ -72,6 +63,7 @@ Pass `snapPoints` as ratios of container height (`0`..`1`) or absolute px (`> 1`
   </SplitView.DragArea>
   <SplitView.BottomSection>...</SplitView.BottomSection>
 </SplitView>
+
 ```
 
 ### Skip initial animation
@@ -86,6 +78,7 @@ By default (`skipInitialAnimation` is `true`) the divider appears already positi
   </SplitView.DragArea>
   <SplitView.BottomSection>...</SplitView.BottomSection>
 </SplitView>
+
 ```
 
 ### Controlled snap index
@@ -101,7 +94,8 @@ const [snapIndex, setSnapIndex] = useState(1);
     <SplitView.DragHandle />
   </SplitView.DragArea>
   <SplitView.BottomSection>...</SplitView.BottomSection>
-</SplitView>
+</SplitView>;
+
 ```
 
 ### Render function children
@@ -120,6 +114,7 @@ Use a render function to read layout state and drive animations inside children.
     </>
   )}
 </SplitView>
+
 ```
 
 ### Accessing context from children
@@ -127,7 +122,8 @@ Use a render function to read layout state and drive animations inside children.
 Use the `useSplitView` hook inside any descendant to read animated layout values and trigger snap transitions.
 
 ```tsx
-const { topSectionHeight, minPx, snapTo } = useSplitView()
+const { topSectionHeight, minPx, snapTo } = useSplitView();
+
 ```
 
 ### Disabled animation
@@ -142,27 +138,30 @@ Disable all animations for the subtree with `animation="disable-all"`.
   </SplitView.DragArea>
   <SplitView.BottomSection>...</SplitView.BottomSection>
 </SplitView>
+
 ```
 
 ## Example
 
 ```tsx
-import { SplitView } from 'heroui-native-pro'
-import { Text, View } from 'react-native'
+import { SplitView } from 'heroui-native-pro';
+import { Text, View } from 'react-native';
 
 export default function SplitViewExample() {
   return (
-    <View className="flex-1 justify-center px-5">
+    <View className="flex-1 px-5 justify-center">
       <View
-        className="bg-surface-secondary h-3/5 w-full overflow-hidden rounded-4xl p-2"
-        style={{ borderCurve: 'continuous' }}>
+        className="h-3/5 w-full p-2 rounded-4xl overflow-hidden bg-surface-secondary"
+        style={{ borderCurve: 'continuous' }}
+      >
         <SplitView minHeight={50} maxHeight={1}>
           <SplitView.TopSection>
             <View
-              className="bg-surface flex-1 items-center justify-center rounded-3xl p-4"
-              style={{ borderCurve: 'continuous' }}>
+              className="flex-1 items-center justify-center p-4 bg-surface rounded-3xl"
+              style={{ borderCurve: 'continuous' }}
+            >
               <Text className="text-foreground">
-                Top section — drag the handle to resize.
+                Top section: drag the handle to resize.
               </Text>
             </View>
           </SplitView.TopSection>
@@ -171,8 +170,9 @@ export default function SplitViewExample() {
           </SplitView.DragArea>
           <SplitView.BottomSection>
             <View
-              className="bg-surface flex-1 items-center justify-center rounded-3xl p-4"
-              style={{ borderCurve: 'continuous' }}>
+              className="flex-1 items-center justify-center p-4 bg-surface rounded-3xl"
+              style={{ borderCurve: 'continuous' }}
+            >
               <Text className="text-foreground">
                 Bottom section fills remaining space.
               </Text>
@@ -181,8 +181,9 @@ export default function SplitViewExample() {
         </SplitView>
       </View>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -227,16 +228,16 @@ export default function SplitViewExample() {
 
 Animation configuration for the root component. Can be:
 
-- `false` or `"disabled"`: Disable only root animations
-- `"disable-all"`: Disable all animations including children
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable only root animations
+* `"disable-all"`: Disable all animations including children
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop               | type               | default                                                                                                                           | description                                                              |
 | ------------------ | ------------------ | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | `snapSpringConfig` | `WithSpringConfig` | `{ damping: 25, stiffness: 300, mass: 0.8, overshootClamping: false, restDisplacementThreshold: 0.01, restSpeedThreshold: 0.01 }` | Spring used when snapping the top section after drag release or `snapTo` |
 
-### SplitView\.TopSection
+### SplitView.TopSection
 
 | prop           | type              | default | description                                                                 |
 | -------------- | ----------------- | ------- | --------------------------------------------------------------------------- |
@@ -245,7 +246,7 @@ Animation configuration for the root component. Can be:
 | `asChild`      | `boolean`         | `false` | Merge props onto the child element instead of rendering a wrapper           |
 | `...ViewProps` | `ViewProps`       | -       | All standard React Native View props are supported                          |
 
-### SplitView\.DragArea
+### SplitView.DragArea
 
 | prop           | type              | default | description                                                       |
 | -------------- | ----------------- | ------- | ----------------------------------------------------------------- |
@@ -254,7 +255,7 @@ Animation configuration for the root component. Can be:
 | `asChild`      | `boolean`         | `false` | Merge props onto the child element instead of rendering a wrapper |
 | `...ViewProps` | `ViewProps`       | -       | All standard React Native View props are supported                |
 
-### SplitView\.DragHandle
+### SplitView.DragHandle
 
 | prop                    | type                           | default | description                                                               |
 | ----------------------- | ------------------------------ | ------- | ------------------------------------------------------------------------- |
@@ -269,9 +270,9 @@ Animation configuration for the root component. Can be:
 
 Animation configuration for the drag handle. Can be:
 
-- `false` or `"disabled"`: Disable all handle animations
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable all handle animations
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop    | type                                | description                                      |
 | ------- | ----------------------------------- | ------------------------------------------------ |
@@ -284,7 +285,7 @@ Animation configuration for the drag handle. Can be:
 | `value`        | `[number, number]` | `[1, 1.15]`                                  | Scale values `[idle, dragging]`                                |
 | `springConfig` | `WithSpringConfig` | `{ damping: 18, stiffness: 300, mass: 0.8 }` | Spring used when transitioning between idle and dragging scale |
 
-### SplitView\.BottomSection
+### SplitView.BottomSection
 
 | prop           | type              | default | description                                                       |
 | -------------- | ----------------- | ------- | ----------------------------------------------------------------- |

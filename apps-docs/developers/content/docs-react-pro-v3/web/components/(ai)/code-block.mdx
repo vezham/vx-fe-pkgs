@@ -1,13 +1,10 @@
 ---
-title: 'Code Block'
-description: 'Syntax-highlighted code blocks with language labels and copy actions for AI markdown.'
+title: "Code Block"
+description: "Syntax-highlighted code blocks with language labels and copy actions for AI markdown."
 sourceUrl: https://heroui.pro/docs/react/components/code-block
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
@@ -15,17 +12,17 @@ Use `CodeBlock` for fenced code output, tool snippets, and AI-generated examples
 
 <ComponentPreview name="pro-code-block-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { CodeBlock } from '@vezham/react-pro-v3/code-block'
+import {CodeBlock} from "@vezham/react-pro-v3/code-block";
 
 export function Default() {
   const code = `function greet(name: string) {
   return \`Hello, \${name}!\`;
 }
 
-console.log(greet("HeroUI"));`
+console.log(greet("HeroUI"));`;
 
   return (
     <div className="w-[480px]">
@@ -37,38 +34,44 @@ console.log(greet("HeroUI"));`
         <CodeBlock.Code code={code} language="typescript" />
       </CodeBlock>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 ## Anatomy
 
 <Callout type="info">
-  `CodeBlock` is a subpath-only import (`@vezham/react-pro-v3/code-block`)
-  because it depends on the optional `shiki` peer. It is not exported from the
-  package root, so SSR apps that don't use it never need `shiki` installed.
+  `CodeBlock` is a subpath-only import (`@vezham/react-pro-v3/code-block`) because it depends on the optional `shiki` peer. It is not exported from the package root, so SSR apps that don't use it never need `shiki` installed.
 </Callout>
 
 ```tsx
-import { CodeBlock } from '@vezham/react-pro-v3/code-block'
+import {CodeBlock} from "@vezham/react-pro-v3/code-block";
 
 <CodeBlock>
-  <CodeBlock.Header>
+  <CodeBlock.Header> {/* Optional */}
     <span>typescript</span>
-    <CodeBlock.CopyButton code={code} />
+    <CodeBlock.CopyButton code={code} /> {/* Optional */}
   </CodeBlock.Header>
   <CodeBlock.Code code={code} language="typescript" />
-</CodeBlock>
+</CodeBlock>;
 ```
 
-## CSS Classes
+## Styling Reference
 
-- `.code-block` - Root code block surface
-- `.code-block__header` - Header row
-- `.code-block__code` - Code scroll region
-- `.code-block__copy-button` - Copy/check icon button
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+The Code Block component uses these CSS classes:
+
+#### Base Classes
+
+* `.code-block`: Root code block surface
+* `.code-block__header`: Header row
+* `.code-block__code`: Code scroll region
+* `.code-block__copy-button`: Copy/check icon button
 
 ## API Reference
 

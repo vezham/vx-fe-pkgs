@@ -1,29 +1,18 @@
 ---
-title: 'SlideButton'
-description: 'A slide-to-action button that requires a deliberate swipe gesture to confirm an action.'
+title: "SlideButton"
+description: "A slide-to-action button that requires a deliberate swipe gesture to confirm an action."
 sourceUrl: https://heroui.pro/docs/native/components/slide-button
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/slide-button-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/slide-button-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/slide-button"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="SlideButton preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/slide-button-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/slide-button-docs-dark.mp4" href="https://heroui.pro/docs/native/components/slide-button" linkLabel="Preview on HeroUI Pro" aria-label="SlideButton preview" />
 
 ## Import
 
 ```tsx
-import { SlideButton } from 'heroui-native-pro'
+import { SlideButton } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -38,14 +27,15 @@ import { SlideButton } from 'heroui-native-pro'
   </SlideButton.OverlayContent>
   <SlideButton.Thumb />
 </SlideButton>
+
 ```
 
-- **SlideButton**: Root container that manages gesture state, progress tracking, and completion detection. Supports controlled and uncontrolled completion state with optional auto-reset.
-- **SlideButton.ContainerBackground**: Optional theme-aware background container rendered behind the container surface. Mounted automatically when the active theme registers default background content (e.g. `glass`). Replace or remove it via the `background` prop.
-- **SlideButton.UnderlayContent**: Static content layer beneath the overlay. Right-anchored clip wrapper that reveals content to the right of the thumb as it slides.
-- **SlideButton.OverlayContent**: Progress fill layer that clips from left to right as the thumb slides. Uses an overflow-hidden wrapper with animated width tied to thumb position.
-- **SlideButton.Thumb**: Draggable handle driven by a pan gesture. Renders a chevron-right icon by default; accepts custom children.
-- **SlideButton.Label**: Styled text element that automatically inherits the variant color from context. Use inside UnderlayContent or OverlayContent.
+* **SlideButton**: Root container that manages gesture state, progress tracking, and completion detection. Supports controlled and uncontrolled completion state with optional auto-reset.
+* **SlideButton.ContainerBackground**: Optional theme-aware background container rendered behind the container surface. Mounted automatically when the active theme registers default background content (e.g. `glass`). Replace or remove it via the `background` prop.
+* **SlideButton.UnderlayContent**: Static content layer beneath the overlay. Right-anchored clip wrapper that reveals content to the right of the thumb as it slides.
+* **SlideButton.OverlayContent**: Progress fill layer that clips from left to right as the thumb slides. Uses an overflow-hidden wrapper with animated width tied to thumb position.
+* **SlideButton.Thumb**: Draggable handle driven by a pan gesture. Renders a chevron-right icon by default; accepts custom children.
+* **SlideButton.Label**: Styled text element that automatically inherits the variant color from context. Use inside UnderlayContent or OverlayContent.
 
 ## Usage
 
@@ -61,6 +51,7 @@ The SlideButton uses compound parts to build a slide-to-confirm interaction.
   <SlideButton.OverlayContent />
   <SlideButton.Thumb />
 </SlideButton>
+
 ```
 
 ### Variants
@@ -114,6 +105,7 @@ Automatically reset the slider after completion with `autoReset` and an optional
   </SlideButton.OverlayContent>
   <SlideButton.Thumb />
 </SlideButton>
+
 ```
 
 ### Disabled
@@ -128,6 +120,7 @@ Disable the entire slide interaction with `isDisabled`.
   <SlideButton.OverlayContent />
   <SlideButton.Thumb />
 </SlideButton>
+
 ```
 
 ### Controlled
@@ -135,13 +128,14 @@ Disable the entire slide interaction with `isDisabled`.
 Control the completion state externally with `isCompleted` and `onCompleteChange`.
 
 ```tsx
-const [isCompleted, setIsCompleted] = useState(false)
+const [isCompleted, setIsCompleted] = useState(false);
 
 <SlideButton
   isCompleted={isCompleted}
   onCompleteChange={setIsCompleted}
   autoReset
-  autoResetDelay={1500}>
+  autoResetDelay={1500}
+>
   <SlideButton.UnderlayContent>
     <SlideButton.Label>Slide to verify</SlideButton.Label>
   </SlideButton.UnderlayContent>
@@ -149,7 +143,8 @@ const [isCompleted, setIsCompleted] = useState(false)
     <SlideButton.Label>Verified!</SlideButton.Label>
   </SlideButton.OverlayContent>
   <SlideButton.Thumb />
-</SlideButton>
+</SlideButton>;
+
 ```
 
 ### Render function children
@@ -170,50 +165,52 @@ Use a render function to access slide state for progress-driven custom content.
     </>
   )}
 </SlideButton>
+
 ```
 
 ## Example
 
 ```tsx
-import { Spinner } from 'heroui-native'
-import { SlideButton, useSlideButton } from 'heroui-native-pro'
-import { useCallback, useState } from 'react'
-import { View } from 'react-native'
+import { Spinner } from 'heroui-native';
+import { SlideButton, useSlideButton } from 'heroui-native-pro';
+import { useCallback, useState } from 'react';
+import { View } from 'react-native';
 import Animated, {
   interpolate,
-  useAnimatedStyle
-} from 'react-native-reanimated'
+  useAnimatedStyle,
+} from 'react-native-reanimated';
 
 const PurchaseOverlayLabel = () => {
-  const { progress } = useSlideButton()
+  const { progress } = useSlideButton();
 
   const rLabelStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(progress.get(), [0.5, 1], [0, 1])
-  }))
+    opacity: interpolate(progress.get(), [0.5, 1], [0, 1]),
+  }));
 
   return (
     <Animated.View style={rLabelStyle}>
       <SlideButton.Label>Purchased!</SlideButton.Label>
     </Animated.View>
-  )
-}
+  );
+};
 
 export default function PurchaseSlideButton() {
-  const [purchased, setPurchased] = useState(false)
+  const [purchased, setPurchased] = useState(false);
 
   const handleReset = useCallback(() => {
-    setPurchased(false)
-  }, [])
+    setPurchased(false);
+  }, []);
 
   return (
-    <View className="flex-1 items-center justify-center px-5">
+    <View className="flex-1 px-5 items-center justify-center">
       <View className="w-full max-w-sm gap-4">
         <SlideButton
           variant="success"
           onCompleteChange={setPurchased}
           autoReset
           autoResetDelay={2500}
-          onReset={handleReset}>
+          onReset={handleReset}
+        >
           <SlideButton.UnderlayContent>
             <SlideButton.Label>Slide to buy · $49.99</SlideButton.Label>
           </SlideButton.UnderlayContent>
@@ -226,8 +223,9 @@ export default function PurchaseSlideButton() {
         </SlideButton>
       </View>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -285,10 +283,10 @@ export default function PurchaseSlideButton() {
 
 Animation configuration for the root component. Can be:
 
-- `false` or `"disabled"`: Disable only root animations
-- `"disable-all"`: Disable all animations including children
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable only root animations
+* `"disable-all"`: Disable all animations including children
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop                | type               | default                                     | description                                                 |
 | ------------------- | ------------------ | ------------------------------------------- | ----------------------------------------------------------- |
@@ -374,9 +372,9 @@ Absolute-fill container rendered behind the container surface. With no children,
 
 Animation configuration for the thumb component. Can be:
 
-- `false` or `"disabled"`: Disable all animations
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable all animations
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop           | type               | default                                     | description                                                  |
 | -------------- | ------------------ | ------------------------------------------- | ------------------------------------------------------------ |
@@ -397,7 +395,7 @@ Animation configuration for the thumb component. Can be:
 Hook to access the slide button context. Must be used within a `SlideButton` component.
 
 ```tsx
-import { useSlideButton } from 'heroui-native-pro'
+import { useSlideButton } from 'heroui-native-pro';
 
 const {
   progress,
@@ -409,8 +407,9 @@ const {
   completionThreshold,
   isDisabled,
   variant,
-  reset
-} = useSlideButton()
+  reset,
+} = useSlideButton();
+
 ```
 
 #### Returns

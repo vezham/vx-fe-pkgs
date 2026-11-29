@@ -1,18 +1,19 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { ChevronRight } from '@gravity-ui/icons'
-import { useState } from 'react'
+import type {Key} from "@vezham/react-v3";
 
-import { InlineSelect } from '@vezham/react-pro-v3'
-import type { Key } from '@vezham/react-v3'
-import { ListBox } from '@vezham/react-v3'
+import {ChevronRight} from "@gravity-ui/icons";
+import {ListBox} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {InlineSelect} from "@vezham/react-pro-v3";
 
 export function CustomIndicator() {
-  const [role, setRole] = useState<Key | null>('editor')
+  const [role, setRole] = useState<Key | null>("editor");
 
   return (
-    <InlineSelect aria-label="Role" value={role} onChange={v => setRole(v)}>
+    <InlineSelect aria-label="Role" value={role} onChange={(v) => setRole(v)}>
       <InlineSelect.Trigger>
         <InlineSelect.Value />
         <InlineSelect.Indicator>
@@ -36,5 +37,5 @@ export function CustomIndicator() {
         </ListBox>
       </InlineSelect.Popover>
     </InlineSelect>
-  )
+  );
 }

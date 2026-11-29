@@ -1,57 +1,49 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import {
-  CircleCheckFill,
-  Cloud,
-  Lock,
-  Megaphone,
-  ShieldKeyhole
-} from '@gravity-ui/icons'
+import {CircleCheckFill, Cloud, Lock, Megaphone, ShieldKeyhole} from "@gravity-ui/icons";
+import {Chip, Description, Label} from "@vezham/react-v3";
 
-import { CheckboxButtonGroup } from '@vezham/react-pro-v3'
-import { Chip, Description, Label } from '@vezham/react-v3'
+import {CheckboxButtonGroup} from "@vezham/react-pro-v3";
 
 const securityFeatures = [
   {
-    badge: 'Recommended',
-    description: 'Two-factor authentication for all user accounts.',
+    badge: "Recommended",
+    description: "Two-factor authentication for all user accounts.",
     icon: <Lock />,
-    title: '2FA',
-    value: '2fa'
+    title: "2FA",
+    value: "2fa",
   },
   {
-    description: 'Encrypt data at rest and in transit.',
+    description: "Encrypt data at rest and in transit.",
     icon: <ShieldKeyhole />,
-    title: 'Encryption',
-    value: 'encryption'
+    title: "Encryption",
+    value: "encryption",
   },
   {
-    description: 'Automated daily backups to secure cloud storage.',
+    description: "Automated daily backups to secure cloud storage.",
     icon: <Cloud />,
-    title: 'Cloud Backup',
-    value: 'cloud-backup'
+    title: "Cloud Backup",
+    value: "cloud-backup",
   },
   {
-    description: 'Real-time alerts for incidents and breaches.',
+    description: "Real-time alerts for incidents and breaches.",
     icon: <Megaphone />,
-    title: 'Alert System',
-    value: 'alerts'
-  }
-]
+    title: "Alert System",
+    value: "alerts",
+  },
+];
 
 export function IconCards() {
   return (
     <CheckboxButtonGroup
       className="w-[520px]"
-      defaultValue={['2fa', 'encryption']}
-      name="security-features">
+      defaultValue={["2fa", "encryption"]}
+      name="security-features"
+    >
       <Label>Security features</Label>
-      {securityFeatures.map(feature => (
-        <CheckboxButtonGroup.Item
-          key={feature.value}
-          className="bg-default"
-          value={feature.value}>
+      {securityFeatures.map((feature) => (
+        <CheckboxButtonGroup.Item key={feature.value} className="bg-default" value={feature.value}>
           <CheckboxButtonGroup.Indicator>
             <CircleCheckFill />
           </CheckboxButtonGroup.Indicator>
@@ -74,5 +66,5 @@ export function IconCards() {
         </CheckboxButtonGroup.Item>
       ))}
     </CheckboxButtonGroup>
-  )
+  );
 }

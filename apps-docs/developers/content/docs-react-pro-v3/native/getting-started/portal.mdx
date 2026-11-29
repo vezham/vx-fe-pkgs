@@ -1,31 +1,22 @@
 ---
-title: 'Portal'
-description: 'Configure portals for HeroUI Native Pro overlays, including default and custom PortalHost behavior.'
+title: "Portal"
+description: "Configure portals for HeroUI Native Pro overlays, including default and custom PortalHost behavior."
 sourceUrl: https://heroui.pro/docs/native/getting-started/portal
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../src/components/docs/heroui-mdx.tsx'
 
-HeroUI Native Pro components use the same portal system as [HeroUI Native OSS](https://heroui.com/docs/native/getting-started) — `PortalHost` is included in `HeroUINativeProvider` by default, and overlay-based components render through portals automatically.
+HeroUI Native Pro components use the same portal system as [HeroUI Native OSS](https://heroui.com/docs/native/getting-started): `PortalHost` is included in `HeroUINativeProvider` by default, and overlay-based components render through portals automatically.
 
 <Callout type="info">
-  Read the full [Portal guide on
-  heroui.com](https://heroui.com/docs/native/getting-started/portal) to learn
-  about the default setup, custom portal hosts, state management considerations,
-  and the `Portal` / `PortalHost` API reference.
+  Read the full [Portal guide on heroui.com](https://heroui.com/docs/native/getting-started/portal) to learn about the default setup, custom portal hosts, state management considerations, and the `Portal` / `PortalHost` API reference.
 </Callout>
 
 Pro components that use overlays (like `DatePicker`) include a `.Portal` sub-component in their compound anatomy:
 
 ```tsx
-import { Calendar, Label } from 'heroui-native'
-import { DatePicker } from 'heroui-native-pro'
+import { DatePicker } from 'heroui-native-pro';
+import { Calendar, Label } from 'heroui-native';
 
 <DatePicker>
   <Label>Event date</Label>
@@ -45,4 +36,5 @@ import { DatePicker } from 'heroui-native-pro'
     </DatePicker.Portal>
   </DatePicker.Select>
 </DatePicker>
+
 ```

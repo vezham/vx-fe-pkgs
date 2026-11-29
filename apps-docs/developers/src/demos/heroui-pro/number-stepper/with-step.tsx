@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { NumberStepper } from '@vezham/react-pro-v3/number-stepper'
+import {NumberStepper} from "@vezham/react-pro-v3/number-stepper";
 
 export function WithStep() {
   return (
@@ -13,7 +13,8 @@ export function WithStep() {
           defaultValue={0}
           maxValue={100}
           minValue={0}
-          step={5}>
+          step={5}
+        >
           <NumberStepper.Group>
             <NumberStepper.DecrementButton />
             <NumberStepper.Value />
@@ -28,7 +29,8 @@ export function WithStep() {
           defaultValue={0}
           maxValue={100}
           minValue={0}
-          step={10}>
+          step={10}
+        >
           <NumberStepper.Group>
             <NumberStepper.DecrementButton />
             <NumberStepper.Value />
@@ -37,5 +39,5 @@ export function WithStep() {
         </NumberStepper>
       </div>
     </div>
-  )
+  );
 }

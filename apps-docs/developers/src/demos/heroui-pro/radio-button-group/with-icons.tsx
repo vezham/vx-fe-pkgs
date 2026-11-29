@@ -1,8 +1,9 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { RadioButtonGroup } from '@vezham/react-pro-v3'
-import { Description, Label } from '@vezham/react-v3'
+import {Description, Label} from "@vezham/react-v3";
+
+import {RadioButtonGroup} from "@vezham/react-pro-v3";
 
 const VisaIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg fill="none" height={24} viewBox="0 0 512 512" width={24} {...props}>
@@ -11,7 +12,7 @@ const VisaIcon = (props: React.SVGProps<SVGSVGElement>) => (
       fill="#1434CB"
     />
   </svg>
-)
+);
 
 const MasterCardIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg fill="none" height={24} viewBox="0 0 512 512" width={24} {...props}>
@@ -25,7 +26,7 @@ const MasterCardIcon = (props: React.SVGProps<SVGSVGElement>) => (
       fill="#F79E1B"
     />
   </svg>
-)
+);
 
 const PayPalIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg fill="none" height={24} viewBox="0 0 512 512" width={24} {...props}>
@@ -54,28 +55,18 @@ const PayPalIcon = (props: React.SVGProps<SVGSVGElement>) => (
       fill="#253B80"
     />
   </svg>
-)
+);
 
 const paymentOptions = [
+  {description: "Exp. on 01/2026", icon: <VisaIcon />, title: "**** 0123", value: "visa"},
   {
-    description: 'Exp. on 01/2026',
-    icon: <VisaIcon />,
-    title: '**** 0123',
-    value: 'visa'
-  },
-  {
-    description: 'Exp. on 06/2028',
+    description: "Exp. on 06/2028",
     icon: <MasterCardIcon />,
-    title: '**** 8304',
-    value: 'mastercard'
+    title: "**** 8304",
+    value: "mastercard",
   },
-  {
-    description: 'Pay with PayPal',
-    icon: <PayPalIcon />,
-    title: 'PayPal',
-    value: 'paypal'
-  }
-]
+  {description: "Pay with PayPal", icon: <PayPalIcon />, title: "PayPal", value: "paypal"},
+];
 
 export function WithIcons() {
   return (
@@ -84,9 +75,10 @@ export function WithIcons() {
       defaultValue="visa"
       layout="grid"
       name="payment"
-      variant="secondary">
+      variant="secondary"
+    >
       <Label className="col-span-full">Payment method</Label>
-      {paymentOptions.map(option => (
+      {paymentOptions.map((option) => (
         <RadioButtonGroup.Item key={option.value} value={option.value}>
           <RadioButtonGroup.ItemContent className="flex-row items-center gap-4">
             <RadioButtonGroup.ItemIcon>{option.icon}</RadioButtonGroup.ItemIcon>
@@ -98,5 +90,5 @@ export function WithIcons() {
         </RadioButtonGroup.Item>
       ))}
     </RadioButtonGroup>
-  )
+  );
 }

@@ -1,31 +1,20 @@
 ---
-title: 'StackedMeter'
-description: 'A stacked meter that splits a track into proportional colored segments for part-to-whole breakdowns.'
+title: "StackedMeter"
+description: "A stacked meter that splits a track into proportional colored segments for part-to-whole breakdowns."
 sourceUrl: https://heroui.pro/docs/native/components/stacked-meter
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/stacked-meter-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/stacked-meter-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/stacked-meter"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="StackedMeter preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/stacked-meter-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/stacked-meter-docs-dark.mp4" href="https://heroui.pro/docs/native/components/stacked-meter" linkLabel="Preview on HeroUI Pro" aria-label="StackedMeter preview" />
 
 A stacked meter splits a single track into proportional colored segments to show how a whole breaks down into parts, such as the languages of a repository or the categories filling a storage quota.
 
 ## Import
 
 ```tsx
-import { StackedMeter } from 'heroui-native-pro'
+import { StackedMeter } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -44,18 +33,19 @@ import { StackedMeter } from 'heroui-native-pro'
     )}
   </StackedMeter.Legend>
 </StackedMeter>
+
 ```
 
-- **StackedMeter**: Root container that owns the `segments` data. Computes each segment's share of the total (the sum of the values, or a larger `maxValue`) and its formatted value text. With no children it renders the track and the legend; plain string children render a label, the track, and the legend.
-- **StackedMeter.Label**: Title text describing the meter.
-- **StackedMeter.Track**: Rounded horizontal container rendering one segment per non-zero segment, followed by the empty remainder when `maxValue` exceeds the sum. Accepts a render function called once per segment. Exposed to screen readers as a single element summarizing every segment.
-- **StackedMeter.TrackBackground**: Optional theme-aware background container rendered behind the empty remainder of the track. Mounted automatically when the active theme registers default background content (e.g. `glass`). Replace or remove it via the Track's `background` prop.
-- **StackedMeter.Segment**: Animated element sized by the segment's share of the track. Reads its segment from context.
-- **StackedMeter.Legend**: Wrapping row rendering one legend item per segment. Accepts a render function called once per segment.
-- **StackedMeter.LegendItem**: Row describing one segment. Defaults to indicator, label, and value. Exposed to screen readers as a single element.
-- **StackedMeter.LegendIndicator**: Dot painted with the segment's color.
-- **StackedMeter.LegendLabel**: Segment name text.
-- **StackedMeter.LegendValue**: Formatted segment value, rendered with tabular figures.
+* **StackedMeter**: Root container that owns the `segments` data. Computes each segment's share of the total (the sum of the values, or a larger `maxValue`) and its formatted value text. With no children it renders the track and the legend; plain string children render a label, the track, and the legend.
+* **StackedMeter.Label**: Title text describing the meter.
+* **StackedMeter.Track**: Rounded horizontal container rendering one segment per non-zero segment, followed by the empty remainder when `maxValue` exceeds the sum. Accepts a render function called once per segment. Exposed to screen readers as a single element summarizing every segment.
+* **StackedMeter.TrackBackground**: Optional theme-aware background container rendered behind the empty remainder of the track. Mounted automatically when the active theme registers default background content (e.g. `glass`). Replace or remove it via the Track's `background` prop.
+* **StackedMeter.Segment**: Animated element sized by the segment's share of the track. Reads its segment from context.
+* **StackedMeter.Legend**: Wrapping row rendering one legend item per segment. Accepts a render function called once per segment.
+* **StackedMeter.LegendItem**: Row describing one segment. Defaults to indicator, label, and value. Exposed to screen readers as a single element.
+* **StackedMeter.LegendIndicator**: Dot painted with the segment's color.
+* **StackedMeter.LegendLabel**: Segment name text.
+* **StackedMeter.LegendValue**: Formatted segment value, rendered with tabular figures.
 
 ## Usage
 
@@ -67,14 +57,15 @@ Pass the segments and compose the parts. Segments without a `color` are assigned
 const LANGUAGES = [
   { id: 'ts', label: 'TypeScript', value: 96.3 },
   { id: 'css', label: 'CSS', value: 2.6 },
-  { id: 'js', label: 'JavaScript', value: 1.1 }
+  { id: 'js', label: 'JavaScript', value: 1.1 },
 ];
 
 <StackedMeter segments={LANGUAGES}>
   <StackedMeter.Label>Languages</StackedMeter.Label>
   <StackedMeter.Track />
   <StackedMeter.Legend />
-</StackedMeter>
+</StackedMeter>;
+
 ```
 
 ### String children shortcut
@@ -83,6 +74,7 @@ Pass a string as children to auto-render the label, track, and legend.
 
 ```tsx
 <StackedMeter segments={LANGUAGES}>Languages</StackedMeter>
+
 ```
 
 ### Sizes
@@ -106,9 +98,10 @@ Set `color` on a segment to use a color variant. Use `colorClassName` for colors
     { id: 'done', label: 'Done', value: 12, color: 'success' },
     { id: 'review', label: 'In review', value: 5, color: 'warning' },
     { id: 'blocked', label: 'Blocked', value: 2, color: 'danger' },
-    { id: 'swift', label: 'Swift', value: 4, colorClassName: 'bg-[#f05138]' }
+    { id: 'swift', label: 'Swift', value: 4, colorClassName: 'bg-[#f05138]' },
   ]}
 />
+
 ```
 
 ### Capacity
@@ -119,9 +112,11 @@ Set `maxValue` to measure the segments against a fixed capacity. The unused part
 <StackedMeter
   segments={STORAGE}
   maxValue={128}
-  formatOptions={{ style: 'unit', unit: 'gigabyte', maximumFractionDigits: 1 }}>
+  formatOptions={{ style: 'unit', unit: 'gigabyte', maximumFractionDigits: 1 }}
+>
   Storage
 </StackedMeter>
+
 ```
 
 ### Custom legend
@@ -132,7 +127,7 @@ Pass a render function to `StackedMeter.Legend` (or `StackedMeter.Track`). It is
 <StackedMeter segments={segments}>
   <StackedMeter.Track />
   <StackedMeter.Legend className="flex-col items-stretch gap-y-3">
-    {segment => (
+    {(segment) => (
       <StackedMeter.LegendItem className="justify-between">
         <View className="flex-row items-center gap-2">
           <StackedMeter.LegendIndicator />
@@ -145,6 +140,7 @@ Pass a render function to `StackedMeter.Legend` (or `StackedMeter.Track`). It is
     )}
   </StackedMeter.Legend>
 </StackedMeter>
+
 ```
 
 ### Track only
@@ -155,6 +151,7 @@ Render only the track and provide `accessibilityLabel` on the root. It prefixes 
 <StackedMeter segments={segments} accessibilityLabel="Languages">
   <StackedMeter.Track />
 </StackedMeter>
+
 ```
 
 ### Disabled
@@ -163,6 +160,7 @@ Set `isDisabled` to lower the opacity and mark the component as disabled for acc
 
 ```tsx
 <StackedMeter segments={segments} isDisabled />
+
 ```
 
 ### Render function children
@@ -178,28 +176,29 @@ Use a render function on the root to access the computed segment states.
     </>
   )}
 </StackedMeter>
+
 ```
 
 ## Example
 
 ```tsx
-import { StackedMeter } from 'heroui-native-pro'
-import { View } from 'react-native'
+import { StackedMeter } from 'heroui-native-pro';
+import { View } from 'react-native';
 
 const LANGUAGES = [
   {
     id: 'ts',
     label: 'TypeScript',
     value: 96.3,
-    colorClassName: 'bg-[#3178c6]'
+    colorClassName: 'bg-[#3178c6]',
   },
   { id: 'css', label: 'CSS', value: 2.6, colorClassName: 'bg-[#663399]' },
-  { id: 'js', label: 'JavaScript', value: 1.1, colorClassName: 'bg-[#f1e05a]' }
-]
+  { id: 'js', label: 'JavaScript', value: 1.1, colorClassName: 'bg-[#f1e05a]' },
+];
 
 export default function StackedMeterExample() {
   return (
-    <View className="flex-1 items-center justify-center px-5">
+    <View className="flex-1 px-5 items-center justify-center">
       <View className="w-80">
         <StackedMeter segments={LANGUAGES}>
           <StackedMeter.Label>Languages</StackedMeter.Label>
@@ -208,8 +207,9 @@ export default function StackedMeterExample() {
         </StackedMeter>
       </View>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -274,8 +274,8 @@ Extends `StackedMeterSegment` with computed fields.
 
 Animation configuration for the StackedMeter root. Can be:
 
-- `"disable-all"`: Disable all animations including children (cascades down)
-- `undefined`: Use default animations
+* `"disable-all"`: Disable all animations including children (cascades down)
+* `undefined`: Use default animations
 
 ### StackedMeter.Label
 
@@ -319,9 +319,9 @@ Absolute-fill container rendered behind the empty remainder of the track. With n
 
 Animation configuration for `StackedMeter.Segment`. Can be:
 
-- `false` or `"disabled"`: Disable the share transition
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable the share transition
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop               | type                               | default             | description                                   |
 | ------------------ | ---------------------------------- | ------------------- | --------------------------------------------- |
@@ -373,10 +373,11 @@ Animation configuration for `StackedMeter.Segment`. Can be:
 Hook to access the StackedMeter context. Must be used within a `StackedMeter` component.
 
 ```tsx
-import { useStackedMeter } from 'heroui-native-pro'
+import { useStackedMeter } from 'heroui-native-pro';
 
 const { segments, total, remainderPercentage, summaryText, size, isDisabled } =
-  useStackedMeter()
+  useStackedMeter();
+
 ```
 
 #### Returns: StackedMeterContextValue
@@ -396,9 +397,10 @@ const { segments, total, remainderPercentage, summaryText, size, isDisabled } =
 Hook to access the current segment inside a `StackedMeter.Track` or `StackedMeter.Legend` render function (or the default content).
 
 ```tsx
-import { useStackedMeterSegment } from 'heroui-native-pro'
+import { useStackedMeterSegment } from 'heroui-native-pro';
 
-const { segment } = useStackedMeterSegment()
+const { segment } = useStackedMeterSegment();
+
 ```
 
 #### Returns: StackedMeterSegmentContextValue

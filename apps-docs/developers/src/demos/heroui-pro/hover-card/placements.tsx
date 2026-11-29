@@ -1,8 +1,9 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { HoverCard } from '@vezham/react-pro-v3'
-import { Avatar, Button } from '@vezham/react-v3'
+import {Avatar, Button} from "@vezham/react-v3";
+
+import {HoverCard} from "@vezham/react-pro-v3";
 
 function UserProfileCard() {
   return (
@@ -22,6 +23,8 @@ function UserProfileCard() {
       </div>
       <p className="mt-3 pl-px text-sm font-medium">
         Building the future of UI for web & mobile.&nbsp;
+
+
         <span aria-label="confetti" role="img">
           🚀
         </span>
@@ -38,7 +41,7 @@ function UserProfileCard() {
         </div>
       </div>
     </>
-  )
+  );
 }
 
 export function Placements() {
@@ -94,5 +97,5 @@ export function Placements() {
         </HoverCard.Content>
       </HoverCard>
     </div>
-  )
+  );
 }

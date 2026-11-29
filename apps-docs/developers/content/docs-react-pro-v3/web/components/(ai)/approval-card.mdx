@@ -1,0 +1,850 @@
+---
+title: "Approval Card"
+description: "Questions and approvals an agent puts to the user one at a time before it acts."
+sourceUrl: https://heroui.pro/docs/react/components/approval-card
+status: new
+---
+
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
+## Usage
+
+<ComponentPreview name="pro-approval-card-default">
+
+````tsx
+"use client";
+
+import type {ApprovalCardQuestion} from "@vezham/react-pro-v3";
+
+import {useState} from "react";
+
+import {ApprovalCard} from "@vezham/react-pro-v3";
+
+const QUESTIONS: ApprovalCardQuestion[] = [
+  {
+    id: "method",
+    options: [
+      {description: "Face ID or Touch ID, no passwords", id: "passkeys", label: "Passkeys"},
+      {description: "A one-time link sent to their inbox", id: "magic-link", label: "Magic link"},
+      {description: "One click with an account they have", id: "oauth", label: "Google or GitHub"},
+    ],
+    title: "How should users sign in?",
+  },
+  {
+    id: "pages",
+    options: [
+      {description: "Projects, usage, and billing", id: "dashboard", label: "Dashboard"},
+      {description: "Profile, team members, and API keys", id: "settings", label: "Settings"},
+      {description: "Feature flags and support tools", id: "admin", label: "Admin"},
+    ],
+    selectionMode: "multiple",
+    title: "Which pages need sign-in?",
+  },
+  {
+    allowCustom: true,
+    id: "sessions",
+    options: [
+      {description: "Sign out any device instantly", id: "database", label: "Database"},
+      {description: "Nothing to store or look up", id: "cookie", label: "Signed cookie"},
+      {description: "Fast reads that expire on their own", id: "redis", label: "Redis"},
+    ],
+    title: "Where do sessions live?",
+  },
+];
+
+export function Default() {
+  const [outcome, setOutcome] = useState<string | null>(null);
+
+  if (outcome) return <p className="text-muted text-sm">{outcome}</p>;
+
+  return (
+    <ApprovalCard
+      className="w-full max-w-100"
+      questions={QUESTIONS}
+      onDismiss={() => setOutcome("Dismissed. The agent stops here.")}
+      onSubmit={({answers, skipped}) => {
+        const count = Object.keys(answers).length;
+
+        setOutcome(
+          `Sent ${count} ${count === 1 ? "answer" : "answers"}, ${skipped.length} skipped.`,
+        );
+      }}
+    >
+      <ApprovalCard.Header>
+        <ApprovalCard.Title />
+        <ApprovalCard.Dismiss />
+      </ApprovalCard.Header>
+      <ApprovalCard.Content>
+        <ApprovalCard.Options>
+          {(option) => <ApprovalCard.Option value={option.id} />}
+        </ApprovalCard.Options>
+        <ApprovalCard.CustomInput />
+      </ApprovalCard.Content>
+      <ApprovalCard.Footer>
+        <ApprovalCard.Steps>
+          {({question}) => <ApprovalCard.Step id={question.id} />}
+        </ApprovalCard.Steps>
+        <ApprovalCard.StepCount />
+        <ApprovalCard.SkippedCount />
+        <ApprovalCard.Actions>
+          <ApprovalCard.Skip />
+          <ApprovalCard.Continue />
+        </ApprovalCard.Actions>
+      </ApprovalCard.Footer>
+    </ApprovalCard>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Anatomy
+
+```tsx
+import {ApprovalCard} from "@vezham/react-pro-v3";
+
+<ApprovalCard questions={questions}>
+  <ApprovalCard.Header>
+    <ApprovalCard.Title />
+    <ApprovalCard.Dismiss /> {/* Optional */}
+  </ApprovalCard.Header>
+  <ApprovalCard.Content>
+    <ApprovalCard.Options>
+      {(option) => <ApprovalCard.Option value={option.id} />}
+    </ApprovalCard.Options>
+    <ApprovalCard.CustomInput /> {/* Optional: typed answer */}
+  </ApprovalCard.Content>
+  <ApprovalCard.Footer>
+    <ApprovalCard.Steps> {/* Optional */}
+      {({question}) => <ApprovalCard.Step id={question.id} />}
+    </ApprovalCard.Steps>
+    <ApprovalCard.StepCount /> {/* Optional */}
+    <ApprovalCard.SkippedCount /> {/* Optional */}
+    <ApprovalCard.Actions>
+      <ApprovalCard.Skip />
+      <ApprovalCard.Continue />
+    </ApprovalCard.Actions>
+  </ApprovalCard.Footer>
+</ApprovalCard>;
+```
+
+## Custom Approval
+
+A question without `options` asks for approval before one action. Fill the card with what the user is agreeing to.
+
+<ComponentPreview name="pro-approval-card-custom-approval">
+
+````tsx
+"use client";
+
+import type {ApprovalCardQuestion} from "@vezham/react-pro-v3";
+
+import {StarFill} from "@gravity-ui/icons";
+import {Avatar, Checkbox, Chip, Kbd, Label} from "@vezham/react-v3";
+import {useId, useState} from "react";
+
+import {ApprovalCard} from "@vezham/react-pro-v3";
+
+const QUESTIONS: ApprovalCardQuestion[] = [{id: "book", title: "Book Casa Lago"}];
+
+const FACTS = [
+  {label: "Check-in", value: "Fri, Dec 20"},
+  {label: "Check-out", value: "Mon, Dec 23"},
+  {label: "Guests", value: "2 adults"},
+  {label: "Room", value: "Deluxe king"},
+];
+
+const PRICES = [
+  {label: "$289 × 3 nights", value: "$867.00"},
+  {label: "Taxes and fees", value: "$112.71"},
+];
+
+export function CustomApproval() {
+  const metaId = useId();
+  const totalId = useId();
+  const [alwaysAllow, setAlwaysAllow] = useState(false);
+  const [outcome, setOutcome] = useState<string | null>(null);
+
+  if (outcome) return <p className="text-muted text-sm">{outcome}</p>;
+
+  return (
+    <ApprovalCard
+      aria-describedby={`${metaId} ${totalId}`}
+      className="@container w-full max-w-120"
+      questions={QUESTIONS}
+      onSubmit={({answers}) =>
+        setOutcome(
+          "book" in answers
+            ? alwaysAllow
+              ? "Booked Casa Lago. Bookings under $1,000 won't ask again."
+              : "Booked Casa Lago."
+            : "Declined. Nothing was booked.",
+        )
+      }
+      onKeyDown={(event) => {
+        if (event.key !== "Escape") return;
+        event.preventDefault();
+        setOutcome("Declined. Nothing was booked.");
+      }}
+    >
+      <ApprovalCard.Header className="items-center">
+        {/* Concentric with the card: its radius minus the 16px inset (card + header padding). */}
+        <Avatar className="outline-foreground/10 size-14 outline -outline-offset-1 [--avatar-radius:calc(min(32px,var(--radius-3xl))-var(--spacing)*4)]">
+          <Avatar.Image
+            alt=""
+            className="object-cover"
+            src="https://nextuipro.nyc3.cdn.digitaloceanspaces.com/components-images/places/7.jpg"
+          />
+          <Avatar.Fallback>CL</Avatar.Fallback>
+        </Avatar>
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <ApprovalCard.Title />
+          <p className="text-muted flex flex-wrap items-center gap-x-1.5 text-sm" id={metaId}>
+            <span>Bellagio, Lake Como</span>
+            <span aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1">
+              <StarFill aria-hidden="true" className="size-3.5" />
+              4.9
+            </span>
+          </p>
+        </div>
+      </ApprovalCard.Header>
+      <ApprovalCard.Content className="gap-6 px-2 pt-4 pb-3">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 @sm:grid-cols-4">
+          {FACTS.map(({label, value}) => (
+            <div key={label} className="flex flex-col gap-1">
+              <dt className="text-muted text-xs">{label}</dt>
+              <dd className="text-foreground text-sm">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="flex flex-col items-start gap-3">
+          <dl className="flex w-full flex-col gap-2 text-sm">
+            {PRICES.map(({label, value}) => (
+              <div key={label} className="flex justify-between gap-4">
+                <dt className="text-muted">{label}</dt>
+                <dd className="text-foreground tabular-nums">{value}</dd>
+              </div>
+            ))}
+            <div className="text-foreground flex justify-between gap-4 font-medium" id={totalId}>
+              <dt>Total</dt>
+              <dd className="tabular-nums">$979.71</dd>
+            </div>
+          </dl>
+          <Chip color="success" size="sm" variant="soft">
+            Free cancellation until Dec 18
+          </Chip>
+        </div>
+      </ApprovalCard.Content>
+      <ApprovalCard.Footer className="flex-wrap">
+        <Checkbox isSelected={alwaysAllow} variant="secondary" onChange={setAlwaysAllow}>
+          <Checkbox.Content className="gap-2">
+            <Checkbox.Control>
+              <Checkbox.Indicator />
+            </Checkbox.Control>
+            <Label className="text-muted text-xs font-normal">Always allow under $1,000</Label>
+          </Checkbox.Content>
+        </Checkbox>
+        {/* `h-8` keeps Button `sm` at 32px at every width; keycap radius = button radius - 6px gap.
+            Keycaps tint from the button foreground and hide on touch. */}
+        <ApprovalCard.Actions>
+          <ApprovalCard.Skip
+            aria-keyshortcuts="Escape"
+            className="h-8 not-pointer-coarse:pe-1.5"
+            variant="tertiary"
+          >
+            Decline
+            <Kbd
+              aria-hidden="true"
+              className="h-5 min-w-5 rounded-[calc(var(--radius-3xl)-var(--spacing)*1.5)] bg-current/10 px-1 text-xs leading-none text-(--button-fg) inset-ring inset-ring-current/6 *:text-current/70 pointer-coarse:hidden"
+            >
+              <Kbd.Abbr keyValue="escape" />
+            </Kbd>
+          </ApprovalCard.Skip>
+          <ApprovalCard.Continue
+            aria-keyshortcuts="Meta+Enter Control+Enter"
+            className="h-8 not-pointer-coarse:pe-1.5"
+          >
+            Book
+            <Kbd
+              aria-hidden="true"
+              className="h-5 min-w-5 rounded-[calc(var(--radius-3xl)-var(--spacing)*1.5)] bg-current/16 px-1 text-xs leading-none text-(--button-fg) inset-ring inset-ring-current/6 *:text-current/70 pointer-coarse:hidden"
+            >
+              <Kbd.Abbr keyValue="command" />
+              <Kbd.Abbr keyValue="enter" />
+            </Kbd>
+          </ApprovalCard.Continue>
+        </ApprovalCard.Actions>
+      </ApprovalCard.Footer>
+    </ApprovalCard>
+  );
+}
+````
+
+</ComponentPreview>
+
+Continue is always enabled and answers with `{selected: []}`, so the question's id is in `answers`. Skip declines it. To deny on Escape, handle `onKeyDown` on the root. A HeroUI `Kbd` on each action can show its shortcut; hide it on touch screens.
+
+For an AI SDK tool with `needsApproval`, send the decision back with `addToolApprovalResponse`.
+
+```tsx
+<ApprovalCard
+  questions={[{id: "refund", title: "Refund 3 orders"}]}
+  onSubmit={({answers}) =>
+    addToolApprovalResponse({approved: "refund" in answers, id: part.approval.id})
+  }
+/>
+```
+
+## With AI SDK
+
+Define an `ask_user` tool without `execute`, render the card when its part reaches `input-available`, and pass the result to `addToolOutput`.
+
+<ComponentPreview name="pro-approval-card-with-ai-sdk">
+
+````tsx
+"use client";
+
+import type {AskUserInput} from "./mock-chat";
+import type {ApprovalCardQuestion, ApprovalCardSubmitResult} from "@vezham/react-pro-v3";
+
+import {ApprovalCard} from "@vezham/react-pro-v3";
+
+import {useChat} from "./mock-chat";
+
+// Models send labels, so each label doubles as the option id. Only the last question takes a typed answer.
+const toQuestions = ({questions}: AskUserInput): ApprovalCardQuestion[] =>
+  questions.map(({multiSelect, options, question}, index) => ({
+    allowCustom: index === questions.length - 1,
+    id: question,
+    options: options.map((option) => ({...option, id: option.label})),
+    selectionMode: multiSelect ? "multiple" : "single",
+    title: question,
+  }));
+
+const toSummary = ({input, output}: {input: AskUserInput; output: ApprovalCardSubmitResult}) => {
+  const total = input.questions.length;
+
+  return `Answered ${Object.keys(output.answers).length} of ${total} ${total === 1 ? "question" : "questions"}`;
+};
+
+export function WithAiSdk() {
+  const {addToolOutput, messages, ref} = useChat();
+
+  return (
+    <div ref={ref} className="flex w-full max-w-100 flex-col gap-4">
+      {messages.map((message) => (
+        <div key={message.id} className="flex flex-col gap-3">
+          {message.parts.map((part, index) => {
+            if (part.type === "text") {
+              return (
+                <p
+                  key={index}
+                  className={message.role === "user" ? "text-sm font-medium" : "text-sm"}
+                >
+                  {part.text}
+                </p>
+              );
+            }
+
+            // A finished part keeps a trace of the decision when the chat reloads.
+            if (part.state === "output-error" || part.state === "output-available") {
+              return (
+                <p key={part.toolCallId} className="text-muted text-sm">
+                  {part.state === "output-error" ? "Dismissed" : toSummary(part)}
+                </p>
+              );
+            }
+
+            if (part.state !== "input-available") return null;
+
+            const {toolCallId} = part;
+            const questions = toQuestions(part.input);
+
+            return (
+              <ApprovalCard
+                key={toolCallId}
+                questions={questions}
+                onSubmit={(output) => addToolOutput({output, tool: "ask_user", toolCallId})}
+                onDismiss={() =>
+                  addToolOutput({
+                    errorText: "The user dismissed the questions.",
+                    state: "output-error",
+                    tool: "ask_user",
+                    toolCallId,
+                  })
+                }
+              >
+                <ApprovalCard.Header>
+                  <ApprovalCard.Title />
+                  <ApprovalCard.Dismiss />
+                </ApprovalCard.Header>
+                <ApprovalCard.Content>
+                  <ApprovalCard.Options>
+                    {(option) => <ApprovalCard.Option value={option.id} />}
+                  </ApprovalCard.Options>
+                  <ApprovalCard.CustomInput />
+                </ApprovalCard.Content>
+                <ApprovalCard.Footer>
+                  {/* Placed parts always render, so hide the dots and count for one question. */}
+                  {questions.length > 1 ? (
+                    <>
+                      <ApprovalCard.Steps>
+                        {({question}) => <ApprovalCard.Step id={question.id} />}
+                      </ApprovalCard.Steps>
+                      <ApprovalCard.StepCount />
+                    </>
+                  ) : null}
+                  <ApprovalCard.SkippedCount />
+                  <ApprovalCard.Actions>
+                    <ApprovalCard.Skip />
+                    <ApprovalCard.Continue />
+                  </ApprovalCard.Actions>
+                </ApprovalCard.Footer>
+              </ApprovalCard>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+packages/react/src/components/approval-card/demos/mock-chat.ts
+
+```tsx
+import type {ApprovalCardSubmitResult} from "@vezham/react-pro-v3";
+
+import {useEffect, useRef, useState} from "react";
+
+// A stand-in for `useChat` from `@ai-sdk/react` (AI SDK 5 and later) with one `ask_user` tool call.
+
+export type AskUserInput = {
+  questions: {
+    multiSelect: boolean;
+    options: {description?: string; label: string}[];
+    question: string;
+  }[];
+};
+
+type AskUserPart = {toolCallId: string; type: "tool-ask_user"} & (
+  | {input?: undefined; state: "input-streaming"}
+  | {input: AskUserInput; state: "input-available"}
+  | {input: AskUserInput; output: ApprovalCardSubmitResult; state: "output-available"}
+  | {errorText: string; input: AskUserInput; state: "output-error"}
+);
+
+type UIPart = AskUserPart | {text: string; type: "text"};
+
+export type UIMessage = {
+  id: string;
+  parts: UIPart[];
+  role: "assistant" | "user";
+};
+
+type AddToolOutputOptions = {tool: "ask_user"; toolCallId: string} & (
+  | {errorText?: never; output: ApprovalCardSubmitResult; state?: "output-available"}
+  | {errorText: string; output?: never; state: "output-error"}
+);
+
+const INPUT: AskUserInput = {
+  questions: [
+    {
+      multiSelect: false,
+      options: [
+        {description: "Lands Saturday 3:20 PM, $1,240", label: "11:05 AM nonstop"},
+        {description: "Lands Saturday 6:55 PM, $860", label: "8:40 AM one-stop"},
+        {description: "Lands Sunday 5:30 AM, $790", label: "11:50 PM red-eye"},
+      ],
+      question: "Which flight works best?",
+    },
+    {
+      multiSelect: true,
+      options: [
+        {description: "23 kg, $75 each way", label: "Checked bag"},
+        {description: "Aisle seat in row 14, $120", label: "Extra legroom"},
+        {description: "A driver waiting at arrivals, $95", label: "Airport pickup"},
+      ],
+      question: "Anything to add?",
+    },
+  ],
+};
+
+const PROMPT: UIMessage = {
+  id: "message-1",
+  parts: [{text: "Book me a flight to Tokyo next Friday", type: "text"}],
+  role: "user",
+};
+
+const INTRO = "I found three flights. Two quick questions first.";
+const TOOL_CALL_ID = "call-1";
+const INPUT_MS = 800;
+const REPLY_MS = 600;
+
+const toReply = (part: AskUserPart) => {
+  if (part.state === "output-error") return "Stopped. Nothing was booked.";
+  if (part.state !== "output-available") return null;
+
+  const flight = part.output.answers[INPUT.questions[0]!.question];
+
+  if (flight?.selected[0]) return `Booking the ${flight.selected[0]} flight.`;
+  if (flight?.custom) return `Searching again for "${flight.custom}".`;
+
+  return "No flight picked, so I'll keep looking.";
+};
+
+export function useChat() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const [part, setPart] = useState<AskUserPart>({
+    state: "input-streaming",
+    toolCallId: TOOL_CALL_ID,
+    type: "tool-ask_user",
+  });
+  const [reply, setReply] = useState<string | null>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+
+    if (!element) return;
+
+    const observer = new IntersectionObserver(([entry]) => setIsVisible(!!entry?.isIntersecting));
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, []);
+
+  // The tool call arrives once the demo is on screen.
+  useEffect(() => {
+    if (!isVisible || part.state !== "input-streaming") return;
+
+    const timer = setTimeout(
+      () => setPart((current) => ({...current, input: INPUT, state: "input-available"})),
+      INPUT_MS,
+    );
+
+    return () => clearTimeout(timer);
+  }, [isVisible, part.state]);
+
+  // `sendAutomaticallyWhen` resumes the run once the output is in.
+  useEffect(() => {
+    const text = toReply(part);
+
+    if (!text) return;
+
+    const timer = setTimeout(() => setReply(text), REPLY_MS);
+
+    return () => clearTimeout(timer);
+  }, [part]);
+
+  const addToolOutput = (options: AddToolOutputOptions) => {
+    if (part.state !== "input-available" || options.toolCallId !== part.toolCallId) return;
+
+    setPart(
+      options.state === "output-error"
+        ? {...part, errorText: options.errorText, state: "output-error"}
+        : {...part, output: options.output, state: "output-available"},
+    );
+  };
+
+  const answer: UIMessage = {
+    id: "message-2",
+    parts: [
+      {text: INTRO, type: "text"},
+      part,
+      ...(reply ? [{text: reply, type: "text" as const}] : []),
+    ],
+    role: "assistant",
+  };
+
+  return {addToolOutput, messages: [PROMPT, answer], ref};
+}
+```
+
+```ts
+const askUser = tool({
+  description: "Ask the user before acting when a choice is theirs to make.",
+  inputSchema: z.object({
+    questions: z.array(
+      z.object({
+        multiSelect: z.boolean(),
+        options: z.array(z.object({description: z.string().optional(), label: z.string()})),
+        question: z.string(),
+      }),
+    ),
+  }),
+});
+```
+
+A dismissal sends `state: "output-error"`. Set `sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls` on `useChat` so the run resumes once the output is in. To keep the decision visible after a reload, render a one-line summary for parts in `output-available` or `output-error`.
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+The Approval Card component uses these CSS classes:
+
+#### Base Classes
+
+* `.approval-card`: Root group, also a HeroUI `.card`
+
+#### Header Classes
+
+* `.approval-card__header`: Title and dismiss button row
+* `.approval-card__title`: Current question
+* `.approval-card__dismiss`: Dismiss button in the top-end corner
+
+#### Content Classes
+
+* `.approval-card__content`: Current question, a tab panel while `ApprovalCard.Steps` is placed
+* `.approval-card__options`: Radio or checkbox group
+* `.approval-card__option-list`: Scrolling list with the bottom fade
+* `.approval-card__option`: Option row
+* `.approval-card__option-content`: Clickable label that covers the row
+* `.approval-card__option-control`: Radio or checkbox control
+* `.approval-card__option-label`: Option label
+* `.approval-card__option-description`: Option description
+* `.approval-card__custom-input`: Typed answer
+
+#### Footer Classes
+
+* `.approval-card__footer`: Steps, count, and actions row
+* `.approval-card__steps`: Tab list of step dots
+* `.approval-card__step`: Step dot
+* `.approval-card__step-count`: "2/3" count
+* `.approval-card__step-count-current`: Current number in the count
+* `.approval-card__skipped-count`: "N skipped" next to the count on the last question
+* `.approval-card__actions`: Skip and Continue
+* `.approval-card__skip`: Skip button, `size="sm"`
+* `.approval-card__continue`: Continue or Send button, `size="sm"`
+* `.approval-card__continue-label`: Continue or Send label, or the text a `Continue` function returns, sized to the wider of the two
+
+### Interactive States
+
+* **Hover**: `[data-hovered]` on `.approval-card__step` (dot color), and `[data-hovered="true"]` on `.approval-card__option-content` (row fill on `.approval-card__option`)
+* **Focus visible**: `[data-focus-visible]` on `.approval-card__step` (focus ring)
+
+### Data Attributes
+
+* `[data-current]` on `.approval-card__step`: Current question, drawn as a pill
+* `[data-answered]` on `.approval-card__step`: Answered question
+* `[data-edge]` on `.approval-card__step`: Smaller dot at the edge of the window of `maxVisible` dots
+* `[data-hidden]` on `.approval-card__step`: Outside the window
+* `[data-single]` on `.approval-card__steps` and `.approval-card__step-count`: The card has one question
+* `[data-last-step]` on `.approval-card__skipped-count`: The last question is shown
+* `[data-empty]` on `.approval-card__skipped-count`: No other question is unanswered. The count is hidden unless `[data-last-step]` is set and `[data-empty]` is not
+* `[data-swapped]` on `.approval-card__title`, `.approval-card__content`, `.approval-card__skipped-count`, and `.approval-card__continue-label`: Shown after a question change, which plays the enter transition
+
+### CSS Variables
+
+* `--approval-card-color-duration`, `--approval-card-color-ease`: Step dot color (default: `150ms`, `var(--ease-smooth)`)
+* `--approval-card-swap-duration`, `--approval-card-swap-ease`: Question change fade (default: `200ms`, `var(--ease-out-quint)`)
+* `--approval-card-swap-offset`, `--approval-card-swap-blur`: Rise and blur a new question starts from (default: `calc(var(--spacing) * 1)`, `2px`)
+* `--approval-card-step-duration`, `--approval-card-step-ease`: Step dot width (default: `var(--approval-card-swap-duration)`, `var(--ease-in-out-quart)`)
+* `--approval-card-reduced-duration`: Question change fade under `prefers-reduced-motion: reduce`, where a new question fades in without moving or blurring and the dots switch width at once while their color still fades (default: `120ms`)
+* `--approval-card-options-max-height`: Height before the list scrolls (default: `calc(var(--spacing) * 48)`)
+* `--approval-card-fade-size`: Fade at the scrolling edge (default: `calc(var(--spacing) * 6)`)
+* `--approval-card-control-size`: Radio or checkbox size, used to center it on the first label line (default: `calc(var(--spacing) * 4)`)
+* `--approval-card-dot-answered`: Answered dot color, also used to hover an unanswered dot (default: `color-mix(in oklab, var(--color-muted) 45%, transparent)`)
+* `--approval-card-dot-size`, `--approval-card-pill-width`, `--approval-card-edge-size`: Dot, current pill, and edge dot sizes (default: `calc(var(--spacing) * 1.5)`, `calc(var(--spacing) * 5)`, `calc(var(--spacing) * 1)`)
+* `--approval-card-step-hit-size`, `--approval-card-step-gap`: Step hit area height and gap (default: `calc(var(--spacing) * 6)`, `calc(var(--spacing) * 1.5)`)
+
+## API Reference
+
+### ApprovalCard
+
+Wraps HeroUI [Card](https://heroui.com/docs/react/components/card). Supports native `div` props.
+
+Continue waits for an answer and reads Send on the last question. Skip clears the answer, calls `onSkip`, and moves on, or sends on the last question. The dismiss button calls `onDismiss`, and your app ends the set. `onSubmit` receives `{answers, skipped}`, where `answers` holds only the answered questions.
+
+Without children, the card renders the Anatomy layout, with `Dismiss` only when `onDismiss` is set and `Steps` and `StepCount` only for more than one question. With children, it renders only the parts you place. `Header`, `Content`, `Footer`, and `Actions` render only their children; `Options` and `Steps` render one item per option or question unless you pass children. Placed parts render for any question count, so gate `Steps` and `StepCount` with `questions.length > 1` or hide them with `[data-single]`. The card fills its container, so set a width, such as `max-w-100`.
+
+| Prop           | Type                                                      | Default     | Description                                                  |
+| -------------- | --------------------------------------------------------- | ----------- | ------------------------------------------------------------ |
+| `questions`    | `ApprovalCardQuestion[]`                                  | -           | Questions asked one at a time                                |
+| `value`        | `ApprovalCardValue`                                       | -           | Answers when controlled                                      |
+| `defaultValue` | `ApprovalCardValue`                                       | `{}`        | Initial answers when uncontrolled                            |
+| `onChange`     | `(value: ApprovalCardValue) => void`                      | -           | Called on every answer change                                |
+| `currentStep`  | `number`                                                  | -           | Index of the shown question when controlled                  |
+| `defaultStep`  | `number`                                                  | `0`         | Index of the first shown question when uncontrolled          |
+| `onStepChange` | `(step: number) => void`                                  | -           | Called when the shown question changes                       |
+| `onSubmit`     | `(result: ApprovalCardSubmitResult) => void`              | -           | Called by Send, or by Skip on the last question              |
+| `onSkip`       | `(questionId: string) => void`                            | -           | Called with the id of a skipped question                     |
+| `onDismiss`    | `() => void`                                              | -           | Called by the dismiss button                                 |
+| `variant`      | `"transparent" \| "default" \| "secondary" \| "tertiary"` | `"default"` | Card variant                                                 |
+| `children`     | `ReactNode`                                               | -           | Replaces the default layout with the placed parts            |
+| `render`       | `DOMRenderFunction`                                       | -           | Custom render function to override the default `div` element |
+
+### ApprovalCard.Title
+
+The current question's title, or its children. While placed, it labels the card and the options. Supports native `div` props.
+
+The card is a `group` labelled by `ApprovalCard.Title`. Without a placed `Title`, the card takes the question's title as its `aria-label`. The title is not a heading, so the chat keeps its outline.
+
+### ApprovalCard.Dismiss
+
+Extends HeroUI `CloseButton` props. Renders an X labelled "Dismiss" and calls `onDismiss` on press. In `ApprovalCard.Header`, it sits in the card's top-end corner like the HeroUI Modal close button, and the title keeps clear of it. The default layout renders it only when `onDismiss` is set.
+
+### ApprovalCard.Options
+
+Extends HeroUI `RadioGroup` props in `"single"` mode and `CheckboxGroup` props in `"multiple"` mode, with `variant="secondary"`. The card owns the answer and the markup, so `value`, `defaultValue`, `onChange`, `validate`, and `render` are left out, and `className` and `style` take plain values. Renders nothing when the question has no options.
+
+| Prop       | Type                                                           | Default | Description                                                                                                                     |
+| ---------- | -------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `children` | `ReactNode \| ((option: ApprovalCardOptionItem) => ReactNode)` | -       | `ApprovalCard.Option` elements, or a function that renders one for each option of the shown question. One per option by default |
+
+### ApprovalCard.Option
+
+Extends HeroUI `Radio` props in `"single"` mode and `Checkbox` props in `"multiple"` mode, without `render` and with plain `className` and `style`.
+
+| Prop       | Type        | Default | Description                                              |
+| ---------- | ----------- | ------- | -------------------------------------------------------- |
+| `value`    | `string`    | -       | Id of an option of the current question                  |
+| `children` | `ReactNode` | -       | Replaces the label; the control and the description stay |
+
+### ApprovalCard.CustomInput
+
+Extends HeroUI `Input` props except `value` and `defaultValue`, which the card controls, with `variant="secondary"`, `placeholder="Something else…"`, and `aria-label="Other answer"`. Renders when the question sets `allowCustom`.
+
+### ApprovalCard.SkippedCount
+
+Shown on the last question when others have no answer; otherwise it stays mounted and CSS hides it through `[data-last-step]` and `[data-empty]`. Supports native `div` props.
+
+| Prop       | Type                                                                             | Default | Description                      |
+| ---------- | -------------------------------------------------------------------------------- | ------- | -------------------------------- |
+| `children` | `ReactNode \| ((renderProps: ApprovalCardSkippedCountRenderProps) => ReactNode)` | -       | Replaces the default "N skipped" |
+
+`ApprovalCardSkippedCountRenderProps` is `{count}`.
+
+### ApprovalCard.Steps
+
+Tab list labelled "Questions". While placed, the content becomes its tab panel; without it, the content is a plain container with no tab roles. It renders for any question count and sets `[data-single]` for one question. Supports native `div` props.
+
+| Prop         | Type                                                                     | Default | Description                                                                                                        |
+| ------------ | ------------------------------------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------ |
+| `children`   | `ReactNode \| ((renderProps: ApprovalCardStepRenderProps) => ReactNode)` | -       | `ApprovalCard.Step` elements, or a function that renders one for each question. One `Step` per question by default |
+| `maxVisible` | `number`                                                                 | `7`     | Dots shown at once; past it, the window follows the current question                                               |
+
+`ApprovalCardStepRenderProps` is `{index, isAnswered, question}`, with a 0-based `index`.
+
+### ApprovalCard.Step
+
+Supports native `div` props. Its `aria-label` defaults to "Question 2, answered" or "Question 2, not answered".
+
+| Prop | Type     | Default | Description        |
+| ---- | -------- | ------- | ------------------ |
+| `id` | `string` | -       | Id of the question |
+
+### ApprovalCard.StepCount
+
+Shows "2/3" and announces "Question 2 of 3" in a polite live region. It renders for any question count and sets `[data-single]` for one question. Supports native `div` props.
+
+| Prop       | Type                                                                          | Default | Description                                                       |
+| ---------- | ----------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------- |
+| `children` | `ReactNode \| ((renderProps: ApprovalCardStepCountRenderProps) => ReactNode)` | -       | Replaces the announced "Question 2 of 3"; the visible "2/3" stays |
+
+`ApprovalCardStepCountRenderProps` is `{current, total}`, the 1-based number of the shown question and the question count.
+
+### ApprovalCard.Skip
+
+Extends HeroUI `Button` props, with `variant="ghost"` and `size="sm"`. Children replace "Skip". Hidden when the question sets `allowSkip: false`.
+
+### ApprovalCard.Continue
+
+Extends HeroUI `Button` props, with `variant="primary"` and `size="sm"`. Disabled until the question is answered. On a confirmation it is always enabled and answers with `{selected: []}`.
+
+| Prop       | Type                                                                         | Default | Description                    |
+| ---------- | ---------------------------------------------------------------------------- | ------- | ------------------------------ |
+| `children` | `ReactNode \| ((renderProps: ApprovalCardContinueRenderProps) => ReactNode)` | -       | Replaces "Continue" and "Send" |
+
+`ApprovalCardContinueRenderProps` is `{isLastStep}`. When the function returns text, the button keeps the width of the wider label, so Skip stays in place on the last question.
+
+### ApprovalCard.Header, ApprovalCard.Content, ApprovalCard.Footer, ApprovalCard.Actions
+
+Layout parts that render only their children. Support native `div` props.
+
+### ApprovalCardQuestion
+
+| Field           | Type                       | Default    | Description                                                                                                                                                                                         |
+| --------------- | -------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`            | `string`                   | -          | Unique id, used as the key in `ApprovalCardValue`                                                                                                                                                   |
+| `title`         | `string`                   | -          | Question shown in the header                                                                                                                                                                        |
+| `options`       | `ApprovalCardOptionItem[]` | -          | Optional. Options in order; keys 1 to 9 pick them. Without options or `allowCustom`, the question is a confirmation that Continue approves and Skip declines                                        |
+| `selectionMode` | `"single" \| "multiple"`   | `"single"` | Pick one option or several. In `"single"` mode, typing a custom answer clears the radio and picking a radio clears the text. In `"multiple"` mode, the typed answer is sent with the ticked options |
+| `allowCustom`   | `boolean`                  | `false`    | Shows a text field for an answer that isn't listed                                                                                                                                                  |
+| `allowSkip`     | `boolean`                  | `true`     | Shows Skip                                                                                                                                                                                          |
+
+`ApprovalCardOptionItem` is `{id, label, description?}`. `ApprovalCardValue` maps question ids to `{selected, custom?}`, the picked option ids and the typed answer. `ApprovalCardSubmitResult` is `{answers, skipped}`, the answered questions with the typed answer trimmed and the ids of the rest in order.
+
+### Localization
+
+| Default text                                       | Where                                  | Override                                                                                          |
+| -------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| "Continue", "Send"                                 | `ApprovalCard.Continue`                | Function child receiving `{isLastStep}`                                                           |
+| "Skip"                                             | `ApprovalCard.Skip`                    | Children                                                                                          |
+| "Something else…"                                  | `ApprovalCard.CustomInput` placeholder | `placeholder`                                                                                     |
+| "N skipped"                                        | `ApprovalCard.SkippedCount`            | Function child receiving `{count}`                                                                |
+| "Dismiss" (announced)                              | `ApprovalCard.Dismiss`                 | `aria-label`                                                                                      |
+| "Other answer" (announced)                         | `ApprovalCard.CustomInput`             | `aria-label`                                                                                      |
+| "Questions" (announced)                            | `ApprovalCard.Steps`                   | `aria-label`                                                                                      |
+| "Question 2, answered", "Question 2, not answered" | `ApprovalCard.Step`                    | `aria-label` on each `Step`; a function child of `Steps` receives `{index, isAnswered, question}` |
+| "Question 2 of 3" (announced)                      | `ApprovalCard.StepCount`               | Function child receiving `{current, total}`                                                       |
+
+Passing children to `ApprovalCard` replaces the default layout, so place every part you still need when you override a string.
+
+```tsx
+<ApprovalCard questions={questions} onDismiss={onDismiss}>
+  <ApprovalCard.Header>
+    <ApprovalCard.Title />
+    <ApprovalCard.Dismiss aria-label={t("approval.dismiss")} />
+  </ApprovalCard.Header>
+  <ApprovalCard.Content>
+    <ApprovalCard.Options />
+    <ApprovalCard.CustomInput
+      aria-label={t("approval.otherLabel")}
+      placeholder={t("approval.other")}
+    />
+  </ApprovalCard.Content>
+  <ApprovalCard.Footer>
+    <ApprovalCard.Steps aria-label={t("approval.questions")}>
+      {({index, isAnswered, question}) => (
+        <ApprovalCard.Step
+          aria-label={t("approval.step", {answered: isAnswered, number: index + 1})}
+          id={question.id}
+        />
+      )}
+    </ApprovalCard.Steps>
+    <ApprovalCard.StepCount>
+      {({current, total}) => t("approval.stepCount", {current, total})}
+    </ApprovalCard.StepCount>
+    <ApprovalCard.SkippedCount>
+      {({count}) => t("approval.skipped", {count})}
+    </ApprovalCard.SkippedCount>
+    <ApprovalCard.Actions>
+      <ApprovalCard.Skip>{t("approval.skip")}</ApprovalCard.Skip>
+      <ApprovalCard.Continue>
+        {({isLastStep}) => t(isLastStep ? "approval.send" : "approval.continue")}
+      </ApprovalCard.Continue>
+    </ApprovalCard.Actions>
+  </ApprovalCard.Footer>
+</ApprovalCard>
+```
+
+## Accessibility
+
+| Key                   | Action                                                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Arrow keys, Home, End | Move between questions while `ApprovalCard.Steps` is placed                                                                    |
+| 1 to 9                | Pick an option by position while focus is in the card, except in a text field. Skips disabled options and options not rendered |
+| Enter                 | On an option or in the custom input, acts as Continue, or Send on the last question. Does nothing while Continue is disabled   |
+| Cmd+Enter, Ctrl+Enter | Acts as Continue anywhere in the card, including text fields, while Continue is enabled                                        |
+
+* Cmd+Enter and Ctrl+Enter are ignored during IME composition and after a root `onKeyDownCapture` calls `preventDefault`.
+* The card never takes focus when it appears. After Continue or Skip, focus moves to the next question's picked or first option.
+* There is no built-in Escape. To return focus to the composer, or to deny an approval, handle `onKeyDown` on the root.

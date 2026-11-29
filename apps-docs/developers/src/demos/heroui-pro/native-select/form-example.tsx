@@ -1,26 +1,24 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import {Button, Description, Label} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { NativeSelect } from '@vezham/react-pro-v3'
-import { Button, Description, Label } from '@vezham/react-v3'
+import {NativeSelect} from "@vezham/react-pro-v3";
 
 export function FormExample() {
-  const [submitted, setSubmitted] = useState<Record<string, string> | null>(
-    null
-  )
+  const [submitted, setSubmitted] = useState<Record<string, string> | null>(null);
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const formData = new FormData(e.currentTarget)
-    const data: Record<string, string> = {}
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const data: Record<string, string> = {};
 
     formData.forEach((val, key) => {
-      data[key] = val.toString()
-    })
-    setSubmitted(data)
-  }
+      data[key] = val.toString();
+    });
+    setSubmitted(data);
+  };
 
   return (
     <form className="flex w-[300px] flex-col gap-4" onSubmit={onSubmit}>
@@ -69,5 +67,5 @@ export function FormExample() {
         </pre>
       )}
     </form>
-  )
+  );
 }

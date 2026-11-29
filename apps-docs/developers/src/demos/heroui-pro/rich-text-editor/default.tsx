@@ -1,11 +1,11 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
-import type {} from '@tiptap/starter-kit'
+"use client";
+import type {} from "@tiptap/starter-kit";
 
-import { RichTextEditor } from '@vezham/react-pro-v3/rich-text-editor'
+import {RichTextEditor} from "@vezham/react-pro-v3/rich-text-editor";
 
-import { BubbleToolbar, DefaultToolbar } from './default-toolbar'
-import { featureOverview } from './documents'
+import {BubbleToolbar, DefaultToolbar} from "./default-toolbar";
+import {featureOverview} from "./documents";
 
 export function Default() {
   return (
@@ -20,5 +20,5 @@ export function Default() {
         </RichTextEditor.Footer>
       </RichTextEditor.Shell>
     </RichTextEditor>
-  )
+  );
 }

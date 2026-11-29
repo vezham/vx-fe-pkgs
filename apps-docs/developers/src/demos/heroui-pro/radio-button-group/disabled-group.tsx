@@ -1,22 +1,15 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { NumberValue, RadioButtonGroup } from '@vezham/react-pro-v3'
-import { Description, Label } from '@vezham/react-v3'
+import {Description, Label} from "@vezham/react-v3";
+
+import {NumberValue, RadioButtonGroup} from "@vezham/react-pro-v3";
 
 const plans = [
-  {
-    description: 'For individuals and small projects',
-    price: 5,
-    value: 'starter'
-  },
-  { description: 'For growing teams and businesses', price: 15, value: 'pro' },
-  {
-    description: 'For large organizations at scale',
-    price: 45,
-    value: 'enterprise'
-  }
-]
+  {description: "For individuals and small projects", price: 5, value: "starter"},
+  {description: "For growing teams and businesses", price: 15, value: "pro"},
+  {description: "For large organizations at scale", price: 45, value: "enterprise"},
+];
 
 export function DisabledGroup() {
   return (
@@ -25,10 +18,11 @@ export function DisabledGroup() {
       className="w-[min(360px,calc(100vw-2rem))]"
       defaultValue="pro"
       name="plan-disabled"
-      variant="secondary">
+      variant="secondary"
+    >
       <Label>Select a plan</Label>
       <Description>Plan changes are temporarily unavailable.</Description>
-      {plans.map(plan => (
+      {plans.map((plan) => (
         <RadioButtonGroup.Item key={plan.value} value={plan.value}>
           <RadioButtonGroup.Indicator />
           <RadioButtonGroup.ItemContent>
@@ -39,7 +33,8 @@ export function DisabledGroup() {
               currency="USD"
               maximumFractionDigits={0}
               style="currency"
-              value={plan.price}>
+              value={plan.price}
+            >
               <NumberValue.Suffix>
                 <span className="text-muted text-xs font-normal">/mo</span>
               </NumberValue.Suffix>
@@ -48,5 +43,5 @@ export function DisabledGroup() {
         </RadioButtonGroup.Item>
       ))}
     </RadioButtonGroup>
-  )
+  );
 }

@@ -1,37 +1,27 @@
 ---
-title: 'Radio Button Group'
-description: 'A single-selection button group with card-style radio options, icons, and custom indicators.'
+title: "Radio Button Group"
+description: "A single-selection button group with card-style radio options, icons, and custom indicators."
 sourceUrl: https://heroui.pro/docs/react/components/radio-button-group
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
 <ComponentPreview name="pro-radio-button-group-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { NumberValue, RadioButtonGroup } from '@vezham/react-pro-v3'
-import { Description, Label } from '@vezham/react-v3'
+import {Description, Label} from "@vezham/react-v3";
+
+import {NumberValue, RadioButtonGroup} from "@vezham/react-pro-v3";
 
 const plans = [
-  {
-    description: 'For individuals and small projects',
-    price: 5,
-    value: 'starter'
-  },
-  { description: 'For growing teams and businesses', price: 15, value: 'pro' },
-  {
-    description: 'For large organizations at scale',
-    price: 45,
-    value: 'enterprise'
-  }
-]
+  {description: "For individuals and small projects", price: 5, value: "starter"},
+  {description: "For growing teams and businesses", price: 15, value: "pro"},
+  {description: "For large organizations at scale", price: 45, value: "enterprise"},
+];
 
 export function Default() {
   return (
@@ -39,10 +29,11 @@ export function Default() {
       className="w-[min(360px,calc(100vw-2rem))]"
       defaultValue="pro"
       name="plan"
-      variant="secondary">
+      variant="secondary"
+    >
       <Label>Select a plan</Label>
       <Description>Choose the plan that suits your needs</Description>
-      {plans.map(plan => (
+      {plans.map((plan) => (
         <RadioButtonGroup.Item key={plan.value} value={plan.value}>
           <RadioButtonGroup.Indicator />
           <RadioButtonGroup.ItemContent>
@@ -53,7 +44,8 @@ export function Default() {
               currency="USD"
               maximumFractionDigits={0}
               style="currency"
-              value={plan.price}>
+              value={plan.price}
+            >
               <NumberValue.Suffix>
                 <span className="text-muted text-xs font-normal">/mo</span>
               </NumberValue.Suffix>
@@ -62,58 +54,42 @@ export function Default() {
         </RadioButtonGroup.Item>
       ))}
     </RadioButtonGroup>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 ## Anatomy
 
-Import the RadioButtonGroup component and access all parts using dot notation.
-
 ```tsx
-import { RadioButtonGroup } from '@vezham/react-pro-v3'
+import {RadioButtonGroup} from "@vezham/react-pro-v3";
 
 <RadioButtonGroup>
   <RadioButtonGroup.Item>
-    <RadioButtonGroup.ItemIcon />
-    <RadioButtonGroup.ItemContent />
-    <RadioButtonGroup.Indicator />
+    <RadioButtonGroup.ItemIcon /> {/* Optional */}
+    <RadioButtonGroup.ItemContent>{/* ... */}</RadioButtonGroup.ItemContent>
+    <RadioButtonGroup.Indicator /> {/* Optional */}
   </RadioButtonGroup.Item>
-</RadioButtonGroup>
+</RadioButtonGroup>;
 ```
 
 ## Delivery And Payment
 
 <ComponentPreview name="pro-radio-button-group-delivery-and-payment">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { NumberValue, RadioButtonGroup } from '@vezham/react-pro-v3'
-import { Description, Label } from '@vezham/react-v3'
+import {Description, Label} from "@vezham/react-v3";
+
+import {NumberValue, RadioButtonGroup} from "@vezham/react-pro-v3";
 
 const deliveryOptions = [
-  {
-    description: '4-10 business days',
-    price: 5,
-    title: 'Standard',
-    value: 'standard'
-  },
-  {
-    description: '2-5 business days',
-    price: 16,
-    title: 'Express',
-    value: 'express'
-  },
-  {
-    description: '1 business day',
-    price: 25,
-    title: 'Super Fast',
-    value: 'super-fast'
-  }
-]
+  {description: "4-10 business days", price: 5, title: "Standard", value: "standard"},
+  {description: "2-5 business days", price: 16, title: "Express", value: "express"},
+  {description: "1 business day", price: 25, title: "Super Fast", value: "super-fast"},
+];
 
 const VisaIcon = () => (
   <svg fill="none" height={24} viewBox="0 0 512 512" width={24}>
@@ -122,7 +98,7 @@ const VisaIcon = () => (
       fill="#1434CB"
     />
   </svg>
-)
+);
 
 const MasterCardIcon = () => (
   <svg fill="none" height={24} viewBox="0 0 512 512" width={24}>
@@ -136,7 +112,7 @@ const MasterCardIcon = () => (
       fill="#F79E1B"
     />
   </svg>
-)
+);
 
 const PayPalIcon = () => (
   <svg fill="none" height={24} viewBox="0 0 512 512" width={24}>
@@ -153,28 +129,18 @@ const PayPalIcon = () => (
       fill="#253B80"
     />
   </svg>
-)
+);
 
 const paymentOptions = [
+  {description: "Exp. on 01/2026", icon: <VisaIcon />, title: "**** 0123", value: "visa"},
   {
-    description: 'Exp. on 01/2026',
-    icon: <VisaIcon />,
-    title: '**** 0123',
-    value: 'visa'
-  },
-  {
-    description: 'Exp. on 06/2028',
+    description: "Exp. on 06/2028",
     icon: <MasterCardIcon />,
-    title: '**** 8304',
-    value: 'mastercard'
+    title: "**** 8304",
+    value: "mastercard",
   },
-  {
-    description: 'Pay with PayPal',
-    icon: <PayPalIcon />,
-    title: 'PayPal',
-    value: 'paypal'
-  }
-]
+  {description: "Pay with PayPal", icon: <PayPalIcon />, title: "PayPal", value: "paypal"},
+];
 
 export function DeliveryAndPayment() {
   return (
@@ -185,9 +151,10 @@ export function DeliveryAndPayment() {
           defaultValue="express"
           layout="grid"
           name="delivery-full"
-          variant="secondary">
+          variant="secondary"
+        >
           <Label className="col-span-full">Delivery method</Label>
-          {deliveryOptions.map(option => (
+          {deliveryOptions.map((option) => (
             <RadioButtonGroup.Item key={option.value} value={option.value}>
               <RadioButtonGroup.Indicator />
               <RadioButtonGroup.ItemContent>
@@ -212,14 +179,13 @@ export function DeliveryAndPayment() {
           defaultValue="visa"
           layout="grid"
           name="payment-full"
-          variant="secondary">
+          variant="secondary"
+        >
           <Label className="col-span-full">Payment method</Label>
-          {paymentOptions.map(option => (
+          {paymentOptions.map((option) => (
             <RadioButtonGroup.Item key={option.value} value={option.value}>
               <RadioButtonGroup.ItemContent className="flex-row items-start gap-4">
-                <RadioButtonGroup.ItemIcon>
-                  {option.icon}
-                </RadioButtonGroup.ItemIcon>
+                <RadioButtonGroup.ItemIcon>{option.icon}</RadioButtonGroup.ItemIcon>
                 <div className="flex flex-col gap-0.5">
                   <Label>{option.title}</Label>
                   <Description>{option.description}</Description>
@@ -230,9 +196,9 @@ export function DeliveryAndPayment() {
         </RadioButtonGroup>
       </section>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -240,66 +206,60 @@ export function DeliveryAndPayment() {
 
 <ComponentPreview name="pro-radio-button-group-subscription-plans">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import CircleCheckFill from '@gravity-ui/icons/CircleCheckFill'
+import CircleCheckFill from "@gravity-ui/icons/CircleCheckFill";
+import {Chip, Description, Label, cn} from "@vezham/react-v3";
 
-import { PressableFeedback, RadioButtonGroup } from '@vezham/react-pro-v3'
-import { Chip, Description, Label, cn } from '@vezham/react-v3'
+import {PressableFeedback, RadioButtonGroup} from "@vezham/react-pro-v3";
 
 const subscriptions = [
   {
-    billing: 'Billed at USD 99.99/year (US$ 8.33/month)',
-    title: 'Annual',
-    value: 'annual'
+    billing: "Billed at USD 99.99/year (US$ 8.33/month)",
+    title: "Annual",
+    value: "annual",
   },
   {
-    badge: 'Save up to 50%',
-    billing: 'Billed at USD 149.99/year (US$ 12.50/month)',
-    title: 'Annual + Toolkit',
-    value: 'annual-toolkit'
-  }
-]
+    badge: "Save up to 50%",
+    billing: "Billed at USD 149.99/year (US$ 12.50/month)",
+    title: "Annual + Toolkit",
+    value: "annual-toolkit",
+  },
+];
 
 export function SubscriptionPlans() {
   return (
     <RadioButtonGroup
       className="w-[min(400px,calc(100vw-2rem))]"
       defaultValue="annual"
-      name="subscription">
-      {subscriptions.map(sub => (
+      name="subscription"
+    >
+      {subscriptions.map((sub) => (
         <RadioButtonGroup.Item
           key={sub.value}
           className="data-[selected=true]:bg-foreground border-none ring-transparent transition-colors duration-150"
-          value={sub.value}>
-          {({ isSelected }) => (
+          value={sub.value}
+        >
+          {({isSelected}) => (
             <>
               <PressableFeedback.Ripple />
               <RadioButtonGroup.Indicator className="top-1/2 -translate-y-1/2">
-                <CircleCheckFill
-                  className="text-[#e95f2a]"
-                  height={24}
-                  width={24}
-                />
+                <CircleCheckFill className="text-[#e95f2a]" height={24} width={24} />
               </RadioButtonGroup.Indicator>
               <RadioButtonGroup.ItemContent>
                 {sub.badge ? (
                   <Chip
                     className="absolute -top-1.5 -left-1 w-fit bg-[#e95f2a] text-black"
-                    size="sm">
+                    size="sm"
+                  >
                     <Chip.Label>{sub.badge}</Chip.Label>
                   </Chip>
                 ) : null}
-                <Label
-                  className={`text-xl font-bold ${isSelected ? 'text-background' : ''}`}>
+                <Label className={`text-xl font-bold ${isSelected ? "text-background" : ""}`}>
                   {sub.title}
                 </Label>
-                <Description
-                  className={cn(
-                    'mt-1',
-                    isSelected ? 'text-background/70' : ''
-                  )}>
+                <Description className={cn("mt-1", isSelected ? "text-background/70" : "")}>
                   {sub.billing}
                 </Description>
               </RadioButtonGroup.ItemContent>
@@ -308,204 +268,9 @@ export function SubscriptionPlans() {
         </RadioButtonGroup.Item>
       ))}
     </RadioButtonGroup>
-  )
+  );
 }
-```
-
-</ComponentPreview>
-
-## Controlled
-
-<ComponentPreview name="pro-radio-button-group-controlled">
-
-```tsx
-'use client'
-
-import { useState } from 'react'
-
-import { NumberValue, RadioButtonGroup } from '@vezham/react-pro-v3'
-import { Description, Label } from '@vezham/react-v3'
-
-const plans = [
-  {
-    description: 'For individuals and small projects',
-    price: 5,
-    value: 'starter'
-  },
-  { description: 'For growing teams and businesses', price: 15, value: 'pro' },
-  {
-    description: 'For large organizations at scale',
-    price: 45,
-    value: 'enterprise'
-  }
-]
-
-export function Controlled() {
-  const [value, setValue] = useState('pro')
-
-  return (
-    <div className="flex w-[min(360px,calc(100vw-2rem))] flex-col gap-4">
-      <RadioButtonGroup
-        name="plan-controlled"
-        value={value}
-        variant="secondary"
-        onChange={setValue}>
-        <Label>Select a plan</Label>
-        <Description>Choose the plan that suits your needs</Description>
-        {plans.map(plan => (
-          <RadioButtonGroup.Item key={plan.value} value={plan.value}>
-            <RadioButtonGroup.Indicator />
-            <RadioButtonGroup.ItemContent>
-              <Label className="capitalize">{plan.value}</Label>
-              <Description>{plan.description}</Description>
-              <NumberValue
-                className="mt-2 text-sm font-semibold"
-                currency="USD"
-                maximumFractionDigits={0}
-                style="currency"
-                value={plan.price}>
-                <NumberValue.Suffix>
-                  <span className="text-muted text-xs font-normal">/mo</span>
-                </NumberValue.Suffix>
-              </NumberValue>
-            </RadioButtonGroup.ItemContent>
-          </RadioButtonGroup.Item>
-        ))}
-      </RadioButtonGroup>
-      <p className="text-muted text-sm">
-        Selected: <span className="text-foreground font-medium">{value}</span>
-      </p>
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Custom Indicator
-
-<ComponentPreview name="pro-radio-button-group-custom-indicator">
-
-```tsx
-'use client'
-
-import CircleCheckFill from '@gravity-ui/icons/CircleCheckFill'
-
-import { NumberValue, RadioButtonGroup } from '@vezham/react-pro-v3'
-import { Description, Label } from '@vezham/react-v3'
-
-const mailingLists = [
-  {
-    description: 'Last message sent an hour ago',
-    subscribers: 621,
-    value: 'newsletter'
-  },
-  {
-    description: 'Last message sent 2 weeks ago',
-    subscribers: 1200,
-    value: 'existing-customers'
-  },
-  {
-    description: 'Last message sent 4 days ago',
-    subscribers: 2740,
-    value: 'trial-users'
-  }
-]
-
-export function CustomIndicator() {
-  return (
-    <RadioButtonGroup
-      className="w-full max-w-2xl grid-cols-1 sm:grid-cols-3"
-      defaultValue="newsletter"
-      layout="grid"
-      name="mailing-list"
-      variant="secondary">
-      <Label className="col-span-full">Select a mailing list</Label>
-      {mailingLists.map(list => (
-        <RadioButtonGroup.Item key={list.value} value={list.value}>
-          <RadioButtonGroup.Indicator>
-            <CircleCheckFill />
-          </RadioButtonGroup.Indicator>
-          <RadioButtonGroup.ItemContent>
-            <Label className="capitalize">
-              {list.value.replace(/-/g, ' ')}
-            </Label>
-            <Description>{list.description}</Description>
-            <NumberValue
-              className="mt-3 text-sm font-semibold"
-              maximumFractionDigits={0}
-              value={list.subscribers}>
-              <NumberValue.Suffix>
-                <span className="text-muted text-xs font-normal"> users</span>
-              </NumberValue.Suffix>
-            </NumberValue>
-          </RadioButtonGroup.ItemContent>
-        </RadioButtonGroup.Item>
-      ))}
-    </RadioButtonGroup>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Disabled Group
-
-<ComponentPreview name="pro-radio-button-group-disabled-group">
-
-```tsx
-'use client'
-
-import { NumberValue, RadioButtonGroup } from '@vezham/react-pro-v3'
-import { Description, Label } from '@vezham/react-v3'
-
-const plans = [
-  {
-    description: 'For individuals and small projects',
-    price: 5,
-    value: 'starter'
-  },
-  { description: 'For growing teams and businesses', price: 15, value: 'pro' },
-  {
-    description: 'For large organizations at scale',
-    price: 45,
-    value: 'enterprise'
-  }
-]
-
-export function DisabledGroup() {
-  return (
-    <RadioButtonGroup
-      isDisabled
-      className="w-[min(360px,calc(100vw-2rem))]"
-      defaultValue="pro"
-      name="plan-disabled"
-      variant="secondary">
-      <Label>Select a plan</Label>
-      <Description>Plan changes are temporarily unavailable.</Description>
-      {plans.map(plan => (
-        <RadioButtonGroup.Item key={plan.value} value={plan.value}>
-          <RadioButtonGroup.Indicator />
-          <RadioButtonGroup.ItemContent>
-            <Label className="capitalize">{plan.value}</Label>
-            <Description>{plan.description}</Description>
-            <NumberValue
-              className="mt-2 text-sm font-semibold"
-              currency="USD"
-              maximumFractionDigits={0}
-              style="currency"
-              value={plan.price}>
-              <NumberValue.Suffix>
-                <span className="text-muted text-xs font-normal">/mo</span>
-              </NumberValue.Suffix>
-            </NumberValue>
-          </RadioButtonGroup.ItemContent>
-        </RadioButtonGroup.Item>
-      ))}
-    </RadioButtonGroup>
-  )
-}
-```
+````
 
 </ComponentPreview>
 
@@ -513,32 +278,18 @@ export function DisabledGroup() {
 
 <ComponentPreview name="pro-radio-button-group-grid-layout">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { NumberValue, RadioButtonGroup } from '@vezham/react-pro-v3'
-import { Description, Label } from '@vezham/react-v3'
+import {Description, Label} from "@vezham/react-v3";
+
+import {NumberValue, RadioButtonGroup} from "@vezham/react-pro-v3";
 
 const deliveryOptions = [
-  {
-    description: '4-10 business days',
-    price: 5,
-    title: 'Standard',
-    value: 'standard'
-  },
-  {
-    description: '2-5 business days',
-    price: 16,
-    title: 'Express',
-    value: 'express'
-  },
-  {
-    description: '1 business day',
-    price: 25,
-    title: 'Super Fast',
-    value: 'super-fast'
-  }
-]
+  {description: "4-10 business days", price: 5, title: "Standard", value: "standard"},
+  {description: "2-5 business days", price: 16, title: "Express", value: "express"},
+  {description: "1 business day", price: 25, title: "Super Fast", value: "super-fast"},
+];
 
 export function GridLayout() {
   return (
@@ -547,9 +298,10 @@ export function GridLayout() {
       defaultValue="express"
       layout="grid"
       name="delivery"
-      variant="secondary">
+      variant="secondary"
+    >
       <Label className="col-span-full">Delivery method</Label>
-      {deliveryOptions.map(option => (
+      {deliveryOptions.map((option) => (
         <RadioButtonGroup.Item key={option.value} value={option.value}>
           <RadioButtonGroup.Indicator />
           <RadioButtonGroup.ItemContent>
@@ -567,240 +319,9 @@ export function GridLayout() {
         </RadioButtonGroup.Item>
       ))}
     </RadioButtonGroup>
-  )
+  );
 }
-```
-
-</ComponentPreview>
-
-## Icon Cards
-
-<ComponentPreview name="pro-radio-button-group-icon-cards">
-
-```tsx
-'use client'
-
-import {
-  CircleCheckFill,
-  CrownDiamond,
-  Flame,
-  Gem,
-  Layers3Diagonal,
-  Rocket
-} from '@gravity-ui/icons'
-
-import { NumberValue, RadioButtonGroup } from '@vezham/react-pro-v3'
-import { Chip, Description, Label } from '@vezham/react-v3'
-
-const tiers = [
-  {
-    badge: 'Most popular',
-    description: 'For freelancers and solo makers shipping fast.',
-    icon: <Layers3Diagonal />,
-    monthly: 12,
-    title: 'Starter',
-    value: 'starter'
-  },
-  {
-    description: 'For small teams scaling their product.',
-    icon: <Flame />,
-    monthly: 29,
-    title: 'Growth',
-    value: 'growth'
-  },
-  {
-    description: 'For companies with advanced compliance needs.',
-    icon: <Rocket />,
-    monthly: 59,
-    title: 'Business',
-    value: 'business'
-  },
-  {
-    description: 'Dedicated infra, SLA, and custom integrations.',
-    icon: <Gem />,
-    monthly: 149,
-    title: 'Scale',
-    value: 'scale'
-  },
-  {
-    description: 'White-glove onboarding, custom contracts.',
-    icon: <CrownDiamond />,
-    monthly: 299,
-    title: 'Enterprise',
-    value: 'enterprise'
-  }
-]
-
-export function IconCards() {
-  return (
-    <RadioButtonGroup
-      className="w-[min(520px,calc(100vw-2rem))]"
-      defaultValue="starter"
-      name="icon-card">
-      <Label>Choose your workspace plan</Label>
-      {tiers.map(tier => (
-        <RadioButtonGroup.Item
-          key={tier.value}
-          className="bg-default"
-          value={tier.value}>
-          <RadioButtonGroup.Indicator>
-            <CircleCheckFill />
-          </RadioButtonGroup.Indicator>
-          <RadioButtonGroup.ItemContent>
-            <div className="flex items-center gap-3">
-              <span className="bg-surface shadow-surface flex size-8 items-center justify-center rounded-lg">
-                {tier.icon}
-              </span>
-              <div className="flex gap-2">
-                <Label className="text-sm font-semibold">{tier.title}</Label>
-                {!!tier.badge && (
-                  <Chip color="success" size="sm" variant="soft">
-                    <Chip.Label>{tier.badge}</Chip.Label>
-                  </Chip>
-                )}
-              </div>
-            </div>
-            <div className="mt-2 flex items-center justify-between">
-              <NumberValue
-                className="text-2xl font-bold"
-                currency="USD"
-                maximumFractionDigits={0}
-                style="currency"
-                value={tier.monthly}>
-                <NumberValue.Suffix>
-                  <span className="text-muted text-sm font-normal">
-                    {' '}
-                    per month
-                  </span>
-                </NumberValue.Suffix>
-              </NumberValue>
-            </div>
-            <Description className="mt-1">{tier.description}</Description>
-          </RadioButtonGroup.ItemContent>
-        </RadioButtonGroup.Item>
-      ))}
-    </RadioButtonGroup>
-  )
-}
-```
-
-</ComponentPreview>
-
-## No Indicator
-
-<ComponentPreview name="pro-radio-button-group-no-indicator">
-
-```tsx
-'use client'
-
-import { NumberValue, RadioButtonGroup } from '@vezham/react-pro-v3'
-import { Description, Label } from '@vezham/react-v3'
-
-const plans = [
-  {
-    description: 'For individuals and small projects',
-    price: 5,
-    value: 'starter'
-  },
-  { description: 'For growing teams and businesses', price: 15, value: 'pro' },
-  {
-    description: 'For large organizations at scale',
-    price: 45,
-    value: 'enterprise'
-  }
-]
-
-export function NoIndicator() {
-  return (
-    <RadioButtonGroup
-      className="w-[min(360px,calc(100vw-2rem))]"
-      defaultValue="pro"
-      name="plan-no-indicator">
-      <Label>Select a plan</Label>
-      {plans.map(plan => (
-        <RadioButtonGroup.Item key={plan.value} value={plan.value}>
-          <RadioButtonGroup.ItemContent>
-            <Label className="capitalize">{plan.value}</Label>
-            <Description>{plan.description}</Description>
-            <NumberValue
-              className="mt-2 text-sm font-semibold"
-              currency="USD"
-              maximumFractionDigits={0}
-              style="currency"
-              value={plan.price}>
-              <NumberValue.Suffix>
-                <span className="text-muted text-xs font-normal">/mo</span>
-              </NumberValue.Suffix>
-            </NumberValue>
-          </RadioButtonGroup.ItemContent>
-        </RadioButtonGroup.Item>
-      ))}
-    </RadioButtonGroup>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Render Prop Children
-
-<ComponentPreview name="pro-radio-button-group-render-prop-children">
-
-```tsx
-'use client'
-
-import { NumberValue, RadioButtonGroup } from '@vezham/react-pro-v3'
-import { Description, Label } from '@vezham/react-v3'
-
-const plans = [
-  {
-    description: 'For individuals and small projects',
-    price: 5,
-    value: 'starter'
-  },
-  { description: 'For growing teams and businesses', price: 15, value: 'pro' },
-  {
-    description: 'For large organizations at scale',
-    price: 45,
-    value: 'enterprise'
-  }
-]
-
-export function RenderPropChildren() {
-  return (
-    <RadioButtonGroup
-      className="w-[min(360px,calc(100vw-2rem))]"
-      defaultValue="pro"
-      name="plan-render"
-      variant="secondary">
-      <Label>Select a plan</Label>
-      {plans.map(plan => (
-        <RadioButtonGroup.Item key={plan.value} value={plan.value}>
-          {({ isSelected }) => (
-            <>
-              <RadioButtonGroup.Indicator />
-              <RadioButtonGroup.ItemContent>
-                <Label className="capitalize">{plan.value}</Label>
-                <Description>{plan.description}</Description>
-                <NumberValue
-                  className={`mt-2 text-sm font-semibold ${isSelected ? 'text-accent' : ''}`}
-                  currency="USD"
-                  maximumFractionDigits={0}
-                  style="currency"
-                  value={plan.price}>
-                  <NumberValue.Suffix>
-                    <span className="text-muted text-xs font-normal">/mo</span>
-                  </NumberValue.Suffix>
-                </NumberValue>
-              </RadioButtonGroup.ItemContent>
-            </>
-          )}
-        </RadioButtonGroup.Item>
-      ))}
-    </RadioButtonGroup>
-  )
-}
-```
+````
 
 </ComponentPreview>
 
@@ -808,11 +329,12 @@ export function RenderPropChildren() {
 
 <ComponentPreview name="pro-radio-button-group-with-icons">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { RadioButtonGroup } from '@vezham/react-pro-v3'
-import { Description, Label } from '@vezham/react-v3'
+import {Description, Label} from "@vezham/react-v3";
+
+import {RadioButtonGroup} from "@vezham/react-pro-v3";
 
 const VisaIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg fill="none" height={24} viewBox="0 0 512 512" width={24} {...props}>
@@ -821,7 +343,7 @@ const VisaIcon = (props: React.SVGProps<SVGSVGElement>) => (
       fill="#1434CB"
     />
   </svg>
-)
+);
 
 const MasterCardIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg fill="none" height={24} viewBox="0 0 512 512" width={24} {...props}>
@@ -835,7 +357,7 @@ const MasterCardIcon = (props: React.SVGProps<SVGSVGElement>) => (
       fill="#F79E1B"
     />
   </svg>
-)
+);
 
 const PayPalIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg fill="none" height={24} viewBox="0 0 512 512" width={24} {...props}>
@@ -864,28 +386,18 @@ const PayPalIcon = (props: React.SVGProps<SVGSVGElement>) => (
       fill="#253B80"
     />
   </svg>
-)
+);
 
 const paymentOptions = [
+  {description: "Exp. on 01/2026", icon: <VisaIcon />, title: "**** 0123", value: "visa"},
   {
-    description: 'Exp. on 01/2026',
-    icon: <VisaIcon />,
-    title: '**** 0123',
-    value: 'visa'
-  },
-  {
-    description: 'Exp. on 06/2028',
+    description: "Exp. on 06/2028",
     icon: <MasterCardIcon />,
-    title: '**** 8304',
-    value: 'mastercard'
+    title: "**** 8304",
+    value: "mastercard",
   },
-  {
-    description: 'Pay with PayPal',
-    icon: <PayPalIcon />,
-    title: 'PayPal',
-    value: 'paypal'
-  }
-]
+  {description: "Pay with PayPal", icon: <PayPalIcon />, title: "PayPal", value: "paypal"},
+];
 
 export function WithIcons() {
   return (
@@ -894,9 +406,10 @@ export function WithIcons() {
       defaultValue="visa"
       layout="grid"
       name="payment"
-      variant="secondary">
+      variant="secondary"
+    >
       <Label className="col-span-full">Payment method</Label>
-      {paymentOptions.map(option => (
+      {paymentOptions.map((option) => (
         <RadioButtonGroup.Item key={option.value} value={option.value}>
           <RadioButtonGroup.ItemContent className="flex-row items-center gap-4">
             <RadioButtonGroup.ItemIcon>{option.icon}</RadioButtonGroup.ItemIcon>
@@ -908,9 +421,118 @@ export function WithIcons() {
         </RadioButtonGroup.Item>
       ))}
     </RadioButtonGroup>
-  )
+  );
 }
-```
+````
+
+</ComponentPreview>
+
+## Icon Cards
+
+<ComponentPreview name="pro-radio-button-group-icon-cards">
+
+````tsx
+"use client";
+
+import {
+  CircleCheckFill,
+  CrownDiamond,
+  Flame,
+  Gem,
+  Layers3Diagonal,
+  Rocket,
+} from "@gravity-ui/icons";
+import {Chip, Description, Label} from "@vezham/react-v3";
+
+import {NumberValue, RadioButtonGroup} from "@vezham/react-pro-v3";
+
+const tiers = [
+  {
+    badge: "Most popular",
+    description: "For freelancers and solo makers shipping fast.",
+    icon: <Layers3Diagonal />,
+    monthly: 12,
+    title: "Starter",
+    value: "starter",
+  },
+  {
+    description: "For small teams scaling their product.",
+    icon: <Flame />,
+    monthly: 29,
+    title: "Growth",
+    value: "growth",
+  },
+  {
+    description: "For companies with advanced compliance needs.",
+    icon: <Rocket />,
+    monthly: 59,
+    title: "Business",
+    value: "business",
+  },
+  {
+    description: "Dedicated infra, SLA, and custom integrations.",
+    icon: <Gem />,
+    monthly: 149,
+    title: "Scale",
+    value: "scale",
+  },
+  {
+    description: "White-glove onboarding, custom contracts.",
+    icon: <CrownDiamond />,
+    monthly: 299,
+    title: "Enterprise",
+    value: "enterprise",
+  },
+];
+
+export function IconCards() {
+  return (
+    <RadioButtonGroup
+      className="w-[min(520px,calc(100vw-2rem))]"
+      defaultValue="starter"
+      name="icon-card"
+    >
+      <Label>Choose your workspace plan</Label>
+      {tiers.map((tier) => (
+        <RadioButtonGroup.Item key={tier.value} className="bg-default" value={tier.value}>
+          <RadioButtonGroup.Indicator>
+            <CircleCheckFill />
+          </RadioButtonGroup.Indicator>
+          <RadioButtonGroup.ItemContent>
+            <div className="flex items-center gap-3">
+              <span className="bg-surface shadow-surface flex size-8 items-center justify-center rounded-lg">
+                {tier.icon}
+              </span>
+              <div className="flex gap-2">
+                <Label className="text-sm font-semibold">{tier.title}</Label>
+                {!!tier.badge && (
+                  <Chip color="success" size="sm" variant="soft">
+                    <Chip.Label>{tier.badge}</Chip.Label>
+                  </Chip>
+                )}
+              </div>
+            </div>
+            <div className="mt-2 flex items-center justify-between">
+              <NumberValue
+                className="text-2xl font-bold"
+                currency="USD"
+                maximumFractionDigits={0}
+                style="currency"
+                value={tier.monthly}
+              >
+                <NumberValue.Suffix>
+                  <span className="text-muted text-sm font-normal"> per month</span>
+                </NumberValue.Suffix>
+              </NumberValue>
+            </div>
+            <Description className="mt-1">{tier.description}</Description>
+          </RadioButtonGroup.ItemContent>
+        </RadioButtonGroup.Item>
+      ))}
+    </RadioButtonGroup>
+  );
+}
+````
 
 </ComponentPreview>
 
@@ -918,29 +540,22 @@ export function WithIcons() {
 
 <ComponentPreview name="pro-radio-button-group-with-ripple">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { PressableFeedback, RadioButtonGroup } from '@vezham/react-pro-v3'
-import { Description, Label } from '@vezham/react-v3'
+import {Description, Label} from "@vezham/react-v3";
+
+import {PressableFeedback, RadioButtonGroup} from "@vezham/react-pro-v3";
 
 const regions = [
+  {description: "Lowest latency for US-based users", region: "us-east-1", title: "US East"},
+  {description: "Covers Western Europe and UK", region: "eu-west-1", title: "EU West"},
   {
-    description: 'Lowest latency for US-based users',
-    region: 'us-east-1',
-    title: 'US East'
+    description: "Optimized for Asia-Pacific traffic",
+    region: "ap-south-1",
+    title: "Asia Pacific",
   },
-  {
-    description: 'Covers Western Europe and UK',
-    region: 'eu-west-1',
-    title: 'EU West'
-  },
-  {
-    description: 'Optimized for Asia-Pacific traffic',
-    region: 'ap-south-1',
-    title: 'Asia Pacific'
-  }
-]
+];
 
 export function WithRipple() {
   return (
@@ -949,54 +564,336 @@ export function WithRipple() {
       defaultValue="us-east-1"
       layout="grid"
       name="region"
-      variant="secondary">
+      variant="secondary"
+    >
       <Label className="col-span-full">Deploy region</Label>
-      {regions.map(r => (
+      {regions.map((r) => (
         <RadioButtonGroup.Item key={r.region} value={r.region}>
           <PressableFeedback.Ripple className="text-muted/50" />
           <RadioButtonGroup.Indicator />
           <RadioButtonGroup.ItemContent>
             <Label>{r.title}</Label>
             <Description>{r.description}</Description>
-            <span className="text-muted mt-2 font-mono text-xs">
-              {r.region}
-            </span>
+            <span className="text-muted mt-2 font-mono text-xs">{r.region}</span>
           </RadioButtonGroup.ItemContent>
         </RadioButtonGroup.Item>
       ))}
     </RadioButtonGroup>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## CSS Classes
+## Disabled Group
 
-### Base Classes
+<ComponentPreview name="pro-radio-button-group-disabled-group">
 
-- `.radio-button-group` - Base RadioGroup container with flex layout
+````tsx
+"use client";
 
-### Layout Classes
+import {Description, Label} from "@vezham/react-v3";
 
-- `.radio-button-group--grid` - Grid layout mode
+import {NumberValue, RadioButtonGroup} from "@vezham/react-pro-v3";
 
-### Element Classes
+const plans = [
+  {description: "For individuals and small projects", price: 5, value: "starter"},
+  {description: "For growing teams and businesses", price: 15, value: "pro"},
+  {description: "For large organizations at scale", price: 45, value: "enterprise"},
+];
 
-- `.radio-button-group__item` - Card-like radio button with border and selection ring
-- `.radio-button-group__indicator` - Positioned top-right indicator (radio dot or custom icon)
-- `.radio-button-group__item-content` - Text/content area wrapping Radio.Content
-- `.radio-button-group__item-icon` - Leading icon container
+export function DisabledGroup() {
+  return (
+    <RadioButtonGroup
+      isDisabled
+      className="w-[min(360px,calc(100vw-2rem))]"
+      defaultValue="pro"
+      name="plan-disabled"
+      variant="secondary"
+    >
+      <Label>Select a plan</Label>
+      <Description>Plan changes are temporarily unavailable.</Description>
+      {plans.map((plan) => (
+        <RadioButtonGroup.Item key={plan.value} value={plan.value}>
+          <RadioButtonGroup.Indicator />
+          <RadioButtonGroup.ItemContent>
+            <Label className="capitalize">{plan.value}</Label>
+            <Description>{plan.description}</Description>
+            <NumberValue
+              className="mt-2 text-sm font-semibold"
+              currency="USD"
+              maximumFractionDigits={0}
+              style="currency"
+              value={plan.price}
+            >
+              <NumberValue.Suffix>
+                <span className="text-muted text-xs font-normal">/mo</span>
+              </NumberValue.Suffix>
+            </NumberValue>
+          </RadioButtonGroup.ItemContent>
+        </RadioButtonGroup.Item>
+      ))}
+    </RadioButtonGroup>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Controlled
+
+<ComponentPreview name="pro-radio-button-group-controlled">
+
+````tsx
+"use client";
+
+import {Description, Label} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {NumberValue, RadioButtonGroup} from "@vezham/react-pro-v3";
+
+const plans = [
+  {description: "For individuals and small projects", price: 5, value: "starter"},
+  {description: "For growing teams and businesses", price: 15, value: "pro"},
+  {description: "For large organizations at scale", price: 45, value: "enterprise"},
+];
+
+export function Controlled() {
+  const [value, setValue] = useState("pro");
+
+  return (
+    <div className="flex w-[min(360px,calc(100vw-2rem))] flex-col gap-4">
+      <RadioButtonGroup
+        name="plan-controlled"
+        value={value}
+        variant="secondary"
+        onChange={setValue}
+      >
+        <Label>Select a plan</Label>
+        <Description>Choose the plan that suits your needs</Description>
+        {plans.map((plan) => (
+          <RadioButtonGroup.Item key={plan.value} value={plan.value}>
+            <RadioButtonGroup.Indicator />
+            <RadioButtonGroup.ItemContent>
+              <Label className="capitalize">{plan.value}</Label>
+              <Description>{plan.description}</Description>
+              <NumberValue
+                className="mt-2 text-sm font-semibold"
+                currency="USD"
+                maximumFractionDigits={0}
+                style="currency"
+                value={plan.price}
+              >
+                <NumberValue.Suffix>
+                  <span className="text-muted text-xs font-normal">/mo</span>
+                </NumberValue.Suffix>
+              </NumberValue>
+            </RadioButtonGroup.ItemContent>
+          </RadioButtonGroup.Item>
+        ))}
+      </RadioButtonGroup>
+      <p className="text-muted text-sm">
+        Selected: <span className="text-foreground font-medium">{value}</span>
+      </p>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Custom Indicator
+
+<ComponentPreview name="pro-radio-button-group-custom-indicator">
+
+````tsx
+"use client";
+
+import CircleCheckFill from "@gravity-ui/icons/CircleCheckFill";
+import {Description, Label} from "@vezham/react-v3";
+
+import {NumberValue, RadioButtonGroup} from "@vezham/react-pro-v3";
+
+const mailingLists = [
+  {description: "Last message sent an hour ago", subscribers: 621, value: "newsletter"},
+  {description: "Last message sent 2 weeks ago", subscribers: 1200, value: "existing-customers"},
+  {description: "Last message sent 4 days ago", subscribers: 2740, value: "trial-users"},
+];
+
+export function CustomIndicator() {
+  return (
+    <RadioButtonGroup
+      className="w-full max-w-2xl grid-cols-1 sm:grid-cols-3"
+      defaultValue="newsletter"
+      layout="grid"
+      name="mailing-list"
+      variant="secondary"
+    >
+      <Label className="col-span-full">Select a mailing list</Label>
+      {mailingLists.map((list) => (
+        <RadioButtonGroup.Item key={list.value} value={list.value}>
+          <RadioButtonGroup.Indicator>
+            <CircleCheckFill />
+          </RadioButtonGroup.Indicator>
+          <RadioButtonGroup.ItemContent>
+            <Label className="capitalize">{list.value.replace(/-/g, " ")}</Label>
+            <Description>{list.description}</Description>
+            <NumberValue
+              className="mt-3 text-sm font-semibold"
+              maximumFractionDigits={0}
+              value={list.subscribers}
+            >
+              <NumberValue.Suffix>
+                <span className="text-muted text-xs font-normal"> users</span>
+              </NumberValue.Suffix>
+            </NumberValue>
+          </RadioButtonGroup.ItemContent>
+        </RadioButtonGroup.Item>
+      ))}
+    </RadioButtonGroup>
+  );
+}
+````
+
+</ComponentPreview>
+
+## No Indicator
+
+<ComponentPreview name="pro-radio-button-group-no-indicator">
+
+````tsx
+"use client";
+
+import {Description, Label} from "@vezham/react-v3";
+
+import {NumberValue, RadioButtonGroup} from "@vezham/react-pro-v3";
+
+const plans = [
+  {description: "For individuals and small projects", price: 5, value: "starter"},
+  {description: "For growing teams and businesses", price: 15, value: "pro"},
+  {description: "For large organizations at scale", price: 45, value: "enterprise"},
+];
+
+export function NoIndicator() {
+  return (
+    <RadioButtonGroup
+      className="w-[min(360px,calc(100vw-2rem))]"
+      defaultValue="pro"
+      name="plan-no-indicator"
+    >
+      <Label>Select a plan</Label>
+      {plans.map((plan) => (
+        <RadioButtonGroup.Item key={plan.value} value={plan.value}>
+          <RadioButtonGroup.ItemContent>
+            <Label className="capitalize">{plan.value}</Label>
+            <Description>{plan.description}</Description>
+            <NumberValue
+              className="mt-2 text-sm font-semibold"
+              currency="USD"
+              maximumFractionDigits={0}
+              style="currency"
+              value={plan.price}
+            >
+              <NumberValue.Suffix>
+                <span className="text-muted text-xs font-normal">/mo</span>
+              </NumberValue.Suffix>
+            </NumberValue>
+          </RadioButtonGroup.ItemContent>
+        </RadioButtonGroup.Item>
+      ))}
+    </RadioButtonGroup>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Render Prop Children
+
+<ComponentPreview name="pro-radio-button-group-render-prop-children">
+
+````tsx
+"use client";
+
+import {Description, Label} from "@vezham/react-v3";
+
+import {NumberValue, RadioButtonGroup} from "@vezham/react-pro-v3";
+
+const plans = [
+  {description: "For individuals and small projects", price: 5, value: "starter"},
+  {description: "For growing teams and businesses", price: 15, value: "pro"},
+  {description: "For large organizations at scale", price: 45, value: "enterprise"},
+];
+
+export function RenderPropChildren() {
+  return (
+    <RadioButtonGroup
+      className="w-[min(360px,calc(100vw-2rem))]"
+      defaultValue="pro"
+      name="plan-render"
+      variant="secondary"
+    >
+      <Label>Select a plan</Label>
+      {plans.map((plan) => (
+        <RadioButtonGroup.Item key={plan.value} value={plan.value}>
+          {({isSelected}) => (
+            <>
+              <RadioButtonGroup.Indicator />
+              <RadioButtonGroup.ItemContent>
+                <Label className="capitalize">{plan.value}</Label>
+                <Description>{plan.description}</Description>
+                <NumberValue
+                  className={`mt-2 text-sm font-semibold ${isSelected ? "text-accent" : ""}`}
+                  currency="USD"
+                  maximumFractionDigits={0}
+                  style="currency"
+                  value={plan.price}
+                >
+                  <NumberValue.Suffix>
+                    <span className="text-muted text-xs font-normal">/mo</span>
+                  </NumberValue.Suffix>
+                </NumberValue>
+              </RadioButtonGroup.ItemContent>
+            </>
+          )}
+        </RadioButtonGroup.Item>
+      ))}
+    </RadioButtonGroup>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+The Radio Button Group component uses these CSS classes:
+
+#### Base Classes
+
+* `.radio-button-group`: Base RadioGroup container with flex layout
+* `.radio-button-group__item`: Card-like radio button with border and selection ring
+* `.radio-button-group__indicator`: Positioned top-right indicator (radio dot or custom icon)
+* `.radio-button-group__item-content`: Text/content area wrapping Radio.Content
+* `.radio-button-group__item-icon`: Leading icon container
+
+#### Layout Classes
+
+* `.radio-button-group--grid`: Grid layout mode
 
 ### Interactive States
 
-- **Selected**: `[data-selected="true"]` on `.radio-button-group__item` (accent ring)
-- **Focus visible**: `:focus-visible` or `[data-focus-visible="true"]` on `.radio-button-group__item` (focus ring)
-- **Disabled**: `:disabled` or `[aria-disabled="true"]` on `.radio-button-group__item` (reduced opacity)
+* **Selected**: `[data-selected="true"]` on `.radio-button-group__item` (accent ring)
+* **Focus visible**: `:focus-visible` or `[data-focus-visible="true"]` on `.radio-button-group__item` (focus ring)
+* **Disabled**: `:disabled` or `[aria-disabled="true"]` on `.radio-button-group__item` (reduced opacity)
 
 ### CSS Variables
 
-- `--radio-button-group-item-radius` - Border radius of items (default: `var(--radius-2xl)`)
+* `--radio-button-group-item-radius`: Border radius of items (default: `var(--radius-2xl)`)
 
 ## API Reference
 
@@ -1020,8 +917,8 @@ Also supports all [HeroUI Radio](https://heroui.com/docs/react/components/radio)
 
 Selection indicator positioned at the top-right of the item.
 
-- **No children**: renders the default HeroUI radio dot (Control + Indicator)
-- **With children**: renders a custom icon that appears only when selected
+* **No children**: renders the default HeroUI radio dot (Control + Indicator)
+* **With children**: renders a custom icon that appears only when selected
 
 | Prop       | Type        | Default | Description                                 |
 | ---------- | ----------- | ------- | ------------------------------------------- |

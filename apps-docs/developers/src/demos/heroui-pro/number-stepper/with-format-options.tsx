@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { NumberStepper } from '@vezham/react-pro-v3/number-stepper'
+import {NumberStepper} from "@vezham/react-pro-v3/number-stepper";
 
 export function WithFormatOptions() {
   return (
@@ -11,9 +11,10 @@ export function WithFormatOptions() {
         <NumberStepper
           aria-label="Price"
           defaultValue={10}
-          formatOptions={{ currency: 'USD', style: 'currency' }}
+          formatOptions={{currency: "USD", style: "currency"}}
           maxValue={100}
-          minValue={0}>
+          minValue={0}
+        >
           <NumberStepper.Group>
             <NumberStepper.DecrementButton />
             <NumberStepper.Value />
@@ -26,10 +27,11 @@ export function WithFormatOptions() {
         <NumberStepper
           aria-label="Opacity"
           defaultValue={50}
-          formatOptions={{ style: 'unit', unit: 'percent' }}
+          formatOptions={{style: "unit", unit: "percent"}}
           maxValue={100}
           minValue={0}
-          step={10}>
+          step={10}
+        >
           <NumberStepper.Group>
             <NumberStepper.DecrementButton />
             <NumberStepper.Value />
@@ -38,5 +40,5 @@ export function WithFormatOptions() {
         </NumberStepper>
       </div>
     </div>
-  )
+  );
 }

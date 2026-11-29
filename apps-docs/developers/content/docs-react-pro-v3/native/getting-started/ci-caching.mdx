@@ -1,22 +1,16 @@
 ---
-title: 'CI caching'
-description: 'Cache HeroUI Native installs in GitHub Actions, Vercel, EAS, and other CI so pipelines stay under the daily CDN download limit.'
+title: "CI caching"
+description: "Cache HeroUI Native installs in GitHub Actions, Vercel, EAS, and other CI so pipelines stay under the daily CDN download limit."
 sourceUrl: https://heroui.pro/docs/native/getting-started/ci-caching
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../src/components/docs/heroui-mdx.tsx'
 
 HeroUI Native CI installs download the package from the CDN during `postinstall`. Each install that cannot reuse a previous download counts against the daily limit for that CI/CD token. The limit resets at **00:00 UTC**.
 
 | License                             | Daily CI downloads |
 | ----------------------------------- | ------------------ |
-| Individual (any plan)               | 1,000              |
+| Individual (any plan)               | 3,000              |
 | Team Web                            | 5,000              |
 | Team Super                          | 10,000             |
 | Enterprise with unlimited downloads | No daily cap       |
@@ -31,8 +25,8 @@ The CDN request happens when the package is installed and its postinstall script
 
 Cache both of these, keyed by the lockfile:
 
-- The package manager store (pnpm store or npm cache), so the tarball does not have to be fetched again
-- `node_modules` (and pnpm's virtual store, if you use one), so install is a no-op and postinstall does not run again
+* The package manager store (pnpm store or npm cache), so the tarball does not have to be fetched again
+* `node_modules` (and pnpm's virtual store, if you use one), so install is a no-op and postinstall does not run again
 
 A store-only cache is not enough. An empty `node_modules` still installs the package and runs postinstall, which calls the CDN again.
 
@@ -105,10 +99,10 @@ In a monorepo, run one install for the workflow and share that cache across jobs
 
 Vercel restores `node_modules` and the package manager cache between builds when the lockfile is unchanged. Leave that cache on.
 
-- Set `HEROUI_AUTH_TOKEN` in the project's environment variables. Do not expose it to the browser or the native client bundle.
-- Keep the default install command (`pnpm install`, `npm install`, or the equivalent frozen install).
-- Do not set `VERCEL_FORCE_NO_BUILD_CACHE`.
-- Do not start the install command with `rm -rf node_modules` or `pnpm install --force`.
+* Set `HEROUI_AUTH_TOKEN` in the project's environment variables. Do not expose it to the browser or the native client bundle.
+* Keep the default install command (`pnpm install`, `npm install`, or the equivalent frozen install).
+* Do not set `VERCEL_FORCE_NO_BUILD_CACHE`.
+* Do not start the install command with `rm -rf node_modules` or `pnpm install --force`.
 
 A lockfile change still installs once. Later builds with the same lockfile reuse the cache and do not count another CDN download.
 
@@ -133,6 +127,7 @@ key: ci-pnpm-{{ checksum "pnpm-lock.yaml" }}
 paths:
   - node_modules
   - ~/.local/share/pnpm/store
+
 ```
 
 Then install with the token present:
@@ -147,9 +142,9 @@ pnpm install --frozen-lockfile
 
 ## Avoid extra downloads
 
-- Install only in jobs that need the package. Jobs that only lint unchanged files can skip install when the dependency cache is already warm.
-- Do not rotate the CI/CD token to reset the counter. Rotation creates a new key, but it also breaks every pipeline until the secret is updated, and it does not change the allowance.
-- Preview deployments and scheduled jobs count too. Cache them the same way as the main branch.
-- A fresh runner, a cleared cache, or a lockfile change should cost one download, not one per job.
+* Install only in jobs that need the package. Jobs that only lint unchanged files can skip install when the dependency cache is already warm.
+* Do not rotate the CI/CD token to reset the counter. Rotation creates a new key, but it also breaks every pipeline until the secret is updated, and it does not change the allowance.
+* Preview deployments and scheduled jobs count too. Cache them the same way as the main branch.
+* A fresh runner, a cleared cache, or a lockfile change should cost one download, not one per job.
 
 When a key reaches 80% of the daily allowance, the dashboard links back to this page. At 100%, installs fail until 00:00 UTC with the limit, remaining count, and reset time in the response headers (`X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`).

@@ -1,29 +1,18 @@
 ---
-title: 'WheelTimePicker'
-description: 'A standalone wheel time selector built on `WheelPickerGroup` that exchanges an `@internationalized/date` `Time` value.'
+title: "WheelTimePicker"
+description: "A standalone wheel time selector built on `WheelPickerGroup` that exchanges an `@internationalized/date` `Time` value."
 sourceUrl: https://heroui.pro/docs/native/components/wheel-time-picker
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-time-picker-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-time-picker-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/wheel-time-picker"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="WheelTimePicker preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-time-picker-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-time-picker-docs-dark.mp4" href="https://heroui.pro/docs/native/components/wheel-time-picker" linkLabel="Preview on HeroUI Pro" aria-label="WheelTimePicker preview" />
 
 ## Import
 
 ```tsx
-import { WheelTimePicker } from 'heroui-native-pro'
+import { WheelTimePicker } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -36,14 +25,15 @@ import { WheelTimePicker } from 'heroui-native-pro'
   <WheelTimePicker.Indicator />
   <WheelTimePicker.Mask />
 </WheelTimePicker>
+
 ```
 
-- **WheelTimePicker**: Root container. Owns the `Time` value, builds the column item data from `hourFormat` / `minuteInterval` / `locale`, and drives the underlying `WheelPickerGroup`. When `children` are omitted it renders the full default set (`Hour`, `Minute`, `Period` in 12-hour mode, `Indicator`, `Mask`).
-- **WheelTimePicker.Hour**: Hour column. The root owns its `name` and `items` so the stored value stays correct.
-- **WheelTimePicker.Minute**: Minute column stepped by the active `minuteInterval`. Root-owned `name` / `items`.
-- **WheelTimePicker.Period**: AM/PM period column rendered by default in 12-hour mode. Root-owned `name` / `items`.
-- **WheelTimePicker.Indicator**: Shared selection band spanning every column (`WheelPickerGroup.Indicator`).
-- **WheelTimePicker.Mask**: Top / bottom fade overlays spanning the full group viewport (`WheelPickerGroup.Mask`).
+* **WheelTimePicker**: Root container. Owns the `Time` value, builds the column item data from `hourFormat` / `minuteInterval` / `locale`, and drives the underlying `WheelPickerGroup`. When `children` are omitted it renders the full default set (`Hour`, `Minute`, `Period` in 12-hour mode, `Indicator`, `Mask`).
+* **WheelTimePicker.Hour**: Hour column. The root owns its `name` and `items` so the stored value stays correct.
+* **WheelTimePicker.Minute**: Minute column stepped by the active `minuteInterval`. Root-owned `name` / `items`.
+* **WheelTimePicker.Period**: AM/PM period column rendered by default in 12-hour mode. Root-owned `name` / `items`.
+* **WheelTimePicker.Indicator**: Shared selection band spanning every column (`WheelPickerGroup.Indicator`).
+* **WheelTimePicker.Mask**: Top / bottom fade overlays spanning the full group viewport (`WheelPickerGroup.Mask`).
 
 ## Usage
 
@@ -52,11 +42,12 @@ import { WheelTimePicker } from 'heroui-native-pro'
 Bind `value` / `onValueChange` to a `Time`. With no children the picker renders hour, minute, an AM/PM period column (12-hour default), indicator, and mask.
 
 ```tsx
-import { Time } from '@internationalized/date'
+import { Time } from '@internationalized/date';
 
 const [time, setTime] = useState(new Time(9, 30));
 
-<WheelTimePicker value={time} onValueChange={setTime} />
+<WheelTimePicker value={time} onValueChange={setTime} />;
+
 ```
 
 ### Uncontrolled
@@ -64,12 +55,13 @@ const [time, setTime] = useState(new Time(9, 30));
 Pass `defaultValue` to seed the initial selection without managing external state.
 
 ```tsx
-import { Time } from '@internationalized/date'
+import { Time } from '@internationalized/date';
 
 <WheelTimePicker
   defaultValue={new Time(9, 30)}
-  onValueChange={next => console.log(next)}
-/>
+  onValueChange={(next) => console.log(next)}
+/>;
+
 ```
 
 ### 24-hour mode
@@ -78,6 +70,7 @@ Set `hourFormat={24}` for a `0`–`23` hour column with no period column.
 
 ```tsx
 <WheelTimePicker hourFormat={24} value={time} onValueChange={setTime} />
+
 ```
 
 ### Minute interval
@@ -86,6 +79,7 @@ Step the minute column with `minuteInterval` for appointment-style selection.
 
 ```tsx
 <WheelTimePicker minuteInterval={15} value={time} onValueChange={setTime} />
+
 ```
 
 ### Localized period labels
@@ -94,6 +88,7 @@ Localize the AM/PM labels via `locale`. The stored value stays the canonical `"A
 
 ```tsx
 <WheelTimePicker locale="zh-CN" value={time} onValueChange={setTime} />
+
 ```
 
 ### Commit on rest
@@ -104,8 +99,9 @@ Localize the AM/PM labels via `locale`. The stored value stays the canonical `"A
 <WheelTimePicker
   value={time}
   onValueChange={setTime}
-  onValueCommit={next => saveTime(next)}
+  onValueCommit={(next) => saveTime(next)}
 />
+
 ```
 
 ### Custom composition
@@ -117,7 +113,8 @@ Pass children to take full ownership of column order, content, and styling. Styl
   hourFormat={24}
   itemHeight={56}
   value={time}
-  onValueChange={setTime}>
+  onValueChange={setTime}
+>
   <WheelTimePicker.Hour classNames={{ itemLabel: 'text-3xl font-semibold' }} />
   <WheelTimePicker.Minute
     classNames={{ itemLabel: 'text-3xl font-semibold' }}
@@ -127,6 +124,7 @@ Pass children to take full ownership of column order, content, and styling. Styl
   />
   <WheelTimePicker.Mask />
 </WheelTimePicker>
+
 ```
 
 ### Custom item render
@@ -158,23 +156,24 @@ Block interaction and dim the picker with `isDisabled`.
 
 ```tsx
 <WheelTimePicker isDisabled defaultValue={new Time(10, 45)} />
+
 ```
 
 ## Example
 
 ```tsx
-import { Time } from '@internationalized/date'
-import { WheelTimePicker } from 'heroui-native-pro'
-import { useState } from 'react'
-import { Text, View } from 'react-native'
+import { Time } from '@internationalized/date';
+import { WheelTimePicker } from 'heroui-native-pro';
+import { useState } from 'react';
+import { Text, View } from 'react-native';
 
 export default function MeetingTimePicker() {
-  const [time, setTime] = useState(new Time(9, 30))
+  const [time, setTime] = useState(new Time(9, 30));
 
   return (
     <View className="flex-1 items-center justify-center px-5">
       <View className="items-center gap-4">
-        <Text className="text-accent text-3xl font-bold tabular-nums">
+        <Text className="text-3xl font-bold text-accent tabular-nums">
           {String(time.hour).padStart(2, '0')}:
           {String(time.minute).padStart(2, '0')}
         </Text>
@@ -183,8 +182,9 @@ export default function MeetingTimePicker() {
         </View>
       </View>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -203,7 +203,7 @@ export default function MeetingTimePicker() {
 | `defaultValue`   | `Time`                         | -       | Uncontrolled initial selected time                                                                                                       |
 | `isDisabled`     | `boolean`                      | `false` | Disables interaction for every column                                                                                                    |
 | `className`      | `string`                       | -       | Additional CSS classes for the group container                                                                                           |
-| `onValueChange`  | `(value: Time) => void`        | -       | Fires whenever the selection changes — during scroll, on tap-to-focus, and on imperative column scrolls                                  |
+| `onValueChange`  | `(value: Time) => void`        | -       | Fires whenever the selection changes: during scroll, on tap-to-focus, and on imperative column scrolls                                   |
 | `onValueCommit`  | `(value: Time) => void`        | -       | Fires exactly once after every column has come to rest                                                                                   |
 | `animation`      | `WheelTimePickerRootAnimation` | -       | Animation configuration. Cascades `disable-all` to the underlying group and its wheels                                                   |
 | `ref`            | `WheelTimePickerRootRef`       | -       | Forwarded to the underlying group root `View`                                                                                            |
@@ -213,8 +213,8 @@ export default function MeetingTimePicker() {
 
 Hour display mode.
 
-- `12`: twelve-hour clock with an AM/PM period column.
-- `24`: twenty-four-hour clock without a period column.
+* `12`: twelve-hour clock with an AM/PM period column.
+* `24`: twenty-four-hour clock without a period column.
 
 #### WheelTimePickerPeriod
 
@@ -222,10 +222,10 @@ Canonical day-period value stored on the period column. Always `"AM"` or `"PM"` 
 
 #### WheelTimePickerRootAnimation
 
-Animation configuration for the root, aliased from `WheelPickerGroupRootAnimation`. The root owns no animated styles of its own — this prop only cascades the `disable-all` state to the underlying group and its wheels.
+Animation configuration for the root, aliased from `WheelPickerGroupRootAnimation`. The root owns no animated styles of its own: this prop only cascades the `disable-all` state to the underlying group and its wheels.
 
-- `"disable-all"`: Disable all animations including the columns (rows snap without fading or scaling).
-- `undefined`: Use default animations.
+* `"disable-all"`: Disable all animations including the columns (rows snap without fading or scaling).
+* `undefined`: Use default animations.
 
 #### WheelTimePickerValues
 

@@ -1,17 +1,18 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { RadarChart } from '@vezham/react-pro-v3/radar-chart'
-import { Card } from '@vezham/react-v3'
+import {Card} from "@vezham/react-v3";
+
+import {RadarChart} from "@vezham/react-pro-v3/radar-chart";
 
 const skillsData = [
-  { category: 'Design', score: 86 },
-  { category: 'Frontend', score: 92 },
-  { category: 'Backend', score: 74 },
-  { category: 'DevOps', score: 65 },
-  { category: 'Testing', score: 78 },
-  { category: 'Leadership', score: 70 }
-]
+  {category: "Design", score: 86},
+  {category: "Frontend", score: 92},
+  {category: "Backend", score: 74},
+  {category: "DevOps", score: 65},
+  {category: "Testing", score: 78},
+  {category: "Leadership", score: 70},
+];
 
 export function DotsOnly() {
   return (
@@ -25,7 +26,7 @@ export function DotsOnly() {
           <RadarChart.AngleAxis dataKey="category" />
           <RadarChart.Radar
             dataKey="score"
-            dot={{ fill: 'var(--chart-3)', r: 4, strokeWidth: 0 }}
+            dot={{fill: "var(--chart-3)", r: 4, strokeWidth: 0}}
             fill="none"
             name="Score"
             stroke="var(--chart-3)"
@@ -35,5 +36,5 @@ export function DotsOnly() {
         </RadarChart>
       </Card.Content>
     </Card>
-  )
+  );
 }

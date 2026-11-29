@@ -1,29 +1,18 @@
 ---
-title: 'WheelPicker'
-description: 'A vertical wheel picker with snap-to-row selection, distance-based fade and scale, and optional fade overlays.'
+title: "WheelPicker"
+description: "A vertical wheel picker with snap-to-row selection, distance-based fade and scale, and optional fade overlays."
 sourceUrl: https://heroui.pro/docs/native/components/wheel-picker
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-picker-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-picker-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/wheel-picker"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="WheelPicker preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-picker-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-picker-docs-dark.mp4" href="https://heroui.pro/docs/native/components/wheel-picker" linkLabel="Preview on HeroUI Pro" aria-label="WheelPicker preview" />
 
 ## Import
 
 ```tsx
-import { WheelPicker } from 'heroui-native-pro'
+import { WheelPicker } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -36,12 +25,12 @@ import { WheelPicker } from 'heroui-native-pro'
 
 ```
 
-- **WheelPicker**: Root container. Manages controllable selection through `value` / `defaultValue` / `onValueChange`, owns the shared scroll offset, and renders a data-driven scrolling list of rows. Cascades animation settings to children and auto-renders a default indicator when no compound children are passed.
-- **WheelPicker.Item**: Animated row container. Auto-rendered for every option, or used as the outer element inside a custom `renderItem`. When no children are provided, renders `WheelPicker.ItemLabel` with the option's label. Tapping a row scrolls the wheel to focus it.
-- **WheelPicker.ItemLabel**: Default label primitive. Used by the auto-fallback inside `WheelPicker.Item`; reuse inside a custom `renderItem` to keep the default label styling.
-- **WheelPicker.Indicator**: Optional selection band rendered absolutely at the center of the viewport. Purely visual — selection logic lives on the root.
-- **WheelPicker.IndicatorBackground**: Optional theme-aware background container rendered behind the highlight band's surface. Mounted automatically when the active theme registers default background content (e.g. `glass`). Replace or remove it via the `background` prop.
-- **WheelPicker.Mask**: Optional top / bottom fade overlays that soften the wheel into the surrounding background.
+* **WheelPicker**: Root container. Manages controllable selection through `value` / `defaultValue` / `onValueChange`, owns the shared scroll offset, and renders a data-driven scrolling list of rows. Cascades animation settings to children and auto-renders a default indicator when no compound children are passed.
+* **WheelPicker.Item**: Animated row container. Auto-rendered for every option, or used as the outer element inside a custom `renderItem`. When no children are provided, renders `WheelPicker.ItemLabel` with the option's label. Tapping a row scrolls the wheel to focus it.
+* **WheelPicker.ItemLabel**: Default label primitive. Used by the auto-fallback inside `WheelPicker.Item`; reuse inside a custom `renderItem` to keep the default label styling.
+* **WheelPicker.Indicator**: Optional selection band rendered absolutely at the center of the viewport. Purely visual: selection logic lives on the root.
+* **WheelPicker.IndicatorBackground**: Optional theme-aware background container rendered behind the highlight band's surface. Mounted automatically when the active theme registers default background content (e.g. `glass`). Replace or remove it via the `background` prop.
+* **WheelPicker.Mask**: Optional top / bottom fade overlays that soften the wheel into the surrounding background.
 
 ## Usage
 
@@ -52,7 +41,8 @@ Pass a list of `{ value, label }` items and bind `value` / `onValueChange`. The 
 ```tsx
 const [year, setYear] = useState(1995);
 
-<WheelPicker value={year} onValueChange={setYear} items={YEAR_ITEMS} />
+<WheelPicker value={year} onValueChange={setYear} items={YEAR_ITEMS} />;
+
 ```
 
 ### With mask
@@ -64,6 +54,7 @@ Add a `WheelPicker.Mask` for top / bottom fade overlays. Explicit children repla
   <WheelPicker.Indicator />
   <WheelPicker.Mask />
 </WheelPicker>
+
 ```
 
 ### Uncontrolled
@@ -86,6 +77,7 @@ Customize row height and the number of visible rows. `visibleCount` must be odd 
   itemHeight={56}
   visibleCount={5}
 />
+
 ```
 
 ### Custom item render
@@ -107,10 +99,12 @@ Pass `renderItem` to compose custom content per row. Use `WheelPicker.Item` as t
         {item.label}
       </WheelPicker.ItemLabel>
     </WheelPicker.Item>
-  )}>
+  )}
+>
   <WheelPicker.Indicator />
   <WheelPicker.Mask />
 </WheelPicker>
+
 ```
 
 ### Custom indicator
@@ -122,12 +116,14 @@ Style the selection band via `classNames` on `WheelPicker.Indicator`, or pass an
   <WheelPicker.Indicator
     classNames={{
       wrapper: 'px-2',
-      highlight: 'bg-accent-soft border border-accent/15 overflow-hidden'
-    }}>
+      highlight: 'bg-accent-soft border border-accent/15 overflow-hidden',
+    }}
+  >
     <MyIndicatorPattern />
   </WheelPicker.Indicator>
   <WheelPicker.Mask />
 </WheelPicker>
+
 ```
 
 ### Custom mask color
@@ -140,12 +136,13 @@ const overlayColor = useThemeColor('overlay');
 <WheelPicker items={TIME_ITEMS} defaultValue="09:00">
   <WheelPicker.Indicator />
   <WheelPicker.Mask color={overlayColor} height="75%" />
-</WheelPicker>
+</WheelPicker>;
+
 ```
 
 ### Custom animation
 
-Tune the per-item `[edge, center]` opacity, scale, and label color ranges. The label color animation is always active (defaulting to theme `[foreground, accent-soft-foreground]`) — `text-*` color classes on `classNames.itemLabel` are overridden by the animated value.
+Tune the per-item `[edge, center]` opacity, scale, and label color ranges. The label color animation is always active (defaulting to theme `[foreground, accent-soft-foreground]`): `text-*` color classes on `classNames.itemLabel` are overridden by the animated value.
 
 ```tsx
 <WheelPicker
@@ -154,9 +151,10 @@ Tune the per-item `[edge, center]` opacity, scale, and label color ranges. The l
   animation={{
     opacity: { value: [0.4, 1] },
     scale: { value: [0.75, 1] },
-    labelColor: { value: ['#888', '#000'] }
+    labelColor: { value: ['#888', '#000'] },
   }}
 />
+
 ```
 
 ### Disabled
@@ -165,6 +163,7 @@ Block interaction and dim the wheel with `isDisabled`.
 
 ```tsx
 <WheelPicker items={YEAR_ITEMS} defaultValue={1995} isDisabled />
+
 ```
 
 ### Programmatic scroll
@@ -174,36 +173,37 @@ Use the ref to drive the selection imperatively. `scrollToValue` finds the match
 ```tsx
 const ref = useRef<WheelPickerRootRef>(null);
 
-<WheelPicker ref={ref} items={YEAR_ITEMS} defaultValue={1995} />
+<WheelPicker ref={ref} items={YEAR_ITEMS} defaultValue={1995} />;
 
-ref.current?.scrollToValue(2000)
-ref.current?.scrollToIndex({ index: 0, animated: false })
+ref.current?.scrollToValue(2000);
+ref.current?.scrollToIndex({ index: 0, animated: false });
+
 ```
 
 ## Example
 
 ```tsx
-import { WheelPicker } from 'heroui-native-pro'
-import { useState } from 'react'
-import { Text, View } from 'react-native'
+import { WheelPicker } from 'heroui-native-pro';
+import { useState } from 'react';
+import { Text, View } from 'react-native';
 
-const CURRENT_YEAR = new Date().getFullYear()
+const CURRENT_YEAR = new Date().getFullYear();
 const YEAR_ITEMS = Array.from({ length: 80 }, (_, index) => {
-  const year = CURRENT_YEAR - 18 - index
-  return { value: year, label: String(year) }
-})
+  const year = CURRENT_YEAR - 18 - index;
+  return { value: year, label: String(year) };
+});
 
 export default function BirthYearPicker() {
-  const [year, setYear] = useState(1995)
+  const [year, setYear] = useState(1995);
 
   return (
     <View className="flex-1 items-center justify-center px-5">
       <View className="items-center gap-6">
         <View className="items-center gap-1">
-          <Text className="text-muted text-xs tracking-wider uppercase">
+          <Text className="text-xs text-muted uppercase tracking-wider">
             Date of birth
           </Text>
-          <Text className="text-foreground text-2xl font-semibold tabular-nums">
+          <Text className="text-2xl font-semibold text-foreground tabular-nums">
             {year}
           </Text>
         </View>
@@ -212,15 +212,17 @@ export default function BirthYearPicker() {
             value={year}
             onValueChange={setYear}
             items={YEAR_ITEMS}
-            classNames={{ itemLabel: 'tabular-nums' }}>
+            classNames={{ itemLabel: 'tabular-nums' }}
+          >
             <WheelPicker.Indicator />
             <WheelPicker.Mask />
           </WheelPicker>
         </View>
       </View>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -293,16 +295,16 @@ The `item` slot animates `opacity` and `transform` (scale) for distance-based fa
 
 Animation configuration for the per-item opacity, scale, and (optionally) label color interpolation. Can be:
 
-- `false` or `"disabled"`: Disable per-item fade, scale, and label color (rows snap without interpolation)
-- `"disable-all"`: Disable the wheel's animations and cascade `disable-all` to animated descendants
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable per-item fade, scale, and label color (rows snap without interpolation)
+* `"disable-all"`: Disable the wheel's animations and cascade `disable-all` to animated descendants
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
-| prop               | type               | default                                      | description                                                                                                                                                                               |
-| ------------------ | ------------------ | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `opacity.value`    | `[number, number]` | `[0.5, 1]`                                   | `[edge, center]` opacity values. `value[0]` is opacity at the farthest visible offset                                                                                                     |
-| `scale.value`      | `[number, number]` | `[0.85, 1]`                                  | `[edge, center]` scale values. `value[0]` is scale at the farthest visible offset                                                                                                         |
-| `labelColor.value` | `[string, string]` | Theme `[foreground, accent-soft-foreground]` | `[edge, center]` color values for the row label, interpolated via `interpolateColor` strictly inside the half-row selection band — non-selected rows resolve to exactly `value[0]` (edge) |
+| prop               | type               | default                                      | description                                                                                                                                                                              |
+| ------------------ | ------------------ | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `opacity.value`    | `[number, number]` | `[0.5, 1]`                                   | `[edge, center]` opacity values. `value[0]` is opacity at the farthest visible offset                                                                                                    |
+| `scale.value`      | `[number, number]` | `[0.85, 1]`                                  | `[edge, center]` scale values. `value[0]` is scale at the farthest visible offset                                                                                                        |
+| `labelColor.value` | `[string, string]` | Theme `[foreground, accent-soft-foreground]` | `[edge, center]` color values for the row label, interpolated via `interpolateColor` strictly inside the half-row selection band: non-selected rows resolve to exactly `value[0]` (edge) |
 
 #### WheelPickerImperativeMethods
 
@@ -400,9 +402,10 @@ The row container animates `opacity` and `transform` (scale) for distance-based 
 Hook to access the WheelPicker root context. Must be used within a `WheelPicker` component.
 
 ```tsx
-import { useWheelPicker } from 'heroui-native-pro'
+import { useWheelPicker } from 'heroui-native-pro';
 
-const { itemHeight, visibleCount, scrollY, isDisabled } = useWheelPicker()
+const { itemHeight, visibleCount, scrollY, isDisabled } = useWheelPicker();
+
 ```
 
 #### Returns: WheelPickerContextValue
@@ -423,9 +426,10 @@ const { itemHeight, visibleCount, scrollY, isDisabled } = useWheelPicker()
 Hook to access the per-row item context. Must be used within a `WheelPicker.Item`, `WheelPicker.ItemLabel`, or any component rendered inside a custom `renderItem`. The context erases the generic to `unknown`; cast at the call site (`as WheelPickerItemRenderProps<MyType>`) when you need strict typing on `item.value`.
 
 ```tsx
-import { useWheelPickerItem } from 'heroui-native-pro'
+import { useWheelPickerItem } from 'heroui-native-pro';
 
-const { item, index, isSelected, absDistance } = useWheelPickerItem()
+const { item, index, isSelected, absDistance } = useWheelPickerItem();
+
 ```
 
 Use `absDistance` together with `useAnimatedStyle` / `useAnimatedProps` to build your own row-content animations (icons, badges, halos, indicators, etc.) without recomputing distance math yourself.

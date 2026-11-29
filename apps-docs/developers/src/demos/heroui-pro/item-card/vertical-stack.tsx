@@ -1,14 +1,9 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import {
-  CircleChevronRight,
-  Cloud,
-  Key as KeyIcon,
-  Person
-} from '@gravity-ui/icons'
+import {CircleChevronRight, Cloud, Key as KeyIcon, Person} from "@gravity-ui/icons";
 
-import { ItemCard } from '@vezham/react-pro-v3'
+import {ItemCard} from "@vezham/react-pro-v3";
 
 export function VerticalStack() {
   return (
@@ -19,9 +14,7 @@ export function VerticalStack() {
         </ItemCard.Icon>
         <ItemCard.Content>
           <ItemCard.Title>Profile</ItemCard.Title>
-          <ItemCard.Description>
-            Update your personal information
-          </ItemCard.Description>
+          <ItemCard.Description>Update your personal information</ItemCard.Description>
         </ItemCard.Content>
         <ItemCard.Action>
           <CircleChevronRight className="text-muted size-4 rtl:-scale-x-100" />
@@ -47,14 +40,12 @@ export function VerticalStack() {
         </ItemCard.Icon>
         <ItemCard.Content>
           <ItemCard.Title>Cloud sync</ItemCard.Title>
-          <ItemCard.Description>
-            Sync data across your devices
-          </ItemCard.Description>
+          <ItemCard.Description>Sync data across your devices</ItemCard.Description>
         </ItemCard.Content>
         <ItemCard.Action>
           <CircleChevronRight className="text-muted size-4 rtl:-scale-x-100" />
         </ItemCard.Action>
       </ItemCard>
     </div>
-  )
+  );
 }

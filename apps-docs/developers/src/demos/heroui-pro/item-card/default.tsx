@@ -1,10 +1,10 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { CircleChevronRight, Globe } from '@gravity-ui/icons'
+import {CircleChevronRight, Globe} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
 
-import { ItemCard } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
+import {ItemCard} from "@vezham/react-pro-v3";
 
 export function Default() {
   return (
@@ -15,9 +15,7 @@ export function Default() {
         </ItemCard.Icon>
         <ItemCard.Content>
           <ItemCard.Title>Language</ItemCard.Title>
-          <ItemCard.Description>
-            Choose your preferred language
-          </ItemCard.Description>
+          <ItemCard.Description>Choose your preferred language</ItemCard.Description>
         </ItemCard.Content>
         <ItemCard.Action>
           <Button size="sm" variant="outline">
@@ -27,5 +25,5 @@ export function Default() {
         </ItemCard.Action>
       </ItemCard>
     </div>
-  )
+  );
 }

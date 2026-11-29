@@ -1,19 +1,17 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Bell } from '@gravity-ui/icons'
+import {Bell} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
 
-import { EmptyState } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
+import {EmptyState} from "@vezham/react-pro-v3";
 
 export function WithBackground() {
   return (
     <div className="w-[420px]">
       <EmptyState className="bg-surface-secondary rounded-2xl">
         <EmptyState.Header>
-          <EmptyState.Media
-            className="bg-surface-tertiary border"
-            variant="icon">
+          <EmptyState.Media className="bg-surface-tertiary border" variant="icon">
             <Bell />
           </EmptyState.Media>
           <EmptyState.Title>No Notifications</EmptyState.Title>
@@ -26,5 +24,5 @@ export function WithBackground() {
         </EmptyState.Content>
       </EmptyState>
     </div>
-  )
+  );
 }

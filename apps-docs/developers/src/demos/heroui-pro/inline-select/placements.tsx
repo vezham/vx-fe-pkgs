@@ -1,24 +1,23 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {InlineSelectPopoverProps} from "@vezham/react-pro-v3";
 
-import type { InlineSelectPopoverProps } from '@vezham/react-pro-v3'
-import { InlineSelect } from '@vezham/react-pro-v3'
-import { ListBox } from '@vezham/react-v3'
+import {ListBox} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {InlineSelect} from "@vezham/react-pro-v3";
 
 export function Placements() {
-  const [placement, setPlacement] =
-    useState<InlineSelectPopoverProps['placement']>('bottom end')
+  const [placement, setPlacement] = useState<InlineSelectPopoverProps["placement"]>("bottom end");
 
   return (
     <div className="flex items-center justify-center px-10">
       <InlineSelect
         aria-label="Placement"
         value={placement}
-        onChange={v =>
-          setPlacement(v as InlineSelectPopoverProps['placement'])
-        }>
+        onChange={(v) => setPlacement(v as InlineSelectPopoverProps["placement"])}
+      >
         <InlineSelect.Trigger>
           <InlineSelect.Value />
           <InlineSelect.Indicator />
@@ -77,5 +76,5 @@ export function Placements() {
         </InlineSelect.Popover>
       </InlineSelect>
     </div>
-  )
+  );
 }

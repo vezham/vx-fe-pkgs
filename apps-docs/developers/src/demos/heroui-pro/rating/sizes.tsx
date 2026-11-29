@@ -1,12 +1,12 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Rating } from '@vezham/react-pro-v3'
+import {Rating} from "@vezham/react-pro-v3";
 
 export function Sizes() {
   return (
     <div className="flex items-center gap-8">
-      {(['sm', 'md', 'lg'] as const).map(size => (
+      {(["sm", "md", "lg"] as const).map((size) => (
         <div key={size} className="flex flex-col items-center gap-2">
           <span className="text-muted text-xs">{size}</span>
           <Rating aria-label={`Rating ${size}`} defaultValue={3} size={size}>
@@ -19,5 +19,5 @@ export function Sizes() {
         </div>
       ))}
     </div>
-  )
+  );
 }

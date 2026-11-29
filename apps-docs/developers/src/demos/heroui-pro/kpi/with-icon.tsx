@@ -1,9 +1,9 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { CircleDollar, PersonMagnifier, TagDollar } from '@gravity-ui/icons'
+import {CircleDollar, PersonMagnifier, TagDollar} from "@gravity-ui/icons";
 
-import { KPI } from '@vezham/react-pro-v3/kpi'
+import {KPI} from "@vezham/react-pro-v3/kpi";
 
 export function WithIcon() {
   return (
@@ -29,12 +29,7 @@ export function WithIcon() {
           <KPI.Title>Total Sales</KPI.Title>
         </KPI.Header>
         <KPI.Content>
-          <KPI.Value
-            currency="USD"
-            maximumFractionDigits={0}
-            style="currency"
-            value={15400}
-          />
+          <KPI.Value currency="USD" maximumFractionDigits={0} style="currency" value={15400} />
           <KPI.Trend trend="neutral">0.0%</KPI.Trend>
         </KPI.Content>
       </KPI>
@@ -47,15 +42,10 @@ export function WithIcon() {
           <KPI.Title>Net Profit</KPI.Title>
         </KPI.Header>
         <KPI.Content>
-          <KPI.Value
-            currency="USD"
-            maximumFractionDigits={0}
-            style="currency"
-            value={10400}
-          />
+          <KPI.Value currency="USD" maximumFractionDigits={0} style="currency" value={10400} />
           <KPI.Trend trend="down">-3.3%</KPI.Trend>
         </KPI.Content>
       </KPI>
     </div>
-  )
+  );
 }

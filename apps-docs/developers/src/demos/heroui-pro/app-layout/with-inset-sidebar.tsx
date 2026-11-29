@@ -1,5 +1,5 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
 import {
   ArrowRightFromSquare,
@@ -10,52 +10,38 @@ import {
   House,
   ListCheck,
   Magnifier,
-  Person
-} from '@gravity-ui/icons'
+  Person,
+} from "@gravity-ui/icons";
+import {Avatar, Breadcrumbs, Button, Chip, Dropdown, Label, Separator} from "@vezham/react-v3";
 
-import { AppLayout, Navbar, Sidebar } from '@vezham/react-pro-v3'
-import {
-  Avatar,
-  Breadcrumbs,
-  Button,
-  Chip,
-  Dropdown,
-  Label,
-  Separator
-} from '@vezham/react-v3'
+import {AppLayout, Navbar, Sidebar} from "@vezham/react-pro-v3";
 
 export function WithInsetSidebar() {
   return (
-    <AppLayout
-      navbar={<InsetNavbar />}
-      sidebar={<InsetSidebar />}
-      sidebarVariant="inset">
+    <AppLayout navbar={<InsetNavbar />} sidebar={<InsetSidebar />} sidebarVariant="inset">
       <div className="p-6">
         <h1 className="text-foreground text-xl font-semibold">Dashboard</h1>
         <p className="text-muted mt-2 text-sm">
-          This variant uses the inset sidebar style, where the sidebar panel
-          sits inside a bordered card. The sidebar still fills the full viewport
-          height.
+          This variant uses the inset sidebar style, where the sidebar panel sits inside a bordered
+          card. The sidebar still fills the full viewport height.
         </p>
       </div>
     </AppLayout>
-  )
+  );
 }
 
-const BreadcrumbItems = [
-  { icon: <House className="size-4" />, label: 'Dashboard' }
-]
+const BreadcrumbItems = [{icon: <House className="size-4" />, label: "Dashboard"}];
 
 const navItems = [
-  { icon: House, label: 'Dashboard' },
+  {icon: House, label: "Dashboard"},
   {
     icon: ChartColumn,
-    items: ['Overview', 'Reports'],
-    label: 'Analytics'
+    items: ["Overview", "Reports"],
+    label: "Analytics",
   },
-  { badge: 'New', icon: ListCheck, label: 'Tracker' },
-  { icon: Gear, label: 'Settings' }
-]
+  {badge: "New", icon: ListCheck, label: "Tracker"},
+  {icon: Gear, label: "Settings"},
+];
 
 function InsetSidebar() {
   return (
@@ -66,25 +52,22 @@ function InsetSidebar() {
             <div className="bg-accent flex size-6 shrink-0 items-center justify-center rounded-md">
               <span className="text-sm font-bold text-white">H</span>
             </div>
-            <span
-              className="text-foreground text-sm font-semibold"
-              data-sidebar="label">
+            <span className="text-foreground text-sm font-semibold" data-sidebar="label">
               HeroUI
             </span>
           </div>
         </Sidebar.Header>
         <Sidebar.Content>
           <Sidebar.Group>
-            <Sidebar.Menu
-              aria-label="Navigation"
-              defaultExpandedKeys={['Analytics']}>
-              {navItems.map(item => (
+            <Sidebar.Menu aria-label="Navigation" defaultExpandedKeys={["Analytics"]}>
+              {navItems.map((item) => (
                 <Sidebar.MenuItem
                   key={item.label}
-                  href={item.items ? undefined : '#'}
+                  href={item.items ? undefined : "#"}
                   id={item.label}
-                  isCurrent={item.label === 'Dashboard'}
-                  textValue={item.label}>
+                  isCurrent={item.label === "Dashboard"}
+                  textValue={item.label}
+                >
                   <Sidebar.MenuIcon>
                     <item.icon className="size-4" />
                   </Sidebar.MenuIcon>
@@ -105,12 +88,13 @@ function InsetSidebar() {
                   ) : null}
                   {item.items ? (
                     <Sidebar.Submenu>
-                      {item.items.map(subitem => (
+                      {item.items.map((subitem) => (
                         <Sidebar.MenuItem
                           key={subitem}
                           href="#"
                           id={`${item.label}-${subitem}`}
-                          textValue={subitem}>
+                          textValue={subitem}
+                        >
                           <Sidebar.MenuLabel>{subitem}</Sidebar.MenuLabel>
                         </Sidebar.MenuItem>
                       ))}
@@ -139,20 +123,14 @@ function InsetSidebar() {
             <div className="bg-accent flex size-6 shrink-0 items-center justify-center rounded-md">
               <span className="text-sm font-bold text-white">H</span>
             </div>
-            <span className="text-foreground text-sm font-semibold">
-              HeroUI
-            </span>
+            <span className="text-foreground text-sm font-semibold">HeroUI</span>
           </div>
         </Sidebar.Header>
         <Sidebar.Content>
           <Sidebar.Group>
             <Sidebar.Menu aria-label="Navigation">
-              {navItems.map(item => (
-                <Sidebar.MenuItem
-                  key={item.label}
-                  href="#"
-                  id={item.label}
-                  textValue={item.label}>
+              {navItems.map((item) => (
+                <Sidebar.MenuItem key={item.label} href="#" id={item.label} textValue={item.label}>
                   <Sidebar.MenuIcon>
                     <item.icon className="size-4" />
                   </Sidebar.MenuIcon>
@@ -164,7 +142,7 @@ function InsetSidebar() {
         </Sidebar.Content>
       </Sidebar.Mobile>
     </>
-  )
+  );
 }
 
 function InsetNavbar() {
@@ -175,9 +153,7 @@ function InsetNavbar() {
         <Sidebar.Trigger />
         <Breadcrumbs className="min-w-0">
           {BreadcrumbItems.map((item, index) => (
-            <Breadcrumbs.Item
-              key={`${item.label}-${index}`}
-              className="min-w-0 font-semibold">
+            <Breadcrumbs.Item key={`${item.label}-${index}`} className="min-w-0 font-semibold">
               <span className="flex min-w-0 items-center gap-2 overflow-hidden">
                 {item.icon}
                 <span className="truncate">{item.label}</span>
@@ -225,5 +201,5 @@ function InsetNavbar() {
         </Navbar.Content>
       </Navbar.Header>
     </Navbar>
-  )
+  );
 }

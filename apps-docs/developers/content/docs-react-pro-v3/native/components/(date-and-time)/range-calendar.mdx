@@ -1,31 +1,20 @@
 ---
-title: 'RangeCalendar'
-description: 'A date range calendar for selecting start and end dates with month navigation, locale support, and customizable day cells.'
+title: "RangeCalendar"
+description: "A date range calendar for selecting start and end dates with month navigation, locale support, and customizable day cells."
 sourceUrl: https://heroui.pro/docs/native/components/range-calendar
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/range-calendar-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/range-calendar-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/range-calendar"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="RangeCalendar preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/range-calendar-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/range-calendar-docs-dark.mp4" href="https://heroui.pro/docs/native/components/range-calendar" linkLabel="Preview on HeroUI Pro" aria-label="RangeCalendar preview" />
 
 > `RangeCalendar` uses [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) for all date manipulations (`CalendarDate`, calendar systems, time zones, locale-aware formatting). For full context on the date types and helpers exposed through this component's props and callbacks, read the [`@internationalized/date` docs](https://react-aria.adobe.com/internationalized/date/) alongside this page.
 
 ## Import
 
 ```tsx
-import { RangeCalendar } from 'heroui-native-pro'
+import { RangeCalendar } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -41,13 +30,14 @@ import { RangeCalendar } from 'heroui-native-pro'
   </RangeCalendar.Header>
   <RangeCalendar.Grid>
     <RangeCalendar.GridHeader>
-      {day => <RangeCalendar.HeaderCell day={day} />}
+      {(day) => <RangeCalendar.HeaderCell day={day} />}
     </RangeCalendar.GridHeader>
     <RangeCalendar.GridBody>
-      {date => <RangeCalendar.Cell date={date} />}
+      {(date) => <RangeCalendar.Cell date={date} />}
     </RangeCalendar.GridBody>
   </RangeCalendar.Grid>
 </RangeCalendar>
+
 ```
 
 ### With Year Picker
@@ -64,15 +54,15 @@ import { RangeCalendar } from 'heroui-native-pro'
   </RangeCalendar.Header>
   <RangeCalendar.Grid>
     <RangeCalendar.GridHeader>
-      {day => <RangeCalendar.HeaderCell day={day} />}
+      {(day) => <RangeCalendar.HeaderCell day={day} />}
     </RangeCalendar.GridHeader>
     <RangeCalendar.GridBody>
-      {date => <RangeCalendar.Cell date={date} />}
+      {(date) => <RangeCalendar.Cell date={date} />}
     </RangeCalendar.GridBody>
   </RangeCalendar.Grid>
   <RangeCalendar.YearPickerGrid>
     <RangeCalendar.YearPickerGridBody>
-      {renderProps => (
+      {(renderProps) => (
         <RangeCalendar.YearPickerCell
           year={renderProps.year}
           isSelected={renderProps.isSelected}
@@ -81,27 +71,28 @@ import { RangeCalendar } from 'heroui-native-pro'
     </RangeCalendar.YearPickerGridBody>
   </RangeCalendar.YearPickerGrid>
 </RangeCalendar>
+
 ```
 
-- **RangeCalendar**: Root container that manages date range selection state, locale, and animation settings. Supports controlled and uncontrolled modes with min/max constraints and date unavailability filtering.
-- **RangeCalendar.Header**: Toolbar row for navigation controls and the month/year title.
-- **RangeCalendar.Heading**: Month/year label text. The primitive computes the heading string automatically when children are omitted.
-- **RangeCalendar.NavButton**: Previous or next month navigation button. Renders a default chevron icon using the theme accent color; override via `iconProps` or pass custom `children`.
-- **RangeCalendar.Grid**: Month grid container that provides internal grid context to the header and body.
-- **RangeCalendar.GridHeader**: Weekday labels row. Requires a render function `(day: string) => ReactElement` as children.
-- **RangeCalendar.GridBody**: Day cells matrix. Requires a render function `(date: CalendarDate) => ReactElement` as children.
-- **RangeCalendar.HeaderCell**: Single weekday header cell. Stringifiable children are wrapped in `HeaderCellLabel`; pass `day` when omitting children.
-- **RangeCalendar.HeaderCellLabel**: Text slot for a weekday header cell label.
-- **RangeCalendar.Cell**: Selectable day cell with range highlight strip styling. By default renders `CellBody` with `CellLabel` inside. Pass a render function as children to customize the cell content.
-- **RangeCalendar.CellBody**: Inner rounded region of a day cell with press scale animation. Accent background is applied on range start/end cells. Pass `cellRenderProps` for data attribute selectors.
-- **RangeCalendar.CellLabel**: Day number label. Uses `data-range-start` and `data-range-end` for accent foreground color. Pass `cellRenderProps` for data attribute selectors.
-- **RangeCalendar.CellIndicator**: Dot marker under a day cell (e.g. for events). Pass `cellRenderProps` for `data-selected` styling.
-- **RangeCalendar.YearPickerTrigger**: Pressable trigger that replaces `Heading` to toggle the year picker overlay.
-- **RangeCalendar.YearPickerTriggerHeading**: Month/year label text inside the year picker trigger.
-- **RangeCalendar.YearPickerTriggerIndicator**: Animated chevron icon indicating the year picker open state.
-- **RangeCalendar.YearPickerGrid**: Overlay container positioned over the month grid when the year picker is open.
-- **RangeCalendar.YearPickerGridBody**: Scrollable list of year cells inside the year picker grid.
-- **RangeCalendar.YearPickerCell**: Pressable year cell that selects a year and closes the picker.
+* **RangeCalendar**: Root container that manages date range selection state, locale, and animation settings. Supports controlled and uncontrolled modes with min/max constraints and date unavailability filtering.
+* **RangeCalendar.Header**: Toolbar row for navigation controls and the month/year title.
+* **RangeCalendar.Heading**: Month/year label text. The primitive computes the heading string automatically when children are omitted.
+* **RangeCalendar.NavButton**: Previous or next month navigation button. Renders a default chevron icon using the theme accent color; override via `iconProps` or pass custom `children`.
+* **RangeCalendar.Grid**: Month grid container that provides internal grid context to the header and body.
+* **RangeCalendar.GridHeader**: Weekday labels row. Requires a render function `(day: string) => ReactElement` as children.
+* **RangeCalendar.GridBody**: Day cells matrix. Requires a render function `(date: CalendarDate) => ReactElement` as children.
+* **RangeCalendar.HeaderCell**: Single weekday header cell. Stringifiable children are wrapped in `HeaderCellLabel`; pass `day` when omitting children.
+* **RangeCalendar.HeaderCellLabel**: Text slot for a weekday header cell label.
+* **RangeCalendar.Cell**: Selectable day cell with range highlight strip styling. By default renders `CellBody` with `CellLabel` inside. Pass a render function as children to customize the cell content.
+* **RangeCalendar.CellBody**: Inner rounded region of a day cell with press scale animation. Accent background is applied on range start/end cells. Pass `cellRenderProps` for data attribute selectors.
+* **RangeCalendar.CellLabel**: Day number label. Uses `data-range-start` and `data-range-end` for accent foreground color. Pass `cellRenderProps` for data attribute selectors.
+* **RangeCalendar.CellIndicator**: Dot marker under a day cell (e.g. for events). Pass `cellRenderProps` for `data-selected` styling.
+* **RangeCalendar.YearPickerTrigger**: Pressable trigger that replaces `Heading` to toggle the year picker overlay.
+* **RangeCalendar.YearPickerTriggerHeading**: Month/year label text inside the year picker trigger.
+* **RangeCalendar.YearPickerTriggerIndicator**: Animated chevron icon indicating the year picker open state.
+* **RangeCalendar.YearPickerGrid**: Overlay container positioned over the month grid when the year picker is open.
+* **RangeCalendar.YearPickerGridBody**: Scrollable list of year cells inside the year picker grid.
+* **RangeCalendar.YearPickerCell**: Pressable year cell that selects a year and closes the picker.
 
 ## Usage
 
@@ -114,8 +105,9 @@ The RangeCalendar uses the same compound structure as Calendar. Users select a s
   accessibilityLabel="Trip dates"
   defaultValue={{
     start: parseDate('2026-04-01'),
-    end: parseDate('2026-04-07')
-  }}>
+    end: parseDate('2026-04-07'),
+  }}
+>
   <RangeCalendar.Header>
     <RangeCalendar.Heading />
     <RangeCalendar.NavButton slot="previous" />
@@ -123,13 +115,14 @@ The RangeCalendar uses the same compound structure as Calendar. Users select a s
   </RangeCalendar.Header>
   <RangeCalendar.Grid>
     <RangeCalendar.GridHeader>
-      {day => <RangeCalendar.HeaderCell day={day} />}
+      {(day) => <RangeCalendar.HeaderCell day={day} />}
     </RangeCalendar.GridHeader>
     <RangeCalendar.GridBody>
-      {date => <RangeCalendar.Cell date={date} />}
+      {(date) => <RangeCalendar.Cell date={date} />}
     </RangeCalendar.GridBody>
   </RangeCalendar.Grid>
 </RangeCalendar>
+
 ```
 
 ### Controlled Value
@@ -139,7 +132,7 @@ Use `value` and `onChange` to control the selected range externally.
 ```tsx
 const [range, setRange] = useState({
   start: parseDate('2026-04-01'),
-  end: parseDate('2026-04-07')
+  end: parseDate('2026-04-07'),
 });
 
 <RangeCalendar value={range} onChange={setRange}>
@@ -150,13 +143,14 @@ const [range, setRange] = useState({
   </RangeCalendar.Header>
   <RangeCalendar.Grid>
     <RangeCalendar.GridHeader>
-      {day => <RangeCalendar.HeaderCell day={day} />}
+      {(day) => <RangeCalendar.HeaderCell day={day} />}
     </RangeCalendar.GridHeader>
     <RangeCalendar.GridBody>
-      {date => <RangeCalendar.Cell date={date} />}
+      {(date) => <RangeCalendar.Cell date={date} />}
     </RangeCalendar.GridBody>
   </RangeCalendar.Grid>
-</RangeCalendar>
+</RangeCalendar>;
+
 ```
 
 ### Min and Max Dates
@@ -174,13 +168,14 @@ const now = today(getLocalTimeZone());
   </RangeCalendar.Header>
   <RangeCalendar.Grid>
     <RangeCalendar.GridHeader>
-      {day => <RangeCalendar.HeaderCell day={day} />}
+      {(day) => <RangeCalendar.HeaderCell day={day} />}
     </RangeCalendar.GridHeader>
     <RangeCalendar.GridBody>
-      {date => <RangeCalendar.Cell date={date} />}
+      {(date) => <RangeCalendar.Cell date={date} />}
     </RangeCalendar.GridBody>
   </RangeCalendar.Grid>
-</RangeCalendar>
+</RangeCalendar>;
+
 ```
 
 ### Non-contiguous Ranges
@@ -191,7 +186,7 @@ Enable `allowsNonContiguousRanges` to allow ranges that span across unavailable 
 const isDateUnavailable = (date: DateValue) => {
   return blockedRanges.some(
     ([start, end]) => date.compare(start) >= 0 && date.compare(end) <= 0
-  )
+  );
 };
 
 <RangeCalendar allowsNonContiguousRanges isDateUnavailable={isDateUnavailable}>
@@ -202,13 +197,14 @@ const isDateUnavailable = (date: DateValue) => {
   </RangeCalendar.Header>
   <RangeCalendar.Grid>
     <RangeCalendar.GridHeader>
-      {day => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+      {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
     </RangeCalendar.GridHeader>
     <RangeCalendar.GridBody>
-      {date => <RangeCalendar.Cell date={date} />}
+      {(date) => <RangeCalendar.Cell date={date} />}
     </RangeCalendar.GridBody>
   </RangeCalendar.Grid>
-</RangeCalendar>
+</RangeCalendar>;
+
 ```
 
 ### Year Picker
@@ -227,10 +223,10 @@ Add a year picker overlay by replacing `Heading` with `YearPickerTrigger` and ad
   </RangeCalendar.Header>
   <RangeCalendar.Grid>
     <RangeCalendar.GridHeader>
-      {day => <RangeCalendar.HeaderCell day={day} />}
+      {(day) => <RangeCalendar.HeaderCell day={day} />}
     </RangeCalendar.GridHeader>
     <RangeCalendar.GridBody>
-      {date => <RangeCalendar.Cell date={date} />}
+      {(date) => <RangeCalendar.Cell date={date} />}
     </RangeCalendar.GridBody>
   </RangeCalendar.Grid>
   <RangeCalendar.YearPickerGrid>
@@ -241,6 +237,7 @@ Add a year picker overlay by replacing `Heading` with `YearPickerTrigger` and ad
     </RangeCalendar.YearPickerGridBody>
   </RangeCalendar.YearPickerGrid>
 </RangeCalendar>
+
 ```
 
 ### Disabled State
@@ -256,40 +253,41 @@ Disable the entire calendar and all navigation controls.
   </RangeCalendar.Header>
   <RangeCalendar.Grid>
     <RangeCalendar.GridHeader>
-      {day => <RangeCalendar.HeaderCell day={day} />}
+      {(day) => <RangeCalendar.HeaderCell day={day} />}
     </RangeCalendar.GridHeader>
     <RangeCalendar.GridBody>
-      {date => <RangeCalendar.Cell date={date} />}
+      {(date) => <RangeCalendar.Cell date={date} />}
     </RangeCalendar.GridBody>
   </RangeCalendar.Grid>
 </RangeCalendar>
+
 ```
 
 ## Example
 
 ```tsx
 import {
-  type DateValue,
-  getLocalTimeZone,
   parseDate,
-  today
-} from '@internationalized/date'
-import { RangeCalendar } from 'heroui-native-pro'
-import { useState } from 'react'
-import { View } from 'react-native'
+  today,
+  getLocalTimeZone,
+  type DateValue,
+} from '@internationalized/date';
+import { RangeCalendar } from 'heroui-native-pro';
+import { useState } from 'react';
+import { View } from 'react-native';
 
 export default function RangeCalendarExample() {
-  const now = today(getLocalTimeZone())
+  const now = today(getLocalTimeZone());
   const blockedRanges = [
     [now.add({ days: 2 }), now.add({ days: 5 })],
-    [now.add({ days: 12 }), now.add({ days: 13 })]
-  ] as const
+    [now.add({ days: 12 }), now.add({ days: 13 })],
+  ] as const;
 
   const isDateUnavailable = (date: DateValue) => {
     return blockedRanges.some(
       ([start, end]) => date.compare(start) >= 0 && date.compare(end) <= 0
-    )
-  }
+    );
+  };
 
   return (
     <View className="flex-1 justify-center px-5">
@@ -299,8 +297,9 @@ export default function RangeCalendarExample() {
         isDateUnavailable={isDateUnavailable}
         defaultValue={{
           start: parseDate('2026-04-01'),
-          end: parseDate('2026-04-07')
-        }}>
+          end: parseDate('2026-04-07'),
+        }}
+      >
         <RangeCalendar.Header>
           <RangeCalendar.Heading />
           <RangeCalendar.NavButton slot="previous" />
@@ -308,16 +307,19 @@ export default function RangeCalendarExample() {
         </RangeCalendar.Header>
         <RangeCalendar.Grid>
           <RangeCalendar.GridHeader>
-            {day => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+            {(day) => (
+              <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
+            )}
           </RangeCalendar.GridHeader>
           <RangeCalendar.GridBody>
-            {date => <RangeCalendar.Cell date={date} />}
+            {(date) => <RangeCalendar.Cell date={date} />}
           </RangeCalendar.GridBody>
         </RangeCalendar.Grid>
       </RangeCalendar>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -357,8 +359,8 @@ export default function RangeCalendarExample() {
 
 Animation configuration for the RangeCalendar root. Can be:
 
-- `"disable-all"`: Disable all animations including children (cascades down)
-- `undefined`: Use default animations
+* `"disable-all"`: Disable all animations including children (cascades down)
+* `undefined`: Use default animations
 
 ### RangeCalendar.Header
 
@@ -506,9 +508,9 @@ Render props received by the `RangeCalendar.Cell` children render function.
 
 Animation configuration for `RangeCalendar.CellBody` press feedback. Can be:
 
-- `false` or `"disabled"`: Disable press animation
-- `undefined`: Use default animation
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable press animation
+* `undefined`: Use default animation
+* `object`: Custom animation configuration
 
 | prop                 | type               | default             | description                        |
 | -------------------- | ------------------ | ------------------- | ---------------------------------- |
@@ -576,9 +578,9 @@ Same data attributes as `RangeCalendar.CellBody`. See above.
 
 Animation configuration for the year picker trigger chevron rotation. Can be:
 
-- `false` or `"disabled"`: Disable rotation animation
-- `undefined`: Use default animation
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable rotation animation
+* `undefined`: Use default animation
+* `object`: Custom animation configuration
 
 | prop                    | type               | default        | description                           |
 | ----------------------- | ------------------ | -------------- | ------------------------------------- |
@@ -598,9 +600,9 @@ Animation configuration for the year picker trigger chevron rotation. Can be:
 
 Animation configuration for the year picker grid overlay. Can be:
 
-- `false` or `"disabled"`: Disable opacity animation
-- `undefined`: Use default animation
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable opacity animation
+* `undefined`: Use default animation
+* `object`: Custom animation configuration
 
 | prop                   | type               | default             | description                          |
 | ---------------------- | ------------------ | ------------------- | ------------------------------------ |
@@ -641,9 +643,10 @@ Animation configuration for the year picker grid overlay. Can be:
 Hook to access the range calendar state context. Must be used within a `RangeCalendar` component.
 
 ```tsx
-import { useRangeCalendar } from 'heroui-native-pro'
+import { useRangeCalendar } from 'heroui-native-pro';
 
-const state = useRangeCalendar()
+const state = useRangeCalendar();
+
 ```
 
 #### Returns: RangeCalendarState

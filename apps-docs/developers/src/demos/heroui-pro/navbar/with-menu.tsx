@@ -1,11 +1,11 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Bell, Gear, House, Magnifier, Persons } from '@gravity-ui/icons'
-import { useState } from 'react'
+import {Bell, Gear, House, Magnifier, Persons} from "@gravity-ui/icons";
+import {Avatar} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { Navbar } from '@vezham/react-pro-v3'
-import { Avatar } from '@vezham/react-v3'
+import {Navbar} from "@vezham/react-pro-v3";
 
 const BrandLogo = () => (
   <>
@@ -16,7 +16,8 @@ const BrandLogo = () => (
       height="22"
       viewBox="0 0 83 26"
       width="83"
-      xmlns="http://www.w3.org/2000/svg">
+      xmlns="http://www.w3.org/2000/svg"
+    >
       <path
         d="M.54 6.73v7.48c0 .35.18.68.48.86l5.1 3.2c.68.42 1.56-.07 1.56-.88v-6.28c0-.36.19-.7.5-.88l3.1-1.85v16.11c0 .8.88 1.29 1.56.87l5.26-3.25c.3-.18.49-.51.49-.87V5.77c0-.8-.87-1.29-1.55-.88l-5.76 3.49V1.51c0-.79-.86-1.29-1.54-.88L1.03 5.85c-.3.18-.5.52-.5.88Z"
         fill="currentColor"
@@ -40,34 +41,34 @@ const BrandLogo = () => (
     </svg>
     <span className="sr-only">HeroUI</span>
   </>
-)
+);
 
 const navItems = [
-  { href: '#dashboard', icon: House, label: 'Dashboard' },
-  { href: '#team', icon: Persons, label: 'Team' },
-  { href: '#settings', icon: Gear, label: 'Settings' }
-]
+  {href: "#dashboard", icon: House, label: "Dashboard"},
+  {href: "#team", icon: Persons, label: "Team"},
+  {href: "#settings", icon: Gear, label: "Settings"},
+];
 
 const sections = [
   {
-    body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae arcu sed nibh mattis consequat. Donec ac justo non urna tempor luctus.',
-    label: 'Overview',
-    title: 'Mobile navigation overlay'
+    body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae arcu sed nibh mattis consequat. Donec ac justo non urna tempor luctus.",
+    label: "Overview",
+    title: "Mobile navigation overlay",
   },
   {
-    body: 'Suspendisse potenti. Praesent et mi eu purus viverra dignissim. Aenean tristique velit at mauris dictum, nec luctus eros gravida.',
-    label: 'Activity',
-    title: 'Recent workspace updates'
+    body: "Suspendisse potenti. Praesent et mi eu purus viverra dignissim. Aenean tristique velit at mauris dictum, nec luctus eros gravida.",
+    label: "Activity",
+    title: "Recent workspace updates",
   },
   {
-    body: 'Curabitur sit amet lorem id sem volutpat facilisis. Morbi at erat quis sem porta cursus. Fusce non mauris sit amet lectus feugiat rhoncus.',
-    label: 'Notes',
-    title: 'Project context'
-  }
-]
+    body: "Curabitur sit amet lorem id sem volutpat facilisis. Morbi at erat quis sem porta cursus. Fusce non mauris sit amet lectus feugiat rhoncus.",
+    label: "Notes",
+    title: "Project context",
+  },
+];
 
 export function WithMenu() {
-  const [currentItem, setCurrentItem] = useState('#dashboard')
+  const [currentItem, setCurrentItem] = useState("#dashboard");
 
   return (
     <div className="bg-background w-full overflow-visible">
@@ -78,15 +79,16 @@ export function WithMenu() {
           </Navbar.Brand>
 
           <Navbar.Content className="hidden sm:flex">
-            {navItems.map(item => (
+            {navItems.map((item) => (
               <Navbar.Item
                 key={item.href}
                 href={item.href}
                 isCurrent={item.href === currentItem}
-                onClick={e => {
-                  e.preventDefault()
-                  setCurrentItem(item.href)
-                }}>
+                onClick={(e) => {
+                  e.preventDefault();
+                  setCurrentItem(item.href);
+                }}
+              >
                 {item.label}
               </Navbar.Item>
             ))}
@@ -117,15 +119,16 @@ export function WithMenu() {
         </Navbar.Header>
 
         <Navbar.Menu>
-          {navItems.map(item => (
+          {navItems.map((item) => (
             <Navbar.MenuItem
               key={item.href}
               href={item.href}
               isCurrent={item.href === currentItem}
-              onClick={e => {
-                e.preventDefault()
-                setCurrentItem(item.href)
-              }}>
+              onClick={(e) => {
+                e.preventDefault();
+                setCurrentItem(item.href);
+              }}
+            >
               <item.icon data-slot="icon" />
               {item.label}
             </Navbar.MenuItem>
@@ -135,35 +138,28 @@ export function WithMenu() {
 
       <main className="flex min-h-[680px] flex-col gap-4 p-4 sm:p-6">
         <section className="bg-surface border-border flex flex-col gap-3 rounded-lg border p-4">
-          <span className="text-muted text-xs font-medium uppercase">
-            Dashboard
-          </span>
-          <h2 className="text-foreground text-xl font-semibold">
-            Team workspace
-          </h2>
+          <span className="text-muted text-xs font-medium uppercase">Dashboard</span>
+          <h2 className="text-foreground text-xl font-semibold">Team workspace</h2>
           <p className="text-muted text-sm leading-6">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum
-            id lectus scelerisque, gravida erat at, lacinia sem. Nunc sed luctus
-            tortor, vitae porttitor ipsum.
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id lectus
+            scelerisque, gravida erat at, lacinia sem. Nunc sed luctus tortor, vitae porttitor
+            ipsum.
           </p>
         </section>
 
         <div className="grid gap-3 sm:grid-cols-3">
-          {sections.map(section => (
+          {sections.map((section) => (
             <section
               key={section.title}
-              className="bg-surface border-border flex flex-col gap-2 rounded-lg border p-4">
-              <span className="text-muted text-xs font-medium">
-                {section.label}
-              </span>
-              <h3 className="text-foreground text-sm font-semibold">
-                {section.title}
-              </h3>
+              className="bg-surface border-border flex flex-col gap-2 rounded-lg border p-4"
+            >
+              <span className="text-muted text-xs font-medium">{section.label}</span>
+              <h3 className="text-foreground text-sm font-semibold">{section.title}</h3>
               <p className="text-muted text-sm leading-6">{section.body}</p>
             </section>
           ))}
         </div>
       </main>
     </div>
-  )
+  );
 }

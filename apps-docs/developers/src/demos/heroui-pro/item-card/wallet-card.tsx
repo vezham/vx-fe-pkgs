@@ -1,5 +1,5 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
 import {
   ArrowRightFromSquare,
@@ -11,11 +11,11 @@ import {
   Pencil,
   QrCode,
   Star,
-  TrashBin
-} from '@gravity-ui/icons'
+  TrashBin,
+} from "@gravity-ui/icons";
+import {Button, Dropdown, Label, Separator} from "@vezham/react-v3";
 
-import { ItemCard } from '@vezham/react-pro-v3'
-import { Button, Dropdown, Label, Separator } from '@vezham/react-v3'
+import {ItemCard} from "@vezham/react-pro-v3";
 
 export function WalletCard() {
   return (
@@ -35,16 +35,10 @@ export function WalletCard() {
               <p className="text-muted text-xs">0.021 ETH</p>
             </div>
             <Dropdown>
-              <Button
-                isIconOnly
-                aria-label="Wallet actions"
-                size="sm"
-                variant="ghost">
+              <Button isIconOnly aria-label="Wallet actions" size="sm" variant="ghost">
                 <Ellipsis className="size-4" />
               </Button>
-              <Dropdown.Popover
-                className="min-w-[200px]"
-                placement="bottom end">
+              <Dropdown.Popover className="min-w-[200px]" placement="bottom end">
                 <Dropdown.Menu>
                   <Dropdown.Item textValue="Edit Wallet">
                     <Pencil className="size-4" />
@@ -89,5 +83,5 @@ export function WalletCard() {
         </ItemCard.Action>
       </ItemCard>
     </div>
-  )
+  );
 }

@@ -1,31 +1,21 @@
 ---
-title: 'DatePicker'
-description: 'A single-date picker that combines a trigger field with a calendar popup for selecting dates.'
+title: "DatePicker"
+description: "A single-date picker that combines a trigger field with a calendar popup for selecting dates."
 sourceUrl: https://heroui.pro/docs/native/components/date-picker
+status: updated
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-picker-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-picker-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/date-picker"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="DatePicker preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-picker-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-picker-docs-dark.mp4" href="https://heroui.pro/docs/native/components/date-picker" linkLabel="Preview on HeroUI Pro" aria-label="DatePicker preview" />
 
 > `DatePicker` uses [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) for all date manipulations (`CalendarDate`, calendar systems, time zones, locale-aware formatting). For full context on the date types and helpers exposed through this component's props and callbacks, read the [`@internationalized/date` docs](https://react-aria.adobe.com/internationalized/date/) alongside this page.
 
 ## Import
 
 ```tsx
-import { DatePicker } from 'heroui-native-pro'
+import { DatePicker } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -50,17 +40,18 @@ import { DatePicker } from 'heroui-native-pro'
   </DatePicker.Select>
   <Description>...</Description>
 </DatePicker>
+
 ```
 
-- **DatePicker**: Root container that manages date selection state, open state, display formatting, and form field context (for Label, Description, FieldError). Supports controlled and uncontrolled modes.
-- **DatePicker.Select**: Pre-wired Select root connected to the DatePicker context. State props (`value`, `isOpen`, `onValueChange`, `onOpenChange`) are managed by the root.
-- **DatePicker.Trigger**: Pressable trigger button that opens the calendar overlay. Supports `variant` and inherits invalid border styling from the root.
-- **DatePicker.Value**: Text display for the selected date label. Shows a placeholder when no date is selected.
-- **DatePicker.TriggerIndicator**: Indicator icon inside the trigger. Defaults to a calendar icon instead of a chevron.
-- **DatePicker.Portal**: Portal wrapper that re-provides DatePicker context across the portal boundary.
-- **DatePicker.Overlay**: Backdrop overlay behind the calendar content.
-- **DatePicker.Content**: Content container for the calendar popup. Supports `"popover"`, `"dialog"`, and `"bottom-sheet"` presentations.
-- **DatePicker.Calendar**: Pre-wired Calendar root that commits the selected date, updates the trigger label, and closes the overlay on selection. Uses `Calendar` compound parts as children.
+* **DatePicker**: Root container that manages date selection state, open state, display formatting, and form field context (for Label, Description, FieldError). Supports controlled and uncontrolled modes.
+* **DatePicker.Select**: Pre-wired Select root connected to the DatePicker context. State props (`value`, `isOpen`, `onValueChange`, `onOpenChange`) are managed by the root.
+* **DatePicker.Trigger**: Pressable trigger button that opens the calendar overlay. Supports `variant` and inherits invalid border styling from the root.
+* **DatePicker.Value**: Text display for the selected date label. Shows a placeholder when no date is selected.
+* **DatePicker.TriggerIndicator**: Indicator icon inside the trigger. Defaults to a calendar icon instead of a chevron.
+* **DatePicker.Portal**: Portal wrapper that re-provides DatePicker context across the portal boundary.
+* **DatePicker.Overlay**: Backdrop overlay behind the calendar content.
+* **DatePicker.Content**: Content container for the calendar popup. Supports `"popover"`, `"dialog"`, and `"bottom-sheet"` presentations.
+* **DatePicker.Calendar**: Pre-wired Calendar root that commits the selected date, updates the trigger label, and closes the overlay on selection. Uses `Calendar` compound parts as children.
 
 ## Usage
 
@@ -87,10 +78,10 @@ The DatePicker uses a popover presentation by default. Pass `Calendar` compound 
           </Calendar.Header>
           <Calendar.Grid>
             <Calendar.GridHeader>
-              {day => <Calendar.HeaderCell day={day} />}
+              {(day) => <Calendar.HeaderCell day={day} />}
             </Calendar.GridHeader>
             <Calendar.GridBody>
-              {date => <Calendar.Cell date={date} />}
+              {(date) => <Calendar.Cell date={date} />}
             </Calendar.GridBody>
           </Calendar.Grid>
         </DatePicker.Calendar>
@@ -98,6 +89,7 @@ The DatePicker uses a popover presentation by default. Pass `Calendar` compound 
     </DatePicker.Portal>
   </DatePicker.Select>
 </DatePicker>
+
 ```
 
 ### Controlled
@@ -105,20 +97,21 @@ The DatePicker uses a popover presentation by default. Pass `Calendar` compound 
 Control the selected date externally with `value` and `onValueChange`. The option stores an ISO date string in `value` and a display label shown in the trigger. You can also control the calendar overlay with `isOpen` and `onOpenChange`.
 
 ```tsx
-import type { DatePickerOption } from 'heroui-native-pro'
-import { useState } from 'react'
+import type { DatePickerOption } from 'heroui-native-pro';
+import { useState } from 'react';
 
 const [selected, setSelected] = useState<DatePickerOption | undefined>({
   value: '2026-06-15',
-  label: 'Jun 15, 2026'
-})
+  label: 'Jun 15, 2026',
+});
 const [isOpen, setIsOpen] = useState(false);
 
 <DatePicker
   value={selected}
   onValueChange={setSelected}
   isOpen={isOpen}
-  onOpenChange={setIsOpen}>
+  onOpenChange={setIsOpen}
+>
   <Label>Event date</Label>
   <DatePicker.Select>
     <DatePicker.Trigger>
@@ -136,17 +129,18 @@ const [isOpen, setIsOpen] = useState(false);
           </Calendar.Header>
           <Calendar.Grid>
             <Calendar.GridHeader>
-              {day => <Calendar.HeaderCell day={day} />}
+              {(day) => <Calendar.HeaderCell day={day} />}
             </Calendar.GridHeader>
             <Calendar.GridBody>
-              {date => <Calendar.Cell date={date} />}
+              {(date) => <Calendar.Cell date={date} />}
             </Calendar.GridBody>
           </Calendar.Grid>
         </DatePicker.Calendar>
       </DatePicker.Content>
     </DatePicker.Portal>
   </DatePicker.Select>
-</DatePicker>
+</DatePicker>;
+
 ```
 
 ### Dialog Presentation
@@ -169,6 +163,7 @@ Display the calendar in a centered modal dialog.
     </DatePicker.Portal>
   </DatePicker.Select>
 </DatePicker>
+
 ```
 
 ### Bottom Sheet Presentation
@@ -191,6 +186,7 @@ Display the calendar in a bottom sheet.
     </DatePicker.Portal>
   </DatePicker.Select>
 </DatePicker>
+
 ```
 
 ### Display Format
@@ -213,6 +209,7 @@ Configure how the selected date is displayed in the trigger using `dateDisplayFo
     </DatePicker.Portal>
   </DatePicker.Select>
 </DatePicker>
+
 ```
 
 ### Custom Format Function
@@ -225,9 +222,9 @@ function formatSpanishDate(date: CalendarDate): string {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
-    year: 'numeric'
-  }).format(date.toDate(getLocalTimeZone()))
-};
+    year: 'numeric',
+  }).format(date.toDate(getLocalTimeZone()));
+}
 
 <DatePicker formatDate={formatSpanishDate} locale="es-ES">
   <Label>Custom format</Label>
@@ -243,7 +240,8 @@ function formatSpanishDate(date: CalendarDate): string {
       </DatePicker.Content>
     </DatePicker.Portal>
   </DatePicker.Select>
-</DatePicker>
+</DatePicker>;
+
 ```
 
 ### Field States
@@ -267,6 +265,7 @@ Use root props for required, invalid, and disabled states.
   </DatePicker.Select>
   <Description>Required for the project timeline.</Description>
 </DatePicker>
+
 ```
 
 ### Invalid State with FieldError
@@ -291,6 +290,7 @@ Combine `isInvalid` with FieldError to display validation messages. The trigger 
   <Description hideOnInvalid>Must be a business day.</Description>
   <FieldError>Please select a valid ship date.</FieldError>
 </DatePicker>
+
 ```
 
 ### With Year Picker
@@ -309,10 +309,10 @@ Use `Calendar.YearPickerTrigger` inside `DatePicker.Calendar` to add a year pick
   </Calendar.Header>
   <Calendar.Grid>
     <Calendar.GridHeader>
-      {day => <Calendar.HeaderCell day={day} />}
+      {(day) => <Calendar.HeaderCell day={day} />}
     </Calendar.GridHeader>
     <Calendar.GridBody>
-      {date => <Calendar.Cell date={date} />}
+      {(date) => <Calendar.Cell date={date} />}
     </Calendar.GridBody>
   </Calendar.Grid>
   <Calendar.YearPickerGrid>
@@ -323,29 +323,30 @@ Use `Calendar.YearPickerTrigger` inside `DatePicker.Calendar` to add a year pick
     </Calendar.YearPickerGridBody>
   </Calendar.YearPickerGrid>
 </DatePicker.Calendar>
+
 ```
 
 ## Example
 
 ```tsx
-import type { CalendarDate } from '@internationalized/date'
-import { getLocalTimeZone } from '@internationalized/date'
-import { Description, FieldError, Label } from 'heroui-native'
-import { Calendar, DatePicker } from 'heroui-native-pro'
-import { View } from 'react-native'
+import type { CalendarDate } from '@internationalized/date';
+import { getLocalTimeZone } from '@internationalized/date';
+import { Description, FieldError, Label } from 'heroui-native';
+import { Calendar, DatePicker } from 'heroui-native-pro';
+import { View } from 'react-native';
 
 function formatSpanishDate(date: CalendarDate): string {
   return new Intl.DateTimeFormat('es-ES', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
-    year: 'numeric'
-  }).format(date.toDate(getLocalTimeZone()))
+    year: 'numeric',
+  }).format(date.toDate(getLocalTimeZone()));
 }
 
 export default function DatePickerExample() {
   return (
-    <View className="flex-1 justify-center gap-12 px-5">
+    <View className="flex-1 justify-center px-5 gap-12">
       <DatePicker formatDate={formatSpanishDate} locale="es-ES">
         <Label>Fecha del evento</Label>
         <DatePicker.Select>
@@ -367,10 +368,10 @@ export default function DatePickerExample() {
                 </Calendar.Header>
                 <Calendar.Grid>
                   <Calendar.GridHeader>
-                    {day => <Calendar.HeaderCell day={day} />}
+                    {(day) => <Calendar.HeaderCell day={day} />}
                   </Calendar.GridHeader>
                   <Calendar.GridBody>
-                    {date => <Calendar.Cell date={date} />}
+                    {(date) => <Calendar.Cell date={date} />}
                   </Calendar.GridBody>
                 </Calendar.Grid>
                 <Calendar.YearPickerGrid>
@@ -407,10 +408,10 @@ export default function DatePickerExample() {
                 </Calendar.Header>
                 <Calendar.Grid>
                   <Calendar.GridHeader>
-                    {day => <Calendar.HeaderCell day={day} />}
+                    {(day) => <Calendar.HeaderCell day={day} />}
                   </Calendar.GridHeader>
                   <Calendar.GridBody>
-                    {date => <Calendar.Cell date={date} />}
+                    {(date) => <Calendar.Cell date={date} />}
                   </Calendar.GridBody>
                 </Calendar.Grid>
               </DatePicker.Calendar>
@@ -421,8 +422,9 @@ export default function DatePickerExample() {
         <FieldError>Please select a valid ship date.</FieldError>
       </DatePicker>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -459,17 +461,17 @@ export default function DatePickerExample() {
 
 Built-in date label presets (maps to `Intl.DateTimeFormat` `dateStyle`):
 
-- `'short'` — e.g. `"6/15/26"`
-- `'medium'` — e.g. `"Jun 15, 2026"` (default)
-- `'long'` — e.g. `"June 15, 2026"`
-- `'full'` — e.g. `"Monday, June 15, 2026"`
+* `'short'`: e.g. `"6/15/26"`
+* `'medium'`: e.g. `"Jun 15, 2026"` (default)
+* `'long'`: e.g. `"June 15, 2026"`
+* `'full'`: e.g. `"Monday, June 15, 2026"`
 
 #### AnimationRootDisableAll
 
 Animation configuration for the DatePicker root. Can be:
 
-- `"disable-all"`: Disable all animations including children (cascades down)
-- `undefined`: Use default animations
+* `"disable-all"`: Disable all animations including children (cascades down)
+* `undefined`: Use default animations
 
 ### DatePicker.Select
 
@@ -565,11 +567,11 @@ The content component is a union type based on the `presentation` prop.
 
 #### Bottom sheet presentation
 
-| prop                  | type               | default | description                                  |
-| --------------------- | ------------------ | ------- | -------------------------------------------- |
-| `children`            | `React.ReactNode`  | -       | Content (DatePicker.Calendar)                |
-| `presentation`        | `'bottom-sheet'`   | -       | Bottom sheet presentation mode               |
-| `...BottomSheetProps` | `BottomSheetProps` | -       | All @gorhom/bottom-sheet props are supported |
+| prop                  | type               | default | description                                                              |
+| --------------------- | ------------------ | ------- | ------------------------------------------------------------------------ |
+| `children`            | `React.ReactNode`  | -       | Content (DatePicker.Calendar)                                            |
+| `presentation`        | `'bottom-sheet'`   | -       | Bottom sheet presentation mode                                           |
+| `...BottomSheetProps` | `BottomSheetProps` | -       | All `BottomSheet` props except `name` and TrueSheet's own `presentation` |
 
 ### DatePicker.Calendar
 
@@ -589,9 +591,10 @@ The content component is a union type based on the `presentation` prop.
 Hook to access the DatePicker context. Must be used within a `DatePicker` component.
 
 ```tsx
-import { useDatePicker } from 'heroui-native-pro'
+import { useDatePicker } from 'heroui-native-pro';
 
-const { value, commitDate, isOpen, formatLabel } = useDatePicker()
+const { value, commitDate, isOpen, formatLabel } = useDatePicker();
+
 ```
 
 #### Returns: DatePickerContextValue

@@ -1,10 +1,10 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { TrashBin } from '@gravity-ui/icons'
+import {TrashBin} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
 
-import { PressableFeedback } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
+import {PressableFeedback} from "@vezham/react-pro-v3";
 
 export function ProgressFeedbackDurations() {
   return (
@@ -16,7 +16,8 @@ export function ProgressFeedbackDurations() {
         <Button variant="secondary">
           <PressableFeedback.ProgressFeedback
             className="bg-accent text-accent-foreground"
-            duration={800}>
+            duration={800}
+          >
             <TrashBin />
             Fast (800ms)
           </PressableFeedback.ProgressFeedback>
@@ -34,7 +35,8 @@ export function ProgressFeedbackDurations() {
         <Button variant="secondary">
           <PressableFeedback.ProgressFeedback
             className="bg-accent text-accent-foreground"
-            duration={4000}>
+            duration={4000}
+          >
             <TrashBin />
             Slow (4s)
           </PressableFeedback.ProgressFeedback>
@@ -43,5 +45,5 @@ export function ProgressFeedbackDurations() {
         </Button>
       </div>
     </div>
-  )
+  );
 }

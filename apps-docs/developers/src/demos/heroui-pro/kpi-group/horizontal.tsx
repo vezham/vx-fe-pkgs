@@ -1,8 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { KPIGroup } from '@vezham/react-pro-v3'
-import { KPI } from '@vezham/react-pro-v3/kpi'
+import {KPIGroup} from "@vezham/react-pro-v3";
+import {KPI} from "@vezham/react-pro-v3/kpi";
 
 export function Horizontal() {
   return (
@@ -23,11 +23,7 @@ export function Horizontal() {
             <KPI.Title>Avg. Open Rate</KPI.Title>
           </KPI.Header>
           <KPI.Content>
-            <KPI.Value
-              maximumFractionDigits={2}
-              style="percent"
-              value={0.5816}
-            />
+            <KPI.Value maximumFractionDigits={2} style="percent" value={0.5816} />
             <KPI.Trend trend="up">2.02%</KPI.Trend>
           </KPI.Content>
         </KPI>
@@ -37,15 +33,11 @@ export function Horizontal() {
             <KPI.Title>Avg. Click Rate</KPI.Title>
           </KPI.Header>
           <KPI.Content>
-            <KPI.Value
-              maximumFractionDigits={2}
-              style="percent"
-              value={0.2457}
-            />
+            <KPI.Value maximumFractionDigits={2} style="percent" value={0.2457} />
             <KPI.Trend trend="down">4.05%</KPI.Trend>
           </KPI.Content>
         </KPI>
       </KPIGroup>
     </div>
-  )
+  );
 }

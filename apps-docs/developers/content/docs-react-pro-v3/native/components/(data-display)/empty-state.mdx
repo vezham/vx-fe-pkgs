@@ -1,29 +1,18 @@
 ---
-title: 'EmptyState'
-description: 'A React Native empty-state view with icon, title, description, and action for guiding mobile users.'
+title: "EmptyState"
+description: "A React Native empty-state view with icon, title, description, and action for guiding mobile users."
 sourceUrl: https://heroui.pro/docs/native/components/empty-state
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/empty-state-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/empty-state-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/empty-state"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="EmptyState preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/empty-state-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/empty-state-docs-dark.mp4" href="https://heroui.pro/docs/native/components/empty-state" linkLabel="Preview on HeroUI Pro" aria-label="EmptyState preview" />
 
 ## Import
 
 ```tsx
-import { EmptyState } from 'heroui-native-pro'
+import { EmptyState } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -37,15 +26,16 @@ import { EmptyState } from 'heroui-native-pro'
   </EmptyState.Header>
   <EmptyState.Content>...</EmptyState.Content>
 </EmptyState>
+
 ```
 
-- **EmptyState**: Root container. Centers compound parts vertically with consistent spacing and padding, and cascades `disable-all` to animated descendants. Sub-components are fully optional.
-- **EmptyState.Header**: Groups `Media`, `Title`, and `Description` in a centered column.
-- **EmptyState.Media**: Optional container for an icon, avatar, or custom media block. Supports `variant="default"` (render as-is) and `variant="icon"` (circular muted surface).
-- **EmptyState.MediaBackground**: Optional theme-aware background container rendered behind the icon media circle. Mounted automatically for the `icon` variant when the active theme registers default background content (e.g. `glass`). Replace or remove it via the `background` prop.
-- **EmptyState.Title**: Primary heading text rendered with `accessibilityRole="header"`.
-- **EmptyState.Description**: Secondary muted text below the title.
-- **EmptyState.Content**: Optional action area below the header for buttons, inputs, or other controls.
+* **EmptyState**: Root container. Centers compound parts vertically with consistent spacing and padding, and cascades `disable-all` to animated descendants. Sub-components are fully optional.
+* **EmptyState.Header**: Groups `Media`, `Title`, and `Description` in a centered column.
+* **EmptyState.Media**: Optional container for an icon, avatar, or custom media block. Supports `variant="default"` (render as-is) and `variant="icon"` (circular muted surface).
+* **EmptyState.MediaBackground**: Optional theme-aware background container rendered behind the icon media circle. Mounted automatically for the `icon` variant when the active theme registers default background content (e.g. `glass`). Replace or remove it via the `background` prop.
+* **EmptyState.Title**: Primary heading text rendered with `accessibilityRole="header"`.
+* **EmptyState.Description**: Secondary muted text below the title.
+* **EmptyState.Content**: Optional action area below the header for buttons, inputs, or other controls.
 
 ## Usage
 
@@ -60,6 +50,7 @@ Compose a header with title and description for a minimal empty state.
     <EmptyState.Description>...</EmptyState.Description>
   </EmptyState.Header>
 </EmptyState>
+
 ```
 
 ### With icon media
@@ -76,6 +67,7 @@ Use `variant="icon"` to wrap the media in a circular muted surface.
     <EmptyState.Description>...</EmptyState.Description>
   </EmptyState.Header>
 </EmptyState>
+
 ```
 
 ### With actions
@@ -92,6 +84,7 @@ Add an action area below the header with `EmptyState.Content`.
     <Button variant="outline">Clear search</Button>
   </EmptyState.Content>
 </EmptyState>
+
 ```
 
 ### With custom media
@@ -111,6 +104,7 @@ Use `variant="default"` (the default) to render media content as-is, such as an 
     <Button variant="secondary">Leave message</Button>
   </EmptyState.Content>
 </EmptyState>
+
 ```
 
 ### Bordered container
@@ -118,7 +112,7 @@ Use `variant="default"` (the default) to render media content as-is, such as an 
 Apply a dashed border on the root to render an outlined empty state.
 
 ```tsx
-<EmptyState className="border-border rounded-2xl border border-dashed">
+<EmptyState className="rounded-2xl border border-dashed border-border">
   <EmptyState.Header>
     <EmptyState.Media variant="icon">
       <RocketIcon size={20} />
@@ -132,16 +126,16 @@ Apply a dashed border on the root to render an outlined empty state.
     </Button>
   </EmptyState.Content>
 </EmptyState>
+
 ```
 
 ## Example
 
 ```tsx
-import { Button } from 'heroui-native'
-import { EmptyState } from 'heroui-native-pro'
-import { View } from 'react-native'
-
-import { BellIcon } from './icons/bell'
+import { Button } from 'heroui-native';
+import { EmptyState } from 'heroui-native-pro';
+import { View } from 'react-native';
+import { BellIcon } from './icons/bell';
 
 export default function EmptyStateExample() {
   return (
@@ -165,8 +159,9 @@ export default function EmptyStateExample() {
         </EmptyState.Content>
       </EmptyState>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -184,8 +179,8 @@ export default function EmptyStateExample() {
 
 Animation configuration for the EmptyState root. Can be:
 
-- `"disable-all"`: Disable all animations including children (cascades down through `AnimationSettingsProvider`)
-- `undefined`: Use default animations
+* `"disable-all"`: Disable all animations including children (cascades down through `AnimationSettingsProvider`)
+* `undefined`: Use default animations
 
 ### EmptyState.Header
 

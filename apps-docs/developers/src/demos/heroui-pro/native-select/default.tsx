@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { NativeSelect } from '@vezham/react-pro-v3'
+import {NativeSelect} from "@vezham/react-pro-v3";
 
 export function Default() {
   return (
@@ -10,14 +10,12 @@ export function Default() {
         <NativeSelect.Trigger>
           <NativeSelect.Option value="">Select status</NativeSelect.Option>
           <NativeSelect.Option value="todo">Todo</NativeSelect.Option>
-          <NativeSelect.Option value="in-progress">
-            In Progress
-          </NativeSelect.Option>
+          <NativeSelect.Option value="in-progress">In Progress</NativeSelect.Option>
           <NativeSelect.Option value="done">Done</NativeSelect.Option>
           <NativeSelect.Option value="cancelled">Cancelled</NativeSelect.Option>
           <NativeSelect.Indicator />
         </NativeSelect.Trigger>
       </NativeSelect>
     </div>
-  )
+  );
 }

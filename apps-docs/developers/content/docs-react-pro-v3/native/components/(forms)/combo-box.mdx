@@ -1,31 +1,20 @@
 ---
-title: 'ComboBox'
-description: 'A text input combined with a listbox popover, letting users filter a collection of options to items matching a query.'
+title: "ComboBox"
+description: "A text input combined with a listbox popover, letting users filter a collection of options to items matching a query."
 sourceUrl: https://heroui.pro/docs/native/components/combo-box
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/combo-box-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/combo-box-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/combo-box"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="ComboBox preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/combo-box-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/combo-box-docs-dark.mp4" href="https://heroui.pro/docs/native/components/combo-box" linkLabel="Preview on HeroUI Pro" aria-label="ComboBox preview" />
 
 > `ComboBox` composes the heroui-native `Select` (popover presentation only) and `InputGroup` components, mirroring the HeroUI web ComboBox anatomy. For a searchable select where filtering happens inside the popover instead of an inline input, see `Autocomplete`.
 
 ## Import
 
 ```tsx
-import { ComboBox } from 'heroui-native-pro'
+import { ComboBox } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -58,31 +47,32 @@ import { ComboBox } from 'heroui-native-pro'
   </ComboBox.Portal>
   <Description>...</Description>
 </ComboBox>
+
 ```
 
-- **ComboBox**: Root that wraps `Select` and manages the input text, item filtering, popover opening, and form field context (for Label, Description, FieldError). Supports controlled and uncontrolled selection, open state, and input text.
-- **ComboBox.Trigger**: Unstyled pressable that wraps the input group so the popover anchors to (and can match) the full input width. Taps on the text input focus it; taps elsewhere on the group toggle the popover.
-- **ComboBox.InputGroup**: Input group wrapper containing the text input and optional prefix/suffix slots. Inherits `isDisabled` from the root.
-- **ComboBox.Input**: Text input wired to the combo box. Typing filters the items; focus/typing opens the popover per `menuTrigger`. In single mode it displays the selected label.
-- **ComboBox.Prefix** / **ComboBox.Suffix**: Optional leading/trailing slots inside the input group. The suffix typically holds the trigger indicator.
-- **ComboBox.TriggerIndicator**: Chevron indicator that rotates with the open state.
-- **ComboBox.ClearButton**: Close button inside the suffix that clears the selection and input text, then calls `onClear`. Hidden while there is no selection and the input is empty. Being its own pressable, it does not toggle the popover.
-- **ComboBox.Value**: Selected labels or placeholder. Primarily used in multiple mode (the input shows the selection in single mode).
-- **ComboBox.Portal**: Portal wrapper that re-provides the combo box context across the portal boundary.
-- **ComboBox.Overlay**: Backdrop behind the popover. Transparent by default so the input stays visible; pressing it dismisses the popover.
-- **ComboBox.Content**: Popover content container. `presentation` is fixed to `"popover"`; `width` defaults to `"trigger"`.
-- **ComboBox.ContentBackground**: Theme-aware background layer behind the content.
-- **ComboBox.List**: Scrollable list container that keeps item taps working while the keyboard is open.
-- **ComboBox.ListLabel**: Section label for grouped items.
-- **ComboBox.Item**: Selectable option filtered by the input text (`textValue` overrides `label` for matching).
-- **ComboBox.ItemLabel** / **ComboBox.ItemDescription** / **ComboBox.ItemIndicator**: Item content parts (label text, muted description, selected check).
-- **ComboBox.Empty**: Fallback shown when no item matches the input text.
+* **ComboBox**: Root that wraps `Select` and manages the input text, item filtering, popover opening, and form field context (for Label, Description, FieldError). Supports controlled and uncontrolled selection, open state, and input text.
+* **ComboBox.Trigger**: Unstyled pressable that wraps the input group so the popover anchors to (and can match) the full input width. Taps on the text input focus it; taps elsewhere on the group toggle the popover.
+* **ComboBox.InputGroup**: Input group wrapper containing the text input and optional prefix/suffix slots. Inherits `isDisabled` from the root.
+* **ComboBox.Input**: Text input wired to the combo box. Typing filters the items; focus/typing opens the popover per `menuTrigger`. In single mode it displays the selected label.
+* **ComboBox.Prefix** / **ComboBox.Suffix**: Optional leading/trailing slots inside the input group. The suffix typically holds the trigger indicator.
+* **ComboBox.TriggerIndicator**: Chevron indicator that rotates with the open state.
+* **ComboBox.ClearButton**: Close button inside the suffix that clears the selection and input text, then calls `onClear`. Hidden while there is no selection and the input is empty. Being its own pressable, it does not toggle the popover.
+* **ComboBox.Value**: Selected labels or placeholder. Primarily used in multiple mode (the input shows the selection in single mode).
+* **ComboBox.Portal**: Portal wrapper that re-provides the combo box context across the portal boundary.
+* **ComboBox.Overlay**: Backdrop behind the popover. Transparent by default so the input stays visible; pressing it dismisses the popover.
+* **ComboBox.Content**: Popover content container. `presentation` is fixed to `"popover"`; `width` defaults to `"trigger"`.
+* **ComboBox.ContentBackground**: Theme-aware background layer behind the content.
+* **ComboBox.List**: Scrollable list container that keeps item taps working while the keyboard is open.
+* **ComboBox.ListLabel**: Section label for grouped items.
+* **ComboBox.Item**: Selectable option filtered by the input text (`textValue` overrides `label` for matching).
+* **ComboBox.ItemLabel** / **ComboBox.ItemDescription** / **ComboBox.ItemIndicator**: Item content parts (label text, muted description, selected check).
+* **ComboBox.Empty**: Fallback shown when no item matches the input text.
 
 ## Usage
 
 ### Basic Usage
 
-Single selection with the default case- and diacritic-insensitive "contains" filter. Selecting an item writes its label into the input and closes the popover; clearing the input clears the selection; closing the popover reverts the input text to the selected label — custom values are not kept. When the input shows the committed selection label, reopening shows the full collection (the query is treated as empty).
+Single selection with the default case- and diacritic-insensitive "contains" filter. Selecting an item writes its label into the input and closes the popover; clearing the input clears the selection; closing the popover reverts the input text to the selected label: custom values are not kept. When the input shows the committed selection label, reopening shows the full collection (the query is treated as empty).
 
 The popover has no keyboard avoidance, so place the field in the upper half of the screen (or pass `placement="top"` on `ComboBox.Content` when the field sits low) to keep the popover above the keyboard.
 
@@ -108,6 +98,7 @@ The popover has no keyboard avoidance, so place the field in the upper half of t
     </ComboBox.Content>
   </ComboBox.Portal>
 </ComboBox>
+
 ```
 
 ### Multiple Selection
@@ -115,15 +106,12 @@ The popover has no keyboard avoidance, so place the field in the upper half of t
 Set `selectionMode="multiple"`. The input acts as a search field and is cleared when the popover closes; the popover stays open while items toggle; display the selection with `ComboBox.Value`.
 
 ```tsx
-import type { ComboBoxOption } from 'heroui-native-pro'
-import { useState } from 'react'
+import type { ComboBoxOption } from 'heroui-native-pro';
+import { useState } from 'react';
 
 const [selected, setSelected] = useState<ComboBoxOption[]>([]);
 
-<ComboBox
-  selectionMode="multiple"
-  value={selected}
-  onValueChange={setSelected}>
+<ComboBox selectionMode="multiple" value={selected} onValueChange={setSelected}>
   <Label>Favorite animals</Label>
   <ComboBox.Trigger>
     <ComboBox.InputGroup>
@@ -145,7 +133,8 @@ const [selected, setSelected] = useState<ComboBoxOption[]>([]);
       <ComboBox.Empty />
     </ComboBox.Content>
   </ComboBox.Portal>
-</ComboBox>
+</ComboBox>;
+
 ```
 
 ### Controlled
@@ -153,14 +142,14 @@ const [selected, setSelected] = useState<ComboBoxOption[]>([]);
 Control the selection, open state, and input text externally.
 
 ```tsx
-import type { ComboBoxOption } from 'heroui-native-pro'
-import { useState } from 'react'
+import type { ComboBoxOption } from 'heroui-native-pro';
+import { useState } from 'react';
 
 const [selected, setSelected] = useState<ComboBoxOption | undefined>({
   value: 'cat',
-  label: 'Cat'
-})
-const [isOpen, setIsOpen] = useState(false)
+  label: 'Cat',
+});
+const [isOpen, setIsOpen] = useState(false);
 const [query, setQuery] = useState('');
 
 <ComboBox
@@ -169,10 +158,12 @@ const [query, setQuery] = useState('');
   isOpen={isOpen}
   onOpenChange={setIsOpen}
   inputValue={query}
-  onInputChange={setQuery}>
+  onInputChange={setQuery}
+>
   <ComboBox.Trigger>...</ComboBox.Trigger>
   <ComboBox.Portal>...</ComboBox.Portal>
-</ComboBox>
+</ComboBox>;
+
 ```
 
 ### Menu Trigger
@@ -196,17 +187,16 @@ Provide a `filter` predicate, or use `textValue` on items so keywords match that
 <ComboBox
   filter={(textValue, inputValue) =>
     textValue.toLowerCase().startsWith(inputValue.trim().toLowerCase())
-  }>
+  }
+>
   ...
 </ComboBox>
+
 ```
 
 ```tsx
-<ComboBox.Item
-  value="nyc"
-  label="New York"
-  textValue="New York NYC Big Apple"
-/>
+<ComboBox.Item value="nyc" label="New York" textValue="New York NYC Big Apple" />
+
 ```
 
 ### Sections
@@ -218,6 +208,7 @@ Provide a `filter` predicate, or use `textValue` on items so keywords match that
   <ComboBox.ListLabel>Europe</ComboBox.ListLabel>
   <ComboBox.Item value="uk" label="United Kingdom" />
 </ComboBox.List>
+
 ```
 
 ### Field States
@@ -240,13 +231,13 @@ Use root props for required, invalid, and disabled states; the input picks up th
 ## Example
 
 ```tsx
-import { Description, Label } from 'heroui-native'
-import { ComboBox } from 'heroui-native-pro'
-import { View } from 'react-native'
+import { Description, Label } from 'heroui-native';
+import { ComboBox } from 'heroui-native-pro';
+import { View } from 'react-native';
 
 export default function ComboBoxExample() {
   return (
-    <View className="flex-1 justify-start px-5 pt-10">
+    <View className="flex-1 justify-start pt-10 px-5">
       <ComboBox>
         <Label>Favorite animal</Label>
         <ComboBox.Trigger>
@@ -271,15 +262,16 @@ export default function ComboBoxExample() {
         <Description>Type to filter the list.</Description>
       </ComboBox>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
 
 ### ComboBox
 
-Extends the `Select` root — all selection and open-state props are supported. `presentation` is not configurable (popover only).
+Extends the `Select` root: all selection and open-state props are supported. `presentation` is not configurable (popover only).
 
 | prop                | type                                 | default    | description                                                               |
 | ------------------- | ------------------------------------ | ---------- | ------------------------------------------------------------------------- |
@@ -313,9 +305,9 @@ Extends the `Select` root — all selection and open-state props are supported. 
 
 #### ComboBoxMenuTrigger
 
-- `'focus'` — opens when the input gains focus (and while typing) (default)
-- `'input'` — opens while typing into the input
-- `'manual'` — opens only from `ComboBox.Trigger` presses
+* `'focus'`: opens when the input gains focus (and while typing) (default)
+* `'input'`: opens while typing into the input
+* `'manual'`: opens only from `ComboBox.Trigger` presses
 
 ### ComboBox.Trigger
 
@@ -382,7 +374,7 @@ Same as `Select.Overlay`. Transparent by default; pressing it dismisses the popo
 
 ### ComboBox.Content
 
-Popover subset of `Select.Content` — `presentation` is fixed to `"popover"`. The popover has no keyboard avoidance; use `placement="top"` when the field sits in the lower half of the screen so the open keyboard cannot cover the list.
+Popover subset of `Select.Content`: `presentation` is fixed to `"popover"`. The popover has no keyboard avoidance; use `placement="top"` when the field sits in the lower half of the screen so the open keyboard cannot cover the list.
 
 | prop           | type                                             | default     | description                                           |
 | -------------- | ------------------------------------------------ | ----------- | ----------------------------------------------------- |
@@ -435,9 +427,10 @@ Same as the corresponding `Select` parts.
 Hook to access the combo box context. Must be used within a `ComboBox` component.
 
 ```tsx
-import { useComboBox } from 'heroui-native-pro'
+import { useComboBox } from 'heroui-native-pro';
 
-const { inputValue, filterText, visibleItemCount, openMenu } = useComboBox()
+const { inputValue, filterText, visibleItemCount, openMenu } = useComboBox();
+
 ```
 
 #### Returns: ComboBoxContextValue

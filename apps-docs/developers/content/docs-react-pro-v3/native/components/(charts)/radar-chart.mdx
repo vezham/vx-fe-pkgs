@@ -1,32 +1,20 @@
 ---
-title: 'RadarChart'
-description: 'A React Native radar chart for comparing multivariate mobile data with fill, dots, and multiple series.'
+title: "RadarChart"
+description: "A React Native radar chart for comparing multivariate mobile data with fill, dots, and multiple series."
 sourceUrl: https://heroui.pro/docs/native/components/radar-chart
-status: updated
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/radar-chart-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/radar-chart-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/radar-chart"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="RadarChart preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/radar-chart-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/radar-chart-docs-dark.mp4" href="https://heroui.pro/docs/native/components/radar-chart" linkLabel="Preview on HeroUI Pro" aria-label="RadarChart preview" />
 
-> `RadarChart` compares multivariate data across spokes. The chart engine measures the polar canvas and interpolates the polygon with `useAnimatedPath`. Every visual part (grid rings, spokes, axis labels, radar polygon, vertex dots) is a `react-native-skia` `Path`, `Circle`, or `Text`. Rendering a chart requires the optional `react-native-skia` peer (`>=3.0.0`).
+> `RadarChart` runs on the UI thread. React renders the parts once; data changes, the grow-in, the active vertex dot and the tooltip all update through Reanimated shared values without re-rendering. Rendering a chart requires the optional `react-native-skia` peer (`>=3.0.0`).
 
 ## Import
 
 ```tsx
-import { RadarChart } from 'heroui-native-pro'
+import { RadarChart } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -37,92 +25,85 @@ import { RadarChart } from 'heroui-native-pro'
   <RadarChart.AngleAxis />
   <RadarChart.RadiusAxis />
   <RadarChart.Radar />
+  <RadarChart.Tooltip />
 </RadarChart>
 
 ```
 
-- **RadarChart**: Root container that wraps the polar chart in a themed outer `View`. Publishes `data`, `labelKey`, `dataKey`, `maxValue`, and the measured canvas size to compound subcomponents through an internal layout context that crosses the Skia reconciler via `useContextBridge`.
-- **RadarChart.Grid**: Concentric rings (polygons by default) plus one radial spoke per category. Renders nothing until the canvas has been measured.
-- **RadarChart.AngleAxis**: Category labels rendered around the chart perimeter, one per row, using `data[i][labelKey]`. Skia text via the default system font (`matchFont`).
-- **RadarChart.RadiusAxis**: Numeric tick labels rendered along a single spoke (defaults to 12 o'clock). One label per grid ring, optionally including a `0` label at the chart center. Each tick rotates with the spoke so labels always read along its direction.
-- **RadarChart.Radar**: Filled, stroked polygon for a single series. Render multiple siblings (each with its own `dataKey`) for a multi-series radar. Supports an `animate` config for smooth path interpolation when the underlying data changes.
+* **RadarChart**: Root. Takes the rows (`data`, one per spoke), the field holding each spoke's label (`labelKey`), the default series field (`dataKey`) and an optional fixed `maxValue`. Owns the canvas, the press gesture and the animation settings for every part. Set its height with `className`.
+* **RadarChart.Grid**: Concentric rings (polygons or circles) and one spoke per row.
+* **RadarChart.AngleAxis**: A label at the end of each spoke, from the `labelKey` field.
+* **RadarChart.RadiusAxis**: Value labels along one spoke, one per ring.
+* **RadarChart.Radar**: One series as a filled polygon, with optional vertex dots. Render several for a multi-series chart.
+* **RadarChart.Tooltip**: Label and value of the pressed spoke, rendered as a React Native view above the canvas.
+
+Every part is optional.
 
 ## Usage
 
 ### Basic usage
 
-Provide `data`, `labelKey`, and `dataKey`. The default `RadarChart.Radar` reads the root's `dataKey` and uses the theme `chart-3` color. Height is supplied through `wrapperClassName`.
+`RadarChart.Radar` plots the root's `dataKey` in the theme `chart-3` color.
 
 ```tsx
 <RadarChart
   data={DATA}
   labelKey="category"
   dataKey="score"
-  wrapperClassName="h-[280px]">
+  className="h-[280px]"
+>
   <RadarChart.Grid />
   <RadarChart.AngleAxis />
   <RadarChart.Radar />
 </RadarChart>
+
 ```
 
-### Multi-series
+### Multiple series
 
-Render multiple `RadarChart.Radar` siblings with distinct `dataKey` overrides to overlay several numeric fields on the same set of categories.
+Render one `RadarChart.Radar` per field. Set the color with `colorClassName` (a Uniwind color class) or `color` (any color string, takes precedence). Set `maxValue` on the root so every series shares one scale.
 
 ```tsx
 <RadarChart
   data={DATA}
   labelKey="category"
   dataKey="teamA"
-  wrapperClassName="h-[300px]">
+  maxValue={100}
+  className="h-[300px]"
+>
   <RadarChart.Grid />
   <RadarChart.AngleAxis />
-  <RadarChart.Radar dataKey="teamA" color="#8b5cf6" />
-  <RadarChart.Radar dataKey="teamB" color="#6366f1" />
+  <RadarChart.Radar dataKey="teamA" colorClassName="accent-chart-3" />
+  <RadarChart.Radar dataKey="teamB" colorClassName="accent-chart-1" />
 </RadarChart>
+
 ```
+
+Without `maxValue`, each series fits its own largest value.
 
 ### Dots only
 
-Set `fillOpacity={0}` and `showDots` to emphasize each vertex as a discrete marker rather than reading the chart as filled areas.
+Set `fillOpacity={0}` and `showDots` to read each vertex as a discrete marker.
 
 ```tsx
-<RadarChart
-  data={DATA}
-  labelKey="category"
-  dataKey="score"
-  wrapperClassName="h-[280px]">
-  <RadarChart.Grid />
-  <RadarChart.AngleAxis />
-  <RadarChart.Radar
-    color="#8b5cf6"
-    fillOpacity={0}
-    strokeWidth={2}
-    showDots
-    dotRadius={4}
-  />
-</RadarChart>
+<RadarChart.Radar fillOpacity={0} strokeWidth={2} showDots dotRadius={4} />
+
 ```
 
 ### Circle grid
 
-Pass `shape="circle"` to `RadarChart.Grid` to draw perfectly round rings instead of regular polygons — useful when the chart reads as a continuous radial gauge rather than a categorical comparison.
+`shape="circle"` draws round rings instead of polygons, for charts read as a continuous gauge rather than a categorical comparison.
 
 ```tsx
-<RadarChart
-  data={DATA}
-  labelKey="category"
-  dataKey="score"
-  wrapperClassName="h-[280px]">
-  <RadarChart.Grid shape="circle" />
-  <RadarChart.AngleAxis />
-  <RadarChart.Radar />
-</RadarChart>
+<RadarChart.Grid shape="circle" />
+
 ```
 
-### With radius axis
+`numTicks` sets the ring count (default `5`) and `showSpokes={false}` hides the spokes.
 
-Render `RadarChart.RadiusAxis` to label each ring with a numeric tick. Pass `tickFormatter` to format values (units, rounding) and `includeZero` to render the origin tick at the chart center.
+### Radius axis
+
+`RadarChart.RadiusAxis` labels each ring with its value. `tickFormatter` formats the values (runs on the JS thread; values are rounded by default) and `includeZero` adds a `0` label at the center.
 
 ```tsx
 <RadarChart
@@ -130,247 +111,246 @@ Render `RadarChart.RadiusAxis` to label each ring with a numeric tick. Pass `tic
   labelKey="category"
   dataKey="score"
   maxValue={100}
-  wrapperClassName="h-[300px]">
+  className="h-[300px]"
+>
   <RadarChart.Grid />
   <RadarChart.AngleAxis />
   <RadarChart.RadiusAxis
     includeZero
-    tickFormatter={value => `${Math.round(value)}%`}
+    tickFormatter={(value) => `${Math.round(value)}%`}
   />
   <RadarChart.Radar />
 </RadarChart>
+
 ```
 
-### Fixed scale
-
-Pass `maxValue` on the root to fix the radial scale across all series. This keeps multi-series radars on a shared scale and the chart stable when underlying values change. Without it each series re-normalizes to the local data max.
+`angle` moves the axis to another spoke, in degrees clockwise from 12 o'clock (`0`, the default, is the top spoke). Labels rotate with the spoke so they read along it. `orientation` places them `left`, `middle` or `right` (default) of the spoke.
 
 ```tsx
-<RadarChart
-  data={DATA}
-  labelKey="category"
-  dataKey="score"
-  maxValue={100}
-  wrapperClassName="h-[280px]">
-  <RadarChart.Grid />
-  <RadarChart.AngleAxis />
-  <RadarChart.Radar />
-</RadarChart>
+<RadarChart.RadiusAxis angle={90} orientation="middle" />
+
 ```
 
-### Custom radius-axis spoke
-
-Move `RadarChart.RadiusAxis` to a different spoke with `angle` (degrees, clockwise from 12 o'clock) and pick a horizontal alignment relative to that spoke with `orientation`. Labels rotate with the spoke so they always read along its direction.
-
-```tsx
-<RadarChart
-  data={DATA}
-  labelKey="category"
-  dataKey="score"
-  maxValue={100}
-  wrapperClassName="h-[300px]">
-  <RadarChart.Grid />
-  <RadarChart.AngleAxis />
-  <RadarChart.RadiusAxis angle={90} orientation="middle" />
-  <RadarChart.Radar />
-</RadarChart>
-```
+When several series plot different fields, set `maxValue` on the root so the axis matches every polygon. Without it the axis follows the root's `dataKey`, or its own `dataKey` override.
 
 ### Custom axis font
 
-Pass an `SkFont` built with `useFont` to either axis to override the default `matchFont` system font.
+Pass a Skia font from `useFont` to either axis to change the default system font.
 
 ```tsx
-import { useFont } from 'react-native-skia'
+import { useFont } from 'react-native-skia';
 
-import InterMedium from './assets/fonts/Inter-Medium.ttf'
+const font = useFont(require('./assets/Inter-Medium.ttf'), 12);
 
-function MyChart() {
-  const font = useFont(InterMedium, 12)
+<RadarChart.AngleAxis font={font} />;
 
-  return (
-    <RadarChart
-      data={DATA}
-      labelKey="category"
-      dataKey="score"
-      wrapperClassName="h-[280px]">
-      <RadarChart.Grid />
-      <RadarChart.AngleAxis font={font} />
-      <RadarChart.Radar />
-    </RadarChart>
-  )
-}
 ```
 
-### Animate data transitions
+### Animated data changes
 
-Pass an `animate` config to `RadarChart.Radar` to interpolate the Skia polygon path when the underlying `data` (or `dataKey`) changes. Useful for filter swaps, timeframe toggles, or preset switchers.
+Pass a new `data` array and the polygons glide to it. Always pass a new array: changes made to the same array in place are not detected.
 
-> Skia can only interpolate paths with the same number of points. If the number of categories changes between renders, the path snaps instead of animating. Keep each dataset's category count consistent when driving `animate` from variable-length data.
+```tsx
+<RadarChart
+  data={presets[preset]}
+  labelKey="category"
+  dataKey="score"
+  maxValue={100}
+  animate={{ type: 'spring' }}
+  className="h-[280px]"
+>
+  <RadarChart.Grid />
+  <RadarChart.AngleAxis />
+  <RadarChart.Radar />
+</RadarChart>
+
+```
+
+`animate` is `true` by default (300 ms timing). Pass a timing or spring config, or `false`. `animation="disable-all"` turns off every animation in the chart, including each series' `animateIn`.
+
+### Grow-in animation
+
+`animateIn` on `RadarChart.Radar` grows the polygon out of the center on mount (`true` is 700 ms; a number sets the duration). Change `resetKey` to replay it.
+
+```tsx
+const [replay, setReplay] = useState(0);
+
+<RadarChart.Radar animateIn={900} resetKey={replay} />;
+
+```
+
+### Press to inspect
+
+Long-press near a spoke (100 ms by default) to select it. Each `RadarChart.Radar` shows a dot on the pressed vertex (`activeDotRadius`, default `5`; `0` hides it), and `RadarChart.Tooltip` shows the spoke's label and the root `dataKey` value.
 
 ```tsx
 <RadarChart
   data={DATA}
   labelKey="category"
   dataKey="score"
-  maxValue={100}
-  wrapperClassName="h-[280px]">
+  className="h-[280px]"
+>
   <RadarChart.Grid />
   <RadarChart.AngleAxis />
-  <RadarChart.Radar animate={{ type: 'spring' }} />
+  <RadarChart.Radar />
+  <RadarChart.Tooltip />
 </RadarChart>
+
+```
+
+To react on the JS thread, use `onSelect`. It fires when the pressed spoke changes, and with `null` when the press ends.
+
+```tsx
+<RadarChart
+  data={DATA}
+  labelKey="category"
+  dataKey="score"
+  onSelect={(event) => setActive(event?.row ?? null)}
+>
+
+```
+
+`selection={{ activateAfter: 200 }}` changes the press delay; `selection={false}` turns inspection off.
+
+### Custom tooltip content
+
+Build the content from `ChartTooltipLabel` and `ChartTooltipValue`, for example to show every series. They re-render only when the selection moves to another spoke. Pass the root's `labelKey` field as `xKey`. With a worklet `format` (or none), their text is written from the UI thread instead; see [Tooltip text on the UI thread](/docs/ui/react-pro-v3/native/components/line-chart#tooltip-text-on-the-ui-thread).
+
+```tsx
+import { ChartTooltipLabel, ChartTooltipValue } from 'heroui-native-pro';
+
+<RadarChart.Tooltip className="gap-0.5 rounded-xl bg-default px-2.5 py-1.5">
+  <ChartTooltipLabel xKey="category" className="text-xs font-semibold" />
+  <ChartTooltipValue dataKey="teamA" className="text-xs text-muted" />
+  <ChartTooltipValue dataKey="teamB" className="text-xs text-muted" />
+</RadarChart.Tooltip>;
+
 ```
 
 ## Example
 
 ```tsx
-import { Card } from 'heroui-native'
-import { RadarChart } from 'heroui-native-pro'
-import { View } from 'react-native'
+import { Card } from 'heroui-native';
+import { RadarChart } from 'heroui-native-pro';
+import { View } from 'react-native';
 
-type SkillRow = {
-  category: string
-  score: number
-}
-
-const SKILLS_DATA: SkillRow[] = [
+const DATA = [
   { category: 'Design', score: 86 },
   { category: 'Frontend', score: 92 },
   { category: 'Backend', score: 74 },
   { category: 'DevOps', score: 65 },
   { category: 'Testing', score: 78 },
-  { category: 'Leadership', score: 70 }
-]
+  { category: 'Leadership', score: 70 },
+];
 
 export default function SkillAssessmentChart() {
   return (
-    <View className="w-full flex-1 justify-center px-5">
+    <View className="flex-1 justify-center px-5">
       <Card>
-        <Card.Header className="mb-3">
-          <Card.Title className="text-base">Skill Assessment</Card.Title>
+        <Card.Header>
+          <Card.Title>Skill Assessment</Card.Title>
         </Card.Header>
-        <Card.Body className="items-center">
+        <Card.Body>
           <RadarChart
-            data={SKILLS_DATA}
+            data={DATA}
             labelKey="category"
             dataKey="score"
             maxValue={100}
-            wrapperClassName="h-[280px]">
+            className="h-[280px]"
+          >
             <RadarChart.Grid />
             <RadarChart.AngleAxis />
             <RadarChart.Radar
-              color="#8b5cf6"
-              fillOpacity={0.18}
-              strokeWidth={2}
+              fillOpacity={0.15}
               showDots
               dotRadius={3}
-              animate={{ type: 'spring', damping: 14, stiffness: 100 }}
+              animateIn
             />
+            <RadarChart.Tooltip />
           </RadarChart>
         </Card.Body>
       </Card>
     </View>
-  )
+  );
 }
+
 ```
+
+## Accessibility and RTL
+
+The chart deliberately stays left-to-right in RTL layouts: everything inside the canvas is drawn by Skia in physical coordinates. Pair the chart with a text summary when the values matter to screen reader users.
 
 ## API Reference
 
 ### RadarChart
 
-| prop               | type                      | default                      | description                                                                                                                       |
-| ------------------ | ------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `children`         | `ReactNode`               | -                            | Compound subcomponents rendered inside the chart canvas (`Grid`, `AngleAxis`, `RadiusAxis`, one or more `Radar`)                  |
-| `data`             | `RawData[]`               | -                            | Categorical-axis data rows. Each row contributes one spoke; the label comes from `row[labelKey]` and series values from `dataKey` |
-| `labelKey`         | `keyof RawData`           | -                            | Key on each row whose value is the axis label rendered by `RadarChart.AngleAxis`                                                  |
-| `dataKey`          | `keyof RawData`           | -                            | Default numeric key plotted by `RadarChart.Radar` when no per-series override is provided                                         |
-| `maxValue`         | `number`                  | `Math.max(...data[dataKey])` | Upper bound of the radial scale. Pass an explicit value when comparing charts or when the domain is fixed                         |
-| `wrapperClassName` | `string`                  | -                            | Additional Tailwind classes for the outer `View`. Required for chart height (e.g. `h-[280px]`)                                    |
-| `animation`        | `RadarChartRootAnimation` | -                            | Animation configuration for the chart root. Accepts `"disable-all"` to cascade animation skipping to every animated compound part |
-
-#### RadarChartRootAnimation
-
-Animation configuration for the root component. Can be:
-
-- `false` or `"disabled"`: Disable only root animations
-- `"disable-all"`: Disable all animations including animated compound parts
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration with a `state` field for the same disabling semantics
-
-The root does not drive any of its own animated styles; its sole animation responsibility is cascading `isAllAnimationsDisabled` to compound parts that do animate (`RadarChart.Radar`).
+| prop        | type                                                   | default                  | description                                                                       |
+| ----------- | ------------------------------------------------------ | ------------------------ | --------------------------------------------------------------------------------- |
+| `data`      | `Row[]`                                                | -                        | One row per spoke. A new array animates; mutating the same array is not detected. |
+| `labelKey`  | `keyof Row`                                            | -                        | Field holding each spoke's label (string or number).                              |
+| `dataKey`   | `keyof Row`                                            | -                        | Numeric field `Radar` plots when it has no `dataKey`. The tooltip follows it.     |
+| `maxValue`  | `number`                                               | fitted per series        | Upper bound of the radial scale. Set it to compare series on one scale.           |
+| `animate`   | `boolean \| ChartTransition`                           | `true`                   | Data-change animation (`{ type: 'timing' \| 'spring', ...config }`).              |
+| `animation` | `'disable-all'`                                        | -                        | `"disable-all"` turns off every animation in the chart.                           |
+| `selection` | `{ activateAfter?: number } \| false`                  | `{ activateAfter: 100 }` | Press-to-inspect; `false` turns it off.                                           |
+| `onSelect`  | `(event: { index: number; row: Row } \| null) => void` | -                        | Called on the JS thread when the pressed spoke changes; `null` when it ends.      |
+| `className` | `string`                                               | -                        | Root view class. Set the height here.                                             |
+| `children`  | `ReactNode`                                            | -                        | Chart parts.                                                                      |
 
 ### RadarChart.Grid
 
-| prop          | type                  | default                    | description                                                                                    |
-| ------------- | --------------------- | -------------------------- | ---------------------------------------------------------------------------------------------- |
-| `numTicks`    | `number`              | `5`                        | Number of concentric rings (excluding the center). Matches `RadarChart.RadiusAxis.numTicks`    |
-| `shape`       | `RadarChartGridShape` | `"polygon"`                | Shape of each concentric ring. `"polygon"` matches `data.length` vertices, `"circle"` is round |
-| `showSpokes`  | `boolean`             | `true`                     | Whether to render the radial spokes (one per category) in addition to the rings                |
-| `strokeColor` | `Color`               | theme `muted` at 30% alpha | Stroke color for both the rings and the spokes                                                 |
-| `strokeWidth` | `number`              | `1`                        | Stroke width for both the rings and the spokes                                                 |
-
-#### RadarChartGridShape
-
-Concentric grid shape.
-
-| value       | description                                                                               |
-| ----------- | ----------------------------------------------------------------------------------------- |
-| `"polygon"` | Each ring is a closed polygon whose vertex count matches `data.length` (Recharts default) |
-| `"circle"`  | Each ring is a true circle, useful for continuous radial gauges                           |
+| prop          | type                    | default      | description                            |
+| ------------- | ----------------------- | ------------ | -------------------------------------- |
+| `numTicks`    | `number`                | `5`          | Number of rings, excluding the center. |
+| `shape`       | `'polygon' \| 'circle'` | `'polygon'`  | Shape of each ring.                    |
+| `showSpokes`  | `boolean`               | `true`       | Draws one spoke per row.               |
+| `strokeColor` | `string`                | muted at 30% | Color of the rings and spokes.         |
+| `strokeWidth` | `number`                | `1`          | Line width of the rings and spokes.    |
 
 ### RadarChart.AngleAxis
 
-| prop           | type             | default            | description                                                                                                             |
-| -------------- | ---------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| `font`         | `SkFont \| null` | system `matchFont` | Skia font used to render the labels. Build a custom font with `useFont` from `react-native-skia`                        |
-| `color`        | `Color`          | theme `muted`      | Text color for the labels                                                                                               |
-| `radiusOffset` | `number`         | `1.05`             | Fractional position of each label along the spoke. `1` sits on the outer ring; `> 1` pushes the labels outside the ring |
+| prop           | type             | default         | description                                                          |
+| -------------- | ---------------- | --------------- | -------------------------------------------------------------------- |
+| `font`         | `SkFont \| null` | chart axis font | Skia font.                                                           |
+| `color`        | `string`         | theme muted     | Text color.                                                          |
+| `radiusOffset` | `number`         | `1.05`          | Label position along the spoke; `1` is the outer ring, `> 1` beyond. |
 
 ### RadarChart.RadiusAxis
 
-| prop            | type                              | default                     | description                                                                                                                                  |
-| --------------- | --------------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `angle`         | `number`                          | `0`                         | Spoke angle in **degrees, clockwise from 12 o'clock**. Labels rotate with the spoke so they always read along its direction                  |
-| `orientation`   | `RadarChartRadiusAxisOrientation` | `"right"`                   | Horizontal alignment of the tick labels relative to the spoke                                                                                |
-| `numTicks`      | `number`                          | `5`                         | Number of tick values to render. Defaults to match `RadarChart.Grid.numTicks` so labels line up with rings                                   |
-| `includeZero`   | `boolean`                         | `false`                     | Whether to render an additional `0` label at the chart center. Opt in to match Recharts' default behaviour                                   |
-| `dataKey`       | `string`                          | root `dataKey`              | Numeric key used to auto-derive the radial scale when `maxValue` is omitted on the root. Override to align ticks with a specific `Radar` key |
-| `font`          | `SkFont \| null`                  | system `matchFont`          | Skia font used to render the tick values                                                                                                     |
-| `color`         | `Color`                           | theme `muted`               | Text color for the tick values                                                                                                               |
-| `tickFormatter` | `(value: number) => string`       | `String(Math.round(value))` | Formatter applied to each tick value before rendering. Use to add unit suffixes (`"%"`, `"k"`) or round fractional ticks                     |
-
-> When the chart has multiple `RadarChart.Radar` siblings on different keys (or a single `Radar` whose `dataKey` differs from the root's), set `maxValue` on the root so the axis ticks remain truthful across every polygon. Auto-derived scales can only follow one key at a time — `RadarChart.RadiusAxis` defaults to the root's `dataKey` and accepts a `dataKey` override to point at a different series.
-
-#### RadarChartRadiusAxisOrientation
-
-Horizontal alignment of tick labels **relative to the spoke** they sit on.
-
-| value      | description                                                                                     |
-| ---------- | ----------------------------------------------------------------------------------------------- |
-| `"left"`   | Labels sit to the left of the spoke (text's right edge anchored at the spoke)                   |
-| `"middle"` | Labels are centered on the spoke (text's center anchored at the spoke)                          |
-| `"right"`  | Labels sit to the right of the spoke (text's left edge anchored at the spoke). Recharts default |
+| prop            | type                            | default         | description                                                      |
+| --------------- | ------------------------------- | --------------- | ---------------------------------------------------------------- |
+| `numTicks`      | `number`                        | `5`             | Number of labels. Match the grid's `numTicks`.                   |
+| `angle`         | `number`                        | `0`             | Spoke the axis sits on, degrees clockwise from 12 o'clock.       |
+| `orientation`   | `'left' \| 'middle' \| 'right'` | `'right'`       | Label alignment relative to the spoke.                           |
+| `includeZero`   | `boolean`                       | `false`         | Adds a `0` label at the center.                                  |
+| `dataKey`       | `string`                        | root `dataKey`  | Field the scale is derived from when the root has no `maxValue`. |
+| `tickFormatter` | `(value: number) => string`     | rounded value   | Formats each label. Runs on the JS thread.                       |
+| `font`          | `SkFont \| null`                | chart axis font | Skia font.                                                       |
+| `color`         | `string`                        | theme muted     | Text color.                                                      |
 
 ### RadarChart.Radar
 
-| prop          | type                           | default         | description                                                                                                    |
-| ------------- | ------------------------------ | --------------- | -------------------------------------------------------------------------------------------------------------- |
-| `dataKey`     | `string`                       | root `dataKey`  | Numeric key on each row plotted by this series. Override for multi-series radars                               |
-| `color`       | `Color`                        | theme `chart-3` | Stroke + fill color of the polygon                                                                             |
-| `fillOpacity` | `number`                       | `0.3`           | Alpha applied to the polygon fill (the stroke stays fully opaque)                                              |
-| `showStroke`  | `boolean`                      | `true`          | Whether to draw a stroked outline around the polygon                                                           |
-| `strokeWidth` | `number`                       | `2`             | Stroke width applied when `showStroke` is `true`                                                               |
-| `showDots`    | `boolean`                      | `false`         | Whether to render a small filled circle at each polygon vertex (one per category)                              |
-| `dotRadius`   | `number`                       | `3`             | Radius of each vertex dot when `showDots` is `true`                                                            |
-| `animate`     | `RadarChartRadarAnimateConfig` | -               | Path-interpolation config applied when `data` changes. Dropped when cascaded `isAllAnimationsDisabled` is true |
+| prop              | type                | default            | description                                                               |
+| ----------------- | ------------------- | ------------------ | ------------------------------------------------------------------------- |
+| `dataKey`         | `string`            | root `dataKey`     | Field of each row to plot.                                                |
+| `colorClassName`  | `string`            | `'accent-chart-3'` | Uniwind color class for the stroke and fill. Ignored when `color` is set. |
+| `color`           | `string`            | -                  | Stroke and fill color. Takes precedence over `colorClassName`.            |
+| `fillOpacity`     | `number`            | `0.3`              | Opacity of the fill; the stroke stays opaque.                             |
+| `showStroke`      | `boolean`           | `true`             | Draws the polygon outline.                                                |
+| `strokeWidth`     | `number`            | `2`                | Outline width.                                                            |
+| `showDots`        | `boolean`           | `false`            | Draws a dot on every vertex.                                              |
+| `dotRadius`       | `number`            | `3`                | Vertex dot radius.                                                        |
+| `activeDotRadius` | `number`            | `5`                | Radius of the dot on the pressed vertex. `0` draws none.                  |
+| `animateIn`       | `boolean \| number` | `false`            | Grows the polygon from the center on mount; `true` is 700 ms.             |
+| `resetKey`        | `unknown`           | -                  | Changing it replays `animateIn`.                                          |
 
-#### RadarChartRadarAnimateConfig
+### RadarChart.Tooltip
 
-Reanimated config carried via the `animate` prop. Mirrors the chart engine's `PathAnimationConfig` — a discriminated union on `type`.
-
-| field  | type                                   | description                                               |
-| ------ | -------------------------------------- | --------------------------------------------------------- |
-| `type` | `"timing" \| "spring"`                 | Animation kind                                            |
-| `...`  | `WithTimingConfig \| WithSpringConfig` | Remaining fields from the corresponding Reanimated config |
-
-When the polygon's `data` changes, the new Skia path is interpolated from the previous frame's path according to this config. Dropped when the root cascade sets `animation="disable-all"`.
+| prop        | type                        | default              | description                                                                                                                        |
+| ----------- | --------------------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `dataKey`   | `string`                    | root `dataKey`       | Field whose value the default content shows.                                                                                       |
+| `format`    | `(value: number) => string` | -                    | Formats the default value. Runs on the JS thread.                                                                                  |
+| `placement` | `'top' \| 'bottom'`         | away from the center | Preferred side of the vertex; flips when there is no room. Without it, above the upper half of the chart and below the lower half. |
+| `gap`       | `number`                    | `12`                 | Space between the anchor point and the tooltip.                                                                                    |
+| `className` | `string`                    | -                    | Tooltip view class. Replaces the default pill when `children` is set.                                                              |
+| `children`  | `ReactNode`                 | -                    | Custom content (`ChartTooltipLabel`, `ChartTooltipValue`).                                                                         |

@@ -1,31 +1,20 @@
 ---
-title: 'Calendar'
-description: 'A single-date calendar for selecting dates with month navigation, locale support, and customizable day cells.'
+title: "Calendar"
+description: "A single-date calendar for selecting dates with month navigation, locale support, and customizable day cells."
 sourceUrl: https://heroui.pro/docs/native/components/calendar
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/calendar-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/calendar-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/calendar"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="Calendar preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/calendar-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/calendar-docs-dark.mp4" href="https://heroui.pro/docs/native/components/calendar" linkLabel="Preview on HeroUI Pro" aria-label="Calendar preview" />
 
 > `Calendar` uses [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) for all date manipulations (`CalendarDate`, calendar systems, time zones, locale-aware formatting). For full context on the date types and helpers exposed through this component's props and callbacks, read the [`@internationalized/date` docs](https://react-aria.adobe.com/internationalized/date/) alongside this page.
 
 ## Import
 
 ```tsx
-import { Calendar } from 'heroui-native-pro'
+import { Calendar } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -41,13 +30,14 @@ import { Calendar } from 'heroui-native-pro'
   </Calendar.Header>
   <Calendar.Grid>
     <Calendar.GridHeader>
-      {day => <Calendar.HeaderCell day={day} />}
+      {(day) => <Calendar.HeaderCell day={day} />}
     </Calendar.GridHeader>
     <Calendar.GridBody>
-      {date => <Calendar.Cell date={date} />}
+      {(date) => <Calendar.Cell date={date} />}
     </Calendar.GridBody>
   </Calendar.Grid>
 </Calendar>
+
 ```
 
 ### With Year Picker
@@ -64,15 +54,15 @@ import { Calendar } from 'heroui-native-pro'
   </Calendar.Header>
   <Calendar.Grid>
     <Calendar.GridHeader>
-      {day => <Calendar.HeaderCell day={day} />}
+      {(day) => <Calendar.HeaderCell day={day} />}
     </Calendar.GridHeader>
     <Calendar.GridBody>
-      {date => <Calendar.Cell date={date} />}
+      {(date) => <Calendar.Cell date={date} />}
     </Calendar.GridBody>
   </Calendar.Grid>
   <Calendar.YearPickerGrid>
     <Calendar.YearPickerGridBody>
-      {renderProps => (
+      {(renderProps) => (
         <Calendar.YearPickerCell
           year={renderProps.year}
           isSelected={renderProps.isSelected}
@@ -81,27 +71,28 @@ import { Calendar } from 'heroui-native-pro'
     </Calendar.YearPickerGridBody>
   </Calendar.YearPickerGrid>
 </Calendar>
+
 ```
 
-- **Calendar**: Root container that manages single-date selection state, locale, and animation settings. Supports controlled and uncontrolled modes with min/max constraints and date unavailability filtering.
-- **Calendar.Header**: Toolbar row for navigation controls and the month/year title.
-- **Calendar.Heading**: Month/year label text. The primitive computes the heading string automatically when children are omitted.
-- **Calendar.NavButton**: Previous or next month navigation button. Renders a default chevron icon using the theme accent color; override via `iconProps` or pass custom `children`.
-- **Calendar.Grid**: Month grid container that provides internal grid context to the header and body.
-- **Calendar.GridHeader**: Weekday labels row. Requires a render function `(day: string) => ReactElement` as children.
-- **Calendar.GridBody**: Day cells matrix. Requires a render function `(date: CalendarDate) => ReactElement` as children.
-- **Calendar.HeaderCell**: Single weekday header cell. Stringifiable children are wrapped in `HeaderCellLabel`; pass `day` when omitting children.
-- **Calendar.HeaderCellLabel**: Text slot for a weekday header cell label.
-- **Calendar.Cell**: Selectable day cell. By default renders `CellBody` with `CellLabel` inside. Pass a render function as children to customize the cell content.
-- **Calendar.CellBody**: Inner rounded region of a day cell with press scale animation. Pass `cellRenderProps` for data attribute selectors.
-- **Calendar.CellLabel**: Day number label. Pass `cellRenderProps` for data attribute selectors.
-- **Calendar.CellIndicator**: Dot marker under a day cell (e.g. for events). Pass `cellRenderProps` for `data-selected` styling.
-- **Calendar.YearPickerTrigger**: Pressable trigger that replaces `Heading` to toggle the year picker overlay.
-- **Calendar.YearPickerTriggerHeading**: Month/year label text inside the year picker trigger.
-- **Calendar.YearPickerTriggerIndicator**: Animated chevron icon indicating the year picker open state.
-- **Calendar.YearPickerGrid**: Overlay container positioned over the month grid when the year picker is open.
-- **Calendar.YearPickerGridBody**: Scrollable list of year cells inside the year picker grid.
-- **Calendar.YearPickerCell**: Pressable year cell that selects a year and closes the picker.
+* **Calendar**: Root container that manages single-date selection state, locale, and animation settings. Supports controlled and uncontrolled modes with min/max constraints and date unavailability filtering.
+* **Calendar.Header**: Toolbar row for navigation controls and the month/year title.
+* **Calendar.Heading**: Month/year label text. The primitive computes the heading string automatically when children are omitted.
+* **Calendar.NavButton**: Previous or next month navigation button. Renders a default chevron icon using the theme accent color; override via `iconProps` or pass custom `children`.
+* **Calendar.Grid**: Month grid container that provides internal grid context to the header and body.
+* **Calendar.GridHeader**: Weekday labels row. Requires a render function `(day: string) => ReactElement` as children.
+* **Calendar.GridBody**: Day cells matrix. Requires a render function `(date: CalendarDate) => ReactElement` as children.
+* **Calendar.HeaderCell**: Single weekday header cell. Stringifiable children are wrapped in `HeaderCellLabel`; pass `day` when omitting children.
+* **Calendar.HeaderCellLabel**: Text slot for a weekday header cell label.
+* **Calendar.Cell**: Selectable day cell. By default renders `CellBody` with `CellLabel` inside. Pass a render function as children to customize the cell content.
+* **Calendar.CellBody**: Inner rounded region of a day cell with press scale animation. Pass `cellRenderProps` for data attribute selectors.
+* **Calendar.CellLabel**: Day number label. Pass `cellRenderProps` for data attribute selectors.
+* **Calendar.CellIndicator**: Dot marker under a day cell (e.g. for events). Pass `cellRenderProps` for `data-selected` styling.
+* **Calendar.YearPickerTrigger**: Pressable trigger that replaces `Heading` to toggle the year picker overlay.
+* **Calendar.YearPickerTriggerHeading**: Month/year label text inside the year picker trigger.
+* **Calendar.YearPickerTriggerIndicator**: Animated chevron icon indicating the year picker open state.
+* **Calendar.YearPickerGrid**: Overlay container positioned over the month grid when the year picker is open.
+* **Calendar.YearPickerGridBody**: Scrollable list of year cells inside the year picker grid.
+* **Calendar.YearPickerCell**: Pressable year cell that selects a year and closes the picker.
 
 ## Usage
 
@@ -118,13 +109,14 @@ The Calendar component uses compound parts to build a date picker. `GridHeader` 
   </Calendar.Header>
   <Calendar.Grid>
     <Calendar.GridHeader>
-      {day => <Calendar.HeaderCell day={day} />}
+      {(day) => <Calendar.HeaderCell day={day} />}
     </Calendar.GridHeader>
     <Calendar.GridBody>
-      {date => <Calendar.Cell date={date} />}
+      {(date) => <Calendar.Cell date={date} />}
     </Calendar.GridBody>
   </Calendar.Grid>
 </Calendar>
+
 ```
 
 ### Default Value
@@ -140,13 +132,14 @@ Set an initial selected date with `defaultValue` using `@internationalized/date`
   </Calendar.Header>
   <Calendar.Grid>
     <Calendar.GridHeader>
-      {day => <Calendar.HeaderCell day={day} />}
+      {(day) => <Calendar.HeaderCell day={day} />}
     </Calendar.GridHeader>
     <Calendar.GridBody>
-      {date => <Calendar.Cell date={date} />}
+      {(date) => <Calendar.Cell date={date} />}
     </Calendar.GridBody>
   </Calendar.Grid>
 </Calendar>
+
 ```
 
 ### Controlled Value
@@ -164,13 +157,14 @@ const [date, setDate] = useState(today(getLocalTimeZone()));
   </Calendar.Header>
   <Calendar.Grid>
     <Calendar.GridHeader>
-      {day => <Calendar.HeaderCell day={day} />}
+      {(day) => <Calendar.HeaderCell day={day} />}
     </Calendar.GridHeader>
     <Calendar.GridBody>
-      {date => <Calendar.Cell date={date} />}
+      {(date) => <Calendar.Cell date={date} />}
     </Calendar.GridBody>
   </Calendar.Grid>
-</Calendar>
+</Calendar>;
+
 ```
 
 ### Min and Max Dates
@@ -188,13 +182,14 @@ const now = today(getLocalTimeZone());
   </Calendar.Header>
   <Calendar.Grid>
     <Calendar.GridHeader>
-      {day => <Calendar.HeaderCell day={day} />}
+      {(day) => <Calendar.HeaderCell day={day} />}
     </Calendar.GridHeader>
     <Calendar.GridBody>
-      {date => <Calendar.Cell date={date} />}
+      {(date) => <Calendar.Cell date={date} />}
     </Calendar.GridBody>
   </Calendar.Grid>
-</Calendar>
+</Calendar>;
+
 ```
 
 ### Unavailable Dates
@@ -212,13 +207,14 @@ const isDateUnavailable = (date: DateValue) => isWeekend(date, 'en-US');
   </Calendar.Header>
   <Calendar.Grid>
     <Calendar.GridHeader>
-      {day => <Calendar.HeaderCell day={day} />}
+      {(day) => <Calendar.HeaderCell day={day} />}
     </Calendar.GridHeader>
     <Calendar.GridBody>
-      {date => <Calendar.Cell date={date} />}
+      {(date) => <Calendar.Cell date={date} />}
     </Calendar.GridBody>
   </Calendar.Grid>
-</Calendar>
+</Calendar>;
+
 ```
 
 ### With Cell Indicators
@@ -227,9 +223,9 @@ Use a render function on `Calendar.Cell` to add dot indicators under specific da
 
 ```tsx
 <Calendar.GridBody>
-  {date => (
+  {(date) => (
     <Calendar.Cell date={date}>
-      {renderProps => (
+      {(renderProps) => (
         <Calendar.CellBody cellRenderProps={renderProps}>
           <Calendar.CellLabel cellRenderProps={renderProps}>
             {renderProps.formattedDate}
@@ -242,6 +238,7 @@ Use a render function on `Calendar.Cell` to add dot indicators under specific da
     </Calendar.Cell>
   )}
 </Calendar.GridBody>
+
 ```
 
 ### International Calendar
@@ -257,13 +254,14 @@ Pass a BCP 47 locale string to render the calendar in a different language and c
   </Calendar.Header>
   <Calendar.Grid>
     <Calendar.GridHeader>
-      {day => <Calendar.HeaderCell day={day} />}
+      {(day) => <Calendar.HeaderCell day={day} />}
     </Calendar.GridHeader>
     <Calendar.GridBody>
-      {date => <Calendar.Cell date={date} />}
+      {(date) => <Calendar.Cell date={date} />}
     </Calendar.GridBody>
   </Calendar.Grid>
 </Calendar>
+
 ```
 
 ### Disabled State
@@ -279,13 +277,14 @@ Disable the entire calendar and all navigation controls.
   </Calendar.Header>
   <Calendar.Grid>
     <Calendar.GridHeader>
-      {day => <Calendar.HeaderCell day={day} />}
+      {(day) => <Calendar.HeaderCell day={day} />}
     </Calendar.GridHeader>
     <Calendar.GridBody>
-      {date => <Calendar.Cell date={date} />}
+      {(date) => <Calendar.Cell date={date} />}
     </Calendar.GridBody>
   </Calendar.Grid>
 </Calendar>
+
 ```
 
 ### Year Picker
@@ -304,15 +303,15 @@ Add a year picker overlay by replacing `Heading` with `YearPickerTrigger` and ad
   </Calendar.Header>
   <Calendar.Grid>
     <Calendar.GridHeader>
-      {day => <Calendar.HeaderCell day={day} />}
+      {(day) => <Calendar.HeaderCell day={day} />}
     </Calendar.GridHeader>
     <Calendar.GridBody>
-      {date => <Calendar.Cell date={date} />}
+      {(date) => <Calendar.Cell date={date} />}
     </Calendar.GridBody>
   </Calendar.Grid>
   <Calendar.YearPickerGrid>
     <Calendar.YearPickerGridBody>
-      {renderProps => (
+      {(renderProps) => (
         <Calendar.YearPickerCell
           year={renderProps.year}
           isSelected={renderProps.isSelected}
@@ -321,26 +320,27 @@ Add a year picker overlay by replacing `Heading` with `YearPickerTrigger` and ad
     </Calendar.YearPickerGridBody>
   </Calendar.YearPickerGrid>
 </Calendar>
+
 ```
 
 ## Example
 
 ```tsx
 import {
-  type DateValue,
   getLocalTimeZone,
   isToday,
   parseDate,
-  today
-} from '@internationalized/date'
-import { Calendar } from 'heroui-native-pro'
-import { useState } from 'react'
-import { View } from 'react-native'
+  today,
+  type DateValue,
+} from '@internationalized/date';
+import { Calendar } from 'heroui-native-pro';
+import { useState } from 'react';
+import { View } from 'react-native';
 
-const datesWithEvents = [3, 7, 12, 15, 21, 28]
+const datesWithEvents = [3, 7, 12, 15, 21, 28];
 
 export default function CalendarExample() {
-  const [date, setDate] = useState<DateValue>(parseDate('2026-06-19'))
+  const [date, setDate] = useState<DateValue>(parseDate('2026-06-19'));
 
   return (
     <View className="flex-1 justify-center px-5">
@@ -352,12 +352,12 @@ export default function CalendarExample() {
         </Calendar.Header>
         <Calendar.Grid>
           <Calendar.GridHeader>
-            {day => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+            {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
           </Calendar.GridHeader>
           <Calendar.GridBody>
-            {date => (
+            {(date) => (
               <Calendar.Cell date={date}>
-                {renderProps => (
+                {(renderProps) => (
                   <Calendar.CellBody cellRenderProps={renderProps}>
                     <Calendar.CellLabel cellRenderProps={renderProps}>
                       {renderProps.formattedDate}
@@ -374,8 +374,9 @@ export default function CalendarExample() {
         </Calendar.Grid>
       </Calendar>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -407,8 +408,8 @@ export default function CalendarExample() {
 
 Animation configuration for the Calendar root. Can be:
 
-- `"disable-all"`: Disable all animations including children (cascades down)
-- `undefined`: Use default animations
+* `"disable-all"`: Disable all animations including children (cascades down)
+* `undefined`: Use default animations
 
 ### Calendar.Header
 
@@ -555,9 +556,9 @@ Render props received by the `Calendar.Cell` children render function.
 
 Animation configuration for `Calendar.CellBody` press feedback. Can be:
 
-- `false` or `"disabled"`: Disable press animation
-- `undefined`: Use default animation
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable press animation
+* `undefined`: Use default animation
+* `object`: Custom animation configuration
 
 | prop                 | type               | default             | description                        |
 | -------------------- | ------------------ | ------------------- | ---------------------------------- |
@@ -625,9 +626,9 @@ Same data attributes as `Calendar.CellBody`. See above.
 
 Animation configuration for the year picker trigger chevron rotation. Can be:
 
-- `false` or `"disabled"`: Disable rotation animation
-- `undefined`: Use default animation
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable rotation animation
+* `undefined`: Use default animation
+* `object`: Custom animation configuration
 
 | prop                    | type               | default        | description                           |
 | ----------------------- | ------------------ | -------------- | ------------------------------------- |
@@ -647,9 +648,9 @@ Animation configuration for the year picker trigger chevron rotation. Can be:
 
 Animation configuration for the year picker grid overlay. Can be:
 
-- `false` or `"disabled"`: Disable opacity animation
-- `undefined`: Use default animation
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable opacity animation
+* `undefined`: Use default animation
+* `object`: Custom animation configuration
 
 | prop                   | type               | default             | description                          |
 | ---------------------- | ------------------ | ------------------- | ------------------------------------ |
@@ -690,9 +691,10 @@ Animation configuration for the year picker grid overlay. Can be:
 Hook to access the calendar state context. Must be used within a `Calendar` component.
 
 ```tsx
-import { useCalendar } from 'heroui-native-pro'
+import { useCalendar } from 'heroui-native-pro';
 
-const state = useCalendar()
+const state = useCalendar();
+
 ```
 
 #### Returns: CalendarState

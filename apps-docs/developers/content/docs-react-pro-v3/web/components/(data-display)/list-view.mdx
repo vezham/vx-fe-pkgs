@@ -1,13 +1,10 @@
 ---
-title: 'List View'
-description: 'A single-column interactive list with keyboard navigation, selection, and accessible item actions — built on RAC GridList.'
+title: "List View"
+description: "A single-column interactive list with keyboard navigation, selection, and accessible item actions - built on RAC GridList."
 sourceUrl: https://heroui.pro/docs/react/components/list-view
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
@@ -15,26 +12,27 @@ The `ListView` component displays a list of interactive items with built-in keyb
 
 <ComponentPreview name="pro-list-view-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { File, Folder } from '@gravity-ui/icons'
-import { useState } from 'react'
-import type { Selection } from 'react-aria-components/GridList'
+import type {Selection} from "react-aria-components/GridList";
 
-import { ListView } from '@vezham/react-pro-v3'
+import {File, Folder} from "@gravity-ui/icons";
+import {useState} from "react";
+
+import {ListView} from "@vezham/react-pro-v3";
 
 const files = [
-  { icon: 'folder', id: '1', name: 'Documents', updated: '2 days ago' },
-  { icon: 'folder', id: '2', name: 'Photos', updated: '1 week ago' },
-  { icon: 'file', id: '3', name: 'README.md', updated: '3 hours ago' },
-  { icon: 'file', id: '4', name: 'package.json', updated: 'Yesterday' },
-  { icon: 'folder', id: '5', name: 'src', updated: 'Just now' },
-  { icon: 'file', id: '6', name: '.gitignore', updated: '2 weeks ago' }
-]
+  {icon: "folder", id: "1", name: "Documents", updated: "2 days ago"},
+  {icon: "folder", id: "2", name: "Photos", updated: "1 week ago"},
+  {icon: "file", id: "3", name: "README.md", updated: "3 hours ago"},
+  {icon: "file", id: "4", name: "package.json", updated: "Yesterday"},
+  {icon: "folder", id: "5", name: "src", updated: "Just now"},
+  {icon: "file", id: "6", name: ".gitignore", updated: "2 weeks ago"},
+];
 
 export function Default() {
-  const [selected, setSelected] = useState<Selection>(new Set())
+  const [selected, setSelected] = useState<Selection>(new Set());
 
   return (
     <div className="w-full max-w-md">
@@ -44,311 +42,44 @@ export function Default() {
         selectedKeys={selected}
         selectionMode="multiple"
         variant="primary"
-        onSelectionChange={setSelected}>
-        {file => (
+        onSelectionChange={setSelected}
+      >
+        {(file) => (
           <ListView.Item id={file.id} textValue={file.name}>
             <ListView.ItemContent>
-              {file.icon === 'folder' ? <Folder /> : <File />}
+              {file.icon === "folder" ? <Folder /> : <File />}
               <div className="flex min-w-0 flex-col">
                 <ListView.Title>{file.name}</ListView.Title>
-                <ListView.Description>
-                  Updated {file.updated}
-                </ListView.Description>
+                <ListView.Description>Updated {file.updated}</ListView.Description>
               </div>
             </ListView.ItemContent>
           </ListView.Item>
         )}
       </ListView>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## Selection Modes
-
-ListView supports three selection modes: `none` (read-only), `single` (radio-style), and `multiple` (checkboxes). Selection checkboxes are rendered automatically when selection is enabled.
-
-<ComponentPreview name="pro-list-view-selection-modes">
+## Anatomy
 
 ```tsx
-'use client'
+import {ListView} from "@vezham/react-pro-v3";
 
-import { File, Folder } from '@gravity-ui/icons'
-import { useState } from 'react'
-import type { Selection } from 'react-aria-components/GridList'
-
-import { ListView } from '@vezham/react-pro-v3'
-
-const files = [
-  { icon: 'folder', id: '1', name: 'Documents', updated: '2 days ago' },
-  { icon: 'folder', id: '2', name: 'Photos', updated: '1 week ago' },
-  { icon: 'file', id: '3', name: 'README.md', updated: '3 hours ago' },
-  { icon: 'file', id: '4', name: 'package.json', updated: 'Yesterday' },
-  { icon: 'folder', id: '5', name: 'src', updated: 'Just now' }
-]
-
-function FileList({
-  label,
-  selectionMode
-}: {
-  label: string
-  selectionMode: 'none' | 'single' | 'multiple'
-}) {
-  const [selected, setSelected] = useState<Selection>(new Set())
-
-  return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-medium">{label}</span>
-        {selectionMode !== 'none' && (
-          <span className="text-muted text-xs">
-            {selected === 'all'
-              ? 'All selected'
-              : (selected as Set<string>).size > 0
-                ? `${(selected as Set<string>).size} selected`
-                : 'None selected'}
-          </span>
-        )}
+<ListView aria-label="Files" selectionMode="multiple">
+  <ListView.Item id="report" textValue="report.pdf">
+    <ListView.ItemContent>
+      {/* ... */}
+      <div>
+        <ListView.Title>report.pdf</ListView.Title>
+        <ListView.Description>2.4 MB</ListView.Description> {/* Optional */}
       </div>
-      <ListView
-        aria-label={label}
-        items={files}
-        selectedKeys={selected}
-        selectionMode={selectionMode}
-        onSelectionChange={setSelected}>
-        {file => (
-          <ListView.Item id={file.id} textValue={file.name}>
-            <ListView.ItemContent>
-              {file.icon === 'folder' ? <Folder /> : <File />}
-              <div className="flex min-w-0 flex-col">
-                <ListView.Title>{file.name}</ListView.Title>
-                <ListView.Description>
-                  Updated {file.updated}
-                </ListView.Description>
-              </div>
-            </ListView.ItemContent>
-          </ListView.Item>
-        )}
-      </ListView>
-    </div>
-  )
-}
-
-export function SelectionModes() {
-  return (
-    <div className="flex w-full max-w-3xl flex-col gap-8 sm:flex-row">
-      <div className="flex-1">
-        <FileList label="None" selectionMode="none" />
-      </div>
-      <div className="flex-1">
-        <FileList label="Single" selectionMode="single" />
-      </div>
-      <div className="flex-1">
-        <FileList label="Multiple" selectionMode="multiple" />
-      </div>
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
-
-```tsx
-// No selection
-<ListView aria-label="Files" selectionMode="none">
-  ...
-</ListView>
-
-// Single selection
-<ListView aria-label="Files" selectionMode="single">
-  ...
-</ListView>
-
-// Multiple selection
-<ListView
-  aria-label="Files"
-  selectionMode="multiple"
-  selectedKeys={selected}
-  onSelectionChange={setSelected}
->
-  ...
-</ListView>
-```
-
-## Variants
-
-### Primary
-
-The default variant. Gray background wrapper with white surface items forming a card shape.
-
-<ComponentPreview name="pro-list-view-default-primary">
-
-```tsx
-'use client'
-
-import { File, Folder } from '@gravity-ui/icons'
-import { useState } from 'react'
-import type { Selection } from 'react-aria-components/GridList'
-
-import { ListView } from '@vezham/react-pro-v3'
-
-const files = [
-  { icon: 'folder', id: '1', name: 'Documents', updated: '2 days ago' },
-  { icon: 'folder', id: '2', name: 'Photos', updated: '1 week ago' },
-  { icon: 'file', id: '3', name: 'README.md', updated: '3 hours ago' },
-  { icon: 'file', id: '4', name: 'package.json', updated: 'Yesterday' },
-  { icon: 'folder', id: '5', name: 'src', updated: 'Just now' },
-  { icon: 'file', id: '6', name: '.gitignore', updated: '2 weeks ago' }
-]
-
-export function Default() {
-  const [selected, setSelected] = useState<Selection>(new Set())
-
-  return (
-    <div className="w-full max-w-md">
-      <ListView
-        aria-label="Files"
-        items={files}
-        selectedKeys={selected}
-        selectionMode="multiple"
-        variant="primary"
-        onSelectionChange={setSelected}>
-        {file => (
-          <ListView.Item id={file.id} textValue={file.name}>
-            <ListView.ItemContent>
-              {file.icon === 'folder' ? <Folder /> : <File />}
-              <div className="flex min-w-0 flex-col">
-                <ListView.Title>{file.name}</ListView.Title>
-                <ListView.Description>
-                  Updated {file.updated}
-                </ListView.Description>
-              </div>
-            </ListView.ItemContent>
-          </ListView.Item>
-        )}
-      </ListView>
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
-
-### Secondary
-
-No background wrapper. Items are transparent with bottom borders. Uses primary (accent) checkboxes for contrast.
-
-<ComponentPreview name="pro-list-view-secondary">
-
-```tsx
-'use client'
-
-import { File, Folder } from '@gravity-ui/icons'
-import { useState } from 'react'
-import type { Selection } from 'react-aria-components/GridList'
-
-import { ListView } from '@vezham/react-pro-v3'
-
-const files = [
-  { icon: 'folder', id: '1', name: 'Documents', updated: '2 days ago' },
-  { icon: 'folder', id: '2', name: 'Photos', updated: '1 week ago' },
-  { icon: 'file', id: '3', name: 'README.md', updated: '3 hours ago' },
-  { icon: 'file', id: '4', name: 'package.json', updated: 'Yesterday' },
-  { icon: 'folder', id: '5', name: 'src', updated: 'Just now' }
-]
-
-export function Secondary() {
-  const [selected, setSelected] = useState<Selection>(new Set())
-
-  return (
-    <div className="w-full max-w-md">
-      <ListView
-        aria-label="Files"
-        items={files}
-        selectedKeys={selected}
-        selectionMode="multiple"
-        variant="secondary"
-        onSelectionChange={setSelected}>
-        {file => (
-          <ListView.Item id={file.id} textValue={file.name}>
-            <ListView.ItemContent>
-              {file.icon === 'folder' ? <Folder /> : <File />}
-              <div className="flex min-w-0 flex-col">
-                <ListView.Title>{file.name}</ListView.Title>
-                <ListView.Description>
-                  Updated {file.updated}
-                </ListView.Description>
-              </div>
-            </ListView.ItemContent>
-          </ListView.Item>
-        )}
-      </ListView>
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Disabled Items
-
-Use the `disabledKeys` prop to disable specific items. Disabled items cannot be selected, focused, or interacted with.
-
-<ComponentPreview name="pro-list-view-disabled-items">
-
-```tsx
-'use client'
-
-import { File, Folder, Lock } from '@gravity-ui/icons'
-
-import { ListView } from '@vezham/react-pro-v3'
-
-const files = [
-  { icon: 'folder', id: '1', name: 'Documents' },
-  { icon: 'file', id: '2', name: 'Budget.xlsx' },
-  { icon: 'file', id: '3', locked: true, name: 'Archived.zip' },
-  { icon: 'folder', id: '4', name: 'Photos' },
-  { icon: 'file', id: '5', locked: true, name: 'Old backup.tar' },
-  { icon: 'file', id: '6', name: 'README.md' }
-]
-
-export function DisabledItems() {
-  return (
-    <div className="w-full max-w-md">
-      <ListView
-        aria-label="Files"
-        disabledKeys={files.filter(f => f.locked).map(f => f.id)}
-        items={files}
-        selectionMode="multiple">
-        {file => (
-          <ListView.Item id={file.id} textValue={file.name}>
-            <ListView.ItemContent>
-              {file.icon === 'folder' ? <Folder /> : <File />}
-              <div className="flex min-w-0 flex-col">
-                <ListView.Title>{file.name}</ListView.Title>
-              </div>
-            </ListView.ItemContent>
-            {!!file.locked && (
-              <ListView.ItemAction>
-                <Lock className="text-muted size-3.5" />
-              </ListView.ItemAction>
-            )}
-          </ListView.Item>
-        )}
-      </ListView>
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
-
-```tsx
-<ListView aria-label="Files" disabledKeys={['3', '5']} selectionMode="multiple">
-  ...
-</ListView>
+    </ListView.ItemContent>
+    <ListView.ItemAction>{/* ... */}</ListView.ItemAction> {/* Optional */}
+  </ListView.Item>
+</ListView>;
 ```
 
 ## With Action Bar
@@ -357,40 +88,32 @@ Combine with `ActionBar` for bulk selection workflows. The ActionBar appears whe
 
 <ComponentPreview name="pro-list-view-with-actions">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import {
-  Archive,
-  ArrowDownToLine,
-  File,
-  Folder,
-  Pencil,
-  TrashBin,
-  Xmark
-} from '@gravity-ui/icons'
-import { useState } from 'react'
-import type { Selection } from 'react-aria-components/GridList'
+import type {Selection} from "react-aria-components/GridList";
 
-import { ActionBar, ListView } from '@vezham/react-pro-v3'
-import { Button, Chip, Separator, Tooltip } from '@vezham/react-v3'
+import {Archive, ArrowDownToLine, File, Folder, Pencil, TrashBin, Xmark} from "@gravity-ui/icons";
+import {Button, Chip, Separator, Tooltip} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {ActionBar, ListView} from "@vezham/react-pro-v3";
 
 const files = [
-  { icon: 'folder', id: '1', name: 'Design System', updated: '2 days ago' },
-  { icon: 'folder', id: '2', name: 'Photos', updated: '1 week ago' },
-  { icon: 'file', id: '3', name: 'README.md', updated: '3 hours ago' },
-  { icon: 'file', id: '4', name: 'package.json', updated: 'Yesterday' },
-  { icon: 'folder', id: '5', name: 'src', updated: 'Just now' },
-  { icon: 'file', id: '6', name: '.gitignore', updated: '2 weeks ago' },
-  { icon: 'file', id: '7', name: 'tsconfig.json', updated: '3 days ago' },
-  { icon: 'folder', id: '8', name: 'node_modules', updated: '1 day ago' }
-]
+  {icon: "folder", id: "1", name: "Design System", updated: "2 days ago"},
+  {icon: "folder", id: "2", name: "Photos", updated: "1 week ago"},
+  {icon: "file", id: "3", name: "README.md", updated: "3 hours ago"},
+  {icon: "file", id: "4", name: "package.json", updated: "Yesterday"},
+  {icon: "folder", id: "5", name: "src", updated: "Just now"},
+  {icon: "file", id: "6", name: ".gitignore", updated: "2 weeks ago"},
+  {icon: "file", id: "7", name: "tsconfig.json", updated: "3 days ago"},
+  {icon: "folder", id: "8", name: "node_modules", updated: "1 day ago"},
+];
 
 export function WithActions() {
-  const [selected, setSelected] = useState<Selection>(new Set())
+  const [selected, setSelected] = useState<Selection>(new Set());
 
-  const selectionCount =
-    selected === 'all' ? files.length : (selected as Set<string>).size
+  const selectionCount = selected === "all" ? files.length : (selected as Set<string>).size;
 
   return (
     <div className="w-full max-w-md">
@@ -399,16 +122,15 @@ export function WithActions() {
         items={files}
         selectedKeys={selected}
         selectionMode="multiple"
-        onSelectionChange={setSelected}>
-        {file => (
+        onSelectionChange={setSelected}
+      >
+        {(file) => (
           <ListView.Item id={file.id} textValue={file.name}>
             <ListView.ItemContent>
-              {file.icon === 'folder' ? <Folder /> : <File />}
+              {file.icon === "folder" ? <Folder /> : <File />}
               <div className="flex min-w-0 flex-col">
                 <ListView.Title>{file.name}</ListView.Title>
-                <ListView.Description>
-                  Updated {file.updated}
-                </ListView.Description>
+                <ListView.Description>Updated {file.updated}</ListView.Description>
               </div>
             </ListView.ItemContent>
           </ListView.Item>
@@ -440,7 +162,8 @@ export function WithActions() {
             aria-label="Delete"
             className="text-danger bg-danger/10"
             size="sm"
-            variant="ghost">
+            variant="ghost"
+          >
             <TrashBin />
             <span className="action-bar__label">Delete</span>
           </Button>
@@ -453,7 +176,8 @@ export function WithActions() {
               aria-label="Clear selection"
               size="sm"
               variant="ghost"
-              onPress={() => setSelected(new Set())}>
+              onPress={() => setSelected(new Set())}
+            >
               <Xmark />
             </Button>
             <Tooltip.Content>Clear selection</Tooltip.Content>
@@ -461,62 +185,274 @@ export function WithActions() {
         </ActionBar.Suffix>
       </ActionBar>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## Anatomy
+## Variants
+
+`primary` is the default variant: a gray background wrapper with white surface items forming a card shape. `secondary` has no background wrapper; items are transparent with bottom borders and use primary (accent) checkboxes for contrast.
+
+<ComponentPreview name="pro-list-view-secondary">
+
+````tsx
+"use client";
+
+import type {Selection} from "react-aria-components/GridList";
+
+import {File, Folder} from "@gravity-ui/icons";
+import {useState} from "react";
+
+import {ListView} from "@vezham/react-pro-v3";
+
+const files = [
+  {icon: "folder", id: "1", name: "Documents", updated: "2 days ago"},
+  {icon: "folder", id: "2", name: "Photos", updated: "1 week ago"},
+  {icon: "file", id: "3", name: "README.md", updated: "3 hours ago"},
+  {icon: "file", id: "4", name: "package.json", updated: "Yesterday"},
+  {icon: "folder", id: "5", name: "src", updated: "Just now"},
+];
+
+export function Secondary() {
+  const [selected, setSelected] = useState<Selection>(new Set());
+
+  return (
+    <div className="w-full max-w-md">
+      <ListView
+        aria-label="Files"
+        items={files}
+        selectedKeys={selected}
+        selectionMode="multiple"
+        variant="secondary"
+        onSelectionChange={setSelected}
+      >
+        {(file) => (
+          <ListView.Item id={file.id} textValue={file.name}>
+            <ListView.ItemContent>
+              {file.icon === "folder" ? <Folder /> : <File />}
+              <div className="flex min-w-0 flex-col">
+                <ListView.Title>{file.name}</ListView.Title>
+                <ListView.Description>Updated {file.updated}</ListView.Description>
+              </div>
+            </ListView.ItemContent>
+          </ListView.Item>
+        )}
+      </ListView>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Selection Modes
+
+ListView supports three selection modes: `none` (read-only), `single` (radio-style), and `multiple` (checkboxes). Selection checkboxes are rendered automatically when selection is enabled.
+
+<ComponentPreview name="pro-list-view-selection-modes">
+
+````tsx
+"use client";
+
+import type {Selection} from "react-aria-components/GridList";
+
+import {File, Folder} from "@gravity-ui/icons";
+import {useState} from "react";
+
+import {ListView} from "@vezham/react-pro-v3";
+
+const files = [
+  {icon: "folder", id: "1", name: "Documents", updated: "2 days ago"},
+  {icon: "folder", id: "2", name: "Photos", updated: "1 week ago"},
+  {icon: "file", id: "3", name: "README.md", updated: "3 hours ago"},
+  {icon: "file", id: "4", name: "package.json", updated: "Yesterday"},
+  {icon: "folder", id: "5", name: "src", updated: "Just now"},
+];
+
+function FileList({
+  label,
+  selectionMode,
+}: {
+  label: string;
+  selectionMode: "none" | "single" | "multiple";
+}) {
+  const [selected, setSelected] = useState<Selection>(new Set());
+
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-medium">{label}</span>
+        {selectionMode !== "none" && (
+          <span className="text-muted text-xs">
+            {selected === "all"
+              ? "All selected"
+              : (selected as Set<string>).size > 0
+                ? `${(selected as Set<string>).size} selected`
+                : "None selected"}
+          </span>
+        )}
+      </div>
+      <ListView
+        aria-label={label}
+        items={files}
+        selectedKeys={selected}
+        selectionMode={selectionMode}
+        onSelectionChange={setSelected}
+      >
+        {(file) => (
+          <ListView.Item id={file.id} textValue={file.name}>
+            <ListView.ItemContent>
+              {file.icon === "folder" ? <Folder /> : <File />}
+              <div className="flex min-w-0 flex-col">
+                <ListView.Title>{file.name}</ListView.Title>
+                <ListView.Description>Updated {file.updated}</ListView.Description>
+              </div>
+            </ListView.ItemContent>
+          </ListView.Item>
+        )}
+      </ListView>
+    </div>
+  );
+}
+
+export function SelectionModes() {
+  return (
+    <div className="flex w-full max-w-3xl flex-col gap-8 sm:flex-row">
+      <div className="min-w-0 flex-1">
+        <FileList label="None" selectionMode="none" />
+      </div>
+      <div className="min-w-0 flex-1">
+        <FileList label="Single" selectionMode="single" />
+      </div>
+      <div className="min-w-0 flex-1">
+        <FileList label="Multiple" selectionMode="multiple" />
+      </div>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
 
 ```tsx
-import { ListView } from '@vezham/react-pro-v3'
+// No selection
+<ListView aria-label="Files" selectionMode="none">
+  ...
+</ListView>
 
-<ListView aria-label="Files" items={files} selectionMode="multiple">
-  {file => (
-    <ListView.Item id={file.id} textValue={file.name}>
-      <ListView.ItemContent>
-        <FileIcon />
-        <div>
-          <ListView.Title>{file.name}</ListView.Title>
-          <ListView.Description>{file.size}</ListView.Description>
-        </div>
-      </ListView.ItemContent>
-      <ListView.ItemAction>
-        <Button isIconOnly size="sm" variant="ghost">
-          <Ellipsis />
-        </Button>
-      </ListView.ItemAction>
-    </ListView.Item>
-  )}
+// Single selection
+<ListView aria-label="Files" selectionMode="single">
+  ...
+</ListView>
+
+// Multiple selection
+<ListView
+  aria-label="Files"
+  selectionMode="multiple"
+  selectedKeys={selected}
+  onSelectionChange={setSelected}
+>
+  ...
 </ListView>
 ```
 
-## CSS Classes
+## Disabled Items
 
-### Base Classes
+Use the `disabledKeys` prop to disable specific items. Disabled items cannot be selected, focused, or interacted with.
 
-- `.list-view` — Root container. Sets `min-height: 0`, `width: 100%`, and `outline: none`.
-- `.list-view--primary` — Gray background wrapper with padding and large border-radius. Items have white surface backgrounds.
-- `.list-view--secondary` — No background or padding. Items are transparent with bottom borders.
+<ComponentPreview name="pro-list-view-disabled-items">
 
-### Element Classes
+````tsx
+"use client";
 
-- `.list-view__item` — Individual row. Flex layout with gap, padding, and interactive states.
-- `.list-view__item-content` — Main content area (icon + text). Flex with `min-width: 0` for truncation.
-- `.list-view__title` — Primary text. Truncated, `text-sm font-medium`.
-- `.list-view__description` — Secondary text. Truncated, `text-xs text-muted`.
-- `.list-view__item-action` — Trailing action slot. Auto-margin to the end.
-- `.list-view__selection-cell` — Checkbox area. Fixed width, flex-shrink: 0.
-- `.list-view__empty-state` — Centered empty state container.
+import {File, Folder, Lock} from "@gravity-ui/icons";
+
+import {ListView} from "@vezham/react-pro-v3";
+
+const files = [
+  {icon: "folder", id: "1", name: "Documents"},
+  {icon: "file", id: "2", name: "Budget.xlsx"},
+  {icon: "file", id: "3", locked: true, name: "Archived.zip"},
+  {icon: "folder", id: "4", name: "Photos"},
+  {icon: "file", id: "5", locked: true, name: "Old backup.tar"},
+  {icon: "file", id: "6", name: "README.md"},
+];
+
+export function DisabledItems() {
+  return (
+    <div className="w-full max-w-md">
+      <ListView
+        aria-label="Files"
+        disabledKeys={files.filter((f) => f.locked).map((f) => f.id)}
+        items={files}
+        selectionMode="multiple"
+      >
+        {(file) => (
+          <ListView.Item id={file.id} textValue={file.name}>
+            <ListView.ItemContent>
+              {file.icon === "folder" ? <Folder /> : <File />}
+              <div className="flex min-w-0 flex-col">
+                <ListView.Title>{file.name}</ListView.Title>
+              </div>
+            </ListView.ItemContent>
+            {!!file.locked && (
+              <ListView.ItemAction>
+                <Lock className="text-muted size-3.5" />
+              </ListView.ItemAction>
+            )}
+          </ListView.Item>
+        )}
+      </ListView>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+```tsx
+<ListView
+  aria-label="Files"
+  disabledKeys={["3", "5"]}
+  selectionMode="multiple"
+>
+  ...
+</ListView>
+```
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+The List View component uses these CSS classes:
+
+#### Base Classes
+
+* `.list-view`: Root container. Sets `min-height: 0`, `width: 100%`, and `outline: none`.
+* `.list-view__item`: Individual row. Flex layout with gap, padding, and interactive states.
+* `.list-view__item-content`: Main content area (icon + text). Flex with `min-width: 0` for truncation.
+* `.list-view__title`: Primary text. Truncated, `text-sm font-medium`.
+* `.list-view__description`: Secondary text. Truncated, `text-xs text-muted`.
+* `.list-view__item-action`: Trailing action slot. Auto-margin to the end.
+* `.list-view__selection-cell`: Checkbox area. Fixed width, flex-shrink: 0.
+* `.list-view__empty-state`: Centered empty state container.
+
+#### Variant Classes
+
+* `.list-view--primary`: Gray background wrapper with padding and large border-radius. Items have white surface backgrounds.
+* `.list-view--secondary`: No background or padding. Items are transparent with bottom borders.
 
 ### Interactive States
 
-- **Hover**: `bg-surface/40` (primary) or `bg-default/50` (secondary).
-- **Selected**: `bg-surface/10` (primary) or `bg-accent-soft` (secondary).
-- **Focus visible**: Inset focus ring via `box-shadow: inset 0 0 0 2px var(--color-focus)`.
-- **Disabled**: `status-disabled` utility.
-- **Dragging**: `opacity: 0.5`.
+* **Hover**: `bg-surface/40` (primary) or `bg-default/50` (secondary).
+* **Selected**: `bg-surface/10` (primary) or `bg-accent-soft` (secondary).
+* **Focus visible**: Inset focus ring via `box-shadow: inset 0 0 0 2px var(--color-focus)`.
+* **Disabled**: `status-disabled` utility.
+* **Dragging**: `opacity: 0.5`.
 
 ## API Reference
 
@@ -526,67 +462,67 @@ The root list component. Accepts a generic type parameter `T` for the item data 
 
 | Prop                  | Type                                    | Default     | Description                                              |
 | --------------------- | --------------------------------------- | ----------- | -------------------------------------------------------- |
-| `aria-label`          | `string`                                | —           | Accessible label for the list. Required.                 |
+| `aria-label`          | `string`                                | -           | Accessible label for the list. Required.                 |
 | `variant`             | `"primary" \| "secondary"`              | `"primary"` | Visual variant.                                          |
 | `selectionMode`       | `"none" \| "single" \| "multiple"`      | `"none"`    | Item selection mode.                                     |
-| `selectedKeys`        | `Selection`                             | —           | Controlled selected item keys.                           |
-| `defaultSelectedKeys` | `Selection`                             | —           | Default selected keys (uncontrolled).                    |
-| `onSelectionChange`   | `(keys: Selection) => void`             | —           | Callback when selection changes.                         |
+| `selectedKeys`        | `Selection`                             | -           | Controlled selected item keys.                           |
+| `defaultSelectedKeys` | `Selection`                             | -           | Default selected keys (uncontrolled).                    |
+| `onSelectionChange`   | `(keys: Selection) => void`             | -           | Callback when selection changes.                         |
 | `selectionBehavior`   | `"toggle" \| "replace"`                 | `"toggle"`  | Selection interaction model.                             |
-| `items`               | `Iterable<T>`                           | —           | Item objects for dynamic collections.                    |
-| `disabledKeys`        | `Iterable<Key>`                         | —           | Keys of items that should be disabled.                   |
-| `onAction`            | `(key: Key) => void`                    | —           | Callback when a user performs an action on an item.      |
-| `renderEmptyState`    | `() => ReactNode`                       | —           | Render function for the empty state.                     |
+| `items`               | `Iterable<T>`                           | -           | Item objects for dynamic collections.                    |
+| `disabledKeys`        | `Iterable<Key>`                         | -           | Keys of items that should be disabled.                   |
+| `onAction`            | `(key: Key) => void`                    | -           | Callback when a user performs an action on an item.      |
+| `renderEmptyState`    | `() => ReactNode`                       | -           | Render function for the empty state.                     |
 | `virtualized`         | `boolean`                               | `false`     | Enable row virtualization for large datasets.            |
 | `rowHeight`           | `number`                                | `48`        | Estimated row height in pixels for virtualization.       |
-| `className`           | `string`                                | —           | Additional CSS classes.                                  |
-| `children`            | `ReactNode \| ((item: T) => ReactNode)` | —           | Static items or render function for dynamic collections. |
+| `className`           | `string`                                | -           | Additional CSS classes.                                  |
+| `children`            | `ReactNode \| ((item: T) => ReactNode)` | -           | Static items or render function for dynamic collections. |
 
-### ListView\.Item
+### ListView.Item
 
 Individual list item. Extends RAC `GridListItemProps`.
 
-| Prop         | Type        | Default | Description                                                         |
-| ------------ | ----------- | ------- | ------------------------------------------------------------------- |
-| `id`         | `Key`       | —       | Unique item identifier.                                             |
-| `textValue`  | `string`    | —       | String representation for typeahead and accessibility.              |
-| `isDisabled` | `boolean`   | —       | Whether the item is disabled.                                       |
-| `href`       | `string`    | —       | URL to navigate to when the item is actioned.                       |
-| `children`   | `ReactNode` | —       | Item content — typically `ItemContent` and optionally `ItemAction`. |
-| `className`  | `string`    | —       | Additional CSS classes.                                             |
+| Prop         | Type        | Default | Description                                                        |
+| ------------ | ----------- | ------- | ------------------------------------------------------------------ |
+| `id`         | `Key`       | -       | Unique item identifier.                                            |
+| `textValue`  | `string`    | -       | String representation for typeahead and accessibility.             |
+| `isDisabled` | `boolean`   | -       | Whether the item is disabled.                                      |
+| `href`       | `string`    | -       | URL to navigate to when the item is actioned.                      |
+| `children`   | `ReactNode` | -       | Item content: typically `ItemContent` and optionally `ItemAction`. |
+| `className`  | `string`    | -       | Additional CSS classes.                                            |
 
-### ListView\.ItemContent
+### ListView.ItemContent
 
 Main content container for the item (icon/avatar + text).
 
 | Prop        | Type        | Default | Description                       |
 | ----------- | ----------- | ------- | --------------------------------- |
-| `children`  | `ReactNode` | —       | Icon, avatar, title, description. |
-| `className` | `string`    | —       | Additional CSS classes.           |
+| `children`  | `ReactNode` | -       | Icon, avatar, title, description. |
+| `className` | `string`    | -       | Additional CSS classes.           |
 
-### ListView\.Title
+### ListView.Title
 
 Primary text element inside an item.
 
 | Prop        | Type        | Default | Description             |
 | ----------- | ----------- | ------- | ----------------------- |
-| `children`  | `ReactNode` | —       | Title text.             |
-| `className` | `string`    | —       | Additional CSS classes. |
+| `children`  | `ReactNode` | -       | Title text.             |
+| `className` | `string`    | -       | Additional CSS classes. |
 
-### ListView\.Description
+### ListView.Description
 
 Secondary/muted text element inside an item.
 
 | Prop        | Type        | Default | Description             |
 | ----------- | ----------- | ------- | ----------------------- |
-| `children`  | `ReactNode` | —       | Description text.       |
-| `className` | `string`    | —       | Additional CSS classes. |
+| `children`  | `ReactNode` | -       | Description text.       |
+| `className` | `string`    | -       | Additional CSS classes. |
 
-### ListView\.ItemAction
+### ListView.ItemAction
 
 Trailing action slot inside an item.
 
 | Prop        | Type        | Default | Description                   |
 | ----------- | ----------- | ------- | ----------------------------- |
-| `children`  | `ReactNode` | —       | Action buttons, menus, icons. |
-| `className` | `string`    | —       | Additional CSS classes.       |
+| `children`  | `ReactNode` | -       | Action buttons, menus, icons. |
+| `className` | `string`    | -       | Additional CSS classes.       |

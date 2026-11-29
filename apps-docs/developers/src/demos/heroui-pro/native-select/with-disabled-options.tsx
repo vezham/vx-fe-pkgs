@@ -1,8 +1,9 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { NativeSelect } from '@vezham/react-pro-v3'
-import { Label } from '@vezham/react-v3'
+import {Label} from "@vezham/react-v3";
+
+import {NativeSelect} from "@vezham/react-pro-v3";
 
 export function WithDisabledOptions() {
   return (
@@ -24,5 +25,5 @@ export function WithDisabledOptions() {
         </NativeSelect.Trigger>
       </NativeSelect>
     </div>
-  )
+  );
 }

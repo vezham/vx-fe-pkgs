@@ -1,111 +1,109 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useCallback, useState } from 'react'
+import {useCallback, useState} from "react";
 
-import { DropZone } from '@vezham/react-pro-v3'
+import {DropZone} from "@vezham/react-pro-v3";
 
 interface UploadFile {
-  id: string
-  name: string
-  size: number
-  status: 'uploading' | 'complete' | 'failed'
-  progress: number
+  id: string;
+  name: string;
+  size: number;
+  status: "uploading" | "complete" | "failed";
+  progress: number;
 }
 
 function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
 
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 function getExtension(name: string): string {
-  const dot = name.lastIndexOf('.')
+  const dot = name.lastIndexOf(".");
 
-  return dot > 0 ? name.slice(dot + 1) : ''
+  return dot > 0 ? name.slice(dot + 1) : "";
 }
 
-type FileFormatColor = 'blue' | 'gray' | 'green' | 'orange' | 'purple' | 'red'
+type FileFormatColor = "blue" | "gray" | "green" | "orange" | "purple" | "red";
 
 function getFormatColor(ext: string): FileFormatColor {
   const map: Record<string, FileFormatColor> = {
-    csv: 'green',
-    doc: 'blue',
-    docx: 'blue',
-    fig: 'purple',
-    jpeg: 'blue',
-    jpg: 'blue',
-    json: 'orange',
-    mp4: 'purple',
-    pdf: 'red',
-    png: 'green',
-    svg: 'green',
-    txt: 'gray',
-    xlsx: 'green',
-    zip: 'orange'
-  }
+    csv: "green",
+    doc: "blue",
+    docx: "blue",
+    fig: "purple",
+    jpeg: "blue",
+    jpg: "blue",
+    json: "orange",
+    mp4: "purple",
+    pdf: "red",
+    png: "green",
+    svg: "green",
+    txt: "gray",
+    xlsx: "green",
+    zip: "orange",
+  };
 
-  return map[ext.toLowerCase()] ?? 'gray'
+  return map[ext.toLowerCase()] ?? "gray";
 }
 
-const MAX_SIZE = 5 * 1024 * 1024
+const MAX_SIZE = 5 * 1024 * 1024;
 
 export function MaxSizeLimit() {
-  const [files, setFiles] = useState<UploadFile[]>([])
-  const [error, setError] = useState<string | null>(null)
+  const [files, setFiles] = useState<UploadFile[]>([]);
+  const [error, setError] = useState<string | null>(null);
 
   const addFiles = useCallback((incoming: File[]) => {
-    setError(null)
-    const accepted: UploadFile[] = []
-    const rejected: string[] = []
+    setError(null);
+    const accepted: UploadFile[] = [];
+    const rejected: string[] = [];
 
     for (const f of incoming) {
       if (f.size > MAX_SIZE) {
-        rejected.push(f.name)
+        rejected.push(f.name);
       } else {
         accepted.push({
           id: `${Date.now()}-${accepted.length}`,
           name: f.name,
           progress: 100,
           size: f.size,
-          status: 'complete'
-        })
+          status: "complete",
+        });
       }
     }
 
     if (rejected.length > 0) {
-      setError(`Rejected (over 5 MB): ${rejected.join(', ')}`)
+      setError(`Rejected (over 5 MB): ${rejected.join(", ")}`);
     }
     if (accepted.length > 0) {
-      setFiles(prev => [...prev, ...accepted])
+      setFiles((prev) => [...prev, ...accepted]);
     }
-  }, [])
+  }, []);
 
   const handleSelect = useCallback(
     (fileList: FileList) => addFiles(Array.from(fileList)),
-    [addFiles]
-  )
+    [addFiles],
+  );
 
   const handleDrop = useCallback(
-    async (e: {
-      items: Array<{ kind: string; getFile?: () => Promise<File> }>
-    }) => {
-      const dropped: File[] = []
+    async (e: {items: Array<{kind: string; getFile?: () => Promise<File>}>}) => {
+      const dropped: File[] = [];
 
       for (const item of e.items) {
-        if (item.kind === 'file' && item.getFile) {
-          dropped.push(await item.getFile())
+        if (item.kind === "file" && item.getFile) {
+          dropped.push(await item.getFile());
         }
       }
-      addFiles(dropped)
+      addFiles(dropped);
     },
-    [addFiles]
-  )
+    [addFiles],
+  );
 
   const handleRemove = useCallback((id: string) => {
-    setFiles(prev => prev.filter(f => f.id !== id))
-  }, [])
+    setFiles((prev) => prev.filter((f) => f.id !== id));
+  }, []);
 
   return (
     <DropZone className="w-[420px]">
@@ -123,30 +121,25 @@ export function MaxSizeLimit() {
 
       {files.length > 0 && (
         <DropZone.FileList>
-          {files.map(file => {
-            const ext = getExtension(file.name).toUpperCase()
+          {files.map((file) => {
+            const ext = getExtension(file.name).toUpperCase();
 
             return (
               <DropZone.FileItem key={file.id} status={file.status}>
-                <DropZone.FileFormatIcon
-                  color={getFormatColor(ext.toLowerCase())}
-                  format={ext}
-                />
+                <DropZone.FileFormatIcon color={getFormatColor(ext.toLowerCase())} format={ext} />
                 <DropZone.FileInfo>
                   <DropZone.FileName>{file.name}</DropZone.FileName>
-                  <DropZone.FileMeta>
-                    {formatFileSize(file.size)}
-                  </DropZone.FileMeta>
+                  <DropZone.FileMeta>{formatFileSize(file.size)}</DropZone.FileMeta>
                 </DropZone.FileInfo>
                 <DropZone.FileRemoveTrigger
                   aria-label={`Remove ${file.name}`}
                   onPress={() => handleRemove(file.id)}
                 />
               </DropZone.FileItem>
-            )
+            );
           })}
         </DropZone.FileList>
       )}
     </DropZone>
-  )
+  );
 }

@@ -1,13 +1,11 @@
 ---
-title: 'Chat Loader'
-description: 'Loading skeletons and typing placeholders for assistant responses.'
+title: "Chat Loader"
+description: "Placeholders shown while assistant responses load."
 sourceUrl: https://heroui.pro/docs/react/components/chat-loader
+status: updated
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
@@ -15,10 +13,10 @@ Use `ChatLoader` while an assistant response or thread is loading.
 
 <ComponentPreview name="pro-chat-loader-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { ChatLoader } from '@vezham/react-pro-v3'
+import {ChatLoader} from "@vezham/react-pro-v3";
 
 export function Default() {
   return (
@@ -37,9 +35,9 @@ export function Default() {
       </div>
       <ChatLoader.Skeleton />
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -48,37 +46,65 @@ export function Default() {
 ```tsx
 import {ChatLoader} from "@vezham/react-pro-v3";
 
-<ChatLoader.Dots />
-<ChatLoader.Pulse />
-<ChatLoader.Spinner />
-<ChatLoader.Skeleton />
+<ChatLoader.Skeleton>
+  <ChatLoader.SkeletonAvatar /> {/* Optional */}
+  <ChatLoader.SkeletonBlock>
+    <ChatLoader.SkeletonLine />
+  </ChatLoader.SkeletonBlock>
+</ChatLoader.Skeleton>;
 ```
 
-## CSS Classes
+## Styling Reference
 
-- `.chat-loader` - Root loading layout
-- `.chat-loader__avatar` - Avatar placeholder
-- `.chat-loader__content` - Loading line group
-- `.chat-loader__line` - Individual loading line
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+The Chat Loader component uses these CSS classes:
+
+#### Base Classes
+
+* `.chat-loader__dots`: Dots loader
+* `.chat-loader__dot`: Individual dot
+* `.chat-loader__pulse`: Pulse loader
+* `.chat-loader__spinner`: Spinner loader
+* `.chat-loader__skeleton`: Skeleton layout
+* `.chat-loader__skeleton-avatar`: Avatar placeholder
+* `.chat-loader__skeleton-block`: Loading line group
+* `.chat-loader__skeleton-line`: Individual loading line
+
+Sized parts also get a `--sm` or `--lg` modifier, such as `.chat-loader__dot--sm`.
 
 ## API Reference
 
-### ChatLoader.Dots
-
-Animated dot loader. Supports native `div` props.
-
-### ChatLoader.Pulse
-
-Pulse loader. Supports native `div` props.
-
-### ChatLoader.Spinner
-
-Spinner loader. Supports native `div` props.
-
 ### ChatLoader.Skeleton
 
-Chat-message-shaped loading skeleton. Supports native `div` props.
+Chat-message-shaped loading skeleton. Without children, it renders an avatar and a block of three lines. Supports native `div` props.
+
+| Prop    | Type                   | Default | Description                                    |
+| ------- | ---------------------- | ------- | ---------------------------------------------- |
+| `label` | `string`               | -       | Status text announced while the skeleton shows |
+| `size`  | `"sm" \| "md" \| "lg"` | `"md"`  | Avatar and line size                           |
 
 ### ChatLoader.SkeletonAvatar, SkeletonBlock, SkeletonLine
 
 Composable skeleton primitives used by `ChatLoader.Skeleton`.
+
+### ChatLoader.Dots, Pulse, Spinner
+
+Deprecated loaders; see [Deprecated API](#deprecated-api). Support native `span` props.
+
+| Prop    | Type                   | Default | Description                                             |
+| ------- | ---------------------- | ------- | ------------------------------------------------------- |
+| `label` | `string`               | -       | Screen-reader status text. Omit for a decorative loader |
+| `size`  | `"sm" \| "md" \| "lg"` | `"md"`  | Loader size                                             |
+
+### Deprecated API
+
+| API                  | Use instead                                                                                                             |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `ChatLoader.Dots`    | [Loader](https://heroui.pro/docs/react/components/loader) with `variant="dots"`                                         |
+| `ChatLoader.Pulse`   | [Loader](https://heroui.pro/docs/react/components/loader) with `variant="pulse"`                                        |
+| `ChatLoader.Spinner` | [Loader](https://heroui.pro/docs/react/components/loader) with `variant="ring"`; `size="md"` (24px) becomes `size="lg"` |
+
+The deprecated loaders still render. Keep the same `size` when you switch, and pass `aria-label` for a hidden name, since Loader's `label` is visible. See [v1.0.0](https://heroui.pro/docs/react/releases/v1-0-0) for the full migration.

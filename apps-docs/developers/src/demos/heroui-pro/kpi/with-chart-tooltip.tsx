@@ -1,26 +1,26 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { CircleDollar } from '@gravity-ui/icons'
+import {CircleDollar} from "@gravity-ui/icons";
 
-import { ChartTooltip, TrendChip } from '@vezham/react-pro-v3'
-import { AreaChart } from '@vezham/react-pro-v3/area-chart'
-import { KPI } from '@vezham/react-pro-v3/kpi'
+import {ChartTooltip, TrendChip} from "@vezham/react-pro-v3";
+import {AreaChart} from "@vezham/react-pro-v3/area-chart";
+import {KPI} from "@vezham/react-pro-v3/kpi";
 
 const revenue = [
-  { month: 'January', value: 12400 },
-  { month: 'February', value: 13200 },
-  { month: 'March', value: 12800 },
-  { month: 'April', value: 15100 },
-  { month: 'May', value: 14600 },
-  { month: 'June', value: 16800 },
-  { month: 'July', value: 17400 },
-  { month: 'August', value: 16900 },
-  { month: 'September', value: 18700 },
-  { month: 'October', value: 19500 },
-  { month: 'November', value: 19100 },
-  { month: 'December', value: 21300 }
-]
+  {month: "January", value: 12400},
+  {month: "February", value: 13200},
+  {month: "March", value: 12800},
+  {month: "April", value: 15100},
+  {month: "May", value: 14600},
+  {month: "June", value: 16800},
+  {month: "July", value: 17400},
+  {month: "August", value: 16900},
+  {month: "September", value: 18700},
+  {month: "October", value: 19500},
+  {month: "November", value: 19100},
+  {month: "December", value: 21300},
+];
 
 export function WithChartTooltip() {
   return (
@@ -55,23 +55,18 @@ export function WithChartTooltip() {
             strokeWidth={1.5}
             tooltip={
               <AreaChart.Tooltip
-                allowEscapeViewBox={{ x: true, y: true }}
+                allowEscapeViewBox={{x: true, y: true}}
                 offset={0}
-                content={({ active, payload }) => {
-                  const point = payload?.[0]
+                content={({active, payload}) => {
+                  const point = payload?.[0];
 
-                  if (!active || !point) return null
+                  if (!active || !point) return null;
 
                   return (
                     // Anchor is at the hovered point; shift up + center to sit above it.
-                    <div
-                      style={{
-                        transform: 'translate(-50%, calc(-100% - 10px))'
-                      }}>
+                    <div style={{transform: "translate(-50%, calc(-100% - 10px))"}}>
                       <ChartTooltip>
-                        <ChartTooltip.Header>
-                          {point.payload?.month}
-                        </ChartTooltip.Header>
+                        <ChartTooltip.Header>{point.payload?.month}</ChartTooltip.Header>
                         <ChartTooltip.Item>
                           <ChartTooltip.Indicator color={point.stroke} />
                           <ChartTooltip.Label>Revenue</ChartTooltip.Label>
@@ -81,7 +76,7 @@ export function WithChartTooltip() {
                         </ChartTooltip.Item>
                       </ChartTooltip>
                     </div>
-                  )
+                  );
                 }}
               />
             }
@@ -89,5 +84,5 @@ export function WithChartTooltip() {
         </KPI.Content>
       </KPI>
     </div>
-  )
+  );
 }

@@ -1,24 +1,12 @@
 ---
-title: 'SwipeableTabs'
-description: 'Tabs whose pages you can swipe between, with an indicator that follows your finger.'
+title: "SwipeableTabs"
+description: "Tabs whose pages you can swipe between, with an indicator that follows your finger."
 sourceUrl: https://heroui.pro/docs/native/components/swipeable-tabs
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/swipeable-tabs-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/swipeable-tabs-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/swipeable-tabs"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="SwipeableTabs preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/swipeable-tabs-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/swipeable-tabs-docs-dark.mp4" href="https://heroui.pro/docs/native/components/swipeable-tabs" linkLabel="Preview on HeroUI Pro" aria-label="SwipeableTabs preview" />
 
 Tabs whose pages you can swipe between, with an indicator that follows your finger.
 
@@ -34,7 +22,8 @@ npx expo install react-native-pager-view
 ## Import
 
 ```tsx
-import { SwipeableTabs } from 'heroui-native-pro'
+import { SwipeableTabs } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -54,13 +43,14 @@ import { SwipeableTabs } from 'heroui-native-pro'
     <SwipeableTabs.Content>...</SwipeableTabs.Content>
   </SwipeableTabs.Pager>
 </SwipeableTabs>
+
 ```
 
-- **SwipeableTabs**: Root owning the selected value (controlled or uncontrolled), the continuous pager position, and lazy-mount state. Renders heroui-native `Tabs` with the chosen `variant`. Its ref is the root `View` with a merged `goTo(value, animated?)` method.
-- **SwipeableTabs.List**, **ListBackground**, **ScrollView**, **Trigger**, **Label**, **Separator**: the heroui-native `Tabs` parts, unchanged. They look, behave, and theme exactly like `Tabs`. Pressing a trigger slides the pager to its page.
-- **SwipeableTabs.Indicator**: Highlight behind (`primary`) or under (`secondary`) the triggers. It interpolates between the measured triggers as the pager moves, so it slides and resizes with the swipe.
-- **SwipeableTabs.Pager**: Native swipeable pager. Every direct `SwipeableTabs.Content` child is one page, in order.
-- **SwipeableTabs.Content**: One page, identified by `value` and matched against `SwipeableTabs.Trigger` values. Host a plain `ScrollView` / `FlatList` inside for vertically scrollable content.
+* **SwipeableTabs**: Root owning the selected value (controlled or uncontrolled), the continuous pager position, and lazy-mount state. Renders heroui-native `Tabs` with the chosen `variant`. Its ref is the root `View` with a merged `goTo(value, animated?)` method.
+* **SwipeableTabs.List**, **ListBackground**, **ScrollView**, **Trigger**, **Label**, **Separator**: the heroui-native `Tabs` parts, unchanged. They look, behave, and theme exactly like `Tabs`. Pressing a trigger slides the pager to its page.
+* **SwipeableTabs.Indicator**: Highlight behind (`primary`) or under (`secondary`) the triggers. It interpolates between the measured triggers as the pager moves, so it slides and resizes with the swipe.
+* **SwipeableTabs.Pager**: Native swipeable pager. Every direct `SwipeableTabs.Content` child is one page, in order.
+* **SwipeableTabs.Content**: One page, identified by `value` and matched against `SwipeableTabs.Trigger` values. Host a plain `ScrollView` / `FlatList` inside for vertically scrollable content.
 
 ## Usage
 
@@ -84,6 +74,7 @@ Triggers and pages are matched by `value`. The pages' order defines the swipe or
     <SwipeableTabs.Content value="activity">...</SwipeableTabs.Content>
   </SwipeableTabs.Pager>
 </SwipeableTabs>
+
 ```
 
 ### Variants
@@ -92,6 +83,7 @@ Triggers and pages are matched by `value`. The pages' order defines the swipe or
 
 ```tsx
 <SwipeableTabs variant="secondary">...</SwipeableTabs>
+
 ```
 
 ### Scrollable list
@@ -105,6 +97,7 @@ Wrap the triggers in `SwipeableTabs.ScrollView` when they don't fit. The selecte
     {/* many triggers */}
   </SwipeableTabs.ScrollView>
 </SwipeableTabs.List>
+
 ```
 
 ### Separators
@@ -127,7 +120,8 @@ const [tab, setTab] = useState('overview');
 
 <SwipeableTabs value={tab} onValueChange={setTab}>
   ...
-</SwipeableTabs>
+</SwipeableTabs>;
+
 ```
 
 ### Imperative navigation
@@ -135,9 +129,10 @@ const [tab, setTab] = useState('overview');
 The root ref exposes `goTo(value, animated?)`.
 
 ```tsx
-const tabsRef = useRef<SwipeableTabsRootRef>(null)
+const tabsRef = useRef<SwipeableTabsRootRef>(null);
 
-tabsRef.current?.goTo('settings', false)
+tabsRef.current?.goTo('settings', false);
+
 ```
 
 ### Lazy pages
@@ -148,6 +143,7 @@ With `lazy`, a page mounts the first time it is shown (the selected page, both n
 <SwipeableTabs lazy renderLazyPlaceholder={() => <Spinner />}>
   ...
 </SwipeableTabs>
+
 ```
 
 ### Pager behavior
@@ -158,6 +154,7 @@ Disable swiping with `swipeEnabled={false}`, or jump between pages without the n
 <SwipeableTabs.Pager swipeEnabled={false} isPageAnimationEnabled={false}>
   ...
 </SwipeableTabs.Pager>
+
 ```
 
 ### Indicator without swipe tracking
@@ -166,17 +163,18 @@ Pass `animation="disabled"` to make the indicator snap to the selected trigger i
 
 ```tsx
 <SwipeableTabs.Indicator animation="disabled" />
+
 ```
 
 ## Example
 
 ```tsx
-import { SwipeableTabs } from 'heroui-native-pro'
-import { useState } from 'react'
-import { ScrollView, Text } from 'react-native'
+import { SwipeableTabs } from 'heroui-native-pro';
+import { useState } from 'react';
+import { ScrollView, Text } from 'react-native';
 
 export default function AccountTabs() {
-  const [tab, setTab] = useState('overview')
+  const [tab, setTab] = useState('overview');
 
   return (
     <SwipeableTabs value={tab} onValueChange={setTab} lazy>
@@ -200,12 +198,13 @@ export default function AccountTabs() {
           <ScrollView contentContainerClassName="p-4">...</ScrollView>
         </SwipeableTabs.Content>
         <SwipeableTabs.Content value="settings">
-          <Text className="text-foreground p-4">Settings</Text>
+          <Text className="p-4 text-foreground">Settings</Text>
         </SwipeableTabs.Content>
       </SwipeableTabs.Pager>
     </SwipeableTabs>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -277,9 +276,10 @@ The ref is the `PagerView` instance (`setPage`, `setPageWithoutAnimation`). Pref
 Hook to access the SwipeableTabs context. Must be used within a `SwipeableTabs` component.
 
 ```tsx
-import { useSwipeableTabs } from 'heroui-native-pro'
+import { useSwipeableTabs } from 'heroui-native-pro';
 
-const { value, values, selectedIndex, progress, goTo } = useSwipeableTabs()
+const { value, values, selectedIndex, progress, goTo } = useSwipeableTabs();
+
 ```
 
 #### Returns

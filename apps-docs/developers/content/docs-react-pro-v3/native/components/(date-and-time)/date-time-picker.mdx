@@ -1,29 +1,19 @@
 ---
-title: 'DateTimePicker'
-description: 'A field shell that pairs a `Select` trigger with a `WheelDateTimePicker` presentation surface, exchanging an `@internationalized/date` `CalendarDateTime`.'
+title: "DateTimePicker"
+description: "A field shell that pairs a `Select` trigger with a `WheelDateTimePicker` presentation surface, exchanging an `@internationalized/date` `CalendarDateTime`."
 sourceUrl: https://heroui.pro/docs/native/components/date-time-picker
+status: updated
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-time-picker-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-time-picker-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/date-time-picker"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="DateTimePicker preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-time-picker-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-time-picker-docs-dark.mp4" href="https://heroui.pro/docs/native/components/date-time-picker" linkLabel="Preview on HeroUI Pro" aria-label="DateTimePicker preview" />
 
 ## Import
 
 ```tsx
-import { DateTimePicker } from 'heroui-native-pro'
+import { DateTimePicker } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -43,17 +33,18 @@ import { DateTimePicker } from 'heroui-native-pro'
     </DateTimePicker.Portal>
   </DateTimePicker.Select>
 </DateTimePicker>
+
 ```
 
-- **DateTimePicker**: Field shell owning selection, open state, and commit behavior. Forwards `minValue` / `maxValue` / `hourFormat` / `minuteInterval` / `locale` / `formatDate` to `DateTimePicker.Wheel`.
-- **DateTimePicker.Select**: Wires `Select` (single mode) to the root state.
-- **DateTimePicker.Portal**: Portals content and re-provides `DateTimePicker` context.
-- **DateTimePicker.Overlay**: Backdrop behind portaled content.
-- **DateTimePicker.Content**: Presentation surface (`popover` / `dialog` / `bottom-sheet`).
-- **DateTimePicker.Trigger**: Trigger surface with invalid border styling.
-- **DateTimePicker.Value**: Selected label / placeholder.
-- **DateTimePicker.TriggerIndicator**: Trailing calendar icon (default).
-- **DateTimePicker.Wheel**: Wheel date-time selector wired to commit on scroll; renders the default wheel parts (`WheelDate`, `WheelHour`, `WheelMinute`, `WheelPeriod` in 12-hour mode, `WheelIndicator`, `WheelMask`) when no children are passed.
+* **DateTimePicker**: Field shell owning selection, open state, and commit behavior. Forwards `minValue` / `maxValue` / `hourFormat` / `minuteInterval` / `locale` / `formatDate` to `DateTimePicker.Wheel`.
+* **DateTimePicker.Select**: Wires `Select` (single mode) to the root state.
+* **DateTimePicker.Portal**: Portals content and re-provides `DateTimePicker` context.
+* **DateTimePicker.Overlay**: Backdrop behind portaled content.
+* **DateTimePicker.Content**: Presentation surface (`popover` / `dialog` / `bottom-sheet`). The bottom sheet defaults to `draggable={false}` with no grabber, so the wheel scroll never drags the sheet (it closes through the dimmed area or the trigger).
+* **DateTimePicker.Trigger**: Trigger surface with invalid border styling.
+* **DateTimePicker.Value**: Selected label / placeholder.
+* **DateTimePicker.TriggerIndicator**: Trailing calendar icon (default).
+* **DateTimePicker.Wheel**: Wheel date-time selector wired to commit on scroll; renders the default wheel parts (`WheelDate`, `WheelHour`, `WheelMinute`, `WheelPeriod` in 12-hour mode, `WheelIndicator`, `WheelMask`) when no children are passed.
 
 ## Usage
 
@@ -74,6 +65,7 @@ import { DateTimePicker } from 'heroui-native-pro'
     </DateTimePicker.Portal>
   </DateTimePicker.Select>
 </DateTimePicker>
+
 ```
 
 ### Controlled
@@ -81,20 +73,21 @@ import { DateTimePicker } from 'heroui-native-pro'
 Control the selected date-time externally with `value` and `onValueChange`. The option stores an ISO date-time string in `value` and a display label shown in the trigger. You can also control the wheel overlay with `isOpen` and `onOpenChange`.
 
 ```tsx
-import type { DateTimePickerOption } from 'heroui-native-pro'
-import { useState } from 'react'
+import type { DateTimePickerOption } from 'heroui-native-pro';
+import { useState } from 'react';
 
 const [selected, setSelected] = useState<DateTimePickerOption | undefined>({
   value: '2026-06-01T14:30:00',
-  label: 'Jun 1, 2026, 2:30 PM'
-})
+  label: 'Jun 1, 2026, 2:30 PM',
+});
 const [isOpen, setIsOpen] = useState(false);
 
 <DateTimePicker
   value={selected}
   onValueChange={setSelected}
   isOpen={isOpen}
-  onOpenChange={setIsOpen}>
+  onOpenChange={setIsOpen}
+>
   <DateTimePicker.Select>
     <DateTimePicker.Trigger>
       <DateTimePicker.Value />
@@ -107,7 +100,8 @@ const [isOpen, setIsOpen] = useState(false);
       </DateTimePicker.Content>
     </DateTimePicker.Portal>
   </DateTimePicker.Select>
-</DateTimePicker>
+</DateTimePicker>;
+
 ```
 
 ### Bounded date range
@@ -115,7 +109,7 @@ const [isOpen, setIsOpen] = useState(false);
 Limit the selectable days with `minValue` / `maxValue`, forwarded to the wheel.
 
 ```tsx
-import { getLocalTimeZone, today } from '@internationalized/date'
+import { today, getLocalTimeZone } from '@internationalized/date';
 
 const start = today(getLocalTimeZone());
 
@@ -132,7 +126,8 @@ const start = today(getLocalTimeZone());
       </DateTimePicker.Content>
     </DateTimePicker.Portal>
   </DateTimePicker.Select>
-</DateTimePicker>
+</DateTimePicker>;
+
 ```
 
 ### 24-hour mode with interval
@@ -152,6 +147,7 @@ const start = today(getLocalTimeZone());
     </DateTimePicker.Portal>
   </DateTimePicker.Select>
 </DateTimePicker>
+
 ```
 
 ### Custom label
@@ -160,9 +156,10 @@ Override the committed trigger label with `formatDateTime`.
 
 ```tsx
 <DateTimePicker
-  formatDateTime={value =>
+  formatDateTime={(value) =>
     `${value.month}/${value.day} ${value.hour}:${String(value.minute).padStart(2, '0')}`
-  }>
+  }
+>
   <DateTimePicker.Select>
     <DateTimePicker.Trigger>
       <DateTimePicker.Value />
@@ -176,6 +173,7 @@ Override the committed trigger label with `formatDateTime`.
     </DateTimePicker.Portal>
   </DateTimePicker.Select>
 </DateTimePicker>
+
 ```
 
 ### Field states
@@ -199,26 +197,27 @@ Override the committed trigger label with `formatDateTime`.
   </DateTimePicker.Select>
   <FieldError>Please select a valid date and time.</FieldError>
 </DateTimePicker>
+
 ```
 
 ## Example
 
 ```tsx
-import type { CalendarDateTime } from '@internationalized/date'
-import { Description, FieldError, Label } from 'heroui-native'
-import { DateTimePicker } from 'heroui-native-pro'
-import { View } from 'react-native'
+import type { CalendarDateTime } from '@internationalized/date';
+import { Description, FieldError, Label } from 'heroui-native';
+import { DateTimePicker } from 'heroui-native-pro';
+import { View } from 'react-native';
 
 function formatCompactDateTime(value: CalendarDateTime): string {
-  const hour12 = value.hour % 12 === 0 ? 12 : value.hour % 12
-  const minute = String(value.minute).padStart(2, '0')
-  const marker = value.hour < 12 ? 'a.m.' : 'p.m.'
-  return `${value.month}/${value.day} · ${hour12}:${minute} ${marker}`
+  const hour12 = value.hour % 12 === 0 ? 12 : value.hour % 12;
+  const minute = String(value.minute).padStart(2, '0');
+  const marker = value.hour < 12 ? 'a.m.' : 'p.m.';
+  return `${value.month}/${value.day} · ${hour12}:${minute} ${marker}`;
 }
 
 export default function DateTimePickerExample() {
   return (
-    <View className="flex-1 justify-center gap-12 px-5">
+    <View className="flex-1 justify-center px-5 gap-12">
       <DateTimePicker formatDateTime={formatCompactDateTime}>
         <Label>Reminder</Label>
         <DateTimePicker.Select>
@@ -231,7 +230,8 @@ export default function DateTimePickerExample() {
             <DateTimePicker.Content
               presentation="popover"
               width="trigger"
-              className="items-center justify-center">
+              className="items-center justify-center"
+            >
               <DateTimePicker.Wheel />
             </DateTimePicker.Content>
           </DateTimePicker.Portal>
@@ -251,7 +251,8 @@ export default function DateTimePickerExample() {
             <DateTimePicker.Content
               presentation="popover"
               width="trigger"
-              className="items-center justify-center">
+              className="items-center justify-center"
+            >
               <DateTimePicker.Wheel />
             </DateTimePicker.Content>
           </DateTimePicker.Portal>
@@ -260,8 +261,9 @@ export default function DateTimePickerExample() {
         <FieldError>Please select a valid cutoff date and time.</FieldError>
       </DateTimePicker>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -296,8 +298,8 @@ export default function DateTimePickerExample() {
 
 Built-in date-time label styles.
 
-- `"short"`: month / day / year + hour and minute (e.g. `"Jun 1, 2026, 2:30 PM"`).
-- `"medium"`: includes the weekday and seconds (e.g. `"Mon, Jun 1, 2026, 2:30:00 PM"`).
+* `"short"`: month / day / year + hour and minute (e.g. `"Jun 1, 2026, 2:30 PM"`).
+* `"medium"`: includes the weekday and seconds (e.g. `"Mon, Jun 1, 2026, 2:30:00 PM"`).
 
 #### DateTimePickerOption
 

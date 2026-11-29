@@ -1,32 +1,23 @@
 ---
-title: 'Skills'
-description: 'Teach your AI assistant how to build with HeroUI Native Pro'
+title: "Skills"
+description: "Teach your AI assistant how to build with HeroUI Native Pro"
 sourceUrl: https://heroui.pro/docs/native/getting-started/agent-skills
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../src/components/docs/heroui-mdx.tsx'
 
-HeroUI Native Pro skills are static instruction files that teach your AI agent `heroui-native-pro` component patterns, React Native conventions, and the HeroUI design system — so it writes correct code without needing to look everything up.
+HeroUI Native Pro skills are static instruction files that teach your AI agent `heroui-native-pro` component patterns, React Native conventions, and the HeroUI design system - so it writes correct code without needing to look everything up.
 
 <Callout>
-  Skills teach your agent **how to write code**. The [MCP
-  server](/docs/ui/react-pro-v3/native/getting-started/mcp-server) gives it
-  **live access** to component docs and theme variables. Use both together for
-  best results.
+  Skills teach your agent **how to write code**. The [MCP server](/docs/ui/react-pro-v3/native/getting-started/mcp-server) gives it **live access** to component docs and theme variables. Use both together for best results.
 </Callout>
 
 ## Available Skills
 
-| Skill                     | What it teaches                                                                                                                                        | Install   |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- |
-| `heroui-native-pro`       | `heroui-native-pro` component patterns, MCP tool usage, compound components, Uniwind styling                                                           | See below |
-| `heroui-pro-design-taste` | HeroUI design system principles — spacing, typography, color, cards, forms, buttons, icons, navigation, accessibility (shared across React and Native) | See below |
+| Skill                     | What it teaches                                                                                                                                       | Install   |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| `heroui-native-pro`       | `heroui-native-pro` component patterns, MCP tool usage, compound components, Uniwind styling                                                          | See below |
+| `heroui-pro-design-taste` | HeroUI design system principles: spacing, typography, color, cards, forms, buttons, icons, navigation, accessibility (shared across React and Native) | See below |
 
 ## Installation
 
@@ -37,10 +28,11 @@ HeroUI Native Pro skills are static instruction files that teach your AI agent `
     ```
   </Tab>
 
-<Tab value="Design Taste Skill">
-  ```bash curl -fsSL https://heroui.pro/docs/install |
-  HEROUI_PERSONAL_TOKEN=your_token bash -s -- heroui-pro-design-taste ```
-</Tab>
+  <Tab value="Design Taste Skill">
+    ```bash
+    curl -fsSL https://heroui.pro/docs/install | HEROUI_PERSONAL_TOKEN=your_token bash -s -- heroui-pro-design-taste
+    ```
+  </Tab>
 
   <Tab value="Both">
     ```bash
@@ -54,7 +46,7 @@ Replace `your_token` with your token from the [Pro dashboard](https://heroui.pro
 
 ## Install Scope
 
-By default the skill is installed in your home directory, so every project your agent opens sees it. Add `HEROUI_PRO_SKILL_SCOPE=project` and run the command from a project root to install it there instead — handy when only some of your projects use HeroUI Pro and you don't want the skill in every agent's context.
+By default the skill is installed in your home directory, so every project your agent opens sees it. Add `HEROUI_PRO_SKILL_SCOPE=project` and run the command from a project root to install it there instead: handy when only some of your projects use HeroUI Pro and you don't want the skill in every agent's context.
 
 ```bash
 curl -fsSL https://heroui.pro/docs/install | HEROUI_PERSONAL_TOKEN=your_token HEROUI_PRO_SKILL_SCOPE=project bash -s -- heroui-native-pro
@@ -77,19 +69,19 @@ Skills are licensed content, so a project install inside a git repository also a
 
 ### `heroui-native-pro`
 
-- Two packages: `heroui-native` (base) vs `heroui-native-pro` (pro) — what comes from where
-- Unified MCP: one MCP covers both packages — `list_components`, `get_component_docs`, `get_docs`, `get_theme_variables`
-- Critical Native rules: compound components, Uniwind (Tailwind CSS for React Native), React Native Reanimated, Keyboard avoidance
-- All Native Pro component categories with names (buttons, date and time, forms, navigation, feedback)
-- Theming system overview: semantic colors, typography, spacing with light/dark mode
-- Common mistakes and corrections
+* Two packages: `heroui-native` (base) vs `heroui-native-pro` (pro) - what comes from where
+* Unified MCP: one MCP covers both packages - `list_components`, `get_component_docs`, `get_docs`, `get_theme_variables`
+* Critical Native rules: compound components, Uniwind (Tailwind CSS for React Native), React Native Reanimated, Keyboard avoidance
+* All Native Pro component categories with names (buttons, date and time, forms, navigation, feedback)
+* Theming system overview: semantic colors, typography, spacing with light/dark mode
+* Common mistakes and corrections
 
 ### `heroui-pro-design-taste`
 
-- Shared across the full HeroUI ecosystem: `heroui-native`, `heroui-native-pro`, `@heroui/react`, `@heroui-pro/react`
-- Design principles learned from iterative human feedback
-- Categories: spacing, typography, color, cards, forms, buttons, icons, navigation, accessibility
-- Design philosophy: semantic over visual, generous whitespace, subtle depth, minimalism
+* Shared across the full HeroUI ecosystem: `heroui-native`, `heroui-native-pro`, `@heroui/react`, `@heroui-pro/react`
+* Design principles learned from iterative human feedback
+* Categories: spacing, typography, color, cards, forms, buttons, icons, navigation, accessibility
+* Design philosophy: semantic over visual, generous whitespace, subtle depth, minimalism
 
 ## Start Prompting
 
@@ -107,7 +99,7 @@ Review this screen and improve the spacing, typography, and color usage followin
 
 ```
 
-Create an onboarding flow with illustrations, progress dots, and a "Get Started" button — make it look polished and production-ready
+Create an onboarding flow with illustrations, progress dots, and a "Get Started" button: make it look polished and production-ready
 
 ```
 
@@ -117,6 +109,6 @@ Claude Code, Cursor, OpenCode, Codex, Antigravity (Gemini CLI). Skills follow th
 
 ## Related
 
-- [MCP Server](/docs/ui/react-pro-v3/native/getting-started/mcp-server) — Live access to both `heroui-native-pro` and `heroui-native` docs and themes from a single MCP
-- [Design Taste](/docs/ui/react-pro-v3/native/getting-started/design-taste) — Deep dive into the design principles
-- [UI for Agents](/docs/ui/react-pro-v3/native/getting-started/overview) — Overview of all AI tools
+* [MCP Server](/docs/ui/react-pro-v3/native/getting-started/mcp-server): Live access to both `heroui-native-pro` and `heroui-native` docs and themes from a single MCP
+* [Design Taste](/docs/ui/react-pro-v3/native/getting-started/design-taste): Deep dive into the design principles
+* [UI for Agents](/docs/ui/react-pro-v3/native/getting-started/overview): Overview of all AI tools

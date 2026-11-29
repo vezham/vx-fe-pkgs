@@ -1,13 +1,10 @@
 ---
-title: 'Chat List View'
-description: 'Thread list rows for chat sidebars and conversation pickers.'
+title: "Chat List View"
+description: "Thread list rows for chat sidebars and conversation pickers."
 sourceUrl: https://heroui.pro/docs/react/components/chat-list-view
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
@@ -15,42 +12,40 @@ Use `ChatListView` to render recent conversations or saved threads.
 
 <ComponentPreview name="pro-chat-list-view-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Comment } from '@gravity-ui/icons'
+import {Comment} from "@gravity-ui/icons";
 
-import { ChatListView } from '@vezham/react-pro-v3'
+import {ChatListView} from "@vezham/react-pro-v3";
 
 const THREADS = [
   {
-    id: '1',
-    preview: 'Can you help me draft a launch checklist?',
-    title: 'Product launch planning',
-    updatedAt: '2h ago'
+    id: "1",
+    preview: "Can you help me draft a launch checklist?",
+    title: "Product launch planning",
+    updatedAt: "2h ago",
   },
   {
-    id: '2',
-    preview: 'Summarize the customer feedback from last week.',
-    title: 'Customer feedback review',
-    updatedAt: 'Yesterday'
+    id: "2",
+    preview: "Summarize the customer feedback from last week.",
+    title: "Customer feedback review",
+    updatedAt: "Yesterday",
   },
   {
-    id: '3',
-    preview: 'Rewrite this paragraph to sound more concise.',
-    title: 'Copy editing help',
-    updatedAt: 'Mon'
-  }
-] as const
+    id: "3",
+    preview: "Rewrite this paragraph to sound more concise.",
+    title: "Copy editing help",
+    updatedAt: "Mon",
+  },
+] as const;
 
 export function Default() {
   return (
     <div className="w-[480px]">
       <ChatListView aria-label="Recent chats" items={THREADS}>
-        {thread => (
-          <ChatListView.Item
-            id={thread.id}
-            textValue={`${thread.title} ${thread.preview}`}>
+        {(thread) => (
+          <ChatListView.Item id={thread.id} textValue={`${thread.title} ${thread.preview}`}>
             <ChatListView.ItemContent>
               <ChatListView.Icon>
                 <Comment />
@@ -65,14 +60,14 @@ export function Default() {
         )}
       </ChatListView>
     </div>
-  )
+  );
 }
 
 export function Compact() {
   return (
     <div className="w-[280px]">
       <ChatListView aria-label="Recent chats" density="compact" items={THREADS}>
-        {thread => (
+        {(thread) => (
           <ChatListView.Item id={thread.id} textValue={thread.title}>
             <ChatListView.ItemContent>
               <ChatListView.Icon>
@@ -88,11 +83,30 @@ export function Compact() {
         )}
       </ChatListView>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
+## Anatomy
+
+```tsx
+import {ChatListView} from "@vezham/react-pro-v3";
+
+<ChatListView aria-label="Recent chats">
+  <ChatListView.Item textValue="Project planning">
+    <ChatListView.ItemContent>
+      <ChatListView.Icon>{/* ... */}</ChatListView.Icon> {/* Optional */}
+      <ChatListView.Text>
+        <ChatListView.Title>Project planning</ChatListView.Title>
+        <ChatListView.Preview>Last assistant reply preview</ChatListView.Preview> {/* Optional */}
+      </ChatListView.Text>
+      <ChatListView.Meta>2h</ChatListView.Meta> {/* Optional */}
+    </ChatListView.ItemContent>
+  </ChatListView.Item>
+</ChatListView>;
+```
 
 ## Compact
 
@@ -100,42 +114,40 @@ Use the compact variant for dense sidebars.
 
 <ComponentPreview name="pro-chat-list-view-compact">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Comment } from '@gravity-ui/icons'
+import {Comment} from "@gravity-ui/icons";
 
-import { ChatListView } from '@vezham/react-pro-v3'
+import {ChatListView} from "@vezham/react-pro-v3";
 
 const THREADS = [
   {
-    id: '1',
-    preview: 'Can you help me draft a launch checklist?',
-    title: 'Product launch planning',
-    updatedAt: '2h ago'
+    id: "1",
+    preview: "Can you help me draft a launch checklist?",
+    title: "Product launch planning",
+    updatedAt: "2h ago",
   },
   {
-    id: '2',
-    preview: 'Summarize the customer feedback from last week.',
-    title: 'Customer feedback review',
-    updatedAt: 'Yesterday'
+    id: "2",
+    preview: "Summarize the customer feedback from last week.",
+    title: "Customer feedback review",
+    updatedAt: "Yesterday",
   },
   {
-    id: '3',
-    preview: 'Rewrite this paragraph to sound more concise.',
-    title: 'Copy editing help',
-    updatedAt: 'Mon'
-  }
-] as const
+    id: "3",
+    preview: "Rewrite this paragraph to sound more concise.",
+    title: "Copy editing help",
+    updatedAt: "Mon",
+  },
+] as const;
 
 export function Default() {
   return (
     <div className="w-[480px]">
       <ChatListView aria-label="Recent chats" items={THREADS}>
-        {thread => (
-          <ChatListView.Item
-            id={thread.id}
-            textValue={`${thread.title} ${thread.preview}`}>
+        {(thread) => (
+          <ChatListView.Item id={thread.id} textValue={`${thread.title} ${thread.preview}`}>
             <ChatListView.ItemContent>
               <ChatListView.Icon>
                 <Comment />
@@ -150,14 +162,14 @@ export function Default() {
         )}
       </ChatListView>
     </div>
-  )
+  );
 }
 
 export function Compact() {
   return (
     <div className="w-[280px]">
       <ChatListView aria-label="Recent chats" density="compact" items={THREADS}>
-        {thread => (
+        {(thread) => (
           <ChatListView.Item id={thread.id} textValue={thread.title}>
             <ChatListView.ItemContent>
               <ChatListView.Icon>
@@ -173,37 +185,32 @@ export function Compact() {
         )}
       </ChatListView>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## Anatomy
+## Styling Reference
 
-```tsx
-import { ChatListView } from '@vezham/react-pro-v3'
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-<ChatListView>
-  <ChatListView.Item>
-    <ChatListView.Icon />
-    <ChatListView.ItemContent>
-      <ChatListView.Title>Project planning</ChatListView.Title>
-      <ChatListView.Preview>Last assistant reply preview</ChatListView.Preview>
-    </ChatListView.ItemContent>
-  </ChatListView.Item>
-</ChatListView>
-```
+### CSS Classes
 
-## CSS Classes
+The Chat List View component uses these CSS classes:
 
-- `.chat-list-view` - Root list
-- `.chat-list-view__item` - Thread row
-- `.chat-list-view__icon` - Leading icon/avatar
-- `.chat-list-view__item-content` - Row text content
-- `.chat-list-view__title` - Thread title
-- `.chat-list-view__preview` - Thread preview
-- `.chat-list-view__meta` - Optional metadata
+#### Base Classes
+
+* `.chat-list-view`: Root list
+* `.chat-list-view__icon`: Leading icon/avatar
+* `.chat-list-view__text`: Title and preview column
+* `.chat-list-view__title`: Thread title
+* `.chat-list-view__preview`: Thread preview
+* `.chat-list-view__meta`: Optional metadata
+
+#### Density Classes
+
+* `.chat-list-view--comfortable` / `.chat-list-view--compact`: Row density, from `density`
 
 ## API Reference
 
@@ -211,26 +218,30 @@ import { ChatListView } from '@vezham/react-pro-v3'
 
 Root list container. Supports native `div` props.
 
-### ChatListView\.Item
+### ChatListView.Item
 
 Thread row. Supports native button/link composition depending on usage.
 
-### ChatListView\.Icon
+### ChatListView.ItemContent
+
+Row content wrapper for the icon, text, and metadata.
+
+### ChatListView.Icon
 
 Leading icon slot.
 
-### ChatListView\.ItemContent
+### ChatListView.Text
 
-Text content wrapper.
+Title and preview column.
 
-### ChatListView\.Title
+### ChatListView.Title
 
 Thread title slot.
 
-### ChatListView\.Preview
+### ChatListView.Preview
 
 Thread description or last-message preview slot.
 
-### ChatListView\.Meta
+### ChatListView.Meta
 
 Optional metadata slot, such as date or unread counts.

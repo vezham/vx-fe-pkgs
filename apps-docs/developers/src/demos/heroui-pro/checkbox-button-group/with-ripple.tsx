@@ -1,37 +1,27 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { CheckboxButtonGroup, PressableFeedback } from '@vezham/react-pro-v3'
-import { Description, Label } from '@vezham/react-v3'
+import {Description, Label} from "@vezham/react-v3";
+
+import {CheckboxButtonGroup, PressableFeedback} from "@vezham/react-pro-v3";
 
 const integrations = [
-  {
-    description: 'Connect your GitHub repositories',
-    title: 'GitHub',
-    value: 'github'
-  },
-  {
-    description: 'Push notifications to Slack channels',
-    title: 'Slack',
-    value: 'slack'
-  },
-  {
-    description: 'Sync tasks with Linear projects',
-    title: 'Linear',
-    value: 'linear'
-  }
-]
+  {description: "Connect your GitHub repositories", title: "GitHub", value: "github"},
+  {description: "Push notifications to Slack channels", title: "Slack", value: "slack"},
+  {description: "Sync tasks with Linear projects", title: "Linear", value: "linear"},
+];
 
 export function WithRipple() {
   return (
     <CheckboxButtonGroup
       className="w-full max-w-2xl grid-cols-3"
-      defaultValue={['github']}
+      defaultValue={["github"]}
       layout="grid"
       name="integrations"
-      variant="secondary">
+      variant="secondary"
+    >
       <Label className="col-span-full">Integrations</Label>
-      {integrations.map(i => (
+      {integrations.map((i) => (
         <CheckboxButtonGroup.Item key={i.value} value={i.value}>
           <PressableFeedback.Ripple />
           <CheckboxButtonGroup.Indicator />
@@ -42,5 +32,5 @@ export function WithRipple() {
         </CheckboxButtonGroup.Item>
       ))}
     </CheckboxButtonGroup>
-  )
+  );
 }

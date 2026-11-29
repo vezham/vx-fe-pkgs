@@ -1,601 +1,470 @@
 ---
-title: 'Chain Of Thought'
-description: 'A collapsible reasoning timeline for assistant thinking, progress, and agent traces.'
+title: "Chain Of Thought"
+description: "An ordered list of agent steps with status marks, shown inside Reasoning."
 sourceUrl: https://heroui.pro/docs/react/components/chain-of-thought
+status: updated
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
-Use `ChainOfThought` to show assistant reasoning, progress, tool discovery, or agent traces without coupling to an AI SDK.
+Use `ChainOfThought` to list an agent's steps, such as file reads, tool calls, and edits, inside [Reasoning](https://heroui.pro/docs/react/components/reasoning).
 
 <ComponentPreview name="pro-chain-of-thought-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { ChainOfThought } from '@vezham/react-pro-v3'
+import {FilePlus, FileText, PencilToSquare, Terminal} from "@gravity-ui/icons";
+import {useEffect, useRef, useState} from "react";
 
+import {ChainOfThought, Reasoning, TextShimmer, useReducedMotion} from "@vezham/react-pro-v3";
+
+const THOUGHT =
+  "The user wants a login page. I will check the layout and the existing form components first, then build the page with them.".split(
+    /(?<= )/,
+  );
+
+const GROUPS = [
+  {
+    activeTitle: "Exploring files",
+    steps: [
+      {activeTitle: "Reading app/layout.tsx", icon: <FileText />, title: "Read app/layout.tsx"},
+      {activeTitle: "Reading app/globals.css", icon: <FileText />, title: "Read app/globals.css"},
+      {
+        activeTitle: "Reading components/ui/input.tsx",
+        description: "Exports Input and Label",
+        icon: <FileText />,
+        title: "Read components/ui/input.tsx",
+      },
+    ],
+    title: "Explored 3 files",
+  },
+  {
+    activeTitle: "Editing files",
+    steps: [
+      {
+        activeTitle: "Creating app/login/page.tsx",
+        description: "Email and password fields",
+        icon: <FilePlus />,
+        title: "Created app/login/page.tsx",
+      },
+      {
+        activeTitle: "Updating app/layout.tsx",
+        description: "Linked the login page from the header",
+        icon: <PencilToSquare />,
+        title: "Updated app/layout.tsx",
+      },
+    ],
+    title: "Edited 2 files",
+  },
+  {
+    activeTitle: "Running checks",
+    steps: [
+      {
+        activeTitle: "Running the type check",
+        description: "No errors",
+        icon: <Terminal />,
+        title: "Ran the type check",
+      },
+      {
+        activeTitle: "Running the linter",
+        description: "No warnings",
+        icon: <Terminal />,
+        title: "Ran the linter",
+      },
+    ],
+    title: "Ran 2 checks",
+  },
+];
+
+// One tick per word, then one per step. A block completes on the tick the next one starts.
+const startOf = (groupIndex: number) =>
+  THOUGHT.length +
+  1 +
+  GROUPS.slice(0, groupIndex).reduce((ticks, group) => ticks + group.steps.length, 0);
+
+const LAST_TICK = startOf(GROUPS.length);
+
+const FIRST_WORD_MS = 1200;
+const WORD_MS = 80;
+const STEP_MS = 900;
+
+// Plays once it is on screen, pausing while off screen.
 export function Default() {
+  const ref = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const [isVisible, setIsVisible] = useState(false);
+  const [tick, setTick] = useState(0);
+  const thoughtStatus = tick > THOUGHT.length ? "complete" : "streaming";
+
+  useEffect(() => {
+    const element = ref.current;
+
+    if (!element) return;
+
+    const observer = new IntersectionObserver(([entry]) => setIsVisible(!!entry?.isIntersecting));
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible || tick === LAST_TICK) return;
+
+    const delay = tick === 0 ? FIRST_WORD_MS : tick < THOUGHT.length ? WORD_MS : STEP_MS;
+    const timer = setTimeout(
+      () => setTick(shouldReduceMotion ? LAST_TICK : tick + 1),
+      shouldReduceMotion ? 0 : delay,
+    );
+
+    return () => clearTimeout(timer);
+  }, [isVisible, shouldReduceMotion, tick]);
+
   return (
-    <div className="w-full max-w-[640px]">
-      <ChainOfThought defaultExpanded={false}>
-        <ChainOfThought.Trigger>Thought for 4 seconds</ChainOfThought.Trigger>
-        <ChainOfThought.Content>
-          <ChainOfThought.Steps>
-            <ChainOfThought.Step label="Search">
-              Looked up HeroUI Pro chat template patterns for message layout and
-              composer spacing.
-            </ChainOfThought.Step>
-            <ChainOfThought.Step label="Plan">
-              Mapped the template structure to SDK-agnostic compound components.
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </ChainOfThought.Content>
-      </ChainOfThought>
+    <div ref={ref} className="flex w-full flex-col gap-3">
+      <Reasoning defaultExpanded collapseDelay={Infinity} duration="2s" status={thoughtStatus}>
+        <Reasoning.Trigger />
+        <Reasoning.Content>
+          <Reasoning.Text>{THOUGHT.slice(0, tick).join("")}</Reasoning.Text>
+        </Reasoning.Content>
+      </Reasoning>
+      {GROUPS.map((group, groupIndex) => {
+        const current = tick - startOf(groupIndex);
+
+        if (current < 0) return null;
+
+        const status = current < group.steps.length ? "streaming" : "complete";
+
+        return (
+          <Reasoning key={group.title} defaultExpanded collapseDelay={Infinity} status={status}>
+            <Reasoning.Trigger>
+              <Reasoning.Loader />
+              <Reasoning.Label>
+                {status === "streaming" ? (
+                  <TextShimmer>{group.activeTitle}</TextShimmer>
+                ) : (
+                  group.title
+                )}
+              </Reasoning.Label>
+              <Reasoning.Indicator />
+            </Reasoning.Trigger>
+            <Reasoning.Content>
+              <ChainOfThought>
+                {group.steps.slice(0, current + 1).map((step, stepIndex) => {
+                  const isActive = stepIndex === current;
+
+                  return (
+                    <ChainOfThought.Step
+                      key={step.title}
+                      indicator={step.icon}
+                      status={isActive ? "active" : "complete"}
+                    >
+                      <ChainOfThought.StepTitle>
+                        {isActive ? step.activeTitle : step.title}
+                      </ChainOfThought.StepTitle>
+                      {!isActive && step.description ? (
+                        <ChainOfThought.StepDescription>
+                          {step.description}
+                        </ChainOfThought.StepDescription>
+                      ) : null}
+                    </ChainOfThought.Step>
+                  );
+                })}
+              </ChainOfThought>
+            </Reasoning.Content>
+          </Reasoning>
+        );
+      })}
     </div>
-  )
+  );
 }
-
-export function Streaming() {
-  return (
-    <div className="w-full max-w-[640px]">
-      <ChainOfThought isExpanded isStreaming>
-        <ChainOfThought.Trigger>Thinking...</ChainOfThought.Trigger>
-        <ChainOfThought.Content>
-          <ChainOfThought.Steps>
-            <ChainOfThought.Step label="Analyze">
-              Breaking the request into presentation-only Pro components.
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </ChainOfThought.Content>
-      </ChainOfThought>
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Streaming
-
-Set `isStreaming` to shimmer the trigger while reasoning is still in progress.
-
-<ComponentPreview name="pro-chain-of-thought-streaming">
-
-```tsx
-'use client'
-
-import { ChainOfThought } from '@vezham/react-pro-v3'
-
-export function Default() {
-  return (
-    <div className="w-full max-w-[640px]">
-      <ChainOfThought defaultExpanded={false}>
-        <ChainOfThought.Trigger>Thought for 4 seconds</ChainOfThought.Trigger>
-        <ChainOfThought.Content>
-          <ChainOfThought.Steps>
-            <ChainOfThought.Step label="Search">
-              Looked up HeroUI Pro chat template patterns for message layout and
-              composer spacing.
-            </ChainOfThought.Step>
-            <ChainOfThought.Step label="Plan">
-              Mapped the template structure to SDK-agnostic compound components.
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </ChainOfThought.Content>
-      </ChainOfThought>
-    </div>
-  )
-}
-
-export function Streaming() {
-  return (
-    <div className="w-full max-w-[640px]">
-      <ChainOfThought isExpanded isStreaming>
-        <ChainOfThought.Trigger>Thinking...</ChainOfThought.Trigger>
-        <ChainOfThought.Content>
-          <ChainOfThought.Steps>
-            <ChainOfThought.Step label="Analyze">
-              Breaking the request into presentation-only Pro components.
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </ChainOfThought.Content>
-      </ChainOfThought>
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Agent Trace
-
-Complex traces can be composed from multiple collapsible reasoning blocks and nested steps.
-
-<ComponentPreview name="pro-chain-of-thought-agent-trace">
-
-```tsx
-'use client'
-
-import type { ReactNode } from 'react'
-import { useState } from 'react'
-
-import {
-  AltArrowDown as ChevronDown,
-  DocumentText as FileText
-} from '@vezham/icons-react'
-import { ChainOfThought } from '@vezham/react-pro-v3'
-
-function TraceSection({
-  children,
-  defaultOpen = true,
-  icon,
-  title
-}: {
-  children?: ReactNode
-  defaultOpen?: boolean
-  icon?: ReactNode
-  title: ReactNode
-}) {
-  const [isOpen, setIsOpen] = useState(defaultOpen)
-
-  return (
-    <ChainOfThought.Step
-      label={
-        <button
-          aria-expanded={isOpen}
-          className="hover:text-foreground inline-flex cursor-[var(--cursor-interactive)] items-center gap-2 text-left transition-colors"
-          type="button"
-          onClick={() => setIsOpen(value => !value)}>
-          <ChevronDown
-            className={`size-3 transition-transform ${isOpen ? '' : '-rotate-90'}`}
-          />
-          {icon ? <span>{icon}</span> : null}
-          <span>{title}</span>
-        </button>
-      }>
-      <div
-        style={{ transitionTimingFunction: 'var(--ease-out-quad)' }}
-        className={`grid transition-[grid-template-rows,opacity] duration-150 ${
-          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-        }`}>
-        <div className="overflow-hidden">{children}</div>
-      </div>
-    </ChainOfThought.Step>
-  )
-}
-
-function TraceItem({
-  children,
-  defaultExpanded = true,
-  isStreaming = false,
-  title
-}: {
-  children: ReactNode
-  defaultExpanded?: boolean
-  isStreaming?: boolean
-  title: ReactNode
-}) {
-  return (
-    <ChainOfThought defaultExpanded={defaultExpanded} isStreaming={isStreaming}>
-      <ChainOfThought.Trigger>{title}</ChainOfThought.Trigger>
-      <ChainOfThought.Content>
-        <ChainOfThought.Steps className="gap-2">
-          {children}
-        </ChainOfThought.Steps>
-      </ChainOfThought.Content>
-    </ChainOfThought>
-  )
-}
-
-function FileAction({ children }: { children: ReactNode }) {
-  return (
-    <div className="text-muted flex items-center gap-2">
-      <FileText className="size-3.5" />
-      <span>{children}</span>
-    </div>
-  )
-}
-
-function AgentTraceContent({ isStreaming = false }: { isStreaming?: boolean }) {
-  return (
-    <div className="flex w-[420px] flex-col gap-2">
-      <TraceItem isStreaming={isStreaming} title="Thought for 2s">
-        <ChainOfThought.Step>
-          <p>
-            The user wants a simple login page. This is a straightforward UI
-            task - I should create a clean login form. Let me generate some
-            design inspiration first to ensure it looks good, then build the
-            page.
-          </p>
-        </ChainOfThought.Step>
-      </TraceItem>
-
-      <TraceItem isStreaming={isStreaming} title="Generated design">
-        <ChainOfThought.Step>
-          <img
-            alt="Generated area chart design"
-            className="border-default bg-surface w-full max-w-sm rounded-xl border"
-            src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-areaChart.png"
-          />
-        </ChainOfThought.Step>
-      </TraceItem>
-
-      <TraceItem isStreaming={isStreaming} title="Explore • 2 Files">
-        <TraceSection title="Read layout">
-          <ChainOfThought.Steps className="gap-2">
-            <ChainOfThought.Step>
-              <FileAction>Read app/layout.tsx</FileAction>
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </TraceSection>
-        <TraceSection title="Read globals">
-          <ChainOfThought.Steps className="gap-2">
-            <ChainOfThought.Step>
-              <FileAction>Read app/globals.css</FileAction>
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </TraceSection>
-      </TraceItem>
-
-      <TraceItem isStreaming={isStreaming} title="Found UI components">
-        <ChainOfThought.Step>
-          <p>Now let me check the existing UI components available:</p>
-        </ChainOfThought.Step>
-        <ChainOfThought.Step>
-          <p className="text-muted">Scanning 56 files</p>
-        </ChainOfThought.Step>
-      </TraceItem>
-
-      <TraceItem isStreaming={isStreaming} title="Explore • 4 Files">
-        <ChainOfThought.Step>
-          <p>
-            I have all the components I need. Let me read the button, input,
-            card, and label components to understand their APIs:
-          </p>
-        </ChainOfThought.Step>
-        <TraceSection title="Read button">
-          <ChainOfThought.Steps className="gap-2">
-            <ChainOfThought.Step>
-              <FileAction>Read components/ui/button.tsx</FileAction>
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </TraceSection>
-        <TraceSection title="Read input">
-          <ChainOfThought.Steps className="gap-2">
-            <ChainOfThought.Step>
-              <FileAction>Read components/ui/input.tsx</FileAction>
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </TraceSection>
-        <TraceSection title="Read card">
-          <ChainOfThought.Steps className="gap-2">
-            <ChainOfThought.Step>
-              <FileAction>Read components/ui/card.tsx</FileAction>
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </TraceSection>
-        <TraceSection title="Read label">
-          <ChainOfThought.Steps className="gap-2">
-            <ChainOfThought.Step>
-              <FileAction>Read components/ui/label.tsx</FileAction>
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </TraceSection>
-      </TraceItem>
-
-      <TraceItem isStreaming={isStreaming} title="Updated layout">
-        <ChainOfThought.Step>
-          <p>
-            Now I have all the information I need. Let me create a clean, simple
-            login page using the existing design system components:
-          </p>
-        </ChainOfThought.Step>
-        <TraceSection title="login-form.tsx">
-          <ChainOfThought.Steps className="gap-2">
-            <ChainOfThought.Step>
-              <FileAction>Updated components/login-form.tsx</FileAction>
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </TraceSection>
-        <TraceSection title="layout.tsx">
-          <ChainOfThought.Steps className="gap-2">
-            <ChainOfThought.Step>
-              <FileAction>Updated app/layout.tsx</FileAction>
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </TraceSection>
-      </TraceItem>
-    </div>
-  )
-}
-
-export function AgentTrace() {
-  return <AgentTraceContent />
-}
-
-export function AgentTraceStreaming() {
-  return <AgentTraceContent isStreaming />
-}
-```
-
-</ComponentPreview>
-
-## Agent Trace Streaming
-
-Use the same trace structure with `isStreaming` when the agent is still working.
-
-<ComponentPreview name="pro-chain-of-thought-agent-trace-streaming">
-
-```tsx
-'use client'
-
-import type { ReactNode } from 'react'
-import { useState } from 'react'
-
-import {
-  AltArrowDown as ChevronDown,
-  DocumentText as FileText
-} from '@vezham/icons-react'
-import { ChainOfThought } from '@vezham/react-pro-v3'
-
-function TraceSection({
-  children,
-  defaultOpen = true,
-  icon,
-  title
-}: {
-  children?: ReactNode
-  defaultOpen?: boolean
-  icon?: ReactNode
-  title: ReactNode
-}) {
-  const [isOpen, setIsOpen] = useState(defaultOpen)
-
-  return (
-    <ChainOfThought.Step
-      label={
-        <button
-          aria-expanded={isOpen}
-          className="hover:text-foreground inline-flex cursor-[var(--cursor-interactive)] items-center gap-2 text-left transition-colors"
-          type="button"
-          onClick={() => setIsOpen(value => !value)}>
-          <ChevronDown
-            className={`size-3 transition-transform ${isOpen ? '' : '-rotate-90'}`}
-          />
-          {icon ? <span>{icon}</span> : null}
-          <span>{title}</span>
-        </button>
-      }>
-      <div
-        style={{ transitionTimingFunction: 'var(--ease-out-quad)' }}
-        className={`grid transition-[grid-template-rows,opacity] duration-150 ${
-          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-        }`}>
-        <div className="overflow-hidden">{children}</div>
-      </div>
-    </ChainOfThought.Step>
-  )
-}
-
-function TraceItem({
-  children,
-  defaultExpanded = true,
-  isStreaming = false,
-  title
-}: {
-  children: ReactNode
-  defaultExpanded?: boolean
-  isStreaming?: boolean
-  title: ReactNode
-}) {
-  return (
-    <ChainOfThought defaultExpanded={defaultExpanded} isStreaming={isStreaming}>
-      <ChainOfThought.Trigger>{title}</ChainOfThought.Trigger>
-      <ChainOfThought.Content>
-        <ChainOfThought.Steps className="gap-2">
-          {children}
-        </ChainOfThought.Steps>
-      </ChainOfThought.Content>
-    </ChainOfThought>
-  )
-}
-
-function FileAction({ children }: { children: ReactNode }) {
-  return (
-    <div className="text-muted flex items-center gap-2">
-      <FileText className="size-3.5" />
-      <span>{children}</span>
-    </div>
-  )
-}
-
-function AgentTraceContent({ isStreaming = false }: { isStreaming?: boolean }) {
-  return (
-    <div className="flex w-[420px] flex-col gap-2">
-      <TraceItem isStreaming={isStreaming} title="Thought for 2s">
-        <ChainOfThought.Step>
-          <p>
-            The user wants a simple login page. This is a straightforward UI
-            task - I should create a clean login form. Let me generate some
-            design inspiration first to ensure it looks good, then build the
-            page.
-          </p>
-        </ChainOfThought.Step>
-      </TraceItem>
-
-      <TraceItem isStreaming={isStreaming} title="Generated design">
-        <ChainOfThought.Step>
-          <img
-            alt="Generated area chart design"
-            className="border-default bg-surface w-full max-w-sm rounded-xl border"
-            src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/pro-related-components/light-areaChart.png"
-          />
-        </ChainOfThought.Step>
-      </TraceItem>
-
-      <TraceItem isStreaming={isStreaming} title="Explore • 2 Files">
-        <TraceSection title="Read layout">
-          <ChainOfThought.Steps className="gap-2">
-            <ChainOfThought.Step>
-              <FileAction>Read app/layout.tsx</FileAction>
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </TraceSection>
-        <TraceSection title="Read globals">
-          <ChainOfThought.Steps className="gap-2">
-            <ChainOfThought.Step>
-              <FileAction>Read app/globals.css</FileAction>
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </TraceSection>
-      </TraceItem>
-
-      <TraceItem isStreaming={isStreaming} title="Found UI components">
-        <ChainOfThought.Step>
-          <p>Now let me check the existing UI components available:</p>
-        </ChainOfThought.Step>
-        <ChainOfThought.Step>
-          <p className="text-muted">Scanning 56 files</p>
-        </ChainOfThought.Step>
-      </TraceItem>
-
-      <TraceItem isStreaming={isStreaming} title="Explore • 4 Files">
-        <ChainOfThought.Step>
-          <p>
-            I have all the components I need. Let me read the button, input,
-            card, and label components to understand their APIs:
-          </p>
-        </ChainOfThought.Step>
-        <TraceSection title="Read button">
-          <ChainOfThought.Steps className="gap-2">
-            <ChainOfThought.Step>
-              <FileAction>Read components/ui/button.tsx</FileAction>
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </TraceSection>
-        <TraceSection title="Read input">
-          <ChainOfThought.Steps className="gap-2">
-            <ChainOfThought.Step>
-              <FileAction>Read components/ui/input.tsx</FileAction>
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </TraceSection>
-        <TraceSection title="Read card">
-          <ChainOfThought.Steps className="gap-2">
-            <ChainOfThought.Step>
-              <FileAction>Read components/ui/card.tsx</FileAction>
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </TraceSection>
-        <TraceSection title="Read label">
-          <ChainOfThought.Steps className="gap-2">
-            <ChainOfThought.Step>
-              <FileAction>Read components/ui/label.tsx</FileAction>
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </TraceSection>
-      </TraceItem>
-
-      <TraceItem isStreaming={isStreaming} title="Updated layout">
-        <ChainOfThought.Step>
-          <p>
-            Now I have all the information I need. Let me create a clean, simple
-            login page using the existing design system components:
-          </p>
-        </ChainOfThought.Step>
-        <TraceSection title="login-form.tsx">
-          <ChainOfThought.Steps className="gap-2">
-            <ChainOfThought.Step>
-              <FileAction>Updated components/login-form.tsx</FileAction>
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </TraceSection>
-        <TraceSection title="layout.tsx">
-          <ChainOfThought.Steps className="gap-2">
-            <ChainOfThought.Step>
-              <FileAction>Updated app/layout.tsx</FileAction>
-            </ChainOfThought.Step>
-          </ChainOfThought.Steps>
-        </TraceSection>
-      </TraceItem>
-    </div>
-  )
-}
-
-export function AgentTrace() {
-  return <AgentTraceContent />
-}
-
-export function AgentTraceStreaming() {
-  return <AgentTraceContent isStreaming />
-}
-```
+````
 
 </ComponentPreview>
 
 ## Anatomy
 
 ```tsx
-import { ChainOfThought } from '@vezham/react-pro-v3'
+import {ChainOfThought, Reasoning} from "@vezham/react-pro-v3";
 
-<ChainOfThought defaultExpanded>
-  <ChainOfThought.Trigger>Thought for 2s</ChainOfThought.Trigger>
-  <ChainOfThought.Content>
-    <ChainOfThought.Steps>
-      <ChainOfThought.Step label="Explore">
-        Read layout and globals.
+<Reasoning>
+  <Reasoning.Trigger />
+  <Reasoning.Content>
+    <ChainOfThought>
+      <ChainOfThought.Step status="complete">
+        <ChainOfThought.StepTitle>Searched the web</ChainOfThought.StepTitle>
+        <ChainOfThought.StepDescription>Found 4 sources</ChainOfThought.StepDescription> {/* Optional */}
       </ChainOfThought.Step>
-    </ChainOfThought.Steps>
-  </ChainOfThought.Content>
-</ChainOfThought>
+    </ChainOfThought>
+  </Reasoning.Content>
+</Reasoning>;
 ```
 
-## CSS Classes
+## Status
 
-- `.chain-of-thought` - Root disclosure wrapper
-- `.chain-of-thought__trigger` - Collapsible trigger
-- `.chain-of-thought__content` - Disclosure content panel
-- `.chain-of-thought__steps` - Vertical step timeline
-- `.chain-of-thought__step` - One step in the timeline
-- `.chain-of-thought__step-label` - Optional step label
-- `.chain-of-thought__step-content` - Step body content
+Give each step a `status` of `complete`, `active`, `pending`, or `error`; a step without one shows a neutral dot.
+
+<ComponentPreview name="pro-chain-of-thought-status">
+
+````tsx
+"use client";
+
+import {ChainOfThought, Reasoning} from "@vezham/react-pro-v3";
+
+const steps = (
+  <>
+    <ChainOfThought.Step status="complete">
+      <ChainOfThought.StepTitle>Read app/signup/actions.ts</ChainOfThought.StepTitle>
+    </ChainOfThought.Step>
+    <ChainOfThought.Step status="error">
+      <ChainOfThought.StepTitle>Ran the type check</ChainOfThought.StepTitle>
+      <ChainOfThought.StepDescription>signup-form.tsx: 1 type error</ChainOfThought.StepDescription>
+    </ChainOfThought.Step>
+    <ChainOfThought.Step status="active">
+      <ChainOfThought.StepTitle>Fixing the type error</ChainOfThought.StepTitle>
+    </ChainOfThought.Step>
+    <ChainOfThought.Step status="pending">
+      <ChainOfThought.StepTitle>Run the signup tests</ChainOfThought.StepTitle>
+    </ChainOfThought.Step>
+  </>
+);
+
+export function Status() {
+  return (
+    <div className="flex w-full flex-col gap-6">
+      <Reasoning defaultExpanded status="streaming">
+        <Reasoning.Trigger />
+        <Reasoning.Content>
+          <ChainOfThought>{steps}</ChainOfThought>
+        </Reasoning.Content>
+      </Reasoning>
+      <Reasoning defaultExpanded duration="5s" status="stopped">
+        <Reasoning.Trigger />
+        <Reasoning.Content>
+          <ChainOfThought>{steps}</ChainOfThought>
+        </Reasoning.Content>
+      </Reasoning>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+`ChainOfThought` takes its `status` from the enclosing `Reasoning`. When `Reasoning` is `stopped` or `error`, the `active` step shows as interrupted and `pending` steps are hidden.
+
+## With AI SDK
+
+```tsx
+import type {ChainOfThoughtStepStatus, ReasoningStatus} from "@vezham/react-pro-v3";
+
+import {getToolName, isToolUIPart, type ToolUIPart} from "ai";
+
+const toStepStatus = (state: ToolUIPart["state"]): ChainOfThoughtStepStatus | undefined => {
+  if (state === "output-available") return "complete";
+  if (state === "output-error") return "error";
+  if (state === "output-denied") return undefined;
+  if (state === "approval-requested") return "pending";
+
+  return "active"; // input-streaming, input-available, approval-responded
+};
+
+const tools = message.parts.filter(isToolUIPart);
+const isWorking = tools.some((tool) => toStepStatus(tool.state) === "active");
+const status: ReasoningStatus = toStatus(message, isWorking ? "streaming" : "done");
+
+<Reasoning status={status}>
+  <Reasoning.Trigger />
+  <Reasoning.Content>
+    <ChainOfThought>
+      {tools.map((tool) => (
+        <ChainOfThought.Step key={tool.toolCallId} status={toStepStatus(tool.state)}>
+          <ChainOfThought.StepTitle>{getToolName(tool)}</ChainOfThought.StepTitle>
+          {tool.state === "output-error" ? (
+            <ChainOfThought.StepDescription>{tool.errorText}</ChainOfThought.StepDescription>
+          ) : null}
+        </ChainOfThought.Step>
+      ))}
+    </ChainOfThought>
+  </Reasoning.Content>
+</Reasoning>;
+```
+
+Each tool part becomes a step, and its `state` maps to the step status. A step waiting for approval is `pending`, so the block stops reading as working. A denied step has no status; render `Denied` as its `ChainOfThought.StepDescription`, the same way as `errorText`. The block status comes from your message: `toStatus` is the per-message mapping from [Reasoning with AI SDK](https://heroui.pro/docs/react/components/reasoning#with-ai-sdk). Render each run of consecutive tool parts as its own block, and give each phase its own `Reasoning`: thinking as `Reasoning.Text`, tool work as a `ChainOfThought`. `collapseDelay={Infinity}` keeps finished blocks open.
+
+## History
+
+Saved traces need no status. Every block reads as `complete`, and steps keep the status you saved.
+
+```tsx
+<Reasoning>
+  <Reasoning.Trigger>
+    <Reasoning.Label>Explored 3 files</Reasoning.Label>
+    <Reasoning.Indicator />
+  </Reasoning.Trigger>
+  <Reasoning.Content>
+    <ChainOfThought>
+      {steps.map((step) => (
+        <ChainOfThought.Step key={step.id} status="complete">
+          <ChainOfThought.StepTitle>{step.title}</ChainOfThought.StepTitle>
+        </ChainOfThought.Step>
+      ))}
+    </ChainOfThought>
+  </Reasoning.Content>
+</Reasoning>
+```
+
+## Custom Label
+
+To replace the default "Thinking" and "Thought for 1m 12s" for an agent run, pass a function to `Reasoning.Label`.
+
+```tsx
+<Reasoning duration={duration} status={status}>
+  <Reasoning.Trigger>
+    <Reasoning.Loader />
+    <Reasoning.Label>
+      {({duration, isStreaming, status}) => {
+        if (isStreaming) return <TextShimmer>Working</TextShimmer>;
+        if (status === "error") return "Couldn't finish";
+        if (status === "stopped" && !duration) return "Stopped working";
+        if (status === "stopped") return <>Stopped after <Reasoning.Duration /></>;
+        if (!duration) return "Worked for a few seconds";
+
+        return <>Worked for <Reasoning.Duration /></>;
+      }}
+    </Reasoning.Label>
+    <Reasoning.Indicator />
+  </Reasoning.Trigger>
+  <Reasoning.Content>
+    <ChainOfThought>{steps}</ChainOfThought>
+  </Reasoning.Content>
+</Reasoning>
+```
+
+## Custom Step Indicator
+
+Pass a node to `indicator` to replace the check and keep its disc, or a function of `{status}` to draw the whole mark for every status.
+
+```tsx
+import {Magnifier} from "@gravity-ui/icons";
+
+<ChainOfThought>
+  <ChainOfThought.Step indicator={<Magnifier />} status="complete">
+    <ChainOfThought.StepTitle>Searched the release notes</ChainOfThought.StepTitle>
+  </ChainOfThought.Step>
+</ChainOfThought>;
+```
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+The Chain Of Thought component uses these CSS classes. The trigger and panel classes belong to `Reasoning`; see [Reasoning CSS classes](https://heroui.pro/docs/react/components/reasoning#css-classes).
+
+#### Base Classes
+
+* `.chain-of-thought`: Ordered step list
+* `.chain-of-thought__step`: One step
+* `.chain-of-thought__step-indicator`: Lane with the mark and the line below it
+* `.chain-of-thought__step-body`: Step content column
+* `.chain-of-thought__step-status`: Visually hidden status text
+* `.chain-of-thought__step-title`: Step title
+* `.chain-of-thought__step-description`: Step description
+
+The `chain-of-thought__step-mark`, `chain-of-thought__step-glyph*`, `chain-of-thought__step-check`, and `chain-of-thought__step-cross` classes are internal; use `indicator` to change the mark.
+
+### Data Attributes
+
+* `[data-status="streaming|complete|stopped|error"]` on `.chain-of-thought`: Run status
+* `[data-status="complete|active|pending|error|interrupted"]` on `.chain-of-thought__step` and `.chain-of-thought__step-indicator`: Step status; absent for a step without a status
+
+### CSS Variables
+
+* `--chain-of-thought-mark-size`: Mark lane and active disc (default: `calc(var(--spacing) * 5)`)
+* `--chain-of-thought-active-ring-inset`: Gap between the active disc and its ring (default: `var(--spacing)`)
+* `--chain-of-thought-line`: Solid line below a settled step (default: muted at 26%)
+* `--chain-of-thought-line-pending`: Dashed line below an active or pending step (default: muted at 45%)
+* `--chain-of-thought-duration`: Mark crossfade, line color, and title color changes (default: `150ms`)
+* `--chain-of-thought-ease`: Easing for those transitions (default: `var(--ease-out-quint)`)
 
 ## API Reference
 
 ### ChainOfThought
 
-Extends HeroUI `Disclosure` props.
+Renders an `ol`, which CSS hides while it has no steps. Supports native `ol` props. The deprecated beta root also takes the beta `Disclosure` props, such as `isDisabled`, `id`, and a function `className`; see [Deprecated API](#deprecated-api).
 
-| Prop              | Type        | Default | Description                                      |
-| ----------------- | ----------- | ------- | ------------------------------------------------ |
-| `children`        | `ReactNode` | -       | Trigger and content                              |
-| `isStreaming`     | `boolean`   | `false` | Applies streaming shimmer styling to the trigger |
-| `defaultExpanded` | `boolean`   | -       | Open by default for uncontrolled usage           |
-| `isExpanded`      | `boolean`   | -       | Controlled expanded state                        |
+| Prop          | Type                                                                   | Default | Description                                                                                |
+| ------------- | ---------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------ |
+| `status`      | `"streaming" \| "complete" \| "stopped" \| "error"`                    | -       | Run status. Defaults to the enclosing `Reasoning` status, or `"complete"` outside one      |
+| `statusLabel` | `(renderProps: ChainOfThoughtStepStatusLabelRenderProps) => ReactNode` | -       | Visually hidden status text read before each step. An empty result keeps the built-in text |
 
-### ChainOfThought.Trigger
-
-Extends HeroUI `Button` props. Renders the disclosure trigger.
-
-### ChainOfThought.Content
-
-Extends `Disclosure.Content` props. Wraps the expanded content body.
-
-### ChainOfThought.Steps
-
-Renders the vertical timeline container. Also supports native `div` props.
+`ChainOfThoughtStepStatusLabelRenderProps` is `{status: ChainOfThoughtStepDisplayStatus; defaultLabel: string}`. `ChainOfThoughtStepDisplayStatus` is `"complete" | "active" | "pending" | "error" | "interrupted"`.
 
 ### ChainOfThought.Step
 
-Renders one timeline step. Also supports native `div` props.
+Renders an `li` with the status mark, then its children in order, so any content, such as a `ChatSources.List`, can follow the title. The `active` step gets `aria-current="step"`, and its ring is a [Loader](https://heroui.pro/docs/react/components/loader), so it follows reduced motion. Supports native `li` props.
 
-| Prop       | Type        | Default | Description                                    |
-| ---------- | ----------- | ------- | ---------------------------------------------- |
-| `label`    | `ReactNode` | -       | Optional label rendered above the step content |
-| `children` | `ReactNode` | -       | Step body content                              |
+| Prop        | Type                                                                                | Default | Description                                                                                                            |
+| ----------- | ----------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `status`    | `"complete" \| "active" \| "pending" \| "error"`                                    | -       | Step status. Without it, the step shows a neutral dot and has no hidden status text                                    |
+| `indicator` | `ReactNode \| ((renderProps: ChainOfThoughtStepIndicatorRenderProps) => ReactNode)` | -       | A node replaces the complete check and keeps its disc; a function draws the whole mark and also receives `interrupted` |
+
+`ChainOfThoughtStepIndicatorRenderProps` is `{status?: ChainOfThoughtStepDisplayStatus}`; `status` is undefined for a step without a status.
+
+### ChainOfThought.StepTitle, ChainOfThought.StepDescription
+
+Step text. Support native `div` props.
+
+### Localization
+
+| Default text    | Where                                       | Override                          |
+| --------------- | ------------------------------------------- | --------------------------------- |
+| "Completed"     | Hidden status text of a `complete` step     | `statusLabel` on `ChainOfThought` |
+| "In progress"   | Hidden status text of an `active` step      | `statusLabel` on `ChainOfThought` |
+| "Not started"   | Hidden status text of a `pending` step      | `statusLabel` on `ChainOfThought` |
+| "Failed"        | Hidden status text of an `error` step       | `statusLabel` on `ChainOfThought` |
+| "Didn't finish" | Hidden status text of an `interrupted` step | `statusLabel` on `ChainOfThought` |
+
+`statusLabel` receives `{status, defaultLabel}` and returns text or a node. Return `defaultLabel` for statuses you don't handle, since later releases may add new ones.
+
+```tsx
+import type {
+  ChainOfThoughtStepDisplayStatus,
+  ChainOfThoughtStepStatusLabelRenderProps,
+} from "@vezham/react-pro-v3";
+
+const stepStatusLabels: Partial<Record<ChainOfThoughtStepDisplayStatus, string>> = {
+  active: "Running",
+  complete: "Done",
+  error: "Error",
+  interrupted: "Cancelled",
+  pending: "Queued",
+};
+
+const statusLabel = ({defaultLabel, status}: ChainOfThoughtStepStatusLabelRenderProps) =>
+  stepStatusLabels[status] ?? defaultLabel;
+
+<ChainOfThought statusLabel={statusLabel}>{steps}</ChainOfThought>;
+```
+
+### Deprecated API
+
+| API                                                                                | Use instead                                                              |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `ChainOfThought` `isStreaming`                                                     | `status="streaming"` on `Reasoning`                                      |
+| `ChainOfThought` `defaultExpanded`, `isDisabled`, `isExpanded`, `onExpandedChange` | The same props on `Reasoning`                                            |
+| `ChainOfThought.Trigger`, `ChainOfThought.Content`                                 | `Reasoning.Trigger`, `Reasoning.Content`                                 |
+| `ChainOfThought.Steps`                                                             | `ChainOfThought` itself; render `ChainOfThought.Step` directly inside it |
+| `ChainOfThought.Step` `label`                                                      | A `ChainOfThought.StepTitle` child                                       |
+
+A deprecated prop, or a direct `ChainOfThought.Trigger`, `ChainOfThought.Content`, or `ChainOfThought.Steps` child, renders a `Reasoning` in place of the list, as in beta. The root's other beta `Disclosure` props go to that `Reasoning`, and its `status` and `statusLabel` reach the step lists inside unless a list sets its own. See [v1.0.0](https://heroui.pro/docs/react/releases/v1-0-0) for the full migration.
+
+## Accessibility
+
+* Keep one step `active` at a time, since it carries `aria-current="step"`.
+* `ChainOfThought` adds no live region and never sets `aria-busy`. Inside `Reasoning`, the body has `aria-busy` while streaming.

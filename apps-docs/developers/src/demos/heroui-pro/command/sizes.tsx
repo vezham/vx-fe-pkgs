@@ -1,5 +1,5 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
 import {
   FilePlus,
@@ -8,12 +8,12 @@ import {
   Magnifier,
   Palette,
   PersonNutHex,
-  PersonPencil
-} from '@gravity-ui/icons'
-import { useState } from 'react'
+  PersonPencil,
+} from "@gravity-ui/icons";
+import {Button, Chip, Kbd} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { Command, EmptyState } from '@vezham/react-pro-v3'
-import { Button, Chip, Kbd } from '@vezham/react-v3'
+import {Command, EmptyState} from "@vezham/react-pro-v3";
 
 function CommandDialogContent() {
   return (
@@ -41,12 +41,11 @@ function CommandDialogContent() {
                 <Magnifier />
               </EmptyState.Media>
               <EmptyState.Title>No results found</EmptyState.Title>
-              <EmptyState.Description>
-                Try a different search term.
-              </EmptyState.Description>
+              <EmptyState.Description>Try a different search term.</EmptyState.Description>
             </EmptyState.Header>
           </EmptyState>
-        )}>
+        )}
+      >
         <Command.Group heading="Actions">
           <Command.Item textValue="Create new file">
             <FilePlus />
@@ -98,24 +97,25 @@ function CommandDialogContent() {
         </div>
       </Command.Footer>
     </>
-  )
+  );
 }
 
 export function Sizes() {
-  const [size, setSize] = useState<'sm' | 'md' | 'lg'>('md')
-  const [isOpen, setOpen] = useState(false)
+  const [size, setSize] = useState<"sm" | "md" | "lg">("md");
+  const [isOpen, setOpen] = useState(false);
 
   return (
     <div className="flex flex-col items-center gap-4">
       <div className="flex gap-2">
-        {(['sm', 'md', 'lg'] as const).map(s => (
+        {(["sm", "md", "lg"] as const).map((s) => (
           <Button
             key={s}
             variant="tertiary"
             onPress={() => {
-              setSize(s)
-              setOpen(true)
-            }}>
+              setSize(s);
+              setOpen(true);
+            }}
+          >
             Size: {s}
           </Button>
         ))}
@@ -130,5 +130,5 @@ export function Sizes() {
         </Command.Backdrop>
       </Command>
     </div>
-  )
+  );
 }

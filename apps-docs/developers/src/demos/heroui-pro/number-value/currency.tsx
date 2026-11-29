@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { NumberValue } from '@vezham/react-pro-v3'
+import {NumberValue} from "@vezham/react-pro-v3";
 
 export function Currency() {
   return (
@@ -44,5 +44,5 @@ export function Currency() {
         />
       </div>
     </div>
-  )
+  );
 }

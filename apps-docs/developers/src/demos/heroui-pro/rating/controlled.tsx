@@ -1,12 +1,12 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import {useState} from "react";
 
-import { Rating } from '@vezham/react-pro-v3'
+import {Rating} from "@vezham/react-pro-v3";
 
 export function Controlled() {
-  const [value, setValue] = useState(3)
+  const [value, setValue] = useState(3);
 
   return (
     <div className="flex flex-col items-center gap-3">
@@ -18,8 +18,8 @@ export function Controlled() {
         <Rating.Item value={5} />
       </Rating>
       <span className="text-muted text-sm">
-        {value} {value === 1 ? 'star' : 'stars'}
+        {value} {value === 1 ? "star" : "stars"}
       </span>
     </div>
-  )
+  );
 }

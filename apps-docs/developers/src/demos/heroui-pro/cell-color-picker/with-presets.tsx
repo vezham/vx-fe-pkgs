@@ -1,9 +1,6 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
-
-import { CellColorPicker } from '@vezham/react-pro-v3'
 import {
   ColorArea,
   ColorField,
@@ -11,30 +8,30 @@ import {
   ColorSwatch,
   ColorSwatchPicker,
   Label,
-  parseColor
-} from '@vezham/react-v3'
+  parseColor,
+} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {CellColorPicker} from "@vezham/react-pro-v3";
 
 const colorPresets = [
-  '#ef4444',
-  '#f97316',
-  '#eab308',
-  '#22c55e',
-  '#06b6d4',
-  '#3b82f6',
-  '#8b5cf6',
-  '#ec4899',
-  '#f43f5e'
-]
+  "#ef4444",
+  "#f97316",
+  "#eab308",
+  "#22c55e",
+  "#06b6d4",
+  "#3b82f6",
+  "#8b5cf6",
+  "#ec4899",
+  "#f43f5e",
+];
 
 export function WithPresets() {
-  const [color, setColor] = useState(parseColor('#3B82F6'))
+  const [color, setColor] = useState(parseColor("#3B82F6"));
 
   return (
     <div className="w-[252px]">
-      <CellColorPicker
-        aria-label="Brand Color"
-        value={color}
-        onChange={setColor}>
+      <CellColorPicker aria-label="Brand Color" value={color} onChange={setColor}>
         <CellColorPicker.Trigger>
           <CellColorPicker.Label>Brand Color</CellColorPicker.Label>
           <CellColorPicker.ValueDisplay />
@@ -42,7 +39,7 @@ export function WithPresets() {
         </CellColorPicker.Trigger>
         <CellColorPicker.Popover>
           <ColorSwatchPicker className="justify-center pt-2" size="xs">
-            {colorPresets.map(preset => (
+            {colorPresets.map((preset) => (
               <ColorSwatchPicker.Item key={preset} color={preset}>
                 <ColorSwatchPicker.Swatch />
               </ColorSwatchPicker.Item>
@@ -53,14 +50,11 @@ export function WithPresets() {
             className="max-w-full"
             colorSpace="hsb"
             xChannel="saturation"
-            yChannel="brightness">
+            yChannel="brightness"
+          >
             <ColorArea.Thumb />
           </ColorArea>
-          <ColorSlider
-            aria-label="Hue"
-            channel="hue"
-            className="gap-1 px-1"
-            colorSpace="hsb">
+          <ColorSlider aria-label="Hue" channel="hue" className="gap-1 px-1" colorSpace="hsb">
             <Label>Hue</Label>
             <ColorSlider.Output className="text-muted" />
             <ColorSlider.Track>
@@ -78,5 +72,5 @@ export function WithPresets() {
         </CellColorPicker.Popover>
       </CellColorPicker>
     </div>
-  )
+  );
 }

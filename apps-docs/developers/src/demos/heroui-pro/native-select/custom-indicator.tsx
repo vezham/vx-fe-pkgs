@@ -1,8 +1,9 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { NativeSelect } from '@vezham/react-pro-v3'
-import { Label } from '@vezham/react-v3'
+import {Label} from "@vezham/react-v3";
+
+import {NativeSelect} from "@vezham/react-pro-v3";
 
 export function CustomIndicator() {
   return (
@@ -23,7 +24,8 @@ export function CustomIndicator() {
               strokeLinejoin="round"
               strokeWidth={2}
               viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg">
+              xmlns="http://www.w3.org/2000/svg"
+            >
               <path d="m7 15 5 5 5-5" />
               <path d="m7 9 5-5 5 5" />
             </svg>
@@ -31,5 +33,5 @@ export function CustomIndicator() {
         </NativeSelect.Trigger>
       </NativeSelect>
     </div>
-  )
+  );
 }

@@ -1,5 +1,5 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
 import {
   ArrowRightFromSquare,
@@ -11,47 +11,47 @@ import {
   Pencil,
   QrCode,
   Star,
-  TrashBin
-} from '@gravity-ui/icons'
-import React from 'react'
+  TrashBin,
+} from "@gravity-ui/icons";
+import {Button, Dropdown, Label, Separator} from "@vezham/react-v3";
+import React from "react";
 
-import { ItemCard, ItemCardGroup } from '@vezham/react-pro-v3'
-import { Button, Dropdown, Label, Separator } from '@vezham/react-v3'
+import {ItemCard, ItemCardGroup} from "@vezham/react-pro-v3";
 
 const wallets = [
   {
-    address: '0x34E6...6255',
-    avatar: '🦭',
-    bg: 'bg-neutral-800',
-    eth: '0.0 ETH',
-    name: 'Funds',
-    usd: '$0.00'
+    address: "0x34E6...6255",
+    avatar: "🦭",
+    bg: "bg-neutral-800",
+    eth: "0.0 ETH",
+    name: "Funds",
+    usd: "$0.00",
   },
   {
-    address: '0xD9EA...f40e',
-    avatar: '🔮',
-    bg: 'bg-blue-500',
-    eth: '0.0 ETH',
-    name: '0xD9EA...f40e',
-    usd: '$0.00'
+    address: "0xD9EA...f40e",
+    avatar: "🔮",
+    bg: "bg-blue-500",
+    eth: "0.0 ETH",
+    name: "0xD9EA...f40e",
+    usd: "$0.00",
   },
   {
-    address: '0x9DC5...621a',
-    avatar: '🏖️',
-    bg: 'bg-green-500',
-    eth: '0.021 ETH',
+    address: "0x9DC5...621a",
+    avatar: "🏖️",
+    bg: "bg-green-500",
+    eth: "0.021 ETH",
     name: "SLMobbin's",
-    usd: '$37.09'
+    usd: "$37.09",
   },
   {
-    address: '0xa98b...4daa',
-    avatar: '😜',
-    bg: 'bg-orange-400',
-    eth: '0.0 ETH',
+    address: "0xa98b...4daa",
+    avatar: "😜",
+    bg: "bg-orange-400",
+    eth: "0.0 ETH",
     name: "Sam Lee's Wallet",
-    usd: '$0.00'
-  }
-]
+    usd: "$0.00",
+  },
+];
 
 export function WalletList() {
   return (
@@ -70,22 +70,14 @@ export function WalletList() {
             <ItemCard.Action>
               <div className="flex items-center gap-2">
                 <div className="text-right">
-                  <p className="text-foreground text-sm font-semibold">
-                    {w.usd}
-                  </p>
+                  <p className="text-foreground text-sm font-semibold">{w.usd}</p>
                   <p className="text-muted text-xs">{w.eth}</p>
                 </div>
                 <Dropdown>
-                  <Button
-                    isIconOnly
-                    aria-label="Wallet actions"
-                    size="sm"
-                    variant="ghost">
+                  <Button isIconOnly aria-label="Wallet actions" size="sm" variant="ghost">
                     <Ellipsis className="size-4" />
                   </Button>
-                  <Dropdown.Popover
-                    className="min-w-[200px]"
-                    placement="bottom end">
+                  <Dropdown.Popover className="min-w-[200px]" placement="bottom end">
                     <Dropdown.Menu>
                       <Dropdown.Item textValue="Edit Wallet">
                         <Pencil className="size-4" />
@@ -132,5 +124,5 @@ export function WalletList() {
         </React.Fragment>
       ))}
     </ItemCardGroup>
-  )
+  );
 }

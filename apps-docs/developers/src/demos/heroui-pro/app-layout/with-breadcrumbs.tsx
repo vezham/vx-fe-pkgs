@@ -1,5 +1,5 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
 import {
   Bell,
@@ -12,18 +12,11 @@ import {
   Palette,
   Person,
   SquareArticle,
-  TextAlignLeft
-} from '@gravity-ui/icons'
+  TextAlignLeft,
+} from "@gravity-ui/icons";
+import {Avatar, Breadcrumbs, Button, Dropdown, Label, Separator} from "@vezham/react-v3";
 
-import { AppLayout, Navbar, Sidebar } from '@vezham/react-pro-v3'
-import {
-  Avatar,
-  Breadcrumbs,
-  Button,
-  Dropdown,
-  Label,
-  Separator
-} from '@vezham/react-v3'
+import {AppLayout, Navbar, Sidebar} from "@vezham/react-pro-v3";
 
 export function WithBreadcrumbs() {
   return (
@@ -31,30 +24,29 @@ export function WithBreadcrumbs() {
       <div className="p-6">
         <h1 className="text-foreground text-xl font-semibold">Components</h1>
         <p className="text-muted mt-2 text-sm">
-          The navbar shows a multi-level breadcrumb trail reflecting the current
-          navigation depth. This pattern is common in project management and
-          nested content apps.
+          The navbar shows a multi-level breadcrumb trail reflecting the current navigation depth.
+          This pattern is common in project management and nested content apps.
         </p>
       </div>
     </AppLayout>
-  )
+  );
 }
 
 const BreadcrumbItems = [
-  { label: 'Home' },
-  { label: 'Projects' },
-  { label: 'Design System' },
-  { icon: <LayoutColumns className="size-4" />, label: 'Components' }
-]
+  {label: "Home"},
+  {label: "Projects"},
+  {label: "Design System"},
+  {icon: <LayoutColumns className="size-4" />, label: "Components"},
+];
 
 const projectNavItems = [
-  { icon: House, label: 'Overview' },
-  { icon: LayoutColumns, label: 'Components' },
-  { icon: Palette, label: 'Tokens' },
-  { icon: TextAlignLeft, label: 'Typography' },
-  { icon: SquareArticle, label: 'Changelog' },
-  { icon: Gear, label: 'Settings' }
-]
+  {icon: House, label: "Overview"},
+  {icon: LayoutColumns, label: "Components"},
+  {icon: Palette, label: "Tokens"},
+  {icon: TextAlignLeft, label: "Typography"},
+  {icon: SquareArticle, label: "Changelog"},
+  {icon: Gear, label: "Settings"},
+];
 
 function BreadcrumbsSidebar() {
   return (
@@ -65,9 +57,7 @@ function BreadcrumbsSidebar() {
             <div className="bg-accent flex size-6 shrink-0 items-center justify-center rounded-md">
               <span className="text-sm font-bold text-white">DS</span>
             </div>
-            <span
-              className="text-foreground text-sm font-semibold"
-              data-sidebar="label">
+            <span className="text-foreground text-sm font-semibold" data-sidebar="label">
               Design System
             </span>
           </div>
@@ -75,13 +65,14 @@ function BreadcrumbsSidebar() {
         <Sidebar.Content>
           <Sidebar.Group>
             <Sidebar.Menu aria-label="Project navigation">
-              {projectNavItems.map(item => (
+              {projectNavItems.map((item) => (
                 <Sidebar.MenuItem
                   key={item.label}
                   href="#"
                   id={item.label}
-                  isCurrent={item.label === 'Components'}
-                  textValue={item.label}>
+                  isCurrent={item.label === "Components"}
+                  textValue={item.label}
+                >
                   <Sidebar.MenuIcon>
                     <item.icon className="size-4" />
                   </Sidebar.MenuIcon>
@@ -127,20 +118,14 @@ function BreadcrumbsSidebar() {
             <div className="bg-accent flex size-6 shrink-0 items-center justify-center rounded-md">
               <span className="text-sm font-bold text-white">DS</span>
             </div>
-            <span className="text-foreground text-sm font-semibold">
-              Design System
-            </span>
+            <span className="text-foreground text-sm font-semibold">Design System</span>
           </div>
         </Sidebar.Header>
         <Sidebar.Content>
           <Sidebar.Group>
             <Sidebar.Menu aria-label="Project navigation">
-              {projectNavItems.map(item => (
-                <Sidebar.MenuItem
-                  key={item.label}
-                  href="#"
-                  id={item.label}
-                  textValue={item.label}>
+              {projectNavItems.map((item) => (
+                <Sidebar.MenuItem key={item.label} href="#" id={item.label} textValue={item.label}>
                   <Sidebar.MenuIcon>
                     <item.icon className="size-4" />
                   </Sidebar.MenuIcon>
@@ -152,7 +137,7 @@ function BreadcrumbsSidebar() {
         </Sidebar.Content>
       </Sidebar.Mobile>
     </>
-  )
+  );
 }
 
 function BreadcrumbsNavbar() {
@@ -163,20 +148,21 @@ function BreadcrumbsNavbar() {
         <Sidebar.Trigger />
         <Breadcrumbs className="min-w-0">
           {BreadcrumbItems.map((item, index) => {
-            const isLast = index === BreadcrumbItems.length - 1
-            const isMiddle = !isLast && index > 0
+            const isLast = index === BreadcrumbItems.length - 1;
+            const isMiddle = !isLast && index > 0;
 
             return (
               <Breadcrumbs.Item
                 key={`${item.label}-${index}`}
-                className={`min-w-0 ${isLast ? 'font-semibold' : 'text-muted'} ${isMiddle ? 'hidden md:flex' : ''}`}
-                href={isLast ? undefined : '#'}>
+                className={`min-w-0 ${isLast ? "font-semibold" : "text-muted"} ${isMiddle ? "hidden md:flex" : ""}`}
+                href={isLast ? undefined : "#"}
+              >
                 <span className="flex min-w-0 items-center gap-2 overflow-hidden">
                   {item.icon}
                   <span className="truncate">{item.label}</span>
                 </span>
               </Breadcrumbs.Item>
-            )
+            );
           })}
         </Breadcrumbs>
         <Navbar.Spacer />
@@ -214,5 +200,5 @@ function BreadcrumbsNavbar() {
         </Navbar.Content>
       </Navbar.Header>
     </Navbar>
-  )
+  );
 }

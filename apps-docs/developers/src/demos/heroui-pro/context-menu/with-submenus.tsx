@@ -1,17 +1,16 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Selection} from "@vezham/react-v3";
 
-import { ContextMenu } from '@vezham/react-pro-v3'
-import type { Selection } from '@vezham/react-v3'
-import { Header, Kbd, Label, Separator } from '@vezham/react-v3'
+import {Header, Kbd, Label, Separator} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {ContextMenu} from "@vezham/react-pro-v3";
 
 export function WithSubmenus() {
-  const [bookmarksChecked, setBookmarksChecked] = useState<Selection>(
-    new Set(['bookmarks'])
-  )
-  const [person, setPerson] = useState<Selection>(new Set(['junior']))
+  const [bookmarksChecked, setBookmarksChecked] = useState<Selection>(new Set(["bookmarks"]));
+  const [person, setPerson] = useState<Selection>(new Set(["junior"]));
 
   return (
     <ContextMenu>
@@ -74,7 +73,8 @@ export function WithSubmenus() {
           <ContextMenu.Section
             selectedKeys={bookmarksChecked}
             selectionMode="multiple"
-            onSelectionChange={setBookmarksChecked}>
+            onSelectionChange={setBookmarksChecked}
+          >
             <ContextMenu.Item id="bookmarks" textValue="Show Bookmarks">
               <ContextMenu.ItemIndicator />
               <Label>Show Bookmarks</Label>
@@ -92,7 +92,8 @@ export function WithSubmenus() {
           <ContextMenu.Section
             selectedKeys={person}
             selectionMode="single"
-            onSelectionChange={setPerson}>
+            onSelectionChange={setPerson}
+          >
             <Header>People</Header>
             <ContextMenu.Item id="junior" textValue="Junior">
               <ContextMenu.ItemIndicator type="dot" />
@@ -114,5 +115,5 @@ export function WithSubmenus() {
         </ContextMenu.Menu>
       </ContextMenu.Popover>
     </ContextMenu>
-  )
+  );
 }

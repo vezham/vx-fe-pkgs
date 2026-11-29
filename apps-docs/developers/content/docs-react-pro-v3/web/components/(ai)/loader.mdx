@@ -1,0 +1,241 @@
+---
+title: "Loader"
+description: "Animated indicators for general loading and AI work, like reading a file or reasoning."
+sourceUrl: https://heroui.pro/docs/react/components/loader
+status: new
+---
+
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
+## Usage
+
+<ComponentPreview name="pro-loader-default">
+
+````tsx
+"use client";
+
+import type {LoaderVariant} from "@vezham/react-pro-v3";
+
+import {Loader} from "@vezham/react-pro-v3";
+
+const variants: {description: string; variant: LoaderVariant}[] = [
+  {description: "Loading", variant: "ring"},
+  {description: "Fetching", variant: "classic"},
+  {description: "Preparing", variant: "dots"},
+  {description: "Connecting", variant: "pulse"},
+  {description: "Reading a file", variant: "scan"},
+  {description: "Working through steps", variant: "grid"},
+  {description: "Organizing", variant: "shuffle"},
+  {description: "Listening", variant: "wave"},
+  {description: "Thinking", variant: "sparkle"},
+  {description: "Reasoning", variant: "atom"},
+  {description: "Shaping a plan", variant: "morph"},
+  {description: "Planning", variant: "helix"},
+  {description: "Solving", variant: "twist"},
+  {description: "Open-ended thinking", variant: "infinity"},
+];
+
+export function Default() {
+  return (
+    <div className="grid grid-cols-3 gap-6 sm:grid-cols-7">
+      {variants.map(({description, variant}) => (
+        <div key={variant} className="flex flex-col items-center gap-2">
+          <Loader aria-label={description} size="lg" variant={variant} />
+          <code className="text-muted text-xs">{variant}</code>
+        </div>
+      ))}
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Anatomy
+
+```tsx
+import {Loader} from "@vezham/react-pro-v3";
+
+<Loader variant="sparkle">
+  <Loader.Indicator />
+  <Loader.Label>Thinking</Loader.Label> {/* Optional */}
+</Loader>;
+```
+
+## With Label
+
+Pass `label` to show text next to the indicator. Screen readers read the label instead of "Loading".
+
+<ComponentPreview name="pro-loader-with-label">
+
+````tsx
+"use client";
+
+import type {LoaderVariant} from "@vezham/react-pro-v3";
+
+import {Loader} from "@vezham/react-pro-v3";
+
+const rows: {label: string; variant: LoaderVariant}[] = [
+  {label: "Fetching results", variant: "classic"},
+  {label: "Reading report.pdf", variant: "scan"},
+  {label: "Running 3 of 5 steps", variant: "grid"},
+  {label: "Organizing your notes", variant: "shuffle"},
+  {label: "Listening", variant: "wave"},
+  {label: "Brainstorming ideas", variant: "sparkle"},
+  {label: "Reasoning through options", variant: "atom"},
+  {label: "Drafting a plan", variant: "morph"},
+  {label: "Planning next steps", variant: "helix"},
+  {label: "Solving the equation", variant: "twist"},
+];
+
+export function WithLabel() {
+  return (
+    <div className="flex flex-col gap-3">
+      {rows.map(({label, variant}) => (
+        <Loader key={variant} label={label} size="sm" variant={variant} />
+      ))}
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Sizes
+
+`size` is `sm` (16px), `md` (20px), or `lg` (24px). The `infinity` variant is 1.5 times as wide. To match a HeroUI `Spinner`, use `sm` for `sm` (16px) and `lg` for `md` (24px).
+
+<ComponentPreview name="pro-loader-sizes">
+
+````tsx
+"use client";
+
+import {Loader} from "@vezham/react-pro-v3";
+
+const sizes = ["sm", "md", "lg"] as const;
+
+export function Sizes() {
+  return (
+    <div className="flex items-end gap-8">
+      {sizes.map((size) => (
+        <div key={size} className="flex flex-col items-center gap-2">
+          <Loader size={size} variant="grid" />
+          <code className="text-muted text-xs">{size}</code>
+        </div>
+      ))}
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Colors
+
+`color` takes the same values as `Spinner`: `accent` (default), `current`, `success`, `warning`, or `danger`. `current` inherits the text color.
+
+```tsx
+<Loader color="success" label="Saved" variant="pulse" />
+```
+
+## Composition
+
+Use `Loader.Indicator` and `Loader.Label` to put custom content, such as `TextShimmer`, in the label.
+
+<ComponentPreview name="pro-loader-composition">
+
+````tsx
+"use client";
+
+import {Loader, TextShimmer} from "@vezham/react-pro-v3";
+
+export function Composition() {
+  return (
+    <Loader size="sm" variant="infinity">
+      <Loader.Indicator />
+      <Loader.Label>
+        <TextShimmer>Thinking</TextShimmer>
+      </Loader.Label>
+    </Loader>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+The Loader component uses these CSS classes:
+
+#### Base Classes
+
+* `.loader`: Root element
+* `.loader__indicator`: Animated indicator
+* `.loader__label`: Visible label
+* `.loader__fallback`: Visually hidden status text, rendered when there is no label
+
+#### Size Classes
+
+* `.loader--sm` / `.loader--lg`: Size modifiers (`md` is the default)
+
+#### Variant Classes
+
+* `.loader__indicator--{variant}`: Variant modifier, for example `--ring`
+
+#### Color Classes
+
+* `.loader--accent` / `.loader--current` / `.loader--success` / `.loader--warning` / `.loader--danger`: Color modifiers
+
+The indicator follows `color`. A text color utility on the root, such as `text-muted`, wins over it. The label stays muted.
+
+The internal drawing classes inside `Loader.Indicator` (such as `.loader__track` and `.loader__{variant}-*`) are intentionally omitted; pass children to `Loader.Indicator` to replace the drawing.
+
+### Data Attributes
+
+* `[data-variant]` on `.loader`: Indicator variant
+* `[data-size]` on `.loader`: Indicator size
+
+### CSS Variables
+
+* `--loader-size`: Indicator size, set on the root from `size`
+* `--loader-radius`: Rounds the corners of `scan`, `grid`, and `shuffle`; set on the root and follows the theme `--radius`
+
+## API Reference
+
+### Loader
+
+The root has `role="status"`, so screen readers announce changes without interrupting.
+
+| Prop         | Type                                                                                                                                                        | Default     | Description                                                             |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------- |
+| `variant`    | `"ring" \| "classic" \| "dots" \| "pulse" \| "scan" \| "grid" \| "shuffle" \| "wave" \| "sparkle" \| "atom" \| "morph" \| "helix" \| "twist" \| "infinity"` | `"ring"`    | Indicator style                                                         |
+| `size`       | `"sm" \| "md" \| "lg"`                                                                                                                                      | `"md"`      | Indicator size: 16, 20 or 24px                                          |
+| `color`      | `"accent" \| "current" \| "success" \| "warning" \| "danger"`                                                                                               | `"accent"`  | Indicator color, as on `Spinner`                                        |
+| `label`      | `string`                                                                                                                                                    | -           | Visible text rendered in `Loader.Label`. Ignored when `children` is set |
+| `aria-label` | `string`                                                                                                                                                    | `"Loading"` | Hidden status text when there is no label. With a label, names the root |
+| `children`   | `ReactNode`                                                                                                                                                 | -           | Custom composition of `Loader.Indicator` and `Loader.Label`             |
+| `className`  | `string`                                                                                                                                                    | -           | Additional classes, including text color utilities                      |
+
+Also supports render props from HeroUI `dom.span`.
+
+### Loader.Indicator
+
+Animated indicator for the root's `variant`, hidden from screen readers. Under `prefers-reduced-motion: reduce`, it stops on a still frame. Supports native `svg` props.
+
+| Prop       | Type        | Default | Description                                                   |
+| ---------- | ----------- | ------- | ------------------------------------------------------------- |
+| `children` | `ReactNode` | -       | SVG content that replaces the drawing. Set `viewBox` to match |
+
+### Loader.Label
+
+Visible status text. It replaces the hidden "Loading" text anywhere inside the root. In server markup, only a label placed directly inside the root or in a fragment replaces it; a label inside another component replaces it once mounted. Supports native `span` props.
+
+## Accessibility
+
+* To announce new work, keep the loader mounted and update `label`. Screen readers may miss a loader that mounts together with its text.
+* Pass `aria-hidden` when a parent already announces the status, such as a pending button.
+* Use one loader per region and describe nested work in its label.

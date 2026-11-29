@@ -1,38 +1,38 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { KPIGroup, TrendChip, Widget } from '@vezham/react-pro-v3'
-import { KPI } from '@vezham/react-pro-v3/kpi'
+import {KPIGroup, TrendChip, Widget} from "@vezham/react-pro-v3";
+import {KPI} from "@vezham/react-pro-v3/kpi";
 
 const sparklineUp = [
-  { value: 30 },
-  { value: 35 },
-  { value: 28 },
-  { value: 42 },
-  { value: 38 },
-  { value: 45 },
-  { value: 50 },
-  { value: 48 },
-  { value: 55 },
-  { value: 60 },
-  { value: 58 },
-  { value: 65 }
-]
+  {value: 30},
+  {value: 35},
+  {value: 28},
+  {value: 42},
+  {value: 38},
+  {value: 45},
+  {value: 50},
+  {value: 48},
+  {value: 55},
+  {value: 60},
+  {value: 58},
+  {value: 65},
+];
 
 const sparklineDown = [
-  { value: 65 },
-  { value: 60 },
-  { value: 62 },
-  { value: 55 },
-  { value: 58 },
-  { value: 52 },
-  { value: 50 },
-  { value: 48 },
-  { value: 45 },
-  { value: 42 },
-  { value: 44 },
-  { value: 40 }
-]
+  {value: 65},
+  {value: 60},
+  {value: 62},
+  {value: 55},
+  {value: 58},
+  {value: 52},
+  {value: 50},
+  {value: 48},
+  {value: 45},
+  {value: 42},
+  {value: 44},
+  {value: 40},
+];
 
 export function WithKPIs() {
   return (
@@ -124,5 +124,5 @@ export function WithKPIs() {
         </KPIGroup>
       </Widget.Content>
     </Widget>
-  )
+  );
 }

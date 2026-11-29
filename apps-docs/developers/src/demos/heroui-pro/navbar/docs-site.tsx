@@ -1,18 +1,14 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Display, Moon, Sun } from '@gravity-ui/icons'
-import { useState } from 'react'
+import {Display, Moon, Sun} from "@gravity-ui/icons";
+import {Kbd, SearchField} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { Navbar, Segment } from '@vezham/react-pro-v3'
-import { Kbd, SearchField } from '@vezham/react-v3'
+import {Navbar, Segment} from "@vezham/react-pro-v3";
 
 const BrandLogo = () => (
-  <svg
-    fill="none"
-    height="22"
-    viewBox="0 0 83 26"
-    xmlns="http://www.w3.org/2000/svg">
+  <svg fill="none" height="22" viewBox="0 0 83 26" xmlns="http://www.w3.org/2000/svg">
     <path
       d="M0.536865 6.72737V14.2058C0.536865 14.5593 0.718555 14.8878 1.01747 15.0747L6.11609 18.2631C6.79552 18.688 7.67556 18.1977 7.67556 17.3942V11.108C7.67556 10.7463 7.86565 10.4115 8.1757 10.2271L11.2858 8.37825V24.4895C11.2858 25.2902 12.1606 25.781 12.8402 25.3616L18.1026 22.1136C18.4045 21.9273 18.5883 21.5972 18.5883 21.2415V5.77018C18.5883 4.97334 17.7212 4.48199 17.0414 4.89359L11.2858 8.37825V1.51066C11.2858 0.715978 10.4229 0.224316 9.74303 0.631596L1.03414 5.84829C0.725738 6.03305 0.536865 6.36691 0.536865 6.72737Z"
       fill="currentColor"
@@ -34,15 +30,15 @@ const BrandLogo = () => (
       fill="currentColor"
     />
   </svg>
-)
+);
 const navItems = [
-  { href: '#docs', label: 'Docs' },
-  { href: '#pro', label: 'Pro' },
-  { href: '#blog', label: 'Blog' }
-]
+  {href: "#docs", label: "Docs"},
+  {href: "#pro", label: "Pro"},
+  {href: "#blog", label: "Blog"},
+];
 
 export function DocsSite() {
-  const [currentItem, setCurrentItem] = useState('#docs')
+  const [currentItem, setCurrentItem] = useState("#docs");
 
   return (
     <div className="border-border w-full overflow-hidden rounded-xl border">
@@ -56,16 +52,17 @@ export function DocsSite() {
           </Navbar.Brand>
 
           <Navbar.Content className="hidden gap-0 md:flex">
-            {navItems.map(item => (
+            {navItems.map((item) => (
               <Navbar.Item
                 key={item.href}
                 className="px-2"
                 href={item.href}
                 isCurrent={item.href === currentItem}
-                onClick={e => {
-                  e.preventDefault()
-                  setCurrentItem(item.href)
-                }}>
+                onClick={(e) => {
+                  e.preventDefault();
+                  setCurrentItem(item.href);
+                }}
+              >
                 {item.label}
               </Navbar.Item>
             ))}
@@ -77,13 +74,11 @@ export function DocsSite() {
             <SearchField
               aria-label="Search documentation"
               className="w-[200px]"
-              variant="secondary">
+              variant="secondary"
+            >
               <SearchField.Group className="h-8">
                 <SearchField.SearchIcon />
-                <SearchField.Input
-                  className="w-16"
-                  placeholder="Search docs…"
-                />
+                <SearchField.Input className="w-16" placeholder="Search docs…" />
                 <Kbd className="pointer-events-none mr-1.5 text-xs">
                   <Kbd.Abbr keyValue="command" />
                   <Kbd.Content>K</Kbd.Content>
@@ -92,22 +87,13 @@ export function DocsSite() {
             </SearchField>
 
             <Segment className="gap-0" defaultSelectedKey="system" size="sm">
-              <Segment.Item
-                aria-label="Light"
-                className="size-[28px] px-0"
-                id="light">
+              <Segment.Item aria-label="Light" className="size-[28px] px-0" id="light">
                 <Sun className="size-3.5" />
               </Segment.Item>
-              <Segment.Item
-                aria-label="Dark"
-                className="size-[28px] px-0"
-                id="dark">
+              <Segment.Item aria-label="Dark" className="size-[28px] px-0" id="dark">
                 <Moon className="size-3.5" />
               </Segment.Item>
-              <Segment.Item
-                aria-label="System"
-                className="size-[28px] px-0"
-                id="system">
+              <Segment.Item aria-label="System" className="size-[28px] px-0" id="system">
                 <Display className="size-3.5" />
               </Segment.Item>
             </Segment>
@@ -115,20 +101,21 @@ export function DocsSite() {
         </Navbar.Header>
 
         <Navbar.Menu>
-          {navItems.map(item => (
+          {navItems.map((item) => (
             <Navbar.MenuItem
               key={item.href}
               href={item.href}
               isCurrent={item.href === currentItem}
-              onClick={e => {
-                e.preventDefault()
-                setCurrentItem(item.href)
-              }}>
+              onClick={(e) => {
+                e.preventDefault();
+                setCurrentItem(item.href);
+              }}
+            >
               {item.label}
             </Navbar.MenuItem>
           ))}
         </Navbar.Menu>
       </Navbar>
     </div>
-  )
+  );
 }

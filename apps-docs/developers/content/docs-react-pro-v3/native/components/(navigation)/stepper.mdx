@@ -1,29 +1,18 @@
 ---
-title: 'Stepper'
-description: 'A multi-step progress indicator for guiding users through sequential workflows.'
+title: "Stepper"
+description: "A multi-step progress indicator for guiding users through sequential workflows."
 sourceUrl: https://heroui.pro/docs/native/components/stepper
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/stepper-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/stepper-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/stepper"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="Stepper preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/stepper-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/stepper-docs-dark.mp4" href="https://heroui.pro/docs/native/components/stepper" linkLabel="Preview on HeroUI Pro" aria-label="Stepper preview" />
 
 ## Import
 
 ```tsx
-import { Stepper } from 'heroui-native-pro'
+import { Stepper } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -47,20 +36,21 @@ import { Stepper } from 'heroui-native-pro'
     </Stepper.Content>
   </Stepper.Step>
 </Stepper>
+
 ```
 
-- **Stepper**: Root container that manages step state, orientation, and animation context. Controls which step is active via controlled or uncontrolled mode.
-- **Stepper.Step**: Pressable container for an individual step. Automatically receives its index and status (`inactive`, `active`, `complete`).
-- **Stepper.Rail**: Relative wrapper for the indicator and separator. Renders `Indicator` and `Separator` by default when children are omitted; `Separator` is omitted on step index `0`.
-- **Stepper.Indicator**: Visual circle for each step. Renders `IndicatorCheck` and `IndicatorNumber` by default when children are omitted.
-- **Stepper.IndicatorCheck**: Animated check icon that draws in when the step is complete.
-- **Stepper.IndicatorNumber**: 1-based step number label displayed inside the indicator.
-- **Stepper.Separator**: Connector line between steps. Renders `SeparatorTrack` and `SeparatorFill` by default when children are omitted.
-- **Stepper.SeparatorTrack**: Static background track behind the separator fill.
-- **Stepper.SeparatorFill**: Animated accent fill layered on the track, driven by root progress.
-- **Stepper.Content**: Container for step title, description, and any additional content.
-- **Stepper.Title**: Text label for the step title.
-- **Stepper.Description**: Text label for the step description.
+* **Stepper**: Root container that manages step state, orientation, and animation context. Controls which step is active via controlled or uncontrolled mode.
+* **Stepper.Step**: Pressable container for an individual step. Automatically receives its index and status (`inactive`, `active`, `complete`).
+* **Stepper.Rail**: Relative wrapper for the indicator and separator. Renders `Indicator` and `Separator` by default when children are omitted; `Separator` is omitted on step index `0`.
+* **Stepper.Indicator**: Visual circle for each step. Renders `IndicatorCheck` and `IndicatorNumber` by default when children are omitted.
+* **Stepper.IndicatorCheck**: Animated check icon that draws in when the step is complete.
+* **Stepper.IndicatorNumber**: 1-based step number label displayed inside the indicator.
+* **Stepper.Separator**: Connector line between steps. Renders `SeparatorTrack` and `SeparatorFill` by default when children are omitted.
+* **Stepper.SeparatorTrack**: Static background track behind the separator fill.
+* **Stepper.SeparatorFill**: Animated accent fill layered on the track, driven by root progress.
+* **Stepper.Content**: Container for step title, description, and any additional content.
+* **Stepper.Title**: Text label for the step title.
+* **Stepper.Description**: Text label for the step description.
 
 ## Usage
 
@@ -85,6 +75,7 @@ The Stepper component uses compound parts to create a step-by-step indicator. St
     </Stepper.Content>
   </Stepper.Step>
 </Stepper>
+
 ```
 
 ### Horizontal Orientation
@@ -112,6 +103,7 @@ Display steps in a horizontal layout.
     </Stepper.Content>
   </Stepper.Step>
 </Stepper>
+
 ```
 
 ### Controlled Step
@@ -135,6 +127,7 @@ const [currentStep, setCurrentStep] = useState(0);
     </Stepper.Content>
   </Stepper.Step>
 </Stepper>
+
 ```
 
 ### Custom Indicator
@@ -154,6 +147,7 @@ Replace the default indicator content with custom icons per step.
     <Stepper.Title>...</Stepper.Title>
   </Stepper.Content>
 </Stepper.Step>
+
 ```
 
 ### Custom Separator Colors
@@ -175,6 +169,7 @@ Override separator and indicator colors using className on each compound part.
     <Stepper.Title>...</Stepper.Title>
   </Stepper.Content>
 </Stepper.Step>
+
 ```
 
 ### Disabled Animation
@@ -190,33 +185,35 @@ Disable all stepper animations using the root `animation` prop.
     </Stepper.Content>
   </Stepper.Step>
 </Stepper>
+
 ```
 
 ## Example
 
 ```tsx
-import { Button } from 'heroui-native'
-import { Stepper } from 'heroui-native-pro'
-import { useState } from 'react'
-import { Text, View } from 'react-native'
+import { Button } from 'heroui-native';
+import { Stepper } from 'heroui-native-pro';
+import { useState } from 'react';
+import { Text, View } from 'react-native';
 
 const STEPS = [
   { description: 'Create your account', title: 'Account' },
   { description: 'Set up your profile', title: 'Profile' },
   { description: 'Configure preferences', title: 'Settings' },
-  { description: 'Review and confirm', title: 'Review' }
-]
+  { description: 'Review and confirm', title: 'Review' },
+];
 
 export default function StepperExample() {
-  const [currentStep, setCurrentStep] = useState(0)
+  const [currentStep, setCurrentStep] = useState(0);
 
   return (
     <View className="flex-1 justify-center px-5">
       <Stepper
         orientation="vertical"
         currentStep={currentStep}
-        onStepChange={setCurrentStep}>
-        {STEPS.map(s => (
+        onStepChange={setCurrentStep}
+      >
+        {STEPS.map((s) => (
           <Stepper.Step key={s.title}>
             <Stepper.Rail />
             <Stepper.Content>
@@ -231,25 +228,26 @@ export default function StepperExample() {
           size="sm"
           variant="outline"
           isDisabled={currentStep <= 0}
-          onPress={() => setCurrentStep(n => Math.max(0, n - 1))}>
+          onPress={() => setCurrentStep((n) => Math.max(0, n - 1))}
+        >
           Prev
         </Button>
-        <Text className="text-muted w-10 text-center text-xs">
+        <Text className="w-10 text-center text-muted text-xs">
           {`${currentStep + 1} / ${STEPS.length}`}
         </Text>
         <Button
           size="sm"
           variant="outline"
           isDisabled={currentStep >= STEPS.length - 1}
-          onPress={() =>
-            setCurrentStep(n => Math.min(STEPS.length - 1, n + 1))
-          }>
+          onPress={() => setCurrentStep((n) => Math.min(STEPS.length - 1, n + 1))}
+        >
           Next
         </Button>
       </View>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -277,10 +275,10 @@ export default function StepperExample() {
 
 Animation configuration for the stepper root. Can be:
 
-- `false` or `"disabled"`: Disable only root progress animation
-- `"disable-all"`: Disable all animations including children
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable only root progress animation
+* `"disable-all"`: Disable all animations including children
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop                    | type                                     | default                                              | description                                      |
 | ----------------------- | ---------------------------------------- | ---------------------------------------------------- | ------------------------------------------------ |
@@ -433,9 +431,10 @@ Animation configuration for the stepper root. Can be:
 Hook to access the stepper root context. Must be used within a `Stepper` component.
 
 ```tsx
-import { useStepper } from 'heroui-native-pro'
+import { useStepper } from 'heroui-native-pro';
 
-const { currentStep, onStepChange, orientation } = useStepper()
+const { currentStep, onStepChange, orientation } = useStepper();
+
 ```
 
 #### Returns
@@ -453,9 +452,10 @@ const { currentStep, onStepChange, orientation } = useStepper()
 Hook to access the per-step context. Must be used within a `Stepper.Step` component.
 
 ```tsx
-import { useStepperStep } from 'heroui-native-pro'
+import { useStepperStep } from 'heroui-native-pro';
 
-const { index, isLast, status } = useStepperStep()
+const { index, isLast, status } = useStepperStep();
+
 ```
 
 #### Returns
@@ -471,9 +471,10 @@ const { index, isLast, status } = useStepperStep()
 Hook to access the stepper animation context. Must be used within a `Stepper` component.
 
 ```tsx
-import { useStepperAnimation } from 'heroui-native-pro'
+import { useStepperAnimation } from 'heroui-native-pro';
 
-const { progress } = useStepperAnimation()
+const { progress } = useStepperAnimation();
+
 ```
 
 #### Returns

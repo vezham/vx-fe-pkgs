@@ -1,14 +1,15 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Selection} from "@vezham/react-v3";
 
-import { ContextMenu } from '@vezham/react-pro-v3'
-import type { Selection } from '@vezham/react-v3'
-import { Header, Label } from '@vezham/react-v3'
+import {Header, Label} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {ContextMenu} from "@vezham/react-pro-v3";
 
 export function WithSelection() {
-  const [selected, setSelected] = useState<Selection>(new Set(['grid']))
+  const [selected, setSelected] = useState<Selection>(new Set(["grid"]));
 
   return (
     <ContextMenu>
@@ -21,7 +22,8 @@ export function WithSelection() {
         <ContextMenu.Menu
           selectedKeys={selected}
           selectionMode="single"
-          onSelectionChange={setSelected}>
+          onSelectionChange={setSelected}
+        >
           <ContextMenu.Section>
             <Header>View</Header>
             <ContextMenu.Item id="grid" textValue="Grid">
@@ -40,5 +42,5 @@ export function WithSelection() {
         </ContextMenu.Menu>
       </ContextMenu.Popover>
     </ContextMenu>
-  )
+  );
 }

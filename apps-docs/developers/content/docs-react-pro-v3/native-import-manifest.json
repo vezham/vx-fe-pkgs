@@ -1,8 +1,93 @@
 {
   "sourceUrl": "https://heroui.pro/docs/native",
   "package": "heroui-native-pro",
-  "components": 55,
+  "components": 53,
   "pages": [
+    {
+      "path": "getting-started",
+      "title": "Introduction",
+      "sourceUrl": "https://heroui.pro/docs/native/getting-started"
+    },
+    {
+      "path": "getting-started/installation",
+      "title": "Installation",
+      "sourceUrl": "https://heroui.pro/docs/native/getting-started/installation"
+    },
+    {
+      "path": "getting-started/ci-caching",
+      "title": "CI caching",
+      "sourceUrl": "https://heroui.pro/docs/native/getting-started/ci-caching"
+    },
+    {
+      "path": "getting-started/licensing",
+      "title": "Licensing",
+      "sourceUrl": "https://heroui.pro/docs/native/getting-started/licensing"
+    },
+    {
+      "path": "getting-started/figma",
+      "title": "Figma",
+      "sourceUrl": "https://heroui.pro/docs/native/getting-started/figma"
+    },
+    {
+      "path": "getting-started/provider",
+      "title": "Provider",
+      "sourceUrl": "https://heroui.pro/docs/native/getting-started/provider"
+    },
+    {
+      "path": "getting-started/portal",
+      "title": "Portal",
+      "sourceUrl": "https://heroui.pro/docs/native/getting-started/portal"
+    },
+    {
+      "path": "getting-started/colors",
+      "title": "Colors",
+      "sourceUrl": "https://heroui.pro/docs/native/getting-started/colors"
+    },
+    {
+      "path": "getting-started/theming",
+      "title": "Theming",
+      "sourceUrl": "https://heroui.pro/docs/native/getting-started/theming"
+    },
+    {
+      "path": "getting-started/design-systems",
+      "title": "Design Systems",
+      "sourceUrl": "https://heroui.pro/docs/native/getting-started/design-systems"
+    },
+    {
+      "path": "getting-started/styling",
+      "title": "Styling",
+      "sourceUrl": "https://heroui.pro/docs/native/getting-started/styling"
+    },
+    {
+      "path": "getting-started/animation",
+      "title": "Animation",
+      "sourceUrl": "https://heroui.pro/docs/native/getting-started/animation"
+    },
+    {
+      "path": "getting-started/composition",
+      "title": "Composition",
+      "sourceUrl": "https://heroui.pro/docs/native/getting-started/composition"
+    },
+    {
+      "path": "getting-started/overview",
+      "title": "Overview",
+      "sourceUrl": "https://heroui.pro/docs/native/getting-started/overview"
+    },
+    {
+      "path": "getting-started/mcp-server",
+      "title": "MCP Server",
+      "sourceUrl": "https://heroui.pro/docs/native/getting-started/mcp-server"
+    },
+    {
+      "path": "getting-started/agent-skills",
+      "title": "Skills",
+      "sourceUrl": "https://heroui.pro/docs/native/getting-started/agent-skills"
+    },
+    {
+      "path": "getting-started/design-taste",
+      "title": "Design Taste",
+      "sourceUrl": "https://heroui.pro/docs/native/getting-started/design-taste"
+    },
     {
       "path": "components/fab",
       "title": "FAB",
@@ -49,21 +134,6 @@
       "sourceUrl": "https://heroui.pro/docs/native/components/bar-chart"
     },
     {
-      "path": "components/chart-crosshair",
-      "title": "ChartCrosshair",
-      "sourceUrl": "https://heroui.pro/docs/native/components/chart-crosshair"
-    },
-    {
-      "path": "components/chart-indicator",
-      "title": "ChartIndicator",
-      "sourceUrl": "https://heroui.pro/docs/native/components/chart-indicator"
-    },
-    {
-      "path": "components/chart-tooltip",
-      "title": "ChartTooltip",
-      "sourceUrl": "https://heroui.pro/docs/native/components/chart-tooltip"
-    },
-    {
       "path": "components/composed-chart",
       "title": "ComposedChart",
       "sourceUrl": "https://heroui.pro/docs/native/components/composed-chart"
@@ -72,6 +142,11 @@
       "path": "components/line-chart",
       "title": "LineChart",
       "sourceUrl": "https://heroui.pro/docs/native/components/line-chart"
+    },
+    {
+      "path": "components/live-chart",
+      "title": "LiveChart",
+      "sourceUrl": "https://heroui.pro/docs/native/components/live-chart"
     },
     {
       "path": "components/pie-chart",
@@ -114,14 +189,14 @@
       "sourceUrl": "https://heroui.pro/docs/native/components/flip-card"
     },
     {
-      "path": "components/table",
-      "title": "Table",
-      "sourceUrl": "https://heroui.pro/docs/native/components/table"
-    },
-    {
       "path": "components/swipeable-row",
       "title": "SwipeableRow",
       "sourceUrl": "https://heroui.pro/docs/native/components/swipeable-row"
+    },
+    {
+      "path": "components/table",
+      "title": "Table",
+      "sourceUrl": "https://heroui.pro/docs/native/components/table"
     },
     {
       "path": "components/timeline",
@@ -264,104 +339,19 @@
       "sourceUrl": "https://heroui.pro/docs/native/components/segment"
     },
     {
-      "path": "components/split-view",
-      "title": "SplitView",
-      "sourceUrl": "https://heroui.pro/docs/native/components/split-view"
-    },
-    {
       "path": "components/stepper",
       "title": "Stepper",
       "sourceUrl": "https://heroui.pro/docs/native/components/stepper"
     },
     {
+      "path": "components/split-view",
+      "title": "SplitView",
+      "sourceUrl": "https://heroui.pro/docs/native/components/split-view"
+    },
+    {
       "path": "components/swipeable-tabs",
       "title": "SwipeableTabs",
       "sourceUrl": "https://heroui.pro/docs/native/components/swipeable-tabs"
-    },
-    {
-      "path": "getting-started",
-      "title": "Introduction",
-      "sourceUrl": "https://heroui.pro/docs/native/getting-started"
-    },
-    {
-      "path": "getting-started/installation",
-      "title": "Installation",
-      "sourceUrl": "https://heroui.pro/docs/native/getting-started/installation"
-    },
-    {
-      "path": "getting-started/ci-caching",
-      "title": "CI caching",
-      "sourceUrl": "https://heroui.pro/docs/native/getting-started/ci-caching"
-    },
-    {
-      "path": "getting-started/licensing",
-      "title": "Licensing",
-      "sourceUrl": "https://heroui.pro/docs/native/getting-started/licensing"
-    },
-    {
-      "path": "getting-started/figma",
-      "title": "Figma",
-      "sourceUrl": "https://heroui.pro/docs/native/getting-started/figma"
-    },
-    {
-      "path": "getting-started/provider",
-      "title": "Provider",
-      "sourceUrl": "https://heroui.pro/docs/native/getting-started/provider"
-    },
-    {
-      "path": "getting-started/portal",
-      "title": "Portal",
-      "sourceUrl": "https://heroui.pro/docs/native/getting-started/portal"
-    },
-    {
-      "path": "getting-started/colors",
-      "title": "Colors",
-      "sourceUrl": "https://heroui.pro/docs/native/getting-started/colors"
-    },
-    {
-      "path": "getting-started/theming",
-      "title": "Theming",
-      "sourceUrl": "https://heroui.pro/docs/native/getting-started/theming"
-    },
-    {
-      "path": "getting-started/design-systems",
-      "title": "Design Systems",
-      "sourceUrl": "https://heroui.pro/docs/native/getting-started/design-systems"
-    },
-    {
-      "path": "getting-started/styling",
-      "title": "Styling",
-      "sourceUrl": "https://heroui.pro/docs/native/getting-started/styling"
-    },
-    {
-      "path": "getting-started/animation",
-      "title": "Animation",
-      "sourceUrl": "https://heroui.pro/docs/native/getting-started/animation"
-    },
-    {
-      "path": "getting-started/composition",
-      "title": "Composition",
-      "sourceUrl": "https://heroui.pro/docs/native/getting-started/composition"
-    },
-    {
-      "path": "getting-started/overview",
-      "title": "Overview",
-      "sourceUrl": "https://heroui.pro/docs/native/getting-started/overview"
-    },
-    {
-      "path": "getting-started/mcp-server",
-      "title": "MCP Server",
-      "sourceUrl": "https://heroui.pro/docs/native/getting-started/mcp-server"
-    },
-    {
-      "path": "getting-started/agent-skills",
-      "title": "Skills",
-      "sourceUrl": "https://heroui.pro/docs/native/getting-started/agent-skills"
-    },
-    {
-      "path": "getting-started/design-taste",
-      "title": "Design Taste",
-      "sourceUrl": "https://heroui.pro/docs/native/getting-started/design-taste"
     }
   ]
 }

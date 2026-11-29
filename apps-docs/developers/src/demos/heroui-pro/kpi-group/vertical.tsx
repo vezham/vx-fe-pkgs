@@ -1,8 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { KPIGroup } from '@vezham/react-pro-v3'
-import { KPI } from '@vezham/react-pro-v3/kpi'
+import {KPIGroup} from "@vezham/react-pro-v3";
+import {KPI} from "@vezham/react-pro-v3/kpi";
 
 export function Vertical() {
   return (
@@ -13,12 +13,7 @@ export function Vertical() {
             <KPI.Title>Revenue</KPI.Title>
           </KPI.Header>
           <KPI.Content>
-            <KPI.Value
-              currency="USD"
-              maximumFractionDigits={0}
-              style="currency"
-              value={228451}
-            />
+            <KPI.Value currency="USD" maximumFractionDigits={0} style="currency" value={228451} />
             <KPI.Trend trend="up">+3.3%</KPI.Trend>
           </KPI.Content>
         </KPI>
@@ -28,12 +23,7 @@ export function Vertical() {
             <KPI.Title>Expenses</KPI.Title>
           </KPI.Header>
           <KPI.Content>
-            <KPI.Value
-              currency="USD"
-              maximumFractionDigits={0}
-              style="currency"
-              value={25108}
-            />
+            <KPI.Value currency="USD" maximumFractionDigits={0} style="currency" value={25108} />
             <KPI.Trend trend="down">-3.3%</KPI.Trend>
           </KPI.Content>
         </KPI>
@@ -43,16 +33,11 @@ export function Vertical() {
             <KPI.Title>Profit</KPI.Title>
           </KPI.Header>
           <KPI.Content>
-            <KPI.Value
-              currency="USD"
-              maximumFractionDigits={0}
-              style="currency"
-              value={203133}
-            />
+            <KPI.Value currency="USD" maximumFractionDigits={0} style="currency" value={203133} />
             <KPI.Trend trend="up">+4.1%</KPI.Trend>
           </KPI.Content>
         </KPI>
       </KPIGroup>
     </div>
-  )
+  );
 }

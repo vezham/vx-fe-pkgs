@@ -1,29 +1,18 @@
 ---
-title: 'WheelDateTimePicker'
-description: 'A standalone wheel date-time selector built on `WheelPickerGroup` that exchanges an `@internationalized/date` `CalendarDateTime` value.'
+title: "WheelDateTimePicker"
+description: "A standalone wheel date-time selector built on `WheelPickerGroup` that exchanges an `@internationalized/date` `CalendarDateTime` value."
 sourceUrl: https://heroui.pro/docs/native/components/wheel-date-time-picker
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-date-time-picker-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-date-time-picker-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/wheel-date-time-picker"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="WheelDateTimePicker preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-date-time-picker-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-date-time-picker-docs-dark.mp4" href="https://heroui.pro/docs/native/components/wheel-date-time-picker" linkLabel="Preview on HeroUI Pro" aria-label="WheelDateTimePicker preview" />
 
 ## Import
 
 ```tsx
-import { WheelDateTimePicker } from 'heroui-native-pro'
+import { WheelDateTimePicker } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -37,15 +26,16 @@ import { WheelDateTimePicker } from 'heroui-native-pro'
   <WheelDateTimePicker.Indicator />
   <WheelDateTimePicker.Mask />
 </WheelDateTimePicker>
+
 ```
 
-- **WheelDateTimePicker**: Root container. Owns the `CalendarDateTime` value, builds the column item data from `minValue` / `maxValue` / `hourFormat` / `minuteInterval` / `locale`, and drives the underlying `WheelPickerGroup`. When `children` are omitted it renders the full default set (`Date`, `Hour`, `Minute`, `Period` in 12-hour mode, `Indicator`, `Mask`).
-- **WheelDateTimePicker.Date**: Combined day column spanning `[minValue, maxValue]`. The root owns its `name` and `items`; each option's value is an ISO calendar-date string (`"YYYY-MM-DD"`).
-- **WheelDateTimePicker.Hour**: Hour column. Root-owned `name` / `items`.
-- **WheelDateTimePicker.Minute**: Minute column stepped by the active `minuteInterval`. Root-owned `name` / `items`.
-- **WheelDateTimePicker.Period**: AM/PM period column rendered by default in 12-hour mode. Root-owned `name` / `items`.
-- **WheelDateTimePicker.Indicator**: Shared selection band spanning every column (`WheelPickerGroup.Indicator`).
-- **WheelDateTimePicker.Mask**: Top / bottom fade overlays spanning the full group viewport (`WheelPickerGroup.Mask`).
+* **WheelDateTimePicker**: Root container. Owns the `CalendarDateTime` value, builds the column item data from `minValue` / `maxValue` / `hourFormat` / `minuteInterval` / `locale`, and drives the underlying `WheelPickerGroup`. When `children` are omitted it renders the full default set (`Date`, `Hour`, `Minute`, `Period` in 12-hour mode, `Indicator`, `Mask`).
+* **WheelDateTimePicker.Date**: Combined day column spanning `[minValue, maxValue]`. The root owns its `name` and `items`; each option's value is an ISO calendar-date string (`"YYYY-MM-DD"`).
+* **WheelDateTimePicker.Hour**: Hour column. Root-owned `name` / `items`.
+* **WheelDateTimePicker.Minute**: Minute column stepped by the active `minuteInterval`. Root-owned `name` / `items`.
+* **WheelDateTimePicker.Period**: AM/PM period column rendered by default in 12-hour mode. Root-owned `name` / `items`.
+* **WheelDateTimePicker.Indicator**: Shared selection band spanning every column (`WheelPickerGroup.Indicator`).
+* **WheelDateTimePicker.Mask**: Top / bottom fade overlays spanning the full group viewport (`WheelPickerGroup.Mask`).
 
 ## Usage
 
@@ -54,11 +44,12 @@ import { WheelDateTimePicker } from 'heroui-native-pro'
 Bind `value` / `onValueChange` to a `CalendarDateTime`. With no children the picker renders date, hour, minute, an AM/PM period column (12-hour default), indicator, and mask.
 
 ```tsx
-import { CalendarDateTime } from '@internationalized/date'
+import { CalendarDateTime } from '@internationalized/date';
 
 const [value, setValue] = useState(new CalendarDateTime(2026, 6, 1, 9, 30));
 
-<WheelDateTimePicker value={value} onValueChange={setValue} />
+<WheelDateTimePicker value={value} onValueChange={setValue} />;
+
 ```
 
 ### Uncontrolled
@@ -66,12 +57,13 @@ const [value, setValue] = useState(new CalendarDateTime(2026, 6, 1, 9, 30));
 Pass `defaultValue` to seed the initial selection without managing external state.
 
 ```tsx
-import { CalendarDateTime } from '@internationalized/date'
+import { CalendarDateTime } from '@internationalized/date';
 
 <WheelDateTimePicker
   defaultValue={new CalendarDateTime(2026, 6, 1, 9, 30)}
-  onValueChange={next => console.log(next)}
-/>
+  onValueChange={(next) => console.log(next)}
+/>;
+
 ```
 
 ### Bounded date range
@@ -79,7 +71,7 @@ import { CalendarDateTime } from '@internationalized/date'
 Limit the selectable days with `minValue` / `maxValue` (`CalendarDate`). When omitted, the range defaults to today through today + 1 year, and is always widened to include the active `value`.
 
 ```tsx
-import { getLocalTimeZone, today } from '@internationalized/date'
+import { today, getLocalTimeZone } from '@internationalized/date';
 
 const start = today(getLocalTimeZone());
 
@@ -88,7 +80,8 @@ const start = today(getLocalTimeZone());
   maxValue={start.add({ months: 3 })}
   value={value}
   onValueChange={setValue}
-/>
+/>;
+
 ```
 
 ### 24-hour mode
@@ -97,6 +90,7 @@ Set `hourFormat={24}` for a `0`–`23` hour column with no period column.
 
 ```tsx
 <WheelDateTimePicker hourFormat={24} value={value} onValueChange={setValue} />
+
 ```
 
 ### Minute interval
@@ -109,6 +103,7 @@ Step the minute column with `minuteInterval` for appointment-style selection.
   value={value}
   onValueChange={setValue}
 />
+
 ```
 
 ### Localized labels
@@ -117,6 +112,7 @@ Localize the date and AM/PM labels via `locale`. The stored period value stays t
 
 ```tsx
 <WheelDateTimePicker locale="zh-CN" value={value} onValueChange={setValue} />
+
 ```
 
 ### Custom date label
@@ -131,6 +127,7 @@ Override the date column label formatting with `formatDate`.
     isToday ? 'Today' : `${date.month}/${date.day}`
   }
 />
+
 ```
 
 ### Commit on rest
@@ -141,8 +138,9 @@ Override the date column label formatting with `formatDate`.
 <WheelDateTimePicker
   value={value}
   onValueChange={setValue}
-  onValueCommit={next => saveDateTime(next)}
+  onValueCommit={(next) => saveDateTime(next)}
 />
+
 ```
 
 ### Custom composition
@@ -154,7 +152,8 @@ Pass children to take full ownership of column order, content, and styling. Styl
   hourFormat={24}
   itemHeight={56}
   value={value}
-  onValueChange={setValue}>
+  onValueChange={setValue}
+>
   <WheelDateTimePicker.Date
     classNames={{ itemLabel: 'text-lg font-semibold' }}
   />
@@ -169,6 +168,7 @@ Pass children to take full ownership of column order, content, and styling. Styl
   />
   <WheelDateTimePicker.Mask />
 </WheelDateTimePicker>
+
 ```
 
 ### Disabled
@@ -180,6 +180,7 @@ Block interaction and dim the picker with `isDisabled`.
   isDisabled
   defaultValue={new CalendarDateTime(2026, 6, 1, 10, 45)}
 />
+
 ```
 
 ## API Reference
@@ -201,7 +202,7 @@ Block interaction and dim the picker with `isDisabled`.
 | `defaultValue`   | `CalendarDateTime`                  | -            | Uncontrolled initial selected date-time                                                                                                          |
 | `isDisabled`     | `boolean`                           | `false`      | Disables interaction for every column                                                                                                            |
 | `className`      | `string`                            | -            | Additional CSS classes for the group container                                                                                                   |
-| `onValueChange`  | `(value: CalendarDateTime) => void` | -            | Fires whenever the selection changes — during scroll, on tap-to-focus, and on imperative column scrolls                                          |
+| `onValueChange`  | `(value: CalendarDateTime) => void` | -            | Fires whenever the selection changes: during scroll, on tap-to-focus, and on imperative column scrolls                                           |
 | `onValueCommit`  | `(value: CalendarDateTime) => void` | -            | Fires exactly once after every column has come to rest                                                                                           |
 | `animation`      | `WheelDateTimePickerRootAnimation`  | -            | Animation configuration. Cascades `disable-all` to the underlying group and its wheels                                                           |
 | `ref`            | `WheelDateTimePickerRootRef`        | -            | Forwarded to the underlying group root `View`                                                                                                    |
@@ -211,8 +212,8 @@ Block interaction and dim the picker with `isDisabled`.
 
 Hour display mode (aliased from `WheelTimePickerHourFormat`).
 
-- `12`: twelve-hour clock with an AM/PM period column.
-- `24`: twenty-four-hour clock without a period column.
+* `12`: twelve-hour clock with an AM/PM period column.
+* `24`: twenty-four-hour clock without a period column.
 
 #### WheelDateTimePickerPeriod
 
@@ -226,10 +227,10 @@ Formats a `CalendarDate` into the label rendered on a row of the date column.
 
 #### WheelDateTimePickerRootAnimation
 
-Animation configuration for the root, aliased from `WheelPickerGroupRootAnimation`. The root owns no animated styles of its own — this prop only cascades the `disable-all` state to the underlying group and its wheels.
+Animation configuration for the root, aliased from `WheelPickerGroupRootAnimation`. The root owns no animated styles of its own: this prop only cascades the `disable-all` state to the underlying group and its wheels.
 
-- `"disable-all"`: Disable all animations including the columns (rows snap without fading or scaling).
-- `undefined`: Use default animations.
+* `"disable-all"`: Disable all animations including the columns (rows snap without fading or scaling).
+* `undefined`: Use default animations.
 
 #### WheelDateTimePickerValues
 

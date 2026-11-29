@@ -2,7 +2,7 @@
 
 Documented usage examples from the authenticated HeroUI Pro MCP, adapted for
 this internal documentation app. The installed package is exposed as
-`@vezham/react-pro-v3` (`@heroui-pro/react@1.0.0-beta.10`); base components use
+`@vezham/react-pro-v3` (`@heroui-pro/react@1.0.0`); base components use
 `@vezham/react-v3`.
 
 The examples use the installed components. No package implementation source is

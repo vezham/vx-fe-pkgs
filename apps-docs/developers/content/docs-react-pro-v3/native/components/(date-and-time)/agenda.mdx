@@ -1,31 +1,20 @@
 ---
-title: 'Agenda'
-description: 'A full calendar surface for mobile: a collapsible month calendar on top of a horizontally paged day / week / month body with draggable, resizable events.'
+title: "Agenda"
+description: "A full calendar surface for mobile: a collapsible month calendar on top of a horizontally paged day / week / month body with draggable, resizable events."
 sourceUrl: https://heroui.pro/docs/native/components/agenda
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/agenda-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/agenda-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/agenda"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="Agenda preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/agenda-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/agenda-docs-dark.mp4" href="https://heroui.pro/docs/native/components/agenda" linkLabel="Preview on HeroUI Pro" aria-label="Agenda preview" />
 
 > `Agenda` uses [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) for all date values (`CalendarDate` for days, `CalendarDateTime` for event start/end). Event drag-and-drop requires the optional peer dependency [`react-native-reanimated-dnd`](https://reanimated-dnd-docs.vercel.app); without it, events render but cannot be moved or resized.
 
 ## Import
 
 ```tsx
-import { Agenda, useAgenda } from 'heroui-native-pro'
+import { Agenda, useAgenda } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -35,7 +24,7 @@ State is built by the `useAgenda(options)` hook and spread into the root:
 ```tsx
 const agenda = useAgenda({
   events,
-  defaultView: 'week'
+  defaultView: 'week',
 });
 
 <Agenda {...agenda}>
@@ -50,9 +39,7 @@ const agenda = useAgenda({
         <Agenda.TodayButton />
         <Calendar.NavButton slot="next" />
       </Agenda.CalendarHeader>
-      <Agenda.CalendarGrid>
-        {date => <Calendar.Cell date={date} />}
-      </Agenda.CalendarGrid>
+      <Agenda.CalendarGrid>{(date) => <Calendar.Cell date={date} />}</Agenda.CalendarGrid>
       <Calendar.YearPickerGrid>
         <Calendar.YearPickerGridBody>
           {({ year, isSelected }) => (
@@ -80,60 +67,58 @@ const agenda = useAgenda({
     <Agenda.MonthGrid />
   </Agenda.Body>
   <Agenda.ViewSelector options={['day', 'week', 'month']} />
-</Agenda>
+</Agenda>;
+
 ```
 
 Every level has a default: a childless `<Agenda {...agenda} />` renders the full composition above; a childless `Agenda.Body` renders the whole default page template; a childless `Agenda.TimeGrid` renders the day columns and the current time indicator; a childless `Agenda.DayColumns` renders default `Agenda.Event` cards; a childless `Agenda.Calendar` renders the prewired calendar.
 
-- **Agenda**: Root container. Receives the `useAgenda(options)` state as spread props and wraps everything in a `SplitView` whose snap points derive from the measured header content (collapsed week row / fully expanded calendar).
-- **Agenda.Header**: Top SplitView pane. Measures its natural content height, so anything placed under the calendar automatically expands the snap points.
-- **Agenda.Calendar**: Month calendar (with year picker) bound to the agenda date. Collapses to the week row containing the selected date at the minimum snap point. Children compose the calendar anatomy from raw `Calendar.*` parts plus the two Agenda-measured wrappers below.
-- **Agenda.CalendarHeader**: Measured wrapper around `Calendar.Header`; children compose the header content (year picker trigger, nav buttons, Today button).
-- **Agenda.CalendarGrid**: Measured, collapse-animated month grid wrapping `Calendar.Grid`. Optional render-function children customize day cells via `Calendar.GridBody`'s own API; the default cell shows an event-coverage indicator.
-- **Agenda.Heading**: Localized month + year title for the active date.
-- **Agenda.TodayButton**: Compact outline button that jumps to today and collapses the header.
-- **Agenda.NavButton**: Previous / next agenda navigation (`slot="previous" | "next"`); steps a day, week, or month depending on the current view and collapses the header.
-- **Agenda.DragArea** / **Agenda.DragHandle**: SplitView drag region and pill between the header and the body.
-- **Agenda.Body**: Horizontally paged day / week / month area inside the bottom SplitView pane, kept in sync with the calendar. Children act as the page template, rendered once per pager page under the page context; all collection parts self-gate by the page's view, so one template covers every view.
-- **Agenda.WeekHeader**: Weekday letters row above the time grid on week pages (`showDates` switches to full names + tappable date pills).
-- **Agenda.AllDaySection**: Packed all-day bars above the time grid. Children act as the per-event template (event available via `useAgendaEvent()`).
-- **Agenda.TimeGrid**: Vertically scrollable hour grid with the time gutter, hour lines, and drag drop-guides. Scroll offset is synchronized across pages. Children compose the grid content.
-- **Agenda.DayColumns**: One column per page day. Children act as the per-event template; the default is `Agenda.Event`.
-- **Agenda.Event**: The positioned, draggable, resizable event card. Reads the event from the template context (or an explicit `event` prop). Children customize the card content; the default renders the color tint, accent bar, title, and time.
-- **Agenda.EventTitle** / **Agenda.EventTime**: Text parts bound to the template context event.
-- **Agenda.CurrentTimeIndicator**: Live time badge + line + notch, rendered only on day/week pages containing today.
-- **Agenda.MonthGrid**: Six week rows with multi-day spanning bars and per-cell event chips (`maxEventsPerCell`, `moreLabel`). Children act as the per-event chip content template.
-- **Agenda.ViewSelector**: Floating day / week / month selector built on `Segment`, absolutely positioned at the bottom-center by default. Exposes `Group` / `Indicator` / `Item` / `Label` / `Separator` for custom compositions.
+* **Agenda**: Root container. Receives the `useAgenda(options)` state as spread props and wraps everything in a `SplitView` whose snap points derive from the measured header content (collapsed week row / fully expanded calendar).
+* **Agenda.Header**: Top SplitView pane. Measures its natural content height, so anything placed under the calendar automatically expands the snap points.
+* **Agenda.Calendar**: Month calendar (with year picker) bound to the agenda date. Collapses to the week row containing the selected date at the minimum snap point. Children compose the calendar anatomy from raw `Calendar.*` parts plus the two Agenda-measured wrappers below.
+* **Agenda.CalendarHeader**: Measured wrapper around `Calendar.Header`; children compose the header content (year picker trigger, nav buttons, Today button).
+* **Agenda.CalendarGrid**: Measured, collapse-animated month grid wrapping `Calendar.Grid`. Optional render-function children customize day cells via `Calendar.GridBody`'s own API; the default cell shows an event-coverage indicator.
+* **Agenda.Heading**: Localized month + year title for the active date.
+* **Agenda.TodayButton**: Compact outline button that jumps to today and collapses the header.
+* **Agenda.NavButton**: Previous / next agenda navigation (`slot="previous" | "next"`); steps a day, week, or month depending on the current view and collapses the header.
+* **Agenda.DragArea** / **Agenda.DragHandle**: SplitView drag region and pill between the header and the body.
+* **Agenda.Body**: Horizontally paged day / week / month area inside the bottom SplitView pane, kept in sync with the calendar. Children act as the page template, rendered once per pager page under the page context; all collection parts self-gate by the page's view, so one template covers every view.
+* **Agenda.WeekHeader**: Weekday letters row above the time grid on week pages (`showDates` switches to full names + tappable date pills).
+* **Agenda.AllDaySection**: Packed all-day bars above the time grid. Children act as the per-event template (event available via `useAgendaEvent()`).
+* **Agenda.TimeGrid**: Vertically scrollable hour grid with the time gutter, hour lines, and drag drop-guides. Scroll offset is synchronized across pages. Children compose the grid content.
+* **Agenda.DayColumns**: One column per page day. Children act as the per-event template; the default is `Agenda.Event`.
+* **Agenda.Event**: The positioned, draggable, resizable event card. Reads the event from the template context (or an explicit `event` prop). Children customize the card content; the default renders the color tint, accent bar, title, and time.
+* **Agenda.EventTitle** / **Agenda.EventTime**: Text parts bound to the template context event.
+* **Agenda.CurrentTimeIndicator**: Live time badge + line + notch, rendered only on day/week pages containing today.
+* **Agenda.MonthGrid**: Six week rows with multi-day spanning bars and per-cell event chips (`maxEventsPerCell`, `moreLabel`). Children act as the per-event chip content template.
+* **Agenda.ViewSelector**: Floating day / week / month selector built on `Segment`, absolutely positioned at the bottom-center by default. Exposes `Group` / `Indicator` / `Item` / `Label` / `Separator` for custom compositions.
 
 ## Usage
 
 ### Basic Usage
 
-The only required option is `events`. The Agenda never mutates the array — apply move/resize intents back into your state. Event start/end values are `CalendarDateTime` objects from `@internationalized/date`.
+The only required option is `events`. The Agenda never mutates the array: apply move/resize intents back into your state. Event start/end values are `CalendarDateTime` objects from `@internationalized/date`.
 
 ```tsx
-import type { CalendarDateTime } from '@internationalized/date'
-import { Agenda, type AgendaEvent, useAgenda } from 'heroui-native-pro'
+import type { CalendarDateTime } from '@internationalized/date';
+import { Agenda, useAgenda, type AgendaEvent } from 'heroui-native-pro';
 
-const [events, setEvents] = useState<AgendaEvent[]>(initialEvents)
+const [events, setEvents] = useState<AgendaEvent[]>(initialEvents);
 
-const applyChange = (
-  id: string,
-  start: CalendarDateTime,
-  end: CalendarDateTime
-) => {
-  setEvents(prev =>
-    prev.map(event => (event.id === id ? { ...event, start, end } : event))
-  )
-}
+const applyChange = (id: string, start: CalendarDateTime, end: CalendarDateTime) => {
+  setEvents((prev) =>
+    prev.map((event) => (event.id === id ? { ...event, start, end } : event))
+  );
+};
 
 const agenda = useAgenda({
   events,
   onEventMove: applyChange,
-  onEventResize: applyChange
+  onEventResize: applyChange,
 });
 
-<Agenda {...agenda} />
+<Agenda {...agenda} />;
+
 ```
 
 The hook return is also your window into the agenda from outside the component tree: read `agenda.heading`, `agenda.selectedEventId`, or `agenda.visibleDays`, and drive it with `agenda.setView`, `agenda.setDate`, or `agenda.goToToday` from any surrounding UI.
@@ -144,12 +129,12 @@ Events are plain objects built with `@internationalized/date` helpers. `color` t
 
 ```tsx
 import {
-  Time,
   getLocalTimeZone,
+  Time,
   toCalendarDateTime,
-  today
-} from '@internationalized/date'
-import type { AgendaEvent } from 'heroui-native-pro'
+  today,
+} from '@internationalized/date';
+import type { AgendaEvent } from 'heroui-native-pro';
 
 const event: AgendaEvent = {
   id: 'standup',
@@ -159,8 +144,9 @@ const event: AgendaEvent = {
   color: '#3b82f6',
   isAllDay: false,
   isReadOnly: false,
-  status: 'confirmed'
-}
+  status: 'confirmed',
+};
+
 ```
 
 ### Controlled View and Date
@@ -168,19 +154,20 @@ const event: AgendaEvent = {
 Control the view mode and active date externally with `view` / `onViewChange` and `date` / `onDateChange`. The active date is a `CalendarDate` from `@internationalized/date`.
 
 ```tsx
-import { getLocalTimeZone, today } from '@internationalized/date'
-import { type AgendaView, useAgenda } from 'heroui-native-pro'
+import { getLocalTimeZone, today } from '@internationalized/date';
+import { useAgenda, type AgendaView } from 'heroui-native-pro';
 
-const [view, setView] = useState<AgendaView>('week')
-const [date, setDate] = useState(today(getLocalTimeZone()))
+const [view, setView] = useState<AgendaView>('week');
+const [date, setDate] = useState(today(getLocalTimeZone()));
 
 const agenda = useAgenda({
   events,
   view,
   onViewChange: setView,
   date,
-  onDateChange: setDate
-})
+  onDateChange: setDate,
+});
+
 ```
 
 ### Event Press
@@ -190,8 +177,9 @@ By default, pressing an event toggles the internal selection (`selectedEventId` 
 ```tsx
 const agenda = useAgenda({
   events,
-  onEventPress: event => router.push(`/events/${event.id}`)
-})
+  onEventPress: (event) => router.push(`/events/${event.id}`),
+});
+
 ```
 
 ### Custom Event Templates
@@ -206,7 +194,7 @@ Collection parts render their own data; their children act as a per-item templat
   </Agenda.AllDaySection>
   <Agenda.TimeGrid>
     <Agenda.DayColumns>
-      <Agenda.Event className="bg-surface-secondary border-l-accent border-l-2">
+      <Agenda.Event className="bg-surface-secondary border-l-2 border-l-accent">
         <View className="flex-1">
           <Agenda.EventTitle />
           <Agenda.EventTime className="text-accent" />
@@ -217,6 +205,7 @@ Collection parts render their own data; their children act as a per-item templat
   </Agenda.TimeGrid>
   <Agenda.MonthGrid />
 </Agenda.Body>
+
 ```
 
 ### Custom Calendar Composition
@@ -236,9 +225,7 @@ Collection parts render their own data; their children act as a per-item templat
       <Calendar.NavButton slot="next" />
     </View>
   </Agenda.CalendarHeader>
-  <Agenda.CalendarGrid>
-    {date => <Calendar.Cell date={date} />}
-  </Agenda.CalendarGrid>
+  <Agenda.CalendarGrid>{(date) => <Calendar.Cell date={date} />}</Agenda.CalendarGrid>
   <Calendar.YearPickerGrid>
     <Calendar.YearPickerGridBody>
       {({ year, isSelected }) => (
@@ -247,6 +234,7 @@ Collection parts render their own data; their children act as a per-item templat
     </Calendar.YearPickerGridBody>
   </Calendar.YearPickerGrid>
 </Agenda.Calendar>
+
 ```
 
 ### Header Content Below the Calendar
@@ -258,6 +246,7 @@ Collection parts render their own data; their children act as a per-item templat
   <Agenda.Calendar />
   <UpNextCard />
 </Agenda.Header>
+
 ```
 
 ### Time Grid Configuration
@@ -272,47 +261,50 @@ const agenda = useAgenda({
   slotHeight: 80,
   slotDuration: 60,
   firstDayOfWeek: 'mon',
-  locale: 'en-GB'
-})
+  locale: 'en-GB',
+});
+
 ```
 
 ### Fade Gradients
 
-Two gradient overlays soften scrolling edges: the time grid's top fade (content scrolling under the grid's top edge) and the body's bottom fade (above the floating view selector). Each owner exposes three props — visibility, color, and height. Hide them with `showBottomFade={false}` (body) / `showTopFade={false}` (time grid). The colors default to the theme surface color, matching the body background.
+Two gradient overlays soften scrolling edges: the time grid's top fade (content scrolling under the grid's top edge) and the body's bottom fade (above the floating view selector). Each owner exposes three props: visibility, color, and height. Hide them with `showBottomFade={false}` (body) / `showTopFade={false}` (time grid). The colors default to the theme surface color, matching the body background.
 
 ```tsx
 <Agenda.Body
   className="bg-green-400"
   bottomFadeColor="#4ade80"
-  bottomFadeHeight={80}>
+  bottomFadeHeight={80}
+>
   <Agenda.TimeGrid topFadeColor="#4ade80" topFadeHeight={48}>
     <Agenda.DayColumns />
   </Agenda.TimeGrid>
 </Agenda.Body>
+
 ```
 
 ## Example
 
 ```tsx
 import {
+  getLocalTimeZone,
+  Time,
+  toCalendarDateTime,
+  today,
   type CalendarDate,
   type CalendarDateTime,
-  Time,
-  getLocalTimeZone,
-  toCalendarDateTime,
-  today
-} from '@internationalized/date'
-import { Agenda, type AgendaEvent, useAgenda } from 'heroui-native-pro'
-import { useCallback, useState } from 'react'
-import { View } from 'react-native'
+} from '@internationalized/date';
+import { Agenda, useAgenda, type AgendaEvent } from 'heroui-native-pro';
+import { useCallback, useState } from 'react';
+import { View } from 'react-native';
 
-const TIME_ZONE = getLocalTimeZone()
+const TIME_ZONE = getLocalTimeZone();
 
 const at = (day: CalendarDate, hour: number, minute = 0): CalendarDateTime =>
-  toCalendarDateTime(day, new Time(hour, minute))
+  toCalendarDateTime(day, new Time(hour, minute));
 
 const buildEvents = (): AgendaEvent[] => {
-  const base = today(TIME_ZONE)
+  const base = today(TIME_ZONE);
 
   return [
     {
@@ -320,14 +312,14 @@ const buildEvents = (): AgendaEvent[] => {
       title: 'Daily standup',
       start: at(base, 10, 30),
       end: at(base, 11, 30),
-      color: '#3b82f6'
+      color: '#3b82f6',
     },
     {
       id: 'interview',
       title: 'Interview: RN engineer',
       start: at(base, 10, 0),
       end: at(base, 12, 0),
-      color: '#f59e0b'
+      color: '#f59e0b',
     },
     {
       id: 'locked',
@@ -336,7 +328,7 @@ const buildEvents = (): AgendaEvent[] => {
       end: at(base, 9, 0),
       isReadOnly: true,
       status: 'unconfirmed',
-      color: '#f43f5e'
+      color: '#f43f5e',
     },
     {
       id: 'conference',
@@ -344,31 +336,31 @@ const buildEvents = (): AgendaEvent[] => {
       start: at(base, 0, 0),
       end: at(base.add({ days: 2 }), 0, 0),
       isAllDay: true,
-      color: '#8b5cf6'
-    }
-  ]
-}
+      color: '#8b5cf6',
+    },
+  ];
+};
 
 export default function AgendaExample() {
-  const [events, setEvents] = useState<AgendaEvent[]>(buildEvents)
+  const [events, setEvents] = useState<AgendaEvent[]>(buildEvents);
 
   const applyEventChange = useCallback(
     (id: string, start: CalendarDateTime, end: CalendarDateTime) => {
-      setEvents(prev =>
-        prev.map(event => (event.id === id ? { ...event, start, end } : event))
-      )
+      setEvents((prev) =>
+        prev.map((event) => (event.id === id ? { ...event, start, end } : event))
+      );
     },
     []
-  )
+  );
 
   const agenda = useAgenda({
     events,
     onEventMove: applyEventChange,
-    onEventResize: applyEventChange
-  })
+    onEventResize: applyEventChange,
+  });
 
   return (
-    <View className="pb-safe-offset-2 flex-1 px-4">
+    <View className="flex-1 px-4 pb-safe-offset-2">
       <Agenda {...agenda}>
         <Agenda.Header>
           <Agenda.Calendar />
@@ -380,15 +372,16 @@ export default function AgendaExample() {
         <Agenda.ViewSelector />
       </Agenda>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
 
 ### Agenda
 
-The root also accepts every property of `UseAgendaReturn` — spread the `useAgenda(options)` result into it: `<Agenda {...agenda}>`.
+The root also accepts every property of `UseAgendaReturn` - spread the `useAgenda(options)` result into it: `<Agenda {...agenda}>`.
 
 | prop                   | type                                               | default  | description                                                                                                        |
 | ---------------------- | -------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -410,10 +403,10 @@ The root also accepts every property of `UseAgendaReturn` — spread the `useAge
 
 Alias of `SplitViewRootAnimation`. Can be:
 
-- `false` or `"disabled"`: Disable only root animations
-- `"disable-all"`: Disable all animations including children
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable only root animations
+* `"disable-all"`: Disable all animations including children
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop               | type               | default                                                                                                                           | description                                                              |
 | ------------------ | ------------------ | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -445,7 +438,7 @@ Alias of `SplitViewRootAnimation`. Can be:
 
 ### Agenda.CalendarGrid
 
-Day cells are `Calendar.Cell` parts, so they expose the Calendar cell data attributes (`data-today`, `data-selected`, `data-outside-month`, ...) — see the Calendar documentation.
+Day cells are `Calendar.Cell` parts, so they expose the Calendar cell data attributes (`data-today`, `data-selected`, `data-outside-month`, ...): see the Calendar documentation.
 
 | prop           | type                                   | default | description                                                                                                        |
 | -------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -685,9 +678,9 @@ Set on the `container` and `resizeGrabber` slots. The default styles use them fo
 
 Animation configuration for the press / drag scale feedback. Can be:
 
-- `false` or `"disabled"`: Disable the scale animation
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable the scale animation
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop    | type                                                            | default                                                 | description                                                    |
 | ------- | --------------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------- |
@@ -821,9 +814,10 @@ Extends the `Segment` API except the selection value, which is bound to the agen
 The state builder. Returns `UseAgendaReturn`; spread it into the root: `<Agenda {...agenda}>`.
 
 ```tsx
-import { useAgenda } from 'heroui-native-pro'
+import { useAgenda } from 'heroui-native-pro';
 
-const agenda = useAgenda({ events, defaultView: 'week' })
+const agenda = useAgenda({ events, defaultView: 'week' });
+
 ```
 
 #### UseAgendaOptions
@@ -866,7 +860,7 @@ const agenda = useAgenda({ events, defaultView: 'week' })
 
 #### Returns
 
-`UseAgendaReturn` — the resolved state, layout helpers, actions, and interaction callbacks.
+`UseAgendaReturn`: the resolved state, layout helpers, actions, and interaction callbacks.
 
 | property                 | type                                                                                  | description                                                               |
 | ------------------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
@@ -930,23 +924,25 @@ const agenda = useAgenda({ events, defaultView: 'week' })
 Reads the agenda state anywhere inside the `Agenda` subtree (used by all compound parts internally).
 
 ```tsx
-import { useAgendaContext } from 'heroui-native-pro'
+import { useAgendaContext } from 'heroui-native-pro';
 
-const { view, date, heading, setView, goToToday } = useAgendaContext()
+const { view, date, heading, setView, goToToday } = useAgendaContext();
+
 ```
 
 #### Returns
 
-`AgendaContextValue` — the same state as `UseAgendaReturn` except the `onEventMove` / `onEventResize` / `onEventPress` callbacks.
+`AgendaContextValue`: the same state as `UseAgendaReturn` except the `onEventMove` / `onEventResize` / `onEventPress` callbacks.
 
 ### useAgendaPage
 
 Reads the current pager page inside `Agenda.Body` template children.
 
 ```tsx
-import { useAgendaPage } from 'heroui-native-pro'
+import { useAgendaPage } from 'heroui-native-pro';
 
-const { date, days, weeks, isMonthPage } = useAgendaPage()
+const { date, days, weeks, isMonthPage } = useAgendaPage();
+
 ```
 
 #### Returns
@@ -963,9 +959,10 @@ const { date, days, weeks, isMonthPage } = useAgendaPage()
 Reads the event being rendered inside item templates (`Agenda.DayColumns`, `Agenda.AllDaySection`, `Agenda.MonthGrid` children).
 
 ```tsx
-import { useAgendaEvent } from 'heroui-native-pro'
+import { useAgendaEvent } from 'heroui-native-pro';
 
-const event = useAgendaEvent()
+const event = useAgendaEvent();
+
 ```
 
 #### Returns

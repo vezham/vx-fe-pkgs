@@ -1,17 +1,17 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import {Label} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { ContextMenu } from '@vezham/react-pro-v3'
-import { Label } from '@vezham/react-v3'
+import {ContextMenu} from "@vezham/react-pro-v3";
 
 export function Controlled() {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <p className="text-muted text-sm">Menu is {open ? 'open' : 'closed'}</p>
+      <p className="text-muted text-sm">Menu is {open ? "open" : "closed"}</p>
       <ContextMenu open={open} onOpenChange={setOpen}>
         <ContextMenu.Trigger>
           <div className="border-border text-muted flex h-48 w-80 items-center justify-center rounded-xl border border-dashed text-sm select-none">
@@ -33,5 +33,5 @@ export function Controlled() {
         </ContextMenu.Popover>
       </ContextMenu>
     </div>
-  )
+  );
 }

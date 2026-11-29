@@ -1,8 +1,9 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { EmptyState } from '@vezham/react-pro-v3'
-import { Avatar, Badge, Button } from '@vezham/react-v3'
+import {Avatar, Badge, Button} from "@vezham/react-v3";
+
+import {EmptyState} from "@vezham/react-pro-v3";
 
 export function WithAvatar() {
   return (
@@ -28,8 +29,8 @@ export function WithAvatar() {
           </EmptyState.Media>
           <EmptyState.Title>User Offline</EmptyState.Title>
           <EmptyState.Description>
-            This user is currently offline. You can leave a message to notify
-            them or try again later.
+            This user is currently offline. You can leave a message to notify them or try again
+            later.
           </EmptyState.Description>
         </EmptyState.Header>
         <EmptyState.Content>
@@ -39,5 +40,5 @@ export function WithAvatar() {
         </EmptyState.Content>
       </EmptyState>
     </div>
-  )
+  );
 }

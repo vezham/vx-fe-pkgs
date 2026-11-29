@@ -1,31 +1,21 @@
 ---
-title: 'DateField'
-description: 'A date input field with `dd/mm/yyyy` masking and an optional calendar popup for selecting dates.'
+title: "DateField"
+description: "A date input field with `dd/mm/yyyy` masking and an optional calendar popup for selecting dates."
 sourceUrl: https://heroui.pro/docs/native/components/date-field
+status: updated
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-field-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-field-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/date-field"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="DateField preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-field-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-field-docs-dark.mp4" href="https://heroui.pro/docs/native/components/date-field" linkLabel="Preview on HeroUI Pro" aria-label="DateField preview" />
 
 > `DateField` uses [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) for all date manipulations (`CalendarDate`, calendar systems, time zones, locale-aware formatting). For full context on the date types and helpers exposed through this component's props and callbacks, read the [`@internationalized/date` docs](https://react-aria.adobe.com/internationalized/date/) alongside this page.
 
 ## Import
 
 ```tsx
-import { DateField } from 'heroui-native-pro'
+import { DateField } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -54,26 +44,27 @@ import { DateField } from 'heroui-native-pro'
   </DateField.InputGroup>
   <Description>...</Description>
 </DateField>
+
 ```
 
-- **DateField**: Root container that manages date selection state, open state, input masking mode, and form field context (for Label, Description, FieldError). Supports controlled and uncontrolled modes.
-- **DateField.InputGroup**: Input group wrapper that contains the text input, prefix, and suffix slots.
-- **DateField.Input**: Text input with `dd/mm/yyyy` masked entry. In `"masked"` mode, digits auto-insert `/` separators and blur commits the parsed date. In `"loose"` mode, no masking or parse is applied. Selecting a date in the calendar updates the input text.
-- **DateField.Prefix**: Optional leading slot inside the input group.
-- **DateField.Suffix**: Trailing slot inside the input group. Typically contains the calendar trigger.
-- **DateField.Select**: Pre-wired Select root connected to the DateField context. State props are managed by the root.
-- **DateField.Trigger**: Pressable trigger that opens the calendar overlay. Automatically dismisses the keyboard on press.
-- **DateField.TriggerIndicator**: Indicator icon inside the trigger. Defaults to a calendar icon with a muted background.
-- **DateField.Portal**: Portal wrapper that re-provides DateField context across the portal boundary.
-- **DateField.Overlay**: Backdrop overlay behind the calendar content.
-- **DateField.Content**: Content container for the calendar popup. Supports `"popover"`, `"dialog"`, and `"bottom-sheet"` presentations.
-- **DateField.Calendar**: Pre-wired Calendar root that commits the selected date, updates the input text, and closes the overlay on selection. Uses `Calendar` compound parts as children.
+* **DateField**: Root container that manages date selection state, open state, input masking mode, and form field context (for Label, Description, FieldError). Supports controlled and uncontrolled modes.
+* **DateField.InputGroup**: Input group wrapper that contains the text input, prefix, and suffix slots.
+* **DateField.Input**: Text input with `dd/mm/yyyy` masked entry. In `"masked"` mode, digits auto-insert `/` separators and a complete valid date is committed as you type; incomplete or impossible text (e.g. `02/15/2003`, `31/02/2003`) clears the committed value. In `"loose"` mode, no masking or parse is applied. Selecting a date in the calendar updates the input text.
+* **DateField.Prefix**: Optional leading slot inside the input group.
+* **DateField.Suffix**: Trailing slot inside the input group. Typically contains the calendar trigger.
+* **DateField.Select**: Pre-wired Select root connected to the DateField context. State props are managed by the root.
+* **DateField.Trigger**: Pressable trigger that opens the calendar overlay. Automatically dismisses the keyboard on press.
+* **DateField.TriggerIndicator**: Indicator icon inside the trigger. Defaults to a calendar icon with a muted background.
+* **DateField.Portal**: Portal wrapper that re-provides DateField context across the portal boundary.
+* **DateField.Overlay**: Backdrop overlay behind the calendar content.
+* **DateField.Content**: Content container for the calendar popup. Supports `"popover"`, `"dialog"`, and `"bottom-sheet"` presentations.
+* **DateField.Calendar**: Pre-wired Calendar root that commits the selected date, updates the input text, and closes the overlay on selection. Uses `Calendar` compound parts as children.
 
 ## Usage
 
 ### Basic Usage
 
-The DateField uses masked input by default. Digits auto-insert `/` separators toward `dd/mm/yyyy`. Blur commits the parsed date.
+The DateField uses masked input by default. Digits auto-insert `/` separators toward `dd/mm/yyyy`. A complete valid date is committed as you type, and `onValueChange` receives `undefined` whenever the text stops being a valid date, so the value always matches what the input shows.
 
 ```tsx
 <DateField>
@@ -96,10 +87,10 @@ The DateField uses masked input by default. Digits auto-insert `/` separators to
               </Calendar.Header>
               <Calendar.Grid>
                 <Calendar.GridHeader>
-                  {day => <Calendar.HeaderCell day={day} />}
+                  {(day) => <Calendar.HeaderCell day={day} />}
                 </Calendar.GridHeader>
                 <Calendar.GridBody>
-                  {date => <Calendar.Cell date={date} />}
+                  {(date) => <Calendar.Cell date={date} />}
                 </Calendar.GridBody>
               </Calendar.Grid>
             </DateField.Calendar>
@@ -110,27 +101,60 @@ The DateField uses masked input by default. Digits auto-insert `/` separators to
   </DateField.InputGroup>
   <Description>The field formats as dd/mm/yyyy.</Description>
 </DateField>
+
 ```
+
+### Uncontrolled (recommended)
+
+Prefer `defaultValue` + `onValueChange` and let the field own its value. Typing then re-renders only `DateField.Input`; the rest of the field and the parent screen stay untouched.
+
+```tsx
+import type { DateFieldOption } from 'heroui-native-pro';
+import { useRef } from 'react';
+
+const initialDate: DateFieldOption = {
+  value: '2026-06-15',
+  label: '15/06/2026',
+};
+
+const dateRef = useRef<DateFieldOption | undefined>(initialDate);
+
+<DateField
+  defaultValue={initialDate}
+  onValueChange={(next) => {
+    dateRef.current = next; // read it on submit, no re-render
+  }}
+>
+  <Label>Event date</Label>
+  <DateField.InputGroup>
+    <DateField.Input />
+  </DateField.InputGroup>
+</DateField>;
+
+```
+
+Reach for `value` (controlled) only when the date must be set from outside after mount, for example a form reset, a prefill that arrives later, or syncing with another field. When you do, keep that state in a small component that wraps the field instead of a screen-level form state, so a change re-renders that field only, not every field on the screen.
 
 ### Controlled
 
 Control the selected date externally with `value` and `onValueChange`. The option stores an ISO date string in `value` and a display label shown in the input. You can also control the calendar overlay with `isOpen` and `onOpenChange`.
 
 ```tsx
-import type { DateFieldOption } from 'heroui-native-pro'
-import { useState } from 'react'
+import type { DateFieldOption } from 'heroui-native-pro';
+import { useState } from 'react';
 
 const [selected, setSelected] = useState<DateFieldOption | undefined>({
   value: '2026-06-15',
-  label: '15/06/2026'
-})
+  label: '15/06/2026',
+});
 const [isOpen, setIsOpen] = useState(false);
 
 <DateField
   value={selected}
   onValueChange={setSelected}
   isOpen={isOpen}
-  onOpenChange={setIsOpen}>
+  onOpenChange={setIsOpen}
+>
   <Label>Event date</Label>
   <DateField.InputGroup>
     <DateField.Input />
@@ -150,10 +174,10 @@ const [isOpen, setIsOpen] = useState(false);
               </Calendar.Header>
               <Calendar.Grid>
                 <Calendar.GridHeader>
-                  {day => <Calendar.HeaderCell day={day} />}
+                  {(day) => <Calendar.HeaderCell day={day} />}
                 </Calendar.GridHeader>
                 <Calendar.GridBody>
-                  {date => <Calendar.Cell date={date} />}
+                  {(date) => <Calendar.Cell date={date} />}
                 </Calendar.GridBody>
               </Calendar.Grid>
             </DateField.Calendar>
@@ -162,7 +186,8 @@ const [isOpen, setIsOpen] = useState(false);
       </DateField.Select>
     </DateField.Suffix>
   </DateField.InputGroup>
-</DateField>
+</DateField>;
+
 ```
 
 ### Loose Input Mode
@@ -189,6 +214,7 @@ Set `inputMode="loose"` for plain text without masking or blur parsing. The cale
     </DateField.Suffix>
   </DateField.InputGroup>
 </DateField>
+
 ```
 
 ### Popover Presentation
@@ -215,6 +241,7 @@ Display the calendar in a popover anchored to the trigger.
     </DateField.Suffix>
   </DateField.InputGroup>
 </DateField>
+
 ```
 
 ### Dialog Presentation
@@ -241,6 +268,7 @@ Display the calendar in a centered modal dialog.
     </DateField.Suffix>
   </DateField.InputGroup>
 </DateField>
+
 ```
 
 ### Field States
@@ -268,6 +296,7 @@ Use root props for required, invalid, and disabled states.
   </DateField.InputGroup>
   <Description>Required for logistics.</Description>
 </DateField>
+
 ```
 
 ### Invalid State with FieldError
@@ -296,18 +325,66 @@ Combine `isInvalid` with FieldError to display validation messages.
   <Description hideOnInvalid>Must be a business day.</Description>
   <FieldError>Please enter a valid return date.</FieldError>
 </DateField>
+
 ```
+
+### Validation with details
+
+`onValueChange` passes `details` as its second argument, so you can tell an empty field from partial or impossible input without an extra hook. In `"masked"` mode it is called on every edit; when only the text changed, `value` is the same object as before.
+
+Keep the error state inside a small component per field. The field stays uncontrolled, and an error change re-renders only that field.
+
+```tsx
+import type {
+  DateFieldOption,
+  DateFieldValueChangeDetails,
+} from 'heroui-native-pro';
+import { useState } from 'react';
+
+function getDateError(details: DateFieldValueChangeDetails) {
+  if (details.inputText === '') return undefined;
+  if (!details.isComplete) return 'Finish typing the date';
+  return details.isValid ? undefined : 'Enter a real date';
+}
+
+function EventDateField({
+  onDateChange,
+}: {
+  onDateChange: (date: DateFieldOption | undefined) => void;
+}) {
+  const [error, setError] = useState<string | undefined>();
+
+  return (
+    <DateField
+      isInvalid={error !== undefined}
+      onValueChange={(next, details) => {
+        onDateChange(next);
+        setError(getDateError(details));
+      }}
+    >
+      <Label>Event date</Label>
+      <DateField.InputGroup>
+        <DateField.Input />
+      </DateField.InputGroup>
+      <FieldError>{error}</FieldError>
+    </DateField>
+  );
+}
+
+```
+
+`setError` with an unchanged message is a no-op, so the field re-renders only when the error actually changes, not on every keystroke.
 
 ## Example
 
 ```tsx
-import { Description, FieldError, Label } from 'heroui-native'
-import { Calendar, DateField } from 'heroui-native-pro'
-import { View } from 'react-native'
+import { Description, FieldError, Label } from 'heroui-native';
+import { Calendar, DateField } from 'heroui-native-pro';
+import { View } from 'react-native';
 
 export default function DateFieldExample() {
   return (
-    <View className="flex-1 justify-center gap-12 px-5">
+    <View className="flex-1 justify-center px-5 gap-12">
       <DateField inputMode="masked">
         <Label>Event date (masked)</Label>
         <DateField.InputGroup>
@@ -328,10 +405,10 @@ export default function DateFieldExample() {
                     </Calendar.Header>
                     <Calendar.Grid>
                       <Calendar.GridHeader>
-                        {day => <Calendar.HeaderCell day={day} />}
+                        {(day) => <Calendar.HeaderCell day={day} />}
                       </Calendar.GridHeader>
                       <Calendar.GridBody>
-                        {date => <Calendar.Cell date={date} />}
+                        {(date) => <Calendar.Cell date={date} />}
                       </Calendar.GridBody>
                     </Calendar.Grid>
                   </DateField.Calendar>
@@ -363,10 +440,10 @@ export default function DateFieldExample() {
                     </Calendar.Header>
                     <Calendar.Grid>
                       <Calendar.GridHeader>
-                        {day => <Calendar.HeaderCell day={day} />}
+                        {(day) => <Calendar.HeaderCell day={day} />}
                       </Calendar.GridHeader>
                       <Calendar.GridBody>
-                        {date => <Calendar.Cell date={date} />}
+                        {(date) => <Calendar.Cell date={date} />}
                       </Calendar.GridBody>
                     </Calendar.Grid>
                   </DateField.Calendar>
@@ -379,31 +456,42 @@ export default function DateFieldExample() {
         <FieldError>Please enter a valid return date.</FieldError>
       </DateField>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
 
 ### DateField
 
-| prop            | type                                            | default    | description                                                              |
-| --------------- | ----------------------------------------------- | ---------- | ------------------------------------------------------------------------ |
-| `children`      | `React.ReactNode`                               | -          | Children elements (Label, DateField.InputGroup, Description, FieldError) |
-| `value`         | `DateFieldOption`                               | -          | Controlled selected option                                               |
-| `defaultValue`  | `DateFieldOption`                               | -          | Default selected option for uncontrolled usage                           |
-| `inputMode`     | `DateFieldInputMode`                            | `'masked'` | Input keyboard behavior                                                  |
-| `isDisabled`    | `boolean`                                       | `false`    | Whether the entire field is disabled                                     |
-| `isInvalid`     | `boolean`                                       | `false`    | Whether the field is in an invalid state                                 |
-| `isRequired`    | `boolean`                                       | `false`    | Whether the field is required                                            |
-| `isOpen`        | `boolean`                                       | -          | Controlled open state of the calendar overlay                            |
-| `isDefaultOpen` | `boolean`                                       | -          | Initial open state for uncontrolled usage                                |
-| `locale`        | `string`                                        | -          | BCP 47 locale forwarded to `DateField.Calendar`                          |
-| `className`     | `string`                                        | -          | Additional CSS classes for the root container                            |
-| `animation`     | `AnimationRootDisableAll`                       | -          | Animation configuration for the date field subtree                       |
-| `onValueChange` | `(value: DateFieldOption \| undefined) => void` | -          | Handler called when the selected option changes                          |
-| `onOpenChange`  | `(open: boolean) => void`                       | -          | Handler called when the open state changes                               |
-| `...ViewProps`  | `ViewProps`                                     | -          | All standard React Native View props are supported                       |
+| prop            | type                                                                                  | default    | description                                                                                                  |
+| --------------- | ------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------ |
+| `children`      | `React.ReactNode`                                                                     | -          | Children elements (Label, DateField.InputGroup, Description, FieldError)                                     |
+| `value`         | `DateFieldOption`                                                                     | -          | Controlled selected option                                                                                   |
+| `defaultValue`  | `DateFieldOption`                                                                     | -          | Default selected option for uncontrolled usage                                                               |
+| `inputMode`     | `DateFieldInputMode`                                                                  | `'masked'` | Input keyboard behavior                                                                                      |
+| `isDisabled`    | `boolean`                                                                             | `false`    | Whether the entire field is disabled                                                                         |
+| `isInvalid`     | `boolean`                                                                             | `false`    | Whether the field is in an invalid state                                                                     |
+| `isRequired`    | `boolean`                                                                             | `false`    | Whether the field is required                                                                                |
+| `isOpen`        | `boolean`                                                                             | -          | Controlled open state of the calendar overlay                                                                |
+| `isDefaultOpen` | `boolean`                                                                             | -          | Initial open state for uncontrolled usage                                                                    |
+| `locale`        | `string`                                                                              | -          | BCP 47 locale forwarded to `DateField.Calendar`                                                              |
+| `className`     | `string`                                                                              | -          | Additional CSS classes for the root container                                                                |
+| `animation`     | `AnimationRootDisableAll`                                                             | -          | Animation configuration for the date field subtree                                                           |
+| `onValueChange` | `(value: DateFieldOption \| undefined, details: DateFieldValueChangeDetails) => void` | -          | Called when the date changes, and in `"masked"` mode on every input edit (see `DateFieldValueChangeDetails`) |
+| `onOpenChange`  | `(open: boolean) => void`                                                             | -          | Handler called when the open state changes                                                                   |
+| `...ViewProps`  | `ViewProps`                                                                           | -          | All standard React Native View props are supported                                                           |
+
+#### DateFieldValueChangeDetails
+
+Second argument of `onValueChange`. In `"masked"` mode it is passed on every input edit, even when the date itself did not change, so it can drive validation.
+
+| prop         | type      | description                                                                     |
+| ------------ | --------- | ------------------------------------------------------------------------------- |
+| `inputText`  | `string`  | Text shown in `DateField.Input`, or the formatted date after a calendar pick    |
+| `isComplete` | `boolean` | Whether all `dd/mm/yyyy` digits are typed, valid or not                         |
+| `isValid`    | `boolean` | Whether the text is a real date (`false` for empty, partial or impossible text) |
 
 #### DateFieldOption
 
@@ -416,15 +504,15 @@ export default function DateFieldExample() {
 
 Input keyboard behavior for `DateField.Input`:
 
-- `'masked'` — Digits only, auto-inserts `/` toward `dd/mm/yyyy`. Blur commits the parsed date. `maxLength` is set to `10`. (default)
-- `'loose'` — Plain text, no masking or blur parsing. The calendar still updates the field on selection.
+* `'masked'`: Digits only, auto-inserts `/` toward `dd/mm/yyyy`. A complete valid date is committed; incomplete or impossible text clears the value. `maxLength` is set to `10`. (default)
+* `'loose'`: Plain text, no masking or blur parsing. The calendar still updates the field on selection.
 
 #### AnimationRootDisableAll
 
 Animation configuration for the DateField root. Can be:
 
-- `"disable-all"`: Disable all animations including children (cascades down)
-- `undefined`: Use default animations
+* `"disable-all"`: Disable all animations including children (cascades down)
+* `undefined`: Use default animations
 
 ### DateField.InputGroup
 
@@ -548,11 +636,11 @@ The content component is a union type based on the `presentation` prop.
 
 #### Bottom sheet presentation
 
-| prop                  | type               | default | description                                  |
-| --------------------- | ------------------ | ------- | -------------------------------------------- |
-| `children`            | `React.ReactNode`  | -       | Content (DateField.Calendar)                 |
-| `presentation`        | `'bottom-sheet'`   | -       | Bottom sheet presentation mode               |
-| `...BottomSheetProps` | `BottomSheetProps` | -       | All @gorhom/bottom-sheet props are supported |
+| prop                  | type               | default | description                                                              |
+| --------------------- | ------------------ | ------- | ------------------------------------------------------------------------ |
+| `children`            | `React.ReactNode`  | -       | Content (DateField.Calendar)                                             |
+| `presentation`        | `'bottom-sheet'`   | -       | Bottom sheet presentation mode                                           |
+| `...BottomSheetProps` | `BottomSheetProps` | -       | All `BottomSheet` props except `name` and TrueSheet's own `presentation` |
 
 ### DateField.Calendar
 
@@ -572,16 +660,17 @@ The content component is a union type based on the `presentation` prop.
 Hook to access the DateField input context. Must be used within a `DateField` component.
 
 ```tsx
-import { useDateField } from 'heroui-native-pro'
+import { useDateField } from 'heroui-native-pro';
 
-const { inputMode, inputText, onInputChangeText, onInputBlur } = useDateField()
+const { inputMode, inputText, onInputChangeText, onInputBlur } = useDateField();
+
 ```
 
 #### Returns: DateFieldInputContextValue
 
-| property            | type                     | description                                                                        |
-| ------------------- | ------------------------ | ---------------------------------------------------------------------------------- |
-| `inputMode`         | `DateFieldInputMode`     | Current input mode (`"masked"` or `"loose"`)                                       |
-| `inputText`         | `string`                 | Current draft text in the input                                                    |
-| `onInputChangeText` | `(text: string) => void` | Update the draft text; in masked mode, applies `dd/mm/yyyy` formatting             |
-| `onInputBlur`       | `() => void`             | Commit the draft text on blur; in masked mode, parses and updates the picker value |
+| property            | type                     | description                                                                                       |
+| ------------------- | ------------------------ | ------------------------------------------------------------------------------------------------- |
+| `inputMode`         | `DateFieldInputMode`     | Current input mode (`"masked"` or `"loose"`)                                                      |
+| `inputText`         | `string`                 | Current draft text in the input                                                                   |
+| `onInputChangeText` | `(text: string) => void` | Update the draft text; in masked mode, applies `dd/mm/yyyy` formatting and syncs the picker value |
+| `onInputBlur`       | `() => void`             | Commit the draft text on blur; in masked mode, commits a valid date or clears the picker value    |

@@ -1,5 +1,5 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
 import {
   CircleCheckFill,
@@ -7,63 +7,61 @@ import {
   Flame,
   Gem,
   Layers3Diagonal,
-  Rocket
-} from '@gravity-ui/icons'
+  Rocket,
+} from "@gravity-ui/icons";
+import {Chip, Description, Label} from "@vezham/react-v3";
 
-import { NumberValue, RadioButtonGroup } from '@vezham/react-pro-v3'
-import { Chip, Description, Label } from '@vezham/react-v3'
+import {NumberValue, RadioButtonGroup} from "@vezham/react-pro-v3";
 
 const tiers = [
   {
-    badge: 'Most popular',
-    description: 'For freelancers and solo makers shipping fast.',
+    badge: "Most popular",
+    description: "For freelancers and solo makers shipping fast.",
     icon: <Layers3Diagonal />,
     monthly: 12,
-    title: 'Starter',
-    value: 'starter'
+    title: "Starter",
+    value: "starter",
   },
   {
-    description: 'For small teams scaling their product.',
+    description: "For small teams scaling their product.",
     icon: <Flame />,
     monthly: 29,
-    title: 'Growth',
-    value: 'growth'
+    title: "Growth",
+    value: "growth",
   },
   {
-    description: 'For companies with advanced compliance needs.',
+    description: "For companies with advanced compliance needs.",
     icon: <Rocket />,
     monthly: 59,
-    title: 'Business',
-    value: 'business'
+    title: "Business",
+    value: "business",
   },
   {
-    description: 'Dedicated infra, SLA, and custom integrations.',
+    description: "Dedicated infra, SLA, and custom integrations.",
     icon: <Gem />,
     monthly: 149,
-    title: 'Scale',
-    value: 'scale'
+    title: "Scale",
+    value: "scale",
   },
   {
-    description: 'White-glove onboarding, custom contracts.',
+    description: "White-glove onboarding, custom contracts.",
     icon: <CrownDiamond />,
     monthly: 299,
-    title: 'Enterprise',
-    value: 'enterprise'
-  }
-]
+    title: "Enterprise",
+    value: "enterprise",
+  },
+];
 
 export function IconCards() {
   return (
     <RadioButtonGroup
       className="w-[min(520px,calc(100vw-2rem))]"
       defaultValue="starter"
-      name="icon-card">
+      name="icon-card"
+    >
       <Label>Choose your workspace plan</Label>
-      {tiers.map(tier => (
-        <RadioButtonGroup.Item
-          key={tier.value}
-          className="bg-default"
-          value={tier.value}>
+      {tiers.map((tier) => (
+        <RadioButtonGroup.Item key={tier.value} className="bg-default" value={tier.value}>
           <RadioButtonGroup.Indicator>
             <CircleCheckFill />
           </RadioButtonGroup.Indicator>
@@ -87,12 +85,10 @@ export function IconCards() {
                 currency="USD"
                 maximumFractionDigits={0}
                 style="currency"
-                value={tier.monthly}>
+                value={tier.monthly}
+              >
                 <NumberValue.Suffix>
-                  <span className="text-muted text-sm font-normal">
-                    {' '}
-                    per month
-                  </span>
+                  <span className="text-muted text-sm font-normal"> per month</span>
                 </NumberValue.Suffix>
               </NumberValue>
             </div>
@@ -101,5 +97,5 @@ export function IconCards() {
         </RadioButtonGroup.Item>
       ))}
     </RadioButtonGroup>
-  )
+  );
 }

@@ -15,20 +15,16 @@ const require = createRequire(import.meta.url)
 const packageMetadata = JSON.parse(
   await readFile(require.resolve('@vezham/react-pro-v3/package.json'), 'utf8')
 )
-const compatibilityNotes =
-  packageMetadata.version === '1.0.0-beta.10'
-    ? {
-        agenda:
-          'The live example targets the installed 1.0.0-beta.10 package and uses `visibleDays` and `slotDuration`. Swipe navigation, time-zone overrides, and declined event status in the upstream reference require a newer package.',
-        'data-grid':
-          'The live Sticky Header example uses a demo wrapper with sticky table-header styles. The installed 1.0.0-beta.10 package does not expose the newer upstream `stickyHeader` prop.',
-        'holo-card':
-          'The installed 1.0.0-beta.10 package uses its default pointer tracking. Hover activation and configurable tilt settings described in the upstream reference require a newer package.'
-      }
-    : {}
 const categories = JSON.parse(
   await readFile(path.join(snapshot, 'categories.json'), 'utf8')
 )
+// vx-bot/NOTE: Verify the entire snapshot before replacing any generated demos.
+await Promise.all([
+  ...Object.values(categories)
+    .flat()
+    .map(slug => readFile(path.join(snapshot, 'components', `${slug}.mdx`))),
+  readdir(path.join(snapshot, 'guides'))
+])
 const gallery = JSON.parse(
   await readFile(
     path.join(app, 'src/lib/docs/heroui-pro-presentation.json'),
@@ -76,44 +72,24 @@ const adapt = value =>
     )
     .replaceAll('](/docs/react/', '](/docs/ui/react-pro-v3/web/')
     .replaceAll('.replaceAll(/', '.replace(/')
+    .replace(/[ \t]+$/gm, '')
 
 const adaptExample = (code, slug) => {
   code = adapt(code)
+  if (slug === 'prompt-input')
+    code = code.replaceAll(
+      '../../model-selector/demos/models',
+      '../model-selector/models'
+    )
+  if (slug === 'reasoning')
+    code = code
+      .replaceAll('messages.at(-1)', 'messages[messages.length - 1]')
+      .replaceAll('reasoning.at(-1)', 'reasoning[reasoning.length - 1]')
   if (slug === 'rich-text-editor')
     code = code.replace(
       '"use client";',
       '"use client";\nimport type {} from "@tiptap/starter-kit";'
     )
-  if (slug === 'agenda')
-    code = code
-      .replace('    allowsSwipe: true,\n', '')
-      .replace('snapMinutes: 15', 'slotDuration: 15')
-      .replace('status: "declined"', 'status: "unconfirmed"')
-      .replaceAll('agenda.renderedDays', 'agenda.visibleDays')
-      .replaceAll('<Agenda.DayColumns>', '<>')
-      .replaceAll('</Agenda.DayColumns>', '</>')
-  if (slug === 'holo-card')
-    code = code
-      .replace(
-        /\n\s*(activateOnHover|hoverScale=\{[^}]+\}|maxTilt=\{[^}]+\}|shineOpacity=\{[^}]+\})(?=\n)/g,
-        ''
-      )
-      .replace(
-        /\s*\/\/ `activateOnHover`[^\n]*\n\s*\/\/ and the effect[^\n]*\n/,
-        '\n'
-      )
-  if (slug === 'data-grid' && code.includes('export function Default('))
-    code = code
-      .replace(
-        '"allowsColumnResize" | "scrollContainerClassName" | "stickyHeader" | "variant"',
-        '"allowsColumnResize" | "scrollContainerClassName" | "variant"'
-      )
-      .replace('> = {}) {', '> & { stickyHeader?: boolean } = {}) {')
-      .replace(
-        'scrollContainerClassName={scrollContainerClassName}',
-        'scrollContainerClassName={[scrollContainerClassName, stickyHeader ? "[&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10 [&_thead]:bg-surface" : ""].filter(Boolean).join(" ")}'
-      )
-      .replace('        stickyHeader={stickyHeader}\n', '')
   return code
 }
 
@@ -247,9 +223,9 @@ for (const [category, slugs] of Object.entries(categories)) {
         const heading =
           [...prefix.matchAll(/^#{2,4} (.+)$/gm)].at(-1)?.[1] ?? 'Usage'
         const supportFilename =
-          /(?:^|\n)(?:packages|apps)\/[^\n]+\/([^/\n]+\.[cm]?[jt]sx?)\s*$/.exec(
-            prefix
-          )?.[1]
+          /(?:^|\n)(?:packages|apps)\/[^\n]+\/([^/\n]+\.[cm]?[jt]sx?)\s*$/
+            .exec(prefix)?.[1]
+            ?.replaceAll('\\_', '_')
         const code = adaptExample(original.trim(), slug)
         if (supportFilename) {
           // vx-bot/NOTE: Supporting files accompany the primary demo in the upstream export.
@@ -291,10 +267,10 @@ for (const [category, slugs] of Object.entries(categories)) {
       )
       .split(path.sep)
       .join('/')
-    const note = compatibilityNotes[slug]
-      ? `<Callout type="info">\n${compatibilityNotes[slug]}\n</Callout>\n\n`
-      : ''
-    const mdx = `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\nsourceUrl: ${sourceUrl}\n---\n\nimport { Callout, ComponentPreview } from '${imports}'\n\n${note}${adapt(body).trim()}\n`
+    const status = gallery.groups
+      .find(group => group.category === category)
+      ?.components.find(component => component.slug === slug)?.status
+    const mdx = `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\nsourceUrl: ${sourceUrl}\n${status ? `status: ${status}\n` : ''}---\n\nimport { Callout, ComponentPreview } from '${imports}'\n\n${adapt(body).trim()}\n`
     await write(file, mdx)
     pages.push({ slug, title, description, category, examples: count })
   }

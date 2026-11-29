@@ -1,31 +1,21 @@
 ---
-title: 'TimePicker'
-description: 'A time picker that combines a trigger field with a scrollable wheel popup for selecting an hour, minute, and optional AM/PM period.'
+title: "TimePicker"
+description: "A time picker that combines a trigger field with a scrollable wheel popup for selecting an hour, minute, and optional AM/PM period."
 sourceUrl: https://heroui.pro/docs/native/components/time-picker
+status: updated
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/time-picker-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/time-picker-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/time-picker"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="TimePicker preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/time-picker-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/time-picker-docs-dark.mp4" href="https://heroui.pro/docs/native/components/time-picker" linkLabel="Preview on HeroUI Pro" aria-label="TimePicker preview" />
 
 > `TimePicker` uses [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) for time manipulation (`Time`, locale-aware formatting). The wheel exchanges a `Time` value internally, while the selected option stores an ISO time string. For full context on the time type exposed through `formatTime`, read the [`@internationalized/date` docs](https://react-aria.adobe.com/internationalized/date/) alongside this page.
 
 ## Import
 
 ```tsx
-import { TimePicker } from 'heroui-native-pro'
+import { TimePicker } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -53,22 +43,23 @@ import { TimePicker } from 'heroui-native-pro'
   </TimePicker.Select>
   <Description>...</Description>
 </TimePicker>
+
 ```
 
-- **TimePicker**: Root container that manages time selection state, open state, label formatting, and form field context (for Label, Description, FieldError). Supports controlled and uncontrolled modes.
-- **TimePicker.Select**: Pre-wired Select root connected to the TimePicker context. State props (`value`, `isOpen`, `onValueChange`, `onOpenChange`) are managed by the root. Always single selection mode.
-- **TimePicker.Trigger**: Pressable trigger button that opens the wheel overlay. Inherits invalid border styling from the root.
-- **TimePicker.Value**: Text display for the selected time label. Shows a placeholder when no time is selected.
-- **TimePicker.TriggerIndicator**: Indicator icon inside the trigger. Defaults to a clock icon instead of a chevron.
-- **TimePicker.Portal**: Portal wrapper that re-provides TimePicker context across the portal boundary.
-- **TimePicker.Overlay**: Backdrop overlay behind the wheel content.
-- **TimePicker.Content**: Content container for the wheel popup. Supports `"popover"`, `"dialog"`, and `"bottom-sheet"` presentations. Dialog swipe-to-dismiss is always disabled, and the bottom sheet defaults to no pan-down-to-close.
-- **TimePicker.Wheel**: Pre-wired wheel time selector that commits the selected time live on scroll and updates the trigger label while the surface stays open. Renders the default wheel parts when no children are passed.
-- **TimePicker.WheelHour**: Hour column.
-- **TimePicker.WheelMinute**: Minute column.
-- **TimePicker.WheelPeriod**: AM/PM column. Rendered by default only in 12-hour mode.
-- **TimePicker.WheelIndicator**: Shared selection band spanning every column.
-- **TimePicker.WheelMask**: Top / bottom fade overlays. Defaults its gradient color to the overlay surface so it blends with the popup background.
+* **TimePicker**: Root container that manages time selection state, open state, label formatting, and form field context (for Label, Description, FieldError). Supports controlled and uncontrolled modes.
+* **TimePicker.Select**: Pre-wired Select root connected to the TimePicker context. State props (`value`, `isOpen`, `onValueChange`, `onOpenChange`) are managed by the root. Always single selection mode.
+* **TimePicker.Trigger**: Pressable trigger button that opens the wheel overlay. Inherits invalid border styling from the root.
+* **TimePicker.Value**: Text display for the selected time label. Shows a placeholder when no time is selected.
+* **TimePicker.TriggerIndicator**: Indicator icon inside the trigger. Defaults to a clock icon instead of a chevron.
+* **TimePicker.Portal**: Portal wrapper that re-provides TimePicker context across the portal boundary.
+* **TimePicker.Overlay**: Backdrop overlay behind the wheel content.
+* **TimePicker.Content**: Content container for the wheel popup. Supports `"popover"`, `"dialog"`, and `"bottom-sheet"` presentations. Dialog swipe-to-dismiss is always disabled, and the bottom sheet defaults to `draggable={false}` with no grabber, so the wheel scroll never drags the sheet (it closes through the dimmed area or the trigger).
+* **TimePicker.Wheel**: Pre-wired wheel time selector that commits the selected time live on scroll and updates the trigger label while the surface stays open. Renders the default wheel parts when no children are passed.
+* **TimePicker.WheelHour**: Hour column.
+* **TimePicker.WheelMinute**: Minute column.
+* **TimePicker.WheelPeriod**: AM/PM column. Rendered by default only in 12-hour mode.
+* **TimePicker.WheelIndicator**: Shared selection band spanning every column.
+* **TimePicker.WheelMask**: Top / bottom fade overlays. Defaults its gradient color to the overlay surface so it blends with the popup background.
 
 ## Usage
 
@@ -92,6 +83,7 @@ The TimePicker uses a popover presentation by default. Pass `TimePicker.Wheel` w
     </TimePicker.Portal>
   </TimePicker.Select>
 </TimePicker>
+
 ```
 
 ### Dialog Presentation
@@ -114,6 +106,7 @@ Display the wheel in a centered modal dialog.
     </TimePicker.Portal>
   </TimePicker.Select>
 </TimePicker>
+
 ```
 
 ### Bottom Sheet Presentation
@@ -136,6 +129,7 @@ Display the wheel in a bottom sheet.
     </TimePicker.Portal>
   </TimePicker.Select>
 </TimePicker>
+
 ```
 
 ### Hour Format and Minute Interval
@@ -158,6 +152,7 @@ Use `hourFormat` to switch between 12-hour and 24-hour mode, and `minuteInterval
     </TimePicker.Portal>
   </TimePicker.Select>
 </TimePicker>
+
 ```
 
 ### Custom Format Function
@@ -166,11 +161,11 @@ Override the trigger label entirely with `formatTime`.
 
 ```tsx
 function formatCompactTime(time: Time): string {
-  const hour12 = time.hour % 12 === 0 ? 12 : time.hour % 12
-  const minute = String(time.minute).padStart(2, '0')
-  const marker = time.hour < 12 ? 'a.m.' : 'p.m.'
-  return `${hour12}:${minute} ${marker}`
-};
+  const hour12 = time.hour % 12 === 0 ? 12 : time.hour % 12;
+  const minute = String(time.minute).padStart(2, '0');
+  const marker = time.hour < 12 ? 'a.m.' : 'p.m.';
+  return `${hour12}:${minute} ${marker}`;
+}
 
 <TimePicker formatTime={formatCompactTime}>
   <Label>Custom format</Label>
@@ -186,7 +181,8 @@ function formatCompactTime(time: Time): string {
       </TimePicker.Content>
     </TimePicker.Portal>
   </TimePicker.Select>
-</TimePicker>
+</TimePicker>;
+
 ```
 
 ### Field States
@@ -211,26 +207,27 @@ Use root props for required, invalid, and disabled states. Combine `isInvalid` w
   <Description hideOnInvalid>Must be during business hours.</Description>
   <FieldError>Please select a valid cutoff time.</FieldError>
 </TimePicker>
+
 ```
 
 ## Example
 
 ```tsx
-import type { Time } from '@internationalized/date'
-import { Description, FieldError, Label } from 'heroui-native'
-import { TimePicker } from 'heroui-native-pro'
-import { View } from 'react-native'
+import type { Time } from '@internationalized/date';
+import { Description, FieldError, Label } from 'heroui-native';
+import { TimePicker } from 'heroui-native-pro';
+import { View } from 'react-native';
 
 function formatCompactTime(time: Time): string {
-  const hour12 = time.hour % 12 === 0 ? 12 : time.hour % 12
-  const minute = String(time.minute).padStart(2, '0')
-  const marker = time.hour < 12 ? 'a.m.' : 'p.m.'
-  return `${hour12}:${minute} ${marker}`
+  const hour12 = time.hour % 12 === 0 ? 12 : time.hour % 12;
+  const minute = String(time.minute).padStart(2, '0');
+  const marker = time.hour < 12 ? 'a.m.' : 'p.m.';
+  return `${hour12}:${minute} ${marker}`;
 }
 
 export default function TimePickerExample() {
   return (
-    <View className="flex-1 justify-center gap-12 px-5">
+    <View className="flex-1 justify-center px-5 gap-12">
       <TimePicker formatTime={formatCompactTime}>
         <Label>Reminder</Label>
         <TimePicker.Select>
@@ -243,7 +240,8 @@ export default function TimePickerExample() {
             <TimePicker.Content
               presentation="popover"
               width="trigger"
-              className="items-center justify-center">
+              className="items-center justify-center"
+            >
               <TimePicker.Wheel />
             </TimePicker.Content>
           </TimePicker.Portal>
@@ -263,7 +261,8 @@ export default function TimePickerExample() {
             <TimePicker.Content
               presentation="popover"
               width="trigger"
-              className="items-center justify-center">
+              className="items-center justify-center"
+            >
               <TimePicker.Wheel />
             </TimePicker.Content>
           </TimePicker.Portal>
@@ -272,8 +271,9 @@ export default function TimePickerExample() {
         <FieldError>Please select a valid cutoff time.</FieldError>
       </TimePicker>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -312,22 +312,22 @@ export default function TimePickerExample() {
 
 Built-in time label presets:
 
-- `'short'` — hour and minute only (e.g. `"2:30 PM"` / `"14:30"`) (default)
-- `'medium'` — includes seconds (e.g. `"2:30:00 PM"`)
+* `'short'`: hour and minute only (e.g. `"2:30 PM"` / `"14:30"`) (default)
+* `'medium'`: includes seconds (e.g. `"2:30:00 PM"`)
 
 #### WheelTimePickerHourFormat
 
 Hour display mode for the wheel and label formatting:
 
-- `12` — twelve-hour clock with an AM/PM period column (default)
-- `24` — twenty-four-hour clock without a period column
+* `12`: twelve-hour clock with an AM/PM period column (default)
+* `24`: twenty-four-hour clock without a period column
 
 #### AnimationRootDisableAll
 
 Animation configuration for the TimePicker root. Can be:
 
-- `"disable-all"`: Disable all animations including children (cascades down)
-- `undefined`: Use default animations
+* `"disable-all"`: Disable all animations including children (cascades down)
+* `undefined`: Use default animations
 
 ### TimePicker.Select
 
@@ -397,7 +397,7 @@ Animation configuration for the TimePicker root. Can be:
 
 ### TimePicker.Content
 
-The content component is a union type based on the `presentation` prop. The dialog `isSwipeable` prop is removed — TimePicker always disables dialog swipe-to-dismiss, and the bottom sheet defaults to no pan-down-to-close.
+The content component is a union type based on the `presentation` prop. The dialog `isSwipeable` prop is removed: TimePicker always disables dialog swipe-to-dismiss, and the bottom sheet defaults to `draggable={false}` with no grabber, so the wheel scroll never drags the sheet (it closes through the dimmed area or the trigger).
 
 #### Popover presentation
 
@@ -422,11 +422,11 @@ The content component is a union type based on the `presentation` prop. The dial
 
 #### Bottom sheet presentation
 
-| prop                  | type               | default | description                                  |
-| --------------------- | ------------------ | ------- | -------------------------------------------- |
-| `children`            | `React.ReactNode`  | -       | Content (TimePicker.Wheel)                   |
-| `presentation`        | `'bottom-sheet'`   | -       | Bottom sheet presentation mode               |
-| `...BottomSheetProps` | `BottomSheetProps` | -       | All @gorhom/bottom-sheet props are supported |
+| prop                  | type               | default | description                                                              |
+| --------------------- | ------------------ | ------- | ------------------------------------------------------------------------ |
+| `children`            | `React.ReactNode`  | -       | Content (TimePicker.Wheel)                                               |
+| `presentation`        | `'bottom-sheet'`   | -       | Bottom sheet presentation mode                                           |
+| `...BottomSheetProps` | `BottomSheetProps` | -       | All `BottomSheet` props except `name` and TrueSheet's own `presentation` |
 
 ### TimePicker.Wheel
 
@@ -513,9 +513,10 @@ Top / bottom fade overlays. When `color` is omitted it defaults to the Select `o
 Hook to access the TimePicker context. Must be used within a `TimePicker` component.
 
 ```tsx
-import { useTimePicker } from 'heroui-native-pro'
+import { useTimePicker } from 'heroui-native-pro';
 
-const { value, commitTime, isOpen, formatLabel } = useTimePicker()
+const { value, commitTime, isOpen, formatLabel } = useTimePicker();
+
 ```
 
 #### Returns: TimePickerContextValue

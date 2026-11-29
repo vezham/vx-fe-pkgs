@@ -1,5 +1,5 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
 import {
   ArrowRightFromSquare,
@@ -9,13 +9,13 @@ import {
   Gear,
   House,
   ListCheck,
-  Magnifier
-} from '@gravity-ui/icons'
+  Magnifier,
+} from "@gravity-ui/icons";
+import {Avatar, Breadcrumbs, Button, Chip} from "@vezham/react-v3";
 
-import { AppLayout, Navbar, Sidebar } from '@vezham/react-pro-v3'
-import { Avatar, Breadcrumbs, Button, Chip } from '@vezham/react-v3'
+import {AppLayout, Navbar, Sidebar} from "@vezham/react-pro-v3";
 
-const AUTO_SAVE_ID = 'app-layout-demo:resizable-sidebar'
+const AUTO_SAVE_ID = "app-layout-demo:resizable-sidebar";
 
 export function ResizableSidebar() {
   return (
@@ -28,31 +28,27 @@ export function ResizableSidebar() {
       sidebarDefaultSize="280px"
       sidebarMaxSize="420px"
       sidebarMinSize="220px"
-      sidebarResizeBehavior="preserve-pixel-size">
+      sidebarResizeBehavior="preserve-pixel-size"
+    >
       <div className="flex flex-col gap-4 p-6">
-        <h1 className="text-foreground text-xl font-semibold">
-          Resizable sidebar
-        </h1>
+        <h1 className="text-foreground text-xl font-semibold">Resizable sidebar</h1>
         <p className="text-muted max-w-prose text-sm">
-          Drag the vertical handle between the sidebar and the main area to
-          resize. Reload the page — the layout is persisted via{' '}
-          <code>resizableAutoSaveId</code>.
+          Drag the vertical handle between the sidebar and the main area to resize. Reload the page
+          — the layout is persisted via <code>resizableAutoSaveId</code>.
         </p>
       </div>
     </AppLayout>
-  )
+  );
 }
 
-const BreadcrumbItems = [
-  { icon: <House className="size-4" />, label: 'Dashboard' }
-]
+const BreadcrumbItems = [{icon: <House className="size-4" />, label: "Dashboard"}];
 
 const navItems = [
-  { icon: House, label: 'Dashboard' },
-  { icon: ChartColumn, label: 'Analytics' },
-  { badge: 'New', icon: ListCheck, label: 'Tracker' },
-  { icon: Gear, label: 'Settings' }
-]
+  {icon: House, label: "Dashboard"},
+  {icon: ChartColumn, label: "Analytics"},
+  {badge: "New", icon: ListCheck, label: "Tracker"},
+  {icon: Gear, label: "Settings"},
+];
 
 function DemoSidebar() {
   return (
@@ -63,9 +59,7 @@ function DemoSidebar() {
             <div className="bg-accent flex size-6 shrink-0 items-center justify-center rounded-md">
               <span className="text-sm font-bold text-white">H</span>
             </div>
-            <span
-              className="text-foreground text-sm font-semibold"
-              data-sidebar="label">
+            <span className="text-foreground text-sm font-semibold" data-sidebar="label">
               HeroUI
             </span>
           </div>
@@ -73,13 +67,14 @@ function DemoSidebar() {
         <Sidebar.Content>
           <Sidebar.Group>
             <Sidebar.Menu aria-label="Navigation">
-              {navItems.map(item => (
+              {navItems.map((item) => (
                 <Sidebar.MenuItem
                   key={item.label}
                   href="#"
                   id={item.label}
-                  isCurrent={item.label === 'Dashboard'}
-                  textValue={item.label}>
+                  isCurrent={item.label === "Dashboard"}
+                  textValue={item.label}
+                >
                   <Sidebar.MenuIcon>
                     <item.icon className="size-4" />
                   </Sidebar.MenuIcon>
@@ -119,20 +114,14 @@ function DemoSidebar() {
             <div className="bg-accent flex size-6 shrink-0 items-center justify-center rounded-md">
               <span className="text-sm font-bold text-white">H</span>
             </div>
-            <span className="text-foreground text-sm font-semibold">
-              HeroUI
-            </span>
+            <span className="text-foreground text-sm font-semibold">HeroUI</span>
           </div>
         </Sidebar.Header>
         <Sidebar.Content>
           <Sidebar.Group>
             <Sidebar.Menu aria-label="Navigation">
-              {navItems.map(item => (
-                <Sidebar.MenuItem
-                  key={item.label}
-                  href="#"
-                  id={item.label}
-                  textValue={item.label}>
+              {navItems.map((item) => (
+                <Sidebar.MenuItem key={item.label} href="#" id={item.label} textValue={item.label}>
                   <Sidebar.MenuIcon>
                     <item.icon className="size-4" />
                   </Sidebar.MenuIcon>
@@ -144,7 +133,7 @@ function DemoSidebar() {
         </Sidebar.Content>
       </Sidebar.Mobile>
     </>
-  )
+  );
 }
 
 function DemoNavbar() {
@@ -155,9 +144,7 @@ function DemoNavbar() {
         <Sidebar.Trigger />
         <Breadcrumbs className="min-w-0">
           {BreadcrumbItems.map((item, index) => (
-            <Breadcrumbs.Item
-              key={`${item.label}-${index}`}
-              className="min-w-0 font-semibold">
+            <Breadcrumbs.Item key={`${item.label}-${index}`} className="min-w-0 font-semibold">
               <span className="flex min-w-0 items-center gap-2 overflow-hidden">
                 {item.icon}
                 <span className="truncate">{item.label}</span>
@@ -175,13 +162,11 @@ function DemoNavbar() {
           </Navbar.Item>
           <Button isIconOnly aria-label="Account" variant="ghost">
             <Avatar className="size-6" color="success" variant="soft">
-              <Avatar.Fallback className="text-xs font-semibold">
-                JG
-              </Avatar.Fallback>
+              <Avatar.Fallback className="text-xs font-semibold">JG</Avatar.Fallback>
             </Avatar>
           </Button>
         </Navbar.Content>
       </Navbar.Header>
     </Navbar>
-  )
+  );
 }

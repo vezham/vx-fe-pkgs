@@ -1,5 +1,5 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
 import {
   ArrowRightFromSquare,
@@ -18,24 +18,12 @@ import {
   Plus,
   ShieldCheck,
   Sparkles,
-  SquareArticle
-} from '@gravity-ui/icons'
+  SquareArticle,
+} from "@gravity-ui/icons";
+import {Avatar, Breadcrumbs, Button, Dropdown, Label, Separator} from "@vezham/react-v3";
 
-import {
-  AppLayout,
-  Navbar,
-  PressableFeedback,
-  Sidebar
-} from '@vezham/react-pro-v3'
-import { KPI } from '@vezham/react-pro-v3/kpi'
-import {
-  Avatar,
-  Breadcrumbs,
-  Button,
-  Dropdown,
-  Label,
-  Separator
-} from '@vezham/react-v3'
+import {AppLayout, Navbar, PressableFeedback, Sidebar} from "@vezham/react-pro-v3";
+import {KPI} from "@vezham/react-pro-v3/kpi";
 
 export function InsetDashboard() {
   return (
@@ -43,10 +31,11 @@ export function InsetDashboard() {
       navbar={<DashboardNavbar />}
       sidebar={<DashboardSidebar />}
       sidebarCollapsible="offcanvas"
-      sidebarVariant="inset">
+      sidebarVariant="inset"
+    >
       <div className="flex flex-col gap-6 p-6">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {kpiCards.map(card => (
+          {kpiCards.map((card) => (
             <KPI key={card.title}>
               <KPI.Header>
                 <KPI.Title>{card.title}</KPI.Title>
@@ -57,51 +46,39 @@ export function InsetDashboard() {
                   {card.change}
                 </KPI.Trend>
               </KPI.Content>
-              <KPI.Chart
-                color={card.color}
-                data={card.chartData}
-                height={72}
-                strokeWidth={1.5}
-              />
+              <KPI.Chart color={card.color} data={card.chartData} height={72} strokeWidth={1.5} />
             </KPI>
           ))}
         </div>
         <div className="bg-surface shadow-surface flex flex-col gap-4 rounded-2xl p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-foreground text-sm font-semibold">
-              Latest episodes
-            </h2>
+            <h2 className="text-foreground text-sm font-semibold">Latest episodes</h2>
             <Button size="sm" variant="tertiary">
               View all
             </Button>
           </div>
           <ul className="-mx-3 flex flex-col gap-0.5">
-            {latestEpisodes.map(episode => (
+            {latestEpisodes.map((episode) => (
               <li key={episode.id}>
                 <PressableFeedback
                   aria-label={`Open ${episode.title}`}
-                  className="flex w-full items-center justify-between gap-4 rounded-lg px-3 py-2.5 text-left">
+                  className="flex w-full items-center justify-between gap-4 rounded-lg px-3 py-2.5 text-left"
+                >
                   <PressableFeedback.Ripple className="text-muted" />
                   <div className="flex items-center gap-3">
                     <div className="bg-accent-soft text-accent flex size-8 items-center justify-center rounded-md">
                       <Microphone className="size-4" />
                     </div>
                     <div className="flex flex-col gap-0.5">
-                      <span className="text-foreground text-sm font-medium">
-                        {episode.title}
-                      </span>
-                      <span className="text-muted text-xs">
-                        Guest · {episode.guest}
-                      </span>
+                      <span className="text-foreground text-sm font-medium">{episode.title}</span>
+                      <span className="text-muted text-xs">Guest · {episode.guest}</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-6">
                     <span className="text-foreground text-sm font-medium tabular-nums">
                       {episode.plays}
                     </span>
-                    <span className="text-muted text-xs tabular-nums">
-                      {episode.publishedAt}
-                    </span>
+                    <span className="text-muted text-xs tabular-nums">{episode.publishedAt}</span>
                   </div>
                 </PressableFeedback>
               </li>
@@ -110,136 +87,134 @@ export function InsetDashboard() {
         </div>
       </div>
     </AppLayout>
-  )
+  );
 }
 
-const BreadcrumbItems = [
-  { icon: <House className="size-4" />, label: 'Overview' }
-]
+const BreadcrumbItems = [{icon: <House className="size-4" />, label: "Overview"}];
 
 const mainNavItems = [
-  { icon: House, isCurrent: true, label: 'Overview' },
-  { icon: Microphone, label: 'Episodes' },
-  { icon: Persons, label: 'Guests' },
-  { icon: ChartColumn, label: 'Analytics' },
-  { icon: Megaphone, label: 'Campaigns' },
-  { icon: Gear, label: 'Settings' }
-]
+  {icon: House, isCurrent: true, label: "Overview"},
+  {icon: Microphone, label: "Episodes"},
+  {icon: Persons, label: "Guests"},
+  {icon: ChartColumn, label: "Analytics"},
+  {icon: Megaphone, label: "Campaigns"},
+  {icon: Gear, label: "Settings"},
+];
 
 const upcomingEpisodes = [
-  { label: 'Designing for attention spans' },
-  { label: 'The pricing conversation nobody wants' },
-  { label: 'Building a creative studio from zero' },
-  { label: 'Late-night debugging with Ada' }
-]
+  {label: "Designing for attention spans"},
+  {label: "The pricing conversation nobody wants"},
+  {label: "Building a creative studio from zero"},
+  {label: "Late-night debugging with Ada"},
+];
 
 const plays = [
-  { value: 42000 },
-  { value: 48500 },
-  { value: 44200 },
-  { value: 52100 },
-  { value: 49800 },
-  { value: 61400 },
-  { value: 57900 },
-  { value: 68200 },
-  { value: 64500 },
-  { value: 74800 },
-  { value: 78600 },
-  { value: 84210 }
-]
+  {value: 42000},
+  {value: 48500},
+  {value: 44200},
+  {value: 52100},
+  {value: 49800},
+  {value: 61400},
+  {value: 57900},
+  {value: 68200},
+  {value: 64500},
+  {value: 74800},
+  {value: 78600},
+  {value: 84210},
+];
 
 const subscribers = [
-  { value: 2740 },
-  { value: 2890 },
-  { value: 2820 },
-  { value: 3010 },
-  { value: 2950 },
-  { value: 3180 },
-  { value: 3240 },
-  { value: 3190 },
-  { value: 3330 },
-  { value: 3410 },
-  { value: 3380 },
-  { value: 3487 }
-]
+  {value: 2740},
+  {value: 2890},
+  {value: 2820},
+  {value: 3010},
+  {value: 2950},
+  {value: 3180},
+  {value: 3240},
+  {value: 3190},
+  {value: 3330},
+  {value: 3410},
+  {value: 3380},
+  {value: 3487},
+];
 
 const episodes = [
-  { value: 34 },
-  { value: 36 },
-  { value: 35 },
-  { value: 39 },
-  { value: 38 },
-  { value: 41 },
-  { value: 43 },
-  { value: 42 },
-  { value: 45 },
-  { value: 44 },
-  { value: 47 },
-  { value: 48 }
-]
+  {value: 34},
+  {value: 36},
+  {value: 35},
+  {value: 39},
+  {value: 38},
+  {value: 41},
+  {value: 43},
+  {value: 42},
+  {value: 45},
+  {value: 44},
+  {value: 47},
+  {value: 48},
+];
 
 const kpiCards = [
   {
-    change: '+14%',
+    change: "+14%",
     chartData: plays,
-    color: 'var(--color-accent)',
-    title: 'Monthly plays',
-    trend: 'up' as const,
-    value: 84210
+    color: "var(--color-accent)",
+    title: "Monthly plays",
+    trend: "up" as const,
+    value: 84210,
   },
   {
-    change: '+6%',
+    change: "+6%",
     chartData: subscribers,
-    color: 'var(--color-success)',
-    title: 'Active subscribers',
-    trend: 'up' as const,
-    value: 3487
+    color: "var(--color-success)",
+    title: "Active subscribers",
+    trend: "up" as const,
+    value: 3487,
   },
   {
-    change: '2 scheduled',
+    change: "2 scheduled",
     chartData: episodes,
-    color: 'var(--color-muted)',
-    title: 'Episodes published',
-    trend: 'neutral' as const,
-    value: 48
-  }
-]
+    color: "var(--color-muted)",
+    title: "Episodes published",
+    trend: "neutral" as const,
+    value: 48,
+  },
+];
 
 const quickActions = [
-  { icon: Magnifier, label: 'Search' },
-  { count: 4, icon: SquareArticle, label: 'Drafts' }
-]
+  {icon: Magnifier, label: "Search"},
+  {count: 4, icon: SquareArticle, label: "Drafts"},
+];
 
 const latestEpisodes = [
   {
-    guest: 'Ada Park',
-    id: '1',
-    plays: '12,489',
-    publishedAt: '2d',
-    title: 'Designing for attention spans'
+    guest: "Ada Park",
+    id: "1",
+    plays: "12,489",
+    publishedAt: "2d",
+    title: "Designing for attention spans",
   },
   {
-    guest: 'Mateo Silva',
-    id: '2',
-    plays: '8,902',
-    publishedAt: '1w',
-    title: 'The pricing conversation nobody wants'
+    guest: "Mateo Silva",
+    id: "2",
+    plays: "8,902",
+    publishedAt: "1w",
+    title: "The pricing conversation nobody wants",
   },
   {
-    guest: 'Lenna Huang',
-    id: '3',
-    plays: '21,008',
-    publishedAt: '2w',
-    title: 'Building a creative studio from zero'
+    guest: "Lenna Huang",
+    id: "3",
+    plays: "21,008",
+    publishedAt: "2w",
+    title: "Building a creative studio from zero",
   },
   {
-    guest: 'Kai Johansen',
-    id: '4',
-    plays: '4,132',
-    publishedAt: '3w',
-    title: 'Late-night debugging with Ada'
-  }
-]
+    guest: "Kai Johansen",
+    id: "4",
+    plays: "4,132",
+    publishedAt: "3w",
+    title: "Late-night debugging with Ada",
+  },
+];
 
 function StudioSwitcher() {
   return (
@@ -248,15 +223,10 @@ function StudioSwitcher() {
         <div className="bg-accent-soft flex size-6 shrink-0 items-center justify-center rounded-md">
           <Headphones className="text-accent size-3.5" />
         </div>
-        <span
-          className="text-foreground text-sm font-semibold"
-          data-sidebar="label">
+        <span className="text-foreground text-sm font-semibold" data-sidebar="label">
           Soundwave Studio
         </span>
-        <ChevronsExpandVertical
-          className="text-muted ml-auto size-3.5"
-          data-sidebar="label"
-        />
+        <ChevronsExpandVertical className="text-muted ml-auto size-3.5" data-sidebar="label" />
       </Dropdown.Trigger>
       <Dropdown.Popover className="min-w-[220px]" placement="bottom start">
         <Dropdown.Menu>
@@ -276,16 +246,14 @@ function StudioSwitcher() {
         </Dropdown.Menu>
       </Dropdown.Popover>
     </Dropdown>
-  )
+  );
 }
 
 function UserMenu() {
   return (
     <Dropdown>
       <Dropdown.Trigger className="hover:bg-default flex items-center gap-2 rounded-lg py-1 pr-1 pl-2 text-left outline-none">
-        <span className="text-foreground hidden text-sm font-medium sm:inline">
-          Nora Kim
-        </span>
+        <span className="text-foreground hidden text-sm font-medium sm:inline">Nora Kim</span>
         <Avatar className="size-6">
           <Avatar.Image
             alt="Nora Kim"
@@ -296,9 +264,7 @@ function UserMenu() {
       </Dropdown.Trigger>
       <Dropdown.Popover className="min-w-[240px]" placement="bottom end">
         <div className="flex flex-col gap-0 px-3 pt-3 pb-1">
-          <p className="text-foreground text-sm leading-5 font-medium">
-            Nora Kim
-          </p>
+          <p className="text-foreground text-sm leading-5 font-medium">Nora Kim</p>
           <p className="text-muted text-xs leading-none">nora@soundwave.fm</p>
         </div>
         <Dropdown.Menu>
@@ -323,7 +289,7 @@ function UserMenu() {
         </Dropdown.Menu>
       </Dropdown.Popover>
     </Dropdown>
-  )
+  );
 }
 
 function DashboardSidebar() {
@@ -336,11 +302,12 @@ function DashboardSidebar() {
         <Sidebar.Content>
           <Sidebar.Group>
             <Sidebar.Menu aria-label="Quick actions">
-              {quickActions.map(action => (
+              {quickActions.map((action) => (
                 <Sidebar.MenuItem
                   key={action.label}
                   id={`quick-${action.label}`}
-                  textValue={action.label}>
+                  textValue={action.label}
+                >
                   <Sidebar.MenuIcon>
                     <action.icon className="size-4" />
                   </Sidebar.MenuIcon>
@@ -357,13 +324,14 @@ function DashboardSidebar() {
           <Sidebar.Separator />
           <Sidebar.Group>
             <Sidebar.Menu aria-label="Main navigation">
-              {mainNavItems.map(item => (
+              {mainNavItems.map((item) => (
                 <Sidebar.MenuItem
                   key={item.label}
                   href="#"
                   id={item.label}
                   isCurrent={item.isCurrent}
-                  textValue={item.label}>
+                  textValue={item.label}
+                >
                   <Sidebar.MenuIcon>
                     <item.icon className="size-4" />
                   </Sidebar.MenuIcon>
@@ -375,12 +343,13 @@ function DashboardSidebar() {
           <Sidebar.Group>
             <Sidebar.GroupLabel>Upcoming releases</Sidebar.GroupLabel>
             <Sidebar.Menu aria-label="Upcoming releases">
-              {upcomingEpisodes.map(episode => (
+              {upcomingEpisodes.map((episode) => (
                 <Sidebar.MenuItem
                   key={episode.label}
                   href="#"
                   id={`episode-${episode.label}`}
-                  textValue={episode.label}>
+                  textValue={episode.label}
+                >
                   <Sidebar.MenuLabel>{episode.label}</Sidebar.MenuLabel>
                 </Sidebar.MenuItem>
               ))}
@@ -411,12 +380,13 @@ function DashboardSidebar() {
         <Sidebar.Content>
           <Sidebar.Group>
             <Sidebar.Menu aria-label="Main navigation">
-              {mainNavItems.map(item => (
+              {mainNavItems.map((item) => (
                 <Sidebar.MenuItem
                   key={item.label}
                   href="#"
                   id={`mobile-${item.label}`}
-                  textValue={item.label}>
+                  textValue={item.label}
+                >
                   <Sidebar.MenuIcon>
                     <item.icon className="size-4" />
                   </Sidebar.MenuIcon>
@@ -428,12 +398,13 @@ function DashboardSidebar() {
           <Sidebar.Group>
             <Sidebar.GroupLabel>Upcoming releases</Sidebar.GroupLabel>
             <Sidebar.Menu aria-label="Upcoming releases">
-              {upcomingEpisodes.map(episode => (
+              {upcomingEpisodes.map((episode) => (
                 <Sidebar.MenuItem
                   key={episode.label}
                   href="#"
                   id={`episode-mobile-${episode.label}`}
-                  textValue={episode.label}>
+                  textValue={episode.label}
+                >
                   <Sidebar.MenuLabel>{episode.label}</Sidebar.MenuLabel>
                 </Sidebar.MenuItem>
               ))}
@@ -442,7 +413,7 @@ function DashboardSidebar() {
         </Sidebar.Content>
       </Sidebar.Mobile>
     </>
-  )
+  );
 }
 
 function DashboardNavbar() {
@@ -453,9 +424,7 @@ function DashboardNavbar() {
         <Sidebar.Trigger />
         <Breadcrumbs className="min-w-0">
           {BreadcrumbItems.map((item, index) => (
-            <Breadcrumbs.Item
-              key={`${item.label}-${index}`}
-              className="min-w-0 font-semibold">
+            <Breadcrumbs.Item key={`${item.label}-${index}`} className="min-w-0 font-semibold">
               <span className="flex min-w-0 items-center gap-2 overflow-hidden">
                 {item.icon}
                 <span className="truncate">{item.label}</span>
@@ -467,5 +436,5 @@ function DashboardNavbar() {
         <UserMenu />
       </Navbar.Header>
     </Navbar>
-  )
+  );
 }

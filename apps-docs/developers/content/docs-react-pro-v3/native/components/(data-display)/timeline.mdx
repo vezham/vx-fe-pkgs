@@ -1,29 +1,18 @@
 ---
-title: 'Timeline'
-description: 'A composable React Native timeline for mobile activity feeds, event histories, and milestones.'
+title: "Timeline"
+description: "A composable React Native timeline for mobile activity feeds, event histories, and milestones."
 sourceUrl: https://heroui.pro/docs/native/components/timeline
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/timeline-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/timeline-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/timeline"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="Timeline preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/timeline-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/timeline-docs-dark.mp4" href="https://heroui.pro/docs/native/components/timeline" linkLabel="Preview on HeroUI Pro" aria-label="Timeline preview" />
 
 ## Import
 
 ```tsx
-import { Timeline } from 'heroui-native-pro'
+import { Timeline } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -42,17 +31,18 @@ import { Timeline } from 'heroui-native-pro'
     </Timeline.Content>
   </Timeline.Item>
 </Timeline>
+
 ```
 
-- **Timeline**: Root container. Manages size, density, and alignment context and renders items as a vertical, rail-on-left chronology.
-- **Timeline.Item**: A single event row. Owns its marker `status` and optional `align`.
-- **Timeline.Leading**: Optional left column, rendered to the left of the rail. Suited to timestamps or short metadata.
-- **Timeline.Rail**: Relative wrapper for the marker and connector. Renders `Marker` and `Connector` by default when children are omitted; `Connector` is omitted on item index `0`.
-- **Timeline.Marker**: Dot or circle for each item. Tone derives from the item `status`. Accepts icon children.
-- **Timeline.Connector**: Static line bridging adjacent markers. Positioned via layout measurements so it spans variable-height items.
-- **Timeline.Content**: Container for the item title, description, and any additional content.
-- **Timeline.Title**: Title text for an item.
-- **Timeline.Description**: Description text for an item.
+* **Timeline**: Root container. Manages size, density, and alignment context and renders items as a vertical, rail-on-left chronology.
+* **Timeline.Item**: A single event row. Owns its marker `status` and optional `align`.
+* **Timeline.Leading**: Optional left column, rendered to the left of the rail. Suited to timestamps or short metadata.
+* **Timeline.Rail**: Relative wrapper for the marker and connector. Renders `Marker` and `Connector` by default when children are omitted; `Connector` is omitted on item index `0`.
+* **Timeline.Marker**: Dot or circle for each item. Tone derives from the item `status`. Accepts icon children.
+* **Timeline.Connector**: Static line bridging adjacent markers. Positioned via layout measurements so it spans variable-height items.
+* **Timeline.Content**: Container for the item title, description, and any additional content.
+* **Timeline.Title**: Title text for an item.
+* **Timeline.Description**: Description text for an item.
 
 ## Usage
 
@@ -77,6 +67,7 @@ Compose items with a `Rail` and a `Content` block. Omit `Rail` children to rende
     </Timeline.Content>
   </Timeline.Item>
 </Timeline>
+
 ```
 
 ### Statuses
@@ -104,6 +95,7 @@ Set `status` per item to tint its marker. Each item owns its status independentl
     </Timeline.Content>
   </Timeline.Item>
 </Timeline>
+
 ```
 
 ### Leading column
@@ -122,6 +114,7 @@ Add `Timeline.Leading` to place timestamps or metadata to the left of the rail.
     </Timeline.Content>
   </Timeline.Item>
 </Timeline>
+
 ```
 
 ### Custom marker
@@ -140,6 +133,7 @@ Pass icon children to `Timeline.Marker` and keep the default `Connector`.
     <Timeline.Title>Regional guardrail tripped</Timeline.Title>
   </Timeline.Content>
 </Timeline.Item>
+
 ```
 
 ### Sizes and density
@@ -155,18 +149,18 @@ Use `size` to scale markers and text, and `density` to control vertical rhythm.
     </Timeline.Content>
   </Timeline.Item>
 </Timeline>
+
 ```
 
 ## Example
 
 ```tsx
-import { Chip, useThemeColor } from 'heroui-native'
-import { Timeline } from 'heroui-native-pro'
-import { Text, View } from 'react-native'
-
-import { BellIcon } from './icons/bell'
-import { ShieldCheckIcon } from './icons/shield-check'
-import { ShieldExclamationIcon } from './icons/shield-exclamation'
+import { Chip, useThemeColor } from 'heroui-native';
+import { Timeline } from 'heroui-native-pro';
+import { Text, View } from 'react-native';
+import { BellIcon } from './icons/bell';
+import { ShieldCheckIcon } from './icons/shield-check';
+import { ShieldExclamationIcon } from './icons/shield-exclamation';
 
 const EVENTS = [
   {
@@ -176,7 +170,7 @@ const EVENTS = [
     metaColor: 'accent',
     status: 'current',
     time: '09:34',
-    Icon: BellIcon
+    Icon: BellIcon,
   },
   {
     title: 'Regional guardrail tripped',
@@ -185,7 +179,7 @@ const EVENTS = [
     metaColor: 'warning',
     status: 'warning',
     time: '09:51',
-    Icon: ShieldExclamationIcon
+    Icon: ShieldExclamationIcon,
   },
   {
     title: 'Release checklist verified',
@@ -194,34 +188,35 @@ const EVENTS = [
     metaColor: 'success',
     status: 'success',
     time: '10:42',
-    Icon: ShieldCheckIcon
-  }
-] as const
+    Icon: ShieldCheckIcon,
+  },
+] as const;
 
 export default function RolloutTimeline() {
   const [accent, warning, success] = useThemeColor([
     'accent',
     'warning',
-    'success'
-  ])
+    'success',
+  ]);
 
   const iconColorByStatus = {
     current: accent,
     warning,
-    success
-  } as const
+    success,
+  } as const;
 
   return (
     <View className="flex-1 justify-center px-5">
       <Timeline density="compact" size="sm">
-        {EVENTS.map(event => {
-          const Icon = event.Icon
+        {EVENTS.map((event) => {
+          const Icon = event.Icon;
 
           return (
             <Timeline.Item
               key={event.title}
               align="center"
-              status={event.status}>
+              status={event.status}
+            >
               <Timeline.Leading className="w-11 items-end">
                 <Text className="text-muted text-xs">{event.time}</Text>
               </Timeline.Leading>
@@ -243,12 +238,13 @@ export default function RolloutTimeline() {
                 </Timeline.Description>
               </Timeline.Content>
             </Timeline.Item>
-          )
+          );
         })}
       </Timeline>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -378,9 +374,10 @@ export default function RolloutTimeline() {
 Hook to access the timeline root context. Must be used within a `Timeline` component.
 
 ```tsx
-import { useTimeline } from 'heroui-native-pro'
+import { useTimeline } from 'heroui-native-pro';
 
-const { size, density, itemAlign } = useTimeline()
+const { size, density, itemAlign } = useTimeline();
+
 ```
 
 #### Returns
@@ -398,9 +395,10 @@ const { size, density, itemAlign } = useTimeline()
 Hook to access the per-item context. Must be used within a `Timeline.Item` component.
 
 ```tsx
-import { useTimelineItem } from 'heroui-native-pro'
+import { useTimelineItem } from 'heroui-native-pro';
 
-const { index, isLast, status, align } = useTimelineItem()
+const { index, isLast, status, align } = useTimelineItem();
+
 ```
 
 #### Returns

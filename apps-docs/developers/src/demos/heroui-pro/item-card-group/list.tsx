@@ -1,10 +1,10 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Cloud, Key as KeyIcon, Person } from '@gravity-ui/icons'
+import {Cloud, Key as KeyIcon, Person} from "@gravity-ui/icons";
+import {Button, Separator} from "@vezham/react-v3";
 
-import { ItemCard, ItemCardGroup } from '@vezham/react-pro-v3'
-import { Button, Separator } from '@vezham/react-v3'
+import {ItemCard, ItemCardGroup} from "@vezham/react-pro-v3";
 
 export function List() {
   return (
@@ -15,9 +15,7 @@ export function List() {
         </ItemCard.Icon>
         <ItemCard.Content>
           <ItemCard.Title>Profile</ItemCard.Title>
-          <ItemCard.Description>
-            Update your personal information
-          </ItemCard.Description>
+          <ItemCard.Description>Update your personal information</ItemCard.Description>
         </ItemCard.Content>
         <ItemCard.Action>
           <Button size="sm" variant="outline">
@@ -47,9 +45,7 @@ export function List() {
         </ItemCard.Icon>
         <ItemCard.Content>
           <ItemCard.Title>Cloud sync</ItemCard.Title>
-          <ItemCard.Description>
-            Sync data across your devices
-          </ItemCard.Description>
+          <ItemCard.Description>Sync data across your devices</ItemCard.Description>
         </ItemCard.Content>
         <ItemCard.Action>
           <Button size="sm" variant="outline">
@@ -58,5 +54,5 @@ export function List() {
         </ItemCard.Action>
       </ItemCard>
     </ItemCardGroup>
-  )
+  );
 }

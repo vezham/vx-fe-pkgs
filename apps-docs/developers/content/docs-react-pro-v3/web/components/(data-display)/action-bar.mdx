@@ -1,52 +1,41 @@
 ---
-title: 'Action Bar'
-description: 'A floating toolbar for contextual actions — bulk selection, editing controls, or any set of actions that appear in response to user interaction.'
+title: "Action Bar"
+description: "A floating toolbar for contextual actions - bulk selection, editing controls, or any set of actions that appear in response to user interaction."
 sourceUrl: https://heroui.pro/docs/react/components/action-bar
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
-The `ActionBar` component is a floating pill-shaped toolbar that animates in/out based on the `isOpen` prop. It uses a **Prefix / Content / Suffix** structure.
-
-Combine with [ListView](https://heroui.pro/docs/react/components/list-view) for bulk selection rows.
+A floating toolbar that animates in and out with `isOpen`, shown here with [ListView](https://heroui.pro/docs/react/components/list-view) bulk selection.
 
 <ComponentPreview name="pro-action-bar-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import {
-  Archive,
-  ArrowDownToLine,
-  Pencil,
-  TrashBin,
-  Xmark
-} from '@gravity-ui/icons'
-import { useState } from 'react'
-import type { Selection } from 'react-aria-components/GridList'
+import type {Selection} from "react-aria-components/GridList";
 
-import { ActionBar, ListView } from '@vezham/react-pro-v3'
-import { Button, Chip, Separator, Tooltip } from '@vezham/react-v3'
+import {Archive, ArrowDownToLine, Pencil, TrashBin, Xmark} from "@gravity-ui/icons";
+import {Button, Chip, Separator, Tooltip} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {ActionBar, ListView} from "@vezham/react-pro-v3";
 
 const items = [
-  { id: 1, label: 'Project proposal.pdf' },
-  { id: 2, label: 'Q4 financial report.xlsx' },
-  { id: 3, label: 'Brand guidelines.fig' },
-  { id: 4, label: 'Team photo.jpg' },
-  { id: 5, label: 'Meeting notes.md' },
-  { id: 6, label: 'API documentation.pdf' }
-]
+  {id: 1, label: "Project proposal.pdf"},
+  {id: 2, label: "Q4 financial report.xlsx"},
+  {id: 3, label: "Brand guidelines.fig"},
+  {id: 4, label: "Team photo.jpg"},
+  {id: 5, label: "Meeting notes.md"},
+  {id: 6, label: "API documentation.pdf"},
+];
 
 export function Default() {
-  const [selected, setSelected] = useState<Selection>(new Set())
+  const [selected, setSelected] = useState<Selection>(new Set());
 
-  const selectionCount =
-    selected === 'all' ? items.length : (selected as Set<number>).size
+  const selectionCount = selected === "all" ? items.length : (selected as Set<number>).size;
 
   return (
     <div className="w-full max-w-lg p-4">
@@ -56,8 +45,9 @@ export function Default() {
         selectedKeys={selected}
         selectionMode="multiple"
         variant="primary"
-        onSelectionChange={setSelected}>
-        {item => (
+        onSelectionChange={setSelected}
+      >
+        {(item) => (
           <ListView.Item id={item.id} textValue={item.label}>
             <ListView.ItemContent>
               <ListView.Title>{item.label}</ListView.Title>
@@ -91,7 +81,8 @@ export function Default() {
             aria-label="Delete"
             className="text-danger bg-danger/10"
             size="sm"
-            variant="ghost">
+            variant="ghost"
+          >
             <TrashBin />
             <span className="action-bar__label">Delete</span>
           </Button>
@@ -104,7 +95,8 @@ export function Default() {
               aria-label="Clear selection"
               size="sm"
               variant="ghost"
-              onPress={() => setSelected(new Set())}>
+              onPress={() => setSelected(new Set())}
+            >
               <Xmark />
             </Button>
             <Tooltip.Content>Clear selection</Tooltip.Content>
@@ -112,11 +104,34 @@ export function Default() {
         </ActionBar.Suffix>
       </ActionBar>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
+## Anatomy
+
+```tsx
+import {ActionBar} from "@vezham/react-pro-v3";
+import {Button, Chip, Separator} from "@vezham/react-v3";
+
+<ActionBar isOpen={hasSelection}>
+  <ActionBar.Prefix> {/* Optional */}
+    <Chip size="sm">{count}</Chip>
+  </ActionBar.Prefix>
+  <Separator /> {/* Optional */}
+  <ActionBar.Content> {/* Optional */}
+    <Button size="sm" variant="ghost">Edit</Button>
+  </ActionBar.Content>
+  <Separator /> {/* Optional */}
+  <ActionBar.Suffix> {/* Optional */}
+    <Button isIconOnly aria-label="Clear" size="sm" variant="ghost">
+      {/* ... */}
+    </Button>
+  </ActionBar.Suffix>
+</ActionBar>;
+```
 
 ## With Data Grid
 
@@ -124,146 +139,127 @@ Combine with [DataGrid](https://heroui.pro/docs/react/components/data-grid) for 
 
 <ComponentPreview name="pro-action-bar-with-data-grid">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import {
-  Archive,
-  ArrowDownToLine,
-  CircleFill,
-  Pencil,
-  TrashBin,
-  Xmark
-} from '@gravity-ui/icons'
-import { useCallback, useState } from 'react'
-import type { Selection } from 'react-aria-components/GridList'
+import type {DataGridColumn} from "@vezham/react-pro-v3";
+import type {Selection} from "react-aria-components/GridList";
 
-import type { DataGridColumn } from '@vezham/react-pro-v3'
-import { ActionBar, DataGrid } from '@vezham/react-pro-v3'
-import { Avatar, Button, Chip, Separator, Tooltip } from '@vezham/react-v3'
+import {Archive, ArrowDownToLine, CircleFill, Pencil, TrashBin, Xmark} from "@gravity-ui/icons";
+import {Avatar, Button, Chip, Separator, Tooltip} from "@vezham/react-v3";
+import {useCallback, useState} from "react";
 
-type Status = 'Active' | 'Inactive' | 'Pending'
+import {ActionBar, DataGrid} from "@vezham/react-pro-v3";
+
+type Status = "Active" | "Inactive" | "Pending";
 
 interface Employee {
-  id: number
-  name: string
-  email: string
-  avatar: string
-  department: string
-  status: Status
-  joinDate: string
+  id: number;
+  name: string;
+  email: string;
+  avatar: string;
+  department: string;
+  status: Status;
+  joinDate: string;
 }
 
-const statusColorMap: Record<Status, 'success' | 'danger' | 'warning'> = {
-  Active: 'success',
-  Inactive: 'danger',
-  Pending: 'warning'
-}
+const statusColorMap: Record<Status, "success" | "danger" | "warning"> = {
+  Active: "success",
+  Inactive: "danger",
+  Pending: "warning",
+};
 
-const departments = [
-  'Engineering',
-  'Design',
-  'Marketing',
-  'Sales',
-  'Support',
-  'Product'
-]
+const departments = ["Engineering", "Design", "Marketing", "Sales", "Support", "Product"];
 
 function seededRandom(seed: number) {
-  const x = Math.sin(seed) * 10000
+  const x = Math.sin(seed) * 10000;
 
-  return x - Math.floor(x)
+  return x - Math.floor(x);
 }
 
 const names = [
-  'Elena Rodriguez',
-  'Marcus Chen',
-  'Priya Patel',
+  "Elena Rodriguez",
+  "Marcus Chen",
+  "Priya Patel",
   "James O'Brien",
-  'Yuki Tanaka',
-  'Amara Okafor',
-  'Luca Bianchi',
-  'Sofia Andersson'
-]
+  "Yuki Tanaka",
+  "Amara Okafor",
+  "Luca Bianchi",
+  "Sofia Andersson",
+];
 
-const statuses: Status[] = ['Active', 'Inactive', 'Pending']
+const statuses: Status[] = ["Active", "Inactive", "Pending"];
 
-const initialEmployees: Employee[] = Array.from({ length: 8 }, (_, i) => {
-  const r = (s: number) => seededRandom(i * 7 + s)
-  const name = names[i]!
-  const month = (i % 12) + 1
-  const day = Math.floor(r(4) * 28) + 1
+const initialEmployees: Employee[] = Array.from({length: 8}, (_, i) => {
+  const r = (s: number) => seededRandom(i * 7 + s);
+  const name = names[i]!;
+  const month = (i % 12) + 1;
+  const day = Math.floor(r(4) * 28) + 1;
 
   return {
     avatar: `https://img.heroui.chat/image/avatar?w=200&h=200&u=${i + 20}`,
     department: departments[Math.floor(r(2) * departments.length)]!,
-    email: `${name.toLowerCase().replace(/['\s]+/g, '.')}@company.com`,
+    email: `${name.toLowerCase().replace(/['\s]+/g, ".")}@company.com`,
     id: i + 1,
-    joinDate: `2024-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
+    joinDate: `2024-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
     name,
-    status: statuses[Math.floor(r(3) * statuses.length)]!
-  }
-})
+    status: statuses[Math.floor(r(3) * statuses.length)]!,
+  };
+});
 
 function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString('en-US', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric'
-  })
+  return new Date(dateStr).toLocaleDateString("en-US", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
 }
 
 export function WithDataGrid() {
-  const [employees, setEmployees] = useState(initialEmployees)
-  const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set())
+  const [employees, setEmployees] = useState(initialEmployees);
+  const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
 
   const selectionCount =
-    selectedKeys === 'all'
-      ? employees.length
-      : (selectedKeys as Set<string | number>).size
+    selectedKeys === "all" ? employees.length : (selectedKeys as Set<string | number>).size;
 
   const selectedIds =
-    selectedKeys === 'all'
-      ? new Set(employees.map(e => e.id))
-      : (selectedKeys as Set<number>)
+    selectedKeys === "all" ? new Set(employees.map((e) => e.id)) : (selectedKeys as Set<number>);
 
   const handleDelete = useCallback(() => {
-    setEmployees(prev => prev.filter(e => !selectedIds.has(e.id)))
-    setSelectedKeys(new Set())
-  }, [selectedIds])
+    setEmployees((prev) => prev.filter((e) => !selectedIds.has(e.id)));
+    setSelectedKeys(new Set());
+  }, [selectedIds]);
 
   const handleExport = useCallback(() => {
-    const selected = employees.filter(e => selectedIds.has(e.id))
+    const selected = employees.filter((e) => selectedIds.has(e.id));
     const csv = [
-      'Name,Email,Department,Status,Join Date',
-      ...selected.map(
-        e => `${e.name},${e.email},${e.department},${e.status},${e.joinDate}`
-      )
-    ].join('\n')
+      "Name,Email,Department,Status,Join Date",
+      ...selected.map((e) => `${e.name},${e.email},${e.department},${e.status},${e.joinDate}`),
+    ].join("\n");
 
-    const blob = new Blob([csv], { type: 'text/csv' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
+    const blob = new Blob([csv], {type: "text/csv"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
 
-    a.href = url
-    a.download = 'employees.csv'
-    a.click()
-    URL.revokeObjectURL(url)
-  }, [employees, selectedIds])
+    a.href = url;
+    a.download = "employees.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [employees, selectedIds]);
 
   const columns: DataGridColumn<Employee>[] = [
     {
-      accessorKey: 'name',
+      accessorKey: "name",
       allowsSorting: true,
-      cell: item => (
+      cell: (item) => (
         <div className="flex items-center gap-3">
           <Avatar size="sm">
             <Avatar.Image alt={item.name} src={item.avatar} />
             <Avatar.Fallback>
               {item.name
-                .split(' ')
-                .map(n => n[0])
-                .join('')}
+                .split(" ")
+                .map((n) => n[0])
+                .join("")}
             </Avatar.Fallback>
           </Avatar>
           <div className="flex flex-col">
@@ -272,41 +268,39 @@ export function WithDataGrid() {
           </div>
         </div>
       ),
-      header: 'Employee',
-      id: 'name',
+      header: "Employee",
+      id: "name",
       isRowHeader: true,
-      minWidth: 240
+      minWidth: 240,
     },
     {
-      accessorKey: 'department',
+      accessorKey: "department",
       allowsSorting: true,
-      header: 'Department',
-      id: 'department'
+      header: "Department",
+      id: "department",
     },
     {
-      accessorKey: 'status',
+      accessorKey: "status",
       allowsSorting: true,
-      cell: item => (
+      cell: (item) => (
         <Chip color={statusColorMap[item.status]} size="sm" variant="soft">
           <CircleFill width={6} />
           <Chip.Label>{item.status}</Chip.Label>
         </Chip>
       ),
-      header: 'Status',
-      id: 'status'
+      header: "Status",
+      id: "status",
     },
     {
-      accessorKey: 'joinDate',
+      accessorKey: "joinDate",
       allowsSorting: true,
-      cell: item => (
-        <span className="text-muted text-sm tabular-nums">
-          {formatDate(item.joinDate)}
-        </span>
+      cell: (item) => (
+        <span className="text-muted text-sm tabular-nums">{formatDate(item.joinDate)}</span>
       ),
-      header: 'Joined',
-      id: 'joinDate'
-    }
-  ]
+      header: "Joined",
+      id: "joinDate",
+    },
+  ];
 
   return (
     <div className="w-full max-w-4xl">
@@ -315,8 +309,8 @@ export function WithDataGrid() {
         aria-label="Employees"
         columns={columns}
         data={employees}
-        defaultSortDescriptor={{ column: 'name', direction: 'ascending' }}
-        getRowId={item => item.id}
+        defaultSortDescriptor={{column: "name", direction: "ascending"}}
+        getRowId={(item) => item.id}
         selectedKeys={selectedKeys}
         selectionMode="multiple"
         onSelectionChange={setSelectedKeys}
@@ -334,11 +328,7 @@ export function WithDataGrid() {
             <Pencil />
             <span className="action-bar__label">Edit</span>
           </Button>
-          <Button
-            aria-label="Export"
-            size="sm"
-            variant="ghost"
-            onPress={handleExport}>
+          <Button aria-label="Export" size="sm" variant="ghost" onPress={handleExport}>
             <ArrowDownToLine />
             <span className="action-bar__label">Export</span>
           </Button>
@@ -351,7 +341,8 @@ export function WithDataGrid() {
             className="text-danger bg-danger/10"
             size="sm"
             variant="ghost"
-            onPress={handleDelete}>
+            onPress={handleDelete}
+          >
             <TrashBin />
             <span className="action-bar__label">Delete</span>
           </Button>
@@ -364,7 +355,8 @@ export function WithDataGrid() {
               aria-label="Clear selection"
               size="sm"
               variant="ghost"
-              onPress={() => setSelectedKeys(new Set())}>
+              onPress={() => setSelectedKeys(new Set())}
+            >
               <Xmark />
             </Button>
             <Tooltip.Content>Clear selection</Tooltip.Content>
@@ -372,53 +364,15 @@ export function WithDataGrid() {
         </ActionBar.Suffix>
       </ActionBar>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## Anatomy
-
-```tsx
-import { ActionBar } from '@vezham/react-pro-v3'
-import { Button, Chip, Separator, Tooltip } from '@vezham/react-v3'
-
-<ActionBar isOpen={hasSelection}>
-  <ActionBar.Prefix>
-    <Chip size="sm">{count}</Chip>
-  </ActionBar.Prefix>
-  <Separator />
-  <ActionBar.Content>
-    <Button size="sm" variant="ghost">
-      Edit
-    </Button>
-    <Button size="sm" variant="ghost">
-      Export
-    </Button>
-  </ActionBar.Content>
-  <Separator />
-  <ActionBar.Suffix>
-    <Tooltip>
-      <Button
-        isIconOnly
-        aria-label="Clear"
-        size="sm"
-        variant="ghost"
-        onPress={onClear}>
-        <Xmark />
-      </Button>
-      <Tooltip.Content>Clear selection</Tooltip.Content>
-    </Tooltip>
-  </ActionBar.Suffix>
-</ActionBar>
-```
-
-All three sections (`Prefix`, `Content`, `Suffix`) are optional. Use `Separator` from `@vezham/react-v3` between sections as needed.
-
 ## Responsive Labels
 
-Use the `action-bar__label` CSS class on any text you want hidden on mobile. Below the `sm` breakpoint (640px), elements with this class become `sr-only` — buttons collapse to icon-only while remaining accessible.
+Use the `action-bar__label` CSS class on any text you want hidden on mobile. Below the `sm` breakpoint (640px), elements with this class become `sr-only`: buttons collapse to icon-only while remaining accessible.
 
 ```tsx
 <Button aria-label="Edit" size="sm" variant="ghost">
@@ -427,34 +381,37 @@ Use the `action-bar__label` CSS class on any text you want hidden on mobile. Bel
 </Button>
 ```
 
-## CSS Classes
+## Styling Reference
 
-### Base Classes
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-- `.action-bar` — Outer positioning wrapper. Fixed to viewport bottom-center with `pointer-events: none`.
-- `.action-bar__wrapper` — The visible pill surface. Restores `pointer-events: auto`, applies shadow.
+### CSS Classes
 
-### Element Classes
+The Action Bar component uses these CSS classes:
 
-- `.action-bar__prefix` — Leading section (badges, counts).
-- `.action-bar__content` — Middle section for main actions.
-- `.action-bar__suffix` — Trailing section (dismiss button).
-- `.action-bar__label` — Text that collapses to `sr-only` below 640px.
+#### Base Classes
+
+* `.action-bar`: Outer positioning wrapper. Fixed to viewport bottom-center with `pointer-events: none`.
+* `.action-bar__wrapper`: The visible pill surface. Restores `pointer-events: auto`, applies shadow.
+* `.action-bar__prefix`: Leading section (badges, counts).
+* `.action-bar__content`: Middle section for main actions.
+* `.action-bar__suffix`: Trailing section (dismiss button).
+* `.action-bar__label`: Text that collapses to `sr-only` below 640px.
 
 ## API Reference
 
 ### ActionBar
 
-The root component. Extends `ToolbarProps` from `@vezham/react-v3`.
+The root component. Extends `ToolbarProps` from `@vezham/react-v3`. It uses a Prefix / Content / Suffix structure; all three sections are optional. Use `Separator` from `@vezham/react-v3` between sections as needed.
 
-| Prop          | Type                         | Default        | Description                                                                    |
-| ------------- | ---------------------------- | -------------- | ------------------------------------------------------------------------------ |
-| `isOpen`      | `boolean`                    | —              | Controls visibility with animated enter/exit. Required.                        |
-| `aria-label`  | `string`                     | `"Actions"`    | Accessible label for the toolbar.                                              |
-| `isAttached`  | `boolean`                    | `true`         | Whether the toolbar has a surface background with full rounding.               |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The orientation of the toolbar.                                                |
-| `className`   | `string`                     | —              | Additional CSS classes applied to the toolbar wrapper.                         |
-| `children`    | `ReactNode`                  | —              | Content — typically `Prefix`, `Content`, `Suffix`, and `Separator` components. |
+| Prop          | Type                         | Default        | Description                                                                   |
+| ------------- | ---------------------------- | -------------- | ----------------------------------------------------------------------------- |
+| `isOpen`      | `boolean`                    | -              | Controls visibility with animated enter/exit. Required.                       |
+| `aria-label`  | `string`                     | `"Actions"`    | Accessible label for the toolbar.                                             |
+| `isAttached`  | `boolean`                    | `true`         | Whether the toolbar has a surface background with full rounding.              |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The orientation of the toolbar.                                               |
+| `className`   | `string`                     | -              | Additional CSS classes applied to the toolbar wrapper.                        |
+| `children`    | `ReactNode`                  | -              | Content: typically `Prefix`, `Content`, `Suffix`, and `Separator` components. |
 
 ### ActionBar.Prefix
 
@@ -462,8 +419,8 @@ Leading section container.
 
 | Prop        | Type        | Default | Description                                               |
 | ----------- | ----------- | ------- | --------------------------------------------------------- |
-| `children`  | `ReactNode` | —       | Content for the leading section (badges, counts, labels). |
-| `className` | `string`    | —       | Additional CSS classes.                                   |
+| `children`  | `ReactNode` | -       | Content for the leading section (badges, counts, labels). |
+| `className` | `string`    | -       | Additional CSS classes.                                   |
 
 ### ActionBar.Content
 
@@ -471,8 +428,8 @@ Middle section container for main actions.
 
 | Prop        | Type        | Default | Description                     |
 | ----------- | ----------- | ------- | ------------------------------- |
-| `children`  | `ReactNode` | —       | Action buttons, dropdowns, etc. |
-| `className` | `string`    | —       | Additional CSS classes.         |
+| `children`  | `ReactNode` | -       | Action buttons, dropdowns, etc. |
+| `className` | `string`    | -       | Additional CSS classes.         |
 
 ### ActionBar.Suffix
 
@@ -480,5 +437,5 @@ Trailing section container.
 
 | Prop        | Type        | Default | Description                        |
 | ----------- | ----------- | ------- | ---------------------------------- |
-| `children`  | `ReactNode` | —       | Dismiss button, secondary actions. |
-| `className` | `string`    | —       | Additional CSS classes.            |
+| `children`  | `ReactNode` | -       | Dismiss button, secondary actions. |
+| `className` | `string`    | -       | Additional CSS classes.            |

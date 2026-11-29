@@ -1,29 +1,18 @@
 ---
-title: 'Badge'
-description: 'Displays a small indicator positioned relative to another element, commonly used for notification counts, status dots, and labels'
+title: "Badge"
+description: "Displays a small indicator positioned relative to another element, commonly used for notification counts, status dots, and labels"
 sourceUrl: https://heroui.pro/docs/native/components/badge
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/badge-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/badge-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/badge"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="Badge preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/badge-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/badge-docs-dark.mp4" href="https://heroui.pro/docs/native/components/badge" linkLabel="Preview on HeroUI Pro" aria-label="Badge preview" />
 
 ## Import
 
 ```tsx
-import { Badge } from 'heroui-native-pro'
+import { Badge } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -35,12 +24,13 @@ import { Badge } from 'heroui-native-pro'
     <Badge.Label>...</Badge.Label>
   </Badge>
 </Badge.Anchor>
+
 ```
 
-- **Badge**: Root container. Renders as a dot when no children are passed, or as a pill with content otherwise. Supports `color`, `variant`, `size`, and `placement` props. When used inside `Badge.Anchor`, it is absolutely positioned at the specified corner.
-- **Badge.Background**: Optional theme-aware background container rendered behind the badge surface. Mounted automatically for the variants whose background resolves to the default color when the active theme registers default background content (e.g. `glass`). Replace or remove it via the `background` prop.
-- **Badge.Anchor**: Relative wrapper that positions the `Badge` over another element (e.g. `Avatar`, `Icon`).
-- **Badge.Label**: Text content inside the badge. Automatically used when string or number children are passed to `Badge`.
+* **Badge**: Root container. Renders as a dot when no children are passed, or as a pill with content otherwise. Supports `color`, `variant`, `size`, and `placement` props. When used inside `Badge.Anchor`, it is absolutely positioned at the specified corner.
+* **Badge.Background**: Optional theme-aware background container rendered behind the badge surface. Mounted automatically for the variants whose background resolves to the default color when the active theme registers default background content (e.g. `glass`). Replace or remove it via the `background` prop.
+* **Badge.Anchor**: Relative wrapper that positions the `Badge` over another element (e.g. `Avatar`, `Icon`).
+* **Badge.Label**: Text content inside the badge. Automatically used when string or number children are passed to `Badge`.
 
 ## Usage
 
@@ -55,6 +45,7 @@ Wrap the anchored element and the badge in `Badge.Anchor`. Pass a string or numb
     5
   </Badge>
 </Badge.Anchor>
+
 ```
 
 ### Dot badge
@@ -66,6 +57,7 @@ Omit children to render a dot indicator.
   <Avatar>...</Avatar>
   <Badge color="success" />
 </Badge.Anchor>
+
 ```
 
 ### Colors
@@ -138,14 +130,15 @@ Compose the badge content explicitly with `Badge.Label` for full control over th
 <Badge color="danger" size="sm">
   <Badge.Label>99+</Badge.Label>
 </Badge>
+
 ```
 
 ## Example
 
 ```tsx
-import { Avatar } from 'heroui-native'
-import { Badge } from 'heroui-native-pro'
-import { View } from 'react-native'
+import { Avatar } from 'heroui-native';
+import { Badge } from 'heroui-native-pro';
+import { View } from 'react-native';
 
 export default function BadgeExample() {
   return (
@@ -178,8 +171,9 @@ export default function BadgeExample() {
         <Badge color="success" placement="bottom-right" size="sm" />
       </Badge.Anchor>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -226,8 +220,8 @@ export default function BadgeExample() {
 
 Animation configuration for the Badge root. Can be:
 
-- `"disable-all"`: Disable all animations including children (cascades down)
-- `undefined`: Use default animations
+* `"disable-all"`: Disable all animations including children (cascades down)
+* `undefined`: Use default animations
 
 ### Badge.Background
 
@@ -262,9 +256,10 @@ Absolute-fill container rendered behind the badge surface. With no children, the
 Hook to access the Badge context. Must be used within a `Badge` component.
 
 ```tsx
-import { useBadge } from 'heroui-native-pro'
+import { useBadge } from 'heroui-native-pro';
 
-const { size, color, variant, isDot } = useBadge()
+const { size, color, variant, isDot } = useBadge();
+
 ```
 
 #### Returns: BadgeContextValue

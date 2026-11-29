@@ -1,20 +1,18 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { HoverCard } from '@vezham/react-pro-v3'
-import { Avatar, Link } from '@vezham/react-v3'
+import {Avatar, Link} from "@vezham/react-v3";
+
+import {HoverCard} from "@vezham/react-pro-v3";
 
 export function Default() {
   return (
     <div className="px-10 py-24">
       <p className="text-sm leading-8">
-        Check out{' '}
+        Check out{" "}
         <HoverCard>
           <HoverCard.Trigger>
-            <Link
-              className="underline"
-              href="https://x.com/hero_ui"
-              target="_blank">
+            <Link className="underline" href="https://x.com/hero_ui" target="_blank">
               @hero_ui
             </Link>
           </HoverCard.Trigger>
@@ -29,13 +27,13 @@ export function Default() {
               </Avatar>
               <div className="flex flex-col items-start justify-center">
                 <span className="text-sm leading-4 font-semibold">HeroUI</span>
-                <span className="text-muted text-sm tracking-tight">
-                  @hero_ui
-                </span>
+                <span className="text-muted text-sm tracking-tight">@hero_ui</span>
               </div>
             </div>
             <p className="mt-3 pl-px text-sm font-medium">
               Building the future of UI for web & mobile.&nbsp;
+
+
               <span aria-label="confetti" role="img">
                 🚀
               </span>
@@ -52,9 +50,9 @@ export function Default() {
               </div>
             </div>
           </HoverCard.Content>
-        </HoverCard>{' '}
+        </HoverCard>{" "}
         for beautiful React components.
       </p>
     </div>
-  )
+  );
 }

@@ -1,9 +1,9 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Globe, Key as KeyIcon, Palette, Person } from '@gravity-ui/icons'
+import {Globe, Key as KeyIcon, Palette, Person} from "@gravity-ui/icons";
 
-import { ItemCard, ItemCardGroup } from '@vezham/react-pro-v3'
+import {ItemCard, ItemCardGroup} from "@vezham/react-pro-v3";
 
 export function Grid() {
   return (
@@ -50,5 +50,5 @@ export function Grid() {
         </ItemCard>
       </ItemCardGroup>
     </div>
-  )
+  );
 }

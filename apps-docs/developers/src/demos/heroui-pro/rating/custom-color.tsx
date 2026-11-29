@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Rating } from '@vezham/react-pro-v3'
+import {Rating} from "@vezham/react-pro-v3";
 
 export function CustomColor() {
   return (
@@ -11,11 +11,8 @@ export function CustomColor() {
         <Rating
           aria-label="Rating accent"
           defaultValue={4}
-          style={
-            {
-              '--rating-active-color': 'var(--color-accent)'
-            } as React.CSSProperties
-          }>
+          style={{"--rating-active-color": "var(--color-accent)"} as React.CSSProperties}
+        >
           <Rating.Item value={1} />
           <Rating.Item value={2} />
           <Rating.Item value={3} />
@@ -28,11 +25,8 @@ export function CustomColor() {
         <Rating
           aria-label="Rating danger"
           defaultValue={4}
-          style={
-            {
-              '--rating-active-color': 'var(--color-danger)'
-            } as React.CSSProperties
-          }>
+          style={{"--rating-active-color": "var(--color-danger)"} as React.CSSProperties}
+        >
           <Rating.Item value={1} />
           <Rating.Item value={2} />
           <Rating.Item value={3} />
@@ -45,11 +39,8 @@ export function CustomColor() {
         <Rating
           aria-label="Rating success"
           defaultValue={4}
-          style={
-            {
-              '--rating-active-color': 'var(--color-success)'
-            } as React.CSSProperties
-          }>
+          style={{"--rating-active-color": "var(--color-success)"} as React.CSSProperties}
+        >
           <Rating.Item value={1} />
           <Rating.Item value={2} />
           <Rating.Item value={3} />
@@ -58,5 +49,5 @@ export function CustomColor() {
         </Rating>
       </div>
     </div>
-  )
+  );
 }

@@ -1,17 +1,15 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Gear, Plus, TrashBin } from '@gravity-ui/icons'
+import {Gear, Plus, TrashBin} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
 
-import { PressableFeedback } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
+import {PressableFeedback} from "@vezham/react-pro-v3";
 
 export function WithHoldConfirm() {
   return (
     <div className="flex flex-col gap-6">
-      <p className="text-muted text-xs">
-        Press and hold buttons to see the clip-path reveal.
-      </p>
+      <p className="text-muted text-xs">Press and hold buttons to see the clip-path reveal.</p>
       <div className="flex flex-wrap gap-3">
         <Button variant="danger-soft">
           <PressableFeedback.HoldConfirm className="bg-danger text-danger-foreground">
@@ -41,9 +39,7 @@ export function WithHoldConfirm() {
 
       <div className="flex gap-3">
         <Button isIconOnly variant="danger-soft">
-          <PressableFeedback.HoldConfirm
-            className="bg-danger text-danger-foreground"
-            sweep="up">
+          <PressableFeedback.HoldConfirm className="bg-danger text-danger-foreground" sweep="up">
             <TrashBin />
           </PressableFeedback.HoldConfirm>
           <TrashBin />
@@ -56,5 +52,5 @@ export function WithHoldConfirm() {
         </Button>
       </div>
     </div>
-  )
+  );
 }

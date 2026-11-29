@@ -1,5 +1,5 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
 import {
   Bell,
@@ -9,12 +9,12 @@ import {
   Eye,
   Flag,
   LayoutList,
-  Magnifier
-} from '@gravity-ui/icons'
-import { useState } from 'react'
+  Magnifier,
+} from "@gravity-ui/icons";
+import {Button, Kbd} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { Command, EmptyState } from '@vezham/react-pro-v3'
-import { Button, Kbd } from '@vezham/react-v3'
+import {Command, EmptyState} from "@vezham/react-pro-v3";
 
 function DevToolbarContent() {
   return (
@@ -39,22 +39,17 @@ function DevToolbarContent() {
                 <Magnifier />
               </EmptyState.Media>
               <EmptyState.Title>No results found</EmptyState.Title>
-              <EmptyState.Description>
-                Try a different search term.
-              </EmptyState.Description>
+              <EmptyState.Description>Try a different search term.</EmptyState.Description>
             </EmptyState.Header>
           </EmptyState>
-        )}>
+        )}
+      >
         <Command.Group>
-          <Command.Item
-            className="bg-default"
-            textValue="View Environment staging">
+          <Command.Item className="bg-default" textValue="View Environment staging">
             <span className="bg-success size-2 shrink-0 rounded-full" />
             <div className="flex flex-col">
               <span className="font-medium">View Environment</span>
-              <span className="text-muted text-xs">
-                staging/feat-dashboard-redesign
-              </span>
+              <span className="text-muted text-xs">staging/feat-dashboard-redesign</span>
             </div>
           </Command.Item>
         </Command.Group>
@@ -113,16 +108,16 @@ function DevToolbarContent() {
         </Command.Group>
       </Command.List>
     </>
-  )
+  );
 }
 
 export function DevToolbar() {
-  const [isOpen, setOpen] = useState(false)
+  const [isOpen, setOpen] = useState(false);
 
   return (
     <>
       <Button variant="outline" onPress={() => setOpen(true)}>
-        Dev Toolbar{' '}
+        Dev Toolbar{" "}
         <Kbd>
           <Kbd.Abbr keyValue="command" />
           <Kbd.Content>K</Kbd.Content>
@@ -138,5 +133,5 @@ export function DevToolbar() {
         </Command.Backdrop>
       </Command>
     </>
-  )
+  );
 }

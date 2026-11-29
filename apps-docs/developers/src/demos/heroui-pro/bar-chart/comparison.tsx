@@ -1,18 +1,19 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { BarChart } from '@vezham/react-pro-v3/bar-chart'
-import { Card } from '@vezham/react-v3'
+import {Card} from "@vezham/react-v3";
+
+import {BarChart} from "@vezham/react-pro-v3/bar-chart";
 
 const weeklyData = [
-  { current: 120, day: 'Mon', previous: 90 },
-  { current: 180, day: 'Tue', previous: 150 },
-  { current: 150, day: 'Wed', previous: 170 },
-  { current: 210, day: 'Thu', previous: 140 },
-  { current: 190, day: 'Fri', previous: 160 },
-  { current: 80, day: 'Sat', previous: 100 },
-  { current: 60, day: 'Sun', previous: 70 }
-]
+  {current: 120, day: "Mon", previous: 90},
+  {current: 180, day: "Tue", previous: 150},
+  {current: 150, day: "Wed", previous: 170},
+  {current: 210, day: "Thu", previous: 140},
+  {current: 190, day: "Fri", previous: 160},
+  {current: 80, day: "Sat", previous: 100},
+  {current: 60, day: "Sun", previous: 70},
+];
 
 export function Comparison() {
   return (
@@ -20,23 +21,15 @@ export function Comparison() {
       <Card.Header className="flex-row items-center justify-between">
         <div>
           <Card.Title className="text-base">Weekly Orders</Card.Title>
-          <Card.Description className="text-muted text-xs">
-            This week vs last week
-          </Card.Description>
+          <Card.Description className="text-muted text-xs">This week vs last week</Card.Description>
         </div>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5">
-            <span
-              className="size-3 rounded-full"
-              style={{ backgroundColor: 'var(--chart-3)' }}
-            />
+            <span className="size-3 rounded-full" style={{backgroundColor: "var(--chart-3)"}} />
             <span className="text-muted text-xs">This week</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span
-              className="size-3 rounded-full"
-              style={{ backgroundColor: 'var(--chart-1)' }}
-            />
+            <span className="size-3 rounded-full" style={{backgroundColor: "var(--chart-1)"}} />
             <span className="text-muted text-xs">Last week</span>
           </div>
         </div>
@@ -64,5 +57,5 @@ export function Comparison() {
         </BarChart>
       </Card.Content>
     </Card>
-  )
+  );
 }

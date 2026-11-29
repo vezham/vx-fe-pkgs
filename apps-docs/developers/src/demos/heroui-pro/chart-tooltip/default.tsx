@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { ChartTooltip } from '@vezham/react-pro-v3'
+import {ChartTooltip} from "@vezham/react-pro-v3";
 
 export function Default() {
   return (
@@ -18,5 +18,5 @@ export function Default() {
         <ChartTooltip.Value>$8,200</ChartTooltip.Value>
       </ChartTooltip.Item>
     </ChartTooltip>
-  )
+  );
 }

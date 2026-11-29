@@ -1,29 +1,18 @@
 ---
-title: 'FAB'
-description: 'A floating action button that expands into a list of actions with automatic content placement and a shared, progress-driven open/close animation.'
+title: "FAB"
+description: "A floating action button that expands into a list of actions with automatic content placement and a shared, progress-driven open/close animation."
 sourceUrl: https://heroui.pro/docs/native/components/fab
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/fab-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/fab-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/fab"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="FAB preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/fab-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/fab-docs-dark.mp4" href="https://heroui.pro/docs/native/components/fab" linkLabel="Preview on HeroUI Pro" aria-label="FAB preview" />
 
 ## Import
 
 ```tsx
-import { FAB } from 'heroui-native-pro'
+import { FAB } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -45,14 +34,14 @@ import { FAB } from 'heroui-native-pro'
 
 ```
 
-- **FAB**: Root container. Owns the open state (controlled via `isOpen` + `onOpenChange` or uncontrolled via `isDefaultOpen`), resolves the content placement and alignment — automatically from the trigger position on screen by default — and drives the shared open/close progress (`0` = idle, `1` = open, `2` = close) that orchestrates the overlay, items, and trigger rotation. Cascades `disable-all` to animated descendants.
-- **FAB.Trigger**: The floating button itself. Toggles the open state on press and measures its own position so auto placement can resolve. Its content rotates with the shared progress (a plus icon reads as a close affordance while open). Position the FAB by passing positioning classes (e.g. `absolute bottom-6 right-6`) to the root.
-- **FAB.Portal**: Renders the overlay and content in a portal layer above other content (using `FullWindowOverlay` on iOS). Stays mounted while the close animation plays and re-provides the FAB contexts to portaled descendants.
-- **FAB.Overlay**: Optional backdrop behind the content. Its opacity follows the shared progress and pressing it closes the FAB. The `default` variant paints a solid backdrop; the `blur` variant renders an animated blur layer instead. Replace the part with a custom component built on `useFABAnimation` for fully custom backdrops.
-- **FAB.Content**: Positioned column of items. Placement and alignment follow the root resolution and the column hugs the trigger edge. Provides each child its index so items can stagger.
-- **FAB.Item**: Single action row. Appears and disappears with the shared progress — staggered by default, starting from the item nearest the trigger — and closes the FAB on press unless `closeOnPress={false}`. Plain string children are wrapped in `FAB.ItemLabel` automatically.
-- **FAB.ItemBackground**: Optional theme-aware background container rendered behind the item content. Mounted automatically when the active theme registers default background content (e.g. `glass`). Replace or remove it via the `background` prop on `FAB.Item`.
-- **FAB.ItemLabel**: Text label inside an item. Only needed for custom layouts (e.g. icon + label); string children get it for free.
+* **FAB**: Root container. Owns the open state (controlled via `isOpen` + `onOpenChange` or uncontrolled via `isDefaultOpen`), resolves the content placement and alignment - automatically from the trigger position on screen by default - and drives the shared open/close progress (`0` = idle, `1` = open, `2` = close) that orchestrates the overlay, items, and trigger rotation. Cascades `disable-all` to animated descendants.
+* **FAB.Trigger**: The floating button itself. Toggles the open state on press and measures its own position so auto placement can resolve. Its content rotates with the shared progress (a plus icon reads as a close affordance while open). Position the FAB by passing positioning classes (e.g. `absolute bottom-6 right-6`) to the root.
+* **FAB.Portal**: Renders the overlay and content in a portal layer above other content (using `FullWindowOverlay` on iOS). Stays mounted while the close animation plays and re-provides the FAB contexts to portaled descendants.
+* **FAB.Overlay**: Optional backdrop behind the content. Its opacity follows the shared progress and pressing it closes the FAB. The `default` variant paints a solid backdrop; the `blur` variant renders an animated blur layer instead. Replace the part with a custom component built on `useFABAnimation` for fully custom backdrops.
+* **FAB.Content**: Positioned column of items. Placement and alignment follow the root resolution and the column hugs the trigger edge. Provides each child its index so items can stagger.
+* **FAB.Item**: Single action row. Appears and disappears with the shared progress - staggered by default, starting from the item nearest the trigger - and closes the FAB on press unless `closeOnPress={false}`. Plain string children are wrapped in `FAB.ItemLabel` automatically.
+* **FAB.ItemBackground**: Optional theme-aware background container rendered behind the item content. Mounted automatically when the active theme registers default background content (e.g. `glass`). Replace or remove it via the `background` prop on `FAB.Item`.
+* **FAB.ItemLabel**: Text label inside an item. Only needed for custom layouts (e.g. icon + label); string children get it for free.
 
 ## Usage
 
@@ -73,6 +62,7 @@ Place the FAB anywhere on screen; the content placement resolves automatically. 
     </FAB.Content>
   </FAB.Portal>
 </FAB>
+
 ```
 
 ### Manual placement
@@ -87,6 +77,7 @@ Override the automatic resolution with explicit `placement` and `align` values o
     <FAB.Content>...</FAB.Content>
   </FAB.Portal>
 </FAB>
+
 ```
 
 ### Items appearing mode
@@ -101,6 +92,7 @@ Items appear staggered by default (nearest to the trigger first, reversed on clo
     <FAB.Content>...</FAB.Content>
   </FAB.Portal>
 </FAB>
+
 ```
 
 Control the stagger intensity with `animation.stagger.itemWindow` on the root: the fraction of the progress range each item's animation occupies. Smaller values produce a more sequential stagger; `1` makes all items animate together.
@@ -113,6 +105,7 @@ Control the stagger intensity with `animation.stagger.itemWindow` on the root: t
     <FAB.Content>...</FAB.Content>
   </FAB.Portal>
 </FAB>
+
 ```
 
 ### Items with icons
@@ -124,6 +117,7 @@ Pass elements as item children for custom layouts. Use `FAB.ItemLabel` for the t
   <ShareIcon size={16} />
   <FAB.ItemLabel>Share</FAB.ItemLabel>
 </FAB.Item>
+
 ```
 
 ### Controlled
@@ -131,7 +125,7 @@ Pass elements as item children for custom layouts. Use `FAB.ItemLabel` for the t
 Drive the open state externally with `isOpen` and `onOpenChange`.
 
 ```tsx
-const [isOpen, setIsOpen] = useState(false)
+const [isOpen, setIsOpen] = useState(false);
 
 <FAB isOpen={isOpen} onOpenChange={setIsOpen}>
   <FAB.Trigger>...</FAB.Trigger>
@@ -139,7 +133,8 @@ const [isOpen, setIsOpen] = useState(false)
     <FAB.Overlay />
     <FAB.Content>...</FAB.Content>
   </FAB.Portal>
-</FAB>
+</FAB>;
+
 ```
 
 ### Blur backdrop
@@ -154,6 +149,7 @@ Use the built-in `blur` variant for an animated blur backdrop: the blur intensit
     <FAB.Content>...</FAB.Content>
   </FAB.Portal>
 </FAB>
+
 ```
 
 ### Custom backdrop
@@ -161,40 +157,42 @@ Use the built-in `blur` variant for an animated blur backdrop: the blur intensit
 Build a custom backdrop on the shared progress via `useFABAnimation` and place it inside `FAB.Portal` instead of `FAB.Overlay`. The progress follows the `[idle, open, close]` = `[0, 1, 2]` convention.
 
 ```tsx
-import { BlurView } from 'expo-blur'
-import { useFAB, useFABAnimation } from 'heroui-native-pro'
-import { Pressable, StyleSheet } from 'react-native'
+import { useFAB, useFABAnimation } from 'heroui-native-pro';
+import { BlurView } from 'expo-blur';
+import { Pressable, StyleSheet } from 'react-native';
 import Animated, {
   interpolate,
-  useAnimatedProps
-} from 'react-native-reanimated'
+  useAnimatedProps,
+} from 'react-native-reanimated';
 
-const AnimatedBlurView = Animated.createAnimatedComponent(BlurView)
+const AnimatedBlurView = Animated.createAnimatedComponent(BlurView);
 
 function FABBlurBackdrop() {
-  const { onOpenChange } = useFAB()
-  const { progress } = useFABAnimation()
+  const { onOpenChange } = useFAB();
+  const { progress } = useFABAnimation();
 
   const animatedProps = useAnimatedProps(() => ({
-    intensity: interpolate(progress.get(), [0, 1, 2], [0, 50, 0])
-  }))
+    intensity: interpolate(progress.get(), [0, 1, 2], [0, 50, 0]),
+  }));
 
   return (
     <Pressable
       style={StyleSheet.absoluteFill}
-      onPress={() => onOpenChange(false)}>
+      onPress={() => onOpenChange(false)}
+    >
       <AnimatedBlurView
         animatedProps={animatedProps}
         style={StyleSheet.absoluteFill}
       />
     </Pressable>
-  )
+  );
 }
 
 <FAB.Portal>
   <FABBlurBackdrop />
   <FAB.Content>...</FAB.Content>
-</FAB.Portal>
+</FAB.Portal>;
+
 ```
 
 ### Custom animation configuration
@@ -204,72 +202,74 @@ Customize the progress driver on the root (a spring with `{ mass: 3, stiffness: 
 ```tsx
 <FAB
   animation={{
-    progress: { type: 'timing', config: { duration: 400 } }
+    progress: { type: 'timing', config: { duration: 400 } },
     // or: progress: { type: 'spring', config: { damping: 14, stiffness: 160 } }
-  }}>
+  }}
+>
   <FAB.Trigger animation={{ rotate: { value: [0, 135, 0] } }}>...</FAB.Trigger>
   <FAB.Portal>
     <FAB.Overlay animation={{ opacity: { value: [0, 0.6, 0] } }} />
     <FAB.Content>
-      <FAB.Item
-        animation={{ translate: { value: 24 }, scale: { value: [0.8, 1] } }}>
+      <FAB.Item animation={{ translate: { value: 24 }, scale: { value: [0.8, 1] } }}>
         ...
       </FAB.Item>
     </FAB.Content>
   </FAB.Portal>
 </FAB>
+
 ```
 
 ## Example
 
 ```tsx
-import { Ionicons } from '@expo/vector-icons'
-import { FAB } from 'heroui-native-pro'
-import { Text, View } from 'react-native'
+import { Ionicons } from '@expo/vector-icons';
+import { FAB } from 'heroui-native-pro';
+import { Text, View } from 'react-native';
 
 const MESSAGES = [
   {
     sender: 'Maya Chen',
     subject: 'Design review notes',
-    time: '09:41'
+    time: '09:41',
   },
   {
     sender: 'Hero Bank',
     subject: 'Your statement is ready',
-    time: '08:15'
+    time: '08:15',
   },
   {
     sender: 'Luis Ortega',
     subject: 'Re: Offsite agenda',
-    time: 'Yesterday'
-  }
-]
+    time: 'Yesterday',
+  },
+];
 
 export default function InboxComposeFab() {
   return (
-    <View className="bg-surface flex-1">
-      <View className="border-border border-b px-5 pt-5 pb-3">
-        <Text className="text-foreground text-xl font-bold">Inbox</Text>
-        <Text className="text-muted text-xs">3 unread messages</Text>
+    <View className="flex-1 bg-surface">
+      <View className="px-5 pt-5 pb-3 border-b border-border">
+        <Text className="text-xl font-bold text-foreground">Inbox</Text>
+        <Text className="text-xs text-muted">3 unread messages</Text>
       </View>
       <View className="flex-1">
-        {MESSAGES.map(message => (
+        {MESSAGES.map((message) => (
           <View
             key={message.subject}
-            className="border-default-soft border-b px-5 py-3.5">
+            className="px-5 py-3.5 border-b border-default-soft"
+          >
             <View className="flex-row items-center justify-between">
-              <Text className="text-foreground text-sm font-semibold">
+              <Text className="text-sm font-semibold text-foreground">
                 {message.sender}
               </Text>
-              <Text className="text-muted text-xs">{message.time}</Text>
+              <Text className="text-xs text-muted">{message.time}</Text>
             </View>
-            <Text className="text-foreground text-xs" numberOfLines={1}>
+            <Text className="text-xs text-foreground" numberOfLines={1}>
               {message.subject}
             </Text>
           </View>
         ))}
       </View>
-      <FAB className="absolute right-6 bottom-6">
+      <FAB className="absolute bottom-6 right-6">
         <FAB.Trigger>
           <Ionicons name="pencil" size={22} color="white" />
         </FAB.Trigger>
@@ -290,8 +290,9 @@ export default function InboxComposeFab() {
         </FAB.Portal>
       </FAB>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -316,29 +317,29 @@ export default function InboxComposeFab() {
 
 Side of the trigger on which the content is rendered.
 
-- `"auto"`: Resolves from the trigger position — a trigger in the bottom half of the screen opens upwards, a trigger in the top half opens downwards
-- `"top"` / `"bottom"` / `"left"` / `"right"`: Explicit placement
+* `"auto"`: Resolves from the trigger position: a trigger in the bottom half of the screen opens upwards, a trigger in the top half opens downwards
+* `"top"` / `"bottom"` / `"left"` / `"right"`: Explicit placement
 
 #### FABAutoAlign
 
 Alignment of the content along the axis perpendicular to the placement.
 
-- `"auto"`: Resolves from the trigger position — the perpendicular axis is split into thirds mapping to `"start"`, `"center"`, and `"end"`
-- `"start"` / `"center"` / `"end"`: Explicit alignment
+* `"auto"`: Resolves from the trigger position: the perpendicular axis is split into thirds mapping to `"start"`, `"center"`, and `"end"`
+* `"start"` / `"center"` / `"end"`: Explicit alignment
 
 #### FABItemsAppearance
 
-- `"staggered"`: Items appear one after another, nearest to the trigger first; the order is reversed on close
-- `"normal"`: All items appear and disappear together
+* `"staggered"`: Items appear one after another, nearest to the trigger first; the order is reversed on close
+* `"normal"`: All items appear and disappear together
 
 #### FABRootAnimation
 
 Animation configuration for the root component. Can be:
 
-- `false` or `"disabled"`: Disable only root animations (open/close snaps instantly; children can still animate)
-- `"disable-all"`: Disable all animations including children (cascades down through `AnimationSettingsProvider`)
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable only root animations (open/close snaps instantly; children can still animate)
+* `"disable-all"`: Disable all animations including children (cascades down through `AnimationSettingsProvider`)
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop       | type             | default | description                                                          |
 | ---------- | ---------------- | ------- | -------------------------------------------------------------------- |
@@ -496,9 +497,10 @@ Absolute-fill container rendered behind the item content. With no children, the 
 Hook to access the FAB root context. Must be used within a `FAB` component (works inside `FAB.Portal` too).
 
 ```tsx
-import { useFAB } from 'heroui-native-pro'
+import { useFAB } from 'heroui-native-pro';
 
-const { isOpen, onOpenChange, placement, align } = useFAB()
+const { isOpen, onOpenChange, placement, align } = useFAB();
+
 ```
 
 #### Returns
@@ -518,9 +520,10 @@ const { isOpen, onOpenChange, placement, align } = useFAB()
 Hook to access the shared open/close progress. Use it to build custom progress-driven parts (e.g. a blur backdrop). Must be used within a `FAB` component (works inside `FAB.Portal` too).
 
 ```tsx
-import { useFABAnimation } from 'heroui-native-pro'
+import { useFABAnimation } from 'heroui-native-pro';
 
-const { progress } = useFABAnimation()
+const { progress } = useFABAnimation();
+
 ```
 
 #### Returns

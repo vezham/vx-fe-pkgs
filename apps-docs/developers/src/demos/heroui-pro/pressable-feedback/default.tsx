@@ -1,17 +1,10 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import {
-  Ellipsis,
-  Envelope,
-  Gear,
-  Globe,
-  Plus,
-  TrashBin
-} from '@gravity-ui/icons'
+import {Ellipsis, Envelope, Gear, Globe, Plus, TrashBin} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
 
-import { PressableFeedback } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
+import {PressableFeedback} from "@vezham/react-pro-v3";
 
 export function Default() {
   return (
@@ -81,5 +74,5 @@ export function Default() {
         </Button>
       </div>
     </div>
-  )
+  );
 }

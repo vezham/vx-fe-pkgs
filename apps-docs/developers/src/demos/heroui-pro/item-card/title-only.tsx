@@ -1,9 +1,9 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { CircleChevronRight, Palette } from '@gravity-ui/icons'
+import {CircleChevronRight, Palette} from "@gravity-ui/icons";
 
-import { ItemCard } from '@vezham/react-pro-v3'
+import {ItemCard} from "@vezham/react-pro-v3";
 
 export function TitleOnly() {
   return (
@@ -20,5 +20,5 @@ export function TitleOnly() {
         </ItemCard.Action>
       </ItemCard>
     </div>
-  )
+  );
 }

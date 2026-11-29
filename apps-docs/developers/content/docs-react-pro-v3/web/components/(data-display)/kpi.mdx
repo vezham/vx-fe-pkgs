@@ -1,58 +1,40 @@
 ---
-title: 'KPI'
-description: 'A key performance indicator card displaying a metric value with trend chip, sparkline chart, and contextual details.'
+title: "KPI"
+description: "A key performance indicator card displaying a metric value with trend chip, sparkline chart, and contextual details."
 sourceUrl: https://heroui.pro/docs/react/components/kpi
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
 <ComponentPreview name="pro-kpi-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { KPI } from '@vezham/react-pro-v3/kpi'
+import {KPI} from "@vezham/react-pro-v3/kpi";
 
 const revenueCards = [
-  {
-    change: '+33%',
-    title: 'Total Revenue',
-    trend: 'up' as const,
-    value: 228451
-  },
-  {
-    change: '+13.0%',
-    title: 'Total Expenses',
-    trend: 'down' as const,
-    value: 71887
-  },
-  {
-    change: '0.0%',
-    title: 'Total Profit',
-    trend: 'neutral' as const,
-    value: 156540
-  },
-  { change: '+1.0%', title: 'New Customers', trend: 'up' as const, value: 1234 }
-]
+  {change: "+33%", title: "Total Revenue", trend: "up" as const, value: 228451},
+  {change: "+13.0%", title: "Total Expenses", trend: "down" as const, value: 71887},
+  {change: "0.0%", title: "Total Profit", trend: "neutral" as const, value: 156540},
+  {change: "+1.0%", title: "New Customers", trend: "up" as const, value: 1234},
+];
 
 export function Default() {
   return (
     <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2 lg:grid-cols-4">
-      {revenueCards.map(card => (
+      {revenueCards.map((card) => (
         <KPI key={card.title}>
           <KPI.Header>
             <KPI.Title>{card.title}</KPI.Title>
           </KPI.Header>
           <KPI.Content>
             <KPI.Value
-              currency={card.title.includes('Customer') ? undefined : 'USD'}
+              currency={card.title.includes("Customer") ? undefined : "USD"}
               maximumFractionDigits={0}
-              style={card.title.includes('Customer') ? 'decimal' : 'currency'}
+              style={card.title.includes("Customer") ? "decimal" : "currency"}
               value={card.value}
             />
             <KPI.Trend trend={card.trend}>{card.change}</KPI.Trend>
@@ -60,56 +42,252 @@ export function Default() {
         </KPI>
       ))}
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 ## Anatomy
 
-Import the KPI component and access all parts using dot notation.
-
-<Callout type="info">
-  `KPI` is a subpath-only import (`@vezham/react-pro-v3/kpi`) because it renders
-  an inline chart and depends on the optional `recharts` peer. It is not
-  exported from the package root, so SSR apps that don't use it never need
-  `recharts` installed.
-</Callout>
+<Callout type="info">`KPI` is a subpath-only import (`@vezham/react-pro-v3/kpi`) because it renders an inline chart and depends on the optional `recharts` peer. It is not exported from the package root, so SSR apps that don't use it never need `recharts` installed.</Callout>
 
 ```tsx
-import { KPI } from '@vezham/react-pro-v3/kpi'
+import {KPI} from "@vezham/react-pro-v3/kpi";
 
 <KPI>
-  <KPI.Header />
-  <KPI.Icon />
-  <KPI.Title />
-  <KPI.Value />
-  <KPI.Trend />
-  <KPI.Progress />
-  <KPI.Chart />
-  <KPI.Content />
-  <KPI.Separator />
-  <KPI.Actions />
-  <KPI.Footer />
-</KPI>
+  <KPI.Header>
+    <KPI.Icon status="success">{/* ... */}</KPI.Icon> {/* Optional */}
+    <KPI.Title>Revenue</KPI.Title>
+  </KPI.Header>
+  <KPI.Actions /> {/* Optional */}
+  <KPI.Content>
+    <KPI.Value value={228451} />
+    <KPI.Trend trend="up">+3.3%</KPI.Trend> {/* Optional */}
+    <KPI.Progress value={38} /> {/* Optional */}
+  </KPI.Content>
+  <KPI.Chart data={data} /> {/* Optional */}
+  <KPI.Separator /> {/* Optional */}
+  <KPI.Footer>{/* ... */}</KPI.Footer> {/* Optional */}
+</KPI>;
 ```
+
+## With Chart Bottom
+
+<ComponentPreview name="pro-kpi-with-chart-bottom">
+
+````tsx
+"use client";
+
+import {Persons} from "@gravity-ui/icons";
+
+import {KPI} from "@vezham/react-pro-v3/kpi";
+
+const sparklineUp = [
+  {value: 30},
+  {value: 35},
+  {value: 28},
+  {value: 42},
+  {value: 38},
+  {value: 45},
+  {value: 50},
+  {value: 48},
+  {value: 55},
+  {value: 60},
+  {value: 58},
+  {value: 65},
+];
+
+const sparklineDown = [
+  {value: 65},
+  {value: 60},
+  {value: 62},
+  {value: 55},
+  {value: 58},
+  {value: 52},
+  {value: 50},
+  {value: 48},
+  {value: 45},
+  {value: 42},
+  {value: 44},
+  {value: 40},
+];
+
+export function WithChartBottom() {
+  return (
+    <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2 lg:grid-cols-3">
+      <KPI>
+        <KPI.Header>
+          <KPI.Title>Total Revenue</KPI.Title>
+        </KPI.Header>
+        <KPI.Content>
+          <KPI.Value currency="USD" maximumFractionDigits={0} style="currency" value={228451} />
+          <KPI.Trend trend="up">+3.3%</KPI.Trend>
+        </KPI.Content>
+        <KPI.Chart color="var(--color-success)" data={sparklineUp} />
+      </KPI>
+
+      <KPI>
+        <KPI.Header>
+          <KPI.Title>Baer Limited (BAL)</KPI.Title>
+        </KPI.Header>
+        <KPI.Content>
+          <KPI.Value currency="USD" style="currency" value={49.33} />
+          <KPI.Trend trend="down">-1.9%</KPI.Trend>
+        </KPI.Content>
+        <KPI.Chart color="var(--color-danger)" data={sparklineDown} />
+      </KPI>
+
+      <KPI>
+        <KPI.Header>
+          <KPI.Icon status="success">
+            <Persons />
+          </KPI.Icon>
+          <KPI.Title>Active Users</KPI.Title>
+        </KPI.Header>
+        <KPI.Actions />
+        <KPI.Content>
+          <KPI.Value maximumFractionDigits={0} notation="compact" value={97859} />
+          <KPI.Trend trend="neutral">10.9%</KPI.Trend>
+        </KPI.Content>
+        <KPI.Chart color="var(--color-accent)" data={sparklineUp} height={60} />
+      </KPI>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## With Icon
+
+<ComponentPreview name="pro-kpi-with-icon">
+
+````tsx
+"use client";
+
+import {CircleDollar, PersonMagnifier, TagDollar} from "@gravity-ui/icons";
+
+import {KPI} from "@vezham/react-pro-v3/kpi";
+
+export function WithIcon() {
+  return (
+    <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2 lg:grid-cols-3">
+      <KPI>
+        <KPI.Header>
+          <KPI.Icon status="success">
+            <PersonMagnifier />
+          </KPI.Icon>
+          <KPI.Title>Total Users</KPI.Title>
+        </KPI.Header>
+        <KPI.Content>
+          <KPI.Value maximumFractionDigits={0} value={5400} />
+          <KPI.Trend trend="up">+33%</KPI.Trend>
+        </KPI.Content>
+      </KPI>
+
+      <KPI>
+        <KPI.Header>
+          <KPI.Icon status="warning">
+            <CircleDollar />
+          </KPI.Icon>
+          <KPI.Title>Total Sales</KPI.Title>
+        </KPI.Header>
+        <KPI.Content>
+          <KPI.Value currency="USD" maximumFractionDigits={0} style="currency" value={15400} />
+          <KPI.Trend trend="neutral">0.0%</KPI.Trend>
+        </KPI.Content>
+      </KPI>
+
+      <KPI>
+        <KPI.Header>
+          <KPI.Icon status="danger">
+            <TagDollar />
+          </KPI.Icon>
+          <KPI.Title>Net Profit</KPI.Title>
+        </KPI.Header>
+        <KPI.Content>
+          <KPI.Value currency="USD" maximumFractionDigits={0} style="currency" value={10400} />
+          <KPI.Trend trend="down">-3.3%</KPI.Trend>
+        </KPI.Content>
+      </KPI>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## With Progress
+
+<ComponentPreview name="pro-kpi-with-progress">
+
+````tsx
+"use client";
+
+import {SquareChartBar, SquareDashedCircle} from "@gravity-ui/icons";
+
+import {KPI} from "@vezham/react-pro-v3/kpi";
+
+export function WithProgress() {
+  return (
+    <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2 lg:grid-cols-3">
+      <KPI>
+        <KPI.Header>
+          <KPI.Icon status="success">
+            <SquareChartBar />
+          </KPI.Icon>
+          <KPI.Title>Server Load</KPI.Title>
+        </KPI.Header>
+        <KPI.Content>
+          <KPI.Value maximumFractionDigits={0} style="percent" value={0.38} />
+          <KPI.Progress status="success" value={38} />
+        </KPI.Content>
+      </KPI>
+
+      <KPI>
+        <KPI.Header>
+          <KPI.Icon status="danger">
+            <SquareChartBar />
+          </KPI.Icon>
+          <KPI.Title>Server Load</KPI.Title>
+        </KPI.Header>
+        <KPI.Content>
+          <KPI.Value maximumFractionDigits={0} style="percent" value={0.98} />
+          <KPI.Progress status="danger" value={98} />
+        </KPI.Content>
+      </KPI>
+
+      <KPI>
+        <KPI.Header>
+          <KPI.Icon status="warning">
+            <SquareDashedCircle />
+          </KPI.Icon>
+          <KPI.Title>Average Memory Used</KPI.Title>
+        </KPI.Header>
+        <KPI.Content>
+          <KPI.Value maximumFractionDigits={0} style="percent" value={0.64} />
+          <KPI.Progress status="warning" value={64} />
+        </KPI.Content>
+      </KPI>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
 
 ## With Actions
 
 <ComponentPreview name="pro-kpi-with-actions">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import {
-  ShoppingCart,
-  SquareChartBar,
-  SquareDashedCircle
-} from '@gravity-ui/icons'
+import {ShoppingCart, SquareChartBar, SquareDashedCircle} from "@gravity-ui/icons";
 
-import { NumberValue } from '@vezham/react-pro-v3'
-import { KPI } from '@vezham/react-pro-v3/kpi'
+import {NumberValue} from "@vezham/react-pro-v3";
+import {KPI} from "@vezham/react-pro-v3/kpi";
 
 export function WithActions() {
   return (
@@ -158,316 +336,9 @@ export function WithActions() {
         </KPI.Content>
       </KPI>
     </div>
-  )
+  );
 }
-```
-
-</ComponentPreview>
-
-## With Chart Bottom
-
-<ComponentPreview name="pro-kpi-with-chart-bottom">
-
-```tsx
-'use client'
-
-import { Persons } from '@gravity-ui/icons'
-
-import { KPI } from '@vezham/react-pro-v3/kpi'
-
-const sparklineUp = [
-  { value: 30 },
-  { value: 35 },
-  { value: 28 },
-  { value: 42 },
-  { value: 38 },
-  { value: 45 },
-  { value: 50 },
-  { value: 48 },
-  { value: 55 },
-  { value: 60 },
-  { value: 58 },
-  { value: 65 }
-]
-
-const sparklineDown = [
-  { value: 65 },
-  { value: 60 },
-  { value: 62 },
-  { value: 55 },
-  { value: 58 },
-  { value: 52 },
-  { value: 50 },
-  { value: 48 },
-  { value: 45 },
-  { value: 42 },
-  { value: 44 },
-  { value: 40 }
-]
-
-export function WithChartBottom() {
-  return (
-    <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2 lg:grid-cols-3">
-      <KPI>
-        <KPI.Header>
-          <KPI.Title>Total Revenue</KPI.Title>
-        </KPI.Header>
-        <KPI.Content>
-          <KPI.Value
-            currency="USD"
-            maximumFractionDigits={0}
-            style="currency"
-            value={228451}
-          />
-          <KPI.Trend trend="up">+3.3%</KPI.Trend>
-        </KPI.Content>
-        <KPI.Chart color="var(--color-success)" data={sparklineUp} />
-      </KPI>
-
-      <KPI>
-        <KPI.Header>
-          <KPI.Title>Baer Limited (BAL)</KPI.Title>
-        </KPI.Header>
-        <KPI.Content>
-          <KPI.Value currency="USD" style="currency" value={49.33} />
-          <KPI.Trend trend="down">-1.9%</KPI.Trend>
-        </KPI.Content>
-        <KPI.Chart color="var(--color-danger)" data={sparklineDown} />
-      </KPI>
-
-      <KPI>
-        <KPI.Header>
-          <KPI.Icon status="success">
-            <Persons />
-          </KPI.Icon>
-          <KPI.Title>Active Users</KPI.Title>
-        </KPI.Header>
-        <KPI.Actions />
-        <KPI.Content>
-          <KPI.Value
-            maximumFractionDigits={0}
-            notation="compact"
-            value={97859}
-          />
-          <KPI.Trend trend="neutral">10.9%</KPI.Trend>
-        </KPI.Content>
-        <KPI.Chart color="var(--color-accent)" data={sparklineUp} height={60} />
-      </KPI>
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
-
-## With Chart Inline
-
-<ComponentPreview name="pro-kpi-with-chart-inline">
-
-```tsx
-'use client'
-
-import { SquareChartBar, Target } from '@gravity-ui/icons'
-
-import { TrendChip } from '@vezham/react-pro-v3'
-import { KPI } from '@vezham/react-pro-v3/kpi'
-
-const sparklineUp = [
-  { value: 30 },
-  { value: 35 },
-  { value: 28 },
-  { value: 42 },
-  { value: 38 },
-  { value: 45 },
-  { value: 50 },
-  { value: 48 },
-  { value: 55 },
-  { value: 60 },
-  { value: 58 },
-  { value: 65 }
-]
-
-const sparklineDown = [
-  { value: 65 },
-  { value: 60 },
-  { value: 62 },
-  { value: 55 },
-  { value: 58 },
-  { value: 52 },
-  { value: 50 },
-  { value: 48 },
-  { value: 45 },
-  { value: 42 },
-  { value: 44 },
-  { value: 40 }
-]
-
-export function WithChartInline() {
-  return (
-    <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2">
-      <KPI>
-        <KPI.Header>
-          <Target className="text-muted size-4" />
-          <KPI.Title>Total Clicks</KPI.Title>
-        </KPI.Header>
-        <KPI.Content className="grid-cols-[1fr_1fr] items-end">
-          <div className="flex flex-col gap-1">
-            <KPI.Value
-              className="text-3xl"
-              maximumFractionDigits={0}
-              value={2441}
-            />
-            <div className="flex items-center gap-1.5">
-              <TrendChip trend="up" variant="tertiary">
-                3.5%
-                <TrendChip.Suffix>last 30d</TrendChip.Suffix>
-              </TrendChip>
-            </div>
-          </div>
-          <KPI.Chart
-            color="var(--color-accent)"
-            data={sparklineUp}
-            height={70}
-            strokeWidth={1.5}
-          />
-        </KPI.Content>
-      </KPI>
-
-      <KPI>
-        <KPI.Header>
-          <SquareChartBar className="text-muted size-4" />
-          <KPI.Title>Bounce Rate</KPI.Title>
-        </KPI.Header>
-        <KPI.Content className="grid-cols-[1fr_1fr] items-end">
-          <div className="flex flex-col gap-1">
-            <KPI.Value
-              className="text-3xl"
-              maximumFractionDigits={1}
-              style="percent"
-              value={0.423}
-            />
-            <div className="flex items-center gap-1.5">
-              <TrendChip trend="down" variant="tertiary">
-                5.9%
-                <TrendChip.Suffix>vs last 7d</TrendChip.Suffix>
-              </TrendChip>
-            </div>
-          </div>
-          <KPI.Chart
-            color="var(--color-danger)"
-            data={sparklineDown}
-            height={70}
-            strokeWidth={1.5}
-          />
-        </KPI.Content>
-      </KPI>
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
-
-## With Chart Tooltip
-
-Pass an `<AreaChart.Tooltip>` element to `KPI.Chart` via the `tooltip` prop to reveal the datapoint behind the line on hover.
-
-<ComponentPreview name="pro-kpi-with-chart-tooltip">
-
-```tsx
-'use client'
-
-import { CircleDollar } from '@gravity-ui/icons'
-
-import { ChartTooltip, TrendChip } from '@vezham/react-pro-v3'
-import { AreaChart } from '@vezham/react-pro-v3/area-chart'
-import { KPI } from '@vezham/react-pro-v3/kpi'
-
-const revenue = [
-  { month: 'January', value: 12400 },
-  { month: 'February', value: 13200 },
-  { month: 'March', value: 12800 },
-  { month: 'April', value: 15100 },
-  { month: 'May', value: 14600 },
-  { month: 'June', value: 16800 },
-  { month: 'July', value: 17400 },
-  { month: 'August', value: 16900 },
-  { month: 'September', value: 18700 },
-  { month: 'October', value: 19500 },
-  { month: 'November', value: 19100 },
-  { month: 'December', value: 21300 }
-]
-
-export function WithChartTooltip() {
-  return (
-    <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2">
-      <KPI>
-        <KPI.Header>
-          <KPI.Icon status="success">
-            <CircleDollar />
-          </KPI.Icon>
-          <KPI.Title>Monthly Revenue</KPI.Title>
-        </KPI.Header>
-        <KPI.Content className="grid-cols-[1fr_1fr] items-end">
-          <div className="flex flex-col gap-1">
-            <KPI.Value
-              className="text-3xl"
-              currency="USD"
-              maximumFractionDigits={0}
-              style="currency"
-              value={21300}
-            />
-            <div className="flex items-center gap-1.5">
-              <TrendChip trend="up" variant="tertiary">
-                11.5%
-                <TrendChip.Suffix>last 30d</TrendChip.Suffix>
-              </TrendChip>
-            </div>
-          </div>
-          <KPI.Chart
-            color="var(--color-success)"
-            data={revenue}
-            height={70}
-            strokeWidth={1.5}
-            tooltip={
-              <AreaChart.Tooltip
-                allowEscapeViewBox={{ x: true, y: true }}
-                offset={0}
-                content={({ active, payload }) => {
-                  const point = payload?.[0]
-
-                  if (!active || !point) return null
-
-                  return (
-                    // Anchor is at the hovered point; shift up + center to sit above it.
-                    <div
-                      style={{
-                        transform: 'translate(-50%, calc(-100% - 10px))'
-                      }}>
-                      <ChartTooltip>
-                        <ChartTooltip.Header>
-                          {point.payload?.month}
-                        </ChartTooltip.Header>
-                        <ChartTooltip.Item>
-                          <ChartTooltip.Indicator color={point.stroke} />
-                          <ChartTooltip.Label>Revenue</ChartTooltip.Label>
-                          <ChartTooltip.Value>
-                            ${Number(point.value).toLocaleString()}
-                          </ChartTooltip.Value>
-                        </ChartTooltip.Item>
-                      </ChartTooltip>
-                    </div>
-                  )
-                }}
-              />
-            }
-          />
-        </KPI.Content>
-      </KPI>
-    </div>
-  )
-}
-```
+````
 
 </ComponentPreview>
 
@@ -475,13 +346,13 @@ export function WithChartTooltip() {
 
 <ComponentPreview name="pro-kpi-with-footer">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { CircleDollar, Persons } from '@gravity-ui/icons'
+import {CircleDollar, Persons} from "@gravity-ui/icons";
+import {Link} from "@vezham/react-v3";
 
-import { KPI } from '@vezham/react-pro-v3/kpi'
-import { Link } from '@vezham/react-v3'
+import {KPI} from "@vezham/react-pro-v3/kpi";
 
 export function WithFooter() {
   return (
@@ -517,12 +388,7 @@ export function WithFooter() {
           </KPI.Trend>
         </KPI.Header>
         <KPI.Content>
-          <KPI.Value
-            currency="USD"
-            maximumFractionDigits={0}
-            style="currency"
-            value={45231}
-          />
+          <KPI.Value currency="USD" maximumFractionDigits={0} style="currency" value={45231} />
         </KPI.Content>
         <KPI.Footer>
           <Link className="text-sm" href="#">
@@ -531,194 +397,260 @@ export function WithFooter() {
         </KPI.Footer>
       </KPI>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## With Icon
+## With Chart Inline
 
-<ComponentPreview name="pro-kpi-with-icon">
+<ComponentPreview name="pro-kpi-with-chart-inline">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { CircleDollar, PersonMagnifier, TagDollar } from '@gravity-ui/icons'
+import {SquareChartBar, Target} from "@gravity-ui/icons";
 
-import { KPI } from '@vezham/react-pro-v3/kpi'
+import {TrendChip} from "@vezham/react-pro-v3";
+import {KPI} from "@vezham/react-pro-v3/kpi";
 
-export function WithIcon() {
+const sparklineUp = [
+  {value: 30},
+  {value: 35},
+  {value: 28},
+  {value: 42},
+  {value: 38},
+  {value: 45},
+  {value: 50},
+  {value: 48},
+  {value: 55},
+  {value: 60},
+  {value: 58},
+  {value: 65},
+];
+
+const sparklineDown = [
+  {value: 65},
+  {value: 60},
+  {value: 62},
+  {value: 55},
+  {value: 58},
+  {value: 52},
+  {value: 50},
+  {value: 48},
+  {value: 45},
+  {value: 42},
+  {value: 44},
+  {value: 40},
+];
+
+export function WithChartInline() {
   return (
-    <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2">
       <KPI>
         <KPI.Header>
-          <KPI.Icon status="success">
-            <PersonMagnifier />
-          </KPI.Icon>
-          <KPI.Title>Total Users</KPI.Title>
+          <Target className="text-muted size-4" />
+          <KPI.Title>Total Clicks</KPI.Title>
         </KPI.Header>
-        <KPI.Content>
-          <KPI.Value maximumFractionDigits={0} value={5400} />
-          <KPI.Trend trend="up">+33%</KPI.Trend>
+        <KPI.Content className="grid-cols-[1fr_1fr] items-end">
+          <div className="flex flex-col gap-1">
+            <KPI.Value className="text-3xl" maximumFractionDigits={0} value={2441} />
+            <div className="flex items-center gap-1.5">
+              <TrendChip trend="up" variant="tertiary">
+                3.5%
+                <TrendChip.Suffix>last 30d</TrendChip.Suffix>
+              </TrendChip>
+            </div>
+          </div>
+          <KPI.Chart color="var(--color-accent)" data={sparklineUp} height={70} strokeWidth={1.5} />
         </KPI.Content>
       </KPI>
 
       <KPI>
         <KPI.Header>
-          <KPI.Icon status="warning">
+          <SquareChartBar className="text-muted size-4" />
+          <KPI.Title>Bounce Rate</KPI.Title>
+        </KPI.Header>
+        <KPI.Content className="grid-cols-[1fr_1fr] items-end">
+          <div className="flex flex-col gap-1">
+            <KPI.Value
+              className="text-3xl"
+              maximumFractionDigits={1}
+              style="percent"
+              value={0.423}
+            />
+            <div className="flex items-center gap-1.5">
+              <TrendChip trend="down" variant="tertiary">
+                5.9%
+                <TrendChip.Suffix>vs last 7d</TrendChip.Suffix>
+              </TrendChip>
+            </div>
+          </div>
+          <KPI.Chart
+            color="var(--color-danger)"
+            data={sparklineDown}
+            height={70}
+            strokeWidth={1.5}
+          />
+        </KPI.Content>
+      </KPI>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## With Chart Tooltip
+
+Pass an `<AreaChart.Tooltip>` element to `KPI.Chart` via the `tooltip` prop to reveal the datapoint behind the line on hover.
+
+<ComponentPreview name="pro-kpi-with-chart-tooltip">
+
+````tsx
+"use client";
+
+import {CircleDollar} from "@gravity-ui/icons";
+
+import {ChartTooltip, TrendChip} from "@vezham/react-pro-v3";
+import {AreaChart} from "@vezham/react-pro-v3/area-chart";
+import {KPI} from "@vezham/react-pro-v3/kpi";
+
+const revenue = [
+  {month: "January", value: 12400},
+  {month: "February", value: 13200},
+  {month: "March", value: 12800},
+  {month: "April", value: 15100},
+  {month: "May", value: 14600},
+  {month: "June", value: 16800},
+  {month: "July", value: 17400},
+  {month: "August", value: 16900},
+  {month: "September", value: 18700},
+  {month: "October", value: 19500},
+  {month: "November", value: 19100},
+  {month: "December", value: 21300},
+];
+
+export function WithChartTooltip() {
+  return (
+    <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2">
+      <KPI>
+        <KPI.Header>
+          <KPI.Icon status="success">
             <CircleDollar />
           </KPI.Icon>
-          <KPI.Title>Total Sales</KPI.Title>
+          <KPI.Title>Monthly Revenue</KPI.Title>
         </KPI.Header>
-        <KPI.Content>
-          <KPI.Value
-            currency="USD"
-            maximumFractionDigits={0}
-            style="currency"
-            value={15400}
-          />
-          <KPI.Trend trend="neutral">0.0%</KPI.Trend>
-        </KPI.Content>
-      </KPI>
+        <KPI.Content className="grid-cols-[1fr_1fr] items-end">
+          <div className="flex flex-col gap-1">
+            <KPI.Value
+              className="text-3xl"
+              currency="USD"
+              maximumFractionDigits={0}
+              style="currency"
+              value={21300}
+            />
+            <div className="flex items-center gap-1.5">
+              <TrendChip trend="up" variant="tertiary">
+                11.5%
+                <TrendChip.Suffix>last 30d</TrendChip.Suffix>
+              </TrendChip>
+            </div>
+          </div>
+          <KPI.Chart
+            color="var(--color-success)"
+            data={revenue}
+            height={70}
+            strokeWidth={1.5}
+            tooltip={
+              <AreaChart.Tooltip
+                allowEscapeViewBox={{x: true, y: true}}
+                offset={0}
+                content={({active, payload}) => {
+                  const point = payload?.[0];
 
-      <KPI>
-        <KPI.Header>
-          <KPI.Icon status="danger">
-            <TagDollar />
-          </KPI.Icon>
-          <KPI.Title>Net Profit</KPI.Title>
-        </KPI.Header>
-        <KPI.Content>
-          <KPI.Value
-            currency="USD"
-            maximumFractionDigits={0}
-            style="currency"
-            value={10400}
+                  if (!active || !point) return null;
+
+                  return (
+                    // Anchor is at the hovered point; shift up + center to sit above it.
+                    <div style={{transform: "translate(-50%, calc(-100% - 10px))"}}>
+                      <ChartTooltip>
+                        <ChartTooltip.Header>{point.payload?.month}</ChartTooltip.Header>
+                        <ChartTooltip.Item>
+                          <ChartTooltip.Indicator color={point.stroke} />
+                          <ChartTooltip.Label>Revenue</ChartTooltip.Label>
+                          <ChartTooltip.Value>
+                            ${Number(point.value).toLocaleString()}
+                          </ChartTooltip.Value>
+                        </ChartTooltip.Item>
+                      </ChartTooltip>
+                    </div>
+                  );
+                }}
+              />
+            }
           />
-          <KPI.Trend trend="down">-3.3%</KPI.Trend>
         </KPI.Content>
       </KPI>
     </div>
-  )
+  );
 }
-```
-
-</ComponentPreview>
-
-## With Progress
-
-<ComponentPreview name="pro-kpi-with-progress">
-
-```tsx
-'use client'
-
-import { SquareChartBar, SquareDashedCircle } from '@gravity-ui/icons'
-
-import { KPI } from '@vezham/react-pro-v3/kpi'
-
-export function WithProgress() {
-  return (
-    <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2 lg:grid-cols-3">
-      <KPI>
-        <KPI.Header>
-          <KPI.Icon status="success">
-            <SquareChartBar />
-          </KPI.Icon>
-          <KPI.Title>Server Load</KPI.Title>
-        </KPI.Header>
-        <KPI.Content>
-          <KPI.Value maximumFractionDigits={0} style="percent" value={0.38} />
-          <KPI.Progress status="success" value={38} />
-        </KPI.Content>
-      </KPI>
-
-      <KPI>
-        <KPI.Header>
-          <KPI.Icon status="danger">
-            <SquareChartBar />
-          </KPI.Icon>
-          <KPI.Title>Server Load</KPI.Title>
-        </KPI.Header>
-        <KPI.Content>
-          <KPI.Value maximumFractionDigits={0} style="percent" value={0.98} />
-          <KPI.Progress status="danger" value={98} />
-        </KPI.Content>
-      </KPI>
-
-      <KPI>
-        <KPI.Header>
-          <KPI.Icon status="warning">
-            <SquareDashedCircle />
-          </KPI.Icon>
-          <KPI.Title>Average Memory Used</KPI.Title>
-        </KPI.Header>
-        <KPI.Content>
-          <KPI.Value maximumFractionDigits={0} style="percent" value={0.64} />
-          <KPI.Progress status="warning" value={64} />
-        </KPI.Content>
-      </KPI>
-    </div>
-  )
-}
-```
+````
 
 </ComponentPreview>
 
 ## Handling Gaps
 
-A metric with no observation for a period is missing, not zero — a day with no tickets has no median response time. Use `null` for those points rather than filling with `0`, which would drop the line to the plot floor and anchor the Y domain at zero, compressing the band the real values live in.
+A metric with no observation for a period is missing, not zero: a day with no tickets has no median response time. Use `null` for those points rather than filling with `0`, which would drop the line to the plot floor and anchor the Y domain at zero, compressing the band the real values live in.
 
 `null` renders as a break in the line by default. Set `connectNulls` to bridge the gap instead.
 
 ```tsx
-<KPI.Chart
-  connectNulls
-  data={[{ value: 24 }, { value: null }, { value: 18 }]}
-/>
+<KPI.Chart connectNulls data={[{value: 24}, {value: null}, {value: 18}]} />
 ```
 
 <ComponentPreview name="pro-kpi-with-chart-connect-nulls">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { CircleCheck, Clock } from '@gravity-ui/icons'
+import {CircleCheck, Clock} from "@gravity-ui/icons";
 
-import { TrendChip } from '@vezham/react-pro-v3'
-import { KPI } from '@vezham/react-pro-v3/kpi'
+import {TrendChip} from "@vezham/react-pro-v3";
+import {KPI} from "@vezham/react-pro-v3/kpi";
 
 // Median durations, in minutes. The support desk is closed on weekends, so those days have no
 // median at all — `null`, not zero. `connectNulls` bridges the gap instead of breaking the line.
 const timeToFirstResponse = [
-  { day: 'Mon', value: 24 },
-  { day: 'Tue', value: 21 },
-  { day: 'Wed', value: 26 },
-  { day: 'Thu', value: 19 },
-  { day: 'Fri', value: 22 },
-  { day: 'Sat', value: null },
-  { day: 'Sun', value: null },
-  { day: 'Mon', value: 18 },
-  { day: 'Tue', value: 20 },
-  { day: 'Wed', value: 17 },
-  { day: 'Thu', value: 15 },
-  { day: 'Fri', value: 16 }
-]
+  {day: "Mon", value: 24},
+  {day: "Tue", value: 21},
+  {day: "Wed", value: 26},
+  {day: "Thu", value: 19},
+  {day: "Fri", value: 22},
+  {day: "Sat", value: null},
+  {day: "Sun", value: null},
+  {day: "Mon", value: 18},
+  {day: "Tue", value: 20},
+  {day: "Wed", value: 17},
+  {day: "Thu", value: 15},
+  {day: "Fri", value: 16},
+];
 
 const timeToResolve = [
-  { day: 'Mon', value: 186 },
-  { day: 'Tue', value: 174 },
-  { day: 'Wed', value: 192 },
-  { day: 'Thu', value: 168 },
-  { day: 'Fri', value: 177 },
-  { day: 'Sat', value: null },
-  { day: 'Sun', value: null },
-  { day: 'Mon', value: 158 },
-  { day: 'Tue', value: 163 },
-  { day: 'Wed', value: 149 },
-  { day: 'Thu', value: 152 },
-  { day: 'Fri', value: 141 }
-]
+  {day: "Mon", value: 186},
+  {day: "Tue", value: 174},
+  {day: "Wed", value: 192},
+  {day: "Thu", value: 168},
+  {day: "Fri", value: 177},
+  {day: "Sat", value: null},
+  {day: "Sun", value: null},
+  {day: "Mon", value: 158},
+  {day: "Tue", value: 163},
+  {day: "Wed", value: 149},
+  {day: "Thu", value: 152},
+  {day: "Fri", value: 141},
+];
 
 export function WithChartConnectNulls() {
   return (
@@ -730,12 +662,7 @@ export function WithChartConnectNulls() {
         </KPI.Header>
         <KPI.Content className="grid-cols-[1fr_1fr] items-end">
           <div className="flex flex-col gap-1">
-            <KPI.Value
-              className="text-3xl"
-              style="unit"
-              unit="minute"
-              value={16}
-            />
+            <KPI.Value className="text-3xl" style="unit" unit="minute" value={16} />
             <div className="flex items-center gap-1.5">
               <TrendChip trend="down" variant="tertiary">
                 27%
@@ -760,12 +687,7 @@ export function WithChartConnectNulls() {
         </KPI.Header>
         <KPI.Content className="grid-cols-[1fr_1fr] items-end">
           <div className="flex flex-col gap-1">
-            <KPI.Value
-              className="text-3xl"
-              style="unit"
-              unit="minute"
-              value={141}
-            />
+            <KPI.Value className="text-3xl" style="unit" unit="minute" value={141} />
             <div className="flex items-center gap-1.5">
               <TrendChip trend="down" variant="tertiary">
                 20%
@@ -783,39 +705,42 @@ export function WithChartConnectNulls() {
         </KPI.Content>
       </KPI>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## CSS Classes
+## Styling Reference
 
-### Base Classes
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-- `.kpi` - Base card shell with flex column layout and padding
+### CSS Classes
 
-### Element Classes
+The KPI component uses these CSS classes:
 
-- `.kpi__header` - Top row for icon, title, and actions
-- `.kpi__content` - Grid layout container for value and trend side by side
-- `.kpi__icon` - Status-tinted icon container
-- `.kpi__actions` - Absolutely positioned action button area
-- `.kpi__title` - Metric label text (`dt` element)
-- `.kpi__value` - Large formatted number (`dd` element)
-- `.kpi__trend` - Inline trend badge (wraps TrendChip)
-- `.kpi__progress` - Full-width progress bar area
-- `.kpi__chart` - Sparkline container with edge-fade mask
-- `.kpi__separator` - Edge-to-edge divider
-- `.kpi__footer` - Bottom section
+#### Base Classes
+
+* `.kpi`: Base card shell with flex column layout and padding
+* `.kpi__header`: Top row for icon, title, and actions
+* `.kpi__content`: Grid layout container for value and trend side by side
+* `.kpi__icon`: Status-tinted icon container
+* `.kpi__actions`: Absolutely positioned action button area
+* `.kpi__title`: Metric label text (`dt` element)
+* `.kpi__value`: Large formatted number (`dd` element)
+* `.kpi__trend`: Inline trend badge (wraps TrendChip)
+* `.kpi__progress`: Full-width progress bar area
+* `.kpi__chart`: Sparkline container with edge-fade mask
+* `.kpi__separator`: Edge-to-edge divider
+* `.kpi__footer`: Bottom section
 
 ### Data Attributes
 
-- `[data-status="success"]` / `[data-status="warning"]` / `[data-status="danger"]` on `.kpi__icon` - Status color tinting
+* `[data-status="success"]` / `[data-status="warning"]` / `[data-status="danger"]` on `.kpi__icon`: Status color tinting
 
 ### CSS Variables
 
-- `--kpi-chart-fade` - Edge fade width for the sparkline mask (default: `10%`)
+* `--kpi-chart-fade`: Edge fade width for the sparkline mask (default: `10%`)
 
 ## API Reference
 
@@ -872,7 +797,7 @@ Also supports all native `dt` HTML attributes.
 
 ### KPI.Value
 
-Large formatted number display. Wraps [NumberValue](#numbervalue) with a `dd` element for semantics.
+Large formatted number display. Wraps [NumberValue](https://heroui.pro/docs/react/components/number-value) with a `dd` element for semantics.
 
 | Prop       | Type                                 | Default | Description                                             |
 | ---------- | ------------------------------------ | ------- | ------------------------------------------------------- |
@@ -883,7 +808,7 @@ Also supports all NumberValue props except `children`.
 
 ### KPI.Trend
 
-Inline trend badge. Wraps [TrendChip](#trendchip).
+Inline trend badge. Wraps [TrendChip](https://heroui.pro/docs/react/components/trend-chip).
 
 Also supports all TrendChip props.
 

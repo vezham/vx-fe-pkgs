@@ -1,29 +1,18 @@
 ---
-title: 'PhoneNumberField'
-description: 'An international phone number field with per-country as-you-type formatting, validation, E.164 output, smart paste, and a searchable country picker.'
+title: "PhoneNumberField"
+description: "An international phone number field with per-country as-you-type formatting, validation, E.164 output, smart paste, and a searchable country picker."
 sourceUrl: https://heroui.pro/docs/native/components/phone-number-field
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/phone-number-field-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/phone-number-field-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/phone-number-field"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="PhoneNumberField preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/phone-number-field-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/phone-number-field-docs-dark.mp4" href="https://heroui.pro/docs/native/components/phone-number-field" linkLabel="Preview on HeroUI Pro" aria-label="PhoneNumberField preview" />
 
 ## Import
 
 ```tsx
-import { PhoneNumberField } from 'heroui-native-pro'
+import {PhoneNumberField} from "heroui-native-pro";
+
 ```
 
 ## Anatomy
@@ -51,23 +40,24 @@ import { PhoneNumberField } from 'heroui-native-pro'
   <Description>...</Description>
   <FieldError>...</FieldError>
 </PhoneNumberField>
+
 ```
 
-- **PhoneNumberField**: Root container. Owns the number, country, and picker open state; provides form field context (for Label, Description, FieldError). Controlled and uncontrolled modes for all three states.
-- **PhoneNumberField.InputGroup**: Layout container for the input row (re-exported `InputGroup`).
-- **PhoneNumberField.Prefix**: Leading slot of the input row hosting the country picker trigger.
-- **PhoneNumberField.Suffix**: Optional trailing slot for custom decorators.
-- **PhoneNumberField.Input**: Masked national number input. `value` / `onChangeText` are driven by context; the placeholder defaults to a mask-derived example for the selected country.
-- **PhoneNumberField.Select**: Country picker `Select` root wired to the field state (dialog presentation, single selection).
-- **PhoneNumberField.Trigger**: Picker trigger. Renders the selected country flag and dial code by default; pass `children` to override.
-- **PhoneNumberField.Portal**: Portal wrapper that re-provides the field context across the portal boundary.
-- **PhoneNumberField.Overlay**: Backdrop behind the picker surface.
-- **PhoneNumberField.Content**: Dialog picker surface (swipeable to dismiss).
-- **PhoneNumberField.ContentBackground**: Theme-aware background layer of the picker surface (re-exported from `Select.ContentBackground`); pass a customized instance to the `background` prop of `PhoneNumberField.Content`.
-- **PhoneNumberField.ContentHandle**: Decorative drag-handle bar signaling the dialog can be swiped to dismiss.
-- **PhoneNumberField.SearchInput**: `SearchField` filtering the country list by name, ISO code, or dial code.
-- **PhoneNumberField.CountryList**: Virtualized (`FlatList`), search-filtered country list with default rows and an empty fallback.
-- **PhoneNumberField.CountryItem**: Single selectable country row — flag, dial code, name, and a selection indicator by default.
+* **PhoneNumberField**: Root container. Owns the number, country, and picker open state; provides form field context (for Label, Description, FieldError). Controlled and uncontrolled modes for all three states.
+* **PhoneNumberField.InputGroup**: Layout container for the input row (re-exported `InputGroup`).
+* **PhoneNumberField.Prefix**: Leading slot of the input row hosting the country picker trigger.
+* **PhoneNumberField.Suffix**: Optional trailing slot for custom decorators.
+* **PhoneNumberField.Input**: Masked national number input. `value` / `onChangeText` are driven by context; the placeholder defaults to a mask-derived example for the selected country.
+* **PhoneNumberField.Select**: Country picker `Select` root wired to the field state (dialog presentation, single selection).
+* **PhoneNumberField.Trigger**: Picker trigger. Renders the selected country flag and dial code by default; pass `children` to override.
+* **PhoneNumberField.Portal**: Portal wrapper that re-provides the field context across the portal boundary.
+* **PhoneNumberField.Overlay**: Backdrop behind the picker surface.
+* **PhoneNumberField.Content**: Dialog picker surface (swipeable to dismiss).
+* **PhoneNumberField.ContentBackground**: Theme-aware background layer of the picker surface (re-exported from `Select.ContentBackground`); pass a customized instance to the `background` prop of `PhoneNumberField.Content`.
+* **PhoneNumberField.ContentHandle**: Decorative drag-handle bar signaling the dialog can be swiped to dismiss.
+* **PhoneNumberField.SearchInput**: `SearchField` filtering the country list by name, ISO code, or dial code.
+* **PhoneNumberField.CountryList**: Virtualized (`FlatList`), search-filtered country list with default rows and an empty fallback.
+* **PhoneNumberField.CountryItem**: Single selectable country row - flag, dial code, name, and a selection indicator by default.
 
 ## Usage
 
@@ -94,31 +84,32 @@ The field resolves its initial country from `defaultCountry`, then the device lo
     <PhoneNumberField.Input />
   </PhoneNumberField.InputGroup>
 </PhoneNumberField>
+
 ```
 
 ### Value Details and Validation
 
-`onValueChange` receives the full value details on every change — unformatted digits, the formatted display value, the E.164 representation, the selected country, and validity flags.
+`onValueChange` receives the full value details on every change: unformatted digits, the formatted display value, the E.164 representation, the selected country, and validity flags.
 
 ```tsx
-const [details, setDetails] = useState<PhoneNumberFieldValueDetails>()
+const [details, setDetails] = useState<PhoneNumberFieldValueDetails>();
 
-const isInvalid =
-  details !== undefined && details.nationalNumber !== '' && !details.isValid;
+const isInvalid = details !== undefined && details.nationalNumber !== "" && !details.isValid;
 
 <PhoneNumberField isRequired isInvalid={isInvalid} onValueChange={setDetails}>
   <Label>Phone number</Label>
   <PhoneNumberField.InputGroup>...</PhoneNumberField.InputGroup>
   <Description hideOnInvalid>We'll text a verification code.</Description>
   <FieldError>Enter a valid phone number</FieldError>
-</PhoneNumberField>
+</PhoneNumberField>;
+
 ```
 
 ### Picking a Country
 
 The picker opens with the selected country centred in the visible area, and picking a different one clears the number: a national number only means something inside its own numbering plan, so keeping the digits would leave a number that formats as valid while belonging to neither country. Both `onCountryChange` and `onValueChange` fire, the latter with empty digits.
 
-Country changes that come from the number itself — smart paste and dial code typing — keep the digits, since those already belong to the detected country.
+Country changes that come from the number itself - smart paste and dial code typing - keep the digits, since those already belong to the detected country.
 
 ### Smart Paste
 
@@ -131,19 +122,21 @@ Typing works the same way. A dial code that is still ambiguous (`+`, `+3`) stays
 The national number digits, the country, and the picker open state can each be controlled independently.
 
 ```tsx
-const [digits, setDigits] = useState('')
-const [country, setCountry] = useState('DE')
+const [digits, setDigits] = useState("");
+const [country, setCountry] = useState("DE");
 const [isOpen, setIsOpen] = useState(false);
 
 <PhoneNumberField
   value={digits}
   country={country}
   isOpen={isOpen}
-  onValueChange={details => setDigits(details.nationalNumber)}
-  onCountryChange={next => setCountry(next.code)}
-  onOpenChange={setIsOpen}>
+  onValueChange={(details) => setDigits(details.nationalNumber)}
+  onCountryChange={(next) => setCountry(next.code)}
+  onOpenChange={setIsOpen}
+>
   ...
-</PhoneNumberField>
+</PhoneNumberField>;
+
 ```
 
 ### Restricting the Country List
@@ -151,15 +144,16 @@ const [isOpen, setIsOpen] = useState(false);
 Pass a filtered `countries` array to restrict, reorder, or relabel the available countries. The full built-in dataset is exported as `PHONE_NUMBER_FIELD_COUNTRIES`.
 
 ```tsx
-import { PHONE_NUMBER_FIELD_COUNTRIES } from 'heroui-native-pro'
+import {PHONE_NUMBER_FIELD_COUNTRIES} from "heroui-native-pro";
 
-const NORTH_AMERICA = PHONE_NUMBER_FIELD_COUNTRIES.filter(country =>
-  ['US', 'CA', 'MX'].includes(country.code)
+const NORTH_AMERICA = PHONE_NUMBER_FIELD_COUNTRIES.filter((country) =>
+  ["US", "CA", "MX"].includes(country.code),
 );
 
 <PhoneNumberField defaultCountry="CA" countries={NORTH_AMERICA}>
   ...
-</PhoneNumberField>
+</PhoneNumberField>;
+
 ```
 
 ### Custom Trigger and Rows
@@ -168,7 +162,7 @@ const NORTH_AMERICA = PHONE_NUMBER_FIELD_COUNTRIES.filter(country =>
 
 ```tsx
 <PhoneNumberField.CountryList
-  renderCountry={({ country }) => (
+  renderCountry={({country}) => (
     <PhoneNumberField.CountryItem country={country}>
       <AppText>{country.flag}</AppText>
       <AppText className="flex-1">{country.name}</AppText>
@@ -176,6 +170,7 @@ const NORTH_AMERICA = PHONE_NUMBER_FIELD_COUNTRIES.filter(country =>
     </PhoneNumberField.CountryItem>
   )}
 />
+
 ```
 
 ### libphonenumber-js
@@ -189,22 +184,22 @@ npm install libphonenumber-js
 
 Without it, `isValid` degrades to a completeness check, `e164` is the dial code with the digits appended, and lengths are capped by the country mask and the 15-digit E.164 budget. Formatting is the same either way, since it comes from the built-in `#`-template masks.
 
-The masks are generated from `libphonenumber-js` metadata, so a country groups its digits the same way with or without the package installed, and the placeholder matches the value the user types: Ukraine reads `00 000 0000` and formats to `50 123 4567`, keystroke by keystroke. A literal appears exactly when the official formatting reveals it — a bracket once the group it wraps is full (`20` stays bare, `201` becomes `(201)`), a separator once the next group receives a digit. Regenerate the table with `node scripts/generate-phone-number-masks.js` after upgrading `libphonenumber-js`.
+The masks are generated from `libphonenumber-js` metadata, so a country groups its digits the same way with or without the package installed, and the placeholder matches the value the user types: Ukraine reads `00 000 0000` and formats to `50 123 4567`, keystroke by keystroke. A literal appears exactly when the official formatting reveals it: a bracket once the group it wraps is full (`20` stays bare, `201` becomes `(201)`), a separator once the next group receives a digit. Regenerate the table with `node scripts/generate-phone-number-masks.js` after upgrading `libphonenumber-js`.
 
-One layout per country, always the placeholder's: the value never rearranges digits the user has already seen. As-you-type grouping from `libphonenumber-js` is not used for numbers that fit the mask, because its rules are picked per prefix and per length and therefore move separators mid-word — an Albanian number walks through `77 777`, `777 777` and `777 77777` before landing on the placeholder's `77 777 7777`, and a Belize number starting with a zero, which no rule covers, reads `0-000-000` against a `000-0000` placeholder.
+One layout per country, always the placeholder's: the value never rearranges digits the user has already seen. As-you-type grouping from `libphonenumber-js` is not used for numbers that fit the mask, because its rules are picked per prefix and per length and therefore move separators mid-word: an Albanian number walks through `77 777`, `777 777` and `777 77777` before landing on the placeholder's `77 777 7777`, and a Belize number starting with a zero, which no rule covers, reads `0-000-000` against a `000-0000` placeholder.
 
-The layout also holds for numbers longer than the mask, which take their extra digits onto the last group. A mask describes a country's common format, and plenty of plans reach further: Belize adds an eleven-digit toll-free range (`0800…`) to its seven-digit numbers, and German numbers run from four digits to fifteen against an eleven-digit mask. Those lengths are accepted — the cap comes from the numbering plan, not from the mask — they just keep the country's one layout, so a long German number reads `3012 3456789012` rather than regrouping to `30 1234567890` at the twelfth keystroke.
+The layout also holds for numbers longer than the mask, which take their extra digits onto the last group. A mask describes a country's common format, and plenty of plans reach further: Belize adds an eleven-digit toll-free range (`0800…`) to its seven-digit numbers, and German numbers run from four digits to fifteen against an eleven-digit mask. Those lengths are accepted - the cap comes from the numbering plan, not from the mask - they just keep the country's one layout, so a long German number reads `3012 3456789012` rather than regrouping to `30 1234567890` at the twelfth keystroke.
 
-The trade is that a number whose format differs from the placeholder's is grouped like the placeholder rather than in its own national style: a Berlin landline reads `3090 1820` (the grouping `libphonenumber-js` own as-you-type formatter also gives it) instead of `30 901820`, and a Belize toll-free number reads `080-01234567` rather than `0-800-1234-567`. Grouping is presentation only — `nationalNumber`, `e164`, `isValid` and `isComplete` come from the digits and are unaffected.
+The trade is that a number whose format differs from the placeholder's is grouped like the placeholder rather than in its own national style: a Berlin landline reads `3090 1820` (the grouping `libphonenumber-js` own as-you-type formatter also gives it) instead of `30 901820`, and a Belize toll-free number reads `080-01234567` rather than `0-800-1234-567`. Grouping is presentation only: `nationalNumber`, `e164`, `isValid` and `isComplete` come from the digits and are unaffected.
 
-So the placeholder is one example of the country's numbers, in the way the iOS Contacts field shows one, and not a statement of how long a number may be. A Belize field placeholds `000-0000` and still accepts `080-01234567`, because both belong to the plan. Where a field should promise a single length — a form that only takes mobile numbers, say — pass `maxLength` on `PhoneNumberField.Input`.
+So the placeholder is one example of the country's numbers, in the way the iOS Contacts field shows one, and not a statement of how long a number may be. A Belize field placeholds `000-0000` and still accepts `080-01234567`, because both belong to the plan. Where a field should promise a single length - a form that only takes mobile numbers, say - pass `maxLength` on `PhoneNumberField.Input`.
 
 ## Example
 
 ```tsx
-import { Description, Label } from 'heroui-native'
-import { PhoneNumberField } from 'heroui-native-pro'
-import { View } from 'react-native'
+import {Description, Label} from "heroui-native";
+import {PhoneNumberField} from "heroui-native-pro";
+import {View} from "react-native";
 
 export default function PhoneNumberFieldExample() {
   return (
@@ -230,8 +225,9 @@ export default function PhoneNumberFieldExample() {
         <Description>We'll send a verification code to this number</Description>
       </PhoneNumberField>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -286,7 +282,7 @@ Same props as the corresponding heroui-native `InputGroup` parts.
 
 Extends `InputGroup.Input` (minus `value` / `onChangeText`, which come from the field context).
 
-Once the selected country's numbering plan has no room for another digit, the input caps its own `maxLength` at the current text length, so the platform stops accepting keystrokes the field would trim away. The limit follows the number's prefix rather than the country alone, because a plan often allows different lengths for different prefixes: a Ukrainian `50…` number stops at nine digits while a `90…` number takes ten, and countries whose numbers genuinely vary in length keep growing. The cap lifts while text is selected — pasting a longer number over a full one stays possible — and passing `maxLength` replaces the behavior with a fixed limit.
+Once the selected country's numbering plan has no room for another digit, the input caps its own `maxLength` at the current text length, so the platform stops accepting keystrokes the field would trim away. The limit follows the number's prefix rather than the country alone, because a plan often allows different lengths for different prefixes: a Ukrainian `50…` number stops at nine digits while a `90…` number takes ten, and countries whose numbers genuinely vary in length keep growing. The cap lifts while text is selected - pasting a longer number over a full one stays possible - and passing `maxLength` replaces the behavior with a fixed limit.
 
 | prop                 | type                     | default          | description                                                              |
 | -------------------- | ------------------------ | ---------------- | ------------------------------------------------------------------------ |
@@ -331,9 +327,10 @@ Unlike a plain `Select` dialog, the surface is pinned below the top safe area in
   <PhoneNumberField.SearchInput />
   <PhoneNumberField.CountryList />
 </PhoneNumberField.Content>
+
 ```
 
-Every part of that is overridable — `style` (or `styles.content`) for the height and the `marginTop` offset, `classNames.wrapper` to center the surface again:
+Every part of that is overridable - `style` (or `styles.content`) for the height and the `marginTop` offset, `classNames.wrapper` to center the surface again:
 
 ```tsx
 <PhoneNumberField.Content style={{ height: 420 }}>
@@ -353,7 +350,7 @@ A taller surface may end up behind the keyboard; pair a centered or full-height 
 
 Extends `SearchField` root props (minus `value` / `onChange`, which come from the field context). Renders the default `SearchField.Group` anatomy (`SearchIcon` + `Input` + `ClearButton`); pass `children` to compose the `SearchField.*` parts yourself.
 
-The default input focuses when the picker opens, so the keyboard is ready for typing right away — the dialog portal unmounts its content on close, which makes this a plain mount-time focus that repeats on every open. Pass `autoFocus={false}` for a picker that is mostly browsed by scrolling.
+The default input focuses when the picker opens, so the keyboard is ready for typing right away: the dialog portal unmounts its content on close, which makes this a plain mount-time focus that repeats on every open. Pass `autoFocus={false}` for a picker that is mostly browsed by scrolling.
 
 | prop                  | type                     | default    | description                                                                       |
 | --------------------- | ------------------------ | ---------- | --------------------------------------------------------------------------------- |
@@ -369,7 +366,7 @@ The default input focuses when the picker opens, so the keyboard is ready for ty
 
 Extends `FlatList` props (minus `data` / `renderItem`). The list mounts with the selected country centred in the visible area, so there are rows to scroll through in both directions; pass `initialScrollIndex={null}` to open at the top instead.
 
-Jumping hundreds of rows down needs to know how tall a row is, so the list measures its first row and treats the rest as equally tall — true for the default rows and for most custom ones. Rows that deliberately vary in height should come with their own `getItemLayout`.
+Jumping hundreds of rows down needs to know how tall a row is, so the list measures its first row and treats the rest as equally tall: true for the default rows and for most custom ones. Rows that deliberately vary in height should come with their own `getItemLayout`.
 
 | prop                 | type                                                   | default                | description                                                    |
 | -------------------- | ------------------------------------------------------ | ---------------------- | -------------------------------------------------------------- |
@@ -402,30 +399,30 @@ Extends `Select.Item` (minus `value` / `label`, derived from `country`).
 Hook to access the PhoneNumberField context. Must be used within a `PhoneNumberField` component.
 
 ```tsx
-import { usePhoneNumberField } from 'heroui-native-pro'
+import {usePhoneNumberField} from "heroui-native-pro";
 
-const { country, nationalNumber, formattedNumber, isOpen } =
-  usePhoneNumberField()
+const {country, nationalNumber, formattedNumber, isOpen} = usePhoneNumberField();
+
 ```
 
 #### Returns: PhoneNumberFieldContextValue
 
-| property              | type                                         | description                                                                                                     |
-| --------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `country`             | `PhoneNumberFieldCountry`                    | The currently selected country                                                                                  |
-| `countries`           | `PhoneNumberFieldCountry[]`                  | Full country list available in the picker                                                                       |
-| `filteredCountries`   | `PhoneNumberFieldCountry[]`                  | Country list filtered by the current search query                                                               |
-| `nationalNumber`      | `string`                                     | National number digits without formatting                                                                       |
-| `formattedNumber`     | `string`                                     | Formatted national number                                                                                       |
-| `inputValue`          | `string`                                     | Text displayed by the input — the formatted national number, or the raw prefix while a dial code is being typed |
-| `placeholder`         | `string`                                     | Mask-derived placeholder for the selected country                                                               |
-| `isOpen`              | `boolean`                                    | Whether the country picker is open                                                                              |
-| `searchQuery`         | `string`                                     | Current country search query                                                                                    |
-| `isDisabledRoot`      | `boolean`                                    | Whether the root field is disabled                                                                              |
-| `onInputChangeText`   | `(text: string) => void`                     | Commits raw text typed into the phone input                                                                     |
-| `onCountrySelect`     | `(country: PhoneNumberFieldCountry) => void` | Commits a country selection                                                                                     |
-| `onOpenChange`        | `(open: boolean) => void`                    | Changes the picker open state                                                                                   |
-| `onSearchQueryChange` | `(query: string) => void`                    | Changes the country search query                                                                                |
+| property              | type                                         | description                                                                                                    |
+| --------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `country`             | `PhoneNumberFieldCountry`                    | The currently selected country                                                                                 |
+| `countries`           | `PhoneNumberFieldCountry[]`                  | Full country list available in the picker                                                                      |
+| `filteredCountries`   | `PhoneNumberFieldCountry[]`                  | Country list filtered by the current search query                                                              |
+| `nationalNumber`      | `string`                                     | National number digits without formatting                                                                      |
+| `formattedNumber`     | `string`                                     | Formatted national number                                                                                      |
+| `inputValue`          | `string`                                     | Text displayed by the input: the formatted national number, or the raw prefix while a dial code is being typed |
+| `placeholder`         | `string`                                     | Mask-derived placeholder for the selected country                                                              |
+| `isOpen`              | `boolean`                                    | Whether the country picker is open                                                                             |
+| `searchQuery`         | `string`                                     | Current country search query                                                                                   |
+| `isDisabledRoot`      | `boolean`                                    | Whether the root field is disabled                                                                             |
+| `onInputChangeText`   | `(text: string) => void`                     | Commits raw text typed into the phone input                                                                    |
+| `onCountrySelect`     | `(country: PhoneNumberFieldCountry) => void` | Commits a country selection                                                                                    |
+| `onOpenChange`        | `(open: boolean) => void`                    | Changes the picker open state                                                                                  |
+| `onSearchQueryChange` | `(query: string) => void`                    | Changes the country search query                                                                               |
 
 ## Utilities
 

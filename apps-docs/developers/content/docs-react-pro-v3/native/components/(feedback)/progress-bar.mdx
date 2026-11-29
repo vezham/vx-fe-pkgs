@@ -1,29 +1,18 @@
 ---
-title: 'ProgressBar'
-description: 'A progress bar shows either determinate or indeterminate progress of an operation over time.'
+title: "ProgressBar"
+description: "A progress bar shows either determinate or indeterminate progress of an operation over time."
 sourceUrl: https://heroui.pro/docs/native/components/progress-bar
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/progress-bar-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/progress-bar-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/progress-bar"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="ProgressBar preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/progress-bar-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/progress-bar-docs-dark.mp4" href="https://heroui.pro/docs/native/components/progress-bar" linkLabel="Preview on HeroUI Pro" aria-label="ProgressBar preview" />
 
 ## Import
 
 ```tsx
-import { ProgressBar } from 'heroui-native-pro'
+import { ProgressBar } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -36,14 +25,15 @@ import { ProgressBar } from 'heroui-native-pro'
     <ProgressBar.Fill />
   </ProgressBar.Track>
 </ProgressBar>
+
 ```
 
-- **ProgressBar**: Root container that manages progress state, formatting, and variant configuration. Computes percentage and formatted value text from `value`, `minValue`, `maxValue`, and `formatOptions`. When plain string children are provided, they auto-expand into Label, ValueLabel, Track, and Fill.
-- **ProgressBar.Track**: Background container for the fill element. Applies rounded corners, overflow hidden, and size-based height.
-- **ProgressBar.TrackBackground**: Optional theme-aware background container rendered behind the track surface. Mounted automatically when the active theme registers default background content (e.g. `glass`). Replace or remove it via the `background` prop.
-- **ProgressBar.Fill**: Animated element representing filled progress. Automatically switches between determinate (width animation) and indeterminate (translateX sweep) based on the root's `isIndeterminate` prop.
-- **ProgressBar.Label**: Text describing the progress operation.
-- **ProgressBar.ValueLabel**: Displays the formatted progress value with tabular figures for consistent digit alignment. Hidden when indeterminate.
+* **ProgressBar**: Root container that manages progress state, formatting, and variant configuration. Computes percentage and formatted value text from `value`, `minValue`, `maxValue`, and `formatOptions`. When plain string children are provided, they auto-expand into Label, ValueLabel, Track, and Fill.
+* **ProgressBar.Track**: Background container for the fill element. Applies rounded corners, overflow hidden, and size-based height.
+* **ProgressBar.TrackBackground**: Optional theme-aware background container rendered behind the track surface. Mounted automatically when the active theme registers default background content (e.g. `glass`). Replace or remove it via the `background` prop.
+* **ProgressBar.Fill**: Animated element representing filled progress. Automatically switches between determinate (width animation) and indeterminate (translateX sweep) based on the root's `isIndeterminate` prop.
+* **ProgressBar.Label**: Text describing the progress operation.
+* **ProgressBar.ValueLabel**: Displays the formatted progress value with tabular figures for consistent digit alignment. Hidden when indeterminate.
 
 ## Usage
 
@@ -61,6 +51,7 @@ Compose the label row and the track with fill manually for full control.
     <ProgressBar.Fill />
   </ProgressBar.Track>
 </ProgressBar>
+
 ```
 
 ### String children shortcut
@@ -69,6 +60,7 @@ Pass a string as children to auto-render the label row, track, and fill.
 
 ```tsx
 <ProgressBar value={60}>Loading</ProgressBar>
+
 ```
 
 ### Sizes
@@ -106,6 +98,7 @@ Set `isIndeterminate` to render a looping sweep animation when progress is unkno
     <ProgressBar.Fill />
   </ProgressBar.Track>
 </ProgressBar>
+
 ```
 
 ### Without label
@@ -118,6 +111,7 @@ Omit `ProgressBar.Label` and `ProgressBar.ValueLabel` to render only the track. 
     <ProgressBar.Fill />
   </ProgressBar.Track>
 </ProgressBar>
+
 ```
 
 ### Disabled
@@ -128,6 +122,7 @@ Set `isDisabled` to lower the opacity and mark the component as disabled for acc
 <ProgressBar value={60} isDisabled>
   ...
 </ProgressBar>
+
 ```
 
 ### Custom value range
@@ -138,6 +133,7 @@ Set `minValue` and `maxValue` to use a custom progress range.
 <ProgressBar value={3} minValue={0} maxValue={5}>
   ...
 </ProgressBar>
+
 ```
 
 ### Custom value format
@@ -148,6 +144,7 @@ Pass `formatOptions` to format the displayed value with `Intl.NumberFormat` opti
 <ProgressBar value={60} formatOptions={{ style: 'currency', currency: 'USD' }}>
   ...
 </ProgressBar>
+
 ```
 
 ### Custom gradient fill
@@ -164,11 +161,12 @@ Apply a gradient background to `ProgressBar.Fill` via the `style` prop.
     <ProgressBar.Fill
       style={{
         experimental_backgroundImage:
-          'linear-gradient(to right, #f97316, #ec4899, #8b5cf6)'
+          'linear-gradient(to right, #f97316, #ec4899, #8b5cf6)',
       }}
     />
   </ProgressBar.Track>
 </ProgressBar>
+
 ```
 
 ### Render function children
@@ -185,17 +183,18 @@ Use a render function to access progress state for custom layouts.
     </>
   )}
 </ProgressBar>
+
 ```
 
 ## Example
 
 ```tsx
-import { ProgressBar } from 'heroui-native-pro'
-import { View } from 'react-native'
+import { ProgressBar } from 'heroui-native-pro';
+import { View } from 'react-native';
 
 export default function ProgressBarExample() {
   return (
-    <View className="flex-1 items-center justify-center px-5">
+    <View className="flex-1 px-5 items-center justify-center">
       <View className="w-64">
         <ProgressBar value={60} color="accent" size="md">
           <View className="flex-row items-center justify-between">
@@ -208,8 +207,9 @@ export default function ProgressBarExample() {
         </ProgressBar>
       </View>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -255,8 +255,8 @@ export default function ProgressBarExample() {
 
 Animation configuration for the ProgressBar root. Can be:
 
-- `"disable-all"`: Disable all animations including children (cascades down)
-- `undefined`: Use default animations
+* `"disable-all"`: Disable all animations including children (cascades down)
+* `undefined`: Use default animations
 
 ### ProgressBar.Track
 
@@ -292,9 +292,9 @@ Absolute-fill container rendered behind the track surface. With no children, the
 
 Animation configuration for `ProgressBar.Fill`. Can be:
 
-- `false` or `"disabled"`: Disable fill animations
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable fill animations
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop                            | type                               | default                                                    | description                                                    |
 | ------------------------------- | ---------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------- |
@@ -324,7 +324,7 @@ Animation configuration for `ProgressBar.Fill`. Can be:
 Hook to access the ProgressBar context. Must be used within a `ProgressBar` component.
 
 ```tsx
-import { useProgressBar } from 'heroui-native-pro'
+import { useProgressBar } from 'heroui-native-pro';
 
 const {
   percentage,
@@ -334,8 +334,9 @@ const {
   size,
   color,
   trackWidth,
-  onTrackLayout
-} = useProgressBar()
+  onTrackLayout,
+} = useProgressBar();
+
 ```
 
 #### Returns: ProgressBarContextValue

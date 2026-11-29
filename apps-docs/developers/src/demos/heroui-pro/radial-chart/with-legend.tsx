@@ -1,43 +1,39 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import type { ReactNode } from 'react'
+import type {ReactNode} from "react";
 
-import { ChartTooltip } from '@vezham/react-pro-v3'
-import { RadialChart } from '@vezham/react-pro-v3/radial-chart'
-import { Card } from '@vezham/react-v3'
+import {Card} from "@vezham/react-v3";
 
-const CHART_COLORS = [
-  'var(--chart-4)',
-  'var(--chart-3)',
-  'var(--chart-2)',
-  'var(--chart-1)'
-]
+import {ChartTooltip} from "@vezham/react-pro-v3";
+import {RadialChart} from "@vezham/react-pro-v3/radial-chart";
+
+const CHART_COLORS = ["var(--chart-4)", "var(--chart-3)", "var(--chart-2)", "var(--chart-1)"];
 
 const storageData = [
-  { fill: 'var(--chart-4)', name: 'Documents', value: 42 },
-  { fill: 'var(--chart-3)', name: 'Media', value: 28 },
-  { fill: 'var(--chart-2)', name: 'System', value: 18 }
-]
+  {fill: "var(--chart-4)", name: "Documents", value: 42},
+  {fill: "var(--chart-3)", name: "Media", value: 28},
+  {fill: "var(--chart-2)", name: "System", value: 18},
+];
 
 interface RadialTooltipProps {
-  active?: boolean
+  active?: boolean;
   payload?: Array<{
-    name?: string
-    payload?: Record<string, unknown>
-    value?: number | string
-  }>
-  valueFormatter?: (value: number | string) => ReactNode
+    name?: string;
+    payload?: Record<string, unknown>;
+    value?: number | string;
+  }>;
+  valueFormatter?: (value: number | string) => ReactNode;
 }
 
-function RadialTooltip({ payload, valueFormatter }: RadialTooltipProps) {
-  const entry = payload?.[0]
+function RadialTooltip({payload, valueFormatter}: RadialTooltipProps) {
+  const entry = payload?.[0];
 
-  if (!entry?.payload) return null
+  if (!entry?.payload) return null;
 
-  const name = (entry.payload['name'] as string) ?? entry.name
-  const value = (entry.payload['value'] as number) ?? entry.value
-  const fill = entry.payload['fill'] as string
+  const name = (entry.payload["name"] as string) ?? entry.name;
+  const value = (entry.payload["value"] as number) ?? entry.value;
+  const fill = entry.payload["fill"] as string;
 
   return (
     <ChartTooltip>
@@ -49,7 +45,7 @@ function RadialTooltip({ payload, valueFormatter }: RadialTooltipProps) {
         </ChartTooltip.Value>
       </ChartTooltip.Item>
     </ChartTooltip>
-  )
+  );
 }
 
 export function WithLegend() {
@@ -57,9 +53,7 @@ export function WithLegend() {
     <Card className="w-[400px] rounded-2xl">
       <Card.Header>
         <Card.Title className="text-base">Storage Breakdown</Card.Title>
-        <Card.Description className="text-muted text-xs">
-          88 GB of 128 GB used
-        </Card.Description>
+        <Card.Description className="text-muted text-xs">88 GB of 128 GB used</Card.Description>
       </Card.Header>
       <Card.Content className="flex items-center gap-6">
         <div className="relative shrink-0">
@@ -68,11 +62,10 @@ export function WithLegend() {
             height={180}
             innerRadius="40%"
             outerRadius="100%"
-            width={180}>
+            width={180}
+          >
             <RadialChart.Bar background cornerRadius={12} dataKey="value" />
-            <RadialChart.Tooltip
-              content={<RadialTooltip valueFormatter={v => `${v} GB`} />}
-            />
+            <RadialChart.Tooltip content={<RadialTooltip valueFormatter={(v) => `${v} GB`} />} />
           </RadialChart>
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
             <span className="text-foreground text-xl font-bold">88</span>
@@ -84,20 +77,16 @@ export function WithLegend() {
             <div key={entry.name} className="flex items-center gap-3">
               <span
                 className="size-3 shrink-0 rounded-full"
-                style={{
-                  backgroundColor: CHART_COLORS[idx % CHART_COLORS.length]
-                }}
+                style={{backgroundColor: CHART_COLORS[idx % CHART_COLORS.length]}}
               />
               <div className="flex flex-1 items-center justify-between">
                 <span className="text-foreground text-sm">{entry.name}</span>
-                <span className="text-foreground text-sm font-semibold">
-                  {entry.value} GB
-                </span>
+                <span className="text-foreground text-sm font-semibold">{entry.value} GB</span>
               </div>
             </div>
           ))}
         </div>
       </Card.Content>
     </Card>
-  )
+  );
 }

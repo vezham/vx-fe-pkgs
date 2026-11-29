@@ -1,14 +1,14 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { CodeBlock } from '@vezham/react-pro-v3/code-block'
+import {CodeBlock} from "@vezham/react-pro-v3/code-block";
 
 export function Default() {
   const code = `function greet(name: string) {
   return \`Hello, \${name}!\`;
 }
 
-console.log(greet("HeroUI"));`
+console.log(greet("HeroUI"));`;
 
   return (
     <div className="w-[480px]">
@@ -20,5 +20,5 @@ console.log(greet("HeroUI"));`
         <CodeBlock.Code code={code} language="typescript" />
       </CodeBlock>
     </div>
-  )
+  );
 }

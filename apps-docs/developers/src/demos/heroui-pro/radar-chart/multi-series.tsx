@@ -1,17 +1,18 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { RadarChart } from '@vezham/react-pro-v3/radar-chart'
-import { Card } from '@vezham/react-v3'
+import {Card} from "@vezham/react-v3";
+
+import {RadarChart} from "@vezham/react-pro-v3/radar-chart";
 
 const metricsData = [
-  { category: 'Jan', desktop: 65, mobile: 50, tablet: 40 },
-  { category: 'Feb', desktop: 72, mobile: 58, tablet: 45 },
-  { category: 'Mar', desktop: 80, mobile: 65, tablet: 52 },
-  { category: 'Apr', desktop: 78, mobile: 70, tablet: 48 },
-  { category: 'May', desktop: 85, mobile: 60, tablet: 55 },
-  { category: 'Jun', desktop: 90, mobile: 75, tablet: 60 }
-]
+  {category: "Jan", desktop: 65, mobile: 50, tablet: 40},
+  {category: "Feb", desktop: 72, mobile: 58, tablet: 45},
+  {category: "Mar", desktop: 80, mobile: 65, tablet: 52},
+  {category: "Apr", desktop: 78, mobile: 70, tablet: 48},
+  {category: "May", desktop: 85, mobile: 60, tablet: 55},
+  {category: "Jun", desktop: 90, mobile: 75, tablet: 60},
+];
 
 export function MultiSeries() {
   return (
@@ -20,15 +21,12 @@ export function MultiSeries() {
         <Card.Title className="text-base">Device Usage</Card.Title>
         <div className="flex items-center gap-3">
           {[
-            { color: 'var(--chart-4)', label: 'Desktop' },
-            { color: 'var(--chart-3)', label: 'Mobile' },
-            { color: 'var(--chart-1)', label: 'Tablet' }
-          ].map(item => (
+            {color: "var(--chart-4)", label: "Desktop"},
+            {color: "var(--chart-3)", label: "Mobile"},
+            {color: "var(--chart-1)", label: "Tablet"},
+          ].map((item) => (
             <div key={item.label} className="flex items-center gap-1.5">
-              <span
-                className="size-3 rounded-full"
-                style={{ backgroundColor: item.color }}
-              />
+              <span className="size-3 rounded-full" style={{backgroundColor: item.color}} />
               <span className="text-muted text-xs">{item.label}</span>
             </div>
           ))}
@@ -69,5 +67,5 @@ export function MultiSeries() {
         </RadarChart>
       </Card.Content>
     </Card>
-  )
+  );
 }

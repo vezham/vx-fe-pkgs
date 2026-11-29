@@ -1,12 +1,12 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Rating } from '@vezham/react-pro-v3'
+import {Rating} from "@vezham/react-pro-v3";
 
 export function ReadOnly() {
   return (
     <div className="flex flex-col gap-4">
-      {[1.5, 2.3, 3.7, 4.2, 4.8].map(val => (
+      {[1.5, 2.3, 3.7, 4.2, 4.8].map((val) => (
         <div key={val} className="flex items-center gap-3">
           <Rating isReadOnly aria-label={`${val} out of 5 stars`} value={val}>
             <Rating.Item value={1} />
@@ -19,5 +19,5 @@ export function ReadOnly() {
         </div>
       ))}
     </div>
-  )
+  );
 }

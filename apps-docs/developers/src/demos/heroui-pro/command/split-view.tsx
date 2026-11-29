@@ -1,5 +1,5 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
 import {
   CircleFill,
@@ -9,41 +9,31 @@ import {
   Sliders,
   Square,
   Tag,
-  ToggleOn
-} from '@gravity-ui/icons'
-import { useState } from 'react'
+  ToggleOn,
+} from "@gravity-ui/icons";
+import {Avatar, Button, Chip, Input, Kbd, Radio, RadioGroup, Slider, Switch} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { Command } from '@vezham/react-pro-v3'
-import {
-  Avatar,
-  Button,
-  Chip,
-  Input,
-  Kbd,
-  Radio,
-  RadioGroup,
-  Slider,
-  Switch
-} from '@vezham/react-v3'
+import {Command} from "@vezham/react-pro-v3";
 
 const splitItemClass = [
-  'group rounded-xl',
-  'data-[focused=true]:bg-blue-600 data-[focused=true]:text-white'
-].join(' ')
+  "group rounded-xl",
+  "data-[focused=true]:bg-blue-600 data-[focused=true]:text-white",
+].join(" ");
 
-function SplitViewPreview({ component }: { component: string }) {
+function SplitViewPreview({component}: {component: string}) {
   switch (component) {
-    case 'Button':
-      return <Button variant="primary">Primary</Button>
-    case 'Input':
-      return <Input placeholder="Placeholder" variant="secondary" />
-    case 'Chip':
+    case "Button":
+      return <Button variant="primary">Primary</Button>;
+    case "Input":
+      return <Input placeholder="Placeholder" variant="secondary" />;
+    case "Chip":
       return (
         <Chip color="accent" size="lg" variant="soft">
           Chip
         </Chip>
-      )
-    case 'Radio':
+      );
+    case "Radio":
       return (
         <RadioGroup defaultValue="premium" name="plan" variant="secondary">
           <Radio value="basic">
@@ -71,8 +61,8 @@ function SplitViewPreview({ component }: { component: string }) {
             </Radio.Content>
           </Radio>
         </RadioGroup>
-      )
-    case 'Slider':
+      );
+    case "Slider":
       return (
         <Slider className="w-full max-w-[200px]" defaultValue={30}>
           <Slider.Track>
@@ -80,8 +70,8 @@ function SplitViewPreview({ component }: { component: string }) {
             <Slider.Thumb />
           </Slider.Track>
         </Slider>
-      )
-    case 'Avatar':
+      );
+    case "Avatar":
       return (
         <Avatar size="md">
           <Avatar.Image
@@ -90,8 +80,8 @@ function SplitViewPreview({ component }: { component: string }) {
           />
           <Avatar.Fallback>MD</Avatar.Fallback>
         </Avatar>
-      )
-    case 'Switch':
+      );
+    case "Switch":
       return (
         <Switch defaultSelected aria-label="Toggle">
           <Switch.Content>
@@ -100,30 +90,30 @@ function SplitViewPreview({ component }: { component: string }) {
             </Switch.Control>
           </Switch.Content>
         </Switch>
-      )
+      );
     default:
-      return null
+      return null;
   }
 }
 
 const components = [
-  { icon: <Square />, id: 'Button', subtitle: 'Trigger actions' },
-  { icon: <FontCursor />, id: 'Input', subtitle: 'Retrieve user input' },
-  { icon: <CircleFill />, id: 'Radio', subtitle: 'Single choice input' },
-  { icon: <Tag />, id: 'Chip', subtitle: 'Annotate context' },
-  { icon: <Sliders />, id: 'Slider', subtitle: 'Free range picker' },
-  { icon: <PersonFill />, id: 'Avatar', subtitle: 'Illustrate the user' },
-  { icon: <ToggleOn />, id: 'Switch', subtitle: 'Toggle a setting' }
-]
+  {icon: <Square />, id: "Button", subtitle: "Trigger actions"},
+  {icon: <FontCursor />, id: "Input", subtitle: "Retrieve user input"},
+  {icon: <CircleFill />, id: "Radio", subtitle: "Single choice input"},
+  {icon: <Tag />, id: "Chip", subtitle: "Annotate context"},
+  {icon: <Sliders />, id: "Slider", subtitle: "Free range picker"},
+  {icon: <PersonFill />, id: "Avatar", subtitle: "Illustrate the user"},
+  {icon: <ToggleOn />, id: "Switch", subtitle: "Toggle a setting"},
+];
 
 export function SplitView() {
-  const [isOpen, setOpen] = useState(false)
-  const [selected, setSelected] = useState('Button')
+  const [isOpen, setOpen] = useState(false);
+  const [selected, setSelected] = useState("Button");
 
   return (
     <>
       <Button variant="outline" onPress={() => setOpen(true)}>
-        Split View{' '}
+        Split View{" "}
         <Kbd>
           <Kbd.Abbr keyValue="command" />
           <Kbd.Content>K</Kbd.Content>
@@ -132,10 +122,11 @@ export function SplitView() {
       <Command>
         <Command.Backdrop
           isOpen={isOpen}
-          onOpenChange={open => {
-            setOpen(open)
-            if (!open) setSelected('Button')
-          }}>
+          onOpenChange={(open) => {
+            setOpen(open);
+            if (!open) setSelected("Button");
+          }}
+        >
           <Command.Container size="lg">
             <Command.Dialog>
               <Command.InputGroup>
@@ -153,14 +144,11 @@ export function SplitView() {
                       No results found.
                     </div>
                   )}
-                  onAction={key => setSelected(String(key))}>
+                  onAction={(key) => setSelected(String(key))}
+                >
                   <Command.Group heading="Components">
-                    {components.map(({ icon, id, subtitle }) => (
-                      <Command.Item
-                        key={id}
-                        className={splitItemClass}
-                        id={id}
-                        textValue={id}>
+                    {components.map(({icon, id, subtitle}) => (
+                      <Command.Item key={id} className={splitItemClass} id={id} textValue={id}>
                         <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-orange-500 [&_svg]:text-white">
                           {icon}
                         </div>
@@ -184,5 +172,5 @@ export function SplitView() {
         </Command.Backdrop>
       </Command>
     </>
-  )
+  );
 }

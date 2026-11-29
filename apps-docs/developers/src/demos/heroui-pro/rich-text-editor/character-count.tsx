@@ -1,18 +1,15 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
-import type {} from '@tiptap/starter-kit'
+"use client";
+import type {} from "@tiptap/starter-kit";
 
-import { RichTextEditor } from '@vezham/react-pro-v3/rich-text-editor'
+import {RichTextEditor} from "@vezham/react-pro-v3/rich-text-editor";
 
-import { BubbleToolbar, DefaultToolbar } from './default-toolbar'
-import { characterLimitGuide } from './documents'
+import {BubbleToolbar, DefaultToolbar} from "./default-toolbar";
+import {characterLimitGuide} from "./documents";
 
 export function CharacterCount() {
   return (
-    <RichTextEditor
-      className="w-[680px]"
-      defaultValue={characterLimitGuide}
-      maxLength={240}>
+    <RichTextEditor className="w-[680px]" defaultValue={characterLimitGuide} maxLength={240}>
       <RichTextEditor.Shell>
         <DefaultToolbar />
         <RichTextEditor.Content />
@@ -23,5 +20,5 @@ export function CharacterCount() {
         </RichTextEditor.Footer>
       </RichTextEditor.Shell>
     </RichTextEditor>
-  )
+  );
 }

@@ -1,20 +1,18 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Key} from "@vezham/react-v3";
 
-import { InlineSelect } from '@vezham/react-pro-v3'
-import type { Key } from '@vezham/react-v3'
-import { ListBox } from '@vezham/react-v3'
+import {ListBox} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {InlineSelect} from "@vezham/react-pro-v3";
 
 export function Default() {
-  const [value, setValue] = useState<Key | null>('en')
+  const [value, setValue] = useState<Key | null>("en");
 
   return (
-    <InlineSelect
-      aria-label="Language"
-      value={value}
-      onChange={v => setValue(v)}>
+    <InlineSelect aria-label="Language" value={value} onChange={(v) => setValue(v)}>
       <InlineSelect.Trigger>
         <InlineSelect.Value />
         <InlineSelect.Indicator />
@@ -40,5 +38,5 @@ export function Default() {
         </ListBox>
       </InlineSelect.Popover>
     </InlineSelect>
-  )
+  );
 }

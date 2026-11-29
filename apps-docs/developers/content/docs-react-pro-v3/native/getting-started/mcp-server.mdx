@@ -1,24 +1,16 @@
 ---
-title: 'MCP Server'
-description: 'Access HeroUI Native Pro and OSS documentation from a single AI assistant connection'
+title: "MCP Server"
+description: "Access HeroUI Native Pro and OSS documentation from a single AI assistant connection"
 sourceUrl: https://heroui.pro/docs/native/getting-started/mcp-server
 ---
 
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../src/components/docs/heroui-mdx.tsx'
 import { Accordion } from '@vezham/react-v3'
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../src/components/docs/heroui-mdx.tsx'
-
-The HeroUI Native Pro MCP server gives your AI agent access to **both** `heroui-native-pro` (Pro) and `heroui-native` (OSS) — component docs, theme variables, and setup guides — all from a single connection.
+The HeroUI Native Pro MCP server gives your AI agent access to **both** `heroui-native-pro` (Pro) and `heroui-native` (OSS) - component docs, theme variables, and setup guides - all from a single connection.
 
 <Callout>
-  You do NOT need the separate `@heroui/native-mcp` (OSS MCP) installed. This
-  Pro MCP covers both packages.
+  You do NOT need the separate `@heroui/native-mcp` (OSS MCP) installed. This Pro MCP covers both packages.
 </Callout>
 
 ## Setup
@@ -43,7 +35,6 @@ Add the Native Pro MCP to your editor:
     ```
 
     Make sure the `heroui-native-pro` connection is **enabled** in **Settings > Tools & MCPs**.
-
   </Tab>
 
   <Tab value="Claude Code">
@@ -68,7 +59,6 @@ Add the Native Pro MCP to your editor:
     ```
 
     Restart and run `/mcp` to verify.
-
   </Tab>
 
   <Tab value="VS Code">
@@ -88,7 +78,6 @@ Add the Native Pro MCP to your editor:
     ```
 
     Open the file and click **Start** next to `heroui-native-pro`.
-
   </Tab>
 
   <Tab value="Windsurf">
@@ -108,7 +97,6 @@ Add the Native Pro MCP to your editor:
     ```
 
     Restart Windsurf to activate.
-
   </Tab>
 
   <Tab value="Zed">
@@ -128,7 +116,6 @@ Add the Native Pro MCP to your editor:
     ```
 
     Restart and check the Agent Panel for a green indicator.
-
   </Tab>
 
   <Tab value="Codex">
@@ -141,7 +128,6 @@ Add the Native Pro MCP to your editor:
     ```
 
     Restart Codex and run `/mcp` to verify.
-
   </Tab>
 </Tabs>
 
@@ -149,7 +135,7 @@ Get your `HEROUI_PERSONAL_TOKEN` from the [Pro dashboard](https://heroui.pro/das
 
 ## CI and Automation
 
-Headless clients — a PR-review bot, a docs linter, a scheduled agent — authenticate with the CI/CD Token instead, through the `x-heroui-cicd-token` header:
+Headless clients - a PR-review bot, a docs linter, a scheduled agent - authenticate with the CI/CD Token instead, through the `x-heroui-cicd-token` header:
 
 ```json title="mcp.json"
 {
@@ -163,9 +149,10 @@ Headless clients — a PR-review bot, a docs linter, a scheduled agent — authe
     }
   }
 }
+
 ```
 
-Use the same `HEROUI_AUTH_TOKEN` secret your pipeline already uses for installs. Only the license owner can view or rotate it — see [Licensing](/docs/ui/react-pro-v3/native/getting-started/licensing#cicd-token). The token must travel in `x-heroui-cicd-token`: the `Authorization: Bearer` fallback accepts Personal Tokens only.
+Use the same `HEROUI_AUTH_TOKEN` secret your pipeline already uses for installs. Only the license owner can view or rotate it: see [Licensing](/docs/ui/react-pro-v3/native/getting-started/licensing#cicd-token). The token must travel in `x-heroui-cicd-token`: the `Authorization: Bearer` fallback accepts Personal Tokens only.
 
 Why this matters for teams: the CI/CD Token belongs to the license, not to a person. Usage is attributed to the license instead of an individual teammate, and the pipeline keeps working when whoever set it up leaves.
 
@@ -180,15 +167,15 @@ Why this matters for teams: the CI/CD Token belongs to the license, not to a per
 
 ### `get_theme_variables`
 
-- `get_theme_variables()` — list available themes
-- `get_theme_variables({ theme: "default" })` — default native theme tokens
+* `get_theme_variables()`: list available themes
+* `get_theme_variables({ theme: "default" })`: default native theme tokens
 
 ### `get_docs`
 
 Pro and OSS docs use distinct path prefixes so there's no ambiguity:
 
-- Pro: `/pro/docs/native/getting-started/theming`
-- OSS: `/docs/native/getting-started/theming`
+* Pro: `/pro/docs/native/getting-started/theming`
+* OSS: `/docs/native/getting-started/theming`
 
 ## Import a Design System
 
@@ -234,10 +221,9 @@ Show me how to build a bottom tab navigator with Home, Search, Notifications, an
 
     <Accordion.Panel>
       <Accordion.Body>
-        The Native Pro MCP uses HTTP transport — no Node.js required. Verify `https://native-mcp.heroui.pro/mcp` is reachable and the MCP is enabled in your editor settings.
+        The Native Pro MCP uses HTTP transport: no Node.js required. Verify `https://native-mcp.heroui.pro/mcp` is reachable and the MCP is enabled in your editor settings.
       </Accordion.Body>
     </Accordion.Panel>
-
   </Accordion.Item>
 
   <Accordion.Item>
@@ -254,7 +240,6 @@ Show me how to build a bottom tab navigator with Home, Search, Notifications, an
         Check your `HEROUI_PERSONAL_TOKEN` in the `headers` field of your config. Verify the token at [heroui.pro/dashboard](https://heroui.pro/dashboard). Each token has its own header: a Personal Token goes in `x-heroui-personal-token`, and a CI/CD Token (`HEROUI_AUTH_TOKEN`) goes in `x-heroui-cicd-token`. Swapping them returns an invalid-token error. If your client only supports `Authorization: Bearer`, it can send a Personal Token that way; a CI/CD Token must use `x-heroui-cicd-token`.
       </Accordion.Body>
     </Accordion.Panel>
-
   </Accordion.Item>
 
   <Accordion.Item>
@@ -271,7 +256,6 @@ Show me how to build a bottom tab navigator with Home, Search, Notifications, an
         Be explicit in your prompts: "Use the HeroUI Native Pro MCP to look up the Button component API" or "Check `heroui-native-pro` docs for the Card anatomy."
       </Accordion.Body>
     </Accordion.Panel>
-
   </Accordion.Item>
 
   <Accordion.Item>
@@ -288,6 +272,5 @@ Show me how to build a bottom tab navigator with Home, Search, Notifications, an
         Contact [support@heroui.pro](mailto:support@heroui.pro) or use the live chat at [heroui.pro/dashboard](https://heroui.pro/dashboard).
       </Accordion.Body>
     </Accordion.Panel>
-
   </Accordion.Item>
 </Accordion>

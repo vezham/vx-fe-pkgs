@@ -1,27 +1,25 @@
 ---
-title: 'Map'
-description: 'A MapLibre-powered map surface for custom styles, markers, popups, routes, arcs, clusters, and controls.'
+title: "Map"
+description: "A MapLibre-powered map surface for custom styles, markers, popups, routes, arcs, clusters, and controls."
 sourceUrl: https://heroui.pro/docs/react/components/map
+status: updated
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
 <ComponentPreview name="pro-map-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useState } from 'react'
+import {Card} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { Map } from '@vezham/react-pro-v3/map'
-import { Card } from '@vezham/react-v3'
+import {Map} from "@vezham/react-pro-v3/map";
 
-import { mapStyles, mapWorkerUrl } from './map-styles'
+import {mapStyles, mapWorkerUrl} from "./map-styles";
 
 const dispatchRoute: [number, number][] = [
   [-122.39385, 37.79519],
@@ -94,42 +92,40 @@ const dispatchRoute: [number, number][] = [
   [-122.38941, 37.76882],
   [-122.38919, 37.76884],
   [-122.38873, 37.76886],
-  [-122.38779, 37.76892]
-]
+  [-122.38779, 37.76892],
+];
 
 const stops = [
   {
-    kind: 'start',
-    label: 'Ferry Building',
+    kind: "start",
+    label: "Ferry Building",
     latitude: 37.79519,
     longitude: -122.39385,
-    status: 'Pickup ready',
-    time: '9:12 AM'
+    status: "Pickup ready",
+    time: "9:12 AM",
   },
   {
-    kind: 'stop',
-    label: 'Market Street',
+    kind: "stop",
+    label: "Market Street",
     latitude: 37.7896,
     longitude: -122.3887,
-    status: 'Next stop',
-    time: '9:19 AM'
+    status: "Next stop",
+    time: "9:19 AM",
   },
   {
-    kind: 'finish',
-    label: 'Chase Center',
+    kind: "finish",
+    label: "Chase Center",
     latitude: 37.76892,
     longitude: -122.38779,
-    status: 'Dropoff',
-    time: '9:27 AM'
-  }
-]
+    status: "Dropoff",
+    time: "9:27 AM",
+  },
+];
 
-const initialStop = stops[1]!
+const initialStop = stops[1]!;
 
 export function Default() {
-  const [selectedStop, setSelectedStop] = useState<
-    (typeof stops)[number] | null
-  >(initialStop)
+  const [selectedStop, setSelectedStop] = useState<(typeof stops)[number] | null>(initialStop);
 
   return (
     <div className="relative h-[420px] w-full overflow-hidden rounded-lg border">
@@ -138,23 +134,23 @@ export function Default() {
         pitch={26}
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
-        zoom={13.25}>
+        zoom={13.25}
+      >
         <Map.Route coordinates={dispatchRoute} />
 
-        {stops.map(stop => (
+        {stops.map((stop) => (
           <Map.Marker
             key={stop.label}
             latitude={stop.latitude}
             longitude={stop.longitude}
-            onClick={() => setSelectedStop(stop)}>
+            onClick={() => setSelectedStop(stop)}
+          >
             <Map.MarkerContent>
               <Map.MarkerDot
-                color={stop.kind === 'start' ? '#22c55e' : undefined}
-                ringColor={stop.kind === 'start' ? '#bbf7d0' : undefined}
+                color={stop.kind === "start" ? "#22c55e" : undefined}
+                ringColor={stop.kind === "start" ? "#bbf7d0" : undefined}
               />
-              <Map.MarkerLabel>
-                {stop.kind === 'start' ? 'Start' : stop.label}
-              </Map.MarkerLabel>
+              <Map.MarkerLabel>{stop.kind === "start" ? "Start" : stop.label}</Map.MarkerLabel>
             </Map.MarkerContent>
             <Map.MarkerTooltip>
               <span className="font-medium">{stop.label}</span>
@@ -171,7 +167,8 @@ export function Default() {
             latitude={selectedStop.latitude}
             longitude={selectedStop.longitude}
             offset={18}
-            onClose={() => setSelectedStop(null)}>
+            onClose={() => setSelectedStop(null)}
+          >
             <div className="space-y-1 pr-4 text-xs">
               <p className="font-medium">{selectedStop.label}</p>
               <p className="text-muted">{selectedStop.status}</p>
@@ -208,234 +205,229 @@ export function Default() {
         </Card.Content>
       </Card>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 packages/react/src/components/map/demos/map-styles.ts
 
 ```tsx
-import { getVersion } from 'maplibre-gl'
+import {getVersion} from "maplibre-gl";
 
 // OpenFreeMap's public instance serves these without an API key or registration, so the
 // demos stay renderable for anyone copying them. Keyed providers watermark unkeyed tiles.
 export const mapStyles = {
-  dark: 'https://tiles.openfreemap.org/styles/dark',
-  light: 'https://tiles.openfreemap.org/styles/positron'
-}
+  dark: "https://tiles.openfreemap.org/styles/dark",
+  light: "https://tiles.openfreemap.org/styles/positron",
+};
 
 // MapLibre's style worker ships as a separate ESM chunk. Pass `workerUrl` when your
 // bundler cannot resolve that worker from the maplibre-gl package on its own.
-export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`
+export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`;
 ```
 
 ## Anatomy
 
-Import the Map component and compose overlays with dot notation.
-
-<Callout type="info">
-  `Map` is a subpath-only import (`@vezham/react-pro-v3/map`) because it depends
-  on the optional `maplibre-gl` peer. It is not exported from the package root,
-  so SSR apps that don't use it never need `maplibre-gl` installed.
-</Callout>
+<Callout type="info">`Map` is a subpath-only import (`@vezham/react-pro-v3/map`) because it depends on the optional `maplibre-gl` peer. It is not exported from the package root, so SSR apps that don't use it never need `maplibre-gl` installed.</Callout>
 
 ```tsx
-import { Map } from '@vezham/react-pro-v3/map'
+import {Map} from "@vezham/react-pro-v3/map";
 
 const styles = {
-  dark: 'https://tiles.openfreemap.org/styles/dark',
-  light: 'https://tiles.openfreemap.org/styles/positron'
+  dark: "https://tiles.openfreemap.org/styles/dark",
+  light: "https://tiles.openfreemap.org/styles/positron",
 };
 
 <Map center={[-122.3927, 37.7816]} styles={styles} zoom={13.25}>
-  <Map.Route coordinates={route} />
-  <Map.Marker latitude={37.79519} longitude={-122.39385}>
+  <Map.Route coordinates={route} /> {/* Optional */}
+  <Map.Arc data={arcs} /> {/* Optional */}
+  <Map.ClusterLayer data={points} /> {/* Optional */}
+  <Map.Marker latitude={37.79519} longitude={-122.39385}> {/* Optional */}
     <Map.MarkerContent>
-      <Map.MarkerDot color="#22c55e" />
-      <Map.MarkerLabel>Start</Map.MarkerLabel>
+      <Map.MarkerDot />
+      <Map.MarkerLabel>Start</Map.MarkerLabel> {/* Optional */}
     </Map.MarkerContent>
-    <Map.MarkerTooltip>Ferry Building</Map.MarkerTooltip>
+    <Map.MarkerTooltip>Ferry Building</Map.MarkerTooltip> {/* Optional */}
+    <Map.MarkerPopup>{/* ... */}</Map.MarkerPopup> {/* Optional */}
   </Map.Marker>
-  <Map.Popup latitude={37.79519} longitude={-122.39385}>
+  <Map.Popup latitude={37.79519} longitude={-122.39385}> {/* Optional */}
     Pickup ready
   </Map.Popup>
-  <Map.Controls>
+  <Map.Controls> {/* Optional */}
     <Map.ZoomControl />
     <Map.CompassControl />
+    <Map.LocateControl />
+    <Map.FullscreenControl />
   </Map.Controls>
-</Map>
+</Map>;
 ```
-
-The examples above use [OpenFreeMap](https://openfreemap.org/) for Positron (light) and Dark (dark). Its public instance requires no API key or registration, so these snippets run as-is.
 
 ## Live Visitors
 
 <ComponentPreview name="pro-map-live-visitors">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Map } from '@vezham/react-pro-v3/map'
-import { Avatar } from '@vezham/react-v3'
+import {Avatar} from "@vezham/react-v3";
 
-import { mapStyles, mapWorkerUrl } from './map-styles'
+import {Map} from "@vezham/react-pro-v3/map";
 
-const AVATAR_BASE_URL =
-  'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars'
+import {mapStyles, mapWorkerUrl} from "./map-styles";
+
+const AVATAR_BASE_URL = "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars";
 
 const visitors = [
   {
     avatar: `${AVATAR_BASE_URL}/blue.jpg`,
-    city: 'London',
-    fallback: 'LN',
+    city: "London",
+    fallback: "LN",
     latitude: 51.5072,
     longitude: -0.1276,
-    name: 'Visitor from London'
+    name: "Visitor from London",
   },
   {
     avatar: `${AVATAR_BASE_URL}/red.jpg`,
-    city: 'Paris',
-    fallback: 'PA',
+    city: "Paris",
+    fallback: "PA",
     latitude: 48.8566,
     longitude: 2.3522,
-    name: 'Visitor from Paris'
+    name: "Visitor from Paris",
   },
   {
     avatar: `${AVATAR_BASE_URL}/purple.jpg`,
-    city: 'Berlin',
-    fallback: 'BE',
+    city: "Berlin",
+    fallback: "BE",
     latitude: 52.52,
     longitude: 13.405,
-    name: 'Visitor from Berlin'
+    name: "Visitor from Berlin",
   },
   {
     avatar: `${AVATAR_BASE_URL}/green.jpg`,
-    city: 'Madrid',
-    fallback: 'MA',
+    city: "Madrid",
+    fallback: "MA",
     latitude: 40.4168,
     longitude: -3.7038,
-    name: 'Visitor from Madrid'
+    name: "Visitor from Madrid",
   },
   {
     avatar: `${AVATAR_BASE_URL}/orange.jpg`,
-    city: 'Rome',
-    fallback: 'RO',
+    city: "Rome",
+    fallback: "RO",
     latitude: 41.9028,
     longitude: 12.4964,
-    name: 'Visitor from Rome'
+    name: "Visitor from Rome",
   },
   {
     avatar: `${AVATAR_BASE_URL}/white.jpg`,
-    city: 'Kyiv',
-    fallback: 'KY',
+    city: "Kyiv",
+    fallback: "KY",
     latitude: 50.4501,
     longitude: 30.5234,
-    name: 'Visitor from Kyiv'
+    name: "Visitor from Kyiv",
   },
   {
     avatar: `${AVATAR_BASE_URL}/blue-light.jpg`,
-    city: 'Cairo',
-    fallback: 'CA',
+    city: "Cairo",
+    fallback: "CA",
     latitude: 30.0444,
     longitude: 31.2357,
-    name: 'Visitor from Cairo'
+    name: "Visitor from Cairo",
   },
   {
     avatar: `${AVATAR_BASE_URL}/red.jpg`,
-    city: 'Istanbul',
-    fallback: 'IS',
+    city: "Istanbul",
+    fallback: "IS",
     latitude: 41.0082,
     longitude: 28.9784,
-    name: 'Visitor from Istanbul'
+    name: "Visitor from Istanbul",
   },
   {
     avatar: `${AVATAR_BASE_URL}/purple.jpg`,
-    city: 'Dubai',
-    fallback: 'DU',
+    city: "Dubai",
+    fallback: "DU",
     latitude: 25.2048,
     longitude: 55.2708,
-    name: 'Visitor from Dubai'
+    name: "Visitor from Dubai",
   },
   {
     avatar: `${AVATAR_BASE_URL}/green.jpg`,
-    city: 'Riyadh',
-    fallback: 'RI',
+    city: "Riyadh",
+    fallback: "RI",
     latitude: 24.7136,
     longitude: 46.6753,
-    name: 'Visitor from Riyadh'
+    name: "Visitor from Riyadh",
   },
   {
     avatar: `${AVATAR_BASE_URL}/blue.jpg`,
-    city: 'New York',
-    fallback: 'NY',
+    city: "New York",
+    fallback: "NY",
     latitude: 40.7128,
     longitude: -74.006,
-    name: 'Visitor from New York'
+    name: "Visitor from New York",
   },
   {
     avatar: `${AVATAR_BASE_URL}/orange.jpg`,
-    city: 'San Francisco',
-    fallback: 'SF',
+    city: "San Francisco",
+    fallback: "SF",
     latitude: 37.7749,
     longitude: -122.4194,
-    name: 'Visitor from San Francisco'
+    name: "Visitor from San Francisco",
   },
   {
     avatar: `${AVATAR_BASE_URL}/green.jpg`,
-    city: 'Mexico City',
-    fallback: 'MX',
+    city: "Mexico City",
+    fallback: "MX",
     latitude: 19.4326,
     longitude: -99.1332,
-    name: 'Visitor from Mexico City'
+    name: "Visitor from Mexico City",
   },
   {
     avatar: `${AVATAR_BASE_URL}/purple.jpg`,
-    city: 'Bogota',
-    fallback: 'BO',
+    city: "Bogota",
+    fallback: "BO",
     latitude: 4.711,
     longitude: -74.0721,
-    name: 'Visitor from Bogota'
+    name: "Visitor from Bogota",
   },
   {
     avatar: `${AVATAR_BASE_URL}/red.jpg`,
-    city: 'Sao Paulo',
-    fallback: 'SP',
+    city: "Sao Paulo",
+    fallback: "SP",
     latitude: -23.5558,
     longitude: -46.6396,
-    name: 'Visitor from Sao Paulo'
+    name: "Visitor from Sao Paulo",
   },
   {
     avatar: `${AVATAR_BASE_URL}/white.jpg`,
-    city: 'Buenos Aires',
-    fallback: 'BA',
+    city: "Buenos Aires",
+    fallback: "BA",
     latitude: -34.6037,
     longitude: -58.3816,
-    name: 'Visitor from Buenos Aires'
-  }
-]
+    name: "Visitor from Buenos Aires",
+  },
+];
 
 const groupedVisitors = [
-  { count: 5, latitude: 53.3498, longitude: -6.2603 },
-  { count: 3, latitude: 38.7223, longitude: -9.1393 },
-  { count: 4, latitude: 43.6532, longitude: -79.3832 }
-]
+  {count: 5, latitude: 53.3498, longitude: -6.2603},
+  {count: 3, latitude: 38.7223, longitude: -9.1393},
+  {count: 4, latitude: 43.6532, longitude: -79.3832},
+];
 
 export function LiveVisitors() {
   return (
     <div className="relative h-[500px] w-full overflow-hidden rounded-lg border">
       <Map
         center={[18, 34]}
-        projection={{ type: 'globe' }}
+        projection={{type: "globe"}}
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
-        zoom={2.5}>
-        {visitors.map(visitor => (
-          <Map.Marker
-            key={visitor.city}
-            latitude={visitor.latitude}
-            longitude={visitor.longitude}>
+        zoom={2.5}
+      >
+        {visitors.map((visitor) => (
+          <Map.Marker key={visitor.city} latitude={visitor.latitude} longitude={visitor.longitude}>
             <Map.MarkerContent>
               <Avatar className="ring-2 ring-white" size="sm">
                 <Avatar.Image alt={visitor.name} src={visitor.avatar} />
@@ -449,11 +441,12 @@ export function LiveVisitors() {
           </Map.Marker>
         ))}
 
-        {groupedVisitors.map(group => (
+        {groupedVisitors.map((group) => (
           <Map.Marker
             key={`${group.latitude}-${group.longitude}`}
             latitude={group.latitude}
-            longitude={group.longitude}>
+            longitude={group.longitude}
+          >
             <Map.MarkerContent>
               <span className="flex size-6 items-center justify-center rounded-full bg-[#8b5cf6] text-xs font-medium text-white ring-2 ring-white">
                 {group.count}
@@ -474,152 +467,146 @@ export function LiveVisitors() {
         28 visitors online
       </div>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 packages/react/src/components/map/demos/map-styles.ts
 
 ```tsx
-import { getVersion } from 'maplibre-gl'
+import {getVersion} from "maplibre-gl";
 
 // OpenFreeMap's public instance serves these without an API key or registration, so the
 // demos stay renderable for anyone copying them. Keyed providers watermark unkeyed tiles.
 export const mapStyles = {
-  dark: 'https://tiles.openfreemap.org/styles/dark',
-  light: 'https://tiles.openfreemap.org/styles/positron'
-}
+  dark: "https://tiles.openfreemap.org/styles/dark",
+  light: "https://tiles.openfreemap.org/styles/positron",
+};
 
 // MapLibre's style worker ships as a separate ESM chunk. Pass `workerUrl` when your
 // bundler cannot resolve that worker from the maplibre-gl package on its own.
-export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`
+export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`;
 ```
 
 ## Property Listings
 
 <ComponentPreview name="pro-map-property-listings">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useState } from 'react'
+import {Card} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { Map } from '@vezham/react-pro-v3/map'
-import { Card } from '@vezham/react-v3'
+import {Map} from "@vezham/react-pro-v3/map";
 
-import { mapStyles, mapWorkerUrl } from './map-styles'
+import {mapStyles, mapWorkerUrl} from "./map-styles";
 
 const properties = [
   {
     baths: 2,
     beds: 3,
-    id: 'noe-valley',
+    id: "noe-valley",
     latitude: 37.7502,
     longitude: -122.4337,
-    name: 'Noe Valley Victorian',
-    neighborhood: 'Noe Valley',
-    price: '$1.28m',
-    sqft: '1,850'
+    name: "Noe Valley Victorian",
+    neighborhood: "Noe Valley",
+    price: "$1.28m",
+    sqft: "1,850",
   },
   {
     baths: 1,
     beds: 2,
-    id: 'mission-loft',
+    id: "mission-loft",
     latitude: 37.7599,
     longitude: -122.4148,
-    name: 'Mission District loft',
-    neighborhood: 'Mission',
-    price: '$895k',
-    sqft: '1,120'
+    name: "Mission District loft",
+    neighborhood: "Mission",
+    price: "$895k",
+    sqft: "1,120",
   },
   {
     baths: 2,
     beds: 2,
-    id: 'hayes-valley',
+    id: "hayes-valley",
     latitude: 37.7759,
     longitude: -122.4245,
-    name: 'Hayes Valley condo',
-    neighborhood: 'Hayes Valley',
-    price: '$1.05m',
-    sqft: '1,340'
+    name: "Hayes Valley condo",
+    neighborhood: "Hayes Valley",
+    price: "$1.05m",
+    sqft: "1,340",
   },
   {
     baths: 3,
     beds: 4,
-    id: 'marina-view',
+    id: "marina-view",
     latitude: 37.8021,
     longitude: -122.4382,
-    name: 'Marina view home',
-    neighborhood: 'Marina',
-    price: '$2.4m',
-    sqft: '2,600'
+    name: "Marina view home",
+    neighborhood: "Marina",
+    price: "$2.4m",
+    sqft: "2,600",
   },
   {
     baths: 1,
     beds: 1,
-    id: 'soma-studio',
+    id: "soma-studio",
     latitude: 37.7785,
     longitude: -122.395,
-    name: 'SoMa studio',
-    neighborhood: 'SoMa',
-    price: '$650k',
-    sqft: '780'
+    name: "SoMa studio",
+    neighborhood: "SoMa",
+    price: "$650k",
+    sqft: "780",
   },
   {
     baths: 2,
     beds: 3,
-    id: 'inner-sunset',
+    id: "inner-sunset",
     latitude: 37.7644,
     longitude: -122.4692,
-    name: 'Inner Sunset flat',
-    neighborhood: 'Inner Sunset',
-    price: '$1.12m',
-    sqft: '1,540'
-  }
-]
+    name: "Inner Sunset flat",
+    neighborhood: "Inner Sunset",
+    price: "$1.12m",
+    sqft: "1,540",
+  },
+];
 
-const initialProperty = properties[1]!
+const initialProperty = properties[1]!;
 
 export function PropertyListings() {
-  const [selectedId, setSelectedId] = useState<string | null>(
-    initialProperty.id
-  )
-  const [hoveredId, setHoveredId] = useState<string | null>(null)
+  const [selectedId, setSelectedId] = useState<string | null>(initialProperty.id);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
-  const selectedProperty =
-    properties.find(property => property.id === selectedId) ?? null
+  const selectedProperty = properties.find((property) => property.id === selectedId) ?? null;
 
   return (
     <div className="relative h-[420px] w-full overflow-hidden rounded-lg border">
-      <Map
-        center={[-122.431, 37.773]}
-        styles={mapStyles}
-        workerUrl={mapWorkerUrl}
-        zoom={12}>
-        {properties.map(property => {
-          const isActive =
-            property.id === selectedId || property.id === hoveredId
+      <Map center={[-122.431, 37.773]} styles={mapStyles} workerUrl={mapWorkerUrl} zoom={12}>
+        {properties.map((property) => {
+          const isActive = property.id === selectedId || property.id === hoveredId;
 
           return (
             <Map.Marker
               key={property.id}
               latitude={property.latitude}
               longitude={property.longitude}
-              onClick={() => setSelectedId(property.id)}>
+              onClick={() => setSelectedId(property.id)}
+            >
               <Map.MarkerContent>
                 <span
                   className={`cursor-pointer rounded-full border px-2.5 py-1 text-xs font-semibold shadow-md transition ${
                     isActive
-                      ? 'bg-foreground text-background border-foreground'
-                      : 'bg-overlay text-foreground'
-                  }`}>
+                      ? "bg-foreground text-background border-foreground"
+                      : "bg-overlay text-foreground"
+                  }`}
+                >
                   {property.price}
                 </span>
               </Map.MarkerContent>
             </Map.Marker>
-          )
+          );
         })}
 
         {selectedProperty ? (
@@ -630,17 +617,16 @@ export function PropertyListings() {
             latitude={selectedProperty.latitude}
             longitude={selectedProperty.longitude}
             offset={22}
-            onClose={() => setSelectedId(null)}>
+            onClose={() => setSelectedId(null)}
+          >
             <div className="space-y-1 pr-4 text-xs">
               <p className="font-medium">{selectedProperty.name}</p>
               <p className="text-muted">{selectedProperty.neighborhood}</p>
               <p className="text-muted">
-                {selectedProperty.beds} bd · {selectedProperty.baths} ba ·{' '}
-                {selectedProperty.sqft} sqft
+                {selectedProperty.beds} bd · {selectedProperty.baths} ba · {selectedProperty.sqft}{" "}
+                sqft
               </p>
-              <p className="text-foreground font-semibold">
-                {selectedProperty.price}
-              </p>
+              <p className="text-foreground font-semibold">{selectedProperty.price}</p>
             </div>
           </Map.Popup>
         ) : null}
@@ -653,27 +639,22 @@ export function PropertyListings() {
       <Card className="bg-overlay shadow-overlay absolute top-3 left-3 z-10 w-[250px] gap-3 p-4">
         <Card.Header>
           <Card.Title className="text-sm">For sale</Card.Title>
-          <Card.Description>
-            {properties.length} homes in San Francisco
-          </Card.Description>
+          <Card.Description>{properties.length} homes in San Francisco</Card.Description>
         </Card.Header>
         <Card.Content className="gap-1">
-          {properties.map(property => (
+          {properties.map((property) => (
             <button
               key={property.id}
               type="button"
               className={`flex items-center justify-between rounded-md px-2 py-1.5 text-left transition ${
-                property.id === selectedId
-                  ? 'bg-surface-tertiary'
-                  : 'hover:bg-surface-tertiary'
+                property.id === selectedId ? "bg-surface-tertiary" : "hover:bg-surface-tertiary"
               }`}
               onClick={() => setSelectedId(property.id)}
               onMouseEnter={() => setHoveredId(property.id)}
-              onMouseLeave={() => setHoveredId(null)}>
+              onMouseLeave={() => setHoveredId(null)}
+            >
               <span className="min-w-0">
-                <span className="block truncate text-xs font-medium">
-                  {property.name}
-                </span>
+                <span className="block truncate text-xs font-medium">{property.name}</span>
                 <span className="text-muted block text-xs">
                   {property.beds} bd · {property.baths} ba
                 </span>
@@ -684,45 +665,45 @@ export function PropertyListings() {
         </Card.Content>
       </Card>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 packages/react/src/components/map/demos/map-styles.ts
 
 ```tsx
-import { getVersion } from 'maplibre-gl'
+import {getVersion} from "maplibre-gl";
 
 // OpenFreeMap's public instance serves these without an API key or registration, so the
 // demos stay renderable for anyone copying them. Keyed providers watermark unkeyed tiles.
 export const mapStyles = {
-  dark: 'https://tiles.openfreemap.org/styles/dark',
-  light: 'https://tiles.openfreemap.org/styles/positron'
-}
+  dark: "https://tiles.openfreemap.org/styles/dark",
+  light: "https://tiles.openfreemap.org/styles/positron",
+};
 
 // MapLibre's style worker ships as a separate ESM chunk. Pass `workerUrl` when your
 // bundler cannot resolve that worker from the maplibre-gl package on its own.
-export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`
+export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`;
 ```
 
 ## Live Tracking
 
 <ComponentPreview name="pro-map-live-tracking">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useEffect, useState } from 'react'
+import {Avatar, Card} from "@vezham/react-v3";
+import {useEffect, useState} from "react";
 
-import { Map } from '@vezham/react-pro-v3/map'
-import { Avatar, Card } from '@vezham/react-v3'
+import {Map} from "@vezham/react-pro-v3/map";
 
-import { mapStyles, mapWorkerUrl } from './map-styles'
+import {mapStyles, mapWorkerUrl} from "./map-styles";
 
-const TRIP_DURATION_MS = 45000
-const TRIP_MINUTES = 9
+const TRIP_DURATION_MS = 45000;
+const TRIP_MINUTES = 9;
 
 const route: [number, number][] = [
   [-122.3937, 37.7955],
@@ -737,68 +718,60 @@ const route: [number, number][] = [
   [-122.4211, 37.7659],
   [-122.4208, 37.7626],
   [-122.4206, 37.7593],
-  [-122.4204, 37.7561]
-]
+  [-122.4204, 37.7561],
+];
 
-const destination = route[route.length - 1]!
+const destination = route[route.length - 1]!;
 
 const segmentLengths = route
   .slice(1)
-  .map((point, index) =>
-    Math.hypot(point[0] - route[index]![0], point[1] - route[index]![1])
-  )
-const totalLength = segmentLengths.reduce((sum, length) => sum + length, 0)
+  .map((point, index) => Math.hypot(point[0] - route[index]![0], point[1] - route[index]![1]));
+const totalLength = segmentLengths.reduce((sum, length) => sum + length, 0);
 
-function locateAlongRoute(progress: number): {
-  index: number
-  point: [number, number]
-} {
-  let remaining = progress * totalLength
+function locateAlongRoute(progress: number): {index: number; point: [number, number]} {
+  let remaining = progress * totalLength;
 
   for (let index = 0; index < segmentLengths.length; index++) {
-    const length = segmentLengths[index]!
+    const length = segmentLengths[index]!;
 
     if (remaining <= length) {
-      const fraction = length === 0 ? 0 : remaining / length
-      const [x1, y1] = route[index]!
-      const [x2, y2] = route[index + 1]!
+      const fraction = length === 0 ? 0 : remaining / length;
+      const [x1, y1] = route[index]!;
+      const [x2, y2] = route[index + 1]!;
 
       return {
         index,
-        point: [x1 + (x2 - x1) * fraction, y1 + (y2 - y1) * fraction]
-      }
+        point: [x1 + (x2 - x1) * fraction, y1 + (y2 - y1) * fraction],
+      };
     }
 
-    remaining -= length
+    remaining -= length;
   }
 
-  return { index: route.length - 2, point: destination }
+  return {index: route.length - 2, point: destination};
 }
 
 export function LiveTracking() {
-  const [progress, setProgress] = useState(0)
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    let frame: number
-    let start: number | null = null
+    let frame: number;
+    let start: number | null = null;
 
     const step = (timestamp: number) => {
-      if (start === null) start = timestamp
-      setProgress(((timestamp - start) % TRIP_DURATION_MS) / TRIP_DURATION_MS)
-      frame = requestAnimationFrame(step)
-    }
+      if (start === null) start = timestamp;
+      setProgress(((timestamp - start) % TRIP_DURATION_MS) / TRIP_DURATION_MS);
+      frame = requestAnimationFrame(step);
+    };
 
-    frame = requestAnimationFrame(step)
+    frame = requestAnimationFrame(step);
 
-    return () => cancelAnimationFrame(frame)
-  }, [])
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
-  const { index, point } = locateAlongRoute(progress)
-  const completedPath: [number, number][] = [
-    ...route.slice(0, index + 1),
-    point
-  ]
-  const etaMinutes = Math.max(1, Math.ceil((1 - progress) * TRIP_MINUTES))
+  const {index, point} = locateAlongRoute(progress);
+  const completedPath: [number, number][] = [...route.slice(0, index + 1), point];
+  const etaMinutes = Math.max(1, Math.ceil((1 - progress) * TRIP_MINUTES));
 
   return (
     <div className="relative h-[420px] w-full overflow-hidden rounded-lg border">
@@ -807,7 +780,8 @@ export function LiveTracking() {
         pitch={30}
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
-        zoom={13.1}>
+        zoom={13.1}
+      >
         <Map.Route
           color="#94a3b8"
           coordinates={route}
@@ -815,12 +789,7 @@ export function LiveTracking() {
           opacity={0.6}
           width={3}
         />
-        <Map.Route
-          color="#4285f4"
-          coordinates={completedPath}
-          opacity={0.9}
-          width={4}
-        />
+        <Map.Route color="#4285f4" coordinates={completedPath} opacity={0.9} width={4} />
 
         <Map.Marker latitude={point[1]} longitude={point[0]}>
           <Map.MarkerContent>
@@ -864,98 +833,96 @@ export function LiveTracking() {
           <div className="bg-surface-tertiary h-1.5 w-full overflow-hidden rounded-full">
             <div
               className="h-full rounded-full bg-[#4285f4] transition-[width] duration-150 ease-linear"
-              style={{ width: `${Math.round(progress * 100)}%` }}
+              style={{width: `${Math.round(progress * 100)}%`}}
             />
           </div>
         </Card.Content>
       </Card>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 packages/react/src/components/map/demos/map-styles.ts
 
 ```tsx
-import { getVersion } from 'maplibre-gl'
+import {getVersion} from "maplibre-gl";
 
 // OpenFreeMap's public instance serves these without an API key or registration, so the
 // demos stay renderable for anyone copying them. Keyed providers watermark unkeyed tiles.
 export const mapStyles = {
-  dark: 'https://tiles.openfreemap.org/styles/dark',
-  light: 'https://tiles.openfreemap.org/styles/positron'
-}
+  dark: "https://tiles.openfreemap.org/styles/dark",
+  light: "https://tiles.openfreemap.org/styles/positron",
+};
 
 // MapLibre's style worker ships as a separate ESM chunk. Pass `workerUrl` when your
 // bundler cannot resolve that worker from the maplibre-gl package on its own.
-export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`
+export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`;
 ```
 
 ## Store Locator
 
 <ComponentPreview name="pro-map-store-locator">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useState } from 'react'
+import {Card} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { Map } from '@vezham/react-pro-v3/map'
-import { Card } from '@vezham/react-v3'
+import {Map} from "@vezham/react-pro-v3/map";
 
-import { mapStyles, mapWorkerUrl } from './map-styles'
+import {mapStyles, mapWorkerUrl} from "./map-styles";
 
 const stores = [
   {
-    address: 'NW 13th Ave',
-    color: '#4285f4',
-    distance: '0.8 mi',
+    address: "NW 13th Ave",
+    color: "#4285f4",
+    distance: "0.8 mi",
     latitude: 45.5265,
     longitude: -122.6842,
-    name: 'Pearl pickup',
-    orders: '31 ready',
-    status: 'Open'
+    name: "Pearl pickup",
+    orders: "31 ready",
+    status: "Open",
   },
   {
-    address: 'SW 3rd Ave',
-    color: '#22c55e',
-    distance: '1.6 mi',
+    address: "SW 3rd Ave",
+    color: "#22c55e",
+    distance: "1.6 mi",
     latitude: 45.5181,
     longitude: -122.6765,
-    name: 'Downtown desk',
-    orders: '18 ready',
-    status: 'Open'
+    name: "Downtown desk",
+    orders: "18 ready",
+    status: "Open",
   },
   {
-    address: 'SE Hawthorne',
-    color: '#f97316',
-    distance: '2.4 mi',
+    address: "SE Hawthorne",
+    color: "#f97316",
+    distance: "2.4 mi",
     latitude: 45.5128,
     longitude: -122.6538,
-    name: 'Hawthorne hub',
-    orders: 'Queue full',
-    status: 'Busy'
+    name: "Hawthorne hub",
+    orders: "Queue full",
+    status: "Busy",
   },
   {
-    address: 'NE Alberta',
-    color: '#8b5cf6',
-    distance: '3.1 mi',
+    address: "NE Alberta",
+    color: "#8b5cf6",
+    distance: "3.1 mi",
     latitude: 45.5591,
     longitude: -122.6467,
-    name: 'Alberta counter',
-    orders: '9 ready',
-    status: 'Open'
-  }
-]
+    name: "Alberta counter",
+    orders: "9 ready",
+    status: "Open",
+  },
+];
 
-const initialStore = stores[0]!
+const initialStore = stores[0]!;
 
 export function StoreLocator() {
-  const [selectedStore, setSelectedStore] = useState<
-    (typeof stores)[number] | null
-  >(initialStore)
+  const [selectedStore, setSelectedStore] = useState<(typeof stores)[number] | null>(initialStore);
 
   return (
     <div className="relative h-[420px] w-full overflow-hidden rounded-lg border">
@@ -964,13 +931,15 @@ export function StoreLocator() {
         pitch={18}
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
-        zoom={12.25}>
-        {stores.map(store => (
+        zoom={12.25}
+      >
+        {stores.map((store) => (
           <Map.Marker
             key={store.name}
             latitude={store.latitude}
             longitude={store.longitude}
-            onClick={() => setSelectedStore(store)}>
+            onClick={() => setSelectedStore(store)}
+          >
             <Map.MarkerContent>
               <Map.MarkerDot color={store.color} />
               <Map.MarkerLabel>{store.name}</Map.MarkerLabel>
@@ -990,7 +959,8 @@ export function StoreLocator() {
             latitude={selectedStore.latitude}
             longitude={selectedStore.longitude}
             offset={18}
-            onClose={() => setSelectedStore(null)}>
+            onClose={() => setSelectedStore(null)}
+          >
             <div className="space-y-1 pr-4 text-xs">
               <p className="font-medium">{selectedStore.name}</p>
               <p className="text-muted">{selectedStore.address}</p>
@@ -1013,17 +983,15 @@ export function StoreLocator() {
           <Card.Description>4 locations near Portland</Card.Description>
         </Card.Header>
         <Card.Content className="gap-2">
-          {stores.slice(0, 3).map(store => (
+          {stores.slice(0, 3).map((store) => (
             <button
               key={store.name}
               className="hover:bg-surface-tertiary flex items-center justify-between rounded-md px-2 py-1 text-left transition"
               type="button"
-              onClick={() => setSelectedStore(store)}>
+              onClick={() => setSelectedStore(store)}
+            >
               <span className="flex items-center gap-2">
-                <span
-                  className="size-2 rounded-full"
-                  style={{ backgroundColor: store.color }}
-                />
+                <span className="size-2 rounded-full" style={{backgroundColor: store.color}} />
                 <span className="text-xs font-medium">{store.name}</span>
               </span>
               <span className="text-muted text-xs">{store.distance}</span>
@@ -1032,42 +1000,42 @@ export function StoreLocator() {
         </Card.Content>
       </Card>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 packages/react/src/components/map/demos/map-styles.ts
 
 ```tsx
-import { getVersion } from 'maplibre-gl'
+import {getVersion} from "maplibre-gl";
 
 // OpenFreeMap's public instance serves these without an API key or registration, so the
 // demos stay renderable for anyone copying them. Keyed providers watermark unkeyed tiles.
 export const mapStyles = {
-  dark: 'https://tiles.openfreemap.org/styles/dark',
-  light: 'https://tiles.openfreemap.org/styles/positron'
-}
+  dark: "https://tiles.openfreemap.org/styles/dark",
+  light: "https://tiles.openfreemap.org/styles/positron",
+};
 
 // MapLibre's style worker ships as a separate ESM chunk. Pass `workerUrl` when your
 // bundler cannot resolve that worker from the maplibre-gl package on its own.
-export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`
+export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`;
 ```
 
 ## Fleet Dispatch
 
 <ComponentPreview name="pro-map-fleet-dispatch">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useState } from 'react'
+import {Card} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { Map } from '@vezham/react-pro-v3/map'
-import { Card } from '@vezham/react-v3'
+import {Map} from "@vezham/react-pro-v3/map";
 
-import { mapStyles, mapWorkerUrl } from './map-styles'
+import {mapStyles, mapWorkerUrl} from "./map-styles";
 
 const priorityRoute: [number, number][] = [
   [-122.3476, 47.6205],
@@ -1137,45 +1105,45 @@ const priorityRoute: [number, number][] = [
   [-122.31675, 47.62427],
   [-122.31561, 47.62427],
   [-122.31464, 47.62426],
-  [-122.3141, 47.62426]
-]
+  [-122.3141, 47.62426],
+];
 
 const vehicles = [
   {
-    color: '#4285f4',
-    driver: 'Maya',
-    eta: '6 min',
+    color: "#4285f4",
+    driver: "Maya",
+    eta: "6 min",
     latitude: 47.6205,
     longitude: -122.3477,
-    status: 'En route',
-    unit: 'Bike 14'
+    status: "En route",
+    unit: "Bike 14",
   },
   {
-    color: '#22c55e',
-    driver: 'Noah',
-    eta: 'Ready',
+    color: "#22c55e",
+    driver: "Noah",
+    eta: "Ready",
     latitude: 47.6112,
     longitude: -122.3314,
-    status: 'At pickup',
-    unit: 'Van 03'
+    status: "At pickup",
+    unit: "Van 03",
   },
   {
-    color: '#f97316',
-    driver: 'Iris',
-    eta: '11 min',
+    color: "#f97316",
+    driver: "Iris",
+    eta: "11 min",
     latitude: 47.624,
     longitude: -122.3141,
-    status: 'Rerouting',
-    unit: 'Bike 22'
-  }
-]
+    status: "Rerouting",
+    unit: "Bike 22",
+  },
+];
 
-const initialVehicle = vehicles[0]!
+const initialVehicle = vehicles[0]!;
 
 export function FleetDispatch() {
-  const [selectedVehicle, setSelectedVehicle] = useState<
-    (typeof vehicles)[number] | null
-  >(initialVehicle)
+  const [selectedVehicle, setSelectedVehicle] = useState<(typeof vehicles)[number] | null>(
+    initialVehicle,
+  );
 
   return (
     <div className="relative h-[420px] w-full overflow-hidden rounded-lg border">
@@ -1184,20 +1152,17 @@ export function FleetDispatch() {
         pitch={32}
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
-        zoom={13}>
-        <Map.Route
-          color="#4285f4"
-          coordinates={priorityRoute}
-          opacity={0.78}
-          width={4}
-        />
+        zoom={13}
+      >
+        <Map.Route color="#4285f4" coordinates={priorityRoute} opacity={0.78} width={4} />
 
-        {vehicles.map(vehicle => (
+        {vehicles.map((vehicle) => (
           <Map.Marker
             key={vehicle.unit}
             latitude={vehicle.latitude}
             longitude={vehicle.longitude}
-            onClick={() => setSelectedVehicle(vehicle)}>
+            onClick={() => setSelectedVehicle(vehicle)}
+          >
             <Map.MarkerContent>
               <Map.MarkerDot color={vehicle.color} />
               <Map.MarkerLabel>{vehicle.unit}</Map.MarkerLabel>
@@ -1217,7 +1182,8 @@ export function FleetDispatch() {
             latitude={selectedVehicle.latitude}
             longitude={selectedVehicle.longitude}
             offset={18}
-            onClose={() => setSelectedVehicle(null)}>
+            onClose={() => setSelectedVehicle(null)}
+          >
             <div className="space-y-1 pr-4 text-xs">
               <p className="font-medium">{selectedVehicle.unit}</p>
               <p className="text-muted">{selectedVehicle.driver}</p>
@@ -1256,58 +1222,55 @@ export function FleetDispatch() {
         </Card.Content>
       </Card>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 packages/react/src/components/map/demos/map-styles.ts
 
 ```tsx
-import { getVersion } from 'maplibre-gl'
+import {getVersion} from "maplibre-gl";
 
 // OpenFreeMap's public instance serves these without an API key or registration, so the
 // demos stay renderable for anyone copying them. Keyed providers watermark unkeyed tiles.
 export const mapStyles = {
-  dark: 'https://tiles.openfreemap.org/styles/dark',
-  light: 'https://tiles.openfreemap.org/styles/positron'
-}
+  dark: "https://tiles.openfreemap.org/styles/dark",
+  light: "https://tiles.openfreemap.org/styles/positron",
+};
 
 // MapLibre's style worker ships as a separate ESM chunk. Pass `workerUrl` when your
 // bundler cannot resolve that worker from the maplibre-gl package on its own.
-export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`
+export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`;
 ```
 
 ## Coverage Zones
 
 <ComponentPreview name="pro-map-coverage-zones">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useEffect } from 'react'
+import {Card} from "@vezham/react-v3";
+import {useEffect} from "react";
 
-import { Map, useMap } from '@vezham/react-pro-v3/map'
-import { Card } from '@vezham/react-v3'
+import {Map, useMap} from "@vezham/react-pro-v3/map";
 
-import { mapStyles, mapWorkerUrl } from './map-styles'
+import {mapStyles, mapWorkerUrl} from "./map-styles";
 
-const SOURCE_ID = 'coverage-zones-source'
-const FILL_LAYER_ID = 'coverage-zones-fill'
-const LINE_LAYER_ID = 'coverage-zones-line'
+const SOURCE_ID = "coverage-zones-source";
+const FILL_LAYER_ID = "coverage-zones-fill";
+const LINE_LAYER_ID = "coverage-zones-line";
 
 type CoverageZoneProperties = {
-  fill: string
-  name: string
-  stroke: string
-  volume: string
-}
+  fill: string;
+  name: string;
+  stroke: string;
+  volume: string;
+};
 
-const coverageZones: GeoJSON.FeatureCollection<
-  GeoJSON.Polygon,
-  CoverageZoneProperties
-> = {
+const coverageZones: GeoJSON.FeatureCollection<GeoJSON.Polygon, CoverageZoneProperties> = {
   features: [
     {
       geometry: {
@@ -1318,18 +1281,18 @@ const coverageZones: GeoJSON.FeatureCollection<
             [-97.723, 30.276],
             [-97.752, 30.267],
             [-97.773, 30.277],
-            [-97.764, 30.295]
-          ]
+            [-97.764, 30.295],
+          ],
         ],
-        type: 'Polygon'
+        type: "Polygon",
       },
       properties: {
-        fill: '#4285f4',
-        name: 'North same-day',
-        stroke: '#2563eb',
-        volume: '84% covered'
+        fill: "#4285f4",
+        name: "North same-day",
+        stroke: "#2563eb",
+        volume: "84% covered",
       },
-      type: 'Feature'
+      type: "Feature",
     },
     {
       geometry: {
@@ -1340,18 +1303,18 @@ const coverageZones: GeoJSON.FeatureCollection<
             [-97.714, 30.247],
             [-97.744, 30.238],
             [-97.769, 30.25],
-            [-97.752, 30.267]
-          ]
+            [-97.752, 30.267],
+          ],
         ],
-        type: 'Polygon'
+        type: "Polygon",
       },
       properties: {
-        fill: '#22c55e',
-        name: 'Core express',
-        stroke: '#16a34a',
-        volume: '96% covered'
+        fill: "#22c55e",
+        name: "Core express",
+        stroke: "#16a34a",
+        volume: "96% covered",
       },
-      type: 'Feature'
+      type: "Feature",
     },
     {
       geometry: {
@@ -1362,110 +1325,108 @@ const coverageZones: GeoJSON.FeatureCollection<
             [-97.734, 30.212],
             [-97.771, 30.207],
             [-97.792, 30.226],
-            [-97.769, 30.25]
-          ]
+            [-97.769, 30.25],
+          ],
         ],
-        type: 'Polygon'
+        type: "Polygon",
       },
       properties: {
-        fill: '#f97316',
-        name: 'South scheduled',
-        stroke: '#ea580c',
-        volume: '71% covered'
+        fill: "#f97316",
+        name: "South scheduled",
+        stroke: "#ea580c",
+        volume: "71% covered",
       },
-      type: 'Feature'
-    }
+      type: "Feature",
+    },
   ],
-  type: 'FeatureCollection'
-}
+  type: "FeatureCollection",
+};
 
 const zoneLabels = [
   {
-    color: '#4285f4',
+    color: "#4285f4",
     latitude: 30.284,
     longitude: -97.748,
-    name: 'North same-day',
-    volume: '84%'
+    name: "North same-day",
+    volume: "84%",
   },
   {
-    color: '#22c55e',
+    color: "#22c55e",
     latitude: 30.255,
     longitude: -97.738,
-    name: 'Core express',
-    volume: '96%'
+    name: "Core express",
+    volume: "96%",
   },
   {
-    color: '#f97316',
+    color: "#f97316",
     latitude: 30.225,
     longitude: -97.766,
-    name: 'South scheduled',
-    volume: '71%'
-  }
-]
+    name: "South scheduled",
+    volume: "71%",
+  },
+];
 
-function getFirstSymbolLayer(
-  map: NonNullable<ReturnType<typeof useMap>['map']>
-) {
-  return map.getStyle().layers?.find(layer => layer.type === 'symbol')?.id
+function getFirstSymbolLayer(map: NonNullable<ReturnType<typeof useMap>["map"]>) {
+  return map.getStyle().layers?.find((layer) => layer.type === "symbol")?.id;
 }
 
 function CoverageZoneLayer() {
-  const { isLoaded, map } = useMap()
+  const {isLoaded, map} = useMap();
 
   useEffect(() => {
-    if (!isLoaded || !map) return
+    if (!isLoaded || !map) return;
 
     const addLayers = () => {
-      if (map.getSource(SOURCE_ID)) return
+      if (map.getSource(SOURCE_ID)) return;
 
-      const beforeId = getFirstSymbolLayer(map)
+      const beforeId = getFirstSymbolLayer(map);
 
       map.addSource(SOURCE_ID, {
         data: coverageZones,
-        type: 'geojson'
-      })
+        type: "geojson",
+      });
       map.addLayer(
         {
           id: FILL_LAYER_ID,
           paint: {
-            'fill-color': ['get', 'fill'],
-            'fill-opacity': 0.18
+            "fill-color": ["get", "fill"],
+            "fill-opacity": 0.18,
           },
           source: SOURCE_ID,
-          type: 'fill'
+          type: "fill",
         },
-        beforeId
-      )
+        beforeId,
+      );
       map.addLayer(
         {
           id: LINE_LAYER_ID,
           paint: {
-            'line-color': ['get', 'stroke'],
-            'line-opacity': 0.9,
-            'line-width': 2
+            "line-color": ["get", "stroke"],
+            "line-opacity": 0.9,
+            "line-width": 2,
           },
           source: SOURCE_ID,
-          type: 'line'
+          type: "line",
         },
-        beforeId
-      )
-    }
+        beforeId,
+      );
+    };
 
     if (map.isStyleLoaded()) {
-      addLayers()
+      addLayers();
     } else {
-      map.once('idle', addLayers)
+      map.once("idle", addLayers);
     }
 
     return () => {
-      map.off('idle', addLayers)
-      if (map.getLayer(LINE_LAYER_ID)) map.removeLayer(LINE_LAYER_ID)
-      if (map.getLayer(FILL_LAYER_ID)) map.removeLayer(FILL_LAYER_ID)
-      if (map.getSource(SOURCE_ID)) map.removeSource(SOURCE_ID)
-    }
-  }, [isLoaded, map])
+      map.off("idle", addLayers);
+      if (map.getLayer(LINE_LAYER_ID)) map.removeLayer(LINE_LAYER_ID);
+      if (map.getLayer(FILL_LAYER_ID)) map.removeLayer(FILL_LAYER_ID);
+      if (map.getSource(SOURCE_ID)) map.removeSource(SOURCE_ID);
+    };
+  }, [isLoaded, map]);
 
-  return null
+  return null;
 }
 
 export function CoverageZones() {
@@ -1476,23 +1437,19 @@ export function CoverageZones() {
         pitch={18}
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
-        zoom={10.9}>
+        zoom={10.9}
+      >
         <CoverageZoneLayer />
 
-        {zoneLabels.map(zone => (
-          <Map.Marker
-            key={zone.name}
-            latitude={zone.latitude}
-            longitude={zone.longitude}>
+        {zoneLabels.map((zone) => (
+          <Map.Marker key={zone.name} latitude={zone.latitude} longitude={zone.longitude}>
             <Map.MarkerContent>
               <Map.MarkerDot color={zone.color} />
               <Map.MarkerLabel>{zone.volume}</Map.MarkerLabel>
             </Map.MarkerContent>
             <Map.MarkerTooltip>
               <span className="font-medium">{zone.name}</span>
-              <span className="text-background/70 ml-1">
-                {zone.volume} covered
-              </span>
+              <span className="text-background/70 ml-1">{zone.volume} covered</span>
             </Map.MarkerTooltip>
           </Map.Marker>
         ))}
@@ -1509,15 +1466,10 @@ export function CoverageZones() {
           <Card.Description>Austin delivery capacity</Card.Description>
         </Card.Header>
         <Card.Content className="gap-2">
-          {zoneLabels.map(zone => (
-            <div
-              key={zone.name}
-              className="flex items-center justify-between text-xs">
+          {zoneLabels.map((zone) => (
+            <div key={zone.name} className="flex items-center justify-between text-xs">
               <span className="flex items-center gap-2">
-                <span
-                  className="size-2 rounded-full"
-                  style={{ backgroundColor: zone.color }}
-                />
+                <span className="size-2 rounded-full" style={{backgroundColor: zone.color}} />
                 {zone.name}
               </span>
               <span className="text-muted">{zone.volume}</span>
@@ -1526,189 +1478,155 @@ export function CoverageZones() {
         </Card.Content>
       </Card>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 packages/react/src/components/map/demos/map-styles.ts
 
 ```tsx
-import { getVersion } from 'maplibre-gl'
+import {getVersion} from "maplibre-gl";
 
 // OpenFreeMap's public instance serves these without an API key or registration, so the
 // demos stay renderable for anyone copying them. Keyed providers watermark unkeyed tiles.
 export const mapStyles = {
-  dark: 'https://tiles.openfreemap.org/styles/dark',
-  light: 'https://tiles.openfreemap.org/styles/positron'
-}
+  dark: "https://tiles.openfreemap.org/styles/dark",
+  light: "https://tiles.openfreemap.org/styles/positron",
+};
 
 // MapLibre's style worker ships as a separate ESM chunk. Pass `workerUrl` when your
 // bundler cannot resolve that worker from the maplibre-gl package on its own.
-export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`
+export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`;
 ```
 
 ## Heatmap
 
 <ComponentPreview name="pro-map-heatmap">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useEffect } from 'react'
+import {Card} from "@vezham/react-v3";
+import {useEffect} from "react";
 
-import { Map, useMap } from '@vezham/react-pro-v3/map'
-import { Card } from '@vezham/react-v3'
+import {Map, useMap} from "@vezham/react-pro-v3/map";
 
-import { mapStyles, mapWorkerUrl } from './map-styles'
+import {mapStyles, mapWorkerUrl} from "./map-styles";
 
-const SOURCE_ID = 'pickup-heatmap-source'
-const HEATMAP_LAYER_ID = 'pickup-heatmap-layer'
+const SOURCE_ID = "pickup-heatmap-source";
+const HEATMAP_LAYER_ID = "pickup-heatmap-layer";
 
 const hotspots = [
-  { intensity: 1, latitude: 40.758, longitude: -73.9855, name: 'Midtown' },
-  { intensity: 0.9, latitude: 40.723, longitude: -74.0, name: 'SoHo' },
-  {
-    intensity: 0.75,
-    latitude: 40.7265,
-    longitude: -73.9815,
-    name: 'East Village'
-  },
-  {
-    intensity: 0.7,
-    latitude: 40.7081,
-    longitude: -73.9571,
-    name: 'Williamsburg'
-  },
-  {
-    intensity: 0.8,
-    latitude: 40.7549,
-    longitude: -73.9707,
-    name: 'Midtown East'
-  },
-  { intensity: 0.55, latitude: 40.8116, longitude: -73.9465, name: 'Harlem' }
-]
+  {intensity: 1, latitude: 40.758, longitude: -73.9855, name: "Midtown"},
+  {intensity: 0.9, latitude: 40.723, longitude: -74.0, name: "SoHo"},
+  {intensity: 0.75, latitude: 40.7265, longitude: -73.9815, name: "East Village"},
+  {intensity: 0.7, latitude: 40.7081, longitude: -73.9571, name: "Williamsburg"},
+  {intensity: 0.8, latitude: 40.7549, longitude: -73.9707, name: "Midtown East"},
+  {intensity: 0.55, latitude: 40.8116, longitude: -73.9465, name: "Harlem"},
+];
 
 // Deterministic pseudo-random so the generated points are stable across renders.
 function pseudoRandom(seed: number) {
-  const value = Math.sin(seed) * 10000
+  const value = Math.sin(seed) * 10000;
 
-  return value - Math.floor(value)
+  return value - Math.floor(value);
 }
 
-const pickupPoints: GeoJSON.FeatureCollection<
-  GeoJSON.Point,
-  { weight: number }
-> = {
+const pickupPoints: GeoJSON.FeatureCollection<GeoJSON.Point, {weight: number}> = {
   features: hotspots.flatMap((hotspot, hotspotIndex) =>
-    Array.from({ length: 36 }, (_, pointIndex) => {
-      const seed = hotspotIndex * 100 + pointIndex
-      const angle = pseudoRandom(seed) * Math.PI * 2
-      const distance = pseudoRandom(seed + 0.5) * 0.016
+    Array.from({length: 36}, (_, pointIndex) => {
+      const seed = hotspotIndex * 100 + pointIndex;
+      const angle = pseudoRandom(seed) * Math.PI * 2;
+      const distance = pseudoRandom(seed + 0.5) * 0.016;
 
       return {
         geometry: {
           coordinates: [
             hotspot.longitude + Math.cos(angle) * distance,
-            hotspot.latitude + Math.sin(angle) * distance * 0.75
+            hotspot.latitude + Math.sin(angle) * distance * 0.75,
           ],
-          type: 'Point' as const
+          type: "Point" as const,
         },
-        properties: {
-          weight: 0.3 + pseudoRandom(seed + 0.25) * 0.7 * hotspot.intensity
-        },
-        type: 'Feature' as const
-      }
-    })
+        properties: {weight: 0.3 + pseudoRandom(seed + 0.25) * 0.7 * hotspot.intensity},
+        type: "Feature" as const,
+      };
+    }),
   ),
-  type: 'FeatureCollection'
-}
+  type: "FeatureCollection",
+};
 
-function getFirstSymbolLayer(
-  map: NonNullable<ReturnType<typeof useMap>['map']>
-) {
-  return map.getStyle().layers?.find(layer => layer.type === 'symbol')?.id
+function getFirstSymbolLayer(map: NonNullable<ReturnType<typeof useMap>["map"]>) {
+  return map.getStyle().layers?.find((layer) => layer.type === "symbol")?.id;
 }
 
 function PickupHeatmapLayer() {
-  const { isLoaded, map } = useMap()
+  const {isLoaded, map} = useMap();
 
   useEffect(() => {
-    if (!isLoaded || !map) return
+    if (!isLoaded || !map) return;
 
     const addLayers = () => {
-      if (map.getSource(SOURCE_ID)) return
+      if (map.getSource(SOURCE_ID)) return;
 
-      const beforeId = getFirstSymbolLayer(map)
+      const beforeId = getFirstSymbolLayer(map);
 
       map.addSource(SOURCE_ID, {
         data: pickupPoints,
-        type: 'geojson'
-      })
+        type: "geojson",
+      });
       map.addLayer(
         {
           id: HEATMAP_LAYER_ID,
           paint: {
-            'heatmap-color': [
-              'interpolate',
-              ['linear'],
-              ['heatmap-density'],
+            "heatmap-color": [
+              "interpolate",
+              ["linear"],
+              ["heatmap-density"],
               0,
-              'rgba(66, 133, 244, 0)',
+              "rgba(66, 133, 244, 0)",
               0.25,
-              'rgba(66, 133, 244, 0.4)',
+              "rgba(66, 133, 244, 0.4)",
               0.5,
-              'rgba(34, 197, 94, 0.55)',
+              "rgba(34, 197, 94, 0.55)",
               0.75,
-              'rgba(249, 115, 22, 0.7)',
+              "rgba(249, 115, 22, 0.7)",
               1,
-              'rgba(239, 68, 68, 0.85)'
+              "rgba(239, 68, 68, 0.85)",
             ],
-            'heatmap-intensity': 0.9,
-            'heatmap-opacity': 0.8,
-            'heatmap-radius': [
-              'interpolate',
-              ['linear'],
-              ['zoom'],
-              10,
-              18,
-              14,
-              40
-            ],
-            'heatmap-weight': ['get', 'weight']
+            "heatmap-intensity": 0.9,
+            "heatmap-opacity": 0.8,
+            "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 10, 18, 14, 40],
+            "heatmap-weight": ["get", "weight"],
           },
           source: SOURCE_ID,
-          type: 'heatmap'
+          type: "heatmap",
         },
-        beforeId
-      )
-    }
+        beforeId,
+      );
+    };
 
     if (map.isStyleLoaded()) {
-      addLayers()
+      addLayers();
     } else {
-      map.once('idle', addLayers)
+      map.once("idle", addLayers);
     }
 
     return () => {
-      map.off('idle', addLayers)
-      if (map.getLayer(HEATMAP_LAYER_ID)) map.removeLayer(HEATMAP_LAYER_ID)
-      if (map.getSource(SOURCE_ID)) map.removeSource(SOURCE_ID)
-    }
-  }, [isLoaded, map])
+      map.off("idle", addLayers);
+      if (map.getLayer(HEATMAP_LAYER_ID)) map.removeLayer(HEATMAP_LAYER_ID);
+      if (map.getSource(SOURCE_ID)) map.removeSource(SOURCE_ID);
+    };
+  }, [isLoaded, map]);
 
-  return null
+  return null;
 }
 
 export function Heatmap() {
   return (
     <div className="relative h-[420px] w-full overflow-hidden rounded-lg border">
-      <Map
-        center={[-73.975, 40.752]}
-        styles={mapStyles}
-        workerUrl={mapWorkerUrl}
-        zoom={11.4}>
+      <Map center={[-73.975, 40.752]} styles={mapStyles} workerUrl={mapWorkerUrl} zoom={11.4}>
         <PickupHeatmapLayer />
 
         <Map.Controls>
@@ -1726,7 +1644,7 @@ export function Heatmap() {
             className="h-2 w-full rounded-full"
             style={{
               background:
-                'linear-gradient(to right, rgba(66, 133, 244, 0.4), rgba(34, 197, 94, 0.55), rgba(249, 115, 22, 0.7), rgba(239, 68, 68, 0.85))'
+                "linear-gradient(to right, rgba(66, 133, 244, 0.4), rgba(34, 197, 94, 0.55), rgba(249, 115, 22, 0.7), rgba(239, 68, 68, 0.85))",
             }}
           />
           <div className="text-muted flex items-center justify-between text-xs">
@@ -1736,125 +1654,77 @@ export function Heatmap() {
         </Card.Content>
       </Card>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 packages/react/src/components/map/demos/map-styles.ts
 
 ```tsx
-import { getVersion } from 'maplibre-gl'
+import {getVersion} from "maplibre-gl";
 
 // OpenFreeMap's public instance serves these without an API key or registration, so the
 // demos stay renderable for anyone copying them. Keyed providers watermark unkeyed tiles.
 export const mapStyles = {
-  dark: 'https://tiles.openfreemap.org/styles/dark',
-  light: 'https://tiles.openfreemap.org/styles/positron'
-}
+  dark: "https://tiles.openfreemap.org/styles/dark",
+  light: "https://tiles.openfreemap.org/styles/positron",
+};
 
 // MapLibre's style worker ships as a separate ESM chunk. Pass `workerUrl` when your
 // bundler cannot resolve that worker from the maplibre-gl package on its own.
-export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`
+export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`;
 ```
 
 ## Flight Paths
 
 <ComponentPreview name="pro-map-flight-paths">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Map } from '@vezham/react-pro-v3/map'
-import { Card } from '@vezham/react-v3'
+import {Card} from "@vezham/react-v3";
 
-import { mapStyles, mapWorkerUrl } from './map-styles'
+import {Map} from "@vezham/react-pro-v3/map";
+
+import {mapStyles, mapWorkerUrl} from "./map-styles";
 
 const airports = [
-  {
-    code: 'SFO',
-    latitude: 37.6213,
-    longitude: -122.379,
-    name: 'San Francisco'
-  },
-  { code: 'JFK', latitude: 40.6413, longitude: -73.7781, name: 'New York' },
-  { code: 'LHR', latitude: 51.47, longitude: -0.4543, name: 'London' },
-  { code: 'CDG', latitude: 49.0097, longitude: 2.5479, name: 'Paris' },
-  { code: 'DXB', latitude: 25.2532, longitude: 55.3657, name: 'Dubai' },
-  { code: 'SIN', latitude: 1.3644, longitude: 103.9915, name: 'Singapore' },
-  { code: 'HND', latitude: 35.5494, longitude: 139.7798, name: 'Tokyo' },
-  { code: 'SYD', latitude: -33.9399, longitude: 151.1753, name: 'Sydney' }
-]
+  {code: "SFO", latitude: 37.6213, longitude: -122.379, name: "San Francisco"},
+  {code: "JFK", latitude: 40.6413, longitude: -73.7781, name: "New York"},
+  {code: "LHR", latitude: 51.47, longitude: -0.4543, name: "London"},
+  {code: "CDG", latitude: 49.0097, longitude: 2.5479, name: "Paris"},
+  {code: "DXB", latitude: 25.2532, longitude: 55.3657, name: "Dubai"},
+  {code: "SIN", latitude: 1.3644, longitude: 103.9915, name: "Singapore"},
+  {code: "HND", latitude: 35.5494, longitude: 139.7798, name: "Tokyo"},
+  {code: "SYD", latitude: -33.9399, longitude: 151.1753, name: "Sydney"},
+];
 
 const routes = [
-  {
-    color: '#4285f4',
-    from: 'SFO',
-    load: '82%',
-    seats: '187',
-    status: 'Boarding',
-    to: 'HND'
-  },
-  {
-    color: '#4285f4',
-    from: 'HND',
-    load: '76%',
-    seats: '144',
-    status: 'On time',
-    to: 'SIN'
-  },
-  {
-    color: '#22c55e',
-    from: 'JFK',
-    load: '91%',
-    seats: '212',
-    status: 'Priority',
-    to: 'LHR'
-  },
-  {
-    color: '#22c55e',
-    from: 'CDG',
-    load: '68%',
-    seats: '126',
-    status: 'Open',
-    to: 'DXB'
-  },
-  {
-    color: '#f97316',
-    from: 'DXB',
-    load: '94%',
-    seats: '231',
-    status: 'Gate hold',
-    to: 'SYD'
-  },
-  {
-    color: '#8b5cf6',
-    from: 'LHR',
-    load: '73%',
-    seats: '158',
-    status: 'Connection',
-    to: 'SFO'
-  }
-] as const
+  {color: "#4285f4", from: "SFO", load: "82%", seats: "187", status: "Boarding", to: "HND"},
+  {color: "#4285f4", from: "HND", load: "76%", seats: "144", status: "On time", to: "SIN"},
+  {color: "#22c55e", from: "JFK", load: "91%", seats: "212", status: "Priority", to: "LHR"},
+  {color: "#22c55e", from: "CDG", load: "68%", seats: "126", status: "Open", to: "DXB"},
+  {color: "#f97316", from: "DXB", load: "94%", seats: "231", status: "Gate hold", to: "SYD"},
+  {color: "#8b5cf6", from: "LHR", load: "73%", seats: "158", status: "Connection", to: "SFO"},
+] as const;
 
-const airportByCode = Object.fromEntries(
-  airports.map(airport => [airport.code, airport])
-)
+const airportByCode = Object.fromEntries(airports.map((airport) => [airport.code, airport]));
 
 function getAirport(code: string) {
-  const airport = airportByCode[code]
+  const airport = airportByCode[code];
 
   if (!airport) {
-    throw new Error(`Missing airport: ${code}`)
+    throw new Error(`Missing airport: ${code}`);
   }
 
-  return airport
+  return airport;
 }
 
-const arcs = routes.map(route => {
-  const from = getAirport(route.from)
-  const to = getAirport(route.to)
+const arcs = routes.map((route) => {
+  const from = getAirport(route.from);
+  const to = getAirport(route.to);
 
   return {
     color: route.color,
@@ -1865,35 +1735,33 @@ const arcs = routes.map(route => {
     seats: route.seats,
     status: route.status,
     to: [to.longitude, to.latitude] as [number, number],
-    width: route.status === 'Gate hold' ? 3.5 : 2.5
-  }
-})
+    width: route.status === "Gate hold" ? 3.5 : 2.5,
+  };
+});
 
 export function FlightPaths() {
   return (
     <div className="relative h-[420px] w-full overflow-hidden rounded-lg border">
       <Map
         center={[24, 28]}
-        projection={{ type: 'globe' }}
+        projection={{type: "globe"}}
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
-        zoom={1.9}>
+        zoom={1.9}
+      >
         <Map.Arc
           curvature={0.34}
           data={arcs}
-          hoverPaint={{ 'line-opacity': 1, 'line-width': 5 }}
+          hoverPaint={{"line-opacity": 1, "line-width": 5}}
           paint={{
-            'line-color': ['get', 'color'],
-            'line-opacity': 0.74,
-            'line-width': ['get', 'width']
+            "line-color": ["get", "color"],
+            "line-opacity": 0.74,
+            "line-width": ["get", "width"],
           }}
         />
 
-        {airports.map(airport => (
-          <Map.Marker
-            key={airport.code}
-            latitude={airport.latitude}
-            longitude={airport.longitude}>
+        {airports.map((airport) => (
+          <Map.Marker key={airport.code} latitude={airport.latitude} longitude={airport.longitude}>
             <Map.MarkerContent>
               <Map.MarkerDot color="#4285f4" />
               <Map.MarkerLabel>{airport.code}</Map.MarkerLabel>
@@ -1932,15 +1800,10 @@ export function FlightPaths() {
             </span>
           </div>
           <div className="space-y-1">
-            {arcs.slice(0, 3).map(arc => (
-              <div
-                key={arc.id}
-                className="flex items-center justify-between text-xs">
+            {arcs.slice(0, 3).map((arc) => (
+              <div key={arc.id} className="flex items-center justify-between text-xs">
                 <span className="flex items-center gap-2">
-                  <span
-                    className="h-0.5 w-4 rounded-full"
-                    style={{ backgroundColor: arc.color }}
-                  />
+                  <span className="h-0.5 w-4 rounded-full" style={{backgroundColor: arc.color}} />
                   {arc.route}
                 </span>
                 <span className="text-muted">{arc.load}</span>
@@ -1950,227 +1813,217 @@ export function FlightPaths() {
         </Card.Content>
       </Card>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 packages/react/src/components/map/demos/map-styles.ts
 
 ```tsx
-import { getVersion } from 'maplibre-gl'
+import {getVersion} from "maplibre-gl";
 
 // OpenFreeMap's public instance serves these without an API key or registration, so the
 // demos stay renderable for anyone copying them. Keyed providers watermark unkeyed tiles.
 export const mapStyles = {
-  dark: 'https://tiles.openfreemap.org/styles/dark',
-  light: 'https://tiles.openfreemap.org/styles/positron'
-}
+  dark: "https://tiles.openfreemap.org/styles/dark",
+  light: "https://tiles.openfreemap.org/styles/positron",
+};
 
 // MapLibre's style worker ships as a separate ESM chunk. Pass `workerUrl` when your
 // bundler cannot resolve that worker from the maplibre-gl package on its own.
-export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`
+export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`;
 ```
 
 ## Incident Monitor
 
 <ComponentPreview name="pro-map-incident-monitor">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import type { CircleLayerSpecification } from 'maplibre-gl'
-import { useMemo, useState } from 'react'
+import type {CircleLayerSpecification} from "maplibre-gl";
 
-import { Map } from '@vezham/react-pro-v3/map'
-import { Card } from '@vezham/react-v3'
+import {Card} from "@vezham/react-v3";
+import {useMemo, useState} from "react";
 
-import { mapStyles, mapWorkerUrl } from './map-styles'
+import {Map} from "@vezham/react-pro-v3/map";
+
+import {mapStyles, mapWorkerUrl} from "./map-styles";
 
 type IncidentProperties = {
-  assignee: string
-  id: string
-  service: string
-  severity: 'critical' | 'warning' | 'info'
-  status: string
-  title: string
-}
+  assignee: string;
+  id: string;
+  service: string;
+  severity: "critical" | "warning" | "info";
+  status: string;
+  title: string;
+};
 
-const incidents: Array<
-  IncidentProperties & { latitude: number; longitude: number }
-> = [
+const incidents: Array<IncidentProperties & {latitude: number; longitude: number}> = [
   {
-    assignee: 'NOC',
-    id: 'INC-2048',
+    assignee: "NOC",
+    id: "INC-2048",
     latitude: 40.758,
     longitude: -73.9855,
-    service: 'Payments',
-    severity: 'critical',
-    status: 'Investigating',
-    title: 'Checkout errors'
+    service: "Payments",
+    severity: "critical",
+    status: "Investigating",
+    title: "Checkout errors",
   },
   {
-    assignee: 'Edge',
-    id: 'INC-2049',
+    assignee: "Edge",
+    id: "INC-2049",
     latitude: 40.7505,
     longitude: -73.9934,
-    service: 'CDN',
-    severity: 'warning',
-    status: 'Mitigating',
-    title: 'Elevated latency'
+    service: "CDN",
+    severity: "warning",
+    status: "Mitigating",
+    title: "Elevated latency",
   },
   {
-    assignee: 'Data',
-    id: 'INC-2050',
+    assignee: "Data",
+    id: "INC-2050",
     latitude: 40.7306,
     longitude: -73.9866,
-    service: 'Analytics',
-    severity: 'info',
-    status: 'Monitoring',
-    title: 'Queue backlog'
+    service: "Analytics",
+    severity: "info",
+    status: "Monitoring",
+    title: "Queue backlog",
   },
   {
-    assignee: 'Ops',
-    id: 'INC-2051',
+    assignee: "Ops",
+    id: "INC-2051",
     latitude: 40.7061,
     longitude: -74.0086,
-    service: 'Auth',
-    severity: 'warning',
-    status: 'Assigned',
-    title: 'Login retries'
+    service: "Auth",
+    severity: "warning",
+    status: "Assigned",
+    title: "Login retries",
   },
   {
-    assignee: 'Mobile',
-    id: 'INC-2052',
+    assignee: "Mobile",
+    id: "INC-2052",
     latitude: 40.7182,
     longitude: -73.9571,
-    service: 'Push',
-    severity: 'info',
-    status: 'Triaged',
-    title: 'Notification delay'
+    service: "Push",
+    severity: "info",
+    status: "Triaged",
+    title: "Notification delay",
   },
   {
-    assignee: 'NOC',
-    id: 'INC-2053',
+    assignee: "NOC",
+    id: "INC-2053",
     latitude: 40.6782,
     longitude: -73.9442,
-    service: 'Search',
-    severity: 'critical',
-    status: 'Investigating',
-    title: 'Index shard down'
+    service: "Search",
+    severity: "critical",
+    status: "Investigating",
+    title: "Index shard down",
   },
   {
-    assignee: 'Infra',
-    id: 'INC-2054',
+    assignee: "Infra",
+    id: "INC-2054",
     latitude: 40.7484,
     longitude: -73.956,
-    service: 'Compute',
-    severity: 'warning',
-    status: 'Mitigating',
-    title: 'Host pressure'
+    service: "Compute",
+    severity: "warning",
+    status: "Mitigating",
+    title: "Host pressure",
   },
   {
-    assignee: 'Support',
-    id: 'INC-2055',
+    assignee: "Support",
+    id: "INC-2055",
     latitude: 40.7411,
     longitude: -74.0039,
-    service: 'Tickets',
-    severity: 'info',
-    status: 'Monitoring',
-    title: 'Webhook retries'
+    service: "Tickets",
+    severity: "info",
+    status: "Monitoring",
+    title: "Webhook retries",
   },
   {
-    assignee: 'Infra',
-    id: 'INC-2056',
+    assignee: "Infra",
+    id: "INC-2056",
     latitude: 40.7128,
     longitude: -74.006,
-    service: 'API',
-    severity: 'critical',
-    status: 'Paging',
-    title: 'Error budget burn'
+    service: "API",
+    severity: "critical",
+    status: "Paging",
+    title: "Error budget burn",
   },
   {
-    assignee: 'Data',
-    id: 'INC-2057',
+    assignee: "Data",
+    id: "INC-2057",
     latitude: 40.7295,
     longitude: -74.0324,
-    service: 'Warehouse',
-    severity: 'warning',
-    status: 'Assigned',
-    title: 'Sync delayed'
+    service: "Warehouse",
+    severity: "warning",
+    status: "Assigned",
+    title: "Sync delayed",
   },
   {
-    assignee: 'Edge',
-    id: 'INC-2058',
+    assignee: "Edge",
+    id: "INC-2058",
     latitude: 40.6892,
     longitude: -74.0445,
-    service: 'DNS',
-    severity: 'info',
-    status: 'Resolved',
-    title: 'Failover complete'
+    service: "DNS",
+    severity: "info",
+    status: "Resolved",
+    title: "Failover complete",
   },
   {
-    assignee: 'Mobile',
-    id: 'INC-2059',
+    assignee: "Mobile",
+    id: "INC-2059",
     latitude: 40.7516,
     longitude: -73.9755,
-    service: 'App',
-    severity: 'warning',
-    status: 'Monitoring',
-    title: 'Crash spike'
-  }
-]
+    service: "App",
+    severity: "warning",
+    status: "Monitoring",
+    title: "Crash spike",
+  },
+];
 
 const incidentColors = {
-  critical: '#ef4444',
-  info: '#4285f4',
-  warning: '#f97316'
-} satisfies Record<IncidentProperties['severity'], string>
+  critical: "#ef4444",
+  info: "#4285f4",
+  warning: "#f97316",
+} satisfies Record<IncidentProperties["severity"], string>;
 
-const severityPointColor: NonNullable<
-  CircleLayerSpecification['paint']
->['circle-color'] = [
-  'match',
-  ['get', 'severity'],
-  'critical',
+const severityPointColor: NonNullable<CircleLayerSpecification["paint"]>["circle-color"] = [
+  "match",
+  ["get", "severity"],
+  "critical",
   incidentColors.critical,
-  'warning',
+  "warning",
   incidentColors.warning,
-  'info',
+  "info",
   incidentColors.info,
-  '#4285f4'
-]
+  "#4285f4",
+];
 
-function createIncidentCollection(): GeoJSON.FeatureCollection<
-  GeoJSON.Point,
-  IncidentProperties
-> {
+function createIncidentCollection(): GeoJSON.FeatureCollection<GeoJSON.Point, IncidentProperties> {
   return {
-    features: incidents.map(({ latitude, longitude, ...incident }) => ({
+    features: incidents.map(({latitude, longitude, ...incident}) => ({
       geometry: {
         coordinates: [longitude, latitude],
-        type: 'Point'
+        type: "Point",
       },
       properties: incident,
-      type: 'Feature'
+      type: "Feature",
     })),
-    type: 'FeatureCollection'
-  }
+    type: "FeatureCollection",
+  };
 }
 
 export function IncidentMonitor() {
   const [selectedIncident, setSelectedIncident] = useState<{
-    coordinates: [number, number]
-    properties: IncidentProperties
-  } | null>(null)
-  const incidentCollection = useMemo(createIncidentCollection, [])
-  const criticalCount = incidents.filter(
-    incident => incident.severity === 'critical'
-  ).length
-  const warningCount = incidents.filter(
-    incident => incident.severity === 'warning'
-  ).length
+    coordinates: [number, number];
+    properties: IncidentProperties;
+  } | null>(null);
+  const incidentCollection = useMemo(createIncidentCollection, []);
+  const criticalCount = incidents.filter((incident) => incident.severity === "critical").length;
+  const warningCount = incidents.filter((incident) => incident.severity === "warning").length;
 
   return (
     <div className="relative h-[420px] w-full overflow-hidden rounded-lg border">
@@ -2179,9 +2032,10 @@ export function IncidentMonitor() {
         pitch={18}
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
-        zoom={10.7}>
+        zoom={10.7}
+      >
         <Map.ClusterLayer<IncidentProperties>
-          clusterColors={['#4285f4', '#f97316', '#ef4444']}
+          clusterColors={["#4285f4", "#f97316", "#ef4444"]}
           clusterRadius={42}
           clusterThresholds={[4, 8]}
           data={incidentCollection}
@@ -2189,8 +2043,8 @@ export function IncidentMonitor() {
           onPointClick={(feature, coordinates) => {
             setSelectedIncident({
               coordinates,
-              properties: feature.properties
-            })
+              properties: feature.properties,
+            });
           }}
         />
 
@@ -2201,12 +2055,11 @@ export function IncidentMonitor() {
             focusAfterOpen={false}
             latitude={selectedIncident.coordinates[1]}
             longitude={selectedIncident.coordinates[0]}
-            onClose={() => setSelectedIncident(null)}>
+            onClose={() => setSelectedIncident(null)}
+          >
             <div className="space-y-2 pr-4 text-xs">
               <div>
-                <p className="font-medium">
-                  {selectedIncident.properties.title}
-                </p>
+                <p className="font-medium">{selectedIncident.properties.title}</p>
                 <p className="text-muted">{selectedIncident.properties.id}</p>
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -2220,8 +2073,7 @@ export function IncidentMonitor() {
                 </span>
               </div>
               <p className="text-muted">
-                {selectedIncident.properties.severity} ·{' '}
-                {selectedIncident.properties.status}
+                {selectedIncident.properties.severity} · {selectedIncident.properties.status}
               </p>
             </div>
           </Map.Popup>
@@ -2241,41 +2093,30 @@ export function IncidentMonitor() {
         <Card.Content className="gap-3">
           <div className="grid grid-cols-3 gap-3 text-xs">
             <span>
-              <strong className="text-foreground block text-base">
-                {incidents.length}
-              </strong>
+              <strong className="text-foreground block text-base">{incidents.length}</strong>
               Open
             </span>
             <span>
-              <strong className="text-foreground block text-base">
-                {criticalCount}
-              </strong>
+              <strong className="text-foreground block text-base">{criticalCount}</strong>
               Critical
             </span>
             <span>
-              <strong className="text-foreground block text-base">
-                {warningCount}
-              </strong>
+              <strong className="text-foreground block text-base">{warningCount}</strong>
               Warning
             </span>
           </div>
           <div className="space-y-1">
-            {(['critical', 'warning', 'info'] as const).map(severity => (
-              <div
-                key={severity}
-                className="flex items-center justify-between text-xs">
+            {(["critical", "warning", "info"] as const).map((severity) => (
+              <div key={severity} className="flex items-center justify-between text-xs">
                 <span className="flex items-center gap-2 capitalize">
                   <span
                     className="size-2 rounded-full"
-                    style={{ backgroundColor: incidentColors[severity] }}
+                    style={{backgroundColor: incidentColors[severity]}}
                   />
                   {severity}
                 </span>
                 <span className="text-muted">
-                  {
-                    incidents.filter(incident => incident.severity === severity)
-                      .length
-                  }
+                  {incidents.filter((incident) => incident.severity === severity).length}
                 </span>
               </div>
             ))}
@@ -2283,60 +2124,86 @@ export function IncidentMonitor() {
         </Card.Content>
       </Card>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 packages/react/src/components/map/demos/map-styles.ts
 
 ```tsx
-import { getVersion } from 'maplibre-gl'
+import {getVersion} from "maplibre-gl";
 
 // OpenFreeMap's public instance serves these without an API key or registration, so the
 // demos stay renderable for anyone copying them. Keyed providers watermark unkeyed tiles.
 export const mapStyles = {
-  dark: 'https://tiles.openfreemap.org/styles/dark',
-  light: 'https://tiles.openfreemap.org/styles/positron'
-}
+  dark: "https://tiles.openfreemap.org/styles/dark",
+  light: "https://tiles.openfreemap.org/styles/positron",
+};
 
 // MapLibre's style worker ships as a separate ESM chunk. Pass `workerUrl` when your
 // bundler cannot resolve that worker from the maplibre-gl package on its own.
-export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`
+export const mapWorkerUrl = `https://cdn.jsdelivr.net/npm/maplibre-gl@${getVersion()}/dist/maplibre-gl-worker.mjs`;
 ```
 
 ## Style
 
-Map uses MapLibre GL internally, but it does not ship a tile provider or basemap style. Pass `mapStyle` for a single MapLibre-compatible style URL/object, or `styles` for separate light and dark styles. These demos pass OpenFreeMap Positron and OpenFreeMap Dark through `styles`.
+Map uses MapLibre GL internally, but it does not ship a tile provider or basemap style. Pass `mapStyle` for a single MapLibre-compatible style URL/object, or `styles` for separate light and dark styles. With `styles`, the map follows `data-theme` (`dark`, `light`, or a `*-dark`/`*-light` theme) or a `dark`/`light` class on `<html>`, then the system color scheme. Pass `theme` to override.
 
-Any MapLibre-compatible provider works — MapTiler, Stadia Maps, Protomaps, or CARTO. Check each provider's terms before shipping: most require an API key on their style URLs, and a keyed provider will watermark tiles with something like "API KEY REQUIRED" when the key is missing. That watermark comes from the tile provider, not from HeroUI Pro, and is unrelated to your HeroUI Pro registry tokens.
+The snippets on this page pass [OpenFreeMap](https://openfreemap.org/) Positron (light) and Dark (dark) through `styles`. Its public instance requires no API key or registration, so they run as-is.
 
-## CSS Classes
+Any MapLibre-compatible provider works, such as MapTiler, Stadia Maps, Protomaps, or CARTO. Check each provider's terms before shipping. Most require an API key on their style URLs and watermark tiles with text like "API KEY REQUIRED" when it is missing. That watermark comes from the tile provider and is unrelated to your HeroUI Pro registry tokens.
 
-### Element Classes
+## Styling Reference
 
-- `.map` — MapLibre container and positioning root.
-- `.map__marker` — Marker host element.
-- `.map__marker-content` — React-rendered marker content.
-- `.map__default-marker` — Default marker dot.
-- `.map__marker-label` — Marker label.
-- `.map__popup-content` — Popup content wrapper.
-- `.map__tooltip` — Marker tooltip.
-- `.map__controls` — Controls container.
-- `.map__control-group` — Grouped control surface.
-- `.map__control-button` — Single control button.
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+The Map component uses these CSS classes:
+
+#### Base Classes
+
+* `.map`: MapLibre container and positioning root.
+* `.map__loader`: Loading veil shown until the map and style are ready.
+* `.map__loader-spinner`: Loader spinner.
+
+#### Marker Classes
+
+* `.map__marker`: Marker host element.
+* `.map__marker-content`: React-rendered marker content.
+* `.map__default-marker`: Default marker dot.
+* `.map__marker-label`: Marker label.
+* `.map__marker-label--top` / `.map__marker-label--bottom`: Label placement above or below the marker.
+* `.map__tooltip`: Marker tooltip.
+
+#### Popup Classes
+
+* `.map__popup-content`: Popup content wrapper.
+* `.map__popup-close-button`: Popup close button.
+
+#### Controls Classes
+
+* `.map__controls`: Controls container.
+* `.map__controls--top-left` / `.map__controls--top-right` / `.map__controls--bottom-left` / `.map__controls--bottom-right`: Controls position, from `position`.
+* `.map__control-group`: Grouped control surface.
+* `.map__control-button`: Single control button.
+* `.map__control-separator`: Divider between grouped control buttons, rendered as the first child of the later button.
+* `.map__control-icon`: Icon inside a built-in control button.
+* `.map__control-spinner`: Locate control spinner.
+* `.map__compass-icon`: Compass needle that rotates with bearing and pitch.
 
 ### CSS Variables
 
-- `--map-control-size` — Control button size.
-- `--map-control-offset` — Controls offset from map edges.
-- `--map-popup-max-width` — Popup and tooltip max width.
-- `--map-marker-color` — Default marker fill color.
-- `--map-marker-ring-color` — Default marker ring color.
-- `--map-route-color` — Default route stroke color.
-- `--map-route-width` — Default route stroke width.
-- `--map-route-opacity` — Default route stroke opacity.
+* `--map-control-size`: Control button size.
+* `--map-control-offset`: Controls offset from map edges.
+* `--map-popup-max-width`: Popup and tooltip max width.
+* `--map-marker-color`: Default marker fill color.
+* `--map-marker-ring-color`: Default marker ring color.
+* `--map-route-color`: Default route stroke color.
+* `--map-route-width`: Default route stroke width.
+* `--map-route-opacity`: Default route stroke opacity.
 
 ## API Reference
 
@@ -2346,15 +2213,15 @@ The root map container. Renders a MapLibre map with HeroUI themed controls and o
 
 | Prop               | Type                                                | Default  | Description                                                       |
 | ------------------ | --------------------------------------------------- | -------- | ----------------------------------------------------------------- |
-| `center`           | `[number, number]`                                  | —        | Initial center as `[longitude, latitude]`.                        |
-| `zoom`             | `number`                                            | —        | Initial zoom level.                                               |
-| `mapStyle`         | `string \| StyleSpecification`                      | —        | Single MapLibre-compatible style URL/object. Overrides `styles`.  |
-| `styles`           | `{ light?: MapStyleOption; dark?: MapStyleOption }` | —        | Theme-aware style URLs or objects.                                |
+| `center`           | `[number, number]`                                  | -        | Initial center as `[longitude, latitude]`.                        |
+| `zoom`             | `number`                                            | -        | Initial zoom level.                                               |
+| `mapStyle`         | `string \| StyleSpecification`                      | -        | Single MapLibre-compatible style URL/object. Overrides `styles`.  |
+| `styles`           | `{ light?: MapStyleOption; dark?: MapStyleOption }` | -        | Theme-aware style URLs or objects.                                |
 | `theme`            | `"light" \| "dark"`                                 | detected | Force the map style theme.                                        |
-| `viewport`         | `Partial<MapViewport>`                              | —        | Controlled viewport state.                                        |
-| `onViewportChange` | `(viewport: MapViewport) => void`                   | —        | Fired as the map moves.                                           |
+| `viewport`         | `Partial<MapViewport>`                              | -        | Controlled viewport state.                                        |
+| `onViewportChange` | `(viewport: MapViewport) => void`                   | -        | Fired as the map moves.                                           |
 | `isLoading`        | `boolean`                                           | `false`  | Shows the loading veil over the map.                              |
-| `workerUrl`        | `string`                                            | —        | Explicit MapLibre worker URL for bundlers that cannot resolve it. |
+| `workerUrl`        | `string`                                            | -        | Explicit MapLibre worker URL for bundlers that cannot resolve it. |
 
 Also supports MapLibre `MapOptions` except `container` and `style`.
 
@@ -2362,21 +2229,24 @@ Also supports MapLibre `MapOptions` except `container` and `style`.
 
 Adds a React-rendered marker at a longitude/latitude.
 
-| Prop        | Type                          | Default | Description                           |
-| ----------- | ----------------------------- | ------- | ------------------------------------- |
-| `latitude`  | `number`                      | —       | Marker latitude.                      |
-| `longitude` | `number`                      | —       | Marker longitude.                     |
-| `draggable` | `boolean`                     | `false` | Allows dragging the marker.           |
-| `onClick`   | `(event: MouseEvent) => void` | —       | Fired when the marker is clicked.     |
-| `onDragEnd` | `({ lat, lng }) => void`      | —       | Fired after a draggable marker moves. |
+| Prop         | Type                          | Default | Description                           |
+| ------------ | ----------------------------- | ------- | ------------------------------------- |
+| `latitude`   | `number`                      | -       | Marker latitude.                      |
+| `longitude`  | `number`                      | -       | Marker longitude.                     |
+| `aria-label` | `string`                      | -       | Accessible name of the marker.        |
+| `draggable`  | `boolean`                     | `false` | Allows dragging the marker.           |
+| `onClick`    | `(event: MouseEvent) => void` | -       | Fired when the marker is clicked.     |
+| `onDragEnd`  | `({ lat, lng }) => void`      | -       | Fired after a draggable marker moves. |
+
+A marker with a `Map.MarkerPopup` is a focusable `role="button"` with `aria-expanded`; Enter or Space toggles the popup. Give it a name with `aria-label` when its content has no text.
 
 ### Marker Parts
 
-- `Map.MarkerContent` — Renders marker content into the MapLibre marker element.
-- `Map.MarkerDot` — Renders the default marker dot. Customize with `className`, `style`, `color`, or `ringColor`.
-- `Map.MarkerLabel` — Adds a marker label with `position="top" | "bottom"`.
-- `Map.MarkerTooltip` — Shows a lightweight tooltip on hover.
-- `Map.MarkerPopup` — Attaches a MapLibre popup to a marker.
+* `Map.MarkerContent`: Renders marker content into the MapLibre marker element.
+* `Map.MarkerDot`: Renders the default marker dot. Customize with `className`, `style`, `color`, or `ringColor`.
+* `Map.MarkerLabel`: Adds a marker label with `position="top" | "bottom"`.
+* `Map.MarkerTooltip`: Shows a lightweight tooltip on hover.
+* `Map.MarkerPopup`: Attaches a MapLibre popup to a marker. Accepts `closeButton` and `closeButtonLabel`.
 
 ### Map.MarkerDot
 
@@ -2384,19 +2254,20 @@ Renders the default marker visual. Use it inside `Map.MarkerContent` when you wa
 
 | Prop        | Type     | Default | Description                          |
 | ----------- | -------- | ------- | ------------------------------------ |
-| `color`     | `string` | —       | Overrides `--map-marker-color`.      |
-| `ringColor` | `string` | —       | Overrides `--map-marker-ring-color`. |
+| `color`     | `string` | -       | Overrides `--map-marker-color`.      |
+| `ringColor` | `string` | -       | Overrides `--map-marker-ring-color`. |
 
 ### Map.Popup
 
 Renders a standalone popup at a longitude/latitude.
 
-| Prop          | Type         | Default | Description                    |
-| ------------- | ------------ | ------- | ------------------------------ |
-| `latitude`    | `number`     | —       | Popup latitude.                |
-| `longitude`   | `number`     | —       | Popup longitude.               |
-| `closeButton` | `boolean`    | `false` | Shows the HeroUI close button. |
-| `onClose`     | `() => void` | —       | Fired when the popup closes.   |
+| Prop               | Type         | Default         | Description                          |
+| ------------------ | ------------ | --------------- | ------------------------------------ |
+| `latitude`         | `number`     | -               | Popup latitude.                      |
+| `longitude`        | `number`     | -               | Popup longitude.                     |
+| `closeButton`      | `boolean`    | `false`         | Shows the HeroUI close button.       |
+| `closeButtonLabel` | `string`     | `"Close popup"` | Accessible name of the close button. |
+| `onClose`          | `() => void` | -               | Fired when the popup closes.         |
 
 ### Map.Controls
 
@@ -2406,7 +2277,7 @@ Positions map controls in a corner.
 | ---------- | -------------------------------------------------------------- | ---------------- | ------------------- |
 | `position` | `"top-left" \| "top-right" \| "bottom-left" \| "bottom-right"` | `"bottom-right"` | Controls placement. |
 
-Use `Map.ZoomControl`, `Map.CompassControl`, `Map.LocateControl`, `Map.FullscreenControl`, `Map.ControlGroup`, `Map.ControlButton`, and `Map.ControlSeparator` inside `Map.Controls`.
+Use `Map.ZoomControl`, `Map.CompassControl`, `Map.LocateControl`, `Map.FullscreenControl`, `Map.ControlGroup`, `Map.ControlButton`, and `Map.ControlSeparator` inside `Map.Controls`. Each built-in control's accessible name is set with a label prop, listed under [Localization](#localization).
 
 ### Map.Route
 
@@ -2416,11 +2287,11 @@ Draws a GeoJSON line layer from coordinates.
 
 | Prop          | Type                 | Default | Description                                   |
 | ------------- | -------------------- | ------- | --------------------------------------------- |
-| `coordinates` | `[number, number][]` | —       | Route coordinates as `[longitude, latitude]`. |
+| `coordinates` | `[number, number][]` | -       | Route coordinates as `[longitude, latitude]`. |
 | `color`       | `string`             | CSS var | Route stroke color.                           |
 | `width`       | `number`             | CSS var | Route stroke width.                           |
 | `opacity`     | `number`             | CSS var | Route stroke opacity.                         |
-| `dashArray`   | `[number, number]`   | —       | Optional dashed route pattern.                |
+| `dashArray`   | `[number, number]`   | -       | Optional dashed route pattern.                |
 
 ### Map.Arc
 
@@ -2429,3 +2300,15 @@ Draws curved connection lines between points. Each datum needs `id`, `from`, and
 ### Map.ClusterLayer
 
 Draws clustered points from a GeoJSON point collection or GeoJSON URL.
+
+### Localization
+
+| Default text               | Where                                          | Override                       |
+| -------------------------- | ---------------------------------------------- | ------------------------------ |
+| `"Zoom in"` / `"Zoom out"` | `Map.ZoomControl` buttons                      | `zoomInLabel` / `zoomOutLabel` |
+| `"Reset bearing to north"` | `Map.CompassControl`                           | `label`                        |
+| `"Find my location"`       | `Map.LocateControl`                            | `label`                        |
+| `"Toggle fullscreen"`      | `Map.FullscreenControl`                        | `label`                        |
+| `"Close popup"`            | `Map.Popup` and `Map.MarkerPopup` close button | `closeButtonLabel`             |
+
+Labels you don't pass keep their English default.

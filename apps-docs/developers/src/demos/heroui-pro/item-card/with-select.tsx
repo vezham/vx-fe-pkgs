@@ -1,15 +1,16 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Globe } from '@gravity-ui/icons'
-import { useState } from 'react'
+import type {Key} from "@vezham/react-v3";
 
-import { InlineSelect, ItemCard } from '@vezham/react-pro-v3'
-import type { Key } from '@vezham/react-v3'
-import { ListBox } from '@vezham/react-v3'
+import {Globe} from "@gravity-ui/icons";
+import {ListBox} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {InlineSelect, ItemCard} from "@vezham/react-pro-v3";
 
 export function WithSelect() {
-  const [lang, setLang] = useState<Key | null>('en')
+  const [lang, setLang] = useState<Key | null>("en");
 
   return (
     <div className="w-[500px] rounded-2xl p-6">
@@ -19,15 +20,10 @@ export function WithSelect() {
         </ItemCard.Icon>
         <ItemCard.Content>
           <ItemCard.Title>Language</ItemCard.Title>
-          <ItemCard.Description>
-            Choose your preferred language
-          </ItemCard.Description>
+          <ItemCard.Description>Choose your preferred language</ItemCard.Description>
         </ItemCard.Content>
         <ItemCard.Action>
-          <InlineSelect
-            aria-label="Language"
-            value={lang}
-            onChange={value => setLang(value)}>
+          <InlineSelect aria-label="Language" value={lang} onChange={(value) => setLang(value)}>
             <InlineSelect.Trigger>
               <InlineSelect.Value />
               <InlineSelect.Indicator />
@@ -56,5 +52,5 @@ export function WithSelect() {
         </ItemCard.Action>
       </ItemCard>
     </div>
-  )
+  );
 }

@@ -1,5 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
+import type {} from "@tiptap/starter-kit";
+
 import {
   ArrowRotateLeft,
   ArrowRotateRight,
@@ -17,13 +19,12 @@ import {
   QuoteOpen,
   Strikethrough,
   TrashBin,
-  Underline
-} from '@gravity-ui/icons'
-import type {} from '@tiptap/starter-kit'
+  Underline,
+} from "@gravity-ui/icons";
 
-import { RichTextEditor } from '@vezham/react-pro-v3/rich-text-editor'
+import {RichTextEditor} from "@vezham/react-pro-v3/rich-text-editor";
 
-const iconClassName = 'size-4'
+const iconClassName = "size-4";
 
 function LinkControls() {
   return (
@@ -39,7 +40,7 @@ function LinkControls() {
         </RichTextEditor.LinkPopover.Actions>
       </RichTextEditor.LinkPopover.Content>
     </RichTextEditor.LinkPopover>
-  )
+  );
 }
 
 export function DefaultToolbar() {
@@ -97,14 +98,10 @@ export function DefaultToolbar() {
       <RichTextEditor.ToolbarSeparator />
 
       <RichTextEditor.ToolbarGroup aria-label="Lists and links">
-        <RichTextEditor.ToggleButton
-          command="bulletList"
-          tooltip="Bulleted list">
+        <RichTextEditor.ToggleButton command="bulletList" tooltip="Bulleted list">
           <ListUl className={iconClassName} />
         </RichTextEditor.ToggleButton>
-        <RichTextEditor.ToggleButton
-          command="orderedList"
-          tooltip="Numbered list">
+        <RichTextEditor.ToggleButton command="orderedList" tooltip="Numbered list">
           <ListOl className={iconClassName} />
         </RichTextEditor.ToggleButton>
         <LinkControls />
@@ -113,19 +110,15 @@ export function DefaultToolbar() {
       <RichTextEditor.ToolbarSeparator />
 
       <RichTextEditor.ToolbarGroup aria-label="Clear">
-        <RichTextEditor.ActionButton
-          action="clearFormatting"
-          tooltip="Clear formatting">
+        <RichTextEditor.ActionButton action="clearFormatting" tooltip="Clear formatting">
           <BroomMotion className={iconClassName} />
         </RichTextEditor.ActionButton>
-        <RichTextEditor.ActionButton
-          action="clearContent"
-          tooltip="Clear content">
+        <RichTextEditor.ActionButton action="clearContent" tooltip="Clear content">
           <TrashBin className={iconClassName} />
         </RichTextEditor.ActionButton>
       </RichTextEditor.ToolbarGroup>
     </RichTextEditor.Toolbar>
-  )
+  );
 }
 
 export function BubbleToolbar() {
@@ -145,5 +138,5 @@ export function BubbleToolbar() {
       </RichTextEditor.ToggleButton>
       <LinkControls />
     </RichTextEditor.BubbleMenu>
-  )
+  );
 }

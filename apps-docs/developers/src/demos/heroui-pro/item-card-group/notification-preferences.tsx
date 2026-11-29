@@ -1,16 +1,16 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Bell, Envelope, Megaphone } from '@gravity-ui/icons'
-import { useState } from 'react'
+import {Bell, Envelope, Megaphone} from "@gravity-ui/icons";
+import {ListBox, Separator} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { InlineSelect, ItemCard, ItemCardGroup } from '@vezham/react-pro-v3'
-import { ListBox, Separator } from '@vezham/react-v3'
+import {InlineSelect, ItemCard, ItemCardGroup} from "@vezham/react-pro-v3";
 
 export function NotificationPreferences() {
-  const [invites, setInvites] = useState(['email', 'push'])
-  const [reminders, setReminders] = useState(['email'])
-  const [blasts, setBlasts] = useState(['email', 'push'])
+  const [invites, setInvites] = useState(["email", "push"]);
+  const [reminders, setReminders] = useState(["email"]);
+  const [blasts, setBlasts] = useState(["email", "push"]);
 
   return (
     <div className="w-[550px] rounded-2xl p-6">
@@ -34,7 +34,8 @@ export function NotificationPreferences() {
               aria-label="Event Invites"
               selectionMode="multiple"
               value={invites}
-              onChange={keys => setInvites(keys as string[])}>
+              onChange={(keys) => setInvites(keys as string[])}
+            >
               <InlineSelect.Trigger>
                 <InlineSelect.Value />
                 <InlineSelect.Indicator />
@@ -71,7 +72,8 @@ export function NotificationPreferences() {
               aria-label="Event Reminders"
               selectionMode="multiple"
               value={reminders}
-              onChange={keys => setReminders(keys as string[])}>
+              onChange={(keys) => setReminders(keys as string[])}
+            >
               <InlineSelect.Trigger>
                 <InlineSelect.Value />
                 <InlineSelect.Indicator />
@@ -104,7 +106,8 @@ export function NotificationPreferences() {
               aria-label="Event Blasts"
               selectionMode="multiple"
               value={blasts}
-              onChange={keys => setBlasts(keys as string[])}>
+              onChange={(keys) => setBlasts(keys as string[])}
+            >
               <InlineSelect.Trigger>
                 <InlineSelect.Value />
                 <InlineSelect.Indicator />
@@ -126,5 +129,5 @@ export function NotificationPreferences() {
         </ItemCard>
       </ItemCardGroup>
     </div>
-  )
+  );
 }

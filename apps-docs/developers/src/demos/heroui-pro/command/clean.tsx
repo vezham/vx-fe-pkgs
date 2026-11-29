@@ -1,44 +1,38 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import {
-  Comment,
-  Envelope,
-  FileText,
-  Persons,
-  Plus,
-  Rectangles4
-} from '@gravity-ui/icons'
-import { useState } from 'react'
+import {Comment, Envelope, FileText, Persons, Plus, Rectangles4} from "@gravity-ui/icons";
+import {Button, Kbd} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { Command } from '@vezham/react-pro-v3'
-import { Button, Kbd } from '@vezham/react-v3'
+import {Command} from "@vezham/react-pro-v3";
 
-function ShortcutKbd({ keys }: { keys: string[] }) {
+function ShortcutKbd({keys}: {keys: string[]}) {
   return (
     <div className="ml-auto flex gap-1">
-      {keys.map(k => (
+      {keys.map((k) => (
         <kbd
           key={k}
-          className="bg-default flex size-5 items-center justify-center rounded text-[11px] text-zinc-500 uppercase dark:text-zinc-400">
+          className="bg-default flex size-5 items-center justify-center rounded text-[11px] text-zinc-500 uppercase dark:text-zinc-400"
+        >
           {k}
         </kbd>
       ))}
     </div>
-  )
+  );
 }
 
 export function Clean() {
-  const [isOpen, setOpen] = useState(false)
-  const [inputValue, setInputValue] = useState('')
-  const [pages, setPages] = useState<string[]>(['home'])
-  const activePage = pages[pages.length - 1]
-  const isHome = activePage === 'home'
+  const [isOpen, setOpen] = useState(false);
+  const [inputValue, setInputValue] = useState("");
+  const [pages, setPages] = useState<string[]>(["home"]);
+  const activePage = pages[pages.length - 1];
+  const isHome = activePage === "home";
 
   return (
     <>
       <Button variant="outline" onPress={() => setOpen(true)}>
-        Clean{' '}
+        Clean{" "}
         <Kbd>
           <Kbd.Abbr keyValue="command" />
           <Kbd.Content>K</Kbd.Content>
@@ -47,22 +41,22 @@ export function Clean() {
       <Command>
         <Command.Backdrop
           isOpen={isOpen}
-          onOpenChange={open => {
-            setOpen(open)
+          onOpenChange={(open) => {
+            setOpen(open);
             if (!open) {
-              setPages(['home'])
-              setInputValue('')
+              setPages(["home"]);
+              setInputValue("");
             }
-          }}>
+          }}
+        >
           <Command.Container size="lg">
-            <Command.Dialog
-              inputValue={inputValue}
-              onInputChange={setInputValue}>
+            <Command.Dialog inputValue={inputValue} onInputChange={setInputValue}>
               <Command.Header className="flex flex-wrap gap-1 px-3 pt-2 pb-0">
-                {pages.map(p => (
+                {pages.map((p) => (
                   <span
                     key={p}
-                    className="bg-default inline-flex h-5 items-center rounded px-2 text-xs font-medium text-zinc-500 capitalize dark:text-zinc-400">
+                    className="bg-default inline-flex h-5 items-center rounded px-2 text-xs font-medium text-zinc-500 capitalize dark:text-zinc-400"
+                  >
                     {p}
                   </span>
                 ))}
@@ -70,10 +64,10 @@ export function Clean() {
               <Command.InputGroup>
                 <Command.InputGroup.Input
                   placeholder="What do you need?"
-                  onKeyDown={e => {
-                    if (e.key === 'Backspace' && !isHome && !inputValue) {
-                      e.preventDefault()
-                      setPages(prev => prev.slice(0, -1))
+                  onKeyDown={(e) => {
+                    if (e.key === "Backspace" && !isHome && !inputValue) {
+                      e.preventDefault();
+                      setPages((prev) => prev.slice(0, -1));
                     }
                   }}
                 />
@@ -85,21 +79,20 @@ export function Clean() {
                     No results found.
                   </div>
                 )}
-                onAction={key => {
-                  if (key === 'search-projects') {
-                    setPages(prev => [...prev, 'projects'])
-                    setInputValue('')
+                onAction={(key) => {
+                  if (key === "search-projects") {
+                    setPages((prev) => [...prev, "projects"]);
+                    setInputValue("");
                   }
-                }}>
-                {activePage === 'home' && (
+                }}
+              >
+                {activePage === "home" && (
                   <>
                     <Command.Group heading="Projects">
-                      <Command.Item
-                        id="search-projects"
-                        textValue="Search Projects">
+                      <Command.Item id="search-projects" textValue="Search Projects">
                         <Rectangles4 />
                         <span>Search Projects...</span>
-                        <ShortcutKbd keys={['S', 'P']} />
+                        <ShortcutKbd keys={["S", "P"]} />
                       </Command.Item>
                       <Command.Item textValue="Create New Project">
                         <Plus />
@@ -110,7 +103,7 @@ export function Clean() {
                       <Command.Item textValue="Search Teams">
                         <Persons />
                         <span>Search Teams...</span>
-                        <ShortcutKbd keys={['⇧', 'P']} />
+                        <ShortcutKbd keys={["⇧", "P"]} />
                       </Command.Item>
                       <Command.Item textValue="Create New Team">
                         <Plus />
@@ -121,7 +114,7 @@ export function Clean() {
                       <Command.Item textValue="Search Docs">
                         <FileText />
                         <span>Search Docs...</span>
-                        <ShortcutKbd keys={['⇧', 'D']} />
+                        <ShortcutKbd keys={["⇧", "D"]} />
                       </Command.Item>
                       <Command.Item textValue="Send Feedback">
                         <Comment />
@@ -134,12 +127,10 @@ export function Clean() {
                     </Command.Group>
                   </>
                 )}
-                {activePage === 'projects' && (
+                {activePage === "projects" && (
                   <>
-                    {Array.from({ length: 6 }, (_, i) => (
-                      <Command.Item
-                        key={`project-${i}`}
-                        textValue={`Project ${i + 1}`}>
+                    {Array.from({length: 6}, (_, i) => (
+                      <Command.Item key={`project-${i}`} textValue={`Project ${i + 1}`}>
                         <span>Project {i + 1}</span>
                       </Command.Item>
                     ))}
@@ -151,5 +142,5 @@ export function Clean() {
         </Command.Backdrop>
       </Command>
     </>
-  )
+  );
 }

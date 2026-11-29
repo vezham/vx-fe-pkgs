@@ -1,40 +1,27 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { CheckboxButtonGroup, NumberValue } from '@vezham/react-pro-v3'
-import { Description, Label } from '@vezham/react-v3'
+import {Description, Label} from "@vezham/react-v3";
+
+import {CheckboxButtonGroup, NumberValue} from "@vezham/react-pro-v3";
 
 const addons = [
-  {
-    description: 'Automated daily backups',
-    price: 5,
-    title: 'Backups',
-    value: 'backups'
-  },
-  {
-    description: '24/7 monitoring and alerts',
-    price: 12,
-    title: 'Monitoring',
-    value: 'monitoring'
-  },
-  {
-    description: 'Priority email and chat support',
-    price: 8,
-    title: 'Support',
-    value: 'support'
-  }
-]
+  {description: "Automated daily backups", price: 5, title: "Backups", value: "backups"},
+  {description: "24/7 monitoring and alerts", price: 12, title: "Monitoring", value: "monitoring"},
+  {description: "Priority email and chat support", price: 8, title: "Support", value: "support"},
+];
 
 export function GridLayout() {
   return (
     <CheckboxButtonGroup
       className="w-full max-w-2xl grid-cols-3"
-      defaultValue={['backups', 'monitoring']}
+      defaultValue={["backups", "monitoring"]}
       layout="grid"
       name="addons"
-      variant="secondary">
+      variant="secondary"
+    >
       <Label className="col-span-full">Add-ons</Label>
-      {addons.map(addon => (
+      {addons.map((addon) => (
         <CheckboxButtonGroup.Item key={addon.value} value={addon.value}>
           <CheckboxButtonGroup.Indicator />
           <CheckboxButtonGroup.ItemContent>
@@ -46,7 +33,8 @@ export function GridLayout() {
               className="mt-2 text-sm font-semibold"
               currency="USD"
               style="currency"
-              value={addon.price}>
+              value={addon.price}
+            >
               <NumberValue.Suffix>
                 <span className="text-muted text-xs font-normal">/mo</span>
               </NumberValue.Suffix>
@@ -55,5 +43,5 @@ export function GridLayout() {
         </CheckboxButtonGroup.Item>
       ))}
     </CheckboxButtonGroup>
-  )
+  );
 }

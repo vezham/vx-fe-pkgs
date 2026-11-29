@@ -1,29 +1,18 @@
 ---
-title: 'TrendChip'
-description: 'A React Native trend chip for mobile metrics with direction, percentage, icon, and contextual suffix.'
+title: "TrendChip"
+description: "A React Native trend chip for mobile metrics with direction, percentage, icon, and contextual suffix."
 sourceUrl: https://heroui.pro/docs/native/components/trend-chip
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/trend-chip-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/trend-chip-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/trend-chip"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="TrendChip preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/trend-chip-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/trend-chip-docs-dark.mp4" href="https://heroui.pro/docs/native/components/trend-chip" linkLabel="Preview on HeroUI Pro" aria-label="TrendChip preview" />
 
 ## Import
 
 ```tsx
-import { TrendChip } from 'heroui-native-pro'
+import { TrendChip } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -35,13 +24,14 @@ import { TrendChip } from 'heroui-native-pro'
   <TrendChip.Value>...</TrendChip.Value>
   <TrendChip.Suffix>...</TrendChip.Suffix>
 </TrendChip>
+
 ```
 
-- **TrendChip**: Root container built on top of `heroui-native`'s `Chip`. Derives the chip color from the `trend` prop (`up` -> success, `neutral` -> warning, `down` -> danger).
-- **TrendChip.Indicator**: Renders the default trend arrow. Pass a custom SVG child to replace it; the child inherits size and color from the chip context.
-- **TrendChip.Value**: Numeric content rendered as a `Chip.Label` with tabular figures so digits align vertically across chips.
-- **TrendChip.Prefix**: Optional inline label rendered before the value (e.g. `$`, `+`).
-- **TrendChip.Suffix**: Optional inline label rendered after the value, muted by default (e.g. `%`, `vs last month`).
+* **TrendChip**: Root container built on top of `heroui-native`'s `Chip`. Derives the chip color from the `trend` prop (`up` -> success, `neutral` -> warning, `down` -> danger).
+* **TrendChip.Indicator**: Renders the default trend arrow. Pass a custom SVG child to replace it; the child inherits size and color from the chip context.
+* **TrendChip.Value**: Numeric content rendered as a `Chip.Label` with tabular figures so digits align vertically across chips.
+* **TrendChip.Prefix**: Optional inline label rendered before the value (e.g. `$`, `+`).
+* **TrendChip.Suffix**: Optional inline label rendered after the value, muted by default (e.g. `%`, `vs last month`).
 
 ## Usage
 
@@ -51,6 +41,7 @@ Pass a string or number as children and the default indicator + value layout is 
 
 ```tsx
 <TrendChip trend="up">+12.4%</TrendChip>
+
 ```
 
 ### Trend direction
@@ -98,6 +89,7 @@ Pass a custom SVG child to `TrendChip.Indicator` to replace the default arrow. S
   </TrendChip.Indicator>
   <TrendChip.Value>+42.0%</TrendChip.Value>
 </TrendChip>
+
 ```
 
 ### Prefix and suffix
@@ -122,30 +114,32 @@ Compose the chip content with `TrendChip.Prefix`, `TrendChip.Value`, and `TrendC
 ## Example
 
 ```tsx
-import { TrendChip } from 'heroui-native-pro'
-import { Text, View } from 'react-native'
+import { TrendChip } from 'heroui-native-pro';
+import { Text, View } from 'react-native';
 
 const ROWS = [
   { label: 'Revenue', value: '+112.4%', trend: 'up' },
   { label: 'Signups', value: '+8.00%', trend: 'up' },
   { label: 'Churn', value: '-3.20%', trend: 'down' },
-  { label: 'Traffic', value: '+0.10%', trend: 'neutral' }
-] as const
+  { label: 'Traffic', value: '+0.10%', trend: 'neutral' },
+] as const;
 
 export default function TrendChipExample() {
   return (
-    <View className="w-52 gap-2">
-      {ROWS.map(row => (
+    <View className="gap-2 w-52">
+      {ROWS.map((row) => (
         <View
           key={row.label}
-          className="flex-row items-center justify-between gap-4">
-          <Text className="text-muted text-xs">{row.label}</Text>
+          className="flex-row items-center justify-between gap-4"
+        >
+          <Text className="text-xs text-muted">{row.label}</Text>
           <TrendChip trend={row.trend}>{row.value}</TrendChip>
         </View>
       ))}
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -205,9 +199,10 @@ Extends [heroui-native `Chip.Label`](https://heroui.com/docs/native/components/c
 Hook to access the TrendChip context. Must be used within a `TrendChip` component.
 
 ```tsx
-import { useTrendChip } from 'heroui-native-pro'
+import { useTrendChip } from 'heroui-native-pro';
 
-const { size, trend, variant } = useTrendChip()
+const { size, trend, variant } = useTrendChip();
+
 ```
 
 #### Returns

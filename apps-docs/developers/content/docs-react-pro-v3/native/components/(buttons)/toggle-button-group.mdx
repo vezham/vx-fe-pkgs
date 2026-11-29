@@ -1,29 +1,18 @@
 ---
-title: 'ToggleButtonGroup'
-description: 'Groups multiple React Native ToggleButtons into a unified control for single or multiple selection.'
+title: "ToggleButtonGroup"
+description: "Groups multiple React Native ToggleButtons into a unified control for single or multiple selection."
 sourceUrl: https://heroui.pro/docs/native/components/toggle-button-group
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/toggle-button-group-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/toggle-button-group-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/toggle-button-group"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="ToggleButtonGroup preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/toggle-button-group-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/toggle-button-group-docs-dark.mp4" href="https://heroui.pro/docs/native/components/toggle-button-group" linkLabel="Preview on HeroUI Pro" aria-label="ToggleButtonGroup preview" />
 
 ## Import
 
 ```tsx
-import { ToggleButtonGroup } from 'heroui-native-pro'
+import { ToggleButtonGroup } from 'heroui-native-pro';
+
 ```
 
 ## Usage
@@ -38,6 +27,7 @@ Wrap `ToggleButton`s and assign each a unique `id`. The group manages selection,
   <ToggleButton id="italic">...</ToggleButton>
   <ToggleButton id="underline">...</ToggleButton>
 </ToggleButtonGroup>
+
 ```
 
 ### Selection mode
@@ -64,16 +54,18 @@ Use `selectionMode="single"` to pick one option at a time, or `selectionMode="mu
 Use `selectedKeys` and `onSelectionChange` for controlled state. Selection is exposed as a `Set<string>`.
 
 ```tsx
-const [selectedKeys, setSelectedKeys] = useState(new Set(['bold']))
+const [selectedKeys, setSelectedKeys] = useState(new Set(['bold']));
 
 <ToggleButtonGroup
   selectionMode="multiple"
   selectedKeys={selectedKeys}
-  onSelectionChange={setSelectedKeys}>
+  onSelectionChange={setSelectedKeys}
+>
   <ToggleButton id="bold">...</ToggleButton>
   <ToggleButton id="italic">...</ToggleButton>
   <ToggleButton id="underline">...</ToggleButton>
-</ToggleButtonGroup>
+</ToggleButtonGroup>;
+
 ```
 
 ### Sizes
@@ -107,6 +99,7 @@ Set `isDetached` to render each toggle as a separate rounded button with gaps in
   <ToggleButton id="italic">...</ToggleButton>
   <ToggleButton id="underline">...</ToggleButton>
 </ToggleButtonGroup>
+
 ```
 
 ### Full width
@@ -115,6 +108,7 @@ Set `fullWidth` to make the group fill the available width and stretch each togg
 
 ```tsx
 <ToggleButtonGroup fullWidth>...</ToggleButtonGroup>
+
 ```
 
 ### Disallow empty selection
@@ -125,11 +119,13 @@ Set `disallowEmptySelection` to prevent users from clearing the last selected to
 <ToggleButtonGroup
   selectionMode="single"
   defaultSelectedKeys={['center']}
-  disallowEmptySelection>
+  disallowEmptySelection
+>
   <ToggleButton id="left">...</ToggleButton>
   <ToggleButton id="center">...</ToggleButton>
   <ToggleButton id="right">...</ToggleButton>
 </ToggleButtonGroup>
+
 ```
 
 ### Disabled
@@ -138,15 +134,16 @@ Set `isDisabled` on the group to dim and block presses on all child toggles.
 
 ```tsx
 <ToggleButtonGroup isDisabled>...</ToggleButtonGroup>
+
 ```
 
 ## Example
 
 ```tsx
-import { ToggleButton, ToggleButtonGroup } from 'heroui-native-pro'
-import { useState } from 'react'
-import { View } from 'react-native'
-import Svg, { Path } from 'react-native-svg'
+import { ToggleButton, ToggleButtonGroup } from 'heroui-native-pro';
+import { useState } from 'react';
+import { View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
 const BoldIcon = () => (
   <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
@@ -158,7 +155,7 @@ const BoldIcon = () => (
       strokeLinejoin="round"
     />
   </Svg>
-)
+);
 
 const ItalicIcon = () => (
   <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
@@ -170,7 +167,7 @@ const ItalicIcon = () => (
       strokeLinejoin="round"
     />
   </Svg>
-)
+);
 
 const UnderlineIcon = () => (
   <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
@@ -182,17 +179,18 @@ const UnderlineIcon = () => (
       strokeLinejoin="round"
     />
   </Svg>
-)
+);
 
 export default function TextFormattingToolbar() {
-  const [selectedKeys, setSelectedKeys] = useState(new Set(['bold']))
+  const [selectedKeys, setSelectedKeys] = useState(new Set(['bold']));
 
   return (
     <View className="flex-1 items-center justify-center px-5">
       <ToggleButtonGroup
         selectionMode="multiple"
         selectedKeys={selectedKeys}
-        onSelectionChange={setSelectedKeys}>
+        onSelectionChange={setSelectedKeys}
+      >
         <ToggleButton id="bold" accessibilityLabel="Bold">
           <BoldIcon />
         </ToggleButton>
@@ -204,8 +202,9 @@ export default function TextFormattingToolbar() {
         </ToggleButton>
       </ToggleButtonGroup>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -249,7 +248,7 @@ export default function TextFormattingToolbar() {
 Hook to access the ToggleButtonGroup context. Must be used within a `ToggleButtonGroup` component.
 
 ```tsx
-import { useToggleGroup } from 'heroui-native-pro'
+import { useToggleGroup } from 'heroui-native-pro';
 
 const {
   selectedKeys,
@@ -258,8 +257,9 @@ const {
   orientation,
   isDetached,
   fullWidth,
-  isDisabled
-} = useToggleGroup()
+  isDisabled,
+} = useToggleGroup();
+
 ```
 
 #### Returns: ToggleButtonGroupContextValue

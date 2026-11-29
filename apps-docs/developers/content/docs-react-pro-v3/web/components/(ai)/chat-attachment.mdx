@@ -1,56 +1,51 @@
 ---
-title: 'Chat Attachment'
-description: 'Attachment previews and composer file input helpers for AI chat surfaces.'
+title: "Chat Attachment"
+description: "Attachment previews and composer file input helpers for AI chat surfaces."
 sourceUrl: https://heroui.pro/docs/react/components/chat-attachment
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
-Use `ChatAttachment` for compact file previews in messages or prompt composers. Image and video
-attachments render as a square thumbnail (with the file name revealed on hover), while other file
-types render as a horizontal card with a format-specific icon, file name, and size.
+Use `ChatAttachment` for compact file previews in messages or prompt composers.
 
 <ComponentPreview name="pro-chat-attachment-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { ArrowUp, Paperclip } from '@gravity-ui/icons'
-import { useEffect, useRef, useState } from 'react'
+import {ArrowUp, Paperclip} from "@gravity-ui/icons";
+import {useEffect, useRef, useState} from "react";
 
 import {
   ChatAttachment,
   ChatAttachmentGroup,
   ChatAttachmentInput,
   ChatMessage,
-  PromptInput
-} from '@vezham/react-pro-v3'
+  PromptInput,
+} from "@vezham/react-pro-v3";
 
 type PendingAttachment = {
-  id: string
-  name: string
-  size?: number
-  src?: string
-  mimeType?: string
-}
+  id: string;
+  name: string;
+  size?: number;
+  src?: string;
+  mimeType?: string;
+};
 
 function createAttachmentId(file: File): string {
   return `${file.name}-${file.lastModified}-${
     globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)
-  }`
+  }`;
 }
 
 function revokeAttachmentUrl(attachment: PendingAttachment) {
-  if (attachment.src?.startsWith('blob:')) URL.revokeObjectURL(attachment.src)
+  if (attachment.src?.startsWith("blob:")) URL.revokeObjectURL(attachment.src);
 }
 
 function revokeAttachmentUrls(attachments: readonly PendingAttachment[]) {
-  attachments.forEach(revokeAttachmentUrl)
+  attachments.forEach(revokeAttachmentUrl);
 }
 
 export function Default() {
@@ -68,68 +63,63 @@ export function Default() {
         <ChatMessage.Content>What is in this screenshot?</ChatMessage.Content>
       </ChatMessage.Bubble>
     </ChatMessage.User>
-  )
+  );
 }
 
 export function Composer() {
-  const [attachments, setAttachments] = useState<PendingAttachment[]>([])
-  const attachmentsRef = useRef<PendingAttachment[]>([])
+  const [attachments, setAttachments] = useState<PendingAttachment[]>([]);
+  const attachmentsRef = useRef<PendingAttachment[]>([]);
 
   useEffect(() => {
-    attachmentsRef.current = attachments
-  }, [attachments])
+    attachmentsRef.current = attachments;
+  }, [attachments]);
 
   useEffect(() => {
-    return () => revokeAttachmentUrls(attachmentsRef.current)
-  }, [])
+    return () => revokeAttachmentUrls(attachmentsRef.current);
+  }, []);
 
   const handleFilesSelected = (files: File[]) => {
-    setAttachments(current => [
+    setAttachments((current) => [
       ...current,
-      ...files.map(file => ({
+      ...files.map((file) => ({
         id: createAttachmentId(file),
         mimeType: file.type,
         name: file.name,
         size: file.size,
-        src: file.type.startsWith('image/')
-          ? URL.createObjectURL(file)
-          : undefined
-      }))
-    ])
-  }
+        src: file.type.startsWith("image/") ? URL.createObjectURL(file) : undefined,
+      })),
+    ]);
+  };
 
   return (
     <PromptInput className="max-w-xl">
       <ChatAttachmentInput onFilesSelected={handleFilesSelected}>
         <ChatAttachmentInput.Dropzone
-          render={dropzoneProps => (
+          render={(dropzoneProps) => (
             <PromptInput.Shell {...dropzoneProps}>
               <PromptInput.Content>
                 {attachments.length ? (
                   <PromptInput.Attachments>
                     <ChatAttachmentGroup>
-                      {attachments.map(file => (
+                      {attachments.map((file) => (
                         <ChatAttachment
                           key={file.id}
                           mimeType={file.mimeType}
                           name={file.name}
                           size={file.size}
-                          src={file.src}>
+                          src={file.src}
+                        >
                           <ChatAttachment.Preview />
                           <ChatAttachment.Info />
                           <ChatAttachment.Remove
                             aria-label="Remove attachment"
                             onPress={() =>
-                              setAttachments(current => {
-                                const removed = current.find(
-                                  item => item.id === file.id
-                                )
+                              setAttachments((current) => {
+                                const removed = current.find((item) => item.id === file.id);
 
-                                if (removed) revokeAttachmentUrl(removed)
+                                if (removed) revokeAttachmentUrl(removed);
 
-                                return current.filter(
-                                  item => item.id !== file.id
-                                )
+                                return current.filter((item) => item.id !== file.id);
                               })
                             }
                           />
@@ -143,11 +133,12 @@ export function Composer() {
               <PromptInput.Toolbar>
                 <PromptInput.ToolbarStart>
                   <ChatAttachmentInput.Trigger
-                    render={triggerProps => (
+                    render={(triggerProps) => (
                       <PromptInput.Action
                         {...triggerProps}
                         aria-label="Attach file"
-                        tooltip="Attach file">
+                        tooltip="Attach file"
+                      >
                         <Paperclip className="size-4" />
                       </PromptInput.Action>
                     )}
@@ -164,22 +155,14 @@ export function Composer() {
         />
       </ChatAttachmentInput>
     </PromptInput>
-  )
+  );
 }
 
 export function Grouped() {
   return (
     <ChatAttachmentGroup>
-      <ChatAttachment
-        mimeType="application/pdf"
-        name="project-brief.pdf"
-        size={824_120}
-      />
-      <ChatAttachment
-        mimeType="application/zip"
-        name="design-assets.zip"
-        size={15_204_352}
-      />
+      <ChatAttachment mimeType="application/pdf" name="project-brief.pdf" size={824_120} />
+      <ChatAttachment mimeType="application/zip" name="design-assets.zip" size={15_204_352} />
       <ChatAttachment name="quarterly-report.xlsx" size={98_400} />
       <ChatAttachment name="notes.docx" size={42_100} />
       <ChatAttachment name="index.tsx" size={3_820} />
@@ -201,11 +184,37 @@ export function Grouped() {
         src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/images/egg.webp"
       />
     </ChatAttachmentGroup>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
+## Anatomy
+
+```tsx
+import {ChatAttachment, ChatAttachmentGroup, ChatAttachmentInput, PromptInput} from "@vezham/react-pro-v3";
+
+<ChatAttachmentGroup>
+  <ChatAttachment name="brief.pdf" size={824120}>
+    <ChatAttachment.Preview>
+      <ChatAttachment.Icon />
+    </ChatAttachment.Preview>
+    <ChatAttachment.Info>
+      <ChatAttachment.Name />
+      <ChatAttachment.Size />
+    </ChatAttachment.Info>
+    <ChatAttachment.Remove /> {/* Optional */}
+  </ChatAttachment>
+</ChatAttachmentGroup>;
+
+<ChatAttachmentInput onFilesSelected={setFiles}>
+  <ChatAttachmentInput.Trigger /> {/* Optional */}
+  <ChatAttachmentInput.Dropzone
+    render={(props) => <PromptInput.Shell {...props}>{/* ... */}</PromptInput.Shell>}
+  />
+</ChatAttachmentInput>;
+```
 
 ## Composer
 
@@ -213,40 +222,40 @@ Pair `ChatAttachmentInput` with `PromptInput` to support file picker and drag-an
 
 <ComponentPreview name="pro-chat-attachment-composer">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { ArrowUp, Paperclip } from '@gravity-ui/icons'
-import { useEffect, useRef, useState } from 'react'
+import {ArrowUp, Paperclip} from "@gravity-ui/icons";
+import {useEffect, useRef, useState} from "react";
 
 import {
   ChatAttachment,
   ChatAttachmentGroup,
   ChatAttachmentInput,
   ChatMessage,
-  PromptInput
-} from '@vezham/react-pro-v3'
+  PromptInput,
+} from "@vezham/react-pro-v3";
 
 type PendingAttachment = {
-  id: string
-  name: string
-  size?: number
-  src?: string
-  mimeType?: string
-}
+  id: string;
+  name: string;
+  size?: number;
+  src?: string;
+  mimeType?: string;
+};
 
 function createAttachmentId(file: File): string {
   return `${file.name}-${file.lastModified}-${
     globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)
-  }`
+  }`;
 }
 
 function revokeAttachmentUrl(attachment: PendingAttachment) {
-  if (attachment.src?.startsWith('blob:')) URL.revokeObjectURL(attachment.src)
+  if (attachment.src?.startsWith("blob:")) URL.revokeObjectURL(attachment.src);
 }
 
 function revokeAttachmentUrls(attachments: readonly PendingAttachment[]) {
-  attachments.forEach(revokeAttachmentUrl)
+  attachments.forEach(revokeAttachmentUrl);
 }
 
 export function Default() {
@@ -264,68 +273,63 @@ export function Default() {
         <ChatMessage.Content>What is in this screenshot?</ChatMessage.Content>
       </ChatMessage.Bubble>
     </ChatMessage.User>
-  )
+  );
 }
 
 export function Composer() {
-  const [attachments, setAttachments] = useState<PendingAttachment[]>([])
-  const attachmentsRef = useRef<PendingAttachment[]>([])
+  const [attachments, setAttachments] = useState<PendingAttachment[]>([]);
+  const attachmentsRef = useRef<PendingAttachment[]>([]);
 
   useEffect(() => {
-    attachmentsRef.current = attachments
-  }, [attachments])
+    attachmentsRef.current = attachments;
+  }, [attachments]);
 
   useEffect(() => {
-    return () => revokeAttachmentUrls(attachmentsRef.current)
-  }, [])
+    return () => revokeAttachmentUrls(attachmentsRef.current);
+  }, []);
 
   const handleFilesSelected = (files: File[]) => {
-    setAttachments(current => [
+    setAttachments((current) => [
       ...current,
-      ...files.map(file => ({
+      ...files.map((file) => ({
         id: createAttachmentId(file),
         mimeType: file.type,
         name: file.name,
         size: file.size,
-        src: file.type.startsWith('image/')
-          ? URL.createObjectURL(file)
-          : undefined
-      }))
-    ])
-  }
+        src: file.type.startsWith("image/") ? URL.createObjectURL(file) : undefined,
+      })),
+    ]);
+  };
 
   return (
     <PromptInput className="max-w-xl">
       <ChatAttachmentInput onFilesSelected={handleFilesSelected}>
         <ChatAttachmentInput.Dropzone
-          render={dropzoneProps => (
+          render={(dropzoneProps) => (
             <PromptInput.Shell {...dropzoneProps}>
               <PromptInput.Content>
                 {attachments.length ? (
                   <PromptInput.Attachments>
                     <ChatAttachmentGroup>
-                      {attachments.map(file => (
+                      {attachments.map((file) => (
                         <ChatAttachment
                           key={file.id}
                           mimeType={file.mimeType}
                           name={file.name}
                           size={file.size}
-                          src={file.src}>
+                          src={file.src}
+                        >
                           <ChatAttachment.Preview />
                           <ChatAttachment.Info />
                           <ChatAttachment.Remove
                             aria-label="Remove attachment"
                             onPress={() =>
-                              setAttachments(current => {
-                                const removed = current.find(
-                                  item => item.id === file.id
-                                )
+                              setAttachments((current) => {
+                                const removed = current.find((item) => item.id === file.id);
 
-                                if (removed) revokeAttachmentUrl(removed)
+                                if (removed) revokeAttachmentUrl(removed);
 
-                                return current.filter(
-                                  item => item.id !== file.id
-                                )
+                                return current.filter((item) => item.id !== file.id);
                               })
                             }
                           />
@@ -339,11 +343,12 @@ export function Composer() {
               <PromptInput.Toolbar>
                 <PromptInput.ToolbarStart>
                   <ChatAttachmentInput.Trigger
-                    render={triggerProps => (
+                    render={(triggerProps) => (
                       <PromptInput.Action
                         {...triggerProps}
                         aria-label="Attach file"
-                        tooltip="Attach file">
+                        tooltip="Attach file"
+                      >
                         <Paperclip className="size-4" />
                       </PromptInput.Action>
                     )}
@@ -360,22 +365,14 @@ export function Composer() {
         />
       </ChatAttachmentInput>
     </PromptInput>
-  )
+  );
 }
 
 export function Grouped() {
   return (
     <ChatAttachmentGroup>
-      <ChatAttachment
-        mimeType="application/pdf"
-        name="project-brief.pdf"
-        size={824_120}
-      />
-      <ChatAttachment
-        mimeType="application/zip"
-        name="design-assets.zip"
-        size={15_204_352}
-      />
+      <ChatAttachment mimeType="application/pdf" name="project-brief.pdf" size={824_120} />
+      <ChatAttachment mimeType="application/zip" name="design-assets.zip" size={15_204_352} />
       <ChatAttachment name="quarterly-report.xlsx" size={98_400} />
       <ChatAttachment name="notes.docx" size={42_100} />
       <ChatAttachment name="index.tsx" size={3_820} />
@@ -397,9 +394,9 @@ export function Grouped() {
         src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/images/egg.webp"
       />
     </ChatAttachmentGroup>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -412,40 +409,40 @@ Use `ChatAttachmentGroup` to arrange multiple attachments.
 
 <ComponentPreview name="pro-chat-attachment-grouped">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { ArrowUp, Paperclip } from '@gravity-ui/icons'
-import { useEffect, useRef, useState } from 'react'
+import {ArrowUp, Paperclip} from "@gravity-ui/icons";
+import {useEffect, useRef, useState} from "react";
 
 import {
   ChatAttachment,
   ChatAttachmentGroup,
   ChatAttachmentInput,
   ChatMessage,
-  PromptInput
-} from '@vezham/react-pro-v3'
+  PromptInput,
+} from "@vezham/react-pro-v3";
 
 type PendingAttachment = {
-  id: string
-  name: string
-  size?: number
-  src?: string
-  mimeType?: string
-}
+  id: string;
+  name: string;
+  size?: number;
+  src?: string;
+  mimeType?: string;
+};
 
 function createAttachmentId(file: File): string {
   return `${file.name}-${file.lastModified}-${
     globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)
-  }`
+  }`;
 }
 
 function revokeAttachmentUrl(attachment: PendingAttachment) {
-  if (attachment.src?.startsWith('blob:')) URL.revokeObjectURL(attachment.src)
+  if (attachment.src?.startsWith("blob:")) URL.revokeObjectURL(attachment.src);
 }
 
 function revokeAttachmentUrls(attachments: readonly PendingAttachment[]) {
-  attachments.forEach(revokeAttachmentUrl)
+  attachments.forEach(revokeAttachmentUrl);
 }
 
 export function Default() {
@@ -463,68 +460,63 @@ export function Default() {
         <ChatMessage.Content>What is in this screenshot?</ChatMessage.Content>
       </ChatMessage.Bubble>
     </ChatMessage.User>
-  )
+  );
 }
 
 export function Composer() {
-  const [attachments, setAttachments] = useState<PendingAttachment[]>([])
-  const attachmentsRef = useRef<PendingAttachment[]>([])
+  const [attachments, setAttachments] = useState<PendingAttachment[]>([]);
+  const attachmentsRef = useRef<PendingAttachment[]>([]);
 
   useEffect(() => {
-    attachmentsRef.current = attachments
-  }, [attachments])
+    attachmentsRef.current = attachments;
+  }, [attachments]);
 
   useEffect(() => {
-    return () => revokeAttachmentUrls(attachmentsRef.current)
-  }, [])
+    return () => revokeAttachmentUrls(attachmentsRef.current);
+  }, []);
 
   const handleFilesSelected = (files: File[]) => {
-    setAttachments(current => [
+    setAttachments((current) => [
       ...current,
-      ...files.map(file => ({
+      ...files.map((file) => ({
         id: createAttachmentId(file),
         mimeType: file.type,
         name: file.name,
         size: file.size,
-        src: file.type.startsWith('image/')
-          ? URL.createObjectURL(file)
-          : undefined
-      }))
-    ])
-  }
+        src: file.type.startsWith("image/") ? URL.createObjectURL(file) : undefined,
+      })),
+    ]);
+  };
 
   return (
     <PromptInput className="max-w-xl">
       <ChatAttachmentInput onFilesSelected={handleFilesSelected}>
         <ChatAttachmentInput.Dropzone
-          render={dropzoneProps => (
+          render={(dropzoneProps) => (
             <PromptInput.Shell {...dropzoneProps}>
               <PromptInput.Content>
                 {attachments.length ? (
                   <PromptInput.Attachments>
                     <ChatAttachmentGroup>
-                      {attachments.map(file => (
+                      {attachments.map((file) => (
                         <ChatAttachment
                           key={file.id}
                           mimeType={file.mimeType}
                           name={file.name}
                           size={file.size}
-                          src={file.src}>
+                          src={file.src}
+                        >
                           <ChatAttachment.Preview />
                           <ChatAttachment.Info />
                           <ChatAttachment.Remove
                             aria-label="Remove attachment"
                             onPress={() =>
-                              setAttachments(current => {
-                                const removed = current.find(
-                                  item => item.id === file.id
-                                )
+                              setAttachments((current) => {
+                                const removed = current.find((item) => item.id === file.id);
 
-                                if (removed) revokeAttachmentUrl(removed)
+                                if (removed) revokeAttachmentUrl(removed);
 
-                                return current.filter(
-                                  item => item.id !== file.id
-                                )
+                                return current.filter((item) => item.id !== file.id);
                               })
                             }
                           />
@@ -538,11 +530,12 @@ export function Composer() {
               <PromptInput.Toolbar>
                 <PromptInput.ToolbarStart>
                   <ChatAttachmentInput.Trigger
-                    render={triggerProps => (
+                    render={(triggerProps) => (
                       <PromptInput.Action
                         {...triggerProps}
                         aria-label="Attach file"
-                        tooltip="Attach file">
+                        tooltip="Attach file"
+                      >
                         <Paperclip className="size-4" />
                       </PromptInput.Action>
                     )}
@@ -559,22 +552,14 @@ export function Composer() {
         />
       </ChatAttachmentInput>
     </PromptInput>
-  )
+  );
 }
 
 export function Grouped() {
   return (
     <ChatAttachmentGroup>
-      <ChatAttachment
-        mimeType="application/pdf"
-        name="project-brief.pdf"
-        size={824_120}
-      />
-      <ChatAttachment
-        mimeType="application/zip"
-        name="design-assets.zip"
-        size={15_204_352}
-      />
+      <ChatAttachment mimeType="application/pdf" name="project-brief.pdf" size={824_120} />
+      <ChatAttachment mimeType="application/zip" name="design-assets.zip" size={15_204_352} />
       <ChatAttachment name="quarterly-report.xlsx" size={98_400} />
       <ChatAttachment name="notes.docx" size={42_100} />
       <ChatAttachment name="index.tsx" size={3_820} />
@@ -596,48 +581,45 @@ export function Grouped() {
         src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/images/egg.webp"
       />
     </ChatAttachmentGroup>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## Anatomy
+## Styling Reference
 
-```tsx
-import {ChatAttachment, ChatAttachmentGroup, ChatAttachmentInput, PromptInput} from "@vezham/react-pro-v3";
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-<ChatAttachmentGroup>
-  <ChatAttachment mimeType="application/pdf" name="brief.pdf" size={824120} />
-  <ChatAttachment mediaType="image" name="screenshot.png" size={248320} src="/screenshot.png" />
-</ChatAttachmentGroup>
+### CSS Classes
 
-<ChatAttachmentInput onFilesSelected={setFiles}>
-  <ChatAttachmentInput.Dropzone
-    render={(props) => <PromptInput.Shell {...props}>{/* composer content */}</PromptInput.Shell>}
-  />
-</ChatAttachmentInput>
-```
+The Chat Attachment component uses these CSS classes:
 
-## CSS Classes
+#### ChatAttachment Classes
 
-The root exposes a `data-variant` attribute (`"media"` for image/video thumbnails, `"file"` for the
-horizontal file card) that styles the two layouts.
+* `.chat-attachment`: Attachment root (thumbnail tile or file card)
+* `.chat-attachment__preview`: Preview media wrapper (thumbnail or icon tile)
+* `.chat-attachment__preview-image`: Image preview
+* `.chat-attachment__preview-video`: Video preview
+* `.chat-attachment__icon`: Format-specific file-type icon
+* `.chat-attachment__info`: File name and size wrapper (hover overlay for media)
+* `.chat-attachment__name`: File name
+* `.chat-attachment__size`: Formatted file size
+* `.chat-attachment__remove`: Remove button
 
-- `.chat-attachment` - Attachment root (thumbnail tile or file card)
-- `.chat-attachment__preview` - Preview media wrapper (thumbnail or icon tile)
-- `.chat-attachment__preview-image` - Image preview
-- `.chat-attachment__preview-video` - Video preview
-- `.chat-attachment__icon` - Format-specific file-type icon
-- `.chat-attachment__info` - File name and size wrapper (hover overlay for media)
-- `.chat-attachment__name` - File name
-- `.chat-attachment__size` - Formatted file size
-- `.chat-attachment__remove` - Remove button
-- `.chat-attachment-group` - Attachment group wrapper
+#### ChatAttachmentGroup Classes
+
+* `.chat-attachment-group`: Attachment group wrapper
+
+### Data Attributes
+
+* `[data-variant="media|file"]` on `.chat-attachment`: `"media"` for image and video thumbnails, `"file"` for the horizontal file card
 
 ## API Reference
 
 ### ChatAttachment
+
+Image and video attachments render as a square thumbnail, with the file name revealed on hover. Other file types render as a horizontal card with a format-specific icon, file name, and size.
 
 | Prop        | Type                                                       | Default         | Description                                                     |
 | ----------- | ---------------------------------------------------------- | --------------- | --------------------------------------------------------------- |
@@ -672,11 +654,6 @@ Renders the formatted file size from the `size` prop (bytes). Renders nothing wh
 
 Extends HeroUI `CloseButton` props. Use it to remove an attachment from composer state.
 
-### Helpers
-
-- `inferChatAttachmentFileKind(mimeType?, name?)` - Resolves the file kind used to pick the icon.
-- `formatChatAttachmentSize(bytes?)` - Formats a byte count as `B`/`KB`/`MB`/`GB`.
-
 ### ChatAttachmentInput
 
 Provides file-picker and drag-and-drop behavior.
@@ -695,3 +672,8 @@ Opens the hidden file input. Use `render` to wire it to another button.
 ### ChatAttachmentInput.Dropzone
 
 Adds drag-and-drop file handling. Use `render` to attach drop behavior to `PromptInput.Shell`.
+
+### Helpers
+
+* `inferChatAttachmentFileKind(mimeType?, name?)`: Resolves the file kind used to pick the icon.
+* `formatChatAttachmentSize(bytes?)`: Formats a byte count as `B`/`KB`/`MB`/`GB`.

@@ -1,9 +1,9 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { SquareChartBar, SquareDashedCircle } from '@gravity-ui/icons'
+import {SquareChartBar, SquareDashedCircle} from "@gravity-ui/icons";
 
-import { KPI } from '@vezham/react-pro-v3/kpi'
+import {KPI} from "@vezham/react-pro-v3/kpi";
 
 export function WithProgress() {
   return (
@@ -47,5 +47,5 @@ export function WithProgress() {
         </KPI.Content>
       </KPI>
     </div>
-  )
+  );
 }

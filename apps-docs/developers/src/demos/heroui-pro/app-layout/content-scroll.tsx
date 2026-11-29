@@ -1,33 +1,33 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Bell, ChartColumn, House, Magnifier, Person } from '@gravity-ui/icons'
+import {Bell, ChartColumn, House, Magnifier, Person} from "@gravity-ui/icons";
+import {Avatar, Button} from "@vezham/react-v3";
 
-import { AppLayout, Navbar, Sidebar } from '@vezham/react-pro-v3'
-import { Avatar, Button } from '@vezham/react-v3'
+import {AppLayout, Navbar, Sidebar} from "@vezham/react-pro-v3";
 
 const sections = [
-  { id: 'overview', title: 'Overview' },
-  { id: 'activity', title: 'Activity' },
-  { id: 'timeline', title: 'Timeline' },
-  { id: 'metrics', title: 'Metrics' },
-  { id: 'notes', title: 'Notes' }
-]
+  {id: "overview", title: "Overview"},
+  {id: "activity", title: "Activity"},
+  {id: "timeline", title: "Timeline"},
+  {id: "metrics", title: "Metrics"},
+  {id: "notes", title: "Notes"},
+];
 
 const navItems = [
-  { icon: House, label: 'Home' },
-  { icon: ChartColumn, label: 'Analytics' },
-  { icon: Bell, label: 'Alerts' }
-]
+  {icon: House, label: "Home"},
+  {icon: ChartColumn, label: "Analytics"},
+  {icon: Bell, label: "Alerts"},
+];
 
 export function ContentScroll() {
   const jumpToSection = (sectionId: string) => {
-    const target = document.getElementById(sectionId)
+    const target = document.getElementById(sectionId);
 
-    if (!target) return
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    window.history.replaceState(null, '', `#${sectionId}`)
-  }
+    if (!target) return;
+    target.scrollIntoView({behavior: "smooth", block: "start"});
+    window.history.replaceState(null, "", `#${sectionId}`);
+  };
 
   return (
     <AppLayout
@@ -37,45 +37,42 @@ export function ContentScroll() {
       footer={
         <div className="border-border bg-background flex items-center justify-between border-t px-4 py-2">
           <span className="text-muted text-xs">Content scroll footer</span>
-          <span className="text-muted text-xs tabular-nums">
-            v3.0.0-alpha.33
-          </span>
+          <span className="text-muted text-xs tabular-nums">v3.0.0-alpha.33</span>
         </div>
-      }>
+      }
+    >
       <div className="mx-auto flex w-full max-w-4xl flex-col gap-8 p-6">
         <div className="border-border bg-surface sticky top-0 z-10 rounded-xl border p-3">
-          <p className="text-muted mb-2 text-xs font-medium tracking-wide uppercase">
-            Jump to
-          </p>
+          <p className="text-muted mb-2 text-xs font-medium tracking-wide uppercase">Jump to</p>
           <div className="flex flex-wrap gap-2">
-            {sections.map(section => (
+            {sections.map((section) => (
               <Button
                 key={section.id}
                 size="sm"
                 variant="tertiary"
-                onPress={() => jumpToSection(section.id)}>
+                onPress={() => jumpToSection(section.id)}
+              >
                 {section.title}
               </Button>
             ))}
           </div>
         </div>
 
-        {sections.map(section => (
+        {sections.map((section) => (
           <section key={section.id} className="scroll-mt-24" id={section.id}>
-            <h2 className="text-foreground text-xl font-semibold">
-              {section.title}
-            </h2>
+            <h2 className="text-foreground text-xl font-semibold">{section.title}</h2>
             <div className="mt-3 grid gap-3">
-              {Array.from({ length: 8 }).map((_, index) => (
+              {Array.from({length: 8}).map((_, index) => (
                 <article
                   key={`${section.id}-${index}`}
-                  className="border-border rounded-xl border p-4">
+                  className="border-border rounded-xl border p-4"
+                >
                   <p className="text-foreground text-sm font-medium">
                     {section.title} item {index + 1}
                   </p>
                   <p className="text-muted mt-1 text-sm">
-                    In <code>scrollMode=&quot;content&quot;</code>, the main
-                    column scrolls while the sidebar and navbar remain fixed.
+                    In <code>scrollMode=&quot;content&quot;</code>, the main column scrolls while
+                    the sidebar and navbar remain fixed.
                   </p>
                 </article>
               ))}
@@ -84,7 +81,7 @@ export function ContentScroll() {
         ))}
       </div>
     </AppLayout>
-  )
+  );
 }
 
 function DemoSidebar() {
@@ -96,9 +93,7 @@ function DemoSidebar() {
             <div className="bg-accent flex size-6 shrink-0 items-center justify-center rounded-md">
               <span className="text-sm font-bold text-white">H</span>
             </div>
-            <span
-              className="text-foreground text-sm font-semibold"
-              data-sidebar="label">
+            <span className="text-foreground text-sm font-semibold" data-sidebar="label">
               HeroUI
             </span>
           </div>
@@ -106,12 +101,8 @@ function DemoSidebar() {
         <Sidebar.Content>
           <Sidebar.Group>
             <Sidebar.Menu aria-label="Navigation">
-              {navItems.map(item => (
-                <Sidebar.MenuItem
-                  key={item.label}
-                  href="#"
-                  id={item.label}
-                  textValue={item.label}>
+              {navItems.map((item) => (
+                <Sidebar.MenuItem key={item.label} href="#" id={item.label} textValue={item.label}>
                   <Sidebar.MenuIcon>
                     <item.icon className="size-4" />
                   </Sidebar.MenuIcon>
@@ -128,20 +119,19 @@ function DemoSidebar() {
             <div className="bg-accent flex size-6 shrink-0 items-center justify-center rounded-md">
               <span className="text-sm font-bold text-white">H</span>
             </div>
-            <span className="text-foreground text-sm font-semibold">
-              HeroUI
-            </span>
+            <span className="text-foreground text-sm font-semibold">HeroUI</span>
           </div>
         </Sidebar.Header>
         <Sidebar.Content>
           <Sidebar.Group>
             <Sidebar.Menu aria-label="Navigation">
-              {navItems.map(item => (
+              {navItems.map((item) => (
                 <Sidebar.MenuItem
                   key={`mobile-${item.label}`}
                   href="#"
                   id={`mobile-${item.label}`}
-                  textValue={item.label}>
+                  textValue={item.label}
+                >
                   <Sidebar.MenuIcon>
                     <item.icon className="size-4" />
                   </Sidebar.MenuIcon>
@@ -153,7 +143,7 @@ function DemoSidebar() {
         </Sidebar.Content>
       </Sidebar.Mobile>
     </>
-  )
+  );
 }
 
 function DemoNavbar() {
@@ -180,5 +170,5 @@ function DemoNavbar() {
         </Navbar.Content>
       </Navbar.Header>
     </Navbar>
-  )
+  );
 }

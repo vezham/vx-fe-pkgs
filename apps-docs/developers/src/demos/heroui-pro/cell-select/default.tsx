@@ -1,21 +1,19 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Key} from "@vezham/react-v3";
 
-import { CellSelect } from '@vezham/react-pro-v3'
-import type { Key } from '@vezham/react-v3'
-import { ListBox } from '@vezham/react-v3'
+import {ListBox} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {CellSelect} from "@vezham/react-pro-v3";
 
 export function Default() {
-  const [theme, setTheme] = useState<Key | null>('default')
+  const [theme, setTheme] = useState<Key | null>("default");
 
   return (
     <div className="w-[252px]">
-      <CellSelect
-        aria-label="Theme"
-        value={theme}
-        onChange={v => setTheme(v as Key | null)}>
+      <CellSelect aria-label="Theme" value={theme} onChange={(v) => setTheme(v as Key | null)}>
         <CellSelect.Trigger>
           <CellSelect.Label>Theme</CellSelect.Label>
           <CellSelect.Value />
@@ -39,5 +37,5 @@ export function Default() {
         </CellSelect.Popover>
       </CellSelect>
     </div>
-  )
+  );
 }

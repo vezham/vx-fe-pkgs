@@ -12,6 +12,14 @@ const gallery = JSON.parse(
 const paths = JSON.parse(
   await readFile(path.join(snapshot, 'pages.json'), 'utf8')
 )
+// vx-bot/NOTE: Validate the complete snapshot before replacing any documentation.
+await Promise.all(
+  paths.map(async route => {
+    const slug = route.replace('/docs/native/', '')
+    const raw = await readFile(path.join(snapshot, slug + '.mdx'), 'utf8')
+    if (!/^# .+$/m.test(raw)) throw new Error(`Missing title: ${route}`)
+  })
+)
 const prefix = '/docs/ui/react-pro-v3/native'
 const pagePaths = paths.map(route => route.replace('/docs/native/', ''))
 const knownPaths = new Set([...pagePaths, 'components'])
@@ -49,6 +57,7 @@ for (const route of paths) {
       '<NativeImageHeroView target="home" />',
       '<NativeImageHeroView href="https://heroui.pro/docs/native/getting-started" linkLabel="Preview on HeroUI Pro" />'
     )
+    .replace(/[ \t]+$/gm, '')
   const component = gallery.groups
     .flatMap(group => group.components)
     .find(item => slug === `components/${item.slug}`)

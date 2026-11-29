@@ -1,22 +1,19 @@
 ---
-title: 'Number Value'
-description: 'A React number display with locale-aware currency, percentage, and compact formatting.'
+title: "Number Value"
+description: "A React number display with locale-aware currency, percentage, and compact formatting."
 sourceUrl: https://heroui.pro/docs/react/components/number-value
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
 <ComponentPreview name="pro-number-value-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { NumberValue } from '@vezham/react-pro-v3'
+import {NumberValue} from "@vezham/react-pro-v3";
 
 export function Default() {
   return (
@@ -59,69 +56,31 @@ export function Default() {
         />
       </div>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 ## Anatomy
 
-Import the NumberValue component and access all parts using dot notation.
-
 ```tsx
-import { NumberValue } from '@vezham/react-pro-v3'
+import {NumberValue} from "@vezham/react-pro-v3";
 
-<NumberValue>
-  <NumberValue.Prefix />
-  <NumberValue.Suffix />
-</NumberValue>
+<NumberValue value={1234}>
+  <NumberValue.Prefix /> {/* Optional */}
+  <NumberValue.Suffix /> {/* Optional */}
+</NumberValue>;
 ```
-
-## Compact
-
-<ComponentPreview name="pro-number-value-compact">
-
-```tsx
-'use client'
-
-import { NumberValue } from '@vezham/react-pro-v3'
-
-export function Compact() {
-  return (
-    <div className="flex flex-col gap-3 rounded-2xl p-6">
-      {(
-        [
-          { label: '1,234', value: 1234 },
-          { label: '45,678', value: 45678 },
-          { label: '1,234,567', value: 1234567 },
-          { label: '9,876,543,210', value: 9876543210 }
-        ] as const
-      ).map(item => (
-        <div key={item.value} className="flex items-baseline gap-4">
-          <span className="text-muted w-20 text-xs">{item.label}</span>
-          <NumberValue
-            className="text-foreground text-2xl font-semibold"
-            notation="compact"
-            value={item.value}
-          />
-        </div>
-      ))}
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
 
 ## Currency
 
 <ComponentPreview name="pro-number-value-currency">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { NumberValue } from '@vezham/react-pro-v3'
+import {NumberValue} from "@vezham/react-pro-v3";
 
 export function Currency() {
   return (
@@ -164,53 +123,9 @@ export function Currency() {
         />
       </div>
     </div>
-  )
+  );
 }
-```
-
-</ComponentPreview>
-
-## Format Options
-
-<ComponentPreview name="pro-number-value-format-options">
-
-```tsx
-'use client'
-
-import { NumberValue } from '@vezham/react-pro-v3'
-
-export function FormatOptions() {
-  return (
-    <div className="flex flex-col gap-3 rounded-2xl p-6">
-      <div className="flex items-baseline gap-4">
-        <span className="text-muted w-32 text-xs">Compact currency</span>
-        <NumberValue
-          className="text-foreground text-2xl font-semibold"
-          value={1234567}
-          formatOptions={{
-            currency: 'USD',
-            maximumFractionDigits: 1,
-            notation: 'compact',
-            style: 'currency'
-          }}
-        />
-      </div>
-      <div className="flex items-baseline gap-4">
-        <span className="text-muted w-32 text-xs">Accounting</span>
-        <NumberValue
-          className="text-foreground text-2xl font-semibold"
-          value={-1234.56}
-          formatOptions={{
-            currency: 'USD',
-            currencySign: 'accounting',
-            style: 'currency'
-          }}
-        />
-      </div>
-    </div>
-  )
-}
-```
+````
 
 </ComponentPreview>
 
@@ -218,10 +133,10 @@ export function FormatOptions() {
 
 <ComponentPreview name="pro-number-value-percent">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { NumberValue } from '@vezham/react-pro-v3'
+import {NumberValue} from "@vezham/react-pro-v3";
 
 export function Percent() {
   return (
@@ -245,9 +160,45 @@ export function Percent() {
         value={-0.021}
       />
     </div>
-  )
+  );
 }
-```
+````
+
+</ComponentPreview>
+
+## Compact
+
+<ComponentPreview name="pro-number-value-compact">
+
+````tsx
+"use client";
+
+import {NumberValue} from "@vezham/react-pro-v3";
+
+export function Compact() {
+  return (
+    <div className="flex flex-col gap-3 rounded-2xl p-6">
+      {(
+        [
+          {label: "1,234", value: 1234},
+          {label: "45,678", value: 45678},
+          {label: "1,234,567", value: 1234567},
+          {label: "9,876,543,210", value: 9876543210},
+        ] as const
+      ).map((item) => (
+        <div key={item.value} className="flex items-baseline gap-4">
+          <span className="text-muted w-20 text-xs">{item.label}</span>
+          <NumberValue
+            className="text-foreground text-2xl font-semibold"
+            notation="compact"
+            value={item.value}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+````
 
 </ComponentPreview>
 
@@ -255,68 +206,72 @@ export function Percent() {
 
 <ComponentPreview name="pro-number-value-sign-display">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { NumberValue } from '@vezham/react-pro-v3'
+import {NumberValue} from "@vezham/react-pro-v3";
 
 export function SignDisplay() {
   return (
     <div className="flex flex-col gap-3 rounded-2xl p-6">
-      {(['auto', 'always', 'exceptZero', 'never'] as const).map(sign => (
+      {(["auto", "always", "exceptZero", "never"] as const).map((sign) => (
         <div key={sign} className="flex items-baseline gap-4">
           <span className="text-muted w-24 text-xs">{sign}</span>
           <div className="flex gap-4">
-            <NumberValue
-              className="text-foreground font-semibold"
-              signDisplay={sign}
-              value={42}
-            />
-            <NumberValue
-              className="text-foreground font-semibold"
-              signDisplay={sign}
-              value={0}
-            />
-            <NumberValue
-              className="text-foreground font-semibold"
-              signDisplay={sign}
-              value={-42}
-            />
+            <NumberValue className="text-foreground font-semibold" signDisplay={sign} value={42} />
+            <NumberValue className="text-foreground font-semibold" signDisplay={sign} value={0} />
+            <NumberValue className="text-foreground font-semibold" signDisplay={sign} value={-42} />
           </div>
         </div>
       ))}
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## Tabular Nums
+## Format Options
 
-<ComponentPreview name="pro-number-value-tabular-nums">
+<ComponentPreview name="pro-number-value-format-options">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { NumberValue } from '@vezham/react-pro-v3'
+import {NumberValue} from "@vezham/react-pro-v3";
 
-export function TabularNums() {
+export function FormatOptions() {
   return (
-    <div className="flex flex-col items-end gap-1 rounded-2xl p-6">
-      {[228441, 71887, 156540, 1234, 98234].map(v => (
+    <div className="flex flex-col gap-3 rounded-2xl p-6">
+      <div className="flex items-baseline gap-4">
+        <span className="text-muted w-32 text-xs">Compact currency</span>
         <NumberValue
-          key={v}
-          className="text-foreground text-xl font-semibold"
-          currency="USD"
-          style="currency"
-          value={v}
+          className="text-foreground text-2xl font-semibold"
+          value={1234567}
+          formatOptions={{
+            currency: "USD",
+            maximumFractionDigits: 1,
+            notation: "compact",
+            style: "currency",
+          }}
         />
-      ))}
+      </div>
+      <div className="flex items-baseline gap-4">
+        <span className="text-muted w-32 text-xs">Accounting</span>
+        <NumberValue
+          className="text-foreground text-2xl font-semibold"
+          value={-1234.56}
+          formatOptions={{
+            currency: "USD",
+            currencySign: "accounting",
+            style: "currency",
+          }}
+        />
+      </div>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -324,10 +279,10 @@ export function TabularNums() {
 
 <ComponentPreview name="pro-number-value-with-prefix-suffix">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { NumberValue } from '@vezham/react-pro-v3'
+import {NumberValue} from "@vezham/react-pro-v3";
 
 export function WithPrefixSuffix() {
   return (
@@ -335,7 +290,8 @@ export function WithPrefixSuffix() {
       <NumberValue
         className="text-foreground text-2xl font-semibold"
         maximumFractionDigits={0}
-        value={228441}>
+        value={228441}
+      >
         <NumberValue.Suffix>
           <span className="text-muted ml-1 text-sm font-normal">revenue</span>
         </NumberValue.Suffix>
@@ -344,7 +300,8 @@ export function WithPrefixSuffix() {
       <NumberValue
         className="text-foreground text-2xl font-semibold"
         notation="compact"
-        value={1234567}>
+        value={1234567}
+      >
         <NumberValue.Suffix>
           <span className="text-muted ml-1 text-sm font-normal">users</span>
         </NumberValue.Suffix>
@@ -354,29 +311,61 @@ export function WithPrefixSuffix() {
         className="text-foreground text-2xl font-semibold"
         currency="USD"
         style="currency"
-        value={99.99}>
+        value={99.99}
+      >
         <NumberValue.Suffix>
           <span className="text-muted ml-1 text-sm font-normal">/month</span>
         </NumberValue.Suffix>
       </NumberValue>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## CSS Classes
+## Tabular Nums
 
-### Base Classes
+<ComponentPreview name="pro-number-value-tabular-nums">
 
-- `.number-value` - Base inline-flex wrapper
+````tsx
+"use client";
 
-### Element Classes
+import {NumberValue} from "@vezham/react-pro-v3";
 
-- `.number-value__prefix` - Text before the formatted number
-- `.number-value__value` - The formatted number
-- `.number-value__suffix` - Text after the formatted number
+export function TabularNums() {
+  return (
+    <div className="flex flex-col items-end gap-1 rounded-2xl p-6">
+      {[228441, 71887, 156540, 1234, 98234].map((v) => (
+        <NumberValue
+          key={v}
+          className="text-foreground text-xl font-semibold"
+          currency="USD"
+          style="currency"
+          value={v}
+        />
+      ))}
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+The Number Value component uses these CSS classes:
+
+#### Base Classes
+
+* `.number-value`: Base inline-flex wrapper
+* `.number-value__prefix`: Text before the formatted number
+* `.number-value__value`: The formatted number
+* `.number-value__suffix`: Text after the formatted number
 
 ## API Reference
 

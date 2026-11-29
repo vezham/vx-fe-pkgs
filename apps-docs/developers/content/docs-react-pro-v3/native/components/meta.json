@@ -14,11 +14,9 @@
     "---Charts---",
     "(charts)/area-chart",
     "(charts)/bar-chart",
-    "(charts)/chart-crosshair",
-    "(charts)/chart-indicator",
-    "(charts)/chart-tooltip",
     "(charts)/composed-chart",
     "(charts)/line-chart",
+    "(charts)/live-chart",
     "(charts)/pie-chart",
     "(charts)/radar-chart",
     "(charts)/radial-chart",
@@ -28,8 +26,8 @@
     "(data-display)/carousel",
     "(data-display)/empty-state",
     "(data-display)/flip-card",
-    "(data-display)/table",
     "(data-display)/swipeable-row",
+    "(data-display)/table",
     "(data-display)/timeline",
     "(data-display)/widget",
     "---Date and Time---",
@@ -62,8 +60,8 @@
     "---Navigation---",
     "(navigation)/morph-tabs",
     "(navigation)/segment",
-    "(navigation)/split-view",
     "(navigation)/stepper",
+    "(navigation)/split-view",
     "(navigation)/swipeable-tabs"
   ]
 }

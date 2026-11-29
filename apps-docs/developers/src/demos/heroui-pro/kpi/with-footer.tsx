@@ -1,10 +1,10 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { CircleDollar, Persons } from '@gravity-ui/icons'
+import {CircleDollar, Persons} from "@gravity-ui/icons";
+import {Link} from "@vezham/react-v3";
 
-import { KPI } from '@vezham/react-pro-v3/kpi'
-import { Link } from '@vezham/react-v3'
+import {KPI} from "@vezham/react-pro-v3/kpi";
 
 export function WithFooter() {
   return (
@@ -40,12 +40,7 @@ export function WithFooter() {
           </KPI.Trend>
         </KPI.Header>
         <KPI.Content>
-          <KPI.Value
-            currency="USD"
-            maximumFractionDigits={0}
-            style="currency"
-            value={45231}
-          />
+          <KPI.Value currency="USD" maximumFractionDigits={0} style="currency" value={45231} />
         </KPI.Content>
         <KPI.Footer>
           <Link className="text-sm" href="#">
@@ -54,5 +49,5 @@ export function WithFooter() {
         </KPI.Footer>
       </KPI>
     </div>
-  )
+  );
 }

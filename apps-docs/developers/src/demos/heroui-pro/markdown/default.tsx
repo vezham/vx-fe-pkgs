@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Markdown } from '@vezham/react-pro-v3/markdown'
+import {Markdown} from "@vezham/react-pro-v3/markdown";
 
 const SAMPLE = `# HeroUI Pro AI Markdown
 
@@ -25,12 +25,12 @@ This component uses **react-markdown** with block-level memoization for streamin
 \`\`\`
 
 > AI responses can include rich formatting without coupling to any SDK.
-`
+`;
 
 export function Default() {
   return (
     <div className="w-[640px]">
       <Markdown>{SAMPLE}</Markdown>
     </div>
-  )
+  );
 }

@@ -1,11 +1,11 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
-import type {} from '@tiptap/starter-kit'
+"use client";
+import type {} from "@tiptap/starter-kit";
 
-import { RichTextEditor } from '@vezham/react-pro-v3/rich-text-editor'
+import {RichTextEditor} from "@vezham/react-pro-v3/rich-text-editor";
 
-import { DefaultToolbar } from './default-toolbar'
-import { disabledGuide, readOnlyGuide } from './documents'
+import {DefaultToolbar} from "./default-toolbar";
+import {disabledGuide, readOnlyGuide} from "./documents";
 
 export function Disabled() {
   return (
@@ -32,5 +32,5 @@ export function Disabled() {
         </RichTextEditor.Shell>
       </RichTextEditor>
     </div>
-  )
+  );
 }

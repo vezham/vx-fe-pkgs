@@ -1,5 +1,5 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
 import {
   ArrowUpRightFromSquare,
@@ -8,15 +8,11 @@ import {
   Globe,
   LogoGithub,
   LogoGitlab,
-  LogoSlack
-} from '@gravity-ui/icons'
+  LogoSlack,
+} from "@gravity-ui/icons";
+import {Button, Dropdown, Label, Separator} from "@vezham/react-v3";
 
-import {
-  ItemCard,
-  ItemCardGroup,
-  PressableFeedback
-} from '@vezham/react-pro-v3'
-import { Button, Dropdown, Label, Separator } from '@vezham/react-v3'
+import {ItemCard, ItemCardGroup, PressableFeedback} from "@vezham/react-pro-v3";
 
 export function DeveloperSettings() {
   return (
@@ -52,8 +48,7 @@ export function DeveloperSettings() {
             <ItemCard.Content>
               <ItemCard.Title>GitHub</ItemCard.Title>
               <ItemCard.Description className="max-w-xs">
-                Connected as @jrgarciadev to repositories in organizations:
-                heroui-inc
+                Connected as @jrgarciadev to repositories in organizations: heroui-inc
               </ItemCard.Description>
             </ItemCard.Content>
             <ItemCard.Action>
@@ -71,8 +66,7 @@ export function DeveloperSettings() {
             <ItemCard.Content>
               <ItemCard.Title>GitLab</ItemCard.Title>
               <ItemCard.Description className="max-w-xs">
-                Connect GitLab for Cloud Agents, Bugbot and enhanced codebase
-                context
+                Connect GitLab for Cloud Agents, Bugbot and enhanced codebase context
               </ItemCard.Description>
             </ItemCard.Content>
             <ItemCard.Action>
@@ -83,9 +77,10 @@ export function DeveloperSettings() {
             </ItemCard.Action>
           </ItemCard>
           <Separator />
-          <ItemCard<'button'>
+          <ItemCard<"button">
             className="hover:bg-default/20 active:bg-default-hover/50 relative w-full cursor-pointer overflow-hidden transition-colors"
-            render={props => <button type="button" {...props} />}>
+            render={(props) => <button type="button" {...props} />}
+          >
             <PressableFeedback.Ripple />
             <ItemCard.Icon>
               <LogoGithub />
@@ -101,18 +96,17 @@ export function DeveloperSettings() {
             </ItemCard.Action>
           </ItemCard>
           <Separator />
-          <ItemCard<'button'>
+          <ItemCard<"button">
             className="hover:bg-default/20 active:bg-default-hover/50 relative w-full cursor-pointer overflow-hidden transition-colors"
-            render={props => <button type="button" {...props} />}>
+            render={(props) => <button type="button" {...props} />}
+          >
             <PressableFeedback.Ripple />
             <ItemCard.Icon>
               <LogoGitlab />
             </ItemCard.Icon>
             <ItemCard.Content>
               <ItemCard.Title>GitLab Self Hosted</ItemCard.Title>
-              <ItemCard.Description>
-                Register a self-hosted GitLab instance
-              </ItemCard.Description>
+              <ItemCard.Description>Register a self-hosted GitLab instance</ItemCard.Description>
             </ItemCard.Content>
             <ItemCard.Action>
               <ChevronRight className="text-muted size-4 rtl:-scale-x-100" />
@@ -133,9 +127,7 @@ export function DeveloperSettings() {
             </ItemCard.Icon>
             <ItemCard.Content>
               <ItemCard.Title>Slack</ItemCard.Title>
-              <ItemCard.Description>
-                Work with Cloud Agents from Slack
-              </ItemCard.Description>
+              <ItemCard.Description>Work with Cloud Agents from Slack</ItemCard.Description>
             </ItemCard.Content>
             <ItemCard.Action>
               <Button size="sm" variant="outline">
@@ -165,5 +157,5 @@ export function DeveloperSettings() {
         </ItemCardGroup>
       </ItemCardGroup>
     </div>
-  )
+  );
 }

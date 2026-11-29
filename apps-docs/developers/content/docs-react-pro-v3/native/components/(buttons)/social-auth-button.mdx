@@ -1,29 +1,18 @@
 ---
-title: 'SocialAuthButton'
-description: 'A specialised Button that renders a provider-specific icon alongside a label for social login flows.'
+title: "SocialAuthButton"
+description: "A specialised Button that renders a provider-specific icon alongside a label for social login flows."
 sourceUrl: https://heroui.pro/docs/native/components/social-auth-button
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/social-auth-button-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/social-auth-button-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/social-auth-button"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="SocialAuthButton preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/social-auth-button-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/social-auth-button-docs-dark.mp4" href="https://heroui.pro/docs/native/components/social-auth-button" linkLabel="Preview on HeroUI Pro" aria-label="SocialAuthButton preview" />
 
 ## Import
 
 ```tsx
-import { SocialAuthButton } from 'heroui-native-pro'
+import { SocialAuthButton } from 'heroui-native-pro';
+
 ```
 
 ## Usage
@@ -34,6 +23,7 @@ Pass a `provider` to render the corresponding icon and default label.
 
 ```tsx
 <SocialAuthButton provider="google" />
+
 ```
 
 ### Custom label
@@ -57,6 +47,7 @@ Stack multiple SocialAuthButtons for a social login form.
   <SocialAuthButton provider="apple" label="Continue with Apple" />
   <SocialAuthButton provider="google" label="Continue with Google" />
 </View>
+
 ```
 
 ### Side-by-side layout
@@ -68,6 +59,7 @@ Display compact icon-only buttons in a row.
   <SocialAuthButton provider="apple" className="flex-1" />
   <SocialAuthButton provider="google" className="flex-1" />
 </View>
+
 ```
 
 ### Custom icon props
@@ -93,6 +85,7 @@ Replace the default icon and label entirely with custom children.
   <MyCustomGoogleIcon />
   <Button.Label>Google SSO</Button.Label>
 </SocialAuthButton>
+
 ```
 
 ### All providers
@@ -117,18 +110,18 @@ The component supports 11 built-in providers.
 ## Example
 
 ```tsx
-import { Separator } from 'heroui-native'
-import { SocialAuthButton } from 'heroui-native-pro'
-import { Text, View } from 'react-native'
+import { Separator } from 'heroui-native';
+import { SocialAuthButton } from 'heroui-native-pro';
+import { Text, View } from 'react-native';
 
 export default function SocialLoginForm() {
   return (
-    <View className="gap-6 px-5 py-6">
+    <View className="px-5 py-6 gap-6">
       <View className="items-center gap-1">
-        <Text className="text-foreground text-xl font-semibold">
+        <Text className="text-xl font-semibold text-foreground">
           Sign in to Acme Co
         </Text>
-        <Text className="text-muted text-sm">
+        <Text className="text-sm text-muted">
           Welcome back! Please sign in to continue
         </Text>
       </View>
@@ -140,12 +133,13 @@ export default function SocialLoginForm() {
 
       <View className="flex-row items-center gap-3">
         <Separator className="flex-1" />
-        <Text className="text-muted text-sm">or</Text>
+        <Text className="text-sm text-muted">or</Text>
         <Separator className="flex-1" />
       </View>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference

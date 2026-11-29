@@ -1,29 +1,19 @@
 ---
-title: 'NumberField'
-description: 'A numeric input with increment and decrement buttons for precise value entry.'
+title: "NumberField"
+description: "A numeric input with increment and decrement buttons for precise value entry."
 sourceUrl: https://heroui.pro/docs/native/components/number-field
+status: updated
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/number-field-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/number-field-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/number-field"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="NumberField preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/number-field-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/number-field-docs-dark.mp4" href="https://heroui.pro/docs/native/components/number-field" linkLabel="Preview on HeroUI Pro" aria-label="NumberField preview" />
 
 ## Import
 
 ```tsx
-import { NumberField } from 'heroui-native-pro'
+import { NumberField } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -38,13 +28,14 @@ import { NumberField } from 'heroui-native-pro'
   </NumberField.Group>
   <Description>...</Description>
 </NumberField>
+
 ```
 
-- **NumberField**: Root container that manages numeric state, provides form field context (for Label, Description, FieldError), and cascades animation settings to children. Supports controlled and uncontrolled modes with min/max/step constraints and Intl number formatting.
-- **NumberField.Group**: Plain View wrapper that contains the decrement button, input, and increment button. Accepts a render function for accessing group state.
-- **NumberField.Input**: Pass-through to the Input component. Displays the formatted numeric value and automatically adds horizontal padding to avoid overlapping with the buttons. Commits the value on blur.
-- **NumberField.DecrementButton**: Absolutely positioned button anchored to the left side of the input. Decrements the value by one step. Auto-disabled when the value reaches minValue. Supports long-press repeat.
-- **NumberField.IncrementButton**: Absolutely positioned button anchored to the right side of the input. Increments the value by one step. Auto-disabled when the value reaches maxValue. Supports long-press repeat.
+* **NumberField**: Root container that manages numeric state, provides form field context (for Label, Description, FieldError), and cascades animation settings to children. Supports controlled and uncontrolled modes with min/max/step constraints and Intl number formatting.
+* **NumberField.Group**: Plain View wrapper that contains the decrement button, input, and increment button. Accepts a render function for accessing group state.
+* **NumberField.Input**: Pass-through to the Input component. Displays the formatted numeric value and automatically adds horizontal padding to avoid overlapping with the buttons. Commits the value on blur.
+* **NumberField.DecrementButton**: Absolutely positioned button anchored to the left side of the input. Decrements the value by one step. Auto-disabled when the value reaches minValue. Supports long-press repeat.
+* **NumberField.IncrementButton**: Absolutely positioned button anchored to the right side of the input. Increments the value by one step. Auto-disabled when the value reaches maxValue. Supports long-press repeat.
 
 ## Usage
 
@@ -61,6 +52,7 @@ The NumberField component uses compound parts to create a numeric input with num
     <NumberField.IncrementButton />
   </NumberField.Group>
 </NumberField>
+
 ```
 
 ### With Description
@@ -77,6 +69,7 @@ Add context below the input with a Description component.
   </NumberField.Group>
   <Description>Enter the width in pixels</Description>
 </NumberField>
+
 ```
 
 ### Controlled Value
@@ -94,6 +87,7 @@ const [value, setValue] = useState(1024);
     <NumberField.IncrementButton />
   </NumberField.Group>
 </NumberField>
+
 ```
 
 ### Step Values
@@ -109,6 +103,7 @@ Configure the step size for increment and decrement operations.
     <NumberField.IncrementButton />
   </NumberField.Group>
 </NumberField>
+
 ```
 
 ### Format Options
@@ -119,7 +114,8 @@ Use `Intl.NumberFormatOptions` to format the displayed value as currency, percen
 <NumberField
   defaultValue={99.99}
   minValue={0}
-  formatOptions={{ style: 'currency', currency: 'USD' }}>
+  formatOptions={{ style: "currency", currency: "USD" }}
+>
   <Label>Price</Label>
   <NumberField.Group>
     <NumberField.DecrementButton />
@@ -127,6 +123,7 @@ Use `Intl.NumberFormatOptions` to format the displayed value as currency, percen
     <NumberField.IncrementButton />
   </NumberField.Group>
 </NumberField>
+
 ```
 
 ### Percentage Format
@@ -139,7 +136,8 @@ Format the value as a percentage where `0.5` displays as `50%`.
   minValue={0}
   maxValue={1}
   step={0.01}
-  formatOptions={{ style: 'percent' }}>
+  formatOptions={{ style: "percent" }}
+>
   <Label>Percentage</Label>
   <NumberField.Group>
     <NumberField.DecrementButton />
@@ -147,6 +145,7 @@ Format the value as a percentage where `0.5` displays as `50%`.
     <NumberField.IncrementButton />
   </NumberField.Group>
 </NumberField>
+
 ```
 
 ### Disabled State
@@ -162,6 +161,7 @@ Disable the entire number field and its children.
     <NumberField.IncrementButton />
   </NumberField.Group>
 </NumberField>
+
 ```
 
 ### Invalid State with FieldError
@@ -169,12 +169,7 @@ Disable the entire number field and its children.
 Combine `isInvalid` with FieldError to display validation messages.
 
 ```tsx
-<NumberField
-  isRequired
-  isInvalid={value > 100}
-  minValue={0}
-  value={value}
-  onChange={setValue}>
+<NumberField isRequired isInvalid={value > 100} minValue={0} value={value} onChange={setValue}>
   <Label>Quantity</Label>
   <NumberField.Group>
     <NumberField.DecrementButton />
@@ -184,6 +179,7 @@ Combine `isInvalid` with FieldError to display validation messages.
   <Description hideOnInvalid>Enter a value between 0 and 100</Description>
   <FieldError>Quantity must be 100 or less</FieldError>
 </NumberField>
+
 ```
 
 ### Render Function Group
@@ -203,28 +199,23 @@ Use a render function on `NumberField.Group` to access group state.
     )}
   </NumberField.Group>
 </NumberField>
+
 ```
 
 ## Example
 
 ```tsx
-import {
-  Description,
-  FieldError,
-  Label,
-  NumberField,
-  Surface
-} from 'heroui-native-pro'
-import { useState } from 'react'
-import { View } from 'react-native'
+import { Description, FieldError, Label, NumberField, Surface } from 'heroui-native-pro';
+import { useState } from 'react';
+import { View } from 'react-native';
 
 export default function NumberFieldExample() {
-  const [value, setValue] = useState(150)
-  const isInvalid = value > 100
+  const [value, setValue] = useState(150);
+  const isInvalid = value > 100;
 
   return (
     <View className="flex-1 justify-center px-5">
-      <Surface className="gap-6 rounded-3xl p-6">
+      <Surface className="rounded-3xl p-6 gap-6">
         <NumberField defaultValue={1024} minValue={0}>
           <Label>Width</Label>
           <NumberField.Group>
@@ -240,22 +231,22 @@ export default function NumberFieldExample() {
           isInvalid={isInvalid}
           minValue={0}
           value={value}
-          onChange={setValue}>
+          onChange={setValue}
+        >
           <Label>Quantity</Label>
           <NumberField.Group>
             <NumberField.DecrementButton />
             <NumberField.Input />
             <NumberField.IncrementButton />
           </NumberField.Group>
-          <Description hideOnInvalid>
-            Enter a value between 0 and 100
-          </Description>
+          <Description hideOnInvalid>Enter a value between 0 and 100</Description>
           <FieldError>Quantity must be 100 or less</FieldError>
         </NumberField>
       </Surface>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -283,8 +274,8 @@ export default function NumberFieldExample() {
 
 Animation configuration for the NumberField root component. Can be:
 
-- `"disable-all"`: Disable all animations including children (cascades down)
-- `undefined`: Use default animations
+* `"disable-all"`: Disable all animations including children (cascades down)
+* `undefined`: Use default animations
 
 ### NumberField.Group
 
@@ -355,9 +346,9 @@ Animation configuration for the NumberField root component. Can be:
 
 Animation configuration for increment/decrement button press feedback. Can be:
 
-- `false` or `"disabled"`: Disable button press animation
-- `undefined`: Use default animation
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable button press animation
+* `undefined`: Use default animation
+* `object`: Custom animation configuration
 
 | prop                 | type               | default             | description                        |
 | -------------------- | ------------------ | ------------------- | ---------------------------------- |

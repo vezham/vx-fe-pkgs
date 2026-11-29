@@ -1,17 +1,10 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Ellipsis, Pencil, Star, TrashBin } from '@gravity-ui/icons'
+import {Ellipsis, Pencil, Star, TrashBin} from "@gravity-ui/icons";
+import {Button, Chip, Dropdown, Label, Separator, Tooltip} from "@vezham/react-v3";
 
-import { ItemCard } from '@vezham/react-pro-v3'
-import {
-  Button,
-  Chip,
-  Dropdown,
-  Label,
-  Separator,
-  Tooltip
-} from '@vezham/react-v3'
+import {ItemCard} from "@vezham/react-pro-v3";
 
 export function EmailSetting() {
   return (
@@ -32,11 +25,7 @@ export function EmailSetting() {
           <Dropdown>
             <Tooltip delay={0}>
               <Tooltip.Trigger>
-                <Button
-                  isIconOnly
-                  aria-label="Actions"
-                  size="sm"
-                  variant="outline">
+                <Button isIconOnly aria-label="Actions" size="sm" variant="outline">
                   <Ellipsis className="size-4" />
                 </Button>
               </Tooltip.Trigger>
@@ -63,5 +52,5 @@ export function EmailSetting() {
         </ItemCard.Action>
       </ItemCard>
     </div>
-  )
+  );
 }

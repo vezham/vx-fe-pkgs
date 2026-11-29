@@ -1,16 +1,16 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Default } from './default'
+import {Default} from "./default";
 
 export function StickyHeader({
   allowsColumnResize = true,
   stickyHeader = true,
-  variant = 'primary'
+  variant = "primary",
 }: {
-  allowsColumnResize?: boolean
-  stickyHeader?: boolean
-  variant?: 'primary' | 'secondary'
+  allowsColumnResize?: boolean;
+  stickyHeader?: boolean;
+  variant?: "primary" | "secondary";
 }) {
   return (
     <Default
@@ -19,5 +19,5 @@ export function StickyHeader({
       stickyHeader={stickyHeader}
       variant={variant}
     />
-  )
+  );
 }

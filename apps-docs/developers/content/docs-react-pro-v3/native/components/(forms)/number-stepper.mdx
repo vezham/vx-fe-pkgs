@@ -1,29 +1,19 @@
 ---
-title: 'Number Stepper'
-description: 'A React Native numeric input with increment and decrement controls, bounds, step intervals, and formatting.'
+title: "Number Stepper"
+description: "A React Native numeric input with increment and decrement controls, bounds, step intervals, and formatting."
 sourceUrl: https://heroui.pro/docs/native/components/number-stepper
+status: updated
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/number-stepper-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/number-stepper-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/number-stepper"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="Number Stepper preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/number-stepper-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/number-stepper-docs-dark.mp4" href="https://heroui.pro/docs/native/components/number-stepper" linkLabel="Preview on HeroUI Pro" aria-label="Number Stepper preview" />
 
 ## Import
 
 ```tsx
-import { NumberStepper } from 'heroui-native'
+import { NumberStepper } from 'heroui-native';
+
 ```
 
 ## Anatomy
@@ -34,13 +24,14 @@ import { NumberStepper } from 'heroui-native'
   <NumberStepper.Value />
   <NumberStepper.IncrementButton />
 </NumberStepper>
+
 ```
 
-- **NumberStepper**: Root container that manages numeric value state, and provides context to sub-components. Supports both controlled and uncontrolled modes.
-- **NumberStepper.RootBackground**: Optional theme-aware background container rendered behind the root surface. Mounted automatically when the active theme registers default background content (e.g. `glass`). Replace or remove it via the `background` prop.
-- **NumberStepper.DecrementButton**: Pressable button that decreases the value by one step. Auto-disables at the minimum boundary. Renders a minus icon by default.
-- **NumberStepper.Value**: Displays the current numeric value with direction-aware flip animations on change.
-- **NumberStepper.IncrementButton**: Pressable button that increases the value by one step. Auto-disables at the maximum boundary. Renders a plus icon by default.
+* **NumberStepper**: Root container that manages numeric value state, and provides context to sub-components. Supports both controlled and uncontrolled modes.
+* **NumberStepper.RootBackground**: Optional theme-aware background container rendered behind the root surface. Mounted automatically when the active theme registers default background content (e.g. `glass`). Replace or remove it via the `background` prop.
+* **NumberStepper.DecrementButton**: Pressable button that decreases the value by one step. Auto-disables at the minimum boundary. Renders a minus icon by default.
+* **NumberStepper.Value**: Displays the current numeric value with direction-aware flip animations on change.
+* **NumberStepper.IncrementButton**: Pressable button that increases the value by one step. Auto-disables at the maximum boundary. Renders a plus icon by default.
 
 ## Usage
 
@@ -54,6 +45,7 @@ The NumberStepper component uses compound parts to create a numeric stepper cont
   <NumberStepper.Value />
   <NumberStepper.IncrementButton />
 </NumberStepper>
+
 ```
 
 ### Custom Step
@@ -85,6 +77,7 @@ Disable the entire number stepper or let boundaries auto-disable individual butt
   <NumberStepper.Value />
   <NumberStepper.IncrementButton />
 </NumberStepper>
+
 ```
 
 ### Controlled
@@ -94,15 +87,12 @@ Control the value externally with `value` and `onValueChange`.
 ```tsx
 const [value, setValue] = useState(5);
 
-<NumberStepper
-  value={value}
-  onValueChange={setValue}
-  minValue={0}
-  maxValue={20}>
+<NumberStepper value={value} onValueChange={setValue} minValue={0} maxValue={20}>
   <NumberStepper.DecrementButton />
   <NumberStepper.Value />
   <NumberStepper.IncrementButton />
-</NumberStepper>
+</NumberStepper>;
+
 ```
 
 ### Render Function Children
@@ -114,16 +104,18 @@ Use a render function to access number stepper state for conditional rendering.
   value={quantity}
   onValueChange={setQuantity}
   minValue={1}
-  maxValue={99}>
+  maxValue={99}
+>
   {({ isAtMin }) => (
     <>
       <NumberStepper.DecrementButton
         keepActiveAtBoundary
         onPress={() => {
           if (isAtMin) {
-            Alert.alert('Removed', 'Item removed from cart')
+            Alert.alert('Removed', 'Item removed from cart');
           }
-        }}>
+        }}
+      >
         {isAtMin ? <TrashIcon size={16} /> : undefined}
       </NumberStepper.DecrementButton>
       <NumberStepper.Value />
@@ -131,34 +123,37 @@ Use a render function to access number stepper state for conditional rendering.
     </>
   )}
 </NumberStepper>
+
 ```
 
 ## Example
 
 ```tsx
-import { NumberStepper } from 'heroui-native'
-import { useState } from 'react'
-import { Alert, View } from 'react-native'
+import { NumberStepper } from 'heroui-native';
+import { useState } from 'react';
+import { Alert, View } from 'react-native';
 
 export default function NumberStepperExample() {
-  const [quantity, setQuantity] = useState(1)
+  const [quantity, setQuantity] = useState(1);
 
   return (
-    <View className="flex-1 items-center justify-center px-5">
+    <View className="flex-1 px-5 items-center justify-center">
       <NumberStepper
         value={quantity}
         onValueChange={setQuantity}
         minValue={1}
-        maxValue={99}>
+        maxValue={99}
+      >
         {({ isAtMin }) => (
           <>
             <NumberStepper.DecrementButton
               keepActiveAtBoundary
               onPress={() => {
                 if (isAtMin) {
-                  Alert.alert('Removed', 'Item removed from cart')
+                  Alert.alert('Removed', 'Item removed from cart');
                 }
-              }}>
+              }}
+            >
               {isAtMin ? <TrashIcon size={16} /> : undefined}
             </NumberStepper.DecrementButton>
             <NumberStepper.Value />
@@ -167,8 +162,9 @@ export default function NumberStepperExample() {
         )}
       </NumberStepper>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -206,9 +202,9 @@ export default function NumberStepperExample() {
 
 Animation configuration for the number stepper root component. Can be:
 
-- `false` or `"disabled"`: Disable only root animations
-- `"disable-all"`: Disable all animations including children
-- `true` or `undefined`: Use default animations
+* `false` or `"disabled"`: Disable only root animations
+* `"disable-all"`: Disable all animations including children
+* `true` or `undefined`: Use default animations
 
 ### NumberStepper.RootBackground
 
@@ -246,9 +242,9 @@ Absolute-fill container rendered behind the root surface. With no children, the 
 
 Animation configuration for the value component. Can be:
 
-- `false` or `"disabled"`: Disable all animations
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable all animations
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop                 | type                                | default                                       | description                                                                                  |
 | -------------------- | ----------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------- |
@@ -291,9 +287,9 @@ A single animation or a per-direction pair. Pass a plain value to use the same a
 
 Animation configuration for button press scale effect. Can be:
 
-- `false` or `"disabled"`: Disable all animations
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable all animations
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop           | type                    | default             | description                                     |
 | -------------- | ----------------------- | ------------------- | ----------------------------------------------- |
@@ -308,7 +304,7 @@ Animation configuration for button press scale effect. Can be:
 Hook to access the number stepper root context. Must be used within a `NumberStepper` component.
 
 ```tsx
-import { useNumberStepper } from 'heroui-native'
+import { useNumberStepper } from 'heroui-native';
 
 const {
   value,
@@ -320,8 +316,9 @@ const {
   maxValue,
   direction,
   decrement,
-  increment
-} = useNumberStepper()
+  increment,
+} = useNumberStepper();
+
 ```
 
 #### Returns

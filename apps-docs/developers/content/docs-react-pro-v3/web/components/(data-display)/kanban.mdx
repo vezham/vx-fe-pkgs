@@ -1,51 +1,42 @@
 ---
-title: 'Kanban'
-description: 'A drag-and-drop kanban board with columns, cards, and keyboard navigation for organizing tasks and workflows.'
+title: "Kanban"
+description: "A drag-and-drop kanban board with columns, cards, and keyboard navigation for organizing tasks and workflows."
 sourceUrl: https://heroui.pro/docs/react/components/kanban
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
 <ComponentPreview name="pro-kanban-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { CircleCheck, CircleDashed, CirclePlay } from '@gravity-ui/icons'
+import type {Ticket} from "./_shared";
 
-import { Kanban } from '@vezham/react-pro-v3/kanban'
-import { useKanban } from '@vezham/react-pro-v3/kanban'
+import {CircleCheck, CircleDashed, CirclePlay} from "@gravity-ui/icons";
 
-import type { Ticket } from './_shared'
-import {
-  AddTaskModalProvider,
-  TicketColumn,
-  ticketColumns,
-  tickets
-} from './_shared'
+import {Kanban, useKanban} from "@vezham/react-pro-v3";
+
+import {AddTaskModalProvider, TicketColumn, ticketColumns, tickets} from "./_shared";
 
 export function Default() {
   const kanban = useKanban<Ticket>({
-    getColumn: item => item.status,
+    getColumn: (item) => item.status,
     initialItems: tickets,
-    setColumn: (item, column) => ({ ...item, status: column })
-  })
+    setColumn: (item, column) => ({...item, status: column}),
+  });
 
-  const columnIcons: Record<string, { color: string; icon: React.ReactNode }> =
-    {
-      Closed: { color: 'text-danger', icon: <CircleCheck /> },
-      'In Progress': { color: 'text-warning', icon: <CirclePlay /> },
-      Open: { color: 'text-success', icon: <CircleDashed /> }
-    }
+  const columnIcons: Record<string, {color: string; icon: React.ReactNode}> = {
+    Closed: {color: "text-danger", icon: <CircleCheck />},
+    "In Progress": {color: "text-warning", icon: <CirclePlay />},
+    Open: {color: "text-success", icon: <CircleDashed />},
+  };
 
   return (
     <Kanban>
-      {ticketColumns.map(col => (
+      {ticketColumns.map((col) => (
         <AddTaskModalProvider key={col} column={col} kanban={kanban}>
           <TicketColumn
             color={columnIcons[col]?.color}
@@ -56,368 +47,806 @@ export function Default() {
         </AddTaskModalProvider>
       ))}
     </Kanban>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## Anatomy
-
-Import the Kanban component and access all parts using dot notation.
+packages/react/src/components/kanban/demos/\_shared.tsx
 
 ```tsx
-import { Kanban } from '@vezham/react-pro-v3'
+"use client";
+
+import type {UseKanbanReturn} from "@vezham/react-pro-v3";
+import type {FormEvent} from "react";
+
+import {ArrowRight, Comment, Ellipsis, Paperclip, Plus, TrashBin} from "@gravity-ui/icons";
+import {
+  Avatar,
+  Button,
+  Chip,
+  Dropdown,
+  Header,
+  Input,
+  Label,
+  Modal,
+  ProgressBar,
+  Separator,
+  TextArea,
+  TextField,
+} from "@vezham/react-v3";
+import {createContext, useContext, useRef, useState} from "react";
+import {Text} from "react-aria-components/Text";
+
+import {Kanban, useKanbanCardPlaceholder, useKanbanColumn} from "@vezham/react-pro-v3";
+
+export interface Ticket {
+  id: string;
+  title: string;
+  description: string;
+  status: string;
+  image?: string;
+  tags?: Array<{label: string; color: "accent" | "danger" | "default" | "success" | "warning"}>;
+  progress?: number;
+  assignees?: Array<{name: string; avatar: string}>;
+  comments?: number;
+  attachments?: number;
+}
+
+const defaultAvatars = {
+  anna: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg",
+  dave: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg",
+  lena: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg",
+  mike: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/white.jpg",
+  nina: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/black.jpg",
+  omar: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg",
+};
+
+export const tickets: Ticket[] = [
+  {
+    assignees: [
+      {avatar: defaultAvatars.anna, name: "Anna"},
+      {avatar: defaultAvatars.mike, name: "Mike"},
+    ],
+    attachments: 3,
+    comments: 8,
+    description: "Integrate Third-Party API Services",
+    id: "1",
+    image: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/cherries.jpeg",
+    progress: 0,
+    status: "Open",
+    tags: [
+      {color: "success", label: "Low Priority"},
+      {color: "warning", label: "In Progress"},
+    ],
+    title: "Develop API for User Profiles",
+  },
+  {
+    assignees: [{avatar: defaultAvatars.lena, name: "Lena"}],
+    comments: 3,
+    description: "Redesign the login flow for better conversion",
+    id: "2",
+    status: "Open",
+    tags: [{color: "danger", label: "High Priority"}],
+    title: "Login Page Redesign",
+  },
+  {
+    assignees: [
+      {avatar: defaultAvatars.dave, name: "Dave"},
+      {avatar: defaultAvatars.nina, name: "Nina"},
+    ],
+    attachments: 2,
+    comments: 12,
+    description: "Create reusable component library for the design system",
+    id: "3",
+    image: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/oranges.jpeg",
+    progress: 45,
+    status: "In Progress",
+    tags: [
+      {color: "accent", label: "Design"},
+      {color: "warning", label: "In Progress"},
+    ],
+    title: "Component Library Setup",
+  },
+  {
+    assignees: [{avatar: defaultAvatars.omar, name: "Omar"}],
+    comments: 5,
+    description: "Implement dark mode with system preference detection",
+    id: "4",
+    progress: 20,
+    status: "Open",
+    tags: [{color: "accent", label: "Feature"}],
+    title: "Feature: Dark Mode",
+  },
+  {
+    assignees: [
+      {avatar: defaultAvatars.mike, name: "Mike"},
+      {avatar: defaultAvatars.anna, name: "Anna"},
+      {avatar: defaultAvatars.lena, name: "Lena"},
+    ],
+    attachments: 4,
+    comments: 15,
+    description: "Fix intermittent connection errors on the staging database",
+    id: "5",
+    progress: 70,
+    status: "In Progress",
+    tags: [
+      {color: "danger", label: "Bug"},
+      {color: "danger", label: "High Priority"},
+    ],
+    title: "Database Connection Error",
+  },
+  {
+    assignees: [{avatar: defaultAvatars.nina, name: "Nina"}],
+    comments: 2,
+    description: "Optimize lazy loading and reduce initial bundle size",
+    id: "6",
+    image: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/robot1.jpeg",
+    progress: 100,
+    status: "Closed",
+    tags: [{color: "success", label: "Done"}],
+    title: "Performance Optimization",
+  },
+  {
+    assignees: [{avatar: defaultAvatars.dave, name: "Dave"}],
+    description: "Broken homepage link returns 404 for new visitors",
+    id: "7",
+    status: "Open",
+    tags: [{color: "danger", label: "Bug"}],
+    title: "Broken Link on Homepage",
+  },
+  {
+    assignees: [
+      {avatar: defaultAvatars.omar, name: "Omar"},
+      {avatar: defaultAvatars.anna, name: "Anna"},
+    ],
+    attachments: 1,
+    comments: 7,
+    description: "Allow users to export reports and data as PDF files",
+    id: "8",
+    progress: 100,
+    status: "Closed",
+    tags: [
+      {color: "accent", label: "Feature"},
+      {color: "success", label: "Done"},
+    ],
+    title: "Feature: Export to PDF",
+  },
+];
+
+let nextTicketId = 100;
+
+export const AddTaskModalContext = createContext<{open: () => void}>({open: () => {}});
+
+export function AddTaskModalProvider({
+  children,
+  column,
+  kanban,
+}: {
+  children: React.ReactNode;
+  column: string;
+  kanban: UseKanbanReturn<Ticket>;
+}) {
+  const [isOpen, setOpen] = useState(false);
+  const titleRef = useRef<HTMLInputElement>(null);
+  const descRef = useRef<HTMLTextAreaElement>(null);
+
+  const handleAdd = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const title = titleRef.current?.value?.trim();
+    const desc = descRef.current?.value?.trim();
+
+    if (!title) return;
+
+    kanban.addItem({
+      description: desc || "",
+      id: String(++nextTicketId),
+      status: column,
+      title,
+    });
+    setOpen(false);
+  };
+
+  return (
+    <AddTaskModalContext value={{open: () => setOpen(true)}}>
+      {children}
+      <Modal>
+        <Modal.Backdrop isOpen={isOpen} onOpenChange={setOpen}>
+          <Modal.Container>
+            <Modal.Dialog className="sm:max-w-[380px]">
+              <Modal.CloseTrigger />
+              <Modal.Header>
+                <Modal.Heading>Add task to {column}</Modal.Heading>
+              </Modal.Header>
+              <Modal.Body className="flex flex-col gap-4 overflow-visible">
+                <form className="flex flex-col gap-4" id="add-task-form" onSubmit={handleAdd}>
+                  <TextField autoFocus name="title" variant="secondary">
+                    <Label>Title</Label>
+                    <Input ref={titleRef} placeholder="Task title" />
+                  </TextField>
+                  <TextField name="description" variant="secondary">
+                    <Label>Description</Label>
+                    <TextArea ref={descRef} placeholder="Brief description" rows={3} />
+                  </TextField>
+                </form>
+              </Modal.Body>
+              <Modal.Footer className="gap-2">
+                <Button slot="close" variant="ghost">
+                  Cancel
+                </Button>
+                <Button form="add-task-form" type="submit">
+                  Add task
+                </Button>
+              </Modal.Footer>
+            </Modal.Dialog>
+          </Modal.Container>
+        </Modal.Backdrop>
+      </Modal>
+    </AddTaskModalContext>
+  );
+}
+
+export function AddTaskButton() {
+  const {open} = useContext(AddTaskModalContext);
+
+  return (
+    <div className="p-2">
+      <Button fullWidth variant="outline" onPress={open}>
+        <Plus />
+        Add a task
+      </Button>
+    </div>
+  );
+}
+
+export const ticketColumns = ["Open", "In Progress", "Closed"];
+
+export function ColumnOptionsDropdown({
+  column,
+  kanban,
+}: {
+  column: string;
+  kanban: UseKanbanReturn<Ticket>;
+}) {
+  const otherColumns = ticketColumns.filter((c) => c !== column);
+  const columnItems = kanban.list.items.filter((item) => item.status === column);
+
+  return (
+    <Dropdown>
+      <Button isIconOnly aria-label="More options" size="sm" variant="ghost">
+        <Ellipsis />
+      </Button>
+      <Dropdown.Popover>
+        <Dropdown.Menu>
+          <Dropdown.Section>
+            <Header>Column</Header>
+            <Dropdown.Item
+              textValue="Clear column"
+              onAction={() => {
+                for (const item of columnItems) kanban.removeItem(item.id);
+              }}
+            >
+              <TrashBin className="text-danger" />
+              <Label className="text-danger">Clear all tasks</Label>
+            </Dropdown.Item>
+          </Dropdown.Section>
+          {otherColumns.length > 0 && (
+            <>
+              <Separator />
+              <Dropdown.Section>
+                <Header>Move all to</Header>
+                {otherColumns.map((col) => (
+                  <Dropdown.Item
+                    key={col}
+                    textValue={`Move all to ${col}`}
+                    onAction={() => {
+                      for (const item of columnItems) kanban.moveItem(item.id, col);
+                    }}
+                  >
+                    <ArrowRight className="rtl:-scale-x-100" />
+                    <Label>{col}</Label>
+                  </Dropdown.Item>
+                ))}
+              </Dropdown.Section>
+            </>
+          )}
+        </Dropdown.Menu>
+      </Dropdown.Popover>
+    </Dropdown>
+  );
+}
+
+export function TicketColumn({
+  color,
+  column,
+  icon,
+  kanban,
+}: {
+  color?: string;
+  column: string;
+  icon?: React.ReactNode;
+  kanban: UseKanbanReturn<Ticket>;
+}) {
+  const {renderDropIndicator} = useKanbanCardPlaceholder({
+    renderIndicator: (target) => <Kanban.DropIndicator target={target} />,
+  });
+  const {dragAndDropHooks, items} = useKanbanColumn(kanban, column, {renderDropIndicator});
+  const {open: openAddModal} = useContext(AddTaskModalContext);
+
+  return (
+    <Kanban.Column>
+      <Kanban.ColumnHeader>
+        {icon ? (
+          <Kanban.ColumnIndicator className={color}>{icon}</Kanban.ColumnIndicator>
+        ) : (
+          !!color && <Kanban.ColumnIndicator className={color} />
+        )}
+        <Kanban.ColumnTitle>{column}</Kanban.ColumnTitle>
+        <Kanban.ColumnCount>{items.length}</Kanban.ColumnCount>
+        <Kanban.ColumnActions>
+          <Button isIconOnly aria-label="Add task" size="sm" variant="ghost" onPress={openAddModal}>
+            <Plus />
+          </Button>
+          <ColumnOptionsDropdown column={column} kanban={kanban} />
+        </Kanban.ColumnActions>
+      </Kanban.ColumnHeader>
+      <Kanban.ColumnBody>
+        <Kanban.ScrollShadow className="max-h-[600px]">
+          <Kanban.CardList aria-label={column} dragAndDropHooks={dragAndDropHooks} items={items}>
+            {(item) => (
+              <Kanban.Card
+                className="[&>[data-slot=kanban-card-content]]:gap-0 [&>[data-slot=kanban-card-content]]:p-0"
+                textValue={item.title}
+              >
+                {!!item.image && (
+                  <img
+                    alt=""
+                    className="h-32 w-full rounded-lg object-cover"
+                    draggable={false}
+                    src={item.image}
+                  />
+                )}
+                <div className="flex flex-col gap-2">
+                  <span className="text-foreground leading-snug font-semibold">{item.title}</span>
+                  <Text className="text-muted line-clamp-2 text-sm" slot="description">
+                    {item.description}
+                  </Text>
+
+                  {!!item.tags && item.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {item.tags.map((tag) => (
+                        <Chip key={tag.label} color={tag.color} size="sm" variant="soft">
+                          {tag.label}
+                        </Chip>
+                      ))}
+                    </div>
+                  )}
+
+                  {item.progress != null && (
+                    <div className="flex items-center gap-2">
+                      <ProgressBar
+                        aria-label="Progress"
+                        className="flex-1"
+                        color="accent"
+                        size="sm"
+                        value={item.progress}
+                      >
+                        <ProgressBar.Track>
+                          <ProgressBar.Fill />
+                        </ProgressBar.Track>
+                      </ProgressBar>
+                      <span className="text-muted text-xs tabular-nums">{item.progress}%</span>
+                    </div>
+                  )}
+
+                  {!!(item.assignees || item.comments || item.attachments) && (
+                    <div className="mt-0.5 flex items-center justify-between">
+                      {item.assignees && item.assignees.length > 0 ? (
+                        <div className="flex -space-x-2">
+                          {item.assignees.slice(0, 3).map((a) => (
+                            <Avatar
+                              key={a.name}
+                              className="ring-background size-5 ring-2"
+                              size="sm"
+                            >
+                              <Avatar.Image alt={a.name} src={a.avatar} />
+                              <Avatar.Fallback>{a.name[0]}</Avatar.Fallback>
+                            </Avatar>
+                          ))}
+                          {item.assignees.length > 3 && (
+                            <Avatar className="ring-background size-5 ring-2" size="sm">
+                              <Avatar.Fallback className="text-xs">
+                                +{item.assignees.length - 3}
+                              </Avatar.Fallback>
+                            </Avatar>
+                          )}
+                        </div>
+                      ) : (
+                        <span />
+                      )}
+                      {!!(item.comments || item.attachments) && (
+                        <div className="text-muted flex items-center gap-2.5 text-xs">
+                          {!!item.comments && (
+                            <span className="flex items-center gap-1">
+                              <Comment className="size-3.5" />
+                              {item.comments}
+                            </span>
+                          )}
+                          {!!item.attachments && (
+                            <span className="flex items-center gap-1">
+                              <Paperclip className="size-3.5" />
+                              {item.attachments}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </Kanban.Card>
+            )}
+          </Kanban.CardList>
+        </Kanban.ScrollShadow>
+        <AddTaskButton />
+      </Kanban.ColumnBody>
+    </Kanban.Column>
+  );
+}
+```
+
+## Anatomy
+
+```tsx
+import {Kanban, useKanban, useKanbanCardPlaceholder, useKanbanColumn} from "@vezham/react-pro-v3";
+
+const kanban = useKanban({initialItems, getColumn, setColumn});
+const {renderDropIndicator} = useKanbanCardPlaceholder({
+  renderIndicator: (target) => <Kanban.DropIndicator target={target} />, // Optional
+});
+const {items, dragAndDropHooks} = useKanbanColumn(kanban, "To do", {renderDropIndicator});
 
 <Kanban>
   <Kanban.Column>
     <Kanban.ColumnHeader>
-      <Kanban.ColumnIndicator />
-      <Kanban.ColumnTitle />
-      <Kanban.ColumnCount />
-      <Kanban.ColumnActions />
+      <Kanban.ColumnIndicator /> {/* Optional */}
+      <Kanban.ColumnTitle>To do</Kanban.ColumnTitle>
+      <Kanban.ColumnCount>{items.length}</Kanban.ColumnCount> {/* Optional */}
+      <Kanban.ColumnActions>{/* ... */}</Kanban.ColumnActions> {/* Optional */}
     </Kanban.ColumnHeader>
     <Kanban.ColumnBody>
-      <Kanban.ScrollShadow>
-        <Kanban.CardList>
-          <Kanban.Card />
+      <Kanban.ScrollShadow> {/* Optional: scrollable column */}
+        <Kanban.CardList aria-label="To do" dragAndDropHooks={dragAndDropHooks} items={items}>
+          {(item) => (
+            <Kanban.Card textValue={item.title}>
+              <Kanban.DragHandle /> {/* Optional */}
+              {/* ... */}
+            </Kanban.Card>
+          )}
         </Kanban.CardList>
       </Kanban.ScrollShadow>
     </Kanban.ColumnBody>
   </Kanban.Column>
-  <Kanban.DropIndicator />
-</Kanban>
+</Kanban>;
 ```
 
 ## Notion Board
 
 <ComponentPreview name="pro-kanban-notion-board">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Calendar, Ellipsis, Plus, ThunderboltFill } from '@gravity-ui/icons'
+import type {UseKanbanReturn} from "@vezham/react-pro-v3";
 
-import type { UseKanbanReturn } from '@vezham/react-pro-v3/kanban'
-import { Kanban } from '@vezham/react-pro-v3/kanban'
-import {
-  useKanban,
-  useKanbanCardPlaceholder,
-  useKanbanColumn
-} from '@vezham/react-pro-v3/kanban'
-import { Avatar, Button, Chip, Tooltip } from '@vezham/react-v3'
+import {Calendar, Ellipsis, Plus, ThunderboltFill} from "@gravity-ui/icons";
+import {Avatar, Button, Chip, Tooltip} from "@vezham/react-v3";
 
-type Priority = 'High' | 'Medium' | 'Low'
-type Size = 'S' | 'M' | 'L' | 'XL'
+import {Kanban, useKanban, useKanbanCardPlaceholder, useKanbanColumn} from "@vezham/react-pro-v3";
+
+type Priority = "High" | "Medium" | "Low";
+type Size = "S" | "M" | "L" | "XL";
 
 interface NotionTask {
-  assignees: Array<{ avatar: string; name: string }>
-  categories: string[]
-  dueDate?: string
-  epic: string
-  id: string
-  priority: Priority
-  size: Size
-  status: string
-  title: string
+  assignees: Array<{avatar: string; name: string}>;
+  categories: string[];
+  dueDate?: string;
+  epic: string;
+  id: string;
+  priority: Priority;
+  size: Size;
+  status: string;
+  title: string;
 }
 
 const avatars = {
-  alex: 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg',
-  diego:
-    'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/black.jpg',
-  emily:
-    'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/white.jpg',
-  jake: 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg',
-  maria:
-    'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg',
-  sam: 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/purple.jpg'
-}
+  alex: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg",
+  diego: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/black.jpg",
+  emily: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/white.jpg",
+  jake: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg",
+  maria: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg",
+  sam: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/purple.jpg",
+};
 
 const priorityConfig: Record<
   Priority,
-  {
-    chipColor: 'danger' | 'default' | 'success' | 'warning'
-    squareColor: string
-  }
+  {chipColor: "danger" | "default" | "success" | "warning"; squareColor: string}
 > = {
-  High: { chipColor: 'danger', squareColor: 'bg-danger' },
-  Low: { chipColor: 'success', squareColor: 'bg-success' },
-  Medium: { chipColor: 'warning', squareColor: 'bg-warning' }
-}
+  High: {chipColor: "danger", squareColor: "bg-danger"},
+  Low: {chipColor: "success", squareColor: "bg-success"},
+  Medium: {chipColor: "warning", squareColor: "bg-warning"},
+};
 
-const notionColumns = ['Todo', 'In Progress', 'To Document', 'Done']
+const notionColumns = ["Todo", "In Progress", "To Document", "Done"];
 
 interface ColumnMeta {
-  bodyBg: string
-  btnStyle: string
-  countColor: string
-  indicator: string
-  pillBg: string
+  bodyBg: string;
+  btnStyle: string;
+  countColor: string;
+  indicator: string;
+  pillBg: string;
 }
 
 const columnMeta: Record<string, ColumnMeta> = {
   Done: {
-    bodyBg: 'bg-success/8',
-    btnStyle: 'text-success border-success/30 hover:bg-success/10',
-    countColor: 'text-success',
-    indicator: 'bg-success',
-    pillBg: 'bg-success/15'
+    bodyBg: "bg-success/8",
+    btnStyle: "text-success border-success/30 hover:bg-success/10",
+    countColor: "text-success",
+    indicator: "bg-success",
+    pillBg: "bg-success/15",
   },
-  'In Progress': {
-    bodyBg: 'bg-warning/8',
-    btnStyle: 'text-warning border-warning/30 hover:bg-warning/10',
-    countColor: 'text-warning',
-    indicator: 'bg-warning',
-    pillBg: 'bg-warning/15'
+  "In Progress": {
+    bodyBg: "bg-warning/8",
+    btnStyle: "text-warning border-warning/30 hover:bg-warning/10",
+    countColor: "text-warning",
+    indicator: "bg-warning",
+    pillBg: "bg-warning/15",
   },
-  'To Document': {
-    bodyBg: 'bg-danger/8',
-    btnStyle: 'text-danger border-danger/30 hover:bg-danger/10',
-    countColor: 'text-danger',
-    indicator: 'bg-danger',
-    pillBg: 'bg-danger/15'
+  "To Document": {
+    bodyBg: "bg-danger/8",
+    btnStyle: "text-danger border-danger/30 hover:bg-danger/10",
+    countColor: "text-danger",
+    indicator: "bg-danger",
+    pillBg: "bg-danger/15",
   },
   Todo: {
-    bodyBg: 'bg-accent/8',
-    btnStyle: 'text-accent border-accent/30 hover:bg-accent/10',
-    countColor: 'text-accent',
-    indicator: 'bg-accent',
-    pillBg: 'bg-accent/15'
-  }
-}
+    bodyBg: "bg-accent/8",
+    btnStyle: "text-accent border-accent/30 hover:bg-accent/10",
+    countColor: "text-accent",
+    indicator: "bg-accent",
+    pillBg: "bg-accent/15",
+  },
+};
 
 const tasks: NotionTask[] = [
   {
-    assignees: [{ avatar: avatars.diego, name: 'Diego' }],
-    categories: ['Mobile', 'Block'],
-    epic: 'Pro Native (Alpha)',
-    id: 'n1',
-    priority: 'High',
-    size: 'M',
-    status: 'Todo',
-    title: 'Calendar Blocks'
+    assignees: [{avatar: avatars.diego, name: "Diego"}],
+    categories: ["Mobile", "Block"],
+    epic: "Pro Native (Alpha)",
+    id: "n1",
+    priority: "High",
+    size: "M",
+    status: "Todo",
+    title: "Calendar Blocks",
   },
   {
-    assignees: [{ avatar: avatars.diego, name: 'Diego' }],
-    categories: ['Launch', 'New Component'],
-    dueDate: 'Mar 5, 2026',
-    epic: 'Pro Native (Alpha)',
-    id: 'n2',
-    priority: 'High',
-    size: 'M',
-    status: 'Todo',
-    title: 'Pro badge on the Expo Go app'
+    assignees: [{avatar: avatars.diego, name: "Diego"}],
+    categories: ["Launch", "New Component"],
+    dueDate: "Mar 5, 2026",
+    epic: "Pro Native (Alpha)",
+    id: "n2",
+    priority: "High",
+    size: "M",
+    status: "Todo",
+    title: "Pro badge on the Expo Go app",
   },
   {
-    assignees: [{ avatar: avatars.diego, name: 'Diego' }],
-    categories: ['Mobile', 'New Component'],
-    epic: 'Pro Native (Alpha)',
-    id: 'n3',
-    priority: 'Medium',
-    size: 'M',
-    status: 'Todo',
-    title: 'FeedCarousel'
+    assignees: [{avatar: avatars.diego, name: "Diego"}],
+    categories: ["Mobile", "New Component"],
+    epic: "Pro Native (Alpha)",
+    id: "n3",
+    priority: "Medium",
+    size: "M",
+    status: "Todo",
+    title: "FeedCarousel",
   },
   {
-    assignees: [{ avatar: avatars.diego, name: 'Diego' }],
-    categories: ['Mobile', 'New Component'],
-    epic: 'Pro Native (Alpha)',
-    id: 'n4',
-    priority: 'Medium',
-    size: 'M',
-    status: 'Todo',
-    title: 'FlipCard'
+    assignees: [{avatar: avatars.diego, name: "Diego"}],
+    categories: ["Mobile", "New Component"],
+    epic: "Pro Native (Alpha)",
+    id: "n4",
+    priority: "Medium",
+    size: "M",
+    status: "Todo",
+    title: "FlipCard",
   },
   {
-    assignees: [{ avatar: avatars.diego, name: 'Diego' }],
-    categories: ['Mobile', 'New Component'],
-    epic: 'Pro Native (Alpha)',
-    id: 'n5',
-    priority: 'Medium',
-    size: 'M',
-    status: 'Todo',
-    title: 'NumberPad'
+    assignees: [{avatar: avatars.diego, name: "Diego"}],
+    categories: ["Mobile", "New Component"],
+    epic: "Pro Native (Alpha)",
+    id: "n5",
+    priority: "Medium",
+    size: "M",
+    status: "Todo",
+    title: "NumberPad",
   },
   {
-    assignees: [{ avatar: avatars.diego, name: 'Diego' }],
-    categories: ['Mobile', 'New Component'],
-    epic: 'Pro Native (Alpha)',
-    id: 'n6',
-    priority: 'Medium',
-    size: 'M',
-    status: 'Todo',
-    title: 'Phone Number Input'
+    assignees: [{avatar: avatars.diego, name: "Diego"}],
+    categories: ["Mobile", "New Component"],
+    epic: "Pro Native (Alpha)",
+    id: "n6",
+    priority: "Medium",
+    size: "M",
+    status: "Todo",
+    title: "Phone Number Input",
   },
   {
-    assignees: [{ avatar: avatars.maria, name: 'Maria' }],
-    categories: ['Mobile', 'Block'],
-    epic: 'Pro Native (Alpha)',
-    id: 'n7',
-    priority: 'Medium',
-    size: 'M',
-    status: 'Todo',
-    title: 'Bottom Sheet Blocks'
+    assignees: [{avatar: avatars.maria, name: "Maria"}],
+    categories: ["Mobile", "Block"],
+    epic: "Pro Native (Alpha)",
+    id: "n7",
+    priority: "Medium",
+    size: "M",
+    status: "Todo",
+    title: "Bottom Sheet Blocks",
   },
   {
-    assignees: [{ avatar: avatars.diego, name: 'Diego' }],
-    categories: ['Mobile', 'New Component'],
-    dueDate: 'Mar 29, 2026',
-    epic: 'Pro Native (Alpha)',
-    id: 'n8',
-    priority: 'High',
-    size: 'L',
-    status: 'In Progress',
-    title: 'MorphButton'
+    assignees: [{avatar: avatars.diego, name: "Diego"}],
+    categories: ["Mobile", "New Component"],
+    dueDate: "Mar 29, 2026",
+    epic: "Pro Native (Alpha)",
+    id: "n8",
+    priority: "High",
+    size: "L",
+    status: "In Progress",
+    title: "MorphButton",
   },
   {
-    assignees: [{ avatar: avatars.sam, name: 'Sam' }],
-    categories: ['Mobile', 'Block'],
-    epic: 'Pro Native (Alpha)',
-    id: 'n9',
-    priority: 'Low',
-    size: 'S',
-    status: 'In Progress',
-    title: 'Create Password'
-  },
-  {
-    assignees: [
-      { avatar: avatars.sam, name: 'Sam' },
-      { avatar: avatars.jake, name: 'Jake' }
-    ],
-    categories: ['Mobile', 'Block'],
-    epic: 'Pro Native (Alpha)',
-    id: 'n10',
-    priority: 'Low',
-    size: 'S',
-    status: 'In Progress',
-    title: 'OTP Verification'
-  },
-  {
-    assignees: [{ avatar: avatars.sam, name: 'Sam' }],
-    categories: ['Mobile', 'Block'],
-    epic: 'Pro Native (Alpha)',
-    id: 'n11',
-    priority: 'Low',
-    size: 'S',
-    status: 'In Progress',
-    title: 'Login / Sign up'
-  },
-  {
-    assignees: [{ avatar: avatars.diego, name: 'Diego' }],
-    categories: ['Mobile', 'New Component'],
-    dueDate: 'Apr 5, 2026',
-    epic: 'Pro Native (Alpha)',
-    id: 'n12',
-    priority: 'High',
-    size: 'L',
-    status: 'To Document',
-    title: 'ProgressButton'
-  },
-  {
-    assignees: [{ avatar: avatars.diego, name: 'Diego' }],
-    categories: ['Mobile', 'New Component'],
-    dueDate: 'Apr 5, 2026',
-    epic: 'Pro Native (Alpha)',
-    id: 'n13',
-    priority: 'High',
-    size: 'L',
-    status: 'To Document',
-    title: 'SlideButton'
-  },
-  {
-    assignees: [{ avatar: avatars.diego, name: 'Diego' }],
-    categories: ['Mobile', 'New Component'],
-    dueDate: 'Apr 5, 2026',
-    epic: 'Pro Native (Alpha)',
-    id: 'n14',
-    priority: 'High',
-    size: 'M',
-    status: 'To Document',
-    title: 'NumberField'
-  },
-  {
-    assignees: [{ avatar: avatars.diego, name: 'Diego' }],
-    categories: ['Mobile', 'New Component'],
-    dueDate: 'Apr 10, 2026',
-    epic: 'Pro Native (Alpha)',
-    id: 'n15',
-    priority: 'High',
-    size: 'L',
-    status: 'To Document',
-    title: 'RadioButtonGroup'
-  },
-  {
-    assignees: [{ avatar: avatars.diego, name: 'Diego' }],
-    categories: ['Launch', 'New Component'],
-    dueDate: 'Apr 9, 2026',
-    epic: 'Pro Native (Alpha)',
-    id: 'n16',
-    priority: 'High',
-    size: 'XL',
-    status: 'To Document',
-    title: 'Calendar'
-  },
-  {
-    assignees: [{ avatar: avatars.diego, name: 'Diego' }],
-    categories: ['Mobile', 'Block'],
-    dueDate: 'Mar 29, 2026',
-    epic: 'Pro Native (Alpha)',
-    id: 'n17',
-    priority: 'Medium',
-    size: 'L',
-    status: 'To Document',
-    title: 'Multi Step Bottom Sheet'
-  },
-  {
-    assignees: [{ avatar: avatars.diego, name: 'Diego' }],
-    categories: ['Mobile', 'New Component'],
-    epic: 'Pro Native (Alpha)',
-    id: 'n18',
-    priority: 'Medium',
-    size: 'M',
-    status: 'To Document',
-    title: 'Stepper'
+    assignees: [{avatar: avatars.sam, name: "Sam"}],
+    categories: ["Mobile", "Block"],
+    epic: "Pro Native (Alpha)",
+    id: "n9",
+    priority: "Low",
+    size: "S",
+    status: "In Progress",
+    title: "Create Password",
   },
   {
     assignees: [
-      { avatar: avatars.emily, name: 'Emily' },
-      { avatar: avatars.alex, name: 'Alex' }
+      {avatar: avatars.sam, name: "Sam"},
+      {avatar: avatars.jake, name: "Jake"},
     ],
-    categories: ['Mobile'],
-    dueDate: 'Mar 10, 2026',
-    epic: 'Pro Native (Alpha)',
-    id: 'n19',
-    priority: 'High',
-    size: 'S',
-    status: 'Done',
-    title: 'Pre-release in-app message'
+    categories: ["Mobile", "Block"],
+    epic: "Pro Native (Alpha)",
+    id: "n10",
+    priority: "Low",
+    size: "S",
+    status: "In Progress",
+    title: "OTP Verification",
+  },
+  {
+    assignees: [{avatar: avatars.sam, name: "Sam"}],
+    categories: ["Mobile", "Block"],
+    epic: "Pro Native (Alpha)",
+    id: "n11",
+    priority: "Low",
+    size: "S",
+    status: "In Progress",
+    title: "Login / Sign up",
+  },
+  {
+    assignees: [{avatar: avatars.diego, name: "Diego"}],
+    categories: ["Mobile", "New Component"],
+    dueDate: "Apr 5, 2026",
+    epic: "Pro Native (Alpha)",
+    id: "n12",
+    priority: "High",
+    size: "L",
+    status: "To Document",
+    title: "ProgressButton",
+  },
+  {
+    assignees: [{avatar: avatars.diego, name: "Diego"}],
+    categories: ["Mobile", "New Component"],
+    dueDate: "Apr 5, 2026",
+    epic: "Pro Native (Alpha)",
+    id: "n13",
+    priority: "High",
+    size: "L",
+    status: "To Document",
+    title: "SlideButton",
+  },
+  {
+    assignees: [{avatar: avatars.diego, name: "Diego"}],
+    categories: ["Mobile", "New Component"],
+    dueDate: "Apr 5, 2026",
+    epic: "Pro Native (Alpha)",
+    id: "n14",
+    priority: "High",
+    size: "M",
+    status: "To Document",
+    title: "NumberField",
+  },
+  {
+    assignees: [{avatar: avatars.diego, name: "Diego"}],
+    categories: ["Mobile", "New Component"],
+    dueDate: "Apr 10, 2026",
+    epic: "Pro Native (Alpha)",
+    id: "n15",
+    priority: "High",
+    size: "L",
+    status: "To Document",
+    title: "RadioButtonGroup",
+  },
+  {
+    assignees: [{avatar: avatars.diego, name: "Diego"}],
+    categories: ["Launch", "New Component"],
+    dueDate: "Apr 9, 2026",
+    epic: "Pro Native (Alpha)",
+    id: "n16",
+    priority: "High",
+    size: "XL",
+    status: "To Document",
+    title: "Calendar",
+  },
+  {
+    assignees: [{avatar: avatars.diego, name: "Diego"}],
+    categories: ["Mobile", "Block"],
+    dueDate: "Mar 29, 2026",
+    epic: "Pro Native (Alpha)",
+    id: "n17",
+    priority: "Medium",
+    size: "L",
+    status: "To Document",
+    title: "Multi Step Bottom Sheet",
+  },
+  {
+    assignees: [{avatar: avatars.diego, name: "Diego"}],
+    categories: ["Mobile", "New Component"],
+    epic: "Pro Native (Alpha)",
+    id: "n18",
+    priority: "Medium",
+    size: "M",
+    status: "To Document",
+    title: "Stepper",
   },
   {
     assignees: [
-      { avatar: avatars.sam, name: 'Sam' },
-      { avatar: avatars.diego, name: 'Diego' }
+      {avatar: avatars.emily, name: "Emily"},
+      {avatar: avatars.alex, name: "Alex"},
     ],
-    categories: ['Mobile', 'Improvement'],
-    epic: 'Pro Native (Alpha)',
-    id: 'n20',
-    priority: 'Medium',
-    size: 'S',
-    status: 'Done',
-    title: 'OSS \u2194 PRO Sync'
-  }
-]
+    categories: ["Mobile"],
+    dueDate: "Mar 10, 2026",
+    epic: "Pro Native (Alpha)",
+    id: "n19",
+    priority: "High",
+    size: "S",
+    status: "Done",
+    title: "Pre-release in-app message",
+  },
+  {
+    assignees: [
+      {avatar: avatars.sam, name: "Sam"},
+      {avatar: avatars.diego, name: "Diego"},
+    ],
+    categories: ["Mobile", "Improvement"],
+    epic: "Pro Native (Alpha)",
+    id: "n20",
+    priority: "Medium",
+    size: "S",
+    status: "Done",
+    title: "OSS \u2194 PRO Sync",
+  },
+];
 
-function NotionCard({ task }: { task: NotionTask }) {
-  const { chipColor, squareColor } = priorityConfig[task.priority]
+function NotionCard({task}: {task: NotionTask}) {
+  const {chipColor, squareColor} = priorityConfig[task.priority];
 
   return (
     <>
       <div className="flex items-start gap-2">
         <span className={`mt-1 size-2.5 shrink-0 rounded-sm ${squareColor}`} />
-        <span className="text-foreground leading-snug font-semibold">
-          {task.title}
-        </span>
+        <span className="text-foreground leading-snug font-semibold">{task.title}</span>
       </div>
 
       <div className="flex flex-wrap items-center gap-1.5">
@@ -427,11 +856,8 @@ function NotionCard({ task }: { task: NotionTask }) {
         <Chip size="sm" variant="secondary">
           {task.size}
         </Chip>
-        {task.assignees.map(a => (
-          <Avatar
-            key={a.name}
-            className="ring-background size-5 ring-2"
-            size="sm">
+        {task.assignees.map((a) => (
+          <Avatar key={a.name} className="ring-background size-5 ring-2" size="sm">
             <Avatar.Image alt={a.name} src={a.avatar} />
             <Avatar.Fallback>{a.name[0]}</Avatar.Fallback>
           </Avatar>
@@ -453,7 +879,7 @@ function NotionCard({ task }: { task: NotionTask }) {
 
       {task.categories.length > 0 && (
         <div className="flex flex-wrap gap-1">
-          {task.categories.map(cat => (
+          {task.categories.map((cat) => (
             <Chip key={cat} size="sm" variant="secondary">
               {cat}
             </Chip>
@@ -461,44 +887,36 @@ function NotionCard({ task }: { task: NotionTask }) {
         </div>
       )}
     </>
-  )
+  );
 }
 
-function NotionColumn({
-  column,
-  kanban
-}: {
-  column: string
-  kanban: UseKanbanReturn<NotionTask>
-}) {
-  const { renderDropIndicator } = useKanbanCardPlaceholder({
-    renderIndicator: target => <Kanban.DropIndicator target={target} />
-  })
-  const { dragAndDropHooks, items } = useKanbanColumn(kanban, column, {
-    renderDropIndicator
-  })
+function NotionColumn({column, kanban}: {column: string; kanban: UseKanbanReturn<NotionTask>}) {
+  const {renderDropIndicator} = useKanbanCardPlaceholder({
+    renderIndicator: (target) => <Kanban.DropIndicator target={target} />,
+  });
+  const {dragAndDropHooks, items} = useKanbanColumn(kanban, column, {renderDropIndicator});
 
   const meta = columnMeta[column] ?? {
-    bodyBg: 'bg-default/8',
-    btnStyle: 'text-muted border-default/30 hover:bg-default/10',
-    countColor: 'text-muted',
-    indicator: 'bg-default',
-    pillBg: 'bg-default/15'
-  }
+    bodyBg: "bg-default/8",
+    btnStyle: "text-muted border-default/30 hover:bg-default/10",
+    countColor: "text-muted",
+    indicator: "bg-default",
+    pillBg: "bg-default/15",
+  };
 
   return (
     <Kanban.Column className="gap-0">
       <div className="bg-background sticky top-0 z-10 pt-2">
         <Kanban.ColumnHeader
-          className={`rounded-t-[calc(var(--radius-2xl)_+_var(--radius-sm))] px-3 py-2.5 ${meta.bodyBg}`}>
+          className={`rounded-t-[calc(var(--radius-2xl)_+_var(--radius-sm))] px-3 py-2.5 ${meta.bodyBg}`}
+        >
           <span
-            className={`flex items-center gap-2 rounded-[calc(var(--radius)*infinity)] px-3 py-1 ${meta.pillBg}`}>
+            className={`flex items-center gap-2 rounded-[calc(var(--radius)*infinity)] px-3 py-1 ${meta.pillBg}`}
+          >
             <Kanban.ColumnIndicator className={meta.indicator} />
             <Kanban.ColumnTitle>{column}</Kanban.ColumnTitle>
           </span>
-          <Kanban.ColumnCount className={meta.countColor}>
-            {items.length}
-          </Kanban.ColumnCount>
+          <Kanban.ColumnCount className={meta.countColor}>{items.length}</Kanban.ColumnCount>
           <Kanban.ColumnActions>
             <Tooltip delay={300}>
               <Button
@@ -506,7 +924,8 @@ function NotionColumn({
                 aria-label="Add task"
                 className={meta.countColor}
                 size="sm"
-                variant="ghost">
+                variant="ghost"
+              >
                 <Plus />
               </Button>
               <Tooltip.Content>Add task</Tooltip.Content>
@@ -517,7 +936,8 @@ function NotionColumn({
                 aria-label="More options"
                 className={meta.countColor}
                 size="sm"
-                variant="ghost">
+                variant="ghost"
+              >
                 <Ellipsis />
               </Button>
               <Tooltip.Content>More options</Tooltip.Content>
@@ -531,8 +951,9 @@ function NotionColumn({
           className="pt-0 pb-2"
           dragAndDropHooks={dragAndDropHooks}
           items={items}
-          renderEmptyState={() => 'No tasks yet.'}>
-          {task => (
+          renderEmptyState={() => "No tasks yet."}
+        >
+          {(task) => (
             <Kanban.Card textValue={task.title}>
               <NotionCard task={task} />
             </Kanban.Card>
@@ -546,30 +967,27 @@ function NotionColumn({
         </div>
       </Kanban.ColumnBody>
     </Kanban.Column>
-  )
+  );
 }
 
 export function NotionBoard() {
   const kanban = useKanban<NotionTask>({
-    getColumn: item => item.status,
+    getColumn: (item) => item.status,
     initialItems: tasks,
-    setColumn: (item, column) => ({ ...item, status: column })
-  })
+    setColumn: (item, column) => ({...item, status: column}),
+  });
 
   return (
     <div className="w-full pr-3">
-      <Kanban
-        hideScrollBar
-        className="items-start overflow-visible"
-        isEnabled={false}>
-        {notionColumns.map(col => (
+      <Kanban hideScrollBar className="items-start overflow-visible" isEnabled={false}>
+        {notionColumns.map((col) => (
           <NotionColumn key={col} column={col} kanban={kanban} />
         ))}
       </Kanban>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -577,206 +995,191 @@ export function NotionBoard() {
 
 <ComponentPreview name="pro-kanban-project-board">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Ellipsis, Plus } from '@gravity-ui/icons'
+import type {UseKanbanReturn} from "@vezham/react-pro-v3";
 
-import type { UseKanbanReturn } from '@vezham/react-pro-v3/kanban'
-import { Kanban } from '@vezham/react-pro-v3/kanban'
-import { useKanban, useKanbanColumn } from '@vezham/react-pro-v3/kanban'
-import { Avatar, Button, ProgressBar } from '@vezham/react-v3'
+import {Ellipsis, Plus} from "@gravity-ui/icons";
+import {Avatar, Button, ProgressBar} from "@vezham/react-v3";
+
+import {Kanban, useKanban, useKanbanColumn} from "@vezham/react-pro-v3";
 
 interface ProjectTask {
-  assignees: Array<{ avatar: string; name: string }>
-  category: string
-  categoryColor: string
-  dueDate?: string
-  id: string
-  status: string
-  subtasksCompleted?: number
-  subtasksTotal?: number
-  title: string
+  assignees: Array<{avatar: string; name: string}>;
+  category: string;
+  categoryColor: string;
+  dueDate?: string;
+  id: string;
+  status: string;
+  subtasksCompleted?: number;
+  subtasksTotal?: number;
+  title: string;
 }
 
 const avatars = {
-  alex: 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg',
-  emily:
-    'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/white.jpg',
-  jake: 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/black.jpg',
-  maria:
-    'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg',
-  sam: 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg',
-  sarah:
-    'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg'
-}
+  alex: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg",
+  emily: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/white.jpg",
+  jake: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/black.jpg",
+  maria: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg",
+  sam: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg",
+  sarah: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg",
+};
 
 const projectTasks: ProjectTask[] = [
   {
-    assignees: [{ avatar: avatars.sam, name: 'Sam' }],
-    category: 'Research',
-    categoryColor: '#8b5cf6',
-    id: 'p1',
-    status: 'Backlog',
-    title: 'Research competitor onboarding patterns'
+    assignees: [{avatar: avatars.sam, name: "Sam"}],
+    category: "Research",
+    categoryColor: "#8b5cf6",
+    id: "p1",
+    status: "Backlog",
+    title: "Research competitor onboarding patterns",
   },
   {
-    assignees: [{ avatar: avatars.alex, name: 'Alex' }],
-    category: 'Engineering',
-    categoryColor: '#3b82f6',
-    id: 'p2',
-    status: 'Backlog',
-    title: 'Audit analytics event naming'
-  },
-  {
-    assignees: [
-      { avatar: avatars.emily, name: 'Emily' },
-      { avatar: avatars.maria, name: 'Maria' }
-    ],
-    category: 'UX',
-    categoryColor: '#ef4444',
-    dueDate: 'Jun 18',
-    id: 'p3',
-    status: 'To Do',
-    title: 'Design empty states for dashboard widgets'
+    assignees: [{avatar: avatars.alex, name: "Alex"}],
+    category: "Engineering",
+    categoryColor: "#3b82f6",
+    id: "p2",
+    status: "Backlog",
+    title: "Audit analytics event naming",
   },
   {
     assignees: [
-      { avatar: avatars.jake, name: 'Jake' },
-      { avatar: avatars.sarah, name: 'Sarah' }
+      {avatar: avatars.emily, name: "Emily"},
+      {avatar: avatars.maria, name: "Maria"},
     ],
-    category: 'Engineering',
-    categoryColor: '#3b82f6',
-    dueDate: 'Jun 20',
-    id: 'p4',
-    status: 'To Do',
-    title: 'Set up CI/CD for staging environment'
+    category: "UX",
+    categoryColor: "#ef4444",
+    dueDate: "Jun 18",
+    id: "p3",
+    status: "To Do",
+    title: "Design empty states for dashboard widgets",
   },
   {
-    assignees: [{ avatar: avatars.maria, name: 'Maria' }],
-    category: 'UX',
-    categoryColor: '#ef4444',
-    dueDate: 'Jun 15',
-    id: 'p5',
-    status: 'In Progress',
+    assignees: [
+      {avatar: avatars.jake, name: "Jake"},
+      {avatar: avatars.sarah, name: "Sarah"},
+    ],
+    category: "Engineering",
+    categoryColor: "#3b82f6",
+    dueDate: "Jun 20",
+    id: "p4",
+    status: "To Do",
+    title: "Set up CI/CD for staging environment",
+  },
+  {
+    assignees: [{avatar: avatars.maria, name: "Maria"}],
+    category: "UX",
+    categoryColor: "#ef4444",
+    dueDate: "Jun 15",
+    id: "p5",
+    status: "In Progress",
     subtasksCompleted: 3,
     subtasksTotal: 7,
-    title: 'Redesign onboarding flow'
+    title: "Redesign onboarding flow",
   },
   {
-    assignees: [{ avatar: avatars.jake, name: 'Jake' }],
-    category: 'Engineering',
-    categoryColor: '#3b82f6',
-    id: 'p6',
-    status: 'In Progress',
+    assignees: [{avatar: avatars.jake, name: "Jake"}],
+    category: "Engineering",
+    categoryColor: "#3b82f6",
+    id: "p6",
+    status: "In Progress",
     subtasksCompleted: 3,
     subtasksTotal: 5,
-    title: 'API rate limiting implementation'
+    title: "API rate limiting implementation",
   },
   {
-    assignees: [{ avatar: avatars.sam, name: 'Sam' }],
-    category: 'Research',
-    categoryColor: '#8b5cf6',
-    id: 'p7',
-    status: 'In Progress',
-    title: 'Create user interview script for v2.5'
-  },
-  {
-    assignees: [
-      { avatar: avatars.sarah, name: 'Sarah' },
-      { avatar: avatars.emily, name: 'Emily' }
-    ],
-    category: 'UX',
-    categoryColor: '#ef4444',
-    id: 'p8',
-    status: 'In Review',
-    title: 'Push notification permission flow'
+    assignees: [{avatar: avatars.sam, name: "Sam"}],
+    category: "Research",
+    categoryColor: "#8b5cf6",
+    id: "p7",
+    status: "In Progress",
+    title: "Create user interview script for v2.5",
   },
   {
     assignees: [
-      { avatar: avatars.jake, name: 'Jake' },
-      { avatar: avatars.alex, name: 'Alex' },
-      { avatar: avatars.maria, name: 'Maria' }
+      {avatar: avatars.sarah, name: "Sarah"},
+      {avatar: avatars.emily, name: "Emily"},
     ],
-    category: 'Engineering',
-    categoryColor: '#3b82f6',
-    id: 'p9',
-    status: 'In Review',
-    title: 'Database migration script for v2.4'
-  },
-  {
-    assignees: [{ avatar: avatars.sam, name: 'Sam' }],
-    category: 'Docs',
-    categoryColor: '#06b6d4',
-    id: 'p10',
-    status: 'In Review',
-    title: 'Write release notes for v2.4'
-  },
-  {
-    assignees: [{ avatar: avatars.maria, name: 'Maria' }],
-    category: 'Engineering',
-    categoryColor: '#3b82f6',
-    id: 'p11',
-    status: 'Done',
-    title: 'Implement dark mode toggle'
+    category: "UX",
+    categoryColor: "#ef4444",
+    id: "p8",
+    status: "In Review",
+    title: "Push notification permission flow",
   },
   {
     assignees: [
-      { avatar: avatars.emily, name: 'Emily' },
-      { avatar: avatars.sarah, name: 'Sarah' }
+      {avatar: avatars.jake, name: "Jake"},
+      {avatar: avatars.alex, name: "Alex"},
+      {avatar: avatars.maria, name: "Maria"},
     ],
-    category: 'Engineering',
-    categoryColor: '#3b82f6',
-    id: 'p12',
-    status: 'Done',
-    title: 'Fix pagination bug on search results'
+    category: "Engineering",
+    categoryColor: "#3b82f6",
+    id: "p9",
+    status: "In Review",
+    title: "Database migration script for v2.4",
   },
   {
-    assignees: [{ avatar: avatars.alex, name: 'Alex' }],
-    category: 'UX',
-    categoryColor: '#ef4444',
-    id: 'p13',
-    status: 'Done',
-    title: 'Add skeleton loaders to dashboard'
-  }
-]
+    assignees: [{avatar: avatars.sam, name: "Sam"}],
+    category: "Docs",
+    categoryColor: "#06b6d4",
+    id: "p10",
+    status: "In Review",
+    title: "Write release notes for v2.4",
+  },
+  {
+    assignees: [{avatar: avatars.maria, name: "Maria"}],
+    category: "Engineering",
+    categoryColor: "#3b82f6",
+    id: "p11",
+    status: "Done",
+    title: "Implement dark mode toggle",
+  },
+  {
+    assignees: [
+      {avatar: avatars.emily, name: "Emily"},
+      {avatar: avatars.sarah, name: "Sarah"},
+    ],
+    category: "Engineering",
+    categoryColor: "#3b82f6",
+    id: "p12",
+    status: "Done",
+    title: "Fix pagination bug on search results",
+  },
+  {
+    assignees: [{avatar: avatars.alex, name: "Alex"}],
+    category: "UX",
+    categoryColor: "#ef4444",
+    id: "p13",
+    status: "Done",
+    title: "Add skeleton loaders to dashboard",
+  },
+];
 
 const columnMeta: Record<string, string> = {
-  Backlog: 'bg-default',
-  Done: 'bg-success',
-  'In Progress': 'bg-warning',
-  'In Review': 'bg-danger',
-  'To Do': 'bg-accent'
-}
+  Backlog: "bg-default",
+  Done: "bg-success",
+  "In Progress": "bg-warning",
+  "In Review": "bg-danger",
+  "To Do": "bg-accent",
+};
 
-const projectColumns = ['Backlog', 'To Do', 'In Progress', 'In Review', 'Done']
+const projectColumns = ["Backlog", "To Do", "In Progress", "In Review", "Done"];
 
-function ProjectColumn({
-  column,
-  kanban
-}: {
-  column: string
-  kanban: UseKanbanReturn<ProjectTask>
-}) {
-  const { dragAndDropHooks, items } = useKanbanColumn(kanban, column)
+function ProjectColumn({column, kanban}: {column: string; kanban: UseKanbanReturn<ProjectTask>}) {
+  const {dragAndDropHooks, items} = useKanbanColumn(kanban, column);
 
   return (
     <Kanban.Column>
       <Kanban.ColumnHeader>
-        <Kanban.ColumnIndicator
-          className={columnMeta[column] ?? 'bg-default'}
-        />
+        <Kanban.ColumnIndicator className={columnMeta[column] ?? "bg-default"} />
         <Kanban.ColumnTitle>{column}</Kanban.ColumnTitle>
         <Kanban.ColumnCount>{items.length}</Kanban.ColumnCount>
         <Kanban.ColumnActions>
           <Button isIconOnly aria-label="Add task" size="sm" variant="ghost">
             <Plus />
           </Button>
-          <Button
-            isIconOnly
-            aria-label="More options"
-            size="sm"
-            variant="ghost">
+          <Button isIconOnly aria-label="More options" size="sm" variant="ghost">
             <Ellipsis />
           </Button>
         </Kanban.ColumnActions>
@@ -787,18 +1190,20 @@ function ProjectColumn({
             aria-label={column}
             dragAndDropHooks={dragAndDropHooks}
             items={items}
-            renderEmptyState={() => 'No tasks.'}>
-            {task => (
+            renderEmptyState={() => "No tasks."}
+          >
+            {(task) => (
               <Kanban.Card textValue={task.title}>
                 <span
-                  className={`text-foreground leading-snug font-semibold ${column === 'Done' ? 'line-through opacity-60' : ''}`}>
+                  className={`text-foreground leading-snug font-semibold ${column === "Done" ? "line-through opacity-60" : ""}`}
+                >
                   {task.title}
                 </span>
 
                 <span className="flex items-center gap-1.5">
                   <span
                     className="size-1.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: task.categoryColor }}
+                    style={{backgroundColor: task.categoryColor}}
                   />
                   <span className="text-muted text-xs">{task.category}</span>
                 </span>
@@ -810,9 +1215,8 @@ function ProjectColumn({
                       className="flex-1"
                       color="accent"
                       size="sm"
-                      value={
-                        (task.subtasksCompleted! / task.subtasksTotal) * 100
-                      }>
+                      value={(task.subtasksCompleted! / task.subtasksTotal) * 100}
+                    >
                       <ProgressBar.Track>
                         <ProgressBar.Fill />
                       </ProgressBar.Track>
@@ -825,28 +1229,21 @@ function ProjectColumn({
 
                 <div className="mt-0.5 flex items-center justify-between">
                   <div className="flex -space-x-2">
-                    {task.assignees.slice(0, 3).map(a => (
-                      <Avatar
-                        key={a.name}
-                        className="ring-background size-5 ring-2"
-                        size="sm">
+                    {task.assignees.slice(0, 3).map((a) => (
+                      <Avatar key={a.name} className="ring-background size-5 ring-2" size="sm">
                         <Avatar.Image alt={a.name} src={a.avatar} />
                         <Avatar.Fallback>{a.name[0]}</Avatar.Fallback>
                       </Avatar>
                     ))}
                     {task.assignees.length > 3 && (
-                      <Avatar
-                        className="ring-background size-5 ring-2"
-                        size="sm">
+                      <Avatar className="ring-background size-5 ring-2" size="sm">
                         <Avatar.Fallback className="text-xs">
                           +{task.assignees.length - 3}
                         </Avatar.Fallback>
                       </Avatar>
                     )}
                   </div>
-                  {!!task.dueDate && (
-                    <span className="text-muted text-xs">{task.dueDate}</span>
-                  )}
+                  {!!task.dueDate && <span className="text-muted text-xs">{task.dueDate}</span>}
                 </div>
               </Kanban.Card>
             )}
@@ -854,25 +1251,25 @@ function ProjectColumn({
         </Kanban.ScrollShadow>
       </Kanban.ColumnBody>
     </Kanban.Column>
-  )
+  );
 }
 
 export function ProjectBoard() {
   const kanban = useKanban<ProjectTask>({
-    getColumn: item => item.status,
+    getColumn: (item) => item.status,
     initialItems: projectTasks,
-    setColumn: (item, column) => ({ ...item, status: column })
-  })
+    setColumn: (item, column) => ({...item, status: column}),
+  });
 
   return (
     <Kanban>
-      {projectColumns.map(col => (
+      {projectColumns.map((col) => (
         <ProjectColumn key={col} column={col} kanban={kanban} />
       ))}
     </Kanban>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -880,30 +1277,30 @@ export function ProjectBoard() {
 
 <ComponentPreview name="pro-kanban-sizes">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Kanban } from '@vezham/react-pro-v3/kanban'
-import { useKanban } from '@vezham/react-pro-v3/kanban'
+import type {Ticket} from "./_shared";
 
-import type { Ticket } from './_shared'
-import { AddTaskModalProvider, TicketColumn, tickets } from './_shared'
+import {Kanban, useKanban} from "@vezham/react-pro-v3";
 
-function SizeBoard({ size }: { size: 'sm' | 'md' | 'lg' }) {
+import {AddTaskModalProvider, TicketColumn, tickets} from "./_shared";
+
+function SizeBoard({size}: {size: "sm" | "md" | "lg"}) {
   const kanban = useKanban<Ticket>({
-    getColumn: item => item.status,
+    getColumn: (item) => item.status,
     initialItems: tickets.slice(0, 5),
-    setColumn: (item, column) => ({ ...item, status: column })
-  })
+    setColumn: (item, column) => ({...item, status: column}),
+  });
 
   return (
     <div className="flex flex-col gap-2">
       <span className="text-muted text-xs font-medium">{size}</span>
       <Kanban size={size}>
-        {['Open', 'In Progress'].map(col => (
+        {["Open", "In Progress"].map((col) => (
           <AddTaskModalProvider key={col} column={col} kanban={kanban}>
             <TicketColumn
-              color={col === 'Open' ? 'bg-success' : 'bg-warning'}
+              color={col === "Open" ? "bg-success" : "bg-warning"}
               column={col}
               kanban={kanban}
             />
@@ -911,71 +1308,528 @@ function SizeBoard({ size }: { size: 'sm' | 'md' | 'lg' }) {
         ))}
       </Kanban>
     </div>
-  )
+  );
 }
 
 export function Sizes() {
   return (
     <div className="flex flex-col gap-10">
-      {(['sm', 'md', 'lg'] as const).map(size => (
+      {(["sm", "md", "lg"] as const).map((size) => (
         <SizeBoard key={size} size={size} />
       ))}
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## CSS Classes
+packages/react/src/components/kanban/demos/\_shared.tsx
 
-### Base & Size Classes
+```tsx
+"use client";
 
-- `.kanban` — Root board container. CSS grid with horizontal auto-flow and snap scrolling.
-- `.kanban--sm` — Small size. Narrower columns (`240px`), tighter gap (`12px`).
-- `.kanban--md` — Medium size (default). Standard columns (`280px`), default gap (`16px`).
-- `.kanban--lg` — Large size. Wider columns (`320px`), spacious gap (`20px`).
+import type {UseKanbanReturn} from "@vezham/react-pro-v3";
+import type {FormEvent} from "react";
 
-### Element Classes
+import {ArrowRight, Comment, Ellipsis, Paperclip, Plus, TrashBin} from "@gravity-ui/icons";
+import {
+  Avatar,
+  Button,
+  Chip,
+  Dropdown,
+  Header,
+  Input,
+  Label,
+  Modal,
+  ProgressBar,
+  Separator,
+  TextArea,
+  TextField,
+} from "@vezham/react-v3";
+import {createContext, useContext, useRef, useState} from "react";
+import {Text} from "react-aria-components/Text";
 
-- `.kanban__column` — Individual column section. Flex column with snap-center alignment.
-- `.kanban__column-body` — Visual container for card list and add button. Rounded with `bg-default/40`.
-- `.kanban__column-header` — Header area with indicator, title, count, and action buttons.
-- `.kanban__column-actions` — Hover-reveal action buttons inside the header. Fades in on column header hover.
-- `.kanban__column-indicator` — Colored status dot (when empty) or icon container (when children are provided).
-- `.kanban__column-title` — Column heading text (`text-sm font-semibold`).
-- `.kanban__column-count` — Item count badge (`text-xs text-muted`).
-- `.kanban__card` — Outer card wrapper (RAC `GridListItem`). Handles focus ring, cursor, and drag opacity.
-- `.kanban__card--sm` — Small card variant.
-- `.kanban__card--md` — Medium card variant.
-- `.kanban__card--lg` — Large card variant.
-- `.kanban__card-content` — Inner motion wrapper. Carries background (`bg-overlay`), rounded corners, shadow, and flex layout.
-- `.kanban__card-content--sm` — Small card content (`gap-1.5 p-2 text-xs`).
-- `.kanban__card-content--md` — Medium card content (`gap-2 p-3 text-sm`). Default.
-- `.kanban__card-content--lg` — Large card content (`gap-3 p-4 text-base`).
-- `.kanban__card-list` — Scrollable GridList container with vertical gap between cards.
-- `.kanban__scroll-shadow` — Optional ScrollShadow wrapper for constrained, scrollable columns.
-- `.kanban__drop-indicator` — Custom drop indicator with animated height via `--kanban-drop-height`.
-- `.kanban__drag-handle` — Grip button, screen-reader-only by default. Reveals on focus.
-- `.kanban__empty` — Empty state placeholder centered inside an empty column.
+import {Kanban, useKanbanCardPlaceholder, useKanbanColumn} from "@vezham/react-pro-v3";
+
+export interface Ticket {
+  id: string;
+  title: string;
+  description: string;
+  status: string;
+  image?: string;
+  tags?: Array<{label: string; color: "accent" | "danger" | "default" | "success" | "warning"}>;
+  progress?: number;
+  assignees?: Array<{name: string; avatar: string}>;
+  comments?: number;
+  attachments?: number;
+}
+
+const defaultAvatars = {
+  anna: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg",
+  dave: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg",
+  lena: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg",
+  mike: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/white.jpg",
+  nina: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/black.jpg",
+  omar: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg",
+};
+
+export const tickets: Ticket[] = [
+  {
+    assignees: [
+      {avatar: defaultAvatars.anna, name: "Anna"},
+      {avatar: defaultAvatars.mike, name: "Mike"},
+    ],
+    attachments: 3,
+    comments: 8,
+    description: "Integrate Third-Party API Services",
+    id: "1",
+    image: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/cherries.jpeg",
+    progress: 0,
+    status: "Open",
+    tags: [
+      {color: "success", label: "Low Priority"},
+      {color: "warning", label: "In Progress"},
+    ],
+    title: "Develop API for User Profiles",
+  },
+  {
+    assignees: [{avatar: defaultAvatars.lena, name: "Lena"}],
+    comments: 3,
+    description: "Redesign the login flow for better conversion",
+    id: "2",
+    status: "Open",
+    tags: [{color: "danger", label: "High Priority"}],
+    title: "Login Page Redesign",
+  },
+  {
+    assignees: [
+      {avatar: defaultAvatars.dave, name: "Dave"},
+      {avatar: defaultAvatars.nina, name: "Nina"},
+    ],
+    attachments: 2,
+    comments: 12,
+    description: "Create reusable component library for the design system",
+    id: "3",
+    image: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/oranges.jpeg",
+    progress: 45,
+    status: "In Progress",
+    tags: [
+      {color: "accent", label: "Design"},
+      {color: "warning", label: "In Progress"},
+    ],
+    title: "Component Library Setup",
+  },
+  {
+    assignees: [{avatar: defaultAvatars.omar, name: "Omar"}],
+    comments: 5,
+    description: "Implement dark mode with system preference detection",
+    id: "4",
+    progress: 20,
+    status: "Open",
+    tags: [{color: "accent", label: "Feature"}],
+    title: "Feature: Dark Mode",
+  },
+  {
+    assignees: [
+      {avatar: defaultAvatars.mike, name: "Mike"},
+      {avatar: defaultAvatars.anna, name: "Anna"},
+      {avatar: defaultAvatars.lena, name: "Lena"},
+    ],
+    attachments: 4,
+    comments: 15,
+    description: "Fix intermittent connection errors on the staging database",
+    id: "5",
+    progress: 70,
+    status: "In Progress",
+    tags: [
+      {color: "danger", label: "Bug"},
+      {color: "danger", label: "High Priority"},
+    ],
+    title: "Database Connection Error",
+  },
+  {
+    assignees: [{avatar: defaultAvatars.nina, name: "Nina"}],
+    comments: 2,
+    description: "Optimize lazy loading and reduce initial bundle size",
+    id: "6",
+    image: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/robot1.jpeg",
+    progress: 100,
+    status: "Closed",
+    tags: [{color: "success", label: "Done"}],
+    title: "Performance Optimization",
+  },
+  {
+    assignees: [{avatar: defaultAvatars.dave, name: "Dave"}],
+    description: "Broken homepage link returns 404 for new visitors",
+    id: "7",
+    status: "Open",
+    tags: [{color: "danger", label: "Bug"}],
+    title: "Broken Link on Homepage",
+  },
+  {
+    assignees: [
+      {avatar: defaultAvatars.omar, name: "Omar"},
+      {avatar: defaultAvatars.anna, name: "Anna"},
+    ],
+    attachments: 1,
+    comments: 7,
+    description: "Allow users to export reports and data as PDF files",
+    id: "8",
+    progress: 100,
+    status: "Closed",
+    tags: [
+      {color: "accent", label: "Feature"},
+      {color: "success", label: "Done"},
+    ],
+    title: "Feature: Export to PDF",
+  },
+];
+
+let nextTicketId = 100;
+
+export const AddTaskModalContext = createContext<{open: () => void}>({open: () => {}});
+
+export function AddTaskModalProvider({
+  children,
+  column,
+  kanban,
+}: {
+  children: React.ReactNode;
+  column: string;
+  kanban: UseKanbanReturn<Ticket>;
+}) {
+  const [isOpen, setOpen] = useState(false);
+  const titleRef = useRef<HTMLInputElement>(null);
+  const descRef = useRef<HTMLTextAreaElement>(null);
+
+  const handleAdd = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const title = titleRef.current?.value?.trim();
+    const desc = descRef.current?.value?.trim();
+
+    if (!title) return;
+
+    kanban.addItem({
+      description: desc || "",
+      id: String(++nextTicketId),
+      status: column,
+      title,
+    });
+    setOpen(false);
+  };
+
+  return (
+    <AddTaskModalContext value={{open: () => setOpen(true)}}>
+      {children}
+      <Modal>
+        <Modal.Backdrop isOpen={isOpen} onOpenChange={setOpen}>
+          <Modal.Container>
+            <Modal.Dialog className="sm:max-w-[380px]">
+              <Modal.CloseTrigger />
+              <Modal.Header>
+                <Modal.Heading>Add task to {column}</Modal.Heading>
+              </Modal.Header>
+              <Modal.Body className="flex flex-col gap-4 overflow-visible">
+                <form className="flex flex-col gap-4" id="add-task-form" onSubmit={handleAdd}>
+                  <TextField autoFocus name="title" variant="secondary">
+                    <Label>Title</Label>
+                    <Input ref={titleRef} placeholder="Task title" />
+                  </TextField>
+                  <TextField name="description" variant="secondary">
+                    <Label>Description</Label>
+                    <TextArea ref={descRef} placeholder="Brief description" rows={3} />
+                  </TextField>
+                </form>
+              </Modal.Body>
+              <Modal.Footer className="gap-2">
+                <Button slot="close" variant="ghost">
+                  Cancel
+                </Button>
+                <Button form="add-task-form" type="submit">
+                  Add task
+                </Button>
+              </Modal.Footer>
+            </Modal.Dialog>
+          </Modal.Container>
+        </Modal.Backdrop>
+      </Modal>
+    </AddTaskModalContext>
+  );
+}
+
+export function AddTaskButton() {
+  const {open} = useContext(AddTaskModalContext);
+
+  return (
+    <div className="p-2">
+      <Button fullWidth variant="outline" onPress={open}>
+        <Plus />
+        Add a task
+      </Button>
+    </div>
+  );
+}
+
+export const ticketColumns = ["Open", "In Progress", "Closed"];
+
+export function ColumnOptionsDropdown({
+  column,
+  kanban,
+}: {
+  column: string;
+  kanban: UseKanbanReturn<Ticket>;
+}) {
+  const otherColumns = ticketColumns.filter((c) => c !== column);
+  const columnItems = kanban.list.items.filter((item) => item.status === column);
+
+  return (
+    <Dropdown>
+      <Button isIconOnly aria-label="More options" size="sm" variant="ghost">
+        <Ellipsis />
+      </Button>
+      <Dropdown.Popover>
+        <Dropdown.Menu>
+          <Dropdown.Section>
+            <Header>Column</Header>
+            <Dropdown.Item
+              textValue="Clear column"
+              onAction={() => {
+                for (const item of columnItems) kanban.removeItem(item.id);
+              }}
+            >
+              <TrashBin className="text-danger" />
+              <Label className="text-danger">Clear all tasks</Label>
+            </Dropdown.Item>
+          </Dropdown.Section>
+          {otherColumns.length > 0 && (
+            <>
+              <Separator />
+              <Dropdown.Section>
+                <Header>Move all to</Header>
+                {otherColumns.map((col) => (
+                  <Dropdown.Item
+                    key={col}
+                    textValue={`Move all to ${col}`}
+                    onAction={() => {
+                      for (const item of columnItems) kanban.moveItem(item.id, col);
+                    }}
+                  >
+                    <ArrowRight className="rtl:-scale-x-100" />
+                    <Label>{col}</Label>
+                  </Dropdown.Item>
+                ))}
+              </Dropdown.Section>
+            </>
+          )}
+        </Dropdown.Menu>
+      </Dropdown.Popover>
+    </Dropdown>
+  );
+}
+
+export function TicketColumn({
+  color,
+  column,
+  icon,
+  kanban,
+}: {
+  color?: string;
+  column: string;
+  icon?: React.ReactNode;
+  kanban: UseKanbanReturn<Ticket>;
+}) {
+  const {renderDropIndicator} = useKanbanCardPlaceholder({
+    renderIndicator: (target) => <Kanban.DropIndicator target={target} />,
+  });
+  const {dragAndDropHooks, items} = useKanbanColumn(kanban, column, {renderDropIndicator});
+  const {open: openAddModal} = useContext(AddTaskModalContext);
+
+  return (
+    <Kanban.Column>
+      <Kanban.ColumnHeader>
+        {icon ? (
+          <Kanban.ColumnIndicator className={color}>{icon}</Kanban.ColumnIndicator>
+        ) : (
+          !!color && <Kanban.ColumnIndicator className={color} />
+        )}
+        <Kanban.ColumnTitle>{column}</Kanban.ColumnTitle>
+        <Kanban.ColumnCount>{items.length}</Kanban.ColumnCount>
+        <Kanban.ColumnActions>
+          <Button isIconOnly aria-label="Add task" size="sm" variant="ghost" onPress={openAddModal}>
+            <Plus />
+          </Button>
+          <ColumnOptionsDropdown column={column} kanban={kanban} />
+        </Kanban.ColumnActions>
+      </Kanban.ColumnHeader>
+      <Kanban.ColumnBody>
+        <Kanban.ScrollShadow className="max-h-[600px]">
+          <Kanban.CardList aria-label={column} dragAndDropHooks={dragAndDropHooks} items={items}>
+            {(item) => (
+              <Kanban.Card
+                className="[&>[data-slot=kanban-card-content]]:gap-0 [&>[data-slot=kanban-card-content]]:p-0"
+                textValue={item.title}
+              >
+                {!!item.image && (
+                  <img
+                    alt=""
+                    className="h-32 w-full rounded-lg object-cover"
+                    draggable={false}
+                    src={item.image}
+                  />
+                )}
+                <div className="flex flex-col gap-2">
+                  <span className="text-foreground leading-snug font-semibold">{item.title}</span>
+                  <Text className="text-muted line-clamp-2 text-sm" slot="description">
+                    {item.description}
+                  </Text>
+
+                  {!!item.tags && item.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {item.tags.map((tag) => (
+                        <Chip key={tag.label} color={tag.color} size="sm" variant="soft">
+                          {tag.label}
+                        </Chip>
+                      ))}
+                    </div>
+                  )}
+
+                  {item.progress != null && (
+                    <div className="flex items-center gap-2">
+                      <ProgressBar
+                        aria-label="Progress"
+                        className="flex-1"
+                        color="accent"
+                        size="sm"
+                        value={item.progress}
+                      >
+                        <ProgressBar.Track>
+                          <ProgressBar.Fill />
+                        </ProgressBar.Track>
+                      </ProgressBar>
+                      <span className="text-muted text-xs tabular-nums">{item.progress}%</span>
+                    </div>
+                  )}
+
+                  {!!(item.assignees || item.comments || item.attachments) && (
+                    <div className="mt-0.5 flex items-center justify-between">
+                      {item.assignees && item.assignees.length > 0 ? (
+                        <div className="flex -space-x-2">
+                          {item.assignees.slice(0, 3).map((a) => (
+                            <Avatar
+                              key={a.name}
+                              className="ring-background size-5 ring-2"
+                              size="sm"
+                            >
+                              <Avatar.Image alt={a.name} src={a.avatar} />
+                              <Avatar.Fallback>{a.name[0]}</Avatar.Fallback>
+                            </Avatar>
+                          ))}
+                          {item.assignees.length > 3 && (
+                            <Avatar className="ring-background size-5 ring-2" size="sm">
+                              <Avatar.Fallback className="text-xs">
+                                +{item.assignees.length - 3}
+                              </Avatar.Fallback>
+                            </Avatar>
+                          )}
+                        </div>
+                      ) : (
+                        <span />
+                      )}
+                      {!!(item.comments || item.attachments) && (
+                        <div className="text-muted flex items-center gap-2.5 text-xs">
+                          {!!item.comments && (
+                            <span className="flex items-center gap-1">
+                              <Comment className="size-3.5" />
+                              {item.comments}
+                            </span>
+                          )}
+                          {!!item.attachments && (
+                            <span className="flex items-center gap-1">
+                              <Paperclip className="size-3.5" />
+                              {item.attachments}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </Kanban.Card>
+            )}
+          </Kanban.CardList>
+        </Kanban.ScrollShadow>
+        <AddTaskButton />
+      </Kanban.ColumnBody>
+    </Kanban.Column>
+  );
+}
+```
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+The Kanban component uses these CSS classes:
+
+#### Base Classes
+
+* `.kanban`: Root board container. CSS grid with horizontal auto-flow and snap scrolling.
+* `.kanban--sm`: Small size. Narrower columns (`240px`), tighter gap (`12px`).
+* `.kanban--md`: Medium size (default). Standard columns (`280px`), default gap (`16px`).
+* `.kanban--lg`: Large size. Wider columns (`320px`), spacious gap (`20px`).
+
+#### Column Classes
+
+* `.kanban__column`: Individual column section. Flex column with snap-center alignment.
+* `.kanban__column-body`: Visual container for card list and add button. Rounded with `bg-default/40`.
+* `.kanban__card-list`: Scrollable GridList container with vertical gap between cards.
+* `.kanban__card-list--sm`: Small card list variant.
+* `.kanban__card-list--md`: Medium card list variant. Default.
+* `.kanban__card-list--lg`: Large card list variant.
+* `.kanban__scroll-shadow`: Optional ScrollShadow wrapper for constrained, scrollable columns.
+* `.kanban__drop-indicator`: Custom drop indicator with animated height via `--kanban-drop-height`.
+* `.kanban__empty`: Empty state placeholder centered inside an empty column.
+
+#### ColumnHeader Classes
+
+* `.kanban__column-header`: Header area with indicator, title, count, and action buttons.
+* `.kanban__column-actions`: Hover-reveal action buttons inside the header. Fades in on column header hover.
+* `.kanban__column-indicator`: Colored status dot (when empty) or icon container (when children are provided).
+* `.kanban__column-title`: Column heading text (`text-sm font-semibold`).
+* `.kanban__column-count`: Item count badge (`text-xs text-muted`).
+
+#### Card Classes
+
+* `.kanban__card`: Outer card wrapper (RAC `GridListItem`). Handles focus ring, cursor, and drag opacity.
+* `.kanban__card--sm`: Small card variant.
+* `.kanban__card--md`: Medium card variant.
+* `.kanban__card--lg`: Large card variant.
+* `.kanban__card-content`: Inner motion wrapper. Carries background (`bg-overlay`), rounded corners, shadow, and flex layout.
+* `.kanban__card-content--sm`: Small card content (`gap-1.5 p-2 text-xs`).
+* `.kanban__card-content--md`: Medium card content (`gap-2 p-3 text-sm`). Default.
+* `.kanban__card-content--lg`: Large card content (`gap-3 p-4 text-base`).
+* `.kanban__drag-handle`: Grip button, screen-reader-only by default. Reveals on focus.
 
 ### Interactive States
 
-- **Hover**: `.kanban__card:hover > .kanban__card-content` — applies `shadow-sm`.
-- **Selected**: `.kanban__card[data-selected="true"] > .kanban__card-content` — applies `bg-accent-soft`.
-- **Dragging**: `.kanban__card[data-dragging]` — reduced opacity (0.5).
-- **Focus visible**: `.kanban__card[data-focus-visible="true"]` — focus ring with `ring-2`.
-- **Disabled**: `.kanban__card[aria-disabled="true"]` — disabled opacity.
-- **Column actions reveal**: `.kanban__column-header:hover .kanban__column-actions` — opacity transitions to 1.
-- **Drop target**: `.kanban__drop-indicator[data-drop-target]` — border and animated height.
-- **Drag handle reveal**: `.kanban__card[data-focus-visible="true"] .kanban__drag-handle` — becomes visible (exits `sr-only`).
+* **Hover**: `.kanban__card:hover > .kanban__card-content` - applies `shadow-sm`.
+* **Selected**: `.kanban__card[data-selected="true"] > .kanban__card-content` - applies `bg-accent-soft`.
+* **Dragging**: `.kanban__card[data-dragging]` - reduced opacity (0.5).
+* **Focus visible**: `.kanban__card[data-focus-visible="true"]` - focus ring with `ring-2`.
+* **Disabled**: `.kanban__card[aria-disabled="true"]` - disabled opacity.
+* **Column actions reveal**: `.kanban__column-header:hover .kanban__column-actions` - opacity transitions to 1.
+* **Drop target**: `.kanban__drop-indicator[data-drop-target]` - border and animated height.
+* **Drag handle reveal**: `.kanban__card[data-focus-visible="true"] .kanban__drag-handle` - becomes visible (exits `sr-only`).
 
 ### CSS Variables
 
-- `--kanban-column-min-width` — Minimum column width (default: `280px`).
-- `--kanban-column-gap` — Gap between columns (default: `16px`).
-- `--kanban-column-height` — Column height reference (default: `480px`).
-- `--kanban-drop-height` — Drop indicator placeholder height. Set automatically by `useKanbanCardPlaceholder`.
+* `--kanban-column-min-width`: Minimum column width (default: `280px`).
+* `--kanban-column-gap`: Gap between columns (default: `16px`).
+* `--kanban-column-height`: Column height reference (default: `480px`).
+* `--kanban-drop-height`: Drop indicator placeholder height. Set automatically by `useKanbanCardPlaceholder`.
 
 ## API Reference
 
@@ -1024,7 +1878,7 @@ The scrollable card list backed by RAC `GridList`.
 | Prop               | Type                               | Default  | Description                                              |
 | ------------------ | ---------------------------------- | -------- | -------------------------------------------------------- |
 | `selectionMode`    | `"none" \| "single" \| "multiple"` | `"none"` | Selection behavior for cards.                            |
-| `renderEmptyState` | `() => ReactNode`                  | —        | Custom empty state content when the column has no cards. |
+| `renderEmptyState` | `() => ReactNode`                  | -        | Custom empty state content when the column has no cards. |
 
 Also supports all RAC [GridList](https://react-spectrum.adobe.com/react-aria/GridList.html) props.
 
@@ -1034,8 +1888,8 @@ An individual draggable card. Wraps content in a Motion `layout` animation for s
 
 | Prop        | Type                                        | Default | Description                                                        |
 | ----------- | ------------------------------------------- | ------- | ------------------------------------------------------------------ |
-| `textValue` | `string`                                    | —       | Accessible text value for the card.                                |
-| `children`  | `ReactNode \| ((renderProps) => ReactNode)` | —       | Card content. Can be a render function receiving RAC render props. |
+| `textValue` | `string`                                    | -       | Accessible text value for the card.                                |
+| `children`  | `ReactNode \| ((renderProps) => ReactNode)` | -       | Card content. Can be a render function receiving RAC render props. |
 
 Also supports all RAC [GridListItem](https://react-spectrum.adobe.com/react-aria/GridList.html#gridlistitem) props.
 
@@ -1045,7 +1899,7 @@ Visual drop indicator shown during drag operations. Supports animated height siz
 
 | Prop     | Type     | Default | Description                                                                                                      |
 | -------- | -------- | ------- | ---------------------------------------------------------------------------------------------------------------- |
-| `height` | `number` | —       | Height of the drop placeholder in pixels. Typically set to the dragged card's height via `--kanban-drop-height`. |
+| `height` | `number` | -       | Height of the drop placeholder in pixels. Typically set to the dragged card's height via `--kanban-drop-height`. |
 
 Also supports all RAC [DropIndicator](https://react-spectrum.adobe.com/react-aria/DropIndicator.html) props.
 
@@ -1065,21 +1919,21 @@ Also supports all [HeroUI ScrollShadow](https://heroui.com/docs/react/components
 
 A hook that manages the shared list data for the entire board.
 
-```tsx
+```ts
 const kanban = useKanban({
   initialItems: tasks,
-  getColumn: item => item.status,
-  setColumn: (item, column) => ({ ...item, status: column })
-})
+  getColumn: (item) => item.status,
+  setColumn: (item, column) => ({...item, status: column}),
+});
 ```
 
 **Options:**
 
 | Option         | Type                             | Default            | Description                                                            |
 | -------------- | -------------------------------- | ------------------ | ---------------------------------------------------------------------- |
-| `initialItems` | `T[]`                            | —                  | Items to populate the board with.                                      |
-| `getColumn`    | `(item: T) => string`            | —                  | Return the column identifier for a given item.                         |
-| `setColumn`    | `(item: T, column: string) => T` | —                  | Return a copy of the item assigned to a new column.                    |
+| `initialItems` | `T[]`                            | -                  | Items to populate the board with.                                      |
+| `getColumn`    | `(item: T) => string`            | -                  | Return the column identifier for a given item.                         |
+| `setColumn`    | `(item: T, column: string) => T` | -                  | Return a copy of the item assigned to a new column.                    |
 | `dragType`     | `string`                         | `"kanban-item-id"` | Custom MIME-like drag type for transferring item keys between columns. |
 | `getKey`       | `(item: T) => string \| number`  | `item.id`          | Derive a unique key from each item.                                    |
 
@@ -1100,17 +1954,17 @@ const kanban = useKanban({
 
 A hook that provides filtered items and drag-and-drop hooks for a single column.
 
-```tsx
-const { items, dragAndDropHooks } = useKanbanColumn(kanban, 'In Progress', {
-  renderDropIndicator
-})
+```ts
+const {items, dragAndDropHooks} = useKanbanColumn(kanban, "In Progress", {
+  renderDropIndicator,
+});
 ```
 
 | Option                        | Type                      | Default | Description                                    |
 | ----------------------------- | ------------------------- | ------- | ---------------------------------------------- |
-| `kanban`                      | `UseKanbanReturn<T>`      | —       | The kanban instance from `useKanban`.          |
-| `column`                      | `string`                  | —       | The column identifier to filter items by.      |
-| `options.renderDropIndicator` | `(target) => JSX.Element` | —       | Override the default drop indicator rendering. |
+| `kanban`                      | `UseKanbanReturn<T>`      | -       | The kanban instance from `useKanban`.          |
+| `column`                      | `string`                  | -       | The column identifier to filter items by.      |
+| `options.renderDropIndicator` | `(target) => JSX.Element` | -       | Override the default drop indicator rendering. |
 
 **Returns:**
 
@@ -1124,13 +1978,13 @@ const { items, dragAndDropHooks } = useKanbanColumn(kanban, 'In Progress', {
 A hook that measures the dragged card's height and writes it as a CSS variable for card-sized drop indicators.
 
 ```tsx
-const { renderDropIndicator } = useKanbanCardPlaceholder({
-  renderIndicator: target => <Kanban.DropIndicator target={target} />
-})
+const {renderDropIndicator} = useKanbanCardPlaceholder({
+  renderIndicator: (target) => <Kanban.DropIndicator target={target} />,
+});
 ```
 
 | Option            | Type                                  | Default | Description                                                                         |
 | ----------------- | ------------------------------------- | ------- | ----------------------------------------------------------------------------------- |
-| `renderIndicator` | `(target: DropTarget) => JSX.Element` | —       | Render function that receives the drop target and returns a custom `DropIndicator`. |
+| `renderIndicator` | `(target: DropTarget) => JSX.Element` | -       | Render function that receives the drop target and returns a custom `DropIndicator`. |
 
-**Returns:** `{ renderDropIndicator }` — pass to `useKanbanColumn` options.
+**Returns:** `{ renderDropIndicator }` - pass to `useKanbanColumn` options.

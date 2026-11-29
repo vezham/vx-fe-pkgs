@@ -1,22 +1,19 @@
 ---
-title: 'Trend Chip'
-description: 'A React trend chip for web metrics with direction, percentage, icon, and contextual suffix.'
+title: "Trend Chip"
+description: "A React trend chip for web metrics with direction, percentage, icon, and contextual suffix."
 sourceUrl: https://heroui.pro/docs/react/components/trend-chip
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
 <ComponentPreview name="pro-trend-chip-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { TrendChip } from '@vezham/react-pro-v3'
+import {TrendChip} from "@vezham/react-pro-v3";
 
 export function Default() {
   return (
@@ -25,39 +22,152 @@ export function Default() {
       <TrendChip trend="down">-2.1%</TrendChip>
       <TrendChip trend="neutral">0.0%</TrendChip>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 ## Anatomy
 
-Import the TrendChip component and access all parts using dot notation.
-
 ```tsx
-import { TrendChip } from '@vezham/react-pro-v3'
+import {TrendChip} from "@vezham/react-pro-v3";
 
 <TrendChip>
-  <TrendChip.Prefix />
-  <TrendChip.Indicator />
-  <TrendChip.Suffix />
-</TrendChip>
+  <TrendChip.Indicator /> {/* Optional: custom icon */}
+  <TrendChip.Prefix /> {/* Optional */}
+  +3.3%
+  <TrendChip.Suffix /> {/* Optional */}
+</TrendChip>;
 ```
+
+## Variants
+
+<ComponentPreview name="pro-trend-chip-variants">
+
+````tsx
+"use client";
+
+import {TrendChip} from "@vezham/react-pro-v3";
+
+export function Variants() {
+  return (
+    <div className="flex flex-col gap-3 rounded-2xl p-6">
+      {(["primary", "secondary", "tertiary", "soft"] as const).map((v) => (
+        <div key={v} className="flex items-center gap-3">
+          <span className="text-muted w-20 text-xs">{v}</span>
+          <TrendChip trend="up" variant={v}>
+            +3.3%
+          </TrendChip>
+          <TrendChip trend="down" variant={v}>
+            -2.1%
+          </TrendChip>
+          <TrendChip trend="neutral" variant={v}>
+            0.0%
+          </TrendChip>
+        </div>
+      ))}
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Sizes
+
+<ComponentPreview name="pro-trend-chip-sizes">
+
+````tsx
+"use client";
+
+import {TrendChip} from "@vezham/react-pro-v3";
+
+export function Sizes() {
+  return (
+    <div className="flex items-center gap-3 rounded-2xl p-6">
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <TrendChip key={size} size={size} trend="up">
+          +3.3%
+        </TrendChip>
+      ))}
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Prefix And Suffix
+
+<ComponentPreview name="pro-trend-chip-prefix-and-suffix">
+
+````tsx
+"use client";
+
+import {TrendChip} from "@vezham/react-pro-v3";
+
+export function PrefixAndSuffix() {
+  return (
+    <div className="flex flex-col items-start gap-3 rounded-2xl p-6">
+      <TrendChip trend="up">
+        <TrendChip.Prefix>+$</TrendChip.Prefix>
+        1,234
+      </TrendChip>
+
+      <TrendChip trend="down">
+        -5.9%
+        <TrendChip.Suffix>vs last month</TrendChip.Suffix>
+      </TrendChip>
+
+      <TrendChip trend="up">
+        <TrendChip.Prefix>+</TrendChip.Prefix>
+        3.3%
+        <TrendChip.Suffix>MoM</TrendChip.Suffix>
+      </TrendChip>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Tabular Nums
+
+<ComponentPreview name="pro-trend-chip-tabular-nums">
+
+````tsx
+"use client";
+
+import {TrendChip} from "@vezham/react-pro-v3";
+
+export function TabularNums() {
+  return (
+    <div className="flex flex-col items-start gap-2 rounded-2xl p-6">
+      <TrendChip trend="up">+1.1%</TrendChip>
+      <TrendChip trend="up">+22.2%</TrendChip>
+      <TrendChip trend="down">-333.3%</TrendChip>
+      <TrendChip trend="neutral">0.0%</TrendChip>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
 
 ## Custom Indicator
 
 <ComponentPreview name="pro-trend-chip-custom-indicator">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import ArrowDown from '@gravity-ui/icons/ArrowDown'
-import ArrowUp from '@gravity-ui/icons/ArrowUp'
-import Flame from '@gravity-ui/icons/Flame'
-import Thunderbolt from '@gravity-ui/icons/Thunderbolt'
+import ArrowDown from "@gravity-ui/icons/ArrowDown";
+import ArrowUp from "@gravity-ui/icons/ArrowUp";
+import Flame from "@gravity-ui/icons/Flame";
+import Thunderbolt from "@gravity-ui/icons/Thunderbolt";
 
-import { TrendChip } from '@vezham/react-pro-v3'
+import {TrendChip} from "@vezham/react-pro-v3";
 
 export function CustomIndicator() {
   return (
@@ -90,145 +200,37 @@ export function CustomIndicator() {
         0.0%
       </TrendChip>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## Prefix And Suffix
+## Styling Reference
 
-<ComponentPreview name="pro-trend-chip-prefix-and-suffix">
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-```tsx
-'use client'
+### CSS Classes
 
-import { TrendChip } from '@vezham/react-pro-v3'
+The Trend Chip component uses these CSS classes:
 
-export function PrefixAndSuffix() {
-  return (
-    <div className="flex flex-col items-start gap-3 rounded-2xl p-6">
-      <TrendChip trend="up">
-        <TrendChip.Prefix>+$</TrendChip.Prefix>
-        1,234
-      </TrendChip>
+#### Base Classes
 
-      <TrendChip trend="down">
-        -5.9%
-        <TrendChip.Suffix>vs last month</TrendChip.Suffix>
-      </TrendChip>
+* `.trend-chip`: Base chip wrapper
+* `.trend-chip__indicator`: Trend arrow icon
+* `.trend-chip__value`: Numeric value text
+* `.trend-chip__prefix`: Text before the value
+* `.trend-chip__suffix`: Text after the value
 
-      <TrendChip trend="up">
-        <TrendChip.Prefix>+</TrendChip.Prefix>
-        3.3%
-        <TrendChip.Suffix>MoM</TrendChip.Suffix>
-      </TrendChip>
-    </div>
-  )
-}
-```
+#### Size Classes
 
-</ComponentPreview>
-
-## Sizes
-
-<ComponentPreview name="pro-trend-chip-sizes">
-
-```tsx
-'use client'
-
-import { TrendChip } from '@vezham/react-pro-v3'
-
-export function Sizes() {
-  return (
-    <div className="flex items-center gap-3 rounded-2xl p-6">
-      {(['sm', 'md', 'lg'] as const).map(size => (
-        <TrendChip key={size} size={size} trend="up">
-          +3.3%
-        </TrendChip>
-      ))}
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Tabular Nums
-
-<ComponentPreview name="pro-trend-chip-tabular-nums">
-
-```tsx
-'use client'
-
-import { TrendChip } from '@vezham/react-pro-v3'
-
-export function TabularNums() {
-  return (
-    <div className="flex flex-col items-start gap-2 rounded-2xl p-6">
-      <TrendChip trend="up">+1.1%</TrendChip>
-      <TrendChip trend="up">+22.2%</TrendChip>
-      <TrendChip trend="down">-333.3%</TrendChip>
-      <TrendChip trend="neutral">0.0%</TrendChip>
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Variants
-
-<ComponentPreview name="pro-trend-chip-variants">
-
-```tsx
-'use client'
-
-import { TrendChip } from '@vezham/react-pro-v3'
-
-export function Variants() {
-  return (
-    <div className="flex flex-col gap-3 rounded-2xl p-6">
-      {(['primary', 'secondary', 'tertiary', 'soft'] as const).map(v => (
-        <div key={v} className="flex items-center gap-3">
-          <span className="text-muted w-20 text-xs">{v}</span>
-          <TrendChip trend="up" variant={v}>
-            +3.3%
-          </TrendChip>
-          <TrendChip trend="down" variant={v}>
-            -2.1%
-          </TrendChip>
-          <TrendChip trend="neutral" variant={v}>
-            0.0%
-          </TrendChip>
-        </div>
-      ))}
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
-
-## CSS Classes
-
-### Base & Size Classes
-
-- `.trend-chip` - Base chip wrapper
-- `.trend-chip--sm` - Small size (default)
-- `.trend-chip--md` - Medium size
-- `.trend-chip--lg` - Large size
-
-### Element Classes
-
-- `.trend-chip__indicator` - Trend arrow icon
-- `.trend-chip__value` - Numeric value text
-- `.trend-chip__prefix` - Text before the value
-- `.trend-chip__suffix` - Text after the value
+* `.trend-chip--sm`: Small size (default)
+* `.trend-chip--md`: Medium size
+* `.trend-chip--lg`: Large size
 
 ### Data Attributes
 
-- `[data-trend="up"]` / `[data-trend="down"]` / `[data-trend="neutral"]` on the root - Current trend direction
+* `[data-trend="up"]` / `[data-trend="down"]` / `[data-trend="neutral"]` on the root - Current trend direction
 
 ## API Reference
 

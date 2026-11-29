@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Resizable } from '@vezham/react-pro-v3/resizable'
+import {Resizable} from "@vezham/react-pro-v3/resizable";
 
 export function Vertical() {
   return (
@@ -20,5 +20,5 @@ export function Vertical() {
         </Resizable.Panel>
       </Resizable>
     </div>
-  )
+  );
 }

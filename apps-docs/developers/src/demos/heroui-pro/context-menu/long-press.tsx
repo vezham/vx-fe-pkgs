@@ -1,8 +1,9 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { ContextMenu } from '@vezham/react-pro-v3'
-import { Label } from '@vezham/react-v3'
+import {Label} from "@vezham/react-v3";
+
+import {ContextMenu} from "@vezham/react-pro-v3";
 
 export function LongPress() {
   return (
@@ -33,5 +34,5 @@ export function LongPress() {
         </ContextMenu.Menu>
       </ContextMenu.Popover>
     </ContextMenu>
-  )
+  );
 }

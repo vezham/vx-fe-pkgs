@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { NativeSelect } from '@vezham/react-pro-v3'
+import {NativeSelect} from "@vezham/react-pro-v3";
 
 export function WithGroups() {
   return (
@@ -15,30 +15,18 @@ export function WithGroups() {
             <NativeSelect.Option value="devops">DevOps</NativeSelect.Option>
           </NativeSelect.OptGroup>
           <NativeSelect.OptGroup label="Sales">
-            <NativeSelect.Option value="sales-rep">
-              Sales Rep
-            </NativeSelect.Option>
-            <NativeSelect.Option value="account-manager">
-              Account Manager
-            </NativeSelect.Option>
-            <NativeSelect.Option value="sales-director">
-              Sales Director
-            </NativeSelect.Option>
+            <NativeSelect.Option value="sales-rep">Sales Rep</NativeSelect.Option>
+            <NativeSelect.Option value="account-manager">Account Manager</NativeSelect.Option>
+            <NativeSelect.Option value="sales-director">Sales Director</NativeSelect.Option>
           </NativeSelect.OptGroup>
           <NativeSelect.OptGroup label="Operations">
-            <NativeSelect.Option value="support">
-              Customer Support
-            </NativeSelect.Option>
-            <NativeSelect.Option value="product-manager">
-              Product Manager
-            </NativeSelect.Option>
-            <NativeSelect.Option value="ops-manager">
-              Operations Manager
-            </NativeSelect.Option>
+            <NativeSelect.Option value="support">Customer Support</NativeSelect.Option>
+            <NativeSelect.Option value="product-manager">Product Manager</NativeSelect.Option>
+            <NativeSelect.Option value="ops-manager">Operations Manager</NativeSelect.Option>
           </NativeSelect.OptGroup>
           <NativeSelect.Indicator />
         </NativeSelect.Trigger>
       </NativeSelect>
     </div>
-  )
+  );
 }

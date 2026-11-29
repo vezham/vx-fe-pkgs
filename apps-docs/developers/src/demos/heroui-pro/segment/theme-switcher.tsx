@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Segment } from '@vezham/react-pro-v3'
+import {Segment} from "@vezham/react-pro-v3";
 
 export function ThemeSwitcher() {
   return (
@@ -25,10 +25,11 @@ export function ThemeSwitcher() {
           strokeLinejoin="round"
           strokeWidth="2"
           viewBox="0 0 24 24"
-          width="16">
+          width="16"
+        >
           <path d="M3 5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm4 15h10m-8-4v4m6-4v4" />
         </svg>
       </Segment.Item>
     </Segment>
-  )
+  );
 }

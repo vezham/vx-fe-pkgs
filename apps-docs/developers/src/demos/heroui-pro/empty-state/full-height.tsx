@@ -1,10 +1,10 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Person } from '@gravity-ui/icons'
+import {Person} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
 
-import { EmptyState } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
+import {EmptyState} from "@vezham/react-pro-v3";
 
 export function FullHeight() {
   return (
@@ -16,8 +16,7 @@ export function FullHeight() {
           </EmptyState.Media>
           <EmptyState.Title>No Results Found</EmptyState.Title>
           <EmptyState.Description className="max-w-xs text-pretty">
-            We couldn&apos;t find anything matching your search. Try adjusting
-            your filters.
+            We couldn&apos;t find anything matching your search. Try adjusting your filters.
           </EmptyState.Description>
         </EmptyState.Header>
         <EmptyState.Content>
@@ -27,5 +26,5 @@ export function FullHeight() {
         </EmptyState.Content>
       </EmptyState>
     </div>
-  )
+  );
 }

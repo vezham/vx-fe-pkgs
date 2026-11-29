@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { ChartTooltip } from '@vezham/react-pro-v3'
+import {ChartTooltip} from "@vezham/react-pro-v3";
 
 export function Inactive() {
   return (
@@ -16,5 +16,5 @@ export function Inactive() {
         <span className="text-muted text-xs">(empty — tooltip hidden)</span>
       </div>
     </div>
-  )
+  );
 }

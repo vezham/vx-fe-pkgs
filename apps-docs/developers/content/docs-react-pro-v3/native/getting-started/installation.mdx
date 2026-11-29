@@ -1,26 +1,19 @@
 ---
-title: 'Installation'
-description: 'Set up HeroUI Native Pro in your project'
+title: "Installation"
+description: "Set up HeroUI Native Pro in your project"
 sourceUrl: https://heroui.pro/docs/native/getting-started/installation
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Requirements
 
-- Bare [React Native](https://reactnative.dev/) or [Expo](https://expo.dev/)
-- [Tailwind CSS v4](https://tailwindcss.com/) via [Uniwind](https://uniwind.dev/)
-- [HeroUI Native OSS](https://heroui.com/docs/native/getting-started) (`heroui-native`)
+* Bare [React Native](https://reactnative.dev/) or [Expo](https://expo.dev/)
+* [Tailwind CSS v4](https://tailwindcss.com/) via [Uniwind](https://uniwind.dev/)
+* [HeroUI Native OSS](https://heroui.com/docs/native/getting-started) (`heroui-native`)
 
 <Callout type="info">
-  If you haven't set up HeroUI Native OSS yet, follow the [HeroUI Native Quick
-  Start](https://heroui.com/docs/native/getting-started/quick-start) first.
+  If you haven't set up HeroUI Native OSS yet, follow the [HeroUI Native Quick Start](https://heroui.com/docs/native/getting-started/quick-start) first.
 </Callout>
 
 ## Login
@@ -34,7 +27,11 @@ Run the HeroUI Pro CLI and log in with your GitHub account:
     ```
   </Tab>
 
-<Tab value="bunx">```bash bunx heroui-pro@latest login ```</Tab>
+  <Tab value="bunx">
+    ```bash
+    bunx heroui-pro@latest login
+    ```
+  </Tab>
 
   <Tab value="pnpm">
     ```bash
@@ -61,7 +58,11 @@ Once logged in, run:
     ```
   </Tab>
 
-<Tab value="bunx">```bash bunx heroui-pro@latest install ```</Tab>
+  <Tab value="bunx">
+    ```bash
+    bunx heroui-pro@latest install
+    ```
+  </Tab>
 
   <Tab value="pnpm">
     ```bash
@@ -75,7 +76,7 @@ The CLI handles everything automatically:
 1. **Adds `heroui-native-pro`** to your project (if not already present)
 2. **Downloads Pro components** from the CDN using your license
 3. **Detects missing peer dependencies** (like `@internationalized/date` for date components) and installs them
-4. **Configures your package manager** — for pnpm and bun, offers to allowlist the postinstall script so future installs work seamlessly
+4. **Configures your package manager**: for pnpm and bun, offers to allowlist the postinstall script so future installs work seamlessly
 
 After installation completes you'll see:
 
@@ -85,9 +86,7 @@ After installation completes you'll see:
 ```
 
 <Callout type="info">
-  You can also use the **interactive menu** by running `npx heroui-pro` with no
-  arguments. It provides a guided flow for login, installation, and account
-  management.
+  You can also use the **interactive menu** by running `npx heroui-pro` with no arguments. It provides a guided flow for login, installation, and account management.
 </Callout>
 
 ## Configure global.css
@@ -105,23 +104,22 @@ Add the HeroUI Native Pro source path to your `global.css` file so Tailwind can 
 @source './node_modules/heroui-native/lib';
 /* [!code highlight] */
 @source './node_modules/heroui-native-pro/lib';
+
 ```
 
 <Callout type="warning">
-  The `@source` path is relative to your `global.css` file. Adjust accordingly
-  if your CSS file is not at the project root (e.g.,
-  `../node_modules/heroui-native-pro/lib` if `global.css` is in `app/`).
+  The `@source` path is relative to your `global.css` file. Adjust accordingly if your CSS file is not at the project root (e.g., `../node_modules/heroui-native-pro/lib` if `global.css` is in `app/`).
 </Callout>
 
 ## Use a Pro Component
 
 ```tsx
-import { Stepper } from 'heroui-native-pro'
-import { View } from 'react-native'
+import { Stepper } from 'heroui-native-pro';
+import { View } from 'react-native';
 
 export default function MyComponent() {
   return (
-    <View className="bg-background flex-1 justify-center p-4">
+    <View className="flex-1 justify-center bg-background p-4">
       <Stepper>
         <Stepper.Step>
           <Stepper.Rail />
@@ -139,8 +137,9 @@ export default function MyComponent() {
         </Stepper.Step>
       </Stepper>
     </View>
-  )
+  );
 }
+
 ```
 
 ## CLI Reference
@@ -168,7 +167,6 @@ Set the `HEROUI_AUTH_TOKEN` environment variable in your CI pipeline:
     env:
       HEROUI_AUTH_TOKEN: ${{ secrets.HEROUI_AUTH_TOKEN }}
     ```
-
   </Tab>
 
   <Tab value="EAS / Expo">
@@ -177,7 +175,6 @@ Set the `HEROUI_AUTH_TOKEN` environment variable in your CI pipeline:
     ```bash
     eas env:create --name HEROUI_AUTH_TOKEN --value your-cicd-token --scope project --visibility secret
     ```
-
   </Tab>
 
   <Tab value="General">
@@ -188,19 +185,14 @@ Set the `HEROUI_AUTH_TOKEN` environment variable in your CI pipeline:
   </Tab>
 </Tabs>
 
-When `HEROUI_AUTH_TOKEN` is set, the postinstall script automatically authenticates and downloads Pro artifacts — no interactive login needed. This works with all package managers.
+When `HEROUI_AUTH_TOKEN` is set, the postinstall script automatically authenticates and downloads Pro artifacts: no interactive login needed. This works with all package managers.
 
 <Callout type="warning">
-  Use your **CI/CD token** for pipelines, not your personal token. CI/CD tokens
-  are scoped to your license and can be rotated independently from the
-  [dashboard](https://heroui.pro/dashboard).
+  Use your **CI/CD token** for pipelines, not your personal token. CI/CD tokens are scoped to your license and can be rotated independently from the [dashboard](https://heroui.pro/dashboard).
 </Callout>
 
 <Callout type="info">
-  Each install that cannot reuse a cached package counts against the daily CDN
-  download limit. Cache the package manager store and `node_modules` so
-  unchanged builds do not download HeroUI Native again. See [CI
-  caching](/docs/ui/react-pro-v3/native/getting-started/ci-caching).
+  Each install that cannot reuse a cached package counts against the daily CDN download limit. Cache the package manager store and `node_modules` so unchanged builds do not download HeroUI Native again. See [CI caching](/docs/ui/react-pro-v3/native/getting-started/ci-caching).
 </Callout>
 
 ## Verify Installation
@@ -224,10 +216,10 @@ Try running the CLI with elevated permissions or check that your package manager
 
 **pnpm or bun: postinstall didn't run**
 
-The CLI handles this automatically — `heroui-pro install` downloads artifacts directly and offers to configure your `package.json` so future installs work natively. If you prefer to configure it manually:
+The CLI handles this automatically: `heroui-pro install` downloads artifacts directly and offers to configure your `package.json` so future installs work natively. If you prefer to configure it manually:
 
-- **bun**: add `"trustedDependencies": ["heroui-pro", "heroui-native-pro"]` to `package.json`
-- **pnpm**: add `"pnpm": { "onlyBuiltDependencies": ["heroui-pro", "heroui-native-pro"] }` to `package.json`
+* **bun**: add `"trustedDependencies": ["heroui-pro", "heroui-native-pro"]` to `package.json`
+* **pnpm**: add `"pnpm": { "onlyBuiltDependencies": ["heroui-pro", "heroui-native-pro"] }` to `package.json`
 
 **Yarn Berry (PnP) not supported**
 
@@ -241,6 +233,6 @@ Still having issues? Contact [support@heroui.pro](mailto:support@heroui.pro) or 
 
 ## What's Next?
 
-- [Browse Components](../components) — See all available Pro components
-- [Provider](./provider) — Configure the HeroUI Native provider for your app
-- [Agent Skills](./agent-skills) — Set up AI tools for HeroUI Native Pro development
+* [Browse Components](../components): See all available Pro components
+* [Provider](./provider): Configure the HeroUI Native provider for your app
+* [Agent Skills](./agent-skills): Set up AI tools for HeroUI Native Pro development

@@ -1,8 +1,9 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { CellColorPicker } from '@vezham/react-pro-v3'
-import { ColorArea, ColorSlider, Label } from '@vezham/react-v3'
+import {ColorArea, ColorSlider, Label} from "@vezham/react-v3";
+
+import {CellColorPicker} from "@vezham/react-pro-v3";
 
 export function Default() {
   return (
@@ -19,14 +20,11 @@ export function Default() {
             className="max-w-full"
             colorSpace="hsb"
             xChannel="saturation"
-            yChannel="brightness">
+            yChannel="brightness"
+          >
             <ColorArea.Thumb />
           </ColorArea>
-          <ColorSlider
-            aria-label="Hue"
-            channel="hue"
-            className="gap-1 px-1"
-            colorSpace="hsb">
+          <ColorSlider aria-label="Hue" channel="hue" className="gap-1 px-1" colorSpace="hsb">
             <Label>Hue</Label>
             <ColorSlider.Output className="text-muted" />
             <ColorSlider.Track>
@@ -36,5 +34,5 @@ export function Default() {
         </CellColorPicker.Popover>
       </CellColorPicker>
     </div>
-  )
+  );
 }

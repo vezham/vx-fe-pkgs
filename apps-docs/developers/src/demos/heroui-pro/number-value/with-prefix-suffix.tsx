@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { NumberValue } from '@vezham/react-pro-v3'
+import {NumberValue} from "@vezham/react-pro-v3";
 
 export function WithPrefixSuffix() {
   return (
@@ -9,7 +9,8 @@ export function WithPrefixSuffix() {
       <NumberValue
         className="text-foreground text-2xl font-semibold"
         maximumFractionDigits={0}
-        value={228441}>
+        value={228441}
+      >
         <NumberValue.Suffix>
           <span className="text-muted ml-1 text-sm font-normal">revenue</span>
         </NumberValue.Suffix>
@@ -18,7 +19,8 @@ export function WithPrefixSuffix() {
       <NumberValue
         className="text-foreground text-2xl font-semibold"
         notation="compact"
-        value={1234567}>
+        value={1234567}
+      >
         <NumberValue.Suffix>
           <span className="text-muted ml-1 text-sm font-normal">users</span>
         </NumberValue.Suffix>
@@ -28,11 +30,12 @@ export function WithPrefixSuffix() {
         className="text-foreground text-2xl font-semibold"
         currency="USD"
         style="currency"
-        value={99.99}>
+        value={99.99}
+      >
         <NumberValue.Suffix>
           <span className="text-muted ml-1 text-sm font-normal">/month</span>
         </NumberValue.Suffix>
       </NumberValue>
     </div>
-  )
+  );
 }

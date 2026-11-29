@@ -1,16 +1,10 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import {
-  ChevronRight,
-  Globe,
-  Key as KeyIcon,
-  Moon,
-  Person
-} from '@gravity-ui/icons'
+import {ChevronRight, Globe, Key as KeyIcon, Moon, Person} from "@gravity-ui/icons";
+import {Button, Separator, Switch} from "@vezham/react-v3";
 
-import { ItemCard, ItemCardGroup } from '@vezham/react-pro-v3'
-import { Button, Separator, Switch } from '@vezham/react-v3'
+import {ItemCard, ItemCardGroup} from "@vezham/react-pro-v3";
 
 export function MultipleSections() {
   return (
@@ -26,9 +20,7 @@ export function MultipleSections() {
           </ItemCard.Icon>
           <ItemCard.Content>
             <ItemCard.Title>Profile</ItemCard.Title>
-            <ItemCard.Description>
-              Update your personal information
-            </ItemCard.Description>
+            <ItemCard.Description>Update your personal information</ItemCard.Description>
           </ItemCard.Content>
           <ItemCard.Action>
             <ChevronRight className="text-muted size-4 rtl:-scale-x-100" />
@@ -41,9 +33,7 @@ export function MultipleSections() {
           </ItemCard.Icon>
           <ItemCard.Content>
             <ItemCard.Title>Security</ItemCard.Title>
-            <ItemCard.Description>
-              Manage passwords and 2FA
-            </ItemCard.Description>
+            <ItemCard.Description>Manage passwords and 2FA</ItemCard.Description>
           </ItemCard.Content>
           <ItemCard.Action>
             <ChevronRight className="text-muted size-4 rtl:-scale-x-100" />
@@ -62,9 +52,7 @@ export function MultipleSections() {
           </ItemCard.Icon>
           <ItemCard.Content>
             <ItemCard.Title>Language</ItemCard.Title>
-            <ItemCard.Description>
-              Choose your preferred language
-            </ItemCard.Description>
+            <ItemCard.Description>Choose your preferred language</ItemCard.Description>
           </ItemCard.Content>
           <ItemCard.Action>
             <Button size="sm" variant="outline">
@@ -79,9 +67,7 @@ export function MultipleSections() {
           </ItemCard.Icon>
           <ItemCard.Content>
             <ItemCard.Title>Dark mode</ItemCard.Title>
-            <ItemCard.Description>
-              Use dark theme across the app
-            </ItemCard.Description>
+            <ItemCard.Description>Use dark theme across the app</ItemCard.Description>
           </ItemCard.Content>
           <ItemCard.Action>
             <Switch aria-label="Switch Dark mode">
@@ -95,5 +81,5 @@ export function MultipleSections() {
         </ItemCard>
       </ItemCardGroup>
     </div>
-  )
+  );
 }

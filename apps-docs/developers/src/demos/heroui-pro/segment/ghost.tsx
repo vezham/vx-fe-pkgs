@@ -1,26 +1,26 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Segment } from '@vezham/react-pro-v3'
+import {Segment} from "@vezham/react-pro-v3";
 
 const tabs = [
-  { id: '1w', label: '1W' },
-  { id: '4w', label: '4W' },
-  { id: '1y', label: '1Y' },
-  { id: 'mtd', label: 'MTD' },
-  { id: 'qtd', label: 'QTD' },
-  { id: 'ytd', label: 'YTD' },
-  { id: 'all', label: 'ALL' }
-]
+  {id: "1w", label: "1W"},
+  {id: "4w", label: "4W"},
+  {id: "1y", label: "1Y"},
+  {id: "mtd", label: "MTD"},
+  {id: "qtd", label: "QTD"},
+  {id: "ytd", label: "YTD"},
+  {id: "all", label: "ALL"},
+];
 
 export function Ghost() {
   return (
     <Segment defaultSelectedKey="mtd" size="sm" variant="ghost">
-      {tabs.map(tab => (
+      {tabs.map((tab) => (
         <Segment.Item key={tab.id} id={tab.id}>
           {tab.label}
         </Segment.Item>
       ))}
     </Segment>
-  )
+  );
 }

@@ -1,22 +1,16 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import {
-  ChartLine,
-  CircleCheckFill,
-  Flag,
-  Megaphone,
-  ShieldCheck
-} from '@gravity-ui/icons'
+import {ChartLine, CircleCheckFill, Flag, Megaphone, ShieldCheck} from "@gravity-ui/icons";
+import {Card, Chip, Link} from "@vezham/react-v3";
 
-import { Timeline } from '@vezham/react-pro-v3'
-import { Card, Chip, Link } from '@vezham/react-v3'
+import {Timeline} from "@vezham/react-pro-v3";
 
 const launchReviews = [
   {
     description: (
       <>
-        Invoice copy, empty states, and seat-change messages passed the{' '}
+        Invoice copy, empty states, and seat-change messages passed the{" "}
         <Link className="text-xs" href="#">
           annotation review
         </Link>
@@ -24,92 +18,90 @@ const launchReviews = [
       </>
     ),
     icon: Flag,
-    lane: 'Design',
-    laneColor: 'default',
+    lane: "Design",
+    laneColor: "default",
     metrics: [
-      { label: 'Screens', value: '18' },
-      { label: 'Open notes', value: '2' }
+      {label: "Screens", value: "18"},
+      {label: "Open notes", value: "2"},
     ],
-    owner: 'Nina Park',
-    status: 'default',
-    time: '09:15',
-    title: 'Checkout language approved'
+    owner: "Nina Park",
+    status: "default",
+    time: "09:15",
+    title: "Checkout language approved",
   },
   {
     description:
-      'Fraud review added a manual hold rule for high-value upgrades during the first rollout window.',
+      "Fraud review added a manual hold rule for high-value upgrades during the first rollout window.",
     icon: ShieldCheck,
-    lane: 'Risk',
-    laneColor: 'warning',
+    lane: "Risk",
+    laneColor: "warning",
     metrics: [
-      { label: 'Threshold', value: '$750' },
-      { label: 'Review SLA', value: '4 h' }
+      {label: "Threshold", value: "$750"},
+      {label: "Review SLA", value: "4 h"},
     ],
-    owner: 'Omar Lee',
-    status: 'warning',
-    time: '10:40',
-    title: 'Upgrade holds confirmed'
+    owner: "Omar Lee",
+    status: "warning",
+    time: "10:40",
+    title: "Upgrade holds confirmed",
   },
   {
     description:
-      'Billing telemetry is flowing into the release dashboard with workspace and plan dimensions.',
+      "Billing telemetry is flowing into the release dashboard with workspace and plan dimensions.",
     icon: ChartLine,
-    lane: 'Data',
-    laneColor: 'accent',
+    lane: "Data",
+    laneColor: "accent",
     metrics: [
-      { label: 'Events', value: '12' },
-      { label: 'Lag', value: '42 s' }
+      {label: "Events", value: "12"},
+      {label: "Lag", value: "42 s"},
     ],
-    owner: 'Maya Hart',
-    status: 'default',
-    time: '12:05',
-    title: 'Metrics dashboard connected'
+    owner: "Maya Hart",
+    status: "default",
+    time: "12:05",
+    title: "Metrics dashboard connected",
   },
   {
     description:
-      'Support macros, changelog copy, and escalation routing are scheduled for the release window.',
+      "Support macros, changelog copy, and escalation routing are scheduled for the release window.",
     icon: Megaphone,
-    lane: 'Ops',
-    laneColor: 'default',
+    lane: "Ops",
+    laneColor: "default",
     metrics: [
-      { label: 'Macros', value: '6' },
-      { label: 'Regions', value: '3' }
+      {label: "Macros", value: "6"},
+      {label: "Regions", value: "3"},
     ],
-    owner: 'Priya Shah',
-    status: 'default',
-    time: '13:30',
-    title: 'Customer messaging staged'
+    owner: "Priya Shah",
+    status: "default",
+    time: "13:30",
+    title: "Customer messaging staged",
   },
   {
     description:
-      'The rollback owner, dashboard links, and launch channel are pinned for the final go-live check.',
+      "The rollback owner, dashboard links, and launch channel are pinned for the final go-live check.",
     icon: CircleCheckFill,
-    lane: 'Launch',
-    laneColor: 'success',
+    lane: "Launch",
+    laneColor: "success",
     metrics: [
-      { label: 'Checks', value: '9/9' },
-      { label: 'Window', value: '15 min' }
+      {label: "Checks", value: "9/9"},
+      {label: "Window", value: "15 min"},
     ],
-    owner: 'Eli Wong',
-    status: 'success',
-    time: '15:00',
-    title: 'Release checklist signed'
-  }
-] as const
+    owner: "Eli Wong",
+    status: "success",
+    time: "15:00",
+    title: "Release checklist signed",
+  },
+] as const;
 
 export function SplitContent() {
   return (
     <div className="w-full max-w-[680px] min-w-0 py-4">
       <div className="mx-auto mb-5 max-w-[360px] text-center">
         <p className="text-muted m-0 text-xs font-medium">Launch review</p>
-        <h3 className="text-foreground m-0 text-base font-semibold">
-          Billing rollout
-        </h3>
+        <h3 className="text-foreground m-0 text-base font-semibold">Billing rollout</h3>
       </div>
 
       <Timeline axis="center" placement="end" size="sm">
-        {launchReviews.map(review => {
-          const Icon = review.icon
+        {launchReviews.map((review) => {
+          const Icon = review.icon;
 
           return (
             <Timeline.Item key={review.title} status={review.status}>
@@ -122,9 +114,7 @@ export function SplitContent() {
                     {review.lane}
                   </Chip>
                 </div>
-                <span className="text-muted text-xs leading-5">
-                  {review.owner}
-                </span>
+                <span className="text-muted text-xs leading-5">{review.owner}</span>
               </Timeline.Content>
               <Timeline.Marker aria-hidden="true">
                 <Icon />
@@ -136,12 +126,11 @@ export function SplitContent() {
 
                 <Card
                   className="!border-border w-full !border !border-solid p-3"
-                  variant="transparent">
-                  <p className="text-muted m-0 text-xs leading-5">
-                    {review.description}
-                  </p>
+                  variant="transparent"
+                >
+                  <p className="text-muted m-0 text-xs leading-5">{review.description}</p>
                   <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {review.metrics.map(metric => (
+                    {review.metrics.map((metric) => (
                       <div key={metric.label} className="min-w-0">
                         <span className="text-muted block text-[11px] leading-4">
                           {metric.label}
@@ -155,9 +144,9 @@ export function SplitContent() {
                 </Card>
               </Timeline.Content>
             </Timeline.Item>
-          )
+          );
         })}
       </Timeline>
     </div>
-  )
+  );
 }

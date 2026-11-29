@@ -1,12 +1,12 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import {Card} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { Map } from '@vezham/react-pro-v3/map'
-import { Card } from '@vezham/react-v3'
+import {Map} from "@vezham/react-pro-v3/map";
 
-import { mapStyles, mapWorkerUrl } from './map-styles'
+import {mapStyles, mapWorkerUrl} from "./map-styles";
 
 const priorityRoute: [number, number][] = [
   [-122.3476, 47.6205],
@@ -76,45 +76,45 @@ const priorityRoute: [number, number][] = [
   [-122.31675, 47.62427],
   [-122.31561, 47.62427],
   [-122.31464, 47.62426],
-  [-122.3141, 47.62426]
-]
+  [-122.3141, 47.62426],
+];
 
 const vehicles = [
   {
-    color: '#4285f4',
-    driver: 'Maya',
-    eta: '6 min',
+    color: "#4285f4",
+    driver: "Maya",
+    eta: "6 min",
     latitude: 47.6205,
     longitude: -122.3477,
-    status: 'En route',
-    unit: 'Bike 14'
+    status: "En route",
+    unit: "Bike 14",
   },
   {
-    color: '#22c55e',
-    driver: 'Noah',
-    eta: 'Ready',
+    color: "#22c55e",
+    driver: "Noah",
+    eta: "Ready",
     latitude: 47.6112,
     longitude: -122.3314,
-    status: 'At pickup',
-    unit: 'Van 03'
+    status: "At pickup",
+    unit: "Van 03",
   },
   {
-    color: '#f97316',
-    driver: 'Iris',
-    eta: '11 min',
+    color: "#f97316",
+    driver: "Iris",
+    eta: "11 min",
     latitude: 47.624,
     longitude: -122.3141,
-    status: 'Rerouting',
-    unit: 'Bike 22'
-  }
-]
+    status: "Rerouting",
+    unit: "Bike 22",
+  },
+];
 
-const initialVehicle = vehicles[0]!
+const initialVehicle = vehicles[0]!;
 
 export function FleetDispatch() {
-  const [selectedVehicle, setSelectedVehicle] = useState<
-    (typeof vehicles)[number] | null
-  >(initialVehicle)
+  const [selectedVehicle, setSelectedVehicle] = useState<(typeof vehicles)[number] | null>(
+    initialVehicle,
+  );
 
   return (
     <div className="relative h-[420px] w-full overflow-hidden rounded-lg border">
@@ -123,20 +123,17 @@ export function FleetDispatch() {
         pitch={32}
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
-        zoom={13}>
-        <Map.Route
-          color="#4285f4"
-          coordinates={priorityRoute}
-          opacity={0.78}
-          width={4}
-        />
+        zoom={13}
+      >
+        <Map.Route color="#4285f4" coordinates={priorityRoute} opacity={0.78} width={4} />
 
-        {vehicles.map(vehicle => (
+        {vehicles.map((vehicle) => (
           <Map.Marker
             key={vehicle.unit}
             latitude={vehicle.latitude}
             longitude={vehicle.longitude}
-            onClick={() => setSelectedVehicle(vehicle)}>
+            onClick={() => setSelectedVehicle(vehicle)}
+          >
             <Map.MarkerContent>
               <Map.MarkerDot color={vehicle.color} />
               <Map.MarkerLabel>{vehicle.unit}</Map.MarkerLabel>
@@ -156,7 +153,8 @@ export function FleetDispatch() {
             latitude={selectedVehicle.latitude}
             longitude={selectedVehicle.longitude}
             offset={18}
-            onClose={() => setSelectedVehicle(null)}>
+            onClose={() => setSelectedVehicle(null)}
+          >
             <div className="space-y-1 pr-4 text-xs">
               <p className="font-medium">{selectedVehicle.unit}</p>
               <p className="text-muted">{selectedVehicle.driver}</p>
@@ -195,5 +193,5 @@ export function FleetDispatch() {
         </Card.Content>
       </Card>
     </div>
-  )
+  );
 }

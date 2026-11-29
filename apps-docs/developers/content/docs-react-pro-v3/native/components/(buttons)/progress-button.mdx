@@ -1,29 +1,19 @@
 ---
-title: 'ProgressButton'
-description: 'A press-and-hold button that fills a progress overlay to confirm an action.'
+title: "ProgressButton"
+description: "A press-and-hold button that fills a progress overlay to confirm an action."
 sourceUrl: https://heroui.pro/docs/native/components/progress-button
+status: updated
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/progress-button-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/progress-button-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/progress-button"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="ProgressButton preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/progress-button-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/progress-button-docs-dark.mp4" href="https://heroui.pro/docs/native/components/progress-button" linkLabel="Preview on HeroUI Pro" aria-label="ProgressButton preview" />
 
 ## Import
 
 ```tsx
-import { ProgressButton } from 'heroui-native-pro'
+import { ProgressButton } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -35,13 +25,14 @@ import { ProgressButton } from 'heroui-native-pro'
     <ProgressButton.MaskLabel>...</ProgressButton.MaskLabel>
   </ProgressButton.Overlay>
 </ProgressButton>
+
 ```
 
-- **ProgressButton**: Root container that manages press-and-hold state, fill progress, and completion detection. Supports controlled and uncontrolled completion state with optional auto-reset.
-- **ProgressButton.Background**: Optional theme-aware background container rendered behind the button surface. Mounted automatically when the active theme registers default background content (e.g. `glass`). Replace or remove it via the `background` prop.
-- **ProgressButton.Label**: Base text layer always visible beneath the overlay. Captures its own layout position for the MaskLabel counter-animation.
-- **ProgressButton.Overlay**: Absolutely positioned layer that sweeps left-to-right via animated translateX with a variant-colored background. Renders children (typically MaskLabel).
-- **ProgressButton.MaskLabel**: Inverted-color text inside the Overlay that counter-translates to stay visually aligned with the base Label, creating a color-wipe effect.
+* **ProgressButton**: Root container that manages press-and-hold state, fill progress, and completion detection. Supports controlled and uncontrolled completion state with optional auto-reset.
+* **ProgressButton.Background**: Optional theme-aware background container rendered behind the button surface. Mounted automatically when the active theme registers default background content (e.g. `glass`). Replace or remove it via the `background` prop.
+* **ProgressButton.Label**: Base text layer always visible beneath the overlay. Captures its own layout position for the MaskLabel counter-animation.
+* **ProgressButton.Overlay**: Absolutely positioned layer that sweeps left-to-right via animated translateX with a variant-colored background. Renders children (typically MaskLabel).
+* **ProgressButton.MaskLabel**: Inverted-color text inside the Overlay that counter-translates to stay visually aligned with the base Label, creating a color-wipe effect.
 
 ## Usage
 
@@ -51,6 +42,7 @@ Pass a string as children for the simplest usage. The Label, Overlay, and MaskLa
 
 ```tsx
 <ProgressButton onComplete={handleComplete}>Hold to confirm</ProgressButton>
+
 ```
 
 ### Compound parts
@@ -64,6 +56,7 @@ Use compound parts for full control over the label and overlay content.
     <ProgressButton.MaskLabel>Hold to confirm</ProgressButton.MaskLabel>
   </ProgressButton.Overlay>
 </ProgressButton>
+
 ```
 
 ### Variants
@@ -98,6 +91,7 @@ Automatically reset after completion with `autoReset` and an optional `autoReset
 <ProgressButton autoReset autoResetDelay={2000} onComplete={handleComplete}>
   Hold to confirm
 </ProgressButton>
+
 ```
 
 ### Disabled
@@ -106,6 +100,7 @@ Disable the entire hold interaction with `isDisabled`.
 
 ```tsx
 <ProgressButton isDisabled>Hold is disabled</ProgressButton>
+
 ```
 
 ### Controlled
@@ -113,16 +108,18 @@ Disable the entire hold interaction with `isDisabled`.
 Control the completion state externally with `isCompleted` and `onCompleteChange`.
 
 ```tsx
-const [isCompleted, setIsCompleted] = useState(false)
+const [isCompleted, setIsCompleted] = useState(false);
 
 <ProgressButton
   variant="success"
   isCompleted={isCompleted}
   onCompleteChange={setIsCompleted}
   autoReset
-  autoResetDelay={2000}>
+  autoResetDelay={2000}
+>
   Hold to verify
-</ProgressButton>
+</ProgressButton>;
+
 ```
 
 ### Render function children
@@ -140,30 +137,31 @@ Use a render function to access progress state for custom animated content.
     </>
   )}
 </ProgressButton>
+
 ```
 
 ## Example
 
 ```tsx
-import { useToast } from 'heroui-native'
-import { ProgressButton } from 'heroui-native-pro'
-import { useCallback } from 'react'
-import { View } from 'react-native'
+import { useToast } from 'heroui-native';
+import { ProgressButton } from 'heroui-native-pro';
+import { useCallback } from 'react';
+import { View } from 'react-native';
 
 export default function ConfirmProgressButton() {
-  const { toast } = useToast()
+  const { toast } = useToast();
 
   const handleComplete = useCallback(() => {
     toast.show({
       variant: 'success',
       label: 'Completed',
       description: 'Hold action completed!',
-      duration: 1000
-    })
-  }, [toast])
+      duration: 1000,
+    });
+  }, [toast]);
 
   return (
-    <View className="flex-1 items-center justify-center px-5">
+    <View className="flex-1 px-5 items-center justify-center">
       <View className="w-full max-w-sm">
         <ProgressButton onComplete={handleComplete} autoReset>
           <ProgressButton.Label>Hold to confirm</ProgressButton.Label>
@@ -173,8 +171,9 @@ export default function ConfirmProgressButton() {
         </ProgressButton>
       </View>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -215,10 +214,10 @@ export default function ConfirmProgressButton() {
 
 Animation configuration for the root component. Can be:
 
-- `false` or `"disabled"`: Disable only root animations
-- `"disable-all"`: Disable all animations including children
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration
+* `false` or `"disabled"`: Disable only root animations
+* `"disable-all"`: Disable all animations including children
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
 
 | prop                   | type                                                  | default                                             | description                                                     |
 | ---------------------- | ----------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------------------- |
@@ -266,7 +265,7 @@ Absolute-fill container rendered behind the button surface. With no children, th
 Hook to access the progress button context. Must be used within a `ProgressButton` component.
 
 ```tsx
-import { useProgressButton } from 'heroui-native-pro'
+import { useProgressButton } from 'heroui-native-pro';
 
 const {
   progress,
@@ -277,8 +276,9 @@ const {
   isDisabled,
   variant,
   reset,
-  complete
-} = useProgressButton()
+  complete,
+} = useProgressButton();
+
 ```
 
 #### Returns

@@ -1,23 +1,23 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Gear, TrashBin } from '@gravity-ui/icons'
+import {Gear, TrashBin} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
 
-import { PressableFeedback } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
+import {PressableFeedback} from "@vezham/react-pro-v3";
 
 export function ProgressFeedbackSweep() {
   return (
     <div className="flex flex-col gap-6">
       <p className="text-muted text-xs">
-        The clip-path reveal can sweep in four directions: right, left, down,
-        up.
+        The clip-path reveal can sweep in four directions: right, left, down, up.
       </p>
       <div className="flex flex-wrap gap-3">
         <Button variant="secondary">
           <PressableFeedback.ProgressFeedback
             className="bg-accent text-accent-foreground"
-            sweep="right">
+            sweep="right"
+          >
             <TrashBin />
             Sweep Right
           </PressableFeedback.ProgressFeedback>
@@ -27,7 +27,8 @@ export function ProgressFeedbackSweep() {
         <Button variant="secondary">
           <PressableFeedback.ProgressFeedback
             className="bg-accent text-accent-foreground"
-            sweep="left">
+            sweep="left"
+          >
             <TrashBin />
             Sweep Left
           </PressableFeedback.ProgressFeedback>
@@ -37,7 +38,8 @@ export function ProgressFeedbackSweep() {
         <Button variant="secondary">
           <PressableFeedback.ProgressFeedback
             className="bg-accent text-accent-foreground"
-            sweep="down">
+            sweep="down"
+          >
             <TrashBin />
             Sweep Down
           </PressableFeedback.ProgressFeedback>
@@ -47,7 +49,8 @@ export function ProgressFeedbackSweep() {
         <Button variant="secondary">
           <PressableFeedback.ProgressFeedback
             className="bg-accent text-accent-foreground"
-            sweep="up">
+            sweep="up"
+          >
             <TrashBin />
             Sweep Up
           </PressableFeedback.ProgressFeedback>
@@ -60,7 +63,8 @@ export function ProgressFeedbackSweep() {
         <Button isIconOnly variant="secondary">
           <PressableFeedback.ProgressFeedback
             className="bg-accent text-accent-foreground"
-            sweep="up">
+            sweep="up"
+          >
             <Gear />
           </PressableFeedback.ProgressFeedback>
           <Gear />
@@ -68,7 +72,8 @@ export function ProgressFeedbackSweep() {
         <Button isIconOnly variant="secondary">
           <PressableFeedback.ProgressFeedback
             className="bg-accent text-accent-foreground"
-            sweep="down">
+            sweep="down"
+          >
             <Gear />
           </PressableFeedback.ProgressFeedback>
           <Gear />
@@ -76,12 +81,13 @@ export function ProgressFeedbackSweep() {
         <Button isIconOnly variant="secondary">
           <PressableFeedback.ProgressFeedback
             className="bg-accent text-accent-foreground"
-            sweep="left">
+            sweep="left"
+          >
             <Gear />
           </PressableFeedback.ProgressFeedback>
           <Gear />
         </Button>
       </div>
     </div>
-  )
+  );
 }

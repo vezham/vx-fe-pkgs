@@ -1,29 +1,18 @@
 ---
-title: 'Widget'
-description: 'A dashboard container that pairs an optional header and footer with an elevated content card for charts, tables, and KPIs.'
+title: "Widget"
+description: "A dashboard container that pairs an optional header and footer with an elevated content card for charts, tables, and KPIs."
 sourceUrl: https://heroui.pro/docs/native/components/widget
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/widget-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/widget-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/widget"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="Widget preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/widget-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/widget-docs-dark.mp4" href="https://heroui.pro/docs/native/components/widget" linkLabel="Preview on HeroUI Pro" aria-label="Widget preview" />
 
 ## Import
 
 ```tsx
-import { Widget } from 'heroui-native-pro'
+import { Widget } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -40,16 +29,17 @@ import { Widget } from 'heroui-native-pro'
   <Widget.Content>...</Widget.Content>
   <Widget.Footer>...</Widget.Footer>
 </Widget>
+
 ```
 
-- **Widget**: Root container. Renders the outer surface (`bg-surface-secondary`, `rounded-2xl`) with internal padding, and cascades `disable-all` to animated descendants. Sub-components are fully optional.
-- **Widget.Header**: Horizontal row with `space-between` justification. Pairs `Widget.Title` (and optional `Widget.Description`) with an inline `Widget.Legend`.
-- **Widget.Title**: Primary widget label rendered with `accessibilityRole="header"`.
-- **Widget.Description**: Secondary muted text. Use under the title as a hint or inside `Widget.Footer` as a summary line.
-- **Widget.Content**: Elevated inner card (`bg-surface`, `rounded-xl`, `shadow-surface`) hosting the widget's payload (chart, table, KPI block, etc.).
-- **Widget.Footer**: Optional bottom row for muted summary text or action chips.
-- **Widget.Legend**: Inline container for one or more `Widget.LegendItem`s, typically placed inside the header next to the title.
-- **Widget.LegendItem**: Single colored-dot + label entry. Accepts `colorClassName` (preferred) or `color` (inline color string) to drive the dot.
+* **Widget**: Root container. Renders the outer surface (`bg-surface-secondary`, `rounded-2xl`) with internal padding, and cascades `disable-all` to animated descendants. Sub-components are fully optional.
+* **Widget.Header**: Horizontal row with `space-between` justification. Pairs `Widget.Title` (and optional `Widget.Description`) with an inline `Widget.Legend`.
+* **Widget.Title**: Primary widget label rendered with `accessibilityRole="header"`.
+* **Widget.Description**: Secondary muted text. Use under the title as a hint or inside `Widget.Footer` as a summary line.
+* **Widget.Content**: Elevated inner card (`bg-surface`, `rounded-xl`, `shadow-surface`) hosting the widget's payload (chart, table, KPI block, etc.).
+* **Widget.Footer**: Optional bottom row for muted summary text or action chips.
+* **Widget.Legend**: Inline container for one or more `Widget.LegendItem`s, typically placed inside the header next to the title.
+* **Widget.LegendItem**: Single colored-dot + label entry. Accepts `colorClassName` (preferred) or `color` (inline color string) to drive the dot.
 
 ## Usage
 
@@ -68,6 +58,7 @@ Compose the widget with a header (title + legend) and an elevated content card.
   </Widget.Header>
   <Widget.Content>...</Widget.Content>
 </Widget>
+
 ```
 
 ### Title and description
@@ -84,6 +75,7 @@ Stack a `Widget.Description` beneath the title for a hint line.
   </Widget.Header>
   <Widget.Content>...</Widget.Content>
 </Widget>
+
 ```
 
 ### With footer
@@ -100,6 +92,7 @@ Add a `Widget.Footer` for muted summary text or actions below the content card.
     <Widget.Description>Updated 2 minutes ago</Widget.Description>
   </Widget.Footer>
 </Widget>
+
 ```
 
 ### Legend with theme colors
@@ -111,6 +104,7 @@ Use `colorClassName` to pull theme tokens through the standard className pipelin
   <Widget.LegendItem colorClassName="bg-chart-3">Organic</Widget.LegendItem>
   <Widget.LegendItem colorClassName="bg-chart-1">Paid Ads</Widget.LegendItem>
 </Widget.Legend>
+
 ```
 
 ### Legend with custom colors
@@ -122,22 +116,23 @@ Use `color` for one-off color strings (hex, `rgb(...)`, resolved theme value).
   <Widget.LegendItem color="#10b981">Success</Widget.LegendItem>
   <Widget.LegendItem color="#ef4444">Errors</Widget.LegendItem>
 </Widget.Legend>
+
 ```
 
 ## Example
 
 ```tsx
-import { LineChart, Widget } from 'heroui-native-pro'
-import { View } from 'react-native'
+import { LineChart, Widget } from 'heroui-native-pro';
+import { View } from 'react-native';
 
 const TOKENS_DATA = [
   { date: '09-01', input: 35000, output: 22000 },
   { date: '09-02', input: 80000, output: 35000 },
-  { date: '09-03', input: 130000, output: 48000 }
-]
+  { date: '09-03', input: 130000, output: 48000 },
+];
 
 const formatCompactNumber = (value: number) =>
-  value >= 1000 ? `${(value / 1000).toFixed(0)}k` : `${value}`
+  value >= 1000 ? `${(value / 1000).toFixed(0)}k` : `${value}`;
 
 export default function WidgetExample() {
   return (
@@ -160,7 +155,8 @@ export default function WidgetExample() {
             xKey="date"
             yKeys={['input', 'output']}
             yAxis={[{ formatYLabel: formatCompactNumber }]}
-            wrapperClassName="h-[200px]">
+            wrapperClassName="h-[200px]"
+          >
             {({ points }) => (
               <>
                 <LineChart.Line
@@ -179,8 +175,9 @@ export default function WidgetExample() {
         </Widget.Content>
       </Widget>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -198,8 +195,8 @@ export default function WidgetExample() {
 
 Animation configuration for the Widget root. Can be:
 
-- `"disable-all"`: Disable all animations including children (cascades down through `AnimationSettingsProvider`)
-- `undefined`: Use default animations
+* `"disable-all"`: Disable all animations including children (cascades down through `AnimationSettingsProvider`)
+* `undefined`: Use default animations
 
 ### Widget.Header
 

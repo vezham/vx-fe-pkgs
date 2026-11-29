@@ -1,13 +1,11 @@
 ---
-title: 'Chat Message Actions'
-description: 'Inline action buttons for assistant and user messages.'
+title: "Chat Message Actions"
+description: "Inline action buttons for assistant and user messages."
 sourceUrl: https://heroui.pro/docs/react/components/chat-message-actions
+status: updated
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
@@ -15,21 +13,22 @@ Use `ChatMessageActions` for copy, retry, rating, share, or custom message actio
 
 <ComponentPreview name="pro-chat-message-actions-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Copy, ThumbsUp } from '@gravity-ui/icons'
-import type { ReactNode } from 'react'
+import type {ReactNode} from "react";
 
-import { ChatMessage, ChatMessageActions } from '@vezham/react-pro-v3'
+import {Copy, ThumbsUp} from "@gravity-ui/icons";
 
-function AssistantMessage({ children }: { children: ReactNode }) {
+import {ChatMessage, ChatMessageActions} from "@vezham/react-pro-v3";
+
+function AssistantMessage({children}: {children: ReactNode}) {
   return (
     <ChatMessage.Assistant>
       <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
       <ChatMessage.Body>{children}</ChatMessage.Body>
     </ChatMessage.Assistant>
-  )
+  );
 }
 
 export function Default() {
@@ -40,64 +39,59 @@ export function Default() {
       </ChatMessage.Content>
       <ChatMessageActions>
         <ChatMessageActions.Copy aria-label="Copy" tooltip="Copy" />
-        <ChatMessageActions.ThumbsUp
-          aria-label="Good response"
-          tooltip="Good response"
-        />
-        <ChatMessageActions.ThumbsDown
-          aria-label="Bad response"
-          tooltip="Bad response"
-        />
-        <ChatMessageActions.Regenerate
-          aria-label="Regenerate"
-          tooltip="Regenerate"
-        />
+        <ChatMessageActions.ThumbsUp aria-label="Good response" tooltip="Good response" />
+        <ChatMessageActions.ThumbsDown aria-label="Bad response" tooltip="Bad response" />
+        <ChatMessageActions.Regenerate aria-label="Regenerate" tooltip="Regenerate" />
         <ChatMessageActions.Menu aria-label="More actions" tooltip="More" />
       </ChatMessageActions>
     </AssistantMessage>
-  )
+  );
 }
 
 export function Minimal() {
   return (
     <AssistantMessage>
-      <ChatMessage.Content>
-        Minimal action set for compact layouts.
-      </ChatMessage.Content>
+      <ChatMessage.Content>Minimal action set for compact layouts.</ChatMessage.Content>
       <ChatMessageActions>
         <ChatMessageActions.Copy aria-label="Copy" tooltip="Copy" />
         <ChatMessageActions.Menu aria-label="More actions" tooltip="More" />
       </ChatMessageActions>
     </AssistantMessage>
-  )
+  );
 }
 
 export function CustomIcons() {
   return (
     <AssistantMessage>
-      <ChatMessage.Content>
-        Swap preset icons via the Icon subcomponents.
-      </ChatMessage.Content>
+      <ChatMessage.Content>Swap preset icons via the Icon subcomponents.</ChatMessage.Content>
       <ChatMessageActions>
         <ChatMessageActions.Copy aria-label="Copy" tooltip="Copy">
           <ChatMessageActions.CopyIcon>
             <Copy className="text-accent size-4" />
           </ChatMessageActions.CopyIcon>
         </ChatMessageActions.Copy>
-        <ChatMessageActions.ThumbsUp
-          aria-label="Good response"
-          tooltip="Good response">
+        <ChatMessageActions.ThumbsUp aria-label="Good response" tooltip="Good response">
           <ChatMessageActions.ThumbsUpIcon>
             <ThumbsUp className="text-success size-4" />
           </ChatMessageActions.ThumbsUpIcon>
         </ChatMessageActions.ThumbsUp>
       </ChatMessageActions>
     </AssistantMessage>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
+## Anatomy
+
+```tsx
+import {ChatMessageActions} from "@vezham/react-pro-v3";
+
+<ChatMessageActions>
+  <ChatMessageActions.Action aria-label="Copy">{/* ... */}</ChatMessageActions.Action>
+</ChatMessageActions>;
+```
 
 ## Minimal
 
@@ -105,21 +99,22 @@ Use a smaller action set when only one or two actions are needed.
 
 <ComponentPreview name="pro-chat-message-actions-minimal">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Copy, ThumbsUp } from '@gravity-ui/icons'
-import type { ReactNode } from 'react'
+import type {ReactNode} from "react";
 
-import { ChatMessage, ChatMessageActions } from '@vezham/react-pro-v3'
+import {Copy, ThumbsUp} from "@gravity-ui/icons";
 
-function AssistantMessage({ children }: { children: ReactNode }) {
+import {ChatMessage, ChatMessageActions} from "@vezham/react-pro-v3";
+
+function AssistantMessage({children}: {children: ReactNode}) {
   return (
     <ChatMessage.Assistant>
       <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
       <ChatMessage.Body>{children}</ChatMessage.Body>
     </ChatMessage.Assistant>
-  )
+  );
 }
 
 export function Default() {
@@ -130,62 +125,47 @@ export function Default() {
       </ChatMessage.Content>
       <ChatMessageActions>
         <ChatMessageActions.Copy aria-label="Copy" tooltip="Copy" />
-        <ChatMessageActions.ThumbsUp
-          aria-label="Good response"
-          tooltip="Good response"
-        />
-        <ChatMessageActions.ThumbsDown
-          aria-label="Bad response"
-          tooltip="Bad response"
-        />
-        <ChatMessageActions.Regenerate
-          aria-label="Regenerate"
-          tooltip="Regenerate"
-        />
+        <ChatMessageActions.ThumbsUp aria-label="Good response" tooltip="Good response" />
+        <ChatMessageActions.ThumbsDown aria-label="Bad response" tooltip="Bad response" />
+        <ChatMessageActions.Regenerate aria-label="Regenerate" tooltip="Regenerate" />
         <ChatMessageActions.Menu aria-label="More actions" tooltip="More" />
       </ChatMessageActions>
     </AssistantMessage>
-  )
+  );
 }
 
 export function Minimal() {
   return (
     <AssistantMessage>
-      <ChatMessage.Content>
-        Minimal action set for compact layouts.
-      </ChatMessage.Content>
+      <ChatMessage.Content>Minimal action set for compact layouts.</ChatMessage.Content>
       <ChatMessageActions>
         <ChatMessageActions.Copy aria-label="Copy" tooltip="Copy" />
         <ChatMessageActions.Menu aria-label="More actions" tooltip="More" />
       </ChatMessageActions>
     </AssistantMessage>
-  )
+  );
 }
 
 export function CustomIcons() {
   return (
     <AssistantMessage>
-      <ChatMessage.Content>
-        Swap preset icons via the Icon subcomponents.
-      </ChatMessage.Content>
+      <ChatMessage.Content>Swap preset icons via the Icon subcomponents.</ChatMessage.Content>
       <ChatMessageActions>
         <ChatMessageActions.Copy aria-label="Copy" tooltip="Copy">
           <ChatMessageActions.CopyIcon>
             <Copy className="text-accent size-4" />
           </ChatMessageActions.CopyIcon>
         </ChatMessageActions.Copy>
-        <ChatMessageActions.ThumbsUp
-          aria-label="Good response"
-          tooltip="Good response">
+        <ChatMessageActions.ThumbsUp aria-label="Good response" tooltip="Good response">
           <ChatMessageActions.ThumbsUpIcon>
             <ThumbsUp className="text-success size-4" />
           </ChatMessageActions.ThumbsUpIcon>
         </ChatMessageActions.ThumbsUp>
       </ChatMessageActions>
     </AssistantMessage>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -195,21 +175,22 @@ Actions are composable, so you can bring your own icon set.
 
 <ComponentPreview name="pro-chat-message-actions-custom-icons">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Copy, ThumbsUp } from '@gravity-ui/icons'
-import type { ReactNode } from 'react'
+import type {ReactNode} from "react";
 
-import { ChatMessage, ChatMessageActions } from '@vezham/react-pro-v3'
+import {Copy, ThumbsUp} from "@gravity-ui/icons";
 
-function AssistantMessage({ children }: { children: ReactNode }) {
+import {ChatMessage, ChatMessageActions} from "@vezham/react-pro-v3";
+
+function AssistantMessage({children}: {children: ReactNode}) {
   return (
     <ChatMessage.Assistant>
       <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
       <ChatMessage.Body>{children}</ChatMessage.Body>
     </ChatMessage.Assistant>
-  )
+  );
 }
 
 export function Default() {
@@ -220,86 +201,69 @@ export function Default() {
       </ChatMessage.Content>
       <ChatMessageActions>
         <ChatMessageActions.Copy aria-label="Copy" tooltip="Copy" />
-        <ChatMessageActions.ThumbsUp
-          aria-label="Good response"
-          tooltip="Good response"
-        />
-        <ChatMessageActions.ThumbsDown
-          aria-label="Bad response"
-          tooltip="Bad response"
-        />
-        <ChatMessageActions.Regenerate
-          aria-label="Regenerate"
-          tooltip="Regenerate"
-        />
+        <ChatMessageActions.ThumbsUp aria-label="Good response" tooltip="Good response" />
+        <ChatMessageActions.ThumbsDown aria-label="Bad response" tooltip="Bad response" />
+        <ChatMessageActions.Regenerate aria-label="Regenerate" tooltip="Regenerate" />
         <ChatMessageActions.Menu aria-label="More actions" tooltip="More" />
       </ChatMessageActions>
     </AssistantMessage>
-  )
+  );
 }
 
 export function Minimal() {
   return (
     <AssistantMessage>
-      <ChatMessage.Content>
-        Minimal action set for compact layouts.
-      </ChatMessage.Content>
+      <ChatMessage.Content>Minimal action set for compact layouts.</ChatMessage.Content>
       <ChatMessageActions>
         <ChatMessageActions.Copy aria-label="Copy" tooltip="Copy" />
         <ChatMessageActions.Menu aria-label="More actions" tooltip="More" />
       </ChatMessageActions>
     </AssistantMessage>
-  )
+  );
 }
 
 export function CustomIcons() {
   return (
     <AssistantMessage>
-      <ChatMessage.Content>
-        Swap preset icons via the Icon subcomponents.
-      </ChatMessage.Content>
+      <ChatMessage.Content>Swap preset icons via the Icon subcomponents.</ChatMessage.Content>
       <ChatMessageActions>
         <ChatMessageActions.Copy aria-label="Copy" tooltip="Copy">
           <ChatMessageActions.CopyIcon>
             <Copy className="text-accent size-4" />
           </ChatMessageActions.CopyIcon>
         </ChatMessageActions.Copy>
-        <ChatMessageActions.ThumbsUp
-          aria-label="Good response"
-          tooltip="Good response">
+        <ChatMessageActions.ThumbsUp aria-label="Good response" tooltip="Good response">
           <ChatMessageActions.ThumbsUpIcon>
             <ThumbsUp className="text-success size-4" />
           </ChatMessageActions.ThumbsUpIcon>
         </ChatMessageActions.ThumbsUp>
       </ChatMessageActions>
     </AssistantMessage>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## Anatomy
+## Styling Reference
 
-```tsx
-import { ChatMessageActions } from '@vezham/react-pro-v3'
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-<ChatMessageActions>
-  <ChatMessageActions.Action aria-label="Copy">...</ChatMessageActions.Action>
-  <ChatMessageActions.Action aria-label="Like">...</ChatMessageActions.Action>
-</ChatMessageActions>
-```
+### CSS Classes
 
-## CSS Classes
+The Chat Message Actions component uses these CSS classes:
 
-- `.chat-message-actions` - Root action row
-- `.chat-message-actions__action` - Individual icon button
+#### Base Classes
+
+* `.chat-message-actions`: Root action row, also `.chat-message__actions`
+* `.chat-message__action`: Individual icon button
+* `.chat-message-actions__icon`: Action icon, default or custom
 
 ## API Reference
 
 ### ChatMessageActions
 
-Root action group. Supports native `div` props.
+Root action group, also available as `ChatMessage.Actions`. Supports native `div` props.
 
 ### ChatMessageActions.Action
 

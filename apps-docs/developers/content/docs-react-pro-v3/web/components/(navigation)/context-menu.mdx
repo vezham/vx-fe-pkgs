@@ -1,23 +1,21 @@
 ---
-title: 'Context Menu'
-description: 'A right-click context menu with nested submenus, selection state, and long-press support for touch.'
+title: "Context Menu"
+description: "A right-click context menu with nested submenus, selection state, and long-press support for touch."
 sourceUrl: https://heroui.pro/docs/react/components/context-menu
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
 <ComponentPreview name="pro-context-menu-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { ContextMenu } from '@vezham/react-pro-v3'
-import { Kbd, Label } from '@vezham/react-v3'
+import {Kbd, Label} from "@vezham/react-v3";
+
+import {ContextMenu} from "@vezham/react-pro-v3";
 
 export function Default() {
   return (
@@ -60,174 +58,51 @@ export function Default() {
         </ContextMenu.Menu>
       </ContextMenu.Popover>
     </ContextMenu>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 ## Anatomy
 
-Import the ContextMenu component and access all parts using dot notation.
-
 ```tsx
-import { ContextMenu } from '@vezham/react-pro-v3'
+import {ContextMenu} from "@vezham/react-pro-v3";
 
 <ContextMenu>
-  <ContextMenu.Trigger />
+  <ContextMenu.Trigger>{/* ... */}</ContextMenu.Trigger>
   <ContextMenu.Popover>
     <ContextMenu.Menu>
-      <ContextMenu.Section>
-        <ContextMenu.Item />
+      <ContextMenu.Section> {/* Optional */}
+        <ContextMenu.Item>
+          <ContextMenu.ItemIndicator /> {/* Optional: selection mark */}
+        </ContextMenu.Item>
       </ContextMenu.Section>
-      <ContextMenu.Separator />
+      <ContextMenu.Separator /> {/* Optional */}
+      <ContextMenu.SubmenuTrigger> {/* Optional: nested menu */}
+        <ContextMenu.Item>
+          <ContextMenu.SubmenuIndicator />
+        </ContextMenu.Item>
+        <ContextMenu.Popover>
+          <ContextMenu.Menu>{/* ... */}</ContextMenu.Menu>
+        </ContextMenu.Popover>
+      </ContextMenu.SubmenuTrigger>
     </ContextMenu.Menu>
   </ContextMenu.Popover>
-</ContextMenu>
+</ContextMenu>;
 ```
-
-## Controlled
-
-<ComponentPreview name="pro-context-menu-controlled">
-
-```tsx
-'use client'
-
-import { useState } from 'react'
-
-import { ContextMenu } from '@vezham/react-pro-v3'
-import { Label } from '@vezham/react-v3'
-
-export function Controlled() {
-  const [open, setOpen] = useState(false)
-
-  return (
-    <div className="flex flex-col items-center gap-4">
-      <p className="text-muted text-sm">Menu is {open ? 'open' : 'closed'}</p>
-      <ContextMenu open={open} onOpenChange={setOpen}>
-        <ContextMenu.Trigger>
-          <div className="border-border text-muted flex h-48 w-80 items-center justify-center rounded-xl border border-dashed text-sm select-none">
-            Right-click here (controlled)
-          </div>
-        </ContextMenu.Trigger>
-        <ContextMenu.Popover>
-          <ContextMenu.Menu>
-            <ContextMenu.Item id="action-1" textValue="Action 1">
-              <Label>Action 1</Label>
-            </ContextMenu.Item>
-            <ContextMenu.Item id="action-2" textValue="Action 2">
-              <Label>Action 2</Label>
-            </ContextMenu.Item>
-            <ContextMenu.Item id="action-3" textValue="Action 3">
-              <Label>Action 3</Label>
-            </ContextMenu.Item>
-          </ContextMenu.Menu>
-        </ContextMenu.Popover>
-      </ContextMenu>
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Disabled
-
-<ComponentPreview name="pro-context-menu-disabled">
-
-```tsx
-'use client'
-
-import { ContextMenu } from '@vezham/react-pro-v3'
-import { Label } from '@vezham/react-v3'
-
-export function Disabled() {
-  return (
-    <ContextMenu isDisabled>
-      <ContextMenu.Trigger>
-        <div className="border-border text-muted flex h-48 w-80 items-center justify-center rounded-xl border border-dashed text-sm select-none">
-          Right-click here (disabled)
-        </div>
-      </ContextMenu.Trigger>
-      <ContextMenu.Popover>
-        <ContextMenu.Menu>
-          <ContextMenu.Item id="action-1" textValue="Action 1">
-            <Label>Action 1</Label>
-          </ContextMenu.Item>
-        </ContextMenu.Menu>
-      </ContextMenu.Popover>
-    </ContextMenu>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Long Press
-
-On touch devices the menu opens on long press, since iOS does not fire a `contextmenu` event.
-
-<ComponentPreview name="pro-context-menu-long-press">
-
-```tsx
-'use client'
-
-import { ContextMenu } from '@vezham/react-pro-v3'
-import { Label } from '@vezham/react-v3'
-
-export function LongPress() {
-  return (
-    <ContextMenu>
-      <ContextMenu.Trigger>
-        <div className="border-border text-muted flex h-48 w-80 items-center justify-center rounded-xl border border-dashed text-sm select-none">
-          Long-press here (touch devices)
-        </div>
-      </ContextMenu.Trigger>
-      <ContextMenu.Popover>
-        <ContextMenu.Menu>
-          <ContextMenu.Item id="select" textValue="Select">
-            <Label>Select</Label>
-          </ContextMenu.Item>
-          <ContextMenu.Item id="select-all" textValue="Select All">
-            <Label>Select All</Label>
-          </ContextMenu.Item>
-          <ContextMenu.Separator />
-          <ContextMenu.Item id="cut" textValue="Cut">
-            <Label>Cut</Label>
-          </ContextMenu.Item>
-          <ContextMenu.Item id="copy" textValue="Copy">
-            <Label>Copy</Label>
-          </ContextMenu.Item>
-          <ContextMenu.Item id="paste" textValue="Paste">
-            <Label>Paste</Label>
-          </ContextMenu.Item>
-        </ContextMenu.Menu>
-      </ContextMenu.Popover>
-    </ContextMenu>
-  )
-}
-```
-
-</ComponentPreview>
 
 ## With Sections
 
 <ComponentPreview name="pro-context-menu-with-sections">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import {
-  Copy,
-  FileText,
-  Link as LinkIcon,
-  Pencil,
-  Scissors,
-  TrashBin
-} from '@gravity-ui/icons'
+import {Copy, FileText, Link as LinkIcon, Pencil, Scissors, TrashBin} from "@gravity-ui/icons";
+import {Header, Kbd, Label, Separator} from "@vezham/react-v3";
 
-import { ContextMenu } from '@vezham/react-pro-v3'
-import { Header, Kbd, Label, Separator } from '@vezham/react-v3'
+import {ContextMenu} from "@vezham/react-pro-v3";
 
 export function WithSections() {
   return (
@@ -285,9 +160,9 @@ export function WithSections() {
         </ContextMenu.Menu>
       </ContextMenu.Popover>
     </ContextMenu>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -295,17 +170,18 @@ export function WithSections() {
 
 <ComponentPreview name="pro-context-menu-with-selection">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useState } from 'react'
+import type {Selection} from "@vezham/react-v3";
 
-import { ContextMenu } from '@vezham/react-pro-v3'
-import type { Selection } from '@vezham/react-v3'
-import { Header, Label } from '@vezham/react-v3'
+import {Header, Label} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {ContextMenu} from "@vezham/react-pro-v3";
 
 export function WithSelection() {
-  const [selected, setSelected] = useState<Selection>(new Set(['grid']))
+  const [selected, setSelected] = useState<Selection>(new Set(["grid"]));
 
   return (
     <ContextMenu>
@@ -318,7 +194,8 @@ export function WithSelection() {
         <ContextMenu.Menu
           selectedKeys={selected}
           selectionMode="single"
-          onSelectionChange={setSelected}>
+          onSelectionChange={setSelected}
+        >
           <ContextMenu.Section>
             <Header>View</Header>
             <ContextMenu.Item id="grid" textValue="Grid">
@@ -337,9 +214,9 @@ export function WithSelection() {
         </ContextMenu.Menu>
       </ContextMenu.Popover>
     </ContextMenu>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -347,20 +224,19 @@ export function WithSelection() {
 
 <ComponentPreview name="pro-context-menu-with-submenus">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useState } from 'react'
+import type {Selection} from "@vezham/react-v3";
 
-import { ContextMenu } from '@vezham/react-pro-v3'
-import type { Selection } from '@vezham/react-v3'
-import { Header, Kbd, Label, Separator } from '@vezham/react-v3'
+import {Header, Kbd, Label, Separator} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {ContextMenu} from "@vezham/react-pro-v3";
 
 export function WithSubmenus() {
-  const [bookmarksChecked, setBookmarksChecked] = useState<Selection>(
-    new Set(['bookmarks'])
-  )
-  const [person, setPerson] = useState<Selection>(new Set(['junior']))
+  const [bookmarksChecked, setBookmarksChecked] = useState<Selection>(new Set(["bookmarks"]));
+  const [person, setPerson] = useState<Selection>(new Set(["junior"]));
 
   return (
     <ContextMenu>
@@ -423,7 +299,8 @@ export function WithSubmenus() {
           <ContextMenu.Section
             selectedKeys={bookmarksChecked}
             selectionMode="multiple"
-            onSelectionChange={setBookmarksChecked}>
+            onSelectionChange={setBookmarksChecked}
+          >
             <ContextMenu.Item id="bookmarks" textValue="Show Bookmarks">
               <ContextMenu.ItemIndicator />
               <Label>Show Bookmarks</Label>
@@ -441,7 +318,8 @@ export function WithSubmenus() {
           <ContextMenu.Section
             selectedKeys={person}
             selectionMode="single"
-            onSelectionChange={setPerson}>
+            onSelectionChange={setPerson}
+          >
             <Header>People</Header>
             <ContextMenu.Item id="junior" textValue="Junior">
               <ContextMenu.ItemIndicator type="dot" />
@@ -463,28 +341,160 @@ export function WithSubmenus() {
         </ContextMenu.Menu>
       </ContextMenu.Popover>
     </ContextMenu>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## CSS Classes
+## Long Press
 
-### Element Classes
+On touch devices the menu opens on long press, since iOS does not fire a `contextmenu` event.
 
-- `.context-menu__trigger` — The right-click target area. Relatively positioned inline-block with `-webkit-touch-callout: none` for long-press support.
-- `.context-menu__popover` — The floating menu panel positioned at the cursor. Has `bg-overlay`, `shadow-overlay`, rounded corners, and enter/exit animations that grow from the click point via `transform-origin: var(--trigger-anchor-point)`.
-- `.context-menu__menu` — The list of menu items inside the popover. Flex column with `gap-0.5`.
-- `.context-menu__separator` — Horizontal divider between menu groups (`bg-separator`).
+<ComponentPreview name="pro-context-menu-long-press">
+
+````tsx
+"use client";
+
+import {Label} from "@vezham/react-v3";
+
+import {ContextMenu} from "@vezham/react-pro-v3";
+
+export function LongPress() {
+  return (
+    <ContextMenu>
+      <ContextMenu.Trigger>
+        <div className="border-border text-muted flex h-48 w-80 items-center justify-center rounded-xl border border-dashed text-sm select-none">
+          Long-press here (touch devices)
+        </div>
+      </ContextMenu.Trigger>
+      <ContextMenu.Popover>
+        <ContextMenu.Menu>
+          <ContextMenu.Item id="select" textValue="Select">
+            <Label>Select</Label>
+          </ContextMenu.Item>
+          <ContextMenu.Item id="select-all" textValue="Select All">
+            <Label>Select All</Label>
+          </ContextMenu.Item>
+          <ContextMenu.Separator />
+          <ContextMenu.Item id="cut" textValue="Cut">
+            <Label>Cut</Label>
+          </ContextMenu.Item>
+          <ContextMenu.Item id="copy" textValue="Copy">
+            <Label>Copy</Label>
+          </ContextMenu.Item>
+          <ContextMenu.Item id="paste" textValue="Paste">
+            <Label>Paste</Label>
+          </ContextMenu.Item>
+        </ContextMenu.Menu>
+      </ContextMenu.Popover>
+    </ContextMenu>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Disabled
+
+<ComponentPreview name="pro-context-menu-disabled">
+
+````tsx
+"use client";
+
+import {Label} from "@vezham/react-v3";
+
+import {ContextMenu} from "@vezham/react-pro-v3";
+
+export function Disabled() {
+  return (
+    <ContextMenu isDisabled>
+      <ContextMenu.Trigger>
+        <div className="border-border text-muted flex h-48 w-80 items-center justify-center rounded-xl border border-dashed text-sm select-none">
+          Right-click here (disabled)
+        </div>
+      </ContextMenu.Trigger>
+      <ContextMenu.Popover>
+        <ContextMenu.Menu>
+          <ContextMenu.Item id="action-1" textValue="Action 1">
+            <Label>Action 1</Label>
+          </ContextMenu.Item>
+        </ContextMenu.Menu>
+      </ContextMenu.Popover>
+    </ContextMenu>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Controlled
+
+<ComponentPreview name="pro-context-menu-controlled">
+
+````tsx
+"use client";
+
+import {Label} from "@vezham/react-v3";
+import {useState} from "react";
+
+import {ContextMenu} from "@vezham/react-pro-v3";
+
+export function Controlled() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <p className="text-muted text-sm">Menu is {open ? "open" : "closed"}</p>
+      <ContextMenu open={open} onOpenChange={setOpen}>
+        <ContextMenu.Trigger>
+          <div className="border-border text-muted flex h-48 w-80 items-center justify-center rounded-xl border border-dashed text-sm select-none">
+            Right-click here (controlled)
+          </div>
+        </ContextMenu.Trigger>
+        <ContextMenu.Popover>
+          <ContextMenu.Menu>
+            <ContextMenu.Item id="action-1" textValue="Action 1">
+              <Label>Action 1</Label>
+            </ContextMenu.Item>
+            <ContextMenu.Item id="action-2" textValue="Action 2">
+              <Label>Action 2</Label>
+            </ContextMenu.Item>
+            <ContextMenu.Item id="action-3" textValue="Action 3">
+              <Label>Action 3</Label>
+            </ContextMenu.Item>
+          </ContextMenu.Menu>
+        </ContextMenu.Popover>
+      </ContextMenu>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+The Context Menu component uses these CSS classes:
+
+#### Base Classes
+
+* `.context-menu__trigger`: The right-click target area. Relatively positioned inline-block with `-webkit-touch-callout: none` for long-press support.
+* `.context-menu__popover`: The floating menu panel positioned at the cursor. Has `bg-overlay`, `shadow-overlay`, rounded corners, and enter/exit animations that grow from the click point via `transform-origin: var(--trigger-anchor-point)`.
+* `.context-menu__menu`: The list of menu items inside the popover. Flex column with `gap-0.5`.
+* `.context-menu__separator`: Horizontal divider between menu groups (`bg-separator`).
 
 ### Interactive States
 
-- **Entering**: `[data-entering="true"]` on `.context-menu__popover` — `fade-in` + `zoom-in-90` with placement-aware slide (150ms).
-- **Exiting**: `[data-exiting="true"]` on `.context-menu__popover` — `fade-out` + `zoom-out-95` (100ms).
-- **Placement slide**: `[data-placement="top"]` slides from bottom, `[data-placement="bottom"]` from top, `[data-placement="left"]` from right, `[data-placement="right"]` from left.
-- **Focus visible**: `.context-menu__popover[data-focus-visible="true"]` — outline suppressed (`outline: none`).
-- **Reduced motion**: `motion-reduce:animate-none` on entering/exiting states.
+* **Entering**: `[data-entering="true"]` on `.context-menu__popover` - `fade-in` + `zoom-in-90` with placement-aware slide (150ms).
+* **Exiting**: `[data-exiting="true"]` on `.context-menu__popover` - `fade-out` + `zoom-out-95` (100ms).
+* **Placement slide**: `[data-placement="top"]` slides from bottom, `[data-placement="bottom"]` from top, `[data-placement="left"]` from right, `[data-placement="right"]` from left.
+* **Focus visible**: `.context-menu__popover[data-focus-visible="true"]` - outline suppressed (`outline: none`).
+* **Reduced motion**: `motion-reduce:animate-none` on entering/exiting states.
 
 ## API Reference
 
@@ -494,9 +504,9 @@ The root provider that manages open state and cursor positioning.
 
 | Prop           | Type                      | Default | Description                           |
 | -------------- | ------------------------- | ------- | ------------------------------------- |
-| `open`         | `boolean`                 | —       | Controlled open state.                |
+| `open`         | `boolean`                 | -       | Controlled open state.                |
 | `defaultOpen`  | `boolean`                 | `false` | Initial open state (uncontrolled).    |
-| `onOpenChange` | `(open: boolean) => void` | —       | Callback when open state changes.     |
+| `onOpenChange` | `(open: boolean) => void` | -       | Callback when open state changes.     |
 | `isDisabled`   | `boolean`                 | `false` | Whether the context menu is disabled. |
 
 ### ContextMenu.Trigger
@@ -505,8 +515,8 @@ The right-click (or long-press) target area. Renders a `<div>` by default.
 
 | Prop        | Type        | Default | Description                        |
 | ----------- | ----------- | ------- | ---------------------------------- |
-| `children`  | `ReactNode` | —       | Content that can be right-clicked. |
-| `className` | `string`    | —       | Additional CSS classes.            |
+| `children`  | `ReactNode` | -       | Content that can be right-clicked. |
+| `className` | `string`    | -       | Additional CSS classes.            |
 
 The trigger is not focusable by default, so it stays out of the tab order and never interferes with interactive content inside it. Pass `tabIndex={0}` to make it focusable, which enables the platform keyboard shortcuts for opening a context menu (`Shift` + `F10` on Windows and Linux, `Control` + `Enter` on macOS).
 
@@ -527,7 +537,7 @@ The list of menu items. Automatically closes the context menu when an item is se
 
 | Prop      | Type         | Default | Description                                                                 |
 | --------- | ------------ | ------- | --------------------------------------------------------------------------- |
-| `onClose` | `() => void` | —       | Custom close handler. Overrides the default, which closes the context menu. |
+| `onClose` | `() => void` | -       | Custom close handler. Overrides the default, which closes the context menu. |
 
 Also supports all RAC [Menu](https://react-spectrum.adobe.com/react-aria/Menu.html) props.
 

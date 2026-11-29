@@ -1,5 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
+
+import type {CSSProperties} from "react";
 
 import {
   ArrowRightFromSquare,
@@ -22,21 +24,11 @@ import {
   Rocket,
   Sparkles,
   SquareCheck,
-  Target
-} from '@gravity-ui/icons'
-import type { CSSProperties } from 'react'
+  Target,
+} from "@gravity-ui/icons";
+import {Avatar, Breadcrumbs, Button, Chip, Dropdown, Kbd, Label, Separator} from "@vezham/react-v3";
 
-import { AppLayout, Navbar, Sidebar, useSidebar } from '@vezham/react-pro-v3'
-import {
-  Avatar,
-  Breadcrumbs,
-  Button,
-  Chip,
-  Dropdown,
-  Kbd,
-  Label,
-  Separator
-} from '@vezham/react-v3'
+import {AppLayout, Navbar, Sidebar, useSidebar} from "@vezham/react-pro-v3";
 
 export function Complex() {
   return (
@@ -44,52 +36,49 @@ export function Complex() {
       <div className="p-6">
         <h1 className="text-foreground text-xl font-semibold">Roadmap</h1>
         <p className="text-muted mt-2 text-sm">
-          A complex layout combining an agent-hub-style sidebar with compact
-          spacing, multiple groups, chips, user dropdown, and a full navbar with
-          breadcrumbs and actions.
+          A complex layout combining an agent-hub-style sidebar with compact spacing, multiple
+          groups, chips, user dropdown, and a full navbar with breadcrumbs and actions.
         </p>
       </div>
     </AppLayout>
-  )
+  );
 }
 
-const BreadcrumbItems = [
-  { icon: <ChartColumn className="size-4" />, label: 'Roadmap' }
-]
+const BreadcrumbItems = [{icon: <ChartColumn className="size-4" />, label: "Roadmap"}];
 
 const topNav = [
-  { icon: Sparkles, isButton: true, label: 'New Agent' },
-  { icon: Magnifier, isButton: true, label: 'Search' },
-  { icon: House, label: 'Home' },
-  { badge: '3', icon: Envelope, label: 'Inbox' },
-  { icon: Calendar, label: 'Meetings' }
-]
+  {icon: Sparkles, isButton: true, label: "New Agent"},
+  {icon: Magnifier, isButton: true, label: "Search"},
+  {icon: House, label: "Home"},
+  {badge: "3", icon: Envelope, label: "Inbox"},
+  {icon: Calendar, label: "Meetings"},
+];
 
 const recentChats = [
-  { icon: Sparkles, label: 'Refactor auth module' },
-  { icon: Sparkles, label: 'Debug payment flow' },
-  { icon: Sparkles, label: 'Write API docs' },
-  { icon: Sparkles, label: 'Review PR #482' }
-]
+  {icon: Sparkles, label: "Refactor auth module"},
+  {icon: Sparkles, label: "Debug payment flow"},
+  {icon: Sparkles, label: "Write API docs"},
+  {icon: Sparkles, label: "Review PR #482"},
+];
 
 const teamspaceItems = [
-  { icon: House, label: 'Home' },
-  { icon: SquareCheck, label: 'My Tasks' },
-  { icon: Target, label: 'Projects' },
-  { icon: Rocket, label: 'Epics' },
-  { icon: ChartColumn, isCurrent: true, label: 'Roadmap' },
-  { icon: Code, label: 'Eng Board' }
-]
+  {icon: House, label: "Home"},
+  {icon: SquareCheck, label: "My Tasks"},
+  {icon: Target, label: "Projects"},
+  {icon: Rocket, label: "Epics"},
+  {icon: ChartColumn, isCurrent: true, label: "Roadmap"},
+  {icon: Code, label: "Eng Board"},
+];
 
 const agentItems = [
-  { icon: Code, label: 'Coder' },
-  { icon: BookOpen, label: 'Reviewer' },
-  { icon: FileText, label: 'Writer' }
-]
+  {icon: Code, label: "Coder"},
+  {icon: BookOpen, label: "Reviewer"},
+  {icon: FileText, label: "Writer"},
+];
 
-const ComplexSidebarInner = ({ idPrefix }: { idPrefix: string }) => {
-  const { collapsible, isMobile, isOpen } = useSidebar()
-  const isIconCollapsed = collapsible === 'icon' && !isMobile && !isOpen
+const ComplexSidebarInner = ({idPrefix}: {idPrefix: string}) => {
+  const {collapsible, isMobile, isOpen} = useSidebar();
+  const isIconCollapsed = collapsible === "icon" && !isMobile && !isOpen;
 
   return (
     <>
@@ -99,9 +88,7 @@ const ComplexSidebarInner = ({ idPrefix }: { idPrefix: string }) => {
             <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-emerald-600">
               <span className="text-sm font-bold text-white">A</span>
             </div>
-            <span
-              className="text-foreground text-sm font-semibold"
-              data-sidebar="label">
+            <span className="text-foreground text-sm font-semibold" data-sidebar="label">
               Acme Labs
             </span>
           </div>
@@ -116,13 +103,14 @@ const ComplexSidebarInner = ({ idPrefix }: { idPrefix: string }) => {
       <Sidebar.Content>
         <Sidebar.Group>
           <Sidebar.Menu aria-label="Main navigation">
-            {topNav.map(item => (
+            {topNav.map((item) => (
               <Sidebar.MenuItem
                 key={item.label}
-                href={item.isButton ? undefined : '#'}
+                href={item.isButton ? undefined : "#"}
                 id={`${idPrefix}-nav-${item.label}`}
-                isCurrent={item.label === 'Home'}
-                textValue={item.label}>
+                isCurrent={item.label === "Home"}
+                textValue={item.label}
+              >
                 <Sidebar.MenuIcon>
                   <item.icon className="size-4" />
                 </Sidebar.MenuIcon>
@@ -134,7 +122,7 @@ const ComplexSidebarInner = ({ idPrefix }: { idPrefix: string }) => {
                     </Chip>
                   </Sidebar.MenuChip>
                 ) : null}
-                {item.label === 'Search' ? (
+                {item.label === "Search" ? (
                   <Sidebar.MenuChip>
                     <Kbd className="text-xs">
                       <Kbd.Abbr keyValue="command" />
@@ -150,12 +138,13 @@ const ComplexSidebarInner = ({ idPrefix }: { idPrefix: string }) => {
         <Sidebar.Group>
           <Sidebar.GroupLabel>Recent chats</Sidebar.GroupLabel>
           <Sidebar.Menu aria-label="Recent chats">
-            {recentChats.map(item => (
+            {recentChats.map((item) => (
               <Sidebar.MenuItem
                 key={item.label}
                 href="#"
                 id={`${idPrefix}-chat-${item.label}`}
-                textValue={item.label}>
+                textValue={item.label}
+              >
                 <Sidebar.MenuIcon>
                   <item.icon className="size-4" />
                 </Sidebar.MenuIcon>
@@ -175,36 +164,31 @@ const ComplexSidebarInner = ({ idPrefix }: { idPrefix: string }) => {
             </span>
           </Sidebar.GroupLabel>
           <Sidebar.Menu aria-label="Agents">
-            {agentItems.map(item => (
+            {agentItems.map((item) => (
               <Sidebar.MenuItem
                 key={item.label}
                 href="#"
                 id={`${idPrefix}-agent-${item.label}`}
-                textValue={item.label}>
+                textValue={item.label}
+              >
                 <Sidebar.MenuIcon>
                   <item.icon className="size-4" />
                 </Sidebar.MenuIcon>
                 <Sidebar.MenuLabel>{item.label}</Sidebar.MenuLabel>
               </Sidebar.MenuItem>
             ))}
-            <Sidebar.MenuItem
-              id={`${idPrefix}-add-agent`}
-              textValue="Add agent">
+            <Sidebar.MenuItem id={`${idPrefix}-add-agent`} textValue="Add agent">
               <Sidebar.MenuIcon>
                 <Plus className="size-4" />
               </Sidebar.MenuIcon>
-              <Sidebar.MenuLabel className="text-muted">
-                Add agent
-              </Sidebar.MenuLabel>
+              <Sidebar.MenuLabel className="text-muted">Add agent</Sidebar.MenuLabel>
             </Sidebar.MenuItem>
           </Sidebar.Menu>
         </Sidebar.Group>
 
         <Sidebar.Group>
           <Sidebar.GroupLabel>Teamspaces</Sidebar.GroupLabel>
-          <Sidebar.Menu
-            aria-label="Teamspaces"
-            defaultExpandedKeys={[`${idPrefix}-acme-hq`]}>
+          <Sidebar.Menu aria-label="Teamspaces" defaultExpandedKeys={[`${idPrefix}-acme-hq`]}>
             <Sidebar.MenuItem id={`${idPrefix}-acme-hq`} textValue="Acme HQ">
               <Sidebar.MenuIcon>
                 <House className="size-4" />
@@ -216,13 +200,14 @@ const ComplexSidebarInner = ({ idPrefix }: { idPrefix: string }) => {
                 </Sidebar.MenuTrigger>
               </Sidebar.MenuLabel>
               <Sidebar.Submenu>
-                {teamspaceItems.map(item => (
+                {teamspaceItems.map((item) => (
                   <Sidebar.MenuItem
                     key={item.label}
                     href="#"
                     id={`${idPrefix}-ts-${item.label}`}
                     isCurrent={item.isCurrent}
-                    textValue={item.label}>
+                    textValue={item.label}
+                  >
                     <Sidebar.MenuIcon>
                       <item.icon className="size-4" />
                     </Sidebar.MenuIcon>
@@ -239,19 +224,13 @@ const ComplexSidebarInner = ({ idPrefix }: { idPrefix: string }) => {
         <Sidebar.Group>
           <Sidebar.GroupLabel>Apps</Sidebar.GroupLabel>
           <Sidebar.Menu aria-label="Apps">
-            <Sidebar.MenuItem
-              href="#"
-              id={`${idPrefix}-app-docs`}
-              textValue="Docs">
+            <Sidebar.MenuItem href="#" id={`${idPrefix}-app-docs`} textValue="Docs">
               <Sidebar.MenuIcon>
                 <Book className="size-4" />
               </Sidebar.MenuIcon>
               <Sidebar.MenuLabel>Docs</Sidebar.MenuLabel>
             </Sidebar.MenuItem>
-            <Sidebar.MenuItem
-              href="#"
-              id={`${idPrefix}-app-calendar`}
-              textValue="Calendar">
+            <Sidebar.MenuItem href="#" id={`${idPrefix}-app-calendar`} textValue="Calendar">
               <Sidebar.MenuIcon>
                 <Calendar className="size-4" />
               </Sidebar.MenuIcon>
@@ -270,7 +249,8 @@ const ComplexSidebarInner = ({ idPrefix }: { idPrefix: string }) => {
               <Button
                 className="text-muted bg-surface shadow-surface flex h-9 flex-1 gap-2 text-sm"
                 size="sm"
-                variant="tertiary">
+                variant="tertiary"
+              >
                 <Sparkles className="size-4" />
                 <span>New chat</span>
                 <Kbd className="text-xs">
@@ -294,15 +274,10 @@ const ComplexSidebarInner = ({ idPrefix }: { idPrefix: string }) => {
                 />
                 <Avatar.Fallback delayMs={600}>JG</Avatar.Fallback>
               </Avatar>
-              <span
-                className="text-foreground text-sm font-medium"
-                data-sidebar="label">
+              <span className="text-foreground text-sm font-medium" data-sidebar="label">
                 Junior Garcia
               </span>
-              <ChevronDown
-                className="text-muted ml-auto size-3"
-                data-sidebar="label"
-              />
+              <ChevronDown className="text-muted ml-auto size-3" data-sidebar="label" />
             </Dropdown.Trigger>
             <Dropdown.Popover placement="top start">
               <div className="px-3 pt-3 pb-1">
@@ -315,41 +290,28 @@ const ComplexSidebarInner = ({ idPrefix }: { idPrefix: string }) => {
                     <Avatar.Fallback delayMs={600}>JG</Avatar.Fallback>
                   </Avatar>
                   <div className="flex flex-col gap-0">
-                    <p className="text-sm leading-5 font-medium">
-                      Junior Garcia
-                    </p>
-                    <p className="text-muted text-xs leading-none">
-                      junior@heroui.com
-                    </p>
+                    <p className="text-sm leading-5 font-medium">Junior Garcia</p>
+                    <p className="text-muted text-xs leading-none">junior@heroui.com</p>
                   </div>
                 </div>
               </div>
               <Dropdown.Menu>
-                <Dropdown.Item
-                  id={`${idPrefix}-dd-profile`}
-                  textValue="Profile">
+                <Dropdown.Item id={`${idPrefix}-dd-profile`} textValue="Profile">
                   <Label>Profile</Label>
                 </Dropdown.Item>
-                <Dropdown.Item
-                  id={`${idPrefix}-dd-settings`}
-                  textValue="Settings">
+                <Dropdown.Item id={`${idPrefix}-dd-settings`} textValue="Settings">
                   <div className="flex w-full items-center justify-between gap-2">
                     <Label>Settings</Label>
                     <Gear className="text-muted size-3.5" />
                   </div>
                 </Dropdown.Item>
-                <Dropdown.Item
-                  id={`${idPrefix}-dd-create-team`}
-                  textValue="Create Team">
+                <Dropdown.Item id={`${idPrefix}-dd-create-team`} textValue="Create Team">
                   <div className="flex w-full items-center justify-between gap-2">
                     <Label>Create Team</Label>
                     <Persons className="text-muted size-3.5" />
                   </div>
                 </Dropdown.Item>
-                <Dropdown.Item
-                  id={`${idPrefix}-dd-logout`}
-                  textValue="Logout"
-                  variant="danger">
+                <Dropdown.Item id={`${idPrefix}-dd-logout`} textValue="Logout" variant="danger">
                   <div className="flex w-full items-center justify-between gap-2">
                     <Label>Log Out</Label>
                     <ArrowRightFromSquare className="text-danger size-3.5" />
@@ -361,13 +323,13 @@ const ComplexSidebarInner = ({ idPrefix }: { idPrefix: string }) => {
         </div>
       </Sidebar.Footer>
     </>
-  )
-}
+  );
+};
 
 function ComplexSidebar() {
   return (
     <>
-      <Sidebar style={{ '--spacing': '0.2rem' } as CSSProperties}>
+      <Sidebar style={{"--spacing": "0.2rem"} as CSSProperties}>
         <ComplexSidebarInner idPrefix="complex" />
         <Sidebar.Rail />
       </Sidebar>
@@ -375,7 +337,7 @@ function ComplexSidebar() {
         <ComplexSidebarInner idPrefix="complex-m" />
       </Sidebar.Mobile>
     </>
-  )
+  );
 }
 
 function ComplexNavbar() {
@@ -386,9 +348,7 @@ function ComplexNavbar() {
         <Sidebar.Trigger />
         <Breadcrumbs className="min-w-0">
           {BreadcrumbItems.map((item, index) => (
-            <Breadcrumbs.Item
-              key={`${item.label}-${index}`}
-              className="min-w-0 font-semibold">
+            <Breadcrumbs.Item key={`${item.label}-${index}`} className="min-w-0 font-semibold">
               <span className="flex min-w-0 items-center gap-2 overflow-hidden">
                 {item.icon}
                 <span className="truncate">{item.label}</span>
@@ -436,5 +396,5 @@ function ComplexNavbar() {
         </Navbar.Content>
       </Navbar.Header>
     </Navbar>
-  )
+  );
 }

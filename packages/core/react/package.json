@@ -305,7 +305,7 @@
     "@vezham/hooks": "workspace:*",
     "@vezham/icons-react": "catalog:",
     "@vezham/react-v3": "catalog:",
-    "@vezham/styles-v3": "npm:@heroui/styles@3.2.7",
+    "@vezham/styles-v3": "npm:@heroui/styles@3.2.8",
     "@vezham/tamizhi-ui": "workspace:*",
     "bowser": "^2.15.0",
     "react-aria-components": "catalog:"

@@ -1,261 +1,321 @@
 ---
-title: 'RadialChart'
-description: 'A React Native radial chart for mobile gauges, progress rings, and circular data with customizable arcs and labels.'
+title: "RadialChart"
+description: "A React Native radial chart for mobile gauges, progress rings, and circular data with customizable arcs and labels."
 sourceUrl: https://heroui.pro/docs/native/components/radial-chart
-status: updated
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/radial-chart-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/radial-chart-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/radial-chart"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="RadialChart preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/radial-chart-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/radial-chart-docs-dark.mp4" href="https://heroui.pro/docs/native/components/radial-chart" linkLabel="Preview on HeroUI Pro" aria-label="RadialChart preview" />
 
-> `RadialChart` draws gauges and progress rings on a measured polar canvas. Every ring (value arc and optional background track) is a `react-native-skia` stroked arc. Rendering a chart requires the optional `react-native-skia` peer (`>=3.0.0`).
+> `RadialChart` runs on the UI thread. React renders the parts once; data changes, the sweep-in, the press highlight and the tooltip all update through Reanimated shared values without re-rendering. Rendering a chart requires the optional `react-native-skia` peer (`>=3.0.0`).
 
 ## Import
 
 ```tsx
-import { RadialChart } from 'heroui-native-pro'
+import { RadialChart } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
 
 ```tsx
-<RadialChart data={...} labelKey="..." valueKey="..." colorKey="...">
-  <RadialChart.Bar background />
+<RadialChart data={...} labelKey="..." valueKey="...">
+  <RadialChart.Bar />
+  <RadialChart.Tooltip />
 </RadialChart>
 
 ```
 
-- **RadialChart**: Root container that wraps the polar chart in a themed outer `View`. Publishes `data`, keys, angles, radii, and measured canvas size to compound subcomponents through an internal layout context.
-- **RadialChart.Bar**: Renders all concentric rounded arc rings. Row `0` is the innermost ring. Optional `background` draws a full-domain track behind each ring (theme `default` by default).
+* **RadialChart**: Root. Takes the rows (`data`, one per ring), the fields holding each ring's label, value and optional color, and the layout: value `domain`, angles, radii and ring sizes. Owns the canvas, the press gesture and the animation settings for every part. Fills the parent's width as a square by default; change the size with `className`.
+* **RadialChart.Bar**: Every ring, row `0` innermost, each over an optional track. While a ring is pressed, the others dim.
+* **RadialChart.Tooltip**: Label and value of the pressed ring, rendered as a React Native view above the canvas.
 
-Center labels and side legends are composed by consumers with absolute overlays — see the example screen's "Energy Activity" variant.
+Center labels and side legends are regular views composed around the chart (see [Center content](#center-content)).
 
 ## Usage
 
 ### Basic usage
 
-Provide `data`, `labelKey`, `valueKey`, and `colorKey`. Height and width are supplied through `wrapperClassName`.
-
-By default the angle domain is `[0, "auto"]` — the upper bound resolves to the maximum `valueKey` in `data`, so the largest value fills the full angle span.
+The domain is `[0, "auto"]` by default: the largest value sweeps the full circle.
 
 ```tsx
-<RadialChart
-  data={DATA}
-  labelKey="name"
-  valueKey="value"
-  colorKey="color"
-  wrapperClassName="w-[200px]">
-  <RadialChart.Bar background />
+<RadialChart data={DATA} labelKey="name" valueKey="value" className="w-[200px]">
+  <RadialChart.Bar />
 </RadialChart>
+
 ```
 
-### Fixed scale (gauge / progress)
+### Ring colors
 
-Pass `domain={[0, 100]}` on the root to fix the angle-axis domain so arc sweep maps directly to a percentage.
+`colorKey` names the field holding each ring's color. It is optional: rows without a color take the theme chart colors `chart-1` … `chart-5` in turn.
+
+```tsx
+const DATA = [
+  { name: 'Calories', value: 200, color: '#a78bfa' },
+  { name: 'Steps', value: 350, color: '#8b5cf6' },
+  { name: 'Exercise', value: 250 }, // theme chart color
+];
+
+<RadialChart data={DATA} labelKey="name" valueKey="value" colorKey="color">
+  <RadialChart.Bar />
+</RadialChart>;
+
+```
+
+### Gauge and progress ring
+
+Fix the `domain` so the sweep maps to a percentage. A single row with a large `innerRadius` reads as a progress ring.
 
 ```tsx
 <RadialChart
-  data={[{ name: 'Score', value: 78, color: '#8b5cf6' }]}
+  data={[{ name: 'Score', value: 78 }]}
   labelKey="name"
   valueKey="value"
-  colorKey="color"
   domain={[0, 100]}
   innerRadius="72%"
-  wrapperClassName="w-[220px]">
-  <RadialChart.Bar background cornerRadius={14} />
+  barSize={14}
+  className="w-[220px]"
+>
+  <RadialChart.Bar cornerRadius={14} />
 </RadialChart>
+
 ```
 
-### Even band distribution
+### Angles
 
-By default `barGap={4}` stacks rings with a fixed pixel gap and `barSize`. Pass `barGap="auto"` to distribute bands evenly from `innerRadius` to `outerRadius`.
+Angles are in degrees counter-clockwise from 3 o'clock, so `90` is 12 o'clock. The default `startAngle={90}` and `endAngle={-270}` make the domain a full clockwise turn from the top. For a half-circle gauge that opens downward:
 
 ```tsx
 <RadialChart
   data={DATA}
   labelKey="name"
   valueKey="value"
-  colorKey="color"
-  barGap="auto">
-  <RadialChart.Bar background />
-</RadialChart>
-```
-
-### Progress ring (single row)
-
-A single data row with `innerRadius` tuned for a thick ring reads as a progress indicator.
-
-```tsx
-<RadialChart
-  data={[{ name: 'Progress', value: 72, color: '#8b5cf6' }]}
-  labelKey="name"
-  valueKey="value"
-  colorKey="color"
   domain={[0, 100]}
-  innerRadius="70%"
-  wrapperClassName="w-[180px]">
-  <RadialChart.Bar background cornerRadius={12} />
+  startAngle={180}
+  endAngle={0}
+>
+  <RadialChart.Bar />
 </RadialChart>
+
 ```
 
-### Animated sweep
+### Ring sizes and spacing
 
-Pass `animate` to `RadialChart.Bar` so ring fills interpolate when `data` changes.
+`barSize` sets each ring's thickness and `barGap` the space between rings, in pixels. Rings stack outward from `innerRadius`. Pass `barGap="auto"` to spread them evenly from `innerRadius` to `outerRadius` instead.
 
 ```tsx
 <RadialChart
   data={DATA}
   labelKey="name"
   valueKey="value"
-  colorKey="color"
-  wrapperClassName="w-[200px]">
-  <RadialChart.Bar
-    background
-    animate={{ type: 'spring', damping: 14, stiffness: 100 }}
-  />
+  innerRadius="30%"
+  outerRadius="100%"
+  barSize={12}
+  barGap="auto"
+>
+  <RadialChart.Bar />
 </RadialChart>
+
 ```
 
-### Disable animations
+### Tracks and corners
 
-Cascade `"disable-all"` from the root to snap rings to their target sweep instantly.
+`RadialChart.Bar` draws the whole domain behind each ring as a track in the theme `default` color. Pass `trackColor` to change it or `background={false}` to hide it. `cornerRadius={0}` gives square ring ends.
+
+```tsx
+<RadialChart.Bar background={false} cornerRadius={0} />
+
+```
+
+### Animated data changes
+
+Pass a new `data` array and the rings glide to their new sweeps. Always pass a new array: changes made to the same array in place are not detected.
+
+```tsx
+<RadialChart
+  data={presets[preset]}
+  labelKey="name"
+  valueKey="value"
+  animate={{ type: 'spring' }}
+>
+  <RadialChart.Bar />
+</RadialChart>
+
+```
+
+`animate` is `true` by default (300 ms timing). Pass a timing or spring config, or `false`. `animation="disable-all"` turns off every animation in the chart: the data-change transition, the sweep-in and the press highlight.
+
+### Sweep-in animation
+
+`animateIn` sweeps the rings in from their start on mount (`true` is 700 ms; a number sets the duration). Change `resetKey` to replay it.
+
+```tsx
+const [replay, setReplay] = useState(0);
+
+<RadialChart
+  data={DATA}
+  labelKey="name"
+  valueKey="value"
+  animateIn
+  resetKey={replay}
+>
+  <RadialChart.Bar />
+</RadialChart>;
+
+```
+
+### Press to inspect
+
+Long-press a ring (100 ms by default) to select it; anywhere along its track counts. The other rings dim to `dimOpacity` (default `0.4`), and `RadialChart.Tooltip` shows the ring's label and value at the end of the ring.
+
+```tsx
+<RadialChart data={DATA} labelKey="name" valueKey="value">
+  <RadialChart.Bar dimOpacity={0.3} />
+  <RadialChart.Tooltip />
+</RadialChart>
+
+```
+
+To react on the JS thread, use `onSelect`. It fires when the pressed ring changes, and with `null` when the press ends.
 
 ```tsx
 <RadialChart
   data={DATA}
   labelKey="name"
   valueKey="value"
-  colorKey="color"
-  animation="disable-all"
-  wrapperClassName="w-[200px]">
-  <RadialChart.Bar background animate={{ type: 'timing', duration: 600 }} />
-</RadialChart>
+  onSelect={(event) => setActive(event?.row ?? null)}
+>
+
+```
+
+`selection={{ activateAfter: 200 }}` changes the press delay; `selection={false}` turns inspection off.
+
+### Custom tooltip content
+
+Build the content from `ChartTooltipLabel` and `ChartTooltipValue`. They show the pressed row's fields and re-render only when the selection moves to another ring. Pass the root's `labelKey` field as `xKey`. With a worklet `format` (or none), their text is written from the UI thread instead; see [Tooltip text on the UI thread](/docs/ui/react-pro-v3/native/components/line-chart#tooltip-text-on-the-ui-thread).
+
+```tsx
+import { ChartTooltipLabel, ChartTooltipValue } from 'heroui-native-pro';
+
+<RadialChart.Tooltip className="rounded-xl bg-surface p-2">
+  <ChartTooltipLabel xKey="name" className="text-xs text-muted" />
+  <ChartTooltipValue dataKey="value" className="text-sm text-foreground" />
+</RadialChart.Tooltip>;
+
+```
+
+### Center content
+
+Overlay a view on the chart for a headline number. Mark it `pointerEvents="none"` so it does not block the press gesture.
+
+```tsx
+<View className="w-[200px]">
+  <RadialChart data={DATA} labelKey="name" valueKey="value">
+    <RadialChart.Bar />
+  </RadialChart>
+  <View
+    pointerEvents="none"
+    className="absolute inset-0 items-center justify-center"
+  >
+    <Text className="text-sm font-semibold text-foreground">700 kcal</Text>
+  </View>
+</View>
+
 ```
 
 ## Example
 
 ```tsx
-import { Card } from 'heroui-native'
-import { RadialChart } from 'heroui-native-pro'
-import { View } from 'react-native'
+import { Card } from 'heroui-native';
+import { RadialChart } from 'heroui-native-pro';
+import { Text, View } from 'react-native';
 
-import { AppText } from './app-text'
+const DATA = [{ name: 'Storage', value: 72 }];
 
-const energyData = [
-  {
-    name: 'Calories',
-    value: 200,
-    color: '#a78bfa',
-    valueText: '1,623/2,000 kcal'
-  },
-  {
-    name: 'Steps',
-    value: 350,
-    color: '#8b5cf6',
-    valueText: '8,328/10,000 steps'
-  },
-  { name: 'Exercise', value: 250, color: '#7c3aed', valueText: '25/120 min' }
-]
-
-export default function EnergyActivityCard() {
+export default function StorageGauge() {
   return (
-    <Card>
-      <Card.Header>
-        <Card.Title>Energy Activity</Card.Title>
-      </Card.Header>
-      <Card.Body className="flex-row items-center gap-4">
-        <View className="flex-1 flex-col gap-2">
-          {energyData.map(item => (
-            <View key={item.name}>
-              <AppText className="text-muted text-xs">{item.name}</AppText>
-              <AppText className="text-foreground text-sm font-semibold">
-                {item.valueText}
-              </AppText>
+    <View className="flex-1 justify-center px-5">
+      <Card>
+        <Card.Header>
+          <Card.Title>Storage Used</Card.Title>
+        </Card.Header>
+        <Card.Body className="items-center">
+          <View className="w-2/3">
+            <RadialChart
+              data={DATA}
+              labelKey="name"
+              valueKey="value"
+              domain={[0, 100]}
+              innerRadius="72%"
+              barSize={14}
+              animateIn
+              selection={false}
+            >
+              <RadialChart.Bar />
+            </RadialChart>
+            <View
+              pointerEvents="none"
+              className="absolute inset-0 items-center justify-center"
+            >
+              <Text className="text-3xl font-bold text-foreground">72%</Text>
+              <Text className="text-sm text-muted">of 128 GB</Text>
             </View>
-          ))}
-        </View>
-        <View className="relative h-[200px] w-[200px] shrink-0">
-          <RadialChart
-            data={energyData}
-            labelKey="name"
-            valueKey="value"
-            colorKey="color"
-            innerRadius="40%"
-            outerRadius="100%"
-            wrapperClassName="absolute inset-0 size-[200px]">
-            <RadialChart.Bar background />
-          </RadialChart>
-          <View
-            pointerEvents="none"
-            className="absolute inset-0 items-center justify-center">
-            <AppText className="text-muted text-[10px]">Calories</AppText>
-            <AppText className="text-foreground text-sm font-semibold">
-              700 kcal
-            </AppText>
           </View>
-        </View>
-      </Card.Body>
-    </Card>
-  )
+        </Card.Body>
+      </Card>
+    </View>
+  );
 }
+
 ```
+
+## Accessibility and RTL
+
+The chart deliberately stays left-to-right in RTL layouts: everything inside the canvas is drawn by Skia in physical coordinates, and angular progress conventionally sweeps the same way in RTL locales too. Pair the chart with a text label or summary when the values matter to screen reader users.
 
 ## API Reference
 
 ### RadialChart
 
-Accepts `PolarChart` props (`data`, `labelKey`, `valueKey`, `colorKey`, `canvasStyle`, etc.) in addition to the RadialChart-specific props below.
-
-| prop               | type                                   | default       | description                                                                                                              |
-| ------------------ | -------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `children`         | `ReactNode`                            | -             | Compound subcomponents rendered inside the chart canvas (typically `.Bar`)                                               |
-| `domain`           | `[number \| "auto", number \| "auto"]` | `[0, "auto"]` | Angle-axis domain; `"auto"` bounds resolve from data                                                                     |
-| `startAngle`       | `number`                               | `90`          | Start angle in degrees (clockwise from 12 o'clock)                                                                       |
-| `endAngle`         | `number`                               | `-270`        | End angle in degrees — with default `startAngle`, spans a full circle                                                    |
-| `innerRadius`      | ``number \| `${number}%` ``            | `"40%"`       | Inner bound of the bar area                                                                                              |
-| `outerRadius`      | ``number \| `${number}%` ``            | `"100%"`      | Outer bound of the bar area                                                                                              |
-| `barSize`          | `number`                               | `10`          | Default bar thickness in pixels                                                                                          |
-| `barGap`           | `number \| "auto"`                     | `4`           | Gap in pixels between rings, or `"auto"` to distribute evenly across the annulus                                         |
-| `wrapperClassName` | `string`                               | -             | Tailwind classes for the outer `View`; constrains sizing on top of the default `w-full aspect-square` (e.g. `w-[200px]`) |
-| `animation`        | `RadialChartRootAnimation`             | -             | Root animation config; cascades `"disable-all"` to `RadialChart.Bar`                                                     |
-
-#### RadialChartRootAnimation
-
-Animation configuration for the root component. Can be:
-
-- `false` or `"disabled"`: Disable only root animations
-- `"disable-all"`: Disable all animations including `RadialChart.Bar` sweep fills
-- `true` or `undefined`: Use default animations
-- `object`: Custom animation configuration with a `state` field for the same disabling semantics
+| prop          | type                                                   | default                  | description                                                                    |
+| ------------- | ------------------------------------------------------ | ------------------------ | ------------------------------------------------------------------------------ |
+| `data`        | `Row[]`                                                | -                        | One row per ring, row `0` innermost. A new array animates.                     |
+| `labelKey`    | `keyof Row`                                            | -                        | Field holding each ring's label (string or number), shown by the tooltip.      |
+| `valueKey`    | `keyof Row`                                            | -                        | Field holding each ring's value.                                               |
+| `colorKey`    | `keyof Row`                                            | -                        | Field holding each ring's color. Rows without one take `chart-1` … `chart-5`.  |
+| `domain`      | `[number \| 'auto', number \| 'auto']`                 | `[0, 'auto']`            | Value range the full sweep covers. `'auto'` ends fit the data.                 |
+| `startAngle`  | `number`                                               | `90`                     | Start angle, degrees counter-clockwise from 3 o'clock (`90` is 12 o'clock).    |
+| `endAngle`    | `number`                                               | `-270`                   | End angle. The default makes the domain a full clockwise turn.                 |
+| `innerRadius` | `number \| '${number}%'`                               | `'40%'`                  | Inner bound of the rings, in pixels or as a percentage of the chart radius.    |
+| `outerRadius` | `number \| '${number}%'`                               | `'100%'`                 | Outer bound of the rings, in pixels or as a percentage of the chart radius.    |
+| `barSize`     | `number`                                               | `10`                     | Ring thickness in pixels.                                                      |
+| `barGap`      | `number \| 'auto'`                                     | `4`                      | Gap between rings in pixels; `'auto'` spreads them from inner to outer radius. |
+| `animateIn`   | `boolean \| number`                                    | `false`                  | Sweeps the rings in on mount; `true` is 700 ms, a number sets the duration.    |
+| `resetKey`    | `unknown`                                              | -                        | Changing it replays `animateIn`.                                               |
+| `animate`     | `boolean \| ChartTransition`                           | `true`                   | Data-change animation (`{ type: 'timing' \| 'spring', ...config }`).           |
+| `animation`   | `'disable-all'`                                        | -                        | `"disable-all"` turns off every animation in the chart.                        |
+| `selection`   | `{ activateAfter?: number } \| false`                  | `{ activateAfter: 100 }` | Press-to-inspect; `false` turns it off.                                        |
+| `onSelect`    | `(event: { index: number; row: Row } \| null) => void` | -                        | Called on the JS thread when the pressed ring changes; `null` when it ends.    |
+| `className`   | `string`                                               | `w-full aspect-square`   | Root view class. Set the size here.                                            |
+| `children`    | `ReactNode`                                            | -                        | Chart parts.                                                                   |
 
 ### RadialChart.Bar
 
-| prop           | type                          | default         | description                                                                                           |
-| -------------- | ----------------------------- | --------------- | ----------------------------------------------------------------------------------------------------- |
-| `background`   | `boolean`                     | `true`          | Draw a full-domain background track behind each ring                                                  |
-| `barSize`      | `number`                      | root `barSize`  | Bar thickness in pixels                                                                               |
-| `cornerRadius` | `number`                      | `12`            | Values `> 0` enable round stroke caps; `0` uses butt caps                                             |
-| `trackColor`   | `Color`                       | theme `default` | Stroke color for background tracks when `background` is enabled                                       |
-| `animate`      | `RadialChartBarAnimateConfig` | -               | Reanimated timing/spring config for sweep-fill animation; dropped when root `animation="disable-all"` |
+| prop           | type      | default       | description                                                        |
+| -------------- | --------- | ------------- | ------------------------------------------------------------------ |
+| `background`   | `boolean` | `true`        | Draws the whole domain behind each ring as a track.                |
+| `trackColor`   | `string`  | theme default | Track color.                                                       |
+| `cornerRadius` | `number`  | `12`          | Rounds the ring ends when greater than `0`; `0` gives square ends. |
+| `dimOpacity`   | `number`  | `0.4`         | Opacity of the other rings while one is pressed. `1` disables dim. |
 
-#### RadialChartBarAnimateConfig
+### RadialChart.Tooltip
 
-Reanimated config carried via the `animate` prop. Mirrors the chart engine's `PathAnimationConfig` — a discriminated union on `type` (`"timing"` or `"spring"`).
-
-| field  | type                                   | description                                               |
-| ------ | -------------------------------------- | --------------------------------------------------------- |
-| `type` | `"timing" \| "spring"`                 | Animation kind                                            |
-| `...`  | `WithTimingConfig \| WithSpringConfig` | Remaining fields from the corresponding Reanimated config |
+| prop        | type                        | default              | description                                                                                                                          |
+| ----------- | --------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `dataKey`   | `string`                    | root `valueKey`      | Field whose value the default content shows.                                                                                         |
+| `format`    | `(value: number) => string` | -                    | Formats the default value. Runs on the JS thread.                                                                                    |
+| `placement` | `'top' \| 'bottom'`         | away from the center | Preferred side of the ring end; flips when there is no room. Without it, above the upper half of the chart and below the lower half. |
+| `gap`       | `number`                    | `12`                 | Space between the anchor point and the tooltip.                                                                                      |
+| `className` | `string`                    | -                    | Tooltip view class. Replaces the default pill when `children` is set.                                                                |
+| `children`  | `ReactNode`                 | -                    | Custom content (`ChartTooltipLabel`, `ChartTooltipValue`).                                                                           |

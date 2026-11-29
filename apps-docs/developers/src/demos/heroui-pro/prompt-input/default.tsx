@@ -1,61 +1,53 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { ArrowUp, Paperclip } from '@gravity-ui/icons'
-import { useState } from 'react'
+import {ArrowUp, Paperclip} from "@gravity-ui/icons";
+import {useState} from "react";
 
-import { ChatAttachmentInput, PromptInput } from '@vezham/react-pro-v3'
+import {ChatAttachmentInput, ModelSelector, PromptInput} from "@vezham/react-pro-v3";
 
-import { DemoAttachmentPreviews } from './attachments'
-import { useDemoAttachments } from './attachments.utils'
-import { ModelSelector } from './model-selector'
+import models from "../model-selector/models";
+
+import {DemoAttachmentPreviews} from "./attachments";
+import {useDemoAttachments} from "./attachments.utils";
 
 export function Default() {
-  const {
-    attachments,
-    clearAttachments,
-    handleFilesSelected,
-    removeAttachment
-  } = useDemoAttachments()
-  const [value, setValue] = useState('')
+  const {attachments, clearAttachments, handleFilesSelected, removeAttachment} =
+    useDemoAttachments();
+  const [value, setValue] = useState("");
 
   const handleSubmit = () => {
-    setValue('')
-    clearAttachments()
-  }
+    setValue("");
+    clearAttachments();
+  };
 
   return (
     <div className="w-full max-w-[640px]">
-      <PromptInput
-        value={value}
-        onSubmit={handleSubmit}
-        onValueChange={setValue}>
+      <PromptInput value={value} onSubmit={handleSubmit} onValueChange={setValue}>
         <ChatAttachmentInput onFilesSelected={handleFilesSelected}>
           <ChatAttachmentInput.Dropzone
-            render={dropzoneProps => (
+            render={(dropzoneProps) => (
               <PromptInput.Shell {...dropzoneProps}>
                 <PromptInput.Content>
-                  <DemoAttachmentPreviews
-                    attachments={attachments}
-                    onRemove={removeAttachment}
-                  />
+                  <DemoAttachmentPreviews attachments={attachments} onRemove={removeAttachment} />
                   <PromptInput.TextArea placeholder="What do you want to know?" />
                 </PromptInput.Content>
                 <PromptInput.Toolbar>
                   <PromptInput.ToolbarStart>
                     <ChatAttachmentInput.Trigger
-                      render={triggerProps => (
+                      render={(triggerProps) => (
                         <PromptInput.Action
                           {...triggerProps}
                           aria-label="Attach file"
-                          tooltip="Attach file">
+                          tooltip="Attach file"
+                        >
                           <Paperclip className="size-4" />
                         </PromptInput.Action>
                       )}
                     />
-                    <ModelSelector variant="secondary" />
                   </PromptInput.ToolbarStart>
                   <PromptInput.ToolbarEnd>
+                    <ModelSelector defaultValue="claude-opus-5-5" models={models} />
                     <PromptInput.Send>
                       <ArrowUp className="size-4" />
                     </PromptInput.Send>
@@ -65,10 +57,8 @@ export function Default() {
             )}
           />
         </ChatAttachmentInput>
-        <PromptInput.Footer>
-          AI can make mistakes. Check important info.
-        </PromptInput.Footer>
+        <PromptInput.Footer>AI can make mistakes. Check important info.</PromptInput.Footer>
       </PromptInput>
     </div>
-  )
+  );
 }

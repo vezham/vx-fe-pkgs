@@ -1,117 +1,109 @@
 ---
-title: 'Drop Zone'
-description: 'A drag-and-drop file upload area with file type filtering, size limits, and file list preview.'
+title: "Drop Zone"
+description: "A drag-and-drop file upload area with file type filtering, size limits, and file list preview."
 sourceUrl: https://heroui.pro/docs/react/components/drop-zone
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
 <ComponentPreview name="pro-drop-zone-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import {useCallback, useEffect, useRef, useState} from "react";
 
-import { DropZone } from '@vezham/react-pro-v3'
+import {DropZone} from "@vezham/react-pro-v3";
 
 interface UploadFile {
-  id: string
-  name: string
-  size: number
-  status: 'uploading' | 'complete' | 'failed'
-  progress: number
+  id: string;
+  name: string;
+  size: number;
+  status: "uploading" | "complete" | "failed";
+  progress: number;
 }
 
 function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
 
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 function getExtension(name: string): string {
-  const dot = name.lastIndexOf('.')
+  const dot = name.lastIndexOf(".");
 
-  return dot > 0 ? name.slice(dot + 1) : ''
+  return dot > 0 ? name.slice(dot + 1) : "";
 }
 
-type FileFormatColor = 'blue' | 'gray' | 'green' | 'orange' | 'purple' | 'red'
+type FileFormatColor = "blue" | "gray" | "green" | "orange" | "purple" | "red";
 
 function getFormatColor(ext: string): FileFormatColor {
   const map: Record<string, FileFormatColor> = {
-    csv: 'green',
-    doc: 'blue',
-    docx: 'blue',
-    fig: 'purple',
-    jpeg: 'blue',
-    jpg: 'blue',
-    json: 'orange',
-    mp4: 'purple',
-    pdf: 'red',
-    png: 'green',
-    svg: 'green',
-    ts: 'blue',
-    tsx: 'blue',
-    txt: 'gray',
-    xlsx: 'green',
-    zip: 'orange'
-  }
+    csv: "green",
+    doc: "blue",
+    docx: "blue",
+    fig: "purple",
+    jpeg: "blue",
+    jpg: "blue",
+    json: "orange",
+    mp4: "purple",
+    pdf: "red",
+    png: "green",
+    svg: "green",
+    ts: "blue",
+    tsx: "blue",
+    txt: "gray",
+    xlsx: "green",
+    zip: "orange",
+  };
 
-  return map[ext.toLowerCase()] ?? 'gray'
+  return map[ext.toLowerCase()] ?? "gray";
 }
 
 export function Default() {
-  const [files, setFiles] = useState<UploadFile[]>([])
-  const timersRef = useRef<Map<string, ReturnType<typeof setInterval>>>(
-    new Map()
-  )
+  const [files, setFiles] = useState<UploadFile[]>([]);
+  const timersRef = useRef<Map<string, ReturnType<typeof setInterval>>>(new Map());
 
   useEffect(() => {
-    files.forEach(file => {
-      if (file.status === 'uploading' && !timersRef.current.has(file.id)) {
-        const fileId = file.id
+    files.forEach((file) => {
+      if (file.status === "uploading" && !timersRef.current.has(file.id)) {
+        const fileId = file.id;
         const timer = setInterval(() => {
-          setFiles(prev =>
-            prev.map(f => {
-              if (f.id !== fileId || f.status !== 'uploading') return f
-              const next = Math.min(
-                f.progress + Math.floor(Math.random() * 12) + 3,
-                100
-              )
+          setFiles((prev) =>
+            prev.map((f) => {
+              if (f.id !== fileId || f.status !== "uploading") return f;
+              const next = Math.min(f.progress + Math.floor(Math.random() * 12) + 3, 100);
 
               if (next >= 100) {
-                const t = timersRef.current.get(fileId)
+                const t = timersRef.current.get(fileId);
 
-                if (t) clearInterval(t)
-                timersRef.current.delete(fileId)
+                if (t) clearInterval(t);
+                timersRef.current.delete(fileId);
 
-                return { ...f, progress: 100, status: 'complete' as const }
+                return {...f, progress: 100, status: "complete" as const};
               }
 
-              return { ...f, progress: next }
-            })
-          )
-        }, 350)
+              return {...f, progress: next};
+            }),
+          );
+        }, 350);
 
-        timersRef.current.set(fileId, timer)
+        timersRef.current.set(fileId, timer);
       }
-    })
-  }, [files])
+    });
+  }, [files]);
 
   useEffect(() => {
-    const ref = timersRef.current
+    const ref = timersRef.current;
 
     return () => {
-      ref.forEach(timer => clearInterval(timer))
-      ref.clear()
-    }
-  }, [])
+      ref.forEach((timer) => clearInterval(timer));
+      ref.clear();
+    };
+  }, []);
 
   const handleSelect = useCallback((fileList: FileList) => {
     const newFiles: UploadFile[] = Array.from(fileList).map((f, i) => ({
@@ -119,21 +111,19 @@ export function Default() {
       name: f.name,
       progress: 0,
       size: f.size,
-      status: 'uploading' as const
-    }))
+      status: "uploading" as const,
+    }));
 
-    setFiles(prev => [...newFiles, ...prev])
-  }, [])
+    setFiles((prev) => [...newFiles, ...prev]);
+  }, []);
 
   const handleDrop = useCallback(
-    async (e: {
-      items: Array<{ kind: string; getFile?: () => Promise<File> }>
-    }) => {
-      const dropped: File[] = []
+    async (e: {items: Array<{kind: string; getFile?: () => Promise<File>}>}) => {
+      const dropped: File[] = [];
 
       for (const item of e.items) {
-        if (item.kind === 'file' && item.getFile) {
-          dropped.push(await item.getFile())
+        if (item.kind === "file" && item.getFile) {
+          dropped.push(await item.getFile());
         }
       }
 
@@ -142,57 +132,50 @@ export function Default() {
         name: f.name,
         progress: 0,
         size: f.size,
-        status: 'uploading' as const
-      }))
+        status: "uploading" as const,
+      }));
 
-      setFiles(prev => [...newFiles, ...prev])
+      setFiles((prev) => [...newFiles, ...prev]);
     },
-    []
-  )
+    [],
+  );
 
   const handleRemove = useCallback((id: string) => {
-    setFiles(prev => prev.filter(f => f.id !== id))
-    const timer = timersRef.current.get(id)
+    setFiles((prev) => prev.filter((f) => f.id !== id));
+    const timer = timersRef.current.get(id);
 
     if (timer) {
-      clearInterval(timer)
-      timersRef.current.delete(id)
+      clearInterval(timer);
+      timersRef.current.delete(id);
     }
-  }, [])
+  }, []);
 
   return (
     <DropZone className="w-[420px]">
       <DropZone.Area onDrop={handleDrop as any}>
         <DropZone.Icon />
         <DropZone.Label>Drag files here or click to browse</DropZone.Label>
-        <DropZone.Description>
-          Supports JPEG, PNG, PDF, and MP4 up to 50 MB.
-        </DropZone.Description>
+        <DropZone.Description>Supports JPEG, PNG, PDF, and MP4 up to 50 MB.</DropZone.Description>
         <DropZone.Trigger>Select File</DropZone.Trigger>
       </DropZone.Area>
       <DropZone.Input onSelect={handleSelect} />
 
       {files.length > 0 && (
         <DropZone.FileList>
-          {files.map(file => {
-            const ext = getExtension(file.name).toUpperCase()
+          {files.map((file) => {
+            const ext = getExtension(file.name).toUpperCase();
 
             return (
               <DropZone.FileItem key={file.id} status={file.status}>
-                <DropZone.FileFormatIcon
-                  color={getFormatColor(ext.toLowerCase())}
-                  format={ext}
-                />
+                <DropZone.FileFormatIcon color={getFormatColor(ext.toLowerCase())} format={ext} />
                 <DropZone.FileInfo>
                   <DropZone.FileName>{file.name}</DropZone.FileName>
                   <DropZone.FileMeta>
                     {formatFileSize(file.size)}
-                    {file.status === 'uploading' && ` | ${file.progress}%`}
-                    {file.status === 'complete' && (
-                      <span className="text-success"> | 100%</span>
-                    )}
+                    {file.status === "uploading" && ` | ${file.progress}%`}
+                    {file.status === "complete" && <span className="text-success"> | 100%</span>}
                   </DropZone.FileMeta>
-                  {file.status === 'uploading' && (
+                  {file.status === "uploading" && (
                     <DropZone.FileProgress value={file.progress}>
                       <DropZone.FileProgressTrack>
                         <DropZone.FileProgressFill />
@@ -205,239 +188,204 @@ export function Default() {
                   onPress={() => handleRemove(file.id)}
                 />
               </DropZone.FileItem>
-            )
+            );
           })}
         </DropZone.FileList>
       )}
     </DropZone>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
 ## Anatomy
 
-Import the DropZone component and access all parts using dot notation.
-
 ```tsx
-import { DropZone } from '@vezham/react-pro-v3'
+import {DropZone} from "@vezham/react-pro-v3";
 
 <DropZone>
   <DropZone.Area>
     <DropZone.Icon />
     <DropZone.Label>Drag files here or click to browse</DropZone.Label>
-    <DropZone.Description>
-      PDF, DOCX, PNG, or JPG up to 10 MB.
-    </DropZone.Description>
+    <DropZone.Description>PDF, DOCX, PNG, or JPG up to 10 MB.</DropZone.Description>
     <DropZone.Trigger>Select files</DropZone.Trigger>
   </DropZone.Area>
   <DropZone.Input />
-  <DropZone.FileList>
+  <DropZone.FileList> {/* Optional: selected files */}
     <DropZone.FileItem>
       <DropZone.FileFormatIcon />
       <DropZone.FileInfo>
         <DropZone.FileName>Proposal.pdf</DropZone.FileName>
         <DropZone.FileMeta>2.4 MB</DropZone.FileMeta>
       </DropZone.FileInfo>
-      <DropZone.FileProgress>
+      <DropZone.FileProgress> {/* Optional: while uploading */}
         <DropZone.FileProgressTrack>
           <DropZone.FileProgressFill />
         </DropZone.FileProgressTrack>
       </DropZone.FileProgress>
-      <DropZone.FileRetryTrigger />
+      <DropZone.FileRetryTrigger /> {/* Optional: failed uploads */}
       <DropZone.FileRemoveTrigger />
     </DropZone.FileItem>
   </DropZone.FileList>
-</DropZone>
+</DropZone>;
 ```
 
 ## With File List
 
 <ComponentPreview name="pro-drop-zone-with-file-list">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import {
-  CircleCheckFill,
-  CircleXmarkFill,
-  CloudArrowUpIn
-} from '@gravity-ui/icons'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import {CircleCheckFill, CircleXmarkFill, CloudArrowUpIn} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
+import {useCallback, useEffect, useRef, useState} from "react";
 
-import { DropZone } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
+import {DropZone} from "@vezham/react-pro-v3";
 
 interface UploadFile {
-  id: string
-  name: string
-  size: number
-  status: 'uploading' | 'complete' | 'failed'
-  progress: number
+  id: string;
+  name: string;
+  size: number;
+  status: "uploading" | "complete" | "failed";
+  progress: number;
 }
 
 function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
 
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 function getExtension(name: string): string {
-  const dot = name.lastIndexOf('.')
+  const dot = name.lastIndexOf(".");
 
-  return dot > 0 ? name.slice(dot + 1) : ''
+  return dot > 0 ? name.slice(dot + 1) : "";
 }
 
-type FileFormatColor = 'blue' | 'gray' | 'green' | 'orange' | 'purple' | 'red'
+type FileFormatColor = "blue" | "gray" | "green" | "orange" | "purple" | "red";
 
 function getFormatColor(ext: string): FileFormatColor {
   const map: Record<string, FileFormatColor> = {
-    csv: 'green',
-    doc: 'blue',
-    docx: 'blue',
-    fig: 'purple',
-    jpeg: 'blue',
-    jpg: 'blue',
-    json: 'orange',
-    mp4: 'purple',
-    pdf: 'red',
-    png: 'green',
-    svg: 'green',
-    ts: 'blue',
-    tsx: 'blue',
-    txt: 'gray',
-    xlsx: 'green',
-    zip: 'orange'
-  }
+    csv: "green",
+    doc: "blue",
+    docx: "blue",
+    fig: "purple",
+    jpeg: "blue",
+    jpg: "blue",
+    json: "orange",
+    mp4: "purple",
+    pdf: "red",
+    png: "green",
+    svg: "green",
+    ts: "blue",
+    tsx: "blue",
+    txt: "gray",
+    xlsx: "green",
+    zip: "orange",
+  };
 
-  return map[ext.toLowerCase()] ?? 'gray'
+  return map[ext.toLowerCase()] ?? "gray";
 }
 
 function addFilesToState(
   incoming: File[],
-  setFiles: React.Dispatch<React.SetStateAction<UploadFile[]>>
+  setFiles: React.Dispatch<React.SetStateAction<UploadFile[]>>,
 ) {
   const newFiles: UploadFile[] = incoming.map((f, i) => ({
     id: `${Date.now()}-${i}`,
     name: f.name,
     progress: 0,
     size: f.size,
-    status: 'uploading' as const
-  }))
+    status: "uploading" as const,
+  }));
 
-  setFiles(prev => [...newFiles, ...prev])
+  setFiles((prev) => [...newFiles, ...prev]);
 }
 
 export function WithFileList() {
   const [files, setFiles] = useState<UploadFile[]>([
-    {
-      id: '1',
-      name: 'Annual report 2025.pdf',
-      progress: 100,
-      size: 2306867,
-      status: 'complete'
-    },
-    {
-      id: '2',
-      name: 'Hero banner.png',
-      progress: 42,
-      size: 491520,
-      status: 'uploading'
-    },
-    {
-      id: '3',
-      name: 'Onboarding flow.mp4',
-      progress: 18,
-      size: 8388608,
-      status: 'failed'
-    }
-  ])
+    {id: "1", name: "Annual report 2025.pdf", progress: 100, size: 2306867, status: "complete"},
+    {id: "2", name: "Hero banner.png", progress: 42, size: 491520, status: "uploading"},
+    {id: "3", name: "Onboarding flow.mp4", progress: 18, size: 8388608, status: "failed"},
+  ]);
 
-  const timersRef = useRef<Map<string, ReturnType<typeof setInterval>>>(
-    new Map()
-  )
+  const timersRef = useRef<Map<string, ReturnType<typeof setInterval>>>(new Map());
 
   useEffect(() => {
-    files.forEach(file => {
-      if (file.status === 'uploading' && !timersRef.current.has(file.id)) {
-        const fileId = file.id
+    files.forEach((file) => {
+      if (file.status === "uploading" && !timersRef.current.has(file.id)) {
+        const fileId = file.id;
         const timer = setInterval(() => {
-          setFiles(prev =>
-            prev.map(f => {
-              if (f.id !== fileId || f.status !== 'uploading') return f
-              const next = Math.min(
-                f.progress + Math.floor(Math.random() * 12) + 3,
-                100
-              )
+          setFiles((prev) =>
+            prev.map((f) => {
+              if (f.id !== fileId || f.status !== "uploading") return f;
+              const next = Math.min(f.progress + Math.floor(Math.random() * 12) + 3, 100);
 
               if (next >= 100) {
-                const t = timersRef.current.get(fileId)
+                const t = timersRef.current.get(fileId);
 
-                if (t) clearInterval(t)
-                timersRef.current.delete(fileId)
+                if (t) clearInterval(t);
+                timersRef.current.delete(fileId);
 
-                return { ...f, progress: 100, status: 'complete' as const }
+                return {...f, progress: 100, status: "complete" as const};
               }
 
-              return { ...f, progress: next }
-            })
-          )
-        }, 350)
+              return {...f, progress: next};
+            }),
+          );
+        }, 350);
 
-        timersRef.current.set(fileId, timer)
+        timersRef.current.set(fileId, timer);
       }
-    })
-  }, [files])
+    });
+  }, [files]);
 
   useEffect(() => {
-    const ref = timersRef.current
+    const ref = timersRef.current;
 
     return () => {
-      ref.forEach(timer => clearInterval(timer))
-      ref.clear()
-    }
-  }, [])
+      ref.forEach((timer) => clearInterval(timer));
+      ref.clear();
+    };
+  }, []);
 
   const handleRemove = useCallback((id: string) => {
-    setFiles(prev => prev.filter(f => f.id !== id))
-    const timer = timersRef.current.get(id)
+    setFiles((prev) => prev.filter((f) => f.id !== id));
+    const timer = timersRef.current.get(id);
 
     if (timer) {
-      clearInterval(timer)
-      timersRef.current.delete(id)
+      clearInterval(timer);
+      timersRef.current.delete(id);
     }
-  }, [])
+  }, []);
 
   const handleRetry = useCallback((id: string) => {
-    setFiles(prev =>
-      prev.map(f =>
-        f.id === id ? { ...f, progress: 0, status: 'uploading' as const } : f
-      )
-    )
-  }, [])
+    setFiles((prev) =>
+      prev.map((f) => (f.id === id ? {...f, progress: 0, status: "uploading" as const} : f)),
+    );
+  }, []);
 
   const handleSelect = useCallback(
     (fileList: FileList) => addFilesToState(Array.from(fileList), setFiles),
-    []
-  )
+    [],
+  );
 
   const handleDrop = useCallback(
-    async (e: {
-      items: Array<{ kind: string; getFile?: () => Promise<File> }>
-    }) => {
-      const dropped: File[] = []
+    async (e: {items: Array<{kind: string; getFile?: () => Promise<File>}>}) => {
+      const dropped: File[] = [];
 
       for (const item of e.items) {
-        if (item.kind === 'file' && item.getFile) {
-          dropped.push(await item.getFile())
+        if (item.kind === "file" && item.getFile) {
+          dropped.push(await item.getFile());
         }
       }
-      addFilesToState(dropped, setFiles)
+      addFilesToState(dropped, setFiles);
     },
-    []
-  )
+    [],
+  );
 
   return (
     <DropZone className="w-[480px]">
@@ -446,58 +394,52 @@ export function WithFileList() {
           <CloudArrowUpIn />
         </DropZone.Icon>
         <DropZone.Label>Upload project assets</DropZone.Label>
-        <DropZone.Description>
-          Documents, images, or videos up to 10 MB each.
-        </DropZone.Description>
+        <DropZone.Description>Documents, images, or videos up to 10 MB each.</DropZone.Description>
         <DropZone.Trigger>Add Files</DropZone.Trigger>
       </DropZone.Area>
       <DropZone.Input multiple onSelect={handleSelect} />
 
       {files.length > 0 && (
         <DropZone.FileList>
-          {files.map(file => {
-            const ext = getExtension(file.name).toUpperCase()
+          {files.map((file) => {
+            const ext = getExtension(file.name).toUpperCase();
 
             return (
               <DropZone.FileItem key={file.id} status={file.status}>
-                <DropZone.FileFormatIcon
-                  color={getFormatColor(ext.toLowerCase())}
-                  format={ext}
-                />
+                <DropZone.FileFormatIcon color={getFormatColor(ext.toLowerCase())} format={ext} />
                 <DropZone.FileInfo>
                   <DropZone.FileName>{file.name}</DropZone.FileName>
                   <DropZone.FileMeta>
                     {formatFileSize(file.size)}
-                    {file.status === 'uploading' && ' | Uploading...'}
-                    {file.status === 'complete' && (
+                    {file.status === "uploading" && " | Uploading..."}
+                    {file.status === "complete" && (
                       <div className="flex items-center gap-1">
-                        {' | '}
-                        <CircleCheckFill className="text-success inline size-3" />{' '}
-                        Complete
+                        {" | "}
+                        <CircleCheckFill className="text-success inline size-3" /> Complete
                       </div>
                     )}
-                    {file.status === 'failed' && (
+                    {file.status === "failed" && (
                       <div className="flex items-center gap-1">
-                        {' | '}
-                        <CircleXmarkFill className="text-danger inline size-3" />{' '}
+                        {" | "}
+                        <CircleXmarkFill className="text-danger inline size-3" />{" "}
                         <span className="text-danger">Failed</span>
                       </div>
                     )}
                   </DropZone.FileMeta>
-                  {(file.status === 'uploading' ||
-                    file.status === 'complete') && (
+                  {(file.status === "uploading" || file.status === "complete") && (
                     <DropZone.FileProgress value={file.progress}>
                       <DropZone.FileProgressTrack>
                         <DropZone.FileProgressFill />
                       </DropZone.FileProgressTrack>
                     </DropZone.FileProgress>
                   )}
-                  {file.status === 'failed' && (
+                  {file.status === "failed" && (
                     <Button
                       className="mt-2 -ml-1"
                       size="sm"
                       variant="danger-soft"
-                      onPress={() => handleRetry(file.id)}>
+                      onPress={() => handleRetry(file.id)}
+                    >
                       Try again
                     </Button>
                   )}
@@ -507,14 +449,14 @@ export function WithFileList() {
                   onPress={() => handleRemove(file.id)}
                 />
               </DropZone.FileItem>
-            )
+            );
           })}
         </DropZone.FileList>
       )}
     </DropZone>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -522,127 +464,111 @@ export function WithFileList() {
 
 <ComponentPreview name="pro-drop-zone-compact-file-list">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { CircleCheckFill, CloudArrowUpIn } from '@gravity-ui/icons'
-import { useEffect, useState } from 'react'
+import {CircleCheckFill, CloudArrowUpIn} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
+import {useEffect, useState} from "react";
 
-import { DropZone } from '@vezham/react-pro-v3'
-import { Button } from '@vezham/react-v3'
+import {DropZone} from "@vezham/react-pro-v3";
 
 function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
 
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 function getExtension(name: string): string {
-  const dot = name.lastIndexOf('.')
+  const dot = name.lastIndexOf(".");
 
-  return dot > 0 ? name.slice(dot + 1) : ''
+  return dot > 0 ? name.slice(dot + 1) : "";
 }
 
-type FileFormatColor = 'blue' | 'gray' | 'green' | 'orange' | 'purple' | 'red'
+type FileFormatColor = "blue" | "gray" | "green" | "orange" | "purple" | "red";
 
 function getFormatColor(ext: string): FileFormatColor {
   const map: Record<string, FileFormatColor> = {
-    csv: 'green',
-    doc: 'blue',
-    docx: 'blue',
-    fig: 'purple',
-    jpeg: 'blue',
-    jpg: 'blue',
-    mp4: 'purple',
-    pdf: 'red',
-    png: 'green',
-    svg: 'green',
-    txt: 'gray',
-    xlsx: 'green'
-  }
+    csv: "green",
+    doc: "blue",
+    docx: "blue",
+    fig: "purple",
+    jpeg: "blue",
+    jpg: "blue",
+    mp4: "purple",
+    pdf: "red",
+    png: "green",
+    svg: "green",
+    txt: "gray",
+    xlsx: "green",
+  };
 
-  return map[ext.toLowerCase()] ?? 'gray'
+  return map[ext.toLowerCase()] ?? "gray";
 }
 
 const initialFiles = [
+  {id: "1", name: "Logo dark.svg", progress: 100, size: 24576, status: "complete" as const},
   {
-    id: '1',
-    name: 'Logo dark.svg',
-    progress: 100,
-    size: 24576,
-    status: 'complete' as const
-  },
-  {
-    id: '2',
-    name: 'Meeting notes.docx',
+    id: "2",
+    name: "Meeting notes.docx",
     progress: 68,
     size: 358400,
-    status: 'uploading' as const
+    status: "uploading" as const,
   },
   {
-    id: '3',
-    name: 'Demo recording.mp4',
+    id: "3",
+    name: "Demo recording.mp4",
     progress: 0,
     size: 5242880,
-    status: 'failed' as const
-  }
-]
+    status: "failed" as const,
+  },
+];
 
 export function CompactFileList() {
-  const [files, setFiles] = useState(initialFiles)
+  const [files, setFiles] = useState(initialFiles);
 
   useEffect(() => {
-    if (files.length > 0) return
-    const timer = setTimeout(() => setFiles(initialFiles), 600)
+    if (files.length > 0) return;
+    const timer = setTimeout(() => setFiles(initialFiles), 600);
 
-    return () => clearTimeout(timer)
-  }, [files.length])
+    return () => clearTimeout(timer);
+  }, [files.length]);
 
   const handleRemove = (id: string) => {
-    setFiles(prev => prev.filter(f => f.id !== id))
-  }
+    setFiles((prev) => prev.filter((f) => f.id !== id));
+  };
 
   return (
     <DropZone className="w-[480px]">
       <DropZone.FileList>
-        {files.map(file => {
-          const ext = getExtension(file.name).toUpperCase()
+        {files.map((file) => {
+          const ext = getExtension(file.name).toUpperCase();
 
           return (
             <DropZone.FileItem key={file.id} status={file.status}>
-              <DropZone.FileFormatIcon
-                color={getFormatColor(ext.toLowerCase())}
-                format={ext}
-              />
+              <DropZone.FileFormatIcon color={getFormatColor(ext.toLowerCase())} format={ext} />
               <DropZone.FileInfo>
                 <DropZone.FileName>{file.name}</DropZone.FileName>
                 <DropZone.FileMeta>
                   {formatFileSize(file.size)}
-                  {file.status === 'uploading' && (
+                  {file.status === "uploading" && (
                     <>
-                      {' | '}
-                      <CloudArrowUpIn className="inline size-3 align-[-1px]" />{' '}
-                      {file.progress}%
+                      {" | "}
+                      <CloudArrowUpIn className="inline size-3 align-[-1px]" /> {file.progress}%
                     </>
                   )}
-                  {file.status === 'complete' && (
+                  {file.status === "complete" && (
                     <>
-                      {' | '}
-                      <CircleCheckFill className="text-success inline size-3 align-[-1px]" />{' '}
-                      100%
+                      {" | "}
+                      <CircleCheckFill className="text-success inline size-3 align-[-1px]" /> 100%
                     </>
                   )}
                 </DropZone.FileMeta>
-                {file.status === 'failed' && (
+                {file.status === "failed" && (
                   <>
-                    <DropZone.FileMeta>
-                      Something went wrong, please retry
-                    </DropZone.FileMeta>
-                    <Button
-                      className="mt-2 -ml-1"
-                      size="sm"
-                      variant="danger-soft">
+                    <DropZone.FileMeta>Something went wrong, please retry</DropZone.FileMeta>
+                    <Button className="mt-2 -ml-1" size="sm" variant="danger-soft">
                       Try again
                     </Button>
                   </>
@@ -653,41 +579,13 @@ export function CompactFileList() {
                 onPress={() => handleRemove(file.id)}
               />
             </DropZone.FileItem>
-          )
+          );
         })}
       </DropZone.FileList>
     </DropZone>
-  )
+  );
 }
-```
-
-</ComponentPreview>
-
-## Disabled
-
-<ComponentPreview name="pro-drop-zone-disabled">
-
-```tsx
-'use client'
-
-import { DropZone } from '@vezham/react-pro-v3'
-
-export function Disabled() {
-  return (
-    <DropZone className="w-[420px]">
-      <DropZone.Area isDisabled>
-        <DropZone.Icon />
-        <DropZone.Label>File upload unavailable</DropZone.Label>
-        <DropZone.Description>
-          Uploads are temporarily disabled.
-        </DropZone.Description>
-        <DropZone.Trigger isDisabled>Select File</DropZone.Trigger>
-      </DropZone.Area>
-      <DropZone.Input />
-    </DropZone>
-  )
-}
-```
+````
 
 </ComponentPreview>
 
@@ -695,42 +593,37 @@ export function Disabled() {
 
 <ComponentPreview name="pro-drop-zone-image-only">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Picture } from '@gravity-ui/icons'
+import {Picture} from "@gravity-ui/icons";
 
-import { DropZone } from '@vezham/react-pro-v3'
+import {DropZone} from "@vezham/react-pro-v3";
 
 export function ImageOnly() {
   return (
     <DropZone className="w-[420px]">
       <DropZone.Area
-        getDropOperation={types =>
-          [
-            'image/jpeg',
-            'image/png',
-            'image/gif',
-            'image/webp',
-            'image/svg+xml'
-          ].some(t => types.has(t))
-            ? 'copy'
-            : 'cancel'
-        }>
+        getDropOperation={(types) =>
+          ["image/jpeg", "image/png", "image/gif", "image/webp", "image/svg+xml"].some((t) =>
+            types.has(t),
+          )
+            ? "copy"
+            : "cancel"
+        }
+      >
         <DropZone.Icon>
           <Picture />
         </DropZone.Icon>
         <DropZone.Label>Drop your images here</DropZone.Label>
-        <DropZone.Description>
-          Accepts PNG, JPG, GIF, WebP, and SVG.
-        </DropZone.Description>
+        <DropZone.Description>Accepts PNG, JPG, GIF, WebP, and SVG.</DropZone.Description>
         <DropZone.Trigger>Select Images</DropZone.Trigger>
       </DropZone.Area>
       <DropZone.Input accept="image/*" />
     </DropZone>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -738,114 +631,112 @@ export function ImageOnly() {
 
 <ComponentPreview name="pro-drop-zone-max-size-limit">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useCallback, useState } from 'react'
+import {useCallback, useState} from "react";
 
-import { DropZone } from '@vezham/react-pro-v3'
+import {DropZone} from "@vezham/react-pro-v3";
 
 interface UploadFile {
-  id: string
-  name: string
-  size: number
-  status: 'uploading' | 'complete' | 'failed'
-  progress: number
+  id: string;
+  name: string;
+  size: number;
+  status: "uploading" | "complete" | "failed";
+  progress: number;
 }
 
 function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
 
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 function getExtension(name: string): string {
-  const dot = name.lastIndexOf('.')
+  const dot = name.lastIndexOf(".");
 
-  return dot > 0 ? name.slice(dot + 1) : ''
+  return dot > 0 ? name.slice(dot + 1) : "";
 }
 
-type FileFormatColor = 'blue' | 'gray' | 'green' | 'orange' | 'purple' | 'red'
+type FileFormatColor = "blue" | "gray" | "green" | "orange" | "purple" | "red";
 
 function getFormatColor(ext: string): FileFormatColor {
   const map: Record<string, FileFormatColor> = {
-    csv: 'green',
-    doc: 'blue',
-    docx: 'blue',
-    fig: 'purple',
-    jpeg: 'blue',
-    jpg: 'blue',
-    json: 'orange',
-    mp4: 'purple',
-    pdf: 'red',
-    png: 'green',
-    svg: 'green',
-    txt: 'gray',
-    xlsx: 'green',
-    zip: 'orange'
-  }
+    csv: "green",
+    doc: "blue",
+    docx: "blue",
+    fig: "purple",
+    jpeg: "blue",
+    jpg: "blue",
+    json: "orange",
+    mp4: "purple",
+    pdf: "red",
+    png: "green",
+    svg: "green",
+    txt: "gray",
+    xlsx: "green",
+    zip: "orange",
+  };
 
-  return map[ext.toLowerCase()] ?? 'gray'
+  return map[ext.toLowerCase()] ?? "gray";
 }
 
-const MAX_SIZE = 5 * 1024 * 1024
+const MAX_SIZE = 5 * 1024 * 1024;
 
 export function MaxSizeLimit() {
-  const [files, setFiles] = useState<UploadFile[]>([])
-  const [error, setError] = useState<string | null>(null)
+  const [files, setFiles] = useState<UploadFile[]>([]);
+  const [error, setError] = useState<string | null>(null);
 
   const addFiles = useCallback((incoming: File[]) => {
-    setError(null)
-    const accepted: UploadFile[] = []
-    const rejected: string[] = []
+    setError(null);
+    const accepted: UploadFile[] = [];
+    const rejected: string[] = [];
 
     for (const f of incoming) {
       if (f.size > MAX_SIZE) {
-        rejected.push(f.name)
+        rejected.push(f.name);
       } else {
         accepted.push({
           id: `${Date.now()}-${accepted.length}`,
           name: f.name,
           progress: 100,
           size: f.size,
-          status: 'complete'
-        })
+          status: "complete",
+        });
       }
     }
 
     if (rejected.length > 0) {
-      setError(`Rejected (over 5 MB): ${rejected.join(', ')}`)
+      setError(`Rejected (over 5 MB): ${rejected.join(", ")}`);
     }
     if (accepted.length > 0) {
-      setFiles(prev => [...prev, ...accepted])
+      setFiles((prev) => [...prev, ...accepted]);
     }
-  }, [])
+  }, []);
 
   const handleSelect = useCallback(
     (fileList: FileList) => addFiles(Array.from(fileList)),
-    [addFiles]
-  )
+    [addFiles],
+  );
 
   const handleDrop = useCallback(
-    async (e: {
-      items: Array<{ kind: string; getFile?: () => Promise<File> }>
-    }) => {
-      const dropped: File[] = []
+    async (e: {items: Array<{kind: string; getFile?: () => Promise<File>}>}) => {
+      const dropped: File[] = [];
 
       for (const item of e.items) {
-        if (item.kind === 'file' && item.getFile) {
-          dropped.push(await item.getFile())
+        if (item.kind === "file" && item.getFile) {
+          dropped.push(await item.getFile());
         }
       }
-      addFiles(dropped)
+      addFiles(dropped);
     },
-    [addFiles]
-  )
+    [addFiles],
+  );
 
   const handleRemove = useCallback((id: string) => {
-    setFiles(prev => prev.filter(f => f.id !== id))
-  }, [])
+    setFiles((prev) => prev.filter((f) => f.id !== id));
+  }, []);
 
   return (
     <DropZone className="w-[420px]">
@@ -863,34 +754,29 @@ export function MaxSizeLimit() {
 
       {files.length > 0 && (
         <DropZone.FileList>
-          {files.map(file => {
-            const ext = getExtension(file.name).toUpperCase()
+          {files.map((file) => {
+            const ext = getExtension(file.name).toUpperCase();
 
             return (
               <DropZone.FileItem key={file.id} status={file.status}>
-                <DropZone.FileFormatIcon
-                  color={getFormatColor(ext.toLowerCase())}
-                  format={ext}
-                />
+                <DropZone.FileFormatIcon color={getFormatColor(ext.toLowerCase())} format={ext} />
                 <DropZone.FileInfo>
                   <DropZone.FileName>{file.name}</DropZone.FileName>
-                  <DropZone.FileMeta>
-                    {formatFileSize(file.size)}
-                  </DropZone.FileMeta>
+                  <DropZone.FileMeta>{formatFileSize(file.size)}</DropZone.FileMeta>
                 </DropZone.FileInfo>
                 <DropZone.FileRemoveTrigger
                   aria-label={`Remove ${file.name}`}
                   onPress={() => handleRemove(file.id)}
                 />
               </DropZone.FileItem>
-            )
+            );
           })}
         </DropZone.FileList>
       )}
     </DropZone>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -898,103 +784,98 @@ export function MaxSizeLimit() {
 
 <ComponentPreview name="pro-drop-zone-multiple-files">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import {useCallback, useEffect, useRef, useState} from "react";
 
-import { DropZone } from '@vezham/react-pro-v3'
+import {DropZone} from "@vezham/react-pro-v3";
 
 interface UploadFile {
-  id: string
-  name: string
-  size: number
-  status: 'uploading' | 'complete' | 'failed'
-  progress: number
+  id: string;
+  name: string;
+  size: number;
+  status: "uploading" | "complete" | "failed";
+  progress: number;
 }
 
 function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
 
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 function getExtension(name: string): string {
-  const dot = name.lastIndexOf('.')
+  const dot = name.lastIndexOf(".");
 
-  return dot > 0 ? name.slice(dot + 1) : ''
+  return dot > 0 ? name.slice(dot + 1) : "";
 }
 
-type FileFormatColor = 'blue' | 'gray' | 'green' | 'orange' | 'purple' | 'red'
+type FileFormatColor = "blue" | "gray" | "green" | "orange" | "purple" | "red";
 
 function getFormatColor(ext: string): FileFormatColor {
   const map: Record<string, FileFormatColor> = {
-    csv: 'green',
-    doc: 'blue',
-    docx: 'blue',
-    fig: 'purple',
-    jpeg: 'blue',
-    jpg: 'blue',
-    json: 'orange',
-    mp4: 'purple',
-    pdf: 'red',
-    png: 'green',
-    svg: 'green',
-    txt: 'gray',
-    xlsx: 'green',
-    zip: 'orange'
-  }
+    csv: "green",
+    doc: "blue",
+    docx: "blue",
+    fig: "purple",
+    jpeg: "blue",
+    jpg: "blue",
+    json: "orange",
+    mp4: "purple",
+    pdf: "red",
+    png: "green",
+    svg: "green",
+    txt: "gray",
+    xlsx: "green",
+    zip: "orange",
+  };
 
-  return map[ext.toLowerCase()] ?? 'gray'
+  return map[ext.toLowerCase()] ?? "gray";
 }
 
 export function MultipleFiles() {
-  const [files, setFiles] = useState<UploadFile[]>([])
-  const timersRef = useRef<Map<string, ReturnType<typeof setInterval>>>(
-    new Map()
-  )
+  const [files, setFiles] = useState<UploadFile[]>([]);
+  const timersRef = useRef<Map<string, ReturnType<typeof setInterval>>>(new Map());
 
   useEffect(() => {
-    files.forEach(file => {
-      if (file.status === 'uploading' && !timersRef.current.has(file.id)) {
-        const fileId = file.id
+    files.forEach((file) => {
+      if (file.status === "uploading" && !timersRef.current.has(file.id)) {
+        const fileId = file.id;
         const timer = setInterval(() => {
-          setFiles(prev =>
-            prev.map(f => {
-              if (f.id !== fileId || f.status !== 'uploading') return f
-              const next = Math.min(
-                f.progress + Math.floor(Math.random() * 12) + 3,
-                100
-              )
+          setFiles((prev) =>
+            prev.map((f) => {
+              if (f.id !== fileId || f.status !== "uploading") return f;
+              const next = Math.min(f.progress + Math.floor(Math.random() * 12) + 3, 100);
 
               if (next >= 100) {
-                const t = timersRef.current.get(fileId)
+                const t = timersRef.current.get(fileId);
 
-                if (t) clearInterval(t)
-                timersRef.current.delete(fileId)
+                if (t) clearInterval(t);
+                timersRef.current.delete(fileId);
 
-                return { ...f, progress: 100, status: 'complete' as const }
+                return {...f, progress: 100, status: "complete" as const};
               }
 
-              return { ...f, progress: next }
-            })
-          )
-        }, 350)
+              return {...f, progress: next};
+            }),
+          );
+        }, 350);
 
-        timersRef.current.set(fileId, timer)
+        timersRef.current.set(fileId, timer);
       }
-    })
-  }, [files])
+    });
+  }, [files]);
 
   useEffect(() => {
-    const ref = timersRef.current
+    const ref = timersRef.current;
 
     return () => {
-      ref.forEach(timer => clearInterval(timer))
-      ref.clear()
-    }
-  }, [])
+      ref.forEach((timer) => clearInterval(timer));
+      ref.clear();
+    };
+  }, []);
 
   const handleSelect = useCallback((fileList: FileList) => {
     const newFiles: UploadFile[] = Array.from(fileList).map((f, i) => ({
@@ -1002,53 +883,48 @@ export function MultipleFiles() {
       name: f.name,
       progress: 0,
       size: f.size,
-      status: 'uploading' as const
-    }))
+      status: "uploading" as const,
+    }));
 
-    setFiles(prev => [...newFiles, ...prev])
-  }, [])
+    setFiles((prev) => [...newFiles, ...prev]);
+  }, []);
 
   const handleRemove = useCallback((id: string) => {
-    setFiles(prev => prev.filter(f => f.id !== id))
-    const timer = timersRef.current.get(id)
+    setFiles((prev) => prev.filter((f) => f.id !== id));
+    const timer = timersRef.current.get(id);
 
     if (timer) {
-      clearInterval(timer)
-      timersRef.current.delete(id)
+      clearInterval(timer);
+      timersRef.current.delete(id);
     }
-  }, [])
+  }, []);
 
   return (
     <DropZone className="w-[480px]">
       <DropZone.Area>
         <DropZone.Icon />
         <DropZone.Label>Add multiple attachments</DropZone.Label>
-        <DropZone.Description>
-          All formats welcome, 50 MB max per file.
-        </DropZone.Description>
+        <DropZone.Description>All formats welcome, 50 MB max per file.</DropZone.Description>
         <DropZone.Trigger>Choose Files</DropZone.Trigger>
       </DropZone.Area>
       <DropZone.Input multiple onSelect={handleSelect} />
 
       {files.length > 0 && (
         <DropZone.FileList>
-          {files.map(file => {
-            const ext = getExtension(file.name).toUpperCase()
+          {files.map((file) => {
+            const ext = getExtension(file.name).toUpperCase();
 
             return (
               <DropZone.FileItem key={file.id} status={file.status}>
-                <DropZone.FileFormatIcon
-                  color={getFormatColor(ext.toLowerCase())}
-                  format={ext}
-                />
+                <DropZone.FileFormatIcon color={getFormatColor(ext.toLowerCase())} format={ext} />
                 <DropZone.FileInfo>
                   <DropZone.FileName>{file.name}</DropZone.FileName>
                   <DropZone.FileMeta>
                     {formatFileSize(file.size)}
-                    {file.status === 'uploading' && ` | ${file.progress}%`}
-                    {file.status === 'complete' && ' | 100%'}
+                    {file.status === "uploading" && ` | ${file.progress}%`}
+                    {file.status === "complete" && " | 100%"}
                   </DropZone.FileMeta>
-                  {file.status === 'uploading' && (
+                  {file.status === "uploading" && (
                     <DropZone.FileProgress value={file.progress}>
                       <DropZone.FileProgressTrack>
                         <DropZone.FileProgressFill />
@@ -1061,14 +937,40 @@ export function MultipleFiles() {
                   onPress={() => handleRemove(file.id)}
                 />
               </DropZone.FileItem>
-            )
+            );
           })}
         </DropZone.FileList>
       )}
     </DropZone>
-  )
+  );
 }
-```
+````
+
+</ComponentPreview>
+
+## Disabled
+
+<ComponentPreview name="pro-drop-zone-disabled">
+
+````tsx
+"use client";
+
+import {DropZone} from "@vezham/react-pro-v3";
+
+export function Disabled() {
+  return (
+    <DropZone className="w-[420px]">
+      <DropZone.Area isDisabled>
+        <DropZone.Icon />
+        <DropZone.Label>File upload unavailable</DropZone.Label>
+        <DropZone.Description>Uploads are temporarily disabled.</DropZone.Description>
+        <DropZone.Trigger isDisabled>Select File</DropZone.Trigger>
+      </DropZone.Area>
+      <DropZone.Input />
+    </DropZone>
+  );
+}
+````
 
 </ComponentPreview>
 
@@ -1076,12 +978,12 @@ export function MultipleFiles() {
 
 <ComponentPreview name="pro-drop-zone-custom-icon">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Picture } from '@gravity-ui/icons'
+import {Picture} from "@gravity-ui/icons";
 
-import { DropZone } from '@vezham/react-pro-v3'
+import {DropZone} from "@vezham/react-pro-v3";
 
 export function CustomIcon() {
   return (
@@ -1091,16 +993,14 @@ export function CustomIcon() {
           <Picture />
         </DropZone.Icon>
         <DropZone.Label>Set your profile photo</DropZone.Label>
-        <DropZone.Description>
-          PNG or JPG under 2 MB. Best at 400 x 400 px.
-        </DropZone.Description>
+        <DropZone.Description>PNG or JPG under 2 MB. Best at 400 x 400 px.</DropZone.Description>
         <DropZone.Trigger>Pick Image</DropZone.Trigger>
       </DropZone.Area>
       <DropZone.Input accept="image/png,image/jpeg" />
     </DropZone>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -1108,169 +1008,160 @@ export function CustomIcon() {
 
 <ComponentPreview name="pro-drop-zone-custom-triggers">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { ArrowUpFromLine, Paperclip } from '@gravity-ui/icons'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import {ArrowUpFromLine, Paperclip} from "@gravity-ui/icons";
+import {Button, Link} from "@vezham/react-v3";
+import {useCallback, useEffect, useRef, useState} from "react";
 
-import { DropZone, useDropZonePickerContext } from '@vezham/react-pro-v3'
-import { Button, Link } from '@vezham/react-v3'
+import {DropZone, useDropZonePickerContext} from "@vezham/react-pro-v3";
 
 interface UploadFile {
-  id: string
-  name: string
-  size: number
-  status: 'uploading' | 'complete' | 'failed'
-  progress: number
+  id: string;
+  name: string;
+  size: number;
+  status: "uploading" | "complete" | "failed";
+  progress: number;
 }
 
 function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
 
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 function getExtension(name: string): string {
-  const dot = name.lastIndexOf('.')
+  const dot = name.lastIndexOf(".");
 
-  return dot > 0 ? name.slice(dot + 1) : ''
+  return dot > 0 ? name.slice(dot + 1) : "";
 }
 
-type FileFormatColor = 'blue' | 'gray' | 'green' | 'orange' | 'purple' | 'red'
+type FileFormatColor = "blue" | "gray" | "green" | "orange" | "purple" | "red";
 
 function getFormatColor(ext: string): FileFormatColor {
   const map: Record<string, FileFormatColor> = {
-    csv: 'green',
-    doc: 'blue',
-    docx: 'blue',
-    fig: 'purple',
-    jpeg: 'blue',
-    jpg: 'blue',
-    json: 'orange',
-    mp4: 'purple',
-    pdf: 'red',
-    png: 'green',
-    svg: 'green',
-    txt: 'gray',
-    xlsx: 'green',
-    zip: 'orange'
-  }
+    csv: "green",
+    doc: "blue",
+    docx: "blue",
+    fig: "purple",
+    jpeg: "blue",
+    jpg: "blue",
+    json: "orange",
+    mp4: "purple",
+    pdf: "red",
+    png: "green",
+    svg: "green",
+    txt: "gray",
+    xlsx: "green",
+    zip: "orange",
+  };
 
-  return map[ext.toLowerCase()] ?? 'gray'
+  return map[ext.toLowerCase()] ?? "gray";
 }
 
 function PrimaryUploadButton() {
-  const { openFilePicker } = useDropZonePickerContext()
+  const {openFilePicker} = useDropZonePickerContext();
 
   return (
     <Button className="mt-2" variant="primary" onPress={openFilePicker}>
       <ArrowUpFromLine /> Upload Files
     </Button>
-  )
+  );
 }
 
 function LinkTrigger() {
-  const { openFilePicker } = useDropZonePickerContext()
+  const {openFilePicker} = useDropZonePickerContext();
 
   return (
     <Link className="mt-1 cursor-pointer text-sm" onPress={openFilePicker}>
       Browse from your device
     </Link>
-  )
+  );
 }
 
 function SecondarySmallButton() {
-  const { openFilePicker } = useDropZonePickerContext()
+  const {openFilePicker} = useDropZonePickerContext();
 
   return (
-    <Button
-      className="mt-2"
-      size="sm"
-      variant="secondary"
-      onPress={openFilePicker}>
+    <Button className="mt-2" size="sm" variant="secondary" onPress={openFilePicker}>
       Choose Spreadsheet
     </Button>
-  )
+  );
 }
 
 function addFilesToState(
   incoming: File[],
-  setFiles: React.Dispatch<React.SetStateAction<UploadFile[]>>
+  setFiles: React.Dispatch<React.SetStateAction<UploadFile[]>>,
 ) {
   const newFiles: UploadFile[] = incoming.map((f, i) => ({
     id: `${Date.now()}-${i}`,
     name: f.name,
     progress: 0,
     size: f.size,
-    status: 'uploading' as const
-  }))
+    status: "uploading" as const,
+  }));
 
-  setFiles(prev => [...newFiles, ...prev])
+  setFiles((prev) => [...newFiles, ...prev]);
 }
 
 export function CustomTriggers() {
-  const [files, setFiles] = useState<UploadFile[]>([])
-  const timersRef = useRef<Map<string, ReturnType<typeof setInterval>>>(
-    new Map()
-  )
+  const [files, setFiles] = useState<UploadFile[]>([]);
+  const timersRef = useRef<Map<string, ReturnType<typeof setInterval>>>(new Map());
 
   useEffect(() => {
-    files.forEach(file => {
-      if (file.status === 'uploading' && !timersRef.current.has(file.id)) {
-        const fileId = file.id
+    files.forEach((file) => {
+      if (file.status === "uploading" && !timersRef.current.has(file.id)) {
+        const fileId = file.id;
         const timer = setInterval(() => {
-          setFiles(prev =>
-            prev.map(f => {
-              if (f.id !== fileId || f.status !== 'uploading') return f
-              const next = Math.min(
-                f.progress + Math.floor(Math.random() * 12) + 3,
-                100
-              )
+          setFiles((prev) =>
+            prev.map((f) => {
+              if (f.id !== fileId || f.status !== "uploading") return f;
+              const next = Math.min(f.progress + Math.floor(Math.random() * 12) + 3, 100);
 
               if (next >= 100) {
-                const t = timersRef.current.get(fileId)
+                const t = timersRef.current.get(fileId);
 
-                if (t) clearInterval(t)
-                timersRef.current.delete(fileId)
+                if (t) clearInterval(t);
+                timersRef.current.delete(fileId);
 
-                return { ...f, progress: 100, status: 'complete' as const }
+                return {...f, progress: 100, status: "complete" as const};
               }
 
-              return { ...f, progress: next }
-            })
-          )
-        }, 350)
+              return {...f, progress: next};
+            }),
+          );
+        }, 350);
 
-        timersRef.current.set(fileId, timer)
+        timersRef.current.set(fileId, timer);
       }
-    })
-  }, [files])
+    });
+  }, [files]);
 
   useEffect(() => {
-    const ref = timersRef.current
+    const ref = timersRef.current;
 
     return () => {
-      ref.forEach(timer => clearInterval(timer))
-      ref.clear()
-    }
-  }, [])
+      ref.forEach((timer) => clearInterval(timer));
+      ref.clear();
+    };
+  }, []);
 
   const handleSelect = useCallback(
     (fileList: FileList) => addFilesToState(Array.from(fileList), setFiles),
-    []
-  )
+    [],
+  );
 
   const handleRemove = useCallback((id: string) => {
-    setFiles(prev => prev.filter(f => f.id !== id))
-    const timer = timersRef.current.get(id)
+    setFiles((prev) => prev.filter((f) => f.id !== id));
+    const timer = timersRef.current.get(id);
 
     if (timer) {
-      clearInterval(timer)
-      timersRef.current.delete(id)
+      clearInterval(timer);
+      timersRef.current.delete(id);
     }
-  }, [])
+  }, []);
 
   return (
     <div className="flex w-[480px] flex-col gap-8">
@@ -1278,34 +1169,27 @@ export function CustomTriggers() {
         <DropZone.Area>
           <DropZone.Icon />
           <DropZone.Label>Drag files here to get started</DropZone.Label>
-          <DropZone.Description>
-            PDF, DOCX, or TXT up to 25 MB.
-          </DropZone.Description>
+          <DropZone.Description>PDF, DOCX, or TXT up to 25 MB.</DropZone.Description>
           <PrimaryUploadButton />
         </DropZone.Area>
         <DropZone.Input multiple onSelect={handleSelect} />
 
         {files.length > 0 && (
           <DropZone.FileList>
-            {files.map(file => {
-              const ext = getExtension(file.name).toUpperCase()
+            {files.map((file) => {
+              const ext = getExtension(file.name).toUpperCase();
 
               return (
                 <DropZone.FileItem key={file.id} status={file.status}>
-                  <DropZone.FileFormatIcon
-                    color={getFormatColor(ext.toLowerCase())}
-                    format={ext}
-                  />
+                  <DropZone.FileFormatIcon color={getFormatColor(ext.toLowerCase())} format={ext} />
                   <DropZone.FileInfo>
                     <DropZone.FileName>{file.name}</DropZone.FileName>
                     <DropZone.FileMeta>
                       {formatFileSize(file.size)}
-                      {file.status === 'uploading' && ` | ${file.progress}%`}
-                      {file.status === 'complete' && (
-                        <span className="text-success"> | Done</span>
-                      )}
+                      {file.status === "uploading" && ` | ${file.progress}%`}
+                      {file.status === "complete" && <span className="text-success"> | Done</span>}
                     </DropZone.FileMeta>
-                    {file.status === 'uploading' && (
+                    {file.status === "uploading" && (
                       <DropZone.FileProgress value={file.progress}>
                         <DropZone.FileProgressTrack>
                           <DropZone.FileProgressFill />
@@ -1318,7 +1202,7 @@ export function CustomTriggers() {
                     onPress={() => handleRemove(file.id)}
                   />
                 </DropZone.FileItem>
-              )
+              );
             })}
           </DropZone.FileList>
         )}
@@ -1346,42 +1230,52 @@ export function CustomTriggers() {
         <DropZone.Input accept=".csv,.xlsx" onSelect={handleSelect} />
       </DropZone>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## CSS Classes
+## Styling Reference
 
-### Base Classes
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-- `.drop-zone` - Root wrapper
+### CSS Classes
 
-### Element Classes
+The Drop Zone component uses these CSS classes:
 
-- `.drop-zone__area` - The droppable area (RAC DropZone)
-- `.drop-zone__icon` - Upload icon container
-- `.drop-zone__label` - Primary label text
-- `.drop-zone__description` - Secondary description text
-- `.drop-zone__trigger` - Browse button
-- `.drop-zone__input` - Hidden file input
-- `.drop-zone__file-list` - File list container with animation
-- `.drop-zone__file-item` - Individual file entry
-- `.drop-zone__file-format-icon` - File type SVG icon with colored badge
-- `.drop-zone__file-info` - File name and metadata container
-- `.drop-zone__file-name` - File name text
-- `.drop-zone__file-meta` - File size/status metadata
-- `.drop-zone__file-progress` - Upload progress bar
-- `.drop-zone__file-retry-trigger` - Retry button for failed uploads
-- `.drop-zone__file-remove-trigger` - Remove/close button
+#### Base Classes
+
+* `.drop-zone`: Root wrapper
+* `.drop-zone__input`: Hidden file input
+
+#### Area Classes
+
+* `.drop-zone__area`: The droppable area (RAC DropZone)
+* `.drop-zone__icon`: Upload icon container
+* `.drop-zone__label`: Primary label text
+* `.drop-zone__description`: Secondary description text
+* `.drop-zone__trigger`: Browse button
+
+#### FileList Classes
+
+* `.drop-zone__file-list`: File list container with animation
+* `.drop-zone__file-item`: Individual file entry
+* `.drop-zone__file-format-icon`: File type SVG icon with colored badge
+* `.drop-zone__file-format-icon-badge`: Colored format label on the file icon
+* `.drop-zone__file-info`: File name and metadata container
+* `.drop-zone__file-name`: File name text
+* `.drop-zone__file-meta`: File size/status metadata
+* `.drop-zone__file-progress`: Upload progress bar
+* `.drop-zone__file-retry-trigger`: Retry button for failed uploads
+* `.drop-zone__file-remove-trigger`: Remove/close button
 
 ### Interactive States
 
-- **Drop target**: `[data-drop-target="true"]` on `.drop-zone__area` (accent border and background)
-- **Focus visible**: `[data-focus-visible="true"]` on `.drop-zone__area` (focus ring)
-- **Disabled**: `[data-disabled="true"]` on `.drop-zone__area` (reduced opacity)
-- **File status**: `[data-status="uploading|complete|failed"]` on `.drop-zone__file-item`
+* **Drop target**: `[data-drop-target="true"]` on `.drop-zone__area` (accent border and background)
+* **Focus visible**: `[data-focus-visible="true"]` on `.drop-zone__area` (focus ring)
+* **Disabled**: `[data-disabled="true"]` on `.drop-zone__area` (reduced opacity)
+* **File status**: `[data-status="uploading|complete|failed"]` on `.drop-zone__file-item`
 
 ## API Reference
 

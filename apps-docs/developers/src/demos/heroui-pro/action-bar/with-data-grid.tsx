@@ -1,143 +1,124 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import {
-  Archive,
-  ArrowDownToLine,
-  CircleFill,
-  Pencil,
-  TrashBin,
-  Xmark
-} from '@gravity-ui/icons'
-import { useCallback, useState } from 'react'
-import type { Selection } from 'react-aria-components/GridList'
+import type {DataGridColumn} from "@vezham/react-pro-v3";
+import type {Selection} from "react-aria-components/GridList";
 
-import type { DataGridColumn } from '@vezham/react-pro-v3'
-import { ActionBar, DataGrid } from '@vezham/react-pro-v3'
-import { Avatar, Button, Chip, Separator, Tooltip } from '@vezham/react-v3'
+import {Archive, ArrowDownToLine, CircleFill, Pencil, TrashBin, Xmark} from "@gravity-ui/icons";
+import {Avatar, Button, Chip, Separator, Tooltip} from "@vezham/react-v3";
+import {useCallback, useState} from "react";
 
-type Status = 'Active' | 'Inactive' | 'Pending'
+import {ActionBar, DataGrid} from "@vezham/react-pro-v3";
+
+type Status = "Active" | "Inactive" | "Pending";
 
 interface Employee {
-  id: number
-  name: string
-  email: string
-  avatar: string
-  department: string
-  status: Status
-  joinDate: string
+  id: number;
+  name: string;
+  email: string;
+  avatar: string;
+  department: string;
+  status: Status;
+  joinDate: string;
 }
 
-const statusColorMap: Record<Status, 'success' | 'danger' | 'warning'> = {
-  Active: 'success',
-  Inactive: 'danger',
-  Pending: 'warning'
-}
+const statusColorMap: Record<Status, "success" | "danger" | "warning"> = {
+  Active: "success",
+  Inactive: "danger",
+  Pending: "warning",
+};
 
-const departments = [
-  'Engineering',
-  'Design',
-  'Marketing',
-  'Sales',
-  'Support',
-  'Product'
-]
+const departments = ["Engineering", "Design", "Marketing", "Sales", "Support", "Product"];
 
 function seededRandom(seed: number) {
-  const x = Math.sin(seed) * 10000
+  const x = Math.sin(seed) * 10000;
 
-  return x - Math.floor(x)
+  return x - Math.floor(x);
 }
 
 const names = [
-  'Elena Rodriguez',
-  'Marcus Chen',
-  'Priya Patel',
+  "Elena Rodriguez",
+  "Marcus Chen",
+  "Priya Patel",
   "James O'Brien",
-  'Yuki Tanaka',
-  'Amara Okafor',
-  'Luca Bianchi',
-  'Sofia Andersson'
-]
+  "Yuki Tanaka",
+  "Amara Okafor",
+  "Luca Bianchi",
+  "Sofia Andersson",
+];
 
-const statuses: Status[] = ['Active', 'Inactive', 'Pending']
+const statuses: Status[] = ["Active", "Inactive", "Pending"];
 
-const initialEmployees: Employee[] = Array.from({ length: 8 }, (_, i) => {
-  const r = (s: number) => seededRandom(i * 7 + s)
-  const name = names[i]!
-  const month = (i % 12) + 1
-  const day = Math.floor(r(4) * 28) + 1
+const initialEmployees: Employee[] = Array.from({length: 8}, (_, i) => {
+  const r = (s: number) => seededRandom(i * 7 + s);
+  const name = names[i]!;
+  const month = (i % 12) + 1;
+  const day = Math.floor(r(4) * 28) + 1;
 
   return {
     avatar: `https://img.heroui.chat/image/avatar?w=200&h=200&u=${i + 20}`,
     department: departments[Math.floor(r(2) * departments.length)]!,
-    email: `${name.toLowerCase().replace(/['\s]+/g, '.')}@company.com`,
+    email: `${name.toLowerCase().replace(/['\s]+/g, ".")}@company.com`,
     id: i + 1,
-    joinDate: `2024-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
+    joinDate: `2024-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
     name,
-    status: statuses[Math.floor(r(3) * statuses.length)]!
-  }
-})
+    status: statuses[Math.floor(r(3) * statuses.length)]!,
+  };
+});
 
 function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString('en-US', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric'
-  })
+  return new Date(dateStr).toLocaleDateString("en-US", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
 }
 
 export function WithDataGrid() {
-  const [employees, setEmployees] = useState(initialEmployees)
-  const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set())
+  const [employees, setEmployees] = useState(initialEmployees);
+  const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
 
   const selectionCount =
-    selectedKeys === 'all'
-      ? employees.length
-      : (selectedKeys as Set<string | number>).size
+    selectedKeys === "all" ? employees.length : (selectedKeys as Set<string | number>).size;
 
   const selectedIds =
-    selectedKeys === 'all'
-      ? new Set(employees.map(e => e.id))
-      : (selectedKeys as Set<number>)
+    selectedKeys === "all" ? new Set(employees.map((e) => e.id)) : (selectedKeys as Set<number>);
 
   const handleDelete = useCallback(() => {
-    setEmployees(prev => prev.filter(e => !selectedIds.has(e.id)))
-    setSelectedKeys(new Set())
-  }, [selectedIds])
+    setEmployees((prev) => prev.filter((e) => !selectedIds.has(e.id)));
+    setSelectedKeys(new Set());
+  }, [selectedIds]);
 
   const handleExport = useCallback(() => {
-    const selected = employees.filter(e => selectedIds.has(e.id))
+    const selected = employees.filter((e) => selectedIds.has(e.id));
     const csv = [
-      'Name,Email,Department,Status,Join Date',
-      ...selected.map(
-        e => `${e.name},${e.email},${e.department},${e.status},${e.joinDate}`
-      )
-    ].join('\n')
+      "Name,Email,Department,Status,Join Date",
+      ...selected.map((e) => `${e.name},${e.email},${e.department},${e.status},${e.joinDate}`),
+    ].join("\n");
 
-    const blob = new Blob([csv], { type: 'text/csv' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
+    const blob = new Blob([csv], {type: "text/csv"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
 
-    a.href = url
-    a.download = 'employees.csv'
-    a.click()
-    URL.revokeObjectURL(url)
-  }, [employees, selectedIds])
+    a.href = url;
+    a.download = "employees.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [employees, selectedIds]);
 
   const columns: DataGridColumn<Employee>[] = [
     {
-      accessorKey: 'name',
+      accessorKey: "name",
       allowsSorting: true,
-      cell: item => (
+      cell: (item) => (
         <div className="flex items-center gap-3">
           <Avatar size="sm">
             <Avatar.Image alt={item.name} src={item.avatar} />
             <Avatar.Fallback>
               {item.name
-                .split(' ')
-                .map(n => n[0])
-                .join('')}
+                .split(" ")
+                .map((n) => n[0])
+                .join("")}
             </Avatar.Fallback>
           </Avatar>
           <div className="flex flex-col">
@@ -146,41 +127,39 @@ export function WithDataGrid() {
           </div>
         </div>
       ),
-      header: 'Employee',
-      id: 'name',
+      header: "Employee",
+      id: "name",
       isRowHeader: true,
-      minWidth: 240
+      minWidth: 240,
     },
     {
-      accessorKey: 'department',
+      accessorKey: "department",
       allowsSorting: true,
-      header: 'Department',
-      id: 'department'
+      header: "Department",
+      id: "department",
     },
     {
-      accessorKey: 'status',
+      accessorKey: "status",
       allowsSorting: true,
-      cell: item => (
+      cell: (item) => (
         <Chip color={statusColorMap[item.status]} size="sm" variant="soft">
           <CircleFill width={6} />
           <Chip.Label>{item.status}</Chip.Label>
         </Chip>
       ),
-      header: 'Status',
-      id: 'status'
+      header: "Status",
+      id: "status",
     },
     {
-      accessorKey: 'joinDate',
+      accessorKey: "joinDate",
       allowsSorting: true,
-      cell: item => (
-        <span className="text-muted text-sm tabular-nums">
-          {formatDate(item.joinDate)}
-        </span>
+      cell: (item) => (
+        <span className="text-muted text-sm tabular-nums">{formatDate(item.joinDate)}</span>
       ),
-      header: 'Joined',
-      id: 'joinDate'
-    }
-  ]
+      header: "Joined",
+      id: "joinDate",
+    },
+  ];
 
   return (
     <div className="w-full max-w-4xl">
@@ -189,8 +168,8 @@ export function WithDataGrid() {
         aria-label="Employees"
         columns={columns}
         data={employees}
-        defaultSortDescriptor={{ column: 'name', direction: 'ascending' }}
-        getRowId={item => item.id}
+        defaultSortDescriptor={{column: "name", direction: "ascending"}}
+        getRowId={(item) => item.id}
         selectedKeys={selectedKeys}
         selectionMode="multiple"
         onSelectionChange={setSelectedKeys}
@@ -208,11 +187,7 @@ export function WithDataGrid() {
             <Pencil />
             <span className="action-bar__label">Edit</span>
           </Button>
-          <Button
-            aria-label="Export"
-            size="sm"
-            variant="ghost"
-            onPress={handleExport}>
+          <Button aria-label="Export" size="sm" variant="ghost" onPress={handleExport}>
             <ArrowDownToLine />
             <span className="action-bar__label">Export</span>
           </Button>
@@ -225,7 +200,8 @@ export function WithDataGrid() {
             className="text-danger bg-danger/10"
             size="sm"
             variant="ghost"
-            onPress={handleDelete}>
+            onPress={handleDelete}
+          >
             <TrashBin />
             <span className="action-bar__label">Delete</span>
           </Button>
@@ -238,7 +214,8 @@ export function WithDataGrid() {
               aria-label="Clear selection"
               size="sm"
               variant="ghost"
-              onPress={() => setSelectedKeys(new Set())}>
+              onPress={() => setSelectedKeys(new Set())}
+            >
               <Xmark />
             </Button>
             <Tooltip.Content>Clear selection</Tooltip.Content>
@@ -246,5 +223,5 @@ export function WithDataGrid() {
         </ActionBar.Suffix>
       </ActionBar>
     </div>
-  )
+  );
 }

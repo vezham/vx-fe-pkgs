@@ -1,12 +1,12 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import ArrowDown from '@gravity-ui/icons/ArrowDown'
-import ArrowUp from '@gravity-ui/icons/ArrowUp'
-import Flame from '@gravity-ui/icons/Flame'
-import Thunderbolt from '@gravity-ui/icons/Thunderbolt'
+import ArrowDown from "@gravity-ui/icons/ArrowDown";
+import ArrowUp from "@gravity-ui/icons/ArrowUp";
+import Flame from "@gravity-ui/icons/Flame";
+import Thunderbolt from "@gravity-ui/icons/Thunderbolt";
 
-import { TrendChip } from '@vezham/react-pro-v3'
+import {TrendChip} from "@vezham/react-pro-v3";
 
 export function CustomIndicator() {
   return (
@@ -39,5 +39,5 @@ export function CustomIndicator() {
         0.0%
       </TrendChip>
     </div>
-  )
+  );
 }

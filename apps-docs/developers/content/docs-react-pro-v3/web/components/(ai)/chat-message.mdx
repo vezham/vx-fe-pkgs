@@ -1,26 +1,22 @@
 ---
-title: 'Chat Message'
-description: 'Composable user and assistant message layouts for AI chat.'
+title: "Chat Message"
+description: "Composable user and assistant message layouts for AI chat."
 sourceUrl: https://heroui.pro/docs/react/components/chat-message
+status: updated
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
-Use `ChatMessage` to compose assistant and user turns with avatars, bubbles, media, markdown, actions, and attachments.
+Use `ChatMessage.User` for the user's turn and `ChatMessage.Assistant` for the reply.
 
 <ComponentPreview name="pro-chat-message-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { ArrowsRotateLeft, Copy, ThumbsDown, ThumbsUp } from '@gravity-ui/icons'
-
-import { ChatMessage } from '@vezham/react-pro-v3'
+import {ChatMessage, ChatMessageActions} from "@vezham/react-pro-v3";
 
 export function Default() {
   return (
@@ -28,244 +24,275 @@ export function Default() {
       <ChatMessage.User>
         <ChatMessage.Bubble>
           <ChatMessage.Content>
-            Can you explain how compound components help AI chat UIs stay
-            SDK-agnostic?
+            Can you explain how compound components help AI chat UIs stay SDK-agnostic?
           </ChatMessage.Content>
         </ChatMessage.Bubble>
       </ChatMessage.User>
 
       <ChatMessage.Assistant>
-        <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
+        <ChatMessage.Avatar alt="Assistant" fallback="AI" />
         <ChatMessage.Body>
           <ChatMessage.Content>
-            Compound components let you compose message layout explicitly while
-            keeping state in your app layer.
+            Compound components let you compose message layout explicitly while keeping state in
+            your app layer.
           </ChatMessage.Content>
-          <ChatMessage.Actions>
-            <ChatMessage.Action aria-label="Copy" tooltip="Copy">
-              <Copy className="size-4" />
-            </ChatMessage.Action>
-            <ChatMessage.Action
-              aria-label="Good response"
-              tooltip="Good response">
-              <ThumbsUp className="size-4" />
-            </ChatMessage.Action>
-            <ChatMessage.Action
-              aria-label="Bad response"
-              tooltip="Bad response">
-              <ThumbsDown className="size-4" />
-            </ChatMessage.Action>
-            <ChatMessage.Action aria-label="Regenerate" tooltip="Regenerate">
-              <ArrowsRotateLeft className="size-4" />
-            </ChatMessage.Action>
-          </ChatMessage.Actions>
+          <ChatMessageActions>
+            <ChatMessageActions.Copy aria-label="Copy" tooltip="Copy" />
+            <ChatMessageActions.ThumbsUp aria-label="Good response" tooltip="Good response" />
+            <ChatMessageActions.ThumbsDown aria-label="Bad response" tooltip="Bad response" />
+            <ChatMessageActions.Regenerate aria-label="Regenerate" tooltip="Regenerate" />
+          </ChatMessageActions>
         </ChatMessage.Body>
       </ChatMessage.Assistant>
     </div>
-  )
+  );
 }
-```
-
-</ComponentPreview>
-
-## With Markdown
-
-Render assistant responses with rich markdown content.
-
-<ComponentPreview name="pro-chat-message-with-markdown">
-
-```tsx
-'use client'
-
-import { ChatLoader, ChatMessage, TextShimmer } from '@vezham/react-pro-v3'
-import { Markdown } from '@vezham/react-pro-v3/markdown'
-
-const ASSISTANT_MARKDOWN = `Here is a concise answer with **markdown** support:
-
-\`\`\`ts
-export type ChatStatus = "ready" | "streaming";
-\`\`\`
-
-The UI stays presentation-only — your SDK owns the message array.`
-
-export function WithMarkdown() {
-  return (
-    <div className="mx-auto flex w-full max-w-[714px] flex-col gap-8">
-      <ChatMessage.User>
-        <ChatMessage.Bubble>
-          <ChatMessage.Content>
-            Show me markdown inside assistant messages.
-          </ChatMessage.Content>
-        </ChatMessage.Bubble>
-      </ChatMessage.User>
-
-      <ChatMessage.Assistant>
-        <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
-        <ChatMessage.Body>
-          <ChatMessage.Content>
-            <Markdown>{ASSISTANT_MARKDOWN}</Markdown>
-          </ChatMessage.Content>
-        </ChatMessage.Body>
-      </ChatMessage.Assistant>
-    </div>
-  )
-}
-
-export function Loading() {
-  return (
-    <div className="mx-auto flex w-full max-w-[714px] flex-col gap-8">
-      <ChatMessage.User>
-        <ChatMessage.Bubble>
-          <ChatMessage.Content>
-            What is the weather in San Francisco?
-          </ChatMessage.Content>
-        </ChatMessage.Bubble>
-      </ChatMessage.User>
-
-      <ChatMessage.Assistant>
-        <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
-        <ChatMessage.Body>
-          <TextShimmer>Thinking...</TextShimmer>
-          <ChatLoader.Dots label="Thinking..." />
-        </ChatMessage.Body>
-      </ChatMessage.Assistant>
-
-      <ChatLoader.Skeleton label="Loading response" />
-    </div>
-  )
-}
-```
-
-</ComponentPreview>
-
-## Loading
-
-Use the loading demo for pending assistant turns.
-
-<ComponentPreview name="pro-chat-message-loading">
-
-```tsx
-'use client'
-
-import { ChatLoader, ChatMessage, TextShimmer } from '@vezham/react-pro-v3'
-import { Markdown } from '@vezham/react-pro-v3/markdown'
-
-const ASSISTANT_MARKDOWN = `Here is a concise answer with **markdown** support:
-
-\`\`\`ts
-export type ChatStatus = "ready" | "streaming";
-\`\`\`
-
-The UI stays presentation-only — your SDK owns the message array.`
-
-export function WithMarkdown() {
-  return (
-    <div className="mx-auto flex w-full max-w-[714px] flex-col gap-8">
-      <ChatMessage.User>
-        <ChatMessage.Bubble>
-          <ChatMessage.Content>
-            Show me markdown inside assistant messages.
-          </ChatMessage.Content>
-        </ChatMessage.Bubble>
-      </ChatMessage.User>
-
-      <ChatMessage.Assistant>
-        <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
-        <ChatMessage.Body>
-          <ChatMessage.Content>
-            <Markdown>{ASSISTANT_MARKDOWN}</Markdown>
-          </ChatMessage.Content>
-        </ChatMessage.Body>
-      </ChatMessage.Assistant>
-    </div>
-  )
-}
-
-export function Loading() {
-  return (
-    <div className="mx-auto flex w-full max-w-[714px] flex-col gap-8">
-      <ChatMessage.User>
-        <ChatMessage.Bubble>
-          <ChatMessage.Content>
-            What is the weather in San Francisco?
-          </ChatMessage.Content>
-        </ChatMessage.Bubble>
-      </ChatMessage.User>
-
-      <ChatMessage.Assistant>
-        <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
-        <ChatMessage.Body>
-          <TextShimmer>Thinking...</TextShimmer>
-          <ChatLoader.Dots label="Thinking..." />
-        </ChatMessage.Body>
-      </ChatMessage.Assistant>
-
-      <ChatLoader.Skeleton label="Loading response" />
-    </div>
-  )
-}
-```
+````
 
 </ComponentPreview>
 
 ## Anatomy
 
 ```tsx
-import {ChatMessage} from "@vezham/react-pro-v3";
-import {Markdown} from "@vezham/react-pro-v3/markdown";
-
-<ChatMessage.Assistant>
-  <ChatMessage.Avatar alt="Assistant" fallback="AI" show />
-  <ChatMessage.Body>
-    <ChatMessage.Content>
-      <Markdown>{response}</Markdown>
-    </ChatMessage.Content>
-  </ChatMessage.Body>
-</ChatMessage.Assistant>
+import {ChatMessage, ChatMessageActions} from "@vezham/react-pro-v3";
 
 <ChatMessage.User>
   <ChatMessage.Bubble>
-    <ChatMessage.Content>Hello</ChatMessage.Content>
+    <ChatMessage.Content>{/* ... */}</ChatMessage.Content>
   </ChatMessage.Bubble>
-</ChatMessage.User>
+</ChatMessage.User>;
+
+<ChatMessage.Assistant>
+  <ChatMessage.Avatar alt="Assistant" fallback="AI" /> {/* Optional */}
+  <ChatMessage.Body>
+    <ChatMessage.Content>{/* ... */}</ChatMessage.Content>
+    <ChatMessage.Media>{/* ... */}</ChatMessage.Media> {/* Optional */}
+    <ChatMessageActions> {/* Optional */}
+      <ChatMessageActions.Copy aria-label="Copy" tooltip="Copy" />
+    </ChatMessageActions>
+  </ChatMessage.Body>
+</ChatMessage.Assistant>;
 ```
 
-## CSS Classes
+## With Markdown
 
-- `.chat-message--assistant` - Assistant message row
-- `.chat-message--user` - User message wrapper
-- `.chat-message__avatar` - Avatar slot
-- `.chat-message__body` - Assistant body column
-- `.chat-message__bubble` - User bubble
-- `.chat-message__content` - Message content
-- `.chat-message__actions` - Action row
+Render the reply with `Markdown` inside `ChatMessage.Content`.
+
+<ComponentPreview name="pro-chat-message-with-markdown">
+
+````tsx
+"use client";
+
+import {ChatMessage} from "@vezham/react-pro-v3";
+import {Markdown} from "@vezham/react-pro-v3/markdown";
+
+const ANSWER = `Here is a concise answer with **markdown** support:
+
+\`\`\`ts
+export type ChatStatus = "ready" | "streaming";
+\`\`\`
+
+The UI stays presentation-only. Your SDK owns the message array.`;
+
+export function WithMarkdown() {
+  return (
+    <div className="mx-auto flex w-full max-w-[714px] flex-col gap-8">
+      <ChatMessage.User>
+        <ChatMessage.Bubble>
+          <ChatMessage.Content>Show me markdown inside assistant messages.</ChatMessage.Content>
+        </ChatMessage.Bubble>
+      </ChatMessage.User>
+
+      <ChatMessage.Assistant>
+        <ChatMessage.Avatar alt="Assistant" fallback="AI" />
+        <ChatMessage.Body>
+          <ChatMessage.Content>
+            <Markdown>{ANSWER}</Markdown>
+          </ChatMessage.Content>
+        </ChatMessage.Body>
+      </ChatMessage.Assistant>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Card
+
+Set `variant="card"` on `ChatMessage.Assistant` to place a whole turn on a [Card](https://heroui.com/docs/react/components/card) surface: the reasoning, the answer, a `Separator`, and the sources. The card doesn't space the `Separator`, so add a class such as `mt-1`.
+
+<ComponentPreview name="pro-chat-message-card">
+
+````tsx
+"use client";
+
+import {Separator} from "@vezham/react-v3";
+
+import {ChainOfThought, ChatMessage, ChatSource, ChatSources, Reasoning} from "@vezham/react-pro-v3";
+
+export function Card() {
+  return (
+    <div className="mx-auto flex w-full max-w-[714px] flex-col gap-8">
+      <ChatMessage.User>
+        <ChatMessage.Bubble>
+          <ChatMessage.Content>What changed in Tailwind CSS v4.0?</ChatMessage.Content>
+        </ChatMessage.Bubble>
+      </ChatMessage.User>
+
+      <ChatMessage.Assistant variant="card">
+        <Reasoning duration="6s">
+          <Reasoning.Trigger />
+          <Reasoning.Content>
+            <ChainOfThought>
+              <ChainOfThought.Step status="complete">
+                <ChainOfThought.StepTitle>Read the release post</ChainOfThought.StepTitle>
+              </ChainOfThought.Step>
+              <ChainOfThought.Step status="complete">
+                <ChainOfThought.StepTitle>Checked the upgrade guide</ChainOfThought.StepTitle>
+              </ChainOfThought.Step>
+            </ChainOfThought>
+          </Reasoning.Content>
+        </Reasoning>
+        <ChatMessage.Content>
+          Tailwind CSS v4.0 ships a faster engine, CSS-first configuration with @theme, and
+          automatic content detection.
+        </ChatMessage.Content>
+        <Separator className="mt-1" />
+        <ChatSources.List>
+          <ChatSource href="https://tailwindcss.com/blog/tailwindcss-v4" title="Tailwind – Blog" />
+          <ChatSource href="https://tailwindcss.com/docs/upgrade-guide" title="Tailwind – Docs" />
+        </ChatSources.List>
+      </ChatMessage.Assistant>
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Loading
+
+Show `TextShimmer` and a dots `Loader` while the reply streams, or `ChatLoader.Skeleton` before it starts.
+
+<ComponentPreview name="pro-chat-message-loading">
+
+````tsx
+"use client";
+
+import {ChatLoader, ChatMessage, Loader, TextShimmer} from "@vezham/react-pro-v3";
+
+export function Loading() {
+  return (
+    <div className="mx-auto flex w-full max-w-[714px] flex-col gap-8">
+      <ChatMessage.User>
+        <ChatMessage.Bubble>
+          <ChatMessage.Content>What is the weather in San Francisco?</ChatMessage.Content>
+        </ChatMessage.Bubble>
+      </ChatMessage.User>
+
+      <ChatMessage.Assistant>
+        <ChatMessage.Avatar alt="Assistant" fallback="AI" />
+        <ChatMessage.Body>
+          <TextShimmer>Checking the forecast</TextShimmer>
+          <Loader aria-hidden className="text-muted" variant="dots" />
+        </ChatMessage.Body>
+      </ChatMessage.Assistant>
+
+      <ChatLoader.Skeleton label="Loading response" />
+    </div>
+  );
+}
+````
+
+</ComponentPreview>
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+The Chat Message component uses these CSS classes:
+
+#### Base Classes
+
+* `.chat-message--user`: User message wrapper
+* `.chat-message--assistant`: Assistant message row
+* `.chat-message__avatar`: Avatar
+* `.chat-message__avatar-spacer`: Empty space in place of the avatar
+* `.chat-message__body`: Assistant body column
+* `.chat-message__bubble`: User bubble
+* `.chat-message__content`: Message text
+* `.chat-message__media`: Media column
+* `.chat-message__actions`: Action row, fully visible on hover and focus
+* `.chat-message__action`: Action button
+
+#### Variant Classes
+
+* `.chat-message--card`: Assistant card variant
+
+### Data Attributes
+
+* `[data-variant="default|card"]` on `.chat-message--assistant`: Assistant variant
 
 ## API Reference
 
-### ChatMessage.Assistant
-
-Assistant message root. Supports native `div` props.
-
 ### ChatMessage.User
 
-User message root. Supports native `div` props.
+Supports native `div` props.
+
+User and assistant messages fill their container, so set the width on the conversation column. Chat apps usually cap it around 680–768px on desktop and let it run full width on mobile.
+
+### ChatMessage.Assistant
+
+Supports native `div` props.
+
+| Prop      | Type                  | Default     | Description                              |
+| --------- | --------------------- | ----------- | ---------------------------------------- |
+| `variant` | `"default" \| "card"` | `"default"` | `card` places the turn on a Card surface |
 
 ### ChatMessage.Avatar
 
-Avatar slot for assistant messages. Extends HeroUI `Avatar` props.
+Supports native `div` props. With `show={false}`, the spacer is hidden from screen readers.
+
+| Prop       | Type      | Default | Description                                                   |
+| ---------- | --------- | ------- | ------------------------------------------------------------- |
+| `alt`      | `string`  | -       | Alternative text for the `src` image                          |
+| `src`      | `string`  | -       | Image URL                                                     |
+| `fallback` | `string`  | -       | Text shown without an image, such as initials                 |
+| `show`     | `boolean` | `true`  | When `false`, renders a same-size spacer for grouped messages |
 
 ### ChatMessage.Body
 
-Assistant content column.
+The assistant's content column. Supports native `div` props.
 
 ### ChatMessage.Bubble
 
-User message bubble.
+The user's message bubble. Supports native `div` props.
 
 ### ChatMessage.Content
 
-Message text/content slot.
+Message text. Supports native `div` props.
+
+### ChatMessage.Media
+
+A column for images, charts, or attachments. Supports native `div` props.
 
 ### ChatMessage.Actions
 
-Container for message actions.
+The same component as [ChatMessageActions](https://heroui.pro/docs/react/components/chat-message-actions), with its preset actions for copy, rating, or retry. Prefer `ChatMessageActions`.
+
+### ChatMessage.Action
+
+An icon-only ghost button, the same component as `ChatMessageActions.Action`. Extends HeroUI `Button` props.
+
+| Prop         | Type        | Default | Description                        |
+| ------------ | ----------- | ------- | ---------------------------------- |
+| `aria-label` | `string`    | -       | Accessible name of the icon button |
+| `tooltip`    | `ReactNode` | -       | Tooltip shown on hover and focus   |
+
+## Accessibility
+
+* Give each icon-only action an `aria-label`. Set `tooltip` to show the same name on hover and focus.
+* Place messages in a [Chat Conversation](https://heroui.pro/docs/react/components/chat-conversation). Its root is a polite `log` region, so set `aria-busy` on it while a reply streams.

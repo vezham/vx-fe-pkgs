@@ -1,17 +1,10 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import {
-  Copy,
-  FileText,
-  Link as LinkIcon,
-  Pencil,
-  Scissors,
-  TrashBin
-} from '@gravity-ui/icons'
+import {Copy, FileText, Link as LinkIcon, Pencil, Scissors, TrashBin} from "@gravity-ui/icons";
+import {Header, Kbd, Label, Separator} from "@vezham/react-v3";
 
-import { ContextMenu } from '@vezham/react-pro-v3'
-import { Header, Kbd, Label, Separator } from '@vezham/react-v3'
+import {ContextMenu} from "@vezham/react-pro-v3";
 
 export function WithSections() {
   return (
@@ -69,5 +62,5 @@ export function WithSections() {
         </ContextMenu.Menu>
       </ContextMenu.Popover>
     </ContextMenu>
-  )
+  );
 }

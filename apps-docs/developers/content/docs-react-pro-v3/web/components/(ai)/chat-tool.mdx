@@ -1,13 +1,10 @@
 ---
-title: 'Chat Tool'
-description: 'Collapsible tool-call cards for inputs, outputs, errors, approvals, and grouped tool activity.'
+title: "Chat Tool"
+description: "Collapsible tool-call cards for inputs, outputs, errors, approvals, and grouped tool activity."
 sourceUrl: https://heroui.pro/docs/react/components/chat-tool
 ---
 
-import {
-  Callout,
-  ComponentPreview
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 ## Usage
 
@@ -15,40 +12,38 @@ Use `ChatTool` to show tool calls emitted by an agent or assistant.
 
 <ComponentPreview name="pro-chat-tool-default">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import type { ReactNode } from 'react'
+import type {ToolPartState} from "@vezham/react-pro-v3/chat-tool";
+import type {ReactNode} from "react";
 
-import { ChatMessage } from '@vezham/react-pro-v3'
-import type { ToolPartState } from '@vezham/react-pro-v3/chat-tool'
-import { ChatTool, ChatToolGroup } from '@vezham/react-pro-v3/chat-tool'
+import {ChatMessage} from "@vezham/react-pro-v3";
+import {ChatTool, ChatToolGroup} from "@vezham/react-pro-v3/chat-tool";
 
-function AssistantMessage({ children }: { children: ReactNode }) {
+function AssistantMessage({children}: {children: ReactNode}) {
   return (
     <ChatMessage.Assistant>
       <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
       <ChatMessage.Body>{children}</ChatMessage.Body>
     </ChatMessage.Assistant>
-  )
+  );
 }
 
 export function Default() {
   return (
     <AssistantMessage>
-      <ChatMessage.Content>
-        Completed tool call with JSON args and result.
-      </ChatMessage.Content>
+      <ChatMessage.Content>Completed tool call with JSON args and result.</ChatMessage.Content>
       <ChatTool
         argsText='{"city":"Paris"}'
         defaultExpanded={false}
-        output={{ summary: '18°C, partly cloudy' }}
+        output={{summary: "18°C, partly cloudy"}}
         state="output-available"
         toolName="getWeather"
         triggerPrefix="Used tool: "
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function Streaming() {
@@ -62,7 +57,7 @@ export function Streaming() {
         triggerPrefix="Running tool: "
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function ErrorState() {
@@ -77,7 +72,7 @@ export function ErrorState() {
         triggerPrefix="Failed tool: "
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function Approval() {
@@ -95,44 +90,38 @@ export function Approval() {
         onReject={() => undefined}
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function Composable() {
   return (
     <AssistantMessage>
-      <ChatTool
-        defaultExpanded={false}
-        state="output-available"
-        toolName="getWeather">
+      <ChatTool defaultExpanded={false} state="output-available" toolName="getWeather">
         <ChatTool.Trigger>
           <ChatTool.StatusIcon />
           Used tool: <strong>getWeather</strong>
         </ChatTool.Trigger>
         <ChatTool.Content>
-          <ChatTool.Args input={{ city: 'Paris' }} label="Parameters" />
-          <ChatTool.Result
-            label="Result"
-            value={{ summary: '18°C, partly cloudy' }}
-          />
+          <ChatTool.Args input={{city: "Paris"}} label="Parameters" />
+          <ChatTool.Result label="Result" value={{summary: "18°C, partly cloudy"}} />
         </ChatTool.Content>
       </ChatTool>
     </AssistantMessage>
-  )
+  );
 }
 
 export function Grouped() {
-  const tools: Array<{ state: ToolPartState; toolName: string }> = [
-    { state: 'output-available', toolName: 'searchDocs' },
-    { state: 'output-available', toolName: 'fetchPage' }
-  ]
+  const tools: Array<{state: ToolPartState; toolName: string}> = [
+    {state: "output-available", toolName: "searchDocs"},
+    {state: "output-available", toolName: "fetchPage"},
+  ];
 
   return (
     <AssistantMessage>
       <ChatToolGroup defaultExpanded={false}>
         <ChatToolGroup.Trigger>2 tool calls</ChatToolGroup.Trigger>
         <ChatToolGroup.Content>
-          {tools.map(tool => (
+          {tools.map((tool) => (
             <ChatTool
               key={tool.toolName}
               defaultExpanded={false}
@@ -144,9 +133,170 @@ export function Grouped() {
         </ChatToolGroup.Content>
       </ChatToolGroup>
     </AssistantMessage>
-  )
+  );
 }
+````
+
+</ComponentPreview>
+
+## Anatomy
+
+<Callout type="info">
+  `ChatTool` is a subpath-only import (`@vezham/react-pro-v3/chat-tool`) because it renders a `CodeBlock` and depends on the optional `shiki` peer. It is not exported from the package root, so SSR apps that don't use it never need `shiki` installed.
+</Callout>
+
+```tsx
+import {ChatTool, ChatToolGroup} from "@vezham/react-pro-v3/chat-tool";
+
+<ChatTool state="output-available" toolName="searchDocs">
+  <ChatTool.Trigger>
+    <ChatTool.StatusIcon />
+    {/* ... */}
+  </ChatTool.Trigger>
+  <ChatTool.Content>
+    <ChatTool.Args input={input} label="Input" />
+    <ChatTool.Result label="Result" value={output} />
+    <ChatTool.Error errorText={errorText} /> {/* Optional */}
+    <ChatTool.Approval>{/* ... */}</ChatTool.Approval> {/* Optional */}
+  </ChatTool.Content>
+</ChatTool>;
+
+<ChatToolGroup>
+  <ChatToolGroup.Trigger>{/* ... */}</ChatToolGroup.Trigger>
+  <ChatToolGroup.Content>{/* ... */}</ChatToolGroup.Content>
+</ChatToolGroup>;
 ```
+
+## Grouped
+
+Use `ChatToolGroup` to group consecutive tool calls.
+
+<ComponentPreview name="pro-chat-tool-grouped">
+
+````tsx
+"use client";
+
+import type {ToolPartState} from "@vezham/react-pro-v3/chat-tool";
+import type {ReactNode} from "react";
+
+import {ChatMessage} from "@vezham/react-pro-v3";
+import {ChatTool, ChatToolGroup} from "@vezham/react-pro-v3/chat-tool";
+
+function AssistantMessage({children}: {children: ReactNode}) {
+  return (
+    <ChatMessage.Assistant>
+      <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
+      <ChatMessage.Body>{children}</ChatMessage.Body>
+    </ChatMessage.Assistant>
+  );
+}
+
+export function Default() {
+  return (
+    <AssistantMessage>
+      <ChatMessage.Content>Completed tool call with JSON args and result.</ChatMessage.Content>
+      <ChatTool
+        argsText='{"city":"Paris"}'
+        defaultExpanded={false}
+        output={{summary: "18°C, partly cloudy"}}
+        state="output-available"
+        toolName="getWeather"
+        triggerPrefix="Used tool: "
+      />
+    </AssistantMessage>
+  );
+}
+
+export function Streaming() {
+  return (
+    <AssistantMessage>
+      <ChatTool
+        defaultExpanded
+        argsText='{"query":"HeroUI Pro'
+        state="input-streaming"
+        toolName="searchDocs"
+        triggerPrefix="Running tool: "
+      />
+    </AssistantMessage>
+  );
+}
+
+export function ErrorState() {
+  return (
+    <AssistantMessage>
+      <ChatTool
+        defaultExpanded
+        argsText='{"url":"https://example.com"}'
+        errorText="Request timed out after 30s"
+        state="output-error"
+        toolName="fetchPage"
+        triggerPrefix="Failed tool: "
+      />
+    </AssistantMessage>
+  );
+}
+
+export function Approval() {
+  return (
+    <AssistantMessage>
+      <ChatTool
+        defaultExpanded
+        approveLabel="Approve"
+        argsText='{"to":"team@acme.com","subject":"Launch update"}'
+        rejectLabel="Reject"
+        state="requires-action"
+        toolName="sendEmail"
+        triggerPrefix="Approval needed: "
+        onApprove={() => undefined}
+        onReject={() => undefined}
+      />
+    </AssistantMessage>
+  );
+}
+
+export function Composable() {
+  return (
+    <AssistantMessage>
+      <ChatTool defaultExpanded={false} state="output-available" toolName="getWeather">
+        <ChatTool.Trigger>
+          <ChatTool.StatusIcon />
+          Used tool: <strong>getWeather</strong>
+        </ChatTool.Trigger>
+        <ChatTool.Content>
+          <ChatTool.Args input={{city: "Paris"}} label="Parameters" />
+          <ChatTool.Result label="Result" value={{summary: "18°C, partly cloudy"}} />
+        </ChatTool.Content>
+      </ChatTool>
+    </AssistantMessage>
+  );
+}
+
+export function Grouped() {
+  const tools: Array<{state: ToolPartState; toolName: string}> = [
+    {state: "output-available", toolName: "searchDocs"},
+    {state: "output-available", toolName: "fetchPage"},
+  ];
+
+  return (
+    <AssistantMessage>
+      <ChatToolGroup defaultExpanded={false}>
+        <ChatToolGroup.Trigger>2 tool calls</ChatToolGroup.Trigger>
+        <ChatToolGroup.Content>
+          {tools.map((tool) => (
+            <ChatTool
+              key={tool.toolName}
+              defaultExpanded={false}
+              state={tool.state}
+              toolName={tool.toolName}
+              triggerPrefix="Used tool: "
+            />
+          ))}
+        </ChatToolGroup.Content>
+      </ChatToolGroup>
+    </AssistantMessage>
+  );
+}
+````
 
 </ComponentPreview>
 
@@ -156,40 +306,38 @@ Use streaming state while tool input is still being generated.
 
 <ComponentPreview name="pro-chat-tool-streaming">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import type { ReactNode } from 'react'
+import type {ToolPartState} from "@vezham/react-pro-v3/chat-tool";
+import type {ReactNode} from "react";
 
-import { ChatMessage } from '@vezham/react-pro-v3'
-import type { ToolPartState } from '@vezham/react-pro-v3/chat-tool'
-import { ChatTool, ChatToolGroup } from '@vezham/react-pro-v3/chat-tool'
+import {ChatMessage} from "@vezham/react-pro-v3";
+import {ChatTool, ChatToolGroup} from "@vezham/react-pro-v3/chat-tool";
 
-function AssistantMessage({ children }: { children: ReactNode }) {
+function AssistantMessage({children}: {children: ReactNode}) {
   return (
     <ChatMessage.Assistant>
       <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
       <ChatMessage.Body>{children}</ChatMessage.Body>
     </ChatMessage.Assistant>
-  )
+  );
 }
 
 export function Default() {
   return (
     <AssistantMessage>
-      <ChatMessage.Content>
-        Completed tool call with JSON args and result.
-      </ChatMessage.Content>
+      <ChatMessage.Content>Completed tool call with JSON args and result.</ChatMessage.Content>
       <ChatTool
         argsText='{"city":"Paris"}'
         defaultExpanded={false}
-        output={{ summary: '18°C, partly cloudy' }}
+        output={{summary: "18°C, partly cloudy"}}
         state="output-available"
         toolName="getWeather"
         triggerPrefix="Used tool: "
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function Streaming() {
@@ -203,7 +351,7 @@ export function Streaming() {
         triggerPrefix="Running tool: "
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function ErrorState() {
@@ -218,7 +366,7 @@ export function ErrorState() {
         triggerPrefix="Failed tool: "
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function Approval() {
@@ -236,44 +384,38 @@ export function Approval() {
         onReject={() => undefined}
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function Composable() {
   return (
     <AssistantMessage>
-      <ChatTool
-        defaultExpanded={false}
-        state="output-available"
-        toolName="getWeather">
+      <ChatTool defaultExpanded={false} state="output-available" toolName="getWeather">
         <ChatTool.Trigger>
           <ChatTool.StatusIcon />
           Used tool: <strong>getWeather</strong>
         </ChatTool.Trigger>
         <ChatTool.Content>
-          <ChatTool.Args input={{ city: 'Paris' }} label="Parameters" />
-          <ChatTool.Result
-            label="Result"
-            value={{ summary: '18°C, partly cloudy' }}
-          />
+          <ChatTool.Args input={{city: "Paris"}} label="Parameters" />
+          <ChatTool.Result label="Result" value={{summary: "18°C, partly cloudy"}} />
         </ChatTool.Content>
       </ChatTool>
     </AssistantMessage>
-  )
+  );
 }
 
 export function Grouped() {
-  const tools: Array<{ state: ToolPartState; toolName: string }> = [
-    { state: 'output-available', toolName: 'searchDocs' },
-    { state: 'output-available', toolName: 'fetchPage' }
-  ]
+  const tools: Array<{state: ToolPartState; toolName: string}> = [
+    {state: "output-available", toolName: "searchDocs"},
+    {state: "output-available", toolName: "fetchPage"},
+  ];
 
   return (
     <AssistantMessage>
       <ChatToolGroup defaultExpanded={false}>
         <ChatToolGroup.Trigger>2 tool calls</ChatToolGroup.Trigger>
         <ChatToolGroup.Content>
-          {tools.map(tool => (
+          {tools.map((tool) => (
             <ChatTool
               key={tool.toolName}
               defaultExpanded={false}
@@ -285,9 +427,9 @@ export function Grouped() {
         </ChatToolGroup.Content>
       </ChatToolGroup>
     </AssistantMessage>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -297,40 +439,38 @@ Use error state for failed tool calls.
 
 <ComponentPreview name="pro-chat-tool-default-error">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import type { ReactNode } from 'react'
+import type {ToolPartState} from "@vezham/react-pro-v3/chat-tool";
+import type {ReactNode} from "react";
 
-import { ChatMessage } from '@vezham/react-pro-v3'
-import type { ToolPartState } from '@vezham/react-pro-v3/chat-tool'
-import { ChatTool, ChatToolGroup } from '@vezham/react-pro-v3/chat-tool'
+import {ChatMessage} from "@vezham/react-pro-v3";
+import {ChatTool, ChatToolGroup} from "@vezham/react-pro-v3/chat-tool";
 
-function AssistantMessage({ children }: { children: ReactNode }) {
+function AssistantMessage({children}: {children: ReactNode}) {
   return (
     <ChatMessage.Assistant>
       <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
       <ChatMessage.Body>{children}</ChatMessage.Body>
     </ChatMessage.Assistant>
-  )
+  );
 }
 
 export function Default() {
   return (
     <AssistantMessage>
-      <ChatMessage.Content>
-        Completed tool call with JSON args and result.
-      </ChatMessage.Content>
+      <ChatMessage.Content>Completed tool call with JSON args and result.</ChatMessage.Content>
       <ChatTool
         argsText='{"city":"Paris"}'
         defaultExpanded={false}
-        output={{ summary: '18°C, partly cloudy' }}
+        output={{summary: "18°C, partly cloudy"}}
         state="output-available"
         toolName="getWeather"
         triggerPrefix="Used tool: "
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function Streaming() {
@@ -344,7 +484,7 @@ export function Streaming() {
         triggerPrefix="Running tool: "
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function ErrorState() {
@@ -359,7 +499,7 @@ export function ErrorState() {
         triggerPrefix="Failed tool: "
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function Approval() {
@@ -377,44 +517,38 @@ export function Approval() {
         onReject={() => undefined}
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function Composable() {
   return (
     <AssistantMessage>
-      <ChatTool
-        defaultExpanded={false}
-        state="output-available"
-        toolName="getWeather">
+      <ChatTool defaultExpanded={false} state="output-available" toolName="getWeather">
         <ChatTool.Trigger>
           <ChatTool.StatusIcon />
           Used tool: <strong>getWeather</strong>
         </ChatTool.Trigger>
         <ChatTool.Content>
-          <ChatTool.Args input={{ city: 'Paris' }} label="Parameters" />
-          <ChatTool.Result
-            label="Result"
-            value={{ summary: '18°C, partly cloudy' }}
-          />
+          <ChatTool.Args input={{city: "Paris"}} label="Parameters" />
+          <ChatTool.Result label="Result" value={{summary: "18°C, partly cloudy"}} />
         </ChatTool.Content>
       </ChatTool>
     </AssistantMessage>
-  )
+  );
 }
 
 export function Grouped() {
-  const tools: Array<{ state: ToolPartState; toolName: string }> = [
-    { state: 'output-available', toolName: 'searchDocs' },
-    { state: 'output-available', toolName: 'fetchPage' }
-  ]
+  const tools: Array<{state: ToolPartState; toolName: string}> = [
+    {state: "output-available", toolName: "searchDocs"},
+    {state: "output-available", toolName: "fetchPage"},
+  ];
 
   return (
     <AssistantMessage>
       <ChatToolGroup defaultExpanded={false}>
         <ChatToolGroup.Trigger>2 tool calls</ChatToolGroup.Trigger>
         <ChatToolGroup.Content>
-          {tools.map(tool => (
+          {tools.map((tool) => (
             <ChatTool
               key={tool.toolName}
               defaultExpanded={false}
@@ -426,9 +560,9 @@ export function Grouped() {
         </ChatToolGroup.Content>
       </ChatToolGroup>
     </AssistantMessage>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
@@ -438,40 +572,38 @@ Use approval state when a tool requires user confirmation.
 
 <ComponentPreview name="pro-chat-tool-approval">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import type { ReactNode } from 'react'
+import type {ToolPartState} from "@vezham/react-pro-v3/chat-tool";
+import type {ReactNode} from "react";
 
-import { ChatMessage } from '@vezham/react-pro-v3'
-import type { ToolPartState } from '@vezham/react-pro-v3/chat-tool'
-import { ChatTool, ChatToolGroup } from '@vezham/react-pro-v3/chat-tool'
+import {ChatMessage} from "@vezham/react-pro-v3";
+import {ChatTool, ChatToolGroup} from "@vezham/react-pro-v3/chat-tool";
 
-function AssistantMessage({ children }: { children: ReactNode }) {
+function AssistantMessage({children}: {children: ReactNode}) {
   return (
     <ChatMessage.Assistant>
       <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
       <ChatMessage.Body>{children}</ChatMessage.Body>
     </ChatMessage.Assistant>
-  )
+  );
 }
 
 export function Default() {
   return (
     <AssistantMessage>
-      <ChatMessage.Content>
-        Completed tool call with JSON args and result.
-      </ChatMessage.Content>
+      <ChatMessage.Content>Completed tool call with JSON args and result.</ChatMessage.Content>
       <ChatTool
         argsText='{"city":"Paris"}'
         defaultExpanded={false}
-        output={{ summary: '18°C, partly cloudy' }}
+        output={{summary: "18°C, partly cloudy"}}
         state="output-available"
         toolName="getWeather"
         triggerPrefix="Used tool: "
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function Streaming() {
@@ -485,7 +617,7 @@ export function Streaming() {
         triggerPrefix="Running tool: "
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function ErrorState() {
@@ -500,7 +632,7 @@ export function ErrorState() {
         triggerPrefix="Failed tool: "
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function Approval() {
@@ -518,44 +650,38 @@ export function Approval() {
         onReject={() => undefined}
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function Composable() {
   return (
     <AssistantMessage>
-      <ChatTool
-        defaultExpanded={false}
-        state="output-available"
-        toolName="getWeather">
+      <ChatTool defaultExpanded={false} state="output-available" toolName="getWeather">
         <ChatTool.Trigger>
           <ChatTool.StatusIcon />
           Used tool: <strong>getWeather</strong>
         </ChatTool.Trigger>
         <ChatTool.Content>
-          <ChatTool.Args input={{ city: 'Paris' }} label="Parameters" />
-          <ChatTool.Result
-            label="Result"
-            value={{ summary: '18°C, partly cloudy' }}
-          />
+          <ChatTool.Args input={{city: "Paris"}} label="Parameters" />
+          <ChatTool.Result label="Result" value={{summary: "18°C, partly cloudy"}} />
         </ChatTool.Content>
       </ChatTool>
     </AssistantMessage>
-  )
+  );
 }
 
 export function Grouped() {
-  const tools: Array<{ state: ToolPartState; toolName: string }> = [
-    { state: 'output-available', toolName: 'searchDocs' },
-    { state: 'output-available', toolName: 'fetchPage' }
-  ]
+  const tools: Array<{state: ToolPartState; toolName: string}> = [
+    {state: "output-available", toolName: "searchDocs"},
+    {state: "output-available", toolName: "fetchPage"},
+  ];
 
   return (
     <AssistantMessage>
       <ChatToolGroup defaultExpanded={false}>
         <ChatToolGroup.Trigger>2 tool calls</ChatToolGroup.Trigger>
         <ChatToolGroup.Content>
-          {tools.map(tool => (
+          {tools.map((tool) => (
             <ChatTool
               key={tool.toolName}
               defaultExpanded={false}
@@ -567,150 +693,9 @@ export function Grouped() {
         </ChatToolGroup.Content>
       </ChatToolGroup>
     </AssistantMessage>
-  )
+  );
 }
-```
-
-</ComponentPreview>
-
-## Grouped
-
-Use `ChatToolGroup` to group consecutive tool calls.
-
-<ComponentPreview name="pro-chat-tool-grouped">
-
-```tsx
-'use client'
-
-import type { ReactNode } from 'react'
-
-import { ChatMessage } from '@vezham/react-pro-v3'
-import type { ToolPartState } from '@vezham/react-pro-v3/chat-tool'
-import { ChatTool, ChatToolGroup } from '@vezham/react-pro-v3/chat-tool'
-
-function AssistantMessage({ children }: { children: ReactNode }) {
-  return (
-    <ChatMessage.Assistant>
-      <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
-      <ChatMessage.Body>{children}</ChatMessage.Body>
-    </ChatMessage.Assistant>
-  )
-}
-
-export function Default() {
-  return (
-    <AssistantMessage>
-      <ChatMessage.Content>
-        Completed tool call with JSON args and result.
-      </ChatMessage.Content>
-      <ChatTool
-        argsText='{"city":"Paris"}'
-        defaultExpanded={false}
-        output={{ summary: '18°C, partly cloudy' }}
-        state="output-available"
-        toolName="getWeather"
-        triggerPrefix="Used tool: "
-      />
-    </AssistantMessage>
-  )
-}
-
-export function Streaming() {
-  return (
-    <AssistantMessage>
-      <ChatTool
-        defaultExpanded
-        argsText='{"query":"HeroUI Pro'
-        state="input-streaming"
-        toolName="searchDocs"
-        triggerPrefix="Running tool: "
-      />
-    </AssistantMessage>
-  )
-}
-
-export function ErrorState() {
-  return (
-    <AssistantMessage>
-      <ChatTool
-        defaultExpanded
-        argsText='{"url":"https://example.com"}'
-        errorText="Request timed out after 30s"
-        state="output-error"
-        toolName="fetchPage"
-        triggerPrefix="Failed tool: "
-      />
-    </AssistantMessage>
-  )
-}
-
-export function Approval() {
-  return (
-    <AssistantMessage>
-      <ChatTool
-        defaultExpanded
-        approveLabel="Approve"
-        argsText='{"to":"team@acme.com","subject":"Launch update"}'
-        rejectLabel="Reject"
-        state="requires-action"
-        toolName="sendEmail"
-        triggerPrefix="Approval needed: "
-        onApprove={() => undefined}
-        onReject={() => undefined}
-      />
-    </AssistantMessage>
-  )
-}
-
-export function Composable() {
-  return (
-    <AssistantMessage>
-      <ChatTool
-        defaultExpanded={false}
-        state="output-available"
-        toolName="getWeather">
-        <ChatTool.Trigger>
-          <ChatTool.StatusIcon />
-          Used tool: <strong>getWeather</strong>
-        </ChatTool.Trigger>
-        <ChatTool.Content>
-          <ChatTool.Args input={{ city: 'Paris' }} label="Parameters" />
-          <ChatTool.Result
-            label="Result"
-            value={{ summary: '18°C, partly cloudy' }}
-          />
-        </ChatTool.Content>
-      </ChatTool>
-    </AssistantMessage>
-  )
-}
-
-export function Grouped() {
-  const tools: Array<{ state: ToolPartState; toolName: string }> = [
-    { state: 'output-available', toolName: 'searchDocs' },
-    { state: 'output-available', toolName: 'fetchPage' }
-  ]
-
-  return (
-    <AssistantMessage>
-      <ChatToolGroup defaultExpanded={false}>
-        <ChatToolGroup.Trigger>2 tool calls</ChatToolGroup.Trigger>
-        <ChatToolGroup.Content>
-          {tools.map(tool => (
-            <ChatTool
-              key={tool.toolName}
-              defaultExpanded={false}
-              state={tool.state}
-              toolName={tool.toolName}
-              triggerPrefix="Used tool: "
-            />
-          ))}
-        </ChatToolGroup.Content>
-      </ChatToolGroup>
-    </AssistantMessage>
-  )
-}
-```
+````
 
 </ComponentPreview>
 
@@ -720,40 +705,38 @@ Tool cards expose slots for custom trigger and content layouts.
 
 <ComponentPreview name="pro-chat-tool-composable">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import type { ReactNode } from 'react'
+import type {ToolPartState} from "@vezham/react-pro-v3/chat-tool";
+import type {ReactNode} from "react";
 
-import { ChatMessage } from '@vezham/react-pro-v3'
-import type { ToolPartState } from '@vezham/react-pro-v3/chat-tool'
-import { ChatTool, ChatToolGroup } from '@vezham/react-pro-v3/chat-tool'
+import {ChatMessage} from "@vezham/react-pro-v3";
+import {ChatTool, ChatToolGroup} from "@vezham/react-pro-v3/chat-tool";
 
-function AssistantMessage({ children }: { children: ReactNode }) {
+function AssistantMessage({children}: {children: ReactNode}) {
   return (
     <ChatMessage.Assistant>
       <ChatMessage.Avatar show alt="Assistant" fallback="AI" />
       <ChatMessage.Body>{children}</ChatMessage.Body>
     </ChatMessage.Assistant>
-  )
+  );
 }
 
 export function Default() {
   return (
     <AssistantMessage>
-      <ChatMessage.Content>
-        Completed tool call with JSON args and result.
-      </ChatMessage.Content>
+      <ChatMessage.Content>Completed tool call with JSON args and result.</ChatMessage.Content>
       <ChatTool
         argsText='{"city":"Paris"}'
         defaultExpanded={false}
-        output={{ summary: '18°C, partly cloudy' }}
+        output={{summary: "18°C, partly cloudy"}}
         state="output-available"
         toolName="getWeather"
         triggerPrefix="Used tool: "
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function Streaming() {
@@ -767,7 +750,7 @@ export function Streaming() {
         triggerPrefix="Running tool: "
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function ErrorState() {
@@ -782,7 +765,7 @@ export function ErrorState() {
         triggerPrefix="Failed tool: "
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function Approval() {
@@ -800,44 +783,38 @@ export function Approval() {
         onReject={() => undefined}
       />
     </AssistantMessage>
-  )
+  );
 }
 
 export function Composable() {
   return (
     <AssistantMessage>
-      <ChatTool
-        defaultExpanded={false}
-        state="output-available"
-        toolName="getWeather">
+      <ChatTool defaultExpanded={false} state="output-available" toolName="getWeather">
         <ChatTool.Trigger>
           <ChatTool.StatusIcon />
           Used tool: <strong>getWeather</strong>
         </ChatTool.Trigger>
         <ChatTool.Content>
-          <ChatTool.Args input={{ city: 'Paris' }} label="Parameters" />
-          <ChatTool.Result
-            label="Result"
-            value={{ summary: '18°C, partly cloudy' }}
-          />
+          <ChatTool.Args input={{city: "Paris"}} label="Parameters" />
+          <ChatTool.Result label="Result" value={{summary: "18°C, partly cloudy"}} />
         </ChatTool.Content>
       </ChatTool>
     </AssistantMessage>
-  )
+  );
 }
 
 export function Grouped() {
-  const tools: Array<{ state: ToolPartState; toolName: string }> = [
-    { state: 'output-available', toolName: 'searchDocs' },
-    { state: 'output-available', toolName: 'fetchPage' }
-  ]
+  const tools: Array<{state: ToolPartState; toolName: string}> = [
+    {state: "output-available", toolName: "searchDocs"},
+    {state: "output-available", toolName: "fetchPage"},
+  ];
 
   return (
     <AssistantMessage>
       <ChatToolGroup defaultExpanded={false}>
         <ChatToolGroup.Trigger>2 tool calls</ChatToolGroup.Trigger>
         <ChatToolGroup.Content>
-          {tools.map(tool => (
+          {tools.map((tool) => (
             <ChatTool
               key={tool.toolName}
               defaultExpanded={false}
@@ -849,53 +826,46 @@ export function Grouped() {
         </ChatToolGroup.Content>
       </ChatToolGroup>
     </AssistantMessage>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
-## Anatomy
+## Styling Reference
 
-<Callout type="info">
-  `ChatTool` is a subpath-only import (`@vezham/react-pro-v3/chat-tool`) because
-  it renders a `CodeBlock` and depends on the optional `shiki` peer. It is not
-  exported from the package root, so SSR apps that don't use it never need
-  `shiki` installed.
-</Callout>
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-```tsx
-import {ChatTool, ChatToolGroup} from "@vezham/react-pro-v3/chat-tool";
+### CSS Classes
 
-<ChatTool
-  input={{query: "HeroUI Pro"}}
-  output={{matches: 3}}
-  state="output-available"
-  toolName="searchDocs"
-  triggerPrefix="Used tool: "
-/>
+The Chat Tool component uses these CSS classes:
 
-<ChatTool state="output-available" toolName="searchDocs">
-  <ChatTool.Trigger>
-    <ChatTool.StatusIcon />
-    Used tool: <strong>searchDocs</strong>
-  </ChatTool.Trigger>
-  <ChatTool.Content>
-    <ChatTool.Args input={{query: "HeroUI Pro"}} label="Input" />
-    <ChatTool.Result label="Result" value={{matches: 3}} />
-  </ChatTool.Content>
-</ChatTool>
-```
+#### ChatTool Classes
 
-## CSS Classes
+* `.chat-tool`: Tool card root
+* `.chat-tool--streaming` / `.chat-tool--running` / `.chat-tool--complete` / `.chat-tool--error` / `.chat-tool--requires-action`: State modifiers, from `state`
+* `.chat-tool__trigger`: Collapsible trigger
+* `.chat-tool__trigger-label`: Trigger label, shimmering while running
+* `.chat-tool__trigger-name`: Tool name in the trigger label, from `toolName`
+* `.chat-tool__indicator`: Trigger chevron, rendered when expandable
+* `.chat-tool__status`: Default status icon wrapper
+* `.chat-tool__status-icon`: Status icon, default or custom
+* `.chat-tool__status-icon--complete` / `.chat-tool__status-icon--error` / `.chat-tool__status-icon--requires-action`: Status icon colors, from `state`
+* `.chat-tool__content`: Disclosure content panel
+* `.chat-tool__content-body`: Content padding
+* `.chat-tool__args`: Tool input content
+* `.chat-tool__result`: Tool output content
+* `.chat-tool__error`: Tool error content
+* `.chat-tool__args-label` / `.chat-tool__result-label` / `.chat-tool__error-label`: Section labels, rendered when `label` is set
+* `.chat-tool__approval`: Approval section, `requires-action` only
+* `.chat-tool__approval-actions`: Approve and reject buttons
+* `.chat-tool__meta`: Tool call id
 
-- `.chat-tool` - Tool card root
-- `.chat-tool__trigger` - Collapsible trigger
-- `.chat-tool__content` - Disclosure content panel
-- `.chat-tool__args` - Tool input content
-- `.chat-tool__result` - Tool output content
-- `.chat-tool__error` - Tool error content
-- `.chat-tool-group` - Grouped tool root
+#### ChatToolGroup Classes
+
+* `.chat-tool-group`: Grouped tool root
+* `.chat-tool-group__trigger` / `.chat-tool-group__trigger-label` / `.chat-tool-group__indicator`: Group trigger, its label, and chevron
+* `.chat-tool-group__content` / `.chat-tool-group__content-body`: Group panel and its padding
 
 ## API Reference
 

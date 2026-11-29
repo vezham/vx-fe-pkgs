@@ -1,8 +1,9 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { PressableFeedback } from '@vezham/react-pro-v3'
-import { Avatar, Button, Card } from '@vezham/react-v3'
+import {Avatar, Button, Card} from "@vezham/react-v3";
+
+import {PressableFeedback} from "@vezham/react-pro-v3";
 
 export function PressableCards() {
   return (
@@ -16,9 +17,7 @@ export function PressableCards() {
           src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/neo1.jpeg"
         />
         <Card.Header className="z-10">
-          <Card.Title className="text-xs font-semibold tracking-wide text-black/70">
-            NEO
-          </Card.Title>
+          <Card.Title className="text-xs font-semibold tracking-wide text-black/70">NEO</Card.Title>
           <Card.Description className="text-sm leading-5 font-medium text-black/50">
             Home Robot
           </Card.Description>
@@ -91,7 +90,8 @@ export function PressableCards() {
 
       <Card
         className="col-span-12 flex cursor-pointer flex-row gap-3 overflow-hidden p-2"
-        variant="transparent">
+        variant="transparent"
+      >
         <PressableFeedback.Highlight />
         <img
           alt="Futuristic Robot"
@@ -101,15 +101,14 @@ export function PressableCards() {
         />
         <div className="flex flex-1 flex-col justify-center gap-1">
           <Card.Title className="text-sm">Bridging the Future</Card.Title>
-          <Card.Description className="text-xs">
-            Today, 6:30 PM
-          </Card.Description>
+          <Card.Description className="text-xs">Today, 6:30 PM</Card.Description>
         </div>
       </Card>
 
       <Card
         className="col-span-12 flex cursor-pointer flex-row gap-3 overflow-hidden p-2"
-        variant="transparent">
+        variant="transparent"
+      >
         <PressableFeedback.Highlight />
         <img
           alt="Avocado Hackathon"
@@ -123,5 +122,5 @@ export function PressableCards() {
         </div>
       </Card>
     </div>
-  )
+  );
 }

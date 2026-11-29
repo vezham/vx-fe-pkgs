@@ -1,9 +1,9 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Display, ShieldCheck, Smartphone } from '@gravity-ui/icons'
+import {Display, ShieldCheck, Smartphone} from "@gravity-ui/icons";
 
-import { ItemCard, ItemCardGroup } from '@vezham/react-pro-v3'
+import {ItemCard, ItemCardGroup} from "@vezham/react-pro-v3";
 
 export function GridThreeColumns() {
   return (
@@ -11,9 +11,7 @@ export function GridThreeColumns() {
       <ItemCardGroup columns={3} layout="grid">
         <ItemCardGroup.Header>
           <ItemCardGroup.Title>Devices</ItemCardGroup.Title>
-          <ItemCardGroup.Description>
-            Manage your connected devices
-          </ItemCardGroup.Description>
+          <ItemCardGroup.Description>Manage your connected devices</ItemCardGroup.Description>
         </ItemCardGroup.Header>
 
         <ItemCard>
@@ -47,5 +45,5 @@ export function GridThreeColumns() {
         </ItemCard>
       </ItemCardGroup>
     </div>
-  )
+  );
 }

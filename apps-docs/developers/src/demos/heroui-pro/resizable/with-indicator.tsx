@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Resizable } from '@vezham/react-pro-v3/resizable'
+import {Resizable} from "@vezham/react-pro-v3/resizable";
 
 export function WithIndicator() {
   return (
@@ -9,9 +9,7 @@ export function WithIndicator() {
       <Resizable orientation="horizontal">
         <Resizable.Panel defaultSize={40} minSize={15}>
           <div className="bg-surface flex h-full items-center justify-center p-4">
-            <span className="text-surface-foreground text-sm font-medium">
-              Left
-            </span>
+            <span className="text-surface-foreground text-sm font-medium">Left</span>
           </div>
         </Resizable.Panel>
         <Resizable.Handle withIndicator type="line" />
@@ -22,5 +20,5 @@ export function WithIndicator() {
         </Resizable.Panel>
       </Resizable>
     </div>
-  )
+  );
 }

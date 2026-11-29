@@ -1,18 +1,16 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import Gear from '@gravity-ui/icons/Gear'
-import PersonFill from '@gravity-ui/icons/PersonFill'
-import ShieldCheck from '@gravity-ui/icons/ShieldCheck'
+import Gear from "@gravity-ui/icons/Gear";
+import PersonFill from "@gravity-ui/icons/PersonFill";
+import ShieldCheck from "@gravity-ui/icons/ShieldCheck";
 
-import { Stepper } from '@vezham/react-pro-v3'
+import {Stepper} from "@vezham/react-pro-v3";
 
 export function OnboardingTimeline() {
   return (
     <div className="w-[340px]">
-      <h3 className="text-foreground mb-5 text-lg font-bold">
-        Getting started
-      </h3>
+      <h3 className="text-foreground mb-5 text-lg font-bold">Getting started</h3>
       <Stepper currentStep={1} orientation="vertical" size="lg">
         <Stepper.Step>
           <Stepper.Indicator>
@@ -23,8 +21,7 @@ export function OnboardingTimeline() {
           <Stepper.Content>
             <Stepper.Title>Account created</Stepper.Title>
             <Stepper.Description>
-              Your workspace is ready. Invite your team whenever you&apos;re
-              set.
+              Your workspace is ready. Invite your team whenever you&apos;re set.
             </Stepper.Description>
           </Stepper.Content>
           <Stepper.Separator />
@@ -39,8 +36,7 @@ export function OnboardingTimeline() {
           <Stepper.Content>
             <Stepper.Title>Set up integrations</Stepper.Title>
             <Stepper.Description>
-              Connect your tools — Slack, GitHub, Figma — to keep everything in
-              sync.
+              Connect your tools — Slack, GitHub, Figma — to keep everything in sync.
             </Stepper.Description>
           </Stepper.Content>
           <Stepper.Separator />
@@ -61,5 +57,5 @@ export function OnboardingTimeline() {
         </Stepper.Step>
       </Stepper>
     </div>
-  )
+  );
 }

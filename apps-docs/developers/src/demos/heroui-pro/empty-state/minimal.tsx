@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { EmptyState } from '@vezham/react-pro-v3'
+import {EmptyState} from "@vezham/react-pro-v3";
 
 export function Minimal() {
   return (
@@ -15,5 +15,5 @@ export function Minimal() {
         </EmptyState.Header>
       </EmptyState>
     </div>
-  )
+  );
 }

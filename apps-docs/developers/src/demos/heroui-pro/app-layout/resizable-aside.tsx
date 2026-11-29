@@ -1,18 +1,12 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import {
-  Bell,
-  CircleQuestion,
-  Envelope,
-  House,
-  Magnifier
-} from '@gravity-ui/icons'
+import {Bell, CircleQuestion, Envelope, House, Magnifier} from "@gravity-ui/icons";
+import {Avatar, Breadcrumbs, Button, Chip} from "@vezham/react-v3";
 
-import { AppLayout, Navbar, Sidebar } from '@vezham/react-pro-v3'
-import { Avatar, Breadcrumbs, Button, Chip } from '@vezham/react-v3'
+import {AppLayout, Navbar, Sidebar} from "@vezham/react-pro-v3";
 
-const AUTO_SAVE_ID = 'app-layout-demo:resizable-aside'
+const AUTO_SAVE_ID = "app-layout-demo:resizable-aside";
 
 export function ResizableAside() {
   return (
@@ -32,18 +26,17 @@ export function ResizableAside() {
       sidebarDefaultSize="260px"
       sidebarMaxSize="380px"
       sidebarMinSize="220px"
-      sidebarResizeBehavior="preserve-pixel-size">
+      sidebarResizeBehavior="preserve-pixel-size"
+    >
       <div className="flex flex-col gap-4 p-6">
-        <h1 className="text-foreground text-xl font-semibold">
-          Resizable aside
-        </h1>
+        <h1 className="text-foreground text-xl font-semibold">Resizable aside</h1>
         <p className="text-muted max-w-prose text-sm">
-          Both the sidebar and the aside are user-resizable. Toggle the aside
-          with the trigger in the top right or with <kbd>⌘</kbd> <kbd>.</kbd>.
+          Both the sidebar and the aside are user-resizable. Toggle the aside with the trigger in
+          the top right or with <kbd>⌘</kbd> <kbd>.</kbd>.
         </p>
       </div>
     </AppLayout>
-  )
+  );
 }
 
 function DetailsAside() {
@@ -65,7 +58,7 @@ function DetailsAside() {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 function DemoSidebar() {
@@ -122,7 +115,7 @@ function DemoSidebar() {
         </Sidebar.Content>
       </Sidebar.Mobile>
     </>
-  )
+  );
 }
 
 function DemoNavbar() {
@@ -152,17 +145,12 @@ function DemoNavbar() {
           </Button>
           <Button isIconOnly aria-label="Account" variant="ghost">
             <Avatar className="size-6" color="success" variant="soft">
-              <Avatar.Fallback className="text-xs font-semibold">
-                JG
-              </Avatar.Fallback>
+              <Avatar.Fallback className="text-xs font-semibold">JG</Avatar.Fallback>
             </Avatar>
           </Button>
-          <AppLayout.AsideTrigger
-            closedTooltip="Show details"
-            openTooltip="Hide details"
-          />
+          <AppLayout.AsideTrigger closedTooltip="Show details" openTooltip="Hide details" />
         </Navbar.Content>
       </Navbar.Header>
     </Navbar>
-  )
+  );
 }

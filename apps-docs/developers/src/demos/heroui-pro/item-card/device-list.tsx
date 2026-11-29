@@ -1,10 +1,10 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { Display, ShieldCheck, Smartphone } from '@gravity-ui/icons'
+import {Display, ShieldCheck, Smartphone} from "@gravity-ui/icons";
+import {Button, Chip} from "@vezham/react-v3";
 
-import { ItemCard } from '@vezham/react-pro-v3'
-import { Button, Chip } from '@vezham/react-v3'
+import {ItemCard} from "@vezham/react-pro-v3";
 
 export function DeviceList() {
   return (
@@ -15,9 +15,7 @@ export function DeviceList() {
         </ItemCard.Icon>
         <ItemCard.Content>
           <ItemCard.Title>MacBook Pro</ItemCard.Title>
-          <ItemCard.Description>
-            Last active: 2 minutes ago
-          </ItemCard.Description>
+          <ItemCard.Description>Last active: 2 minutes ago</ItemCard.Description>
         </ItemCard.Content>
         <ItemCard.Action>
           <Chip color="success" size="sm" variant="soft">
@@ -56,5 +54,5 @@ export function DeviceList() {
         </ItemCard.Action>
       </ItemCard>
     </div>
-  )
+  );
 }

@@ -1,47 +1,47 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import CircleCheckFill from '@gravity-ui/icons/CircleCheckFill'
-import { useState } from 'react'
+import CircleCheckFill from "@gravity-ui/icons/CircleCheckFill";
+import {useState} from "react";
 
-import { Stepper } from '@vezham/react-pro-v3'
+import {Stepper} from "@vezham/react-pro-v3";
 
 const checkoutSteps = [
-  { title: 'Cart' },
-  { title: 'Shipping' },
-  { title: 'Payment' },
-  { title: 'Confirmation' }
-]
+  {title: "Cart"},
+  {title: "Shipping"},
+  {title: "Payment"},
+  {title: "Confirmation"},
+];
 
 const accountSteps = [
-  { description: 'Create your account', title: 'Account' },
-  { description: 'Set up your profile', title: 'Profile' },
-  { description: 'Configure preferences', title: 'Settings' },
-  { description: 'Review and confirm', title: 'Review' }
-]
+  {description: "Create your account", title: "Account"},
+  {description: "Set up your profile", title: "Profile"},
+  {description: "Configure preferences", title: "Settings"},
+  {description: "Review and confirm", title: "Review"},
+];
 
 function CustomIndicator() {
-  const { status } = Stepper.useStep()
+  const {status} = Stepper.useStep();
 
   return (
     <Stepper.Indicator>
-      {status === 'complete' ? (
+      {status === "complete" ? (
         <Stepper.Icon>
           <CircleCheckFill />
         </Stepper.Icon>
       ) : null}
     </Stepper.Indicator>
-  )
+  );
 }
 
 export function CustomCompletedIcon() {
-  const [step, setStep] = useState(2)
+  const [step, setStep] = useState(2);
 
   return (
     <div className="flex flex-col gap-8">
       <div className="w-[500px]">
         <Stepper currentStep={step} onStepChange={setStep}>
-          {checkoutSteps.map(s => (
+          {checkoutSteps.map((s) => (
             <Stepper.Step key={s.title}>
               <CustomIndicator />
               <Stepper.Content>
@@ -53,11 +53,8 @@ export function CustomCompletedIcon() {
         </Stepper>
       </div>
       <div className="w-[280px]">
-        <Stepper
-          currentStep={step}
-          orientation="vertical"
-          onStepChange={setStep}>
-          {accountSteps.map(s => (
+        <Stepper currentStep={step} orientation="vertical" onStepChange={setStep}>
+          {accountSteps.map((s) => (
             <Stepper.Step key={s.title}>
               <CustomIndicator />
               <Stepper.Content>
@@ -70,5 +67,5 @@ export function CustomCompletedIcon() {
         </Stepper>
       </div>
     </div>
-  )
+  );
 }

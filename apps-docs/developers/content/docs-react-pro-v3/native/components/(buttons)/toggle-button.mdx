@@ -1,29 +1,18 @@
 ---
-title: 'ToggleButton'
-description: 'A selectable React Native button with controlled state, icons, labels, and ToggleButtonGroup integration.'
+title: "ToggleButton"
+description: "A selectable React Native button with controlled state, icons, labels, and ToggleButtonGroup integration."
 sourceUrl: https://heroui.pro/docs/native/components/toggle-button
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/toggle-button-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/toggle-button-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/toggle-button"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="ToggleButton preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/toggle-button-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/toggle-button-docs-dark.mp4" href="https://heroui.pro/docs/native/components/toggle-button" linkLabel="Preview on HeroUI Pro" aria-label="ToggleButton preview" />
 
 ## Import
 
 ```tsx
-import { ToggleButton } from 'heroui-native-pro'
+import { ToggleButton } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -32,10 +21,11 @@ import { ToggleButton } from 'heroui-native-pro'
 <ToggleButton>
   <ToggleButton.Label>...</ToggleButton.Label>
 </ToggleButton>
+
 ```
 
-- **ToggleButton**: Root pressable wrapping HeroUI Native `Button`. Owns the controllable selection state, applies selected/unselected background styling, and integrates with `ToggleButtonGroup` via context (selection, size, disabled state). Exposes its state to descendants through `useToggleButton`.
-- **ToggleButton.Label**: Text label inside the toggle. Wraps `Button.Label` and automatically applies selected/unselected text colors based on the parent toggle state.
+* **ToggleButton**: Root pressable wrapping HeroUI Native `Button`. Owns the controllable selection state, applies selected/unselected background styling, and integrates with `ToggleButtonGroup` via context (selection, size, disabled state). Exposes its state to descendants through `useToggleButton`.
+* **ToggleButton.Label**: Text label inside the toggle. Wraps `Button.Label` and automatically applies selected/unselected text colors based on the parent toggle state.
 
 ## Usage
 
@@ -45,6 +35,7 @@ Pass a string as children to render a label.
 
 ```tsx
 <ToggleButton>Like</ToggleButton>
+
 ```
 
 ### Compound label
@@ -55,6 +46,7 @@ Use `ToggleButton.Label` for explicit control over the label element.
 <ToggleButton>
   <ToggleButton.Label>Like</ToggleButton.Label>
 </ToggleButton>
+
 ```
 
 ### With icon
@@ -66,6 +58,7 @@ Compose icons alongside the label inside the toggle.
   <HeartIcon />
   <ToggleButton.Label>Like</ToggleButton.Label>
 </ToggleButton>
+
 ```
 
 ### Variants
@@ -97,6 +90,7 @@ Set `isIconOnly` to render a square button with no horizontal padding.
 <ToggleButton isIconOnly accessibilityLabel="Like">
   <HeartIcon />
 </ToggleButton>
+
 ```
 
 ### Controlled
@@ -107,6 +101,7 @@ Use `isSelected` and `onChange` for controlled state, or `defaultSelected` for u
 <ToggleButton isSelected={isSelected} onChange={setIsSelected}>
   ...
 </ToggleButton>
+
 ```
 
 ### Custom colors
@@ -115,6 +110,7 @@ Override the resting and selected background colors with `unselectedColor` and `
 
 ```tsx
 <ToggleButton selectedColor={dangerSoftColor}>...</ToggleButton>
+
 ```
 
 ### Disabled
@@ -143,6 +139,7 @@ Place toggles inside a `ToggleButtonGroup` and assign each an `id`. The group ma
     ...
   </ToggleButton>
 </ToggleButtonGroup>
+
 ```
 
 ### Reading state from descendants
@@ -151,23 +148,24 @@ Call `useToggleButton` from a descendant to react to the toggle state without pr
 
 ```tsx
 const HeartToggle = () => {
-  const { isSelected } = useToggleButton()
-  return <HeartIcon filled={isSelected} />
-}
+  const { isSelected } = useToggleButton();
+  return <HeartIcon filled={isSelected} />;
+};
 
 <ToggleButton>
   <HeartToggle />
   <ToggleButton.Label>Like</ToggleButton.Label>
-</ToggleButton>
+</ToggleButton>;
+
 ```
 
 ## Example
 
 ```tsx
-import { useThemeColor } from 'heroui-native'
-import { ToggleButton, useToggleButton } from 'heroui-native-pro'
-import { View } from 'react-native'
-import Svg, { Path } from 'react-native-svg'
+import { useThemeColor } from 'heroui-native';
+import { ToggleButton, useToggleButton } from 'heroui-native-pro';
+import { View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
 const HeartIcon = ({ color, filled }: { color: string; filled: boolean }) => (
   <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
@@ -180,20 +178,20 @@ const HeartIcon = ({ color, filled }: { color: string; filled: boolean }) => (
       fill={filled ? color : 'none'}
     />
   </Svg>
-)
+);
 
 const HeartToggleContent = () => {
-  const { isSelected } = useToggleButton()
-  const fg = useThemeColor('foreground') as string
-  const accentFg = useThemeColor('accent-soft-foreground') as string
-  const color = isSelected ? accentFg : fg
+  const { isSelected } = useToggleButton();
+  const fg = useThemeColor('foreground') as string;
+  const accentFg = useThemeColor('accent-soft-foreground') as string;
+  const color = isSelected ? accentFg : fg;
   return (
     <>
       <HeartIcon filled={isSelected} color={color} />
       <ToggleButton.Label>{isSelected ? 'Liked' : 'Like'}</ToggleButton.Label>
     </>
-  )
-}
+  );
+};
 
 export default function ToggleButtonExample() {
   return (
@@ -205,8 +203,9 @@ export default function ToggleButtonExample() {
         <HeartToggleContent />
       </ToggleButton>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -257,9 +256,10 @@ The `background` prop forwards to the underlying core `Button`, which renders `B
 Hook to access the ToggleButton context. Must be used within a `ToggleButton` component.
 
 ```tsx
-import { useToggleButton } from 'heroui-native-pro'
+import { useToggleButton } from 'heroui-native-pro';
 
-const { isSelected, isDisabled, size, variant } = useToggleButton()
+const { isSelected, isDisabled, size, variant } = useToggleButton();
+
 ```
 
 #### Returns: ToggleButtonContextValue

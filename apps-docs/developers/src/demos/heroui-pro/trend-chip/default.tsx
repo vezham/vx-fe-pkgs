@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
-import { TrendChip } from '@vezham/react-pro-v3'
+import {TrendChip} from "@vezham/react-pro-v3";
 
 export function Default() {
   return (
@@ -10,5 +10,5 @@ export function Default() {
       <TrendChip trend="down">-2.1%</TrendChip>
       <TrendChip trend="neutral">0.0%</TrendChip>
     </div>
-  )
+  );
 }

@@ -1,31 +1,21 @@
 ---
-title: 'DateRangePicker'
-description: 'A date range picker that combines a trigger field with a range calendar popup for selecting start and end dates.'
+title: "DateRangePicker"
+description: "A date range picker that combines a trigger field with a range calendar popup for selecting start and end dates."
 sourceUrl: https://heroui.pro/docs/native/components/date-range-picker
+status: updated
 ---
 
-import {
-  Callout,
-  NativeImageHeroView,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
-<NativeVideoPlayerView
-  srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-range-picker-docs-light.mp4"
-  srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-range-picker-docs-dark.mp4"
-  href="https://heroui.pro/docs/native/components/date-range-picker"
-  linkLabel="Preview on HeroUI Pro"
-  aria-label="DateRangePicker preview"
-/>
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-range-picker-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-range-picker-docs-dark.mp4" href="https://heroui.pro/docs/native/components/date-range-picker" linkLabel="Preview on HeroUI Pro" aria-label="DateRangePicker preview" />
 
 > `DateRangePicker` uses [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) for all date manipulations (`CalendarDate`, calendar systems, time zones, locale-aware formatting). For full context on the date types and helpers exposed through this component's props and callbacks, read the [`@internationalized/date` docs](https://react-aria.adobe.com/internationalized/date/) alongside this page.
 
 ## Import
 
 ```tsx
-import { DateRangePicker } from 'heroui-native-pro'
+import { DateRangePicker } from 'heroui-native-pro';
+
 ```
 
 ## Anatomy
@@ -50,17 +40,18 @@ import { DateRangePicker } from 'heroui-native-pro'
   </DateRangePicker.Select>
   <Description>...</Description>
 </DateRangePicker>
+
 ```
 
-- **DateRangePicker**: Root container that manages date range selection state, open state, display formatting, and form field context (for Label, Description, FieldError). Supports controlled and uncontrolled modes.
-- **DateRangePicker.Select**: Pre-wired Select root connected to the DateRangePicker context. State props (`value`, `isOpen`, `onValueChange`, `onOpenChange`) are managed by the root.
-- **DateRangePicker.Trigger**: Pressable trigger button that opens the calendar overlay. Supports `variant` and inherits invalid border styling from the root.
-- **DateRangePicker.Value**: Text display for the selected range label. Shows a placeholder when no range is selected.
-- **DateRangePicker.TriggerIndicator**: Indicator icon inside the trigger. Defaults to a calendar icon instead of a chevron.
-- **DateRangePicker.Portal**: Portal wrapper that re-provides DateRangePicker context across the portal boundary.
-- **DateRangePicker.Overlay**: Backdrop overlay behind the calendar content.
-- **DateRangePicker.Content**: Content container for the calendar popup. Supports `"popover"`, `"dialog"`, and `"bottom-sheet"` presentations.
-- **DateRangePicker.Calendar**: Pre-wired RangeCalendar root that commits a completed range, updates the trigger label, and closes the overlay after selection. Two taps are required to complete a range (start, then end). Uses `RangeCalendar` compound parts as children.
+* **DateRangePicker**: Root container that manages date range selection state, open state, display formatting, and form field context (for Label, Description, FieldError). Supports controlled and uncontrolled modes.
+* **DateRangePicker.Select**: Pre-wired Select root connected to the DateRangePicker context. State props (`value`, `isOpen`, `onValueChange`, `onOpenChange`) are managed by the root.
+* **DateRangePicker.Trigger**: Pressable trigger button that opens the calendar overlay. Supports `variant` and inherits invalid border styling from the root.
+* **DateRangePicker.Value**: Text display for the selected range label. Shows a placeholder when no range is selected.
+* **DateRangePicker.TriggerIndicator**: Indicator icon inside the trigger. Defaults to a calendar icon instead of a chevron.
+* **DateRangePicker.Portal**: Portal wrapper that re-provides DateRangePicker context across the portal boundary.
+* **DateRangePicker.Overlay**: Backdrop overlay behind the calendar content.
+* **DateRangePicker.Content**: Content container for the calendar popup. Supports `"popover"`, `"dialog"`, and `"bottom-sheet"` presentations.
+* **DateRangePicker.Calendar**: Pre-wired RangeCalendar root that commits a completed range, updates the trigger label, and closes the overlay after selection. Two taps are required to complete a range (start, then end). Uses `RangeCalendar` compound parts as children.
 
 ## Usage
 
@@ -87,10 +78,10 @@ The DateRangePicker uses a popover presentation by default. Pass `RangeCalendar`
           </RangeCalendar.Header>
           <RangeCalendar.Grid>
             <RangeCalendar.GridHeader>
-              {day => <RangeCalendar.HeaderCell day={day} />}
+              {(day) => <RangeCalendar.HeaderCell day={day} />}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
-              {date => <RangeCalendar.Cell date={date} />}
+              {(date) => <RangeCalendar.Cell date={date} />}
             </RangeCalendar.GridBody>
           </RangeCalendar.Grid>
         </DateRangePicker.Calendar>
@@ -98,6 +89,7 @@ The DateRangePicker uses a popover presentation by default. Pass `RangeCalendar`
     </DateRangePicker.Portal>
   </DateRangePicker.Select>
 </DateRangePicker>
+
 ```
 
 ### Controlled
@@ -105,20 +97,21 @@ The DateRangePicker uses a popover presentation by default. Pass `RangeCalendar`
 Control the selected range externally with `value` and `onValueChange`. The option stores a JSON string with ISO start/end dates in `value` and a display label shown in the trigger. You can also control the calendar overlay with `isOpen` and `onOpenChange`.
 
 ```tsx
-import type { DateRangePickerOption } from 'heroui-native-pro'
-import { useState } from 'react'
+import type { DateRangePickerOption } from 'heroui-native-pro';
+import { useState } from 'react';
 
 const [selected, setSelected] = useState<DateRangePickerOption | undefined>({
   value: '{"start":"2026-04-01","end":"2026-04-07"}',
-  label: 'Apr 1, 2026 – Apr 7, 2026'
-})
+  label: 'Apr 1, 2026 – Apr 7, 2026',
+});
 const [isOpen, setIsOpen] = useState(false);
 
 <DateRangePicker
   value={selected}
   onValueChange={setSelected}
   isOpen={isOpen}
-  onOpenChange={setIsOpen}>
+  onOpenChange={setIsOpen}
+>
   <Label>Trip dates</Label>
   <DateRangePicker.Select>
     <DateRangePicker.Trigger>
@@ -136,17 +129,18 @@ const [isOpen, setIsOpen] = useState(false);
           </RangeCalendar.Header>
           <RangeCalendar.Grid>
             <RangeCalendar.GridHeader>
-              {day => <RangeCalendar.HeaderCell day={day} />}
+              {(day) => <RangeCalendar.HeaderCell day={day} />}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
-              {date => <RangeCalendar.Cell date={date} />}
+              {(date) => <RangeCalendar.Cell date={date} />}
             </RangeCalendar.GridBody>
           </RangeCalendar.Grid>
         </DateRangePicker.Calendar>
       </DateRangePicker.Content>
     </DateRangePicker.Portal>
   </DateRangePicker.Select>
-</DateRangePicker>
+</DateRangePicker>;
+
 ```
 
 ### Dialog Presentation
@@ -169,6 +163,7 @@ Display the range calendar in a centered modal dialog.
     </DateRangePicker.Portal>
   </DateRangePicker.Select>
 </DateRangePicker>
+
 ```
 
 ### Bottom Sheet Presentation
@@ -191,6 +186,7 @@ Display the range calendar in a bottom sheet.
     </DateRangePicker.Portal>
   </DateRangePicker.Select>
 </DateRangePicker>
+
 ```
 
 ### Display Format
@@ -213,6 +209,7 @@ Configure how the selected range is displayed in the trigger using `dateDisplayF
     </DateRangePicker.Portal>
   </DateRangePicker.Select>
 </DateRangePicker>
+
 ```
 
 ### Custom Format Function
@@ -224,13 +221,13 @@ function formatSpanishRange(start: CalendarDate, end: CalendarDate): string {
   const fmt = new Intl.DateTimeFormat('es-ES', {
     day: 'numeric',
     month: 'long',
-    year: 'numeric'
-  })
-  const a = fmt.format(start.toDate(getLocalTimeZone()))
-  const b = fmt.format(end.toDate(getLocalTimeZone()))
-  if (start.compare(end) === 0) return a
-  return `${a} – ${b}`
-};
+    year: 'numeric',
+  });
+  const a = fmt.format(start.toDate(getLocalTimeZone()));
+  const b = fmt.format(end.toDate(getLocalTimeZone()));
+  if (start.compare(end) === 0) return a;
+  return `${a} – ${b}`;
+}
 
 <DateRangePicker formatDateRange={formatSpanishRange} locale="es-ES">
   <Label>Custom range label</Label>
@@ -247,7 +244,8 @@ function formatSpanishRange(start: CalendarDate, end: CalendarDate): string {
     </DateRangePicker.Portal>
   </DateRangePicker.Select>
   <Description>Pick a start date, then an end date.</Description>
-</DateRangePicker>
+</DateRangePicker>;
+
 ```
 
 ### Custom Range Separator
@@ -270,6 +268,7 @@ Change the separator between formatted start and end dates in the trigger label.
     </DateRangePicker.Portal>
   </DateRangePicker.Select>
 </DateRangePicker>
+
 ```
 
 ### Field States
@@ -293,16 +292,17 @@ Use root props for required, invalid, and disabled states.
   </DateRangePicker.Select>
   <Description>Required for booking confirmation.</Description>
 </DateRangePicker>
+
 ```
 
 ## Example
 
 ```tsx
-import type { CalendarDate } from '@internationalized/date'
-import { getLocalTimeZone } from '@internationalized/date'
-import { Description, Label } from 'heroui-native'
-import { DateRangePicker, RangeCalendar } from 'heroui-native-pro'
-import { View } from 'react-native'
+import type { CalendarDate } from '@internationalized/date';
+import { getLocalTimeZone } from '@internationalized/date';
+import { Description, Label } from 'heroui-native';
+import { DateRangePicker, RangeCalendar } from 'heroui-native-pro';
+import { View } from 'react-native';
 
 function formatSpanishDateRange(
   start: CalendarDate,
@@ -311,17 +311,17 @@ function formatSpanishDateRange(
   const fmt = new Intl.DateTimeFormat('es-ES', {
     day: 'numeric',
     month: 'long',
-    year: 'numeric'
-  })
-  const a = fmt.format(start.toDate(getLocalTimeZone()))
-  const b = fmt.format(end.toDate(getLocalTimeZone()))
-  if (start.compare(end) === 0) return a
-  return `${a} – ${b}`
+    year: 'numeric',
+  });
+  const a = fmt.format(start.toDate(getLocalTimeZone()));
+  const b = fmt.format(end.toDate(getLocalTimeZone()));
+  if (start.compare(end) === 0) return a;
+  return `${a} – ${b}`;
 }
 
 export default function DateRangePickerExample() {
   return (
-    <View className="flex-1 justify-center gap-12 px-5">
+    <View className="flex-1 justify-center px-5 gap-12">
       <DateRangePicker formatDateRange={formatSpanishDateRange} locale="es-ES">
         <Label>Custom range label (es-ES)</Label>
         <DateRangePicker.Select>
@@ -340,10 +340,10 @@ export default function DateRangePickerExample() {
                 </RangeCalendar.Header>
                 <RangeCalendar.Grid>
                   <RangeCalendar.GridHeader>
-                    {day => <RangeCalendar.HeaderCell day={day} />}
+                    {(day) => <RangeCalendar.HeaderCell day={day} />}
                   </RangeCalendar.GridHeader>
                   <RangeCalendar.GridBody>
-                    {date => <RangeCalendar.Cell date={date} />}
+                    {(date) => <RangeCalendar.Cell date={date} />}
                   </RangeCalendar.GridBody>
                 </RangeCalendar.Grid>
               </DateRangePicker.Calendar>
@@ -353,8 +353,9 @@ export default function DateRangePickerExample() {
         <Description>Pick a start date, then an end date.</Description>
       </DateRangePicker>
     </View>
-  )
+  );
 }
+
 ```
 
 ## API Reference
@@ -392,17 +393,17 @@ export default function DateRangePickerExample() {
 
 Built-in date label presets (maps to `Intl.DateTimeFormat` `dateStyle`):
 
-- `'short'` — e.g. `"4/1/26 – 4/7/26"`
-- `'medium'` — e.g. `"Apr 1, 2026 – Apr 7, 2026"` (default)
-- `'long'` — e.g. `"April 1, 2026 – April 7, 2026"`
-- `'full'` — e.g. `"Wednesday, April 1, 2026 – Tuesday, April 7, 2026"`
+* `'short'`: e.g. `"4/1/26 – 4/7/26"`
+* `'medium'`: e.g. `"Apr 1, 2026 – Apr 7, 2026"` (default)
+* `'long'`: e.g. `"April 1, 2026 – April 7, 2026"`
+* `'full'`: e.g. `"Wednesday, April 1, 2026 – Tuesday, April 7, 2026"`
 
 #### AnimationRootDisableAll
 
 Animation configuration for the DateRangePicker root. Can be:
 
-- `"disable-all"`: Disable all animations including children (cascades down)
-- `undefined`: Use default animations
+* `"disable-all"`: Disable all animations including children (cascades down)
+* `undefined`: Use default animations
 
 ### DateRangePicker.Select
 
@@ -498,11 +499,11 @@ The content component is a union type based on the `presentation` prop.
 
 #### Bottom sheet presentation
 
-| prop                  | type               | default | description                                  |
-| --------------------- | ------------------ | ------- | -------------------------------------------- |
-| `children`            | `React.ReactNode`  | -       | Content (DateRangePicker.Calendar)           |
-| `presentation`        | `'bottom-sheet'`   | -       | Bottom sheet presentation mode               |
-| `...BottomSheetProps` | `BottomSheetProps` | -       | All @gorhom/bottom-sheet props are supported |
+| prop                  | type               | default | description                                                              |
+| --------------------- | ------------------ | ------- | ------------------------------------------------------------------------ |
+| `children`            | `React.ReactNode`  | -       | Content (DateRangePicker.Calendar)                                       |
+| `presentation`        | `'bottom-sheet'`   | -       | Bottom sheet presentation mode                                           |
+| `...BottomSheetProps` | `BottomSheetProps` | -       | All `BottomSheet` props except `name` and TrueSheet's own `presentation` |
 
 ### DateRangePicker.Calendar
 
@@ -522,9 +523,10 @@ The content component is a union type based on the `presentation` prop.
 Hook to access the DateRangePicker context. Must be used within a `DateRangePicker` component.
 
 ```tsx
-import { useDateRangePicker } from 'heroui-native-pro'
+import { useDateRangePicker } from 'heroui-native-pro';
 
-const { value, commitRange, isOpen, formatRangeLabel } = useDateRangePicker()
+const { value, commitRange, isOpen, formatRangeLabel } = useDateRangePicker();
+
 ```
 
 #### Returns: DateRangePickerContextValue

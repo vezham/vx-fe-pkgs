@@ -1,5 +1,5 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
-'use client'
+"use client";
 
 import {
   FilePlus,
@@ -8,20 +8,20 @@ import {
   Magnifier,
   Palette,
   PersonNutHex,
-  PersonPencil
-} from '@gravity-ui/icons'
-import { useState } from 'react'
+  PersonPencil,
+} from "@gravity-ui/icons";
+import {Button, Chip, Kbd} from "@vezham/react-v3";
+import {useState} from "react";
 
-import { Command } from '@vezham/react-pro-v3'
-import { Button, Chip, Kbd } from '@vezham/react-v3'
+import {Command} from "@vezham/react-pro-v3";
 
 export function Default() {
-  const [isOpen, setOpen] = useState(false)
+  const [isOpen, setOpen] = useState(false);
 
   return (
     <>
       <Button variant="outline" onPress={() => setOpen(true)}>
-        Open Command Palette{' '}
+        Open Command Palette{" "}
         <Kbd>
           <Kbd.Abbr keyValue="command" />
           <Kbd.Content>K</Kbd.Content>
@@ -102,5 +102,5 @@ export function Default() {
         </Command.Backdrop>
       </Command>
     </>
-  )
+  );
 }
