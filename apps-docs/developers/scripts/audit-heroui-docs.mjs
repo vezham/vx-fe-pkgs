@@ -308,14 +308,6 @@ for (const file of new Set(Object.values(registry))) {
   expected = expected
     .replaceAll('@heroui/react', '@vezham/react-v3')
     .replaceAll('/docs/react/', '/docs/ui/react-v3/web/')
-  if (file === 'en/color-slider/basic.tsx')
-    expected = expected
-      .replace(
-        'import type {ColorSliderProps} from "@vezham/react-v3";\n\n',
-        ''
-      )
-      .replace('Basic(props: ColorSliderProps)', 'Basic()')
-      .replace('<ColorSlider {...props}', '<ColorSlider channel="hue"')
   if (!/\bReact[.<]/.test(expected))
     expected = expected
       .replace(/^import React from "react";\n/m, '')

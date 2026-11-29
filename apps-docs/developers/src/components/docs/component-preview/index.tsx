@@ -15,11 +15,19 @@ import { Button, Tabs } from '@vezham/react-v3'
 
 import { demos as ossDemos } from '@src/demos/heroui'
 import { proDemos } from '@src/demos/heroui-pro'
+import { controlledSources } from '@src/demos/heroui/controlled-sources'
 import { reactDemos } from '@src/demos/react'
 import { isolatedDemos } from '@src/demos/react/isolated'
 
+import { PreviewControls } from './controls'
+import {
+  getChangedProps,
+  getInitialControlValues,
+  renderDemoSource,
+  setControlValue
+} from './demo-controls'
 import { IsolatedFrame } from './isolated-frame'
-import { PreviewSource } from './source'
+import { LivePreviewSource, PreviewSource } from './source'
 
 const demos = { ...ossDemos, ...proDemos, ...reactDemos }
 
@@ -74,7 +82,11 @@ const preventPlaceholderNavigation = (event: SyntheticEvent) => {
     event.preventDefault()
 }
 
-export const ComponentPreview = ({
+export const ComponentPreview = (props: Props) => (
+  <ComponentPreviewContent key={props.name} {...props} />
+)
+
+const ComponentPreviewContent = ({
   children,
   name,
   align = 'center',
@@ -85,6 +97,30 @@ export const ComponentPreview = ({
   const container = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
   const [attempt, setAttempt] = useState(0)
+  const controls = ossDemos[name]?.controls
+  const [values, setValues] = useState(() =>
+    controls ? getInitialControlValues(controls) : {}
+  )
+  const [source, setSource] = useState<{ name: string; code: string }>()
+  useEffect(() => {
+    const load = controlledSources[name]
+    if (!controls || !load) return
+    let active = true
+    void load()
+      .then(code => {
+        if (active)
+          setSource({
+            name,
+            code: code.replace(/^\/\/ vx-bot\/INFO:[^\n]*\n/, '')
+          })
+      })
+      .catch(() => {
+        // vx-bot/NOTE: Keep the existing static source if the source module cannot load.
+      })
+    return () => {
+      active = false
+    }
+  }, [name, controls])
   const Demo = previews[name]
   const isolated = isolatedDemos[name]
   const retry = () => {
@@ -146,38 +182,65 @@ export const ComponentPreview = ({
         </Tabs.ListContainer>
         <Tabs.Panel id="preview" className="m-0 p-0">
           <div
-            style={{ minHeight }}
-            className={`relative isolate flex min-h-40 w-full overflow-x-auto rounded-xl border ${isolated ? '' : 'p-6 sm:p-8'} ${isBgSolid ? 'bg-background' : ''} ${align === 'start' ? 'items-start justify-start' : align === 'end' ? 'items-end justify-end' : 'items-center justify-center'}`}
-            onClickCapture={preventPlaceholderNavigation}
-            onKeyDownCapture={event => {
-              if (event.key === 'Enter') preventPlaceholderNavigation(event)
-            }}>
-            {visible && isolated ? (
-              <IsolatedFrame
-                name={name}
-                title={isolated.title}
-                search={isolated.search}
+            className={
+              controls
+                ? 'flex flex-col overflow-hidden rounded-xl border sm:flex-row'
+                : ''
+            }>
+            <div
+              style={{ minHeight }}
+              className={`relative isolate flex min-h-40 w-full min-w-0 overflow-x-auto ${controls ? '' : 'rounded-xl border'} ${isolated ? '' : 'p-6 sm:p-8'} ${isBgSolid ? 'bg-background' : ''} ${align === 'start' ? 'items-start justify-start' : align === 'end' ? 'items-end justify-end' : 'items-center justify-center'}`}
+              onClickCapture={preventPlaceholderNavigation}
+              onKeyDownCapture={event => {
+                if (event.key === 'Enter') preventPlaceholderNavigation(event)
+              }}>
+              {visible && isolated ? (
+                <IsolatedFrame
+                  name={name}
+                  title={isolated.title}
+                  search={isolated.search}
+                />
+              ) : visible && Demo ? (
+                <PreviewBoundary key={`${name}:${attempt}`} onRetry={retry}>
+                  <Suspense
+                    fallback={
+                      <p role="status" className="text-muted text-sm">
+                        Loading example…
+                      </p>
+                    }>
+                    <Demo
+                      {...(controls ? getChangedProps(controls, values) : {})}
+                    />
+                  </Suspense>
+                </PreviewBoundary>
+              ) : (
+                <p role="status" className="text-muted text-sm">
+                  {Demo ? 'Loading example…' : 'Example unavailable.'}
+                </p>
+              )}
+            </div>
+            {controls && (
+              <PreviewControls
+                controls={controls}
+                values={values}
+                onChange={(key, value) =>
+                  setValues(current =>
+                    setControlValue(controls, current, key, value)
+                  )
+                }
+                onReset={() => setValues(getInitialControlValues(controls))}
               />
-            ) : visible && Demo ? (
-              <PreviewBoundary key={`${name}:${attempt}`} onRetry={retry}>
-                <Suspense
-                  fallback={
-                    <p role="status" className="text-muted text-sm">
-                      Loading example…
-                    </p>
-                  }>
-                  <Demo />
-                </Suspense>
-              </PreviewBoundary>
-            ) : (
-              <p role="status" className="text-muted text-sm">
-                {Demo ? 'Loading example…' : 'Example unavailable.'}
-              </p>
             )}
           </div>
         </Tabs.Panel>
         <Tabs.Panel id="code" className="m-0 min-w-0 p-0">
-          <PreviewSource>{children}</PreviewSource>
+          {controls && source?.name === name ? (
+            <LivePreviewSource
+              code={renderDemoSource(source.code, controls, values)}
+            />
+          ) : (
+            <PreviewSource>{children}</PreviewSource>
+          )}
         </Tabs.Panel>
       </Tabs>
     </div>

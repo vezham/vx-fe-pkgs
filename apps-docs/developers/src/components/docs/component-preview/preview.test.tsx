@@ -64,6 +64,53 @@ afterEach(() => {
 })
 
 describe('local component previews', () => {
+  it('updates a controlled preview and its displayed source, then resets', async () => {
+    render(<ComponentPreview name="button-basic" />)
+    await act(() => vi.dynamicImportSettled())
+    const demo = await screen.findByRole('button', { name: 'Click me' })
+    fireEvent.click(screen.getByRole('button', { name: /variant/ }))
+    fireEvent.click(await screen.findByRole('option', { name: 'danger' }))
+    fireEvent.click(screen.getByLabelText('isDisabled'))
+    expect(demo).toBeDisabled()
+    fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('variant="danger"')
+    )
+    expect(
+      screen.getByRole('region', { name: 'Example source code' })
+    ).toHaveTextContent('isDisabled')
+    await waitFor(
+      () =>
+        expect(
+          screen
+            .getByRole('region', { name: 'Example source code' })
+            .querySelector('code span')
+        ).not.toBeNull(),
+      { timeout: 10000 }
+    )
+    fireEvent.click(screen.getByRole('tab', { name: 'Preview' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
+    expect(screen.getByRole('button', { name: 'Click me' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: /variant/ })).toHaveTextContent(
+      'primary'
+    )
+  }, 20000)
+
+  it('keeps dependent color channels valid when the color space changes', async () => {
+    render(<ComponentPreview name="color-slider-basic" />)
+    await act(() => vi.dynamicImportSettled())
+    expect(screen.getByRole('button', { name: /channel/ })).toHaveTextContent(
+      'hue'
+    )
+    fireEvent.click(screen.getByRole('button', { name: /colorSpace/ }))
+    fireEvent.click(await screen.findByRole('option', { name: 'rgb' }))
+    expect(screen.getByRole('button', { name: /channel/ })).toHaveTextContent(
+      'red'
+    )
+  })
+
   it('loads Sign In and switches compact filename tabs with complete setup source', async () => {
     const data = await createPlatformDocsLoader('auth')({
       params: { platform: 'web', _splat: 'components/auth/sign-in' }

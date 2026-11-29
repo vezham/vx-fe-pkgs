@@ -22,8 +22,12 @@ const PreviewCodeBlock = ({
   children,
   className,
   isTabbed = false,
+  highlightedHtml,
   ...props
-}: ComponentProps<typeof CodeBlock> & { isTabbed?: boolean }) => {
+}: ComponentProps<typeof CodeBlock> & {
+  isTabbed?: boolean
+  highlightedHtml?: string
+}) => {
   const figure = useRef<HTMLElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
   const collapsePosition = useRef<number | null>(null)
@@ -82,7 +86,13 @@ const PreviewCodeBlock = ({
             'aria-label': 'Example source code',
             className: 'max-h-none'
           }}>
-          <Pre>{children}</Pre>
+          {highlightedHtml ? (
+            <Pre>
+              <code dangerouslySetInnerHTML={{ __html: highlightedHtml }} />
+            </Pre>
+          ) : (
+            <Pre>{children}</Pre>
+          )}
         </CodeBlock>
       </div>
       {canExpand && (
@@ -103,6 +113,39 @@ const PreviewCodeBlock = ({
         </Button>
       )}
     </div>
+  )
+}
+
+export const LivePreviewSource = ({ code }: { code: string }) => {
+  const [highlighted, setHighlighted] = useState<{
+    code: string
+    html: string
+  }>()
+  useEffect(() => {
+    let active = true
+    void import('shiki/bundle/web')
+      .then(async ({ codeToHtml }) => {
+        const html = await codeToHtml(code, {
+          lang: 'tsx',
+          themes: { light: 'github-light', dark: 'github-dark' }
+        })
+        const content = /<code[^>]*>([\s\S]*?)<\/code>/.exec(html)?.[1]
+        if (active && content) setHighlighted({ code, html: content })
+      })
+      .catch(() => {
+        // vx-bot/NOTE: Keep the plain-text code available if highlighting cannot load.
+      })
+    return () => {
+      active = false
+    }
+  }, [code])
+  return (
+    <PreviewCodeBlock
+      highlightedHtml={
+        highlighted?.code === code ? highlighted.html : undefined
+      }>
+      <code>{code}</code>
+    </PreviewCodeBlock>
   )
 }
 

@@ -23,10 +23,6 @@ for file in sorted(set(registries['en'].values())):
     target = demo_output / Path(file).relative_to('en')
     target.parent.mkdir(parents=True, exist_ok=True)
     code = source.read_text().replace('@heroui/react', '@vezham/react-v3')
-    if file == 'en/color-slider/basic.tsx':
-        code = code.replace('import type {ColorSliderProps} from "@vezham/react-v3";\n\n', '')
-        code = code.replace('Basic(props: ColorSliderProps)', 'Basic()')
-        code = code.replace('<ColorSlider {...props}', '<ColorSlider channel="hue"')
     code = code.replace('/docs/react/', '/docs/ui/react-v3/web/')
     if not re.search(r'\bReact[.<]', code):
         code = re.sub(r'^import React from "react";\n', '', code, flags=re.M)
@@ -36,11 +32,15 @@ for file in sorted(set(registries['en'].values())):
     code = '\n'.join(line.rstrip() for line in code.splitlines()).rstrip() + '\n'
     target.write_text('// vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.\n' + code)
 registry = (upstream / 'src/demos/en/index.ts').read_text()
-registry = re.sub(r'import\s*\{[\s\S]*?\}\s*from "\.\./controls";\s*', '', registry)
-registry = re.sub(r'^\s*controls:\s*\w+,\s*$', '', registry, flags=re.M)
-registry = registry.replace('import type {DemoItem} from "@/demos";', 'import type {ComponentType} from "react";\ntype DemoItem = {loader: () => Promise<ComponentType>; file: string};')
+controlled = dict(re.findall(r'"([\w-]+)":\s*\{(?:(?!\n  \},)[\s\S])*?file: "([^"]+)",(?:(?!\n  \},)[\s\S])*?controls:', registry))
+registry = registry.replace('from "../controls";', 'from "./controls";')
+registry = registry.replace('import type {DemoItem} from "@/demos";', 'import type {ComponentType} from "react";\nimport type {DemoControls} from "@components/docs/component-preview/demo-controls";\ntype DemoItem = {loader: () => Promise<ComponentType<any>>; file: string; controls?: DemoControls};')
 registry = registry.replace('file: "en/', 'file: "').replace('/format-options-no-ssr', '/format-options')
 (demo_output / 'index.ts').write_text('// vx-bot/INFO: Generated from the HeroUI demo registry by scripts/import-heroui-docs.py.\n' + registry)
+controls = (upstream / 'src/demos/controls.ts').read_text().replace('@heroui/react', '@vezham/react-v3').replace('@/lib/demo-controls', '@components/docs/component-preview/demo-controls')
+(demo_output / 'controls.ts').write_text('// Adapted from HeroUI documentation; see LICENSE.\n' + controls)
+sources = '\n'.join(f'  {json.dumps(name)}: () => import({json.dumps("./" + str(Path(file).relative_to("en")) + "?raw")}).then(module => module.default),' for name, file in controlled.items())
+(demo_output / 'controlled-sources.ts').write_text('// Generated from the HeroUI demo registry; see LICENSE.\nexport const controlledSources: Record<string, () => Promise<string>> = {\n' + sources + '\n}\n')
 shutil.copyfile(upstream.parents[1] / 'LICENSE', demo_output / 'LICENSE')
 (demo_output / 'README.md').write_text('# HeroUI demo sources\n\nAdapted from `heroui-inc/heroui`, `apps/docs/src/demos/en`. Copyright 2025 NextUI Inc.\nApache-2.0; see LICENSE. Regenerate with `scripts/import-heroui-docs.py`.\n\nLocal changes: Vezham package imports, local docs URLs, and native React replacements\nfor the two Next.js rendering examples. The sources retain upstream formatting and\nare excluded from application lint rules; TypeScript and the production build check them.\nImported sources preserve upstream formatting; app lint excludes this generated directory. Only English demos are imported. Chinese documentation routes reuse them.\n')
 
