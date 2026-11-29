@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Description, InputGroup, Label, TextField } from '@vezham/react-v3'
+import {Description, InputGroup, Label, TextField} from "@vezham/react-v3";
 
 export function WithPrefixAndSuffix() {
   return (
@@ -14,5 +14,5 @@ export function WithPrefixAndSuffix() {
       </InputGroup>
       <Description>What customers would pay</Description>
     </TextField>
-  )
+  );
 }

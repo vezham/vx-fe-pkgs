@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Calendar } from '@gravity-ui/icons'
-
-import { DateField, Label } from '@vezham/react-v3'
+import {Calendar} from "@gravity-ui/icons";
+import {DateField, Label} from "@vezham/react-v3";
 
 export function WithPrefixIcon() {
   return (
@@ -11,12 +10,10 @@ export function WithPrefixIcon() {
       <Label>Date</Label>
       <DateField.Group>
         <DateField.Prefix>
-          <Calendar className="text-muted size-4" />
+          <Calendar className="size-4 text-muted" />
         </DateField.Prefix>
-        <DateField.Input>
-          {segment => <DateField.Segment segment={segment} />}
-        </DateField.Input>
+        <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>
       </DateField.Group>
     </DateField>
-  )
+  );
 }

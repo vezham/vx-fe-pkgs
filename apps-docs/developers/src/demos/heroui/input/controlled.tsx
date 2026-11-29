@@ -1,12 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import { Input } from '@vezham/react-v3'
+import {Input} from "@vezham/react-v3";
+import React from "react";
 
 export function Controlled() {
-  const [value, setValue] = React.useState('heroui.com')
+  const [value, setValue] = React.useState("heroui.com");
 
   return (
     <div className="flex w-80 flex-col gap-2">
@@ -14,11 +13,9 @@ export function Controlled() {
         aria-label="Domain"
         placeholder="domain"
         value={value}
-        onChange={event => setValue(event.target.value)}
+        onChange={(event) => setValue(event.target.value)}
       />
-      <span className="text-muted px-1 text-sm">
-        https://{value || 'your-domain'}
-      </span>
+      <span className="px-1 text-sm text-muted">https://{value || "your-domain"}</span>
     </div>
-  )
+  );
 }

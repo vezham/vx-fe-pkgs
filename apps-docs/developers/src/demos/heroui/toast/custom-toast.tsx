@@ -1,7 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import type { ToastContentValue } from '@vezham/react-v3'
+import type {ToastContentValue} from "@vezham/react-v3";
+
 import {
   Button,
   Toast,
@@ -9,23 +10,24 @@ import {
   ToastDescription,
   ToastIndicator,
   ToastQueue,
-  ToastTitle
-} from '@vezham/react-v3'
+  ToastTitle,
+} from "@vezham/react-v3";
 
 export function CustomToast() {
-  const customQueue = new ToastQueue()
+  const customQueue = new ToastQueue();
 
   return (
     <div className="flex h-full max-w-xl flex-col items-center justify-center">
       <Toast.Provider placement="bottom" queue={customQueue}>
-        {({ toast: toastItem }) => {
-          const content = toastItem.content as ToastContentValue
+        {({toast: toastItem}) => {
+          const content = toastItem.content as ToastContentValue;
 
           return (
             <Toast
-              className="border-border rounded-xl border"
+              className="rounded-xl border border-border"
               toast={toastItem}
-              variant={content.variant}>
+              variant={content.variant}
+            >
               <ToastContent>
                 <div className="flex items-center gap-2">
                   <ToastIndicator
@@ -46,7 +48,7 @@ export function CustomToast() {
               </ToastContent>
               <Toast.CloseButton className="absolute end-2 top-1/2 -translate-y-1/2 border-none bg-transparent opacity-100 [&>svg]:size-4" />
             </Toast>
-          )
+          );
         }}
       </Toast.Provider>
       <Button
@@ -54,13 +56,14 @@ export function CustomToast() {
         variant="secondary"
         onPress={() => {
           customQueue.add({
-            description: 'This uses a custom render function',
-            title: 'Custom layout toast',
-            variant: 'default'
-          })
-        }}>
+            description: "This uses a custom render function",
+            title: "Custom layout toast",
+            variant: "default",
+          });
+        }}
+      >
         Custom toast
       </Button>
     </div>
-  )
+  );
 }

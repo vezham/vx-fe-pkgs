@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Button, Drawer } from '@vezham/react-v3'
+import {Button, Drawer} from "@vezham/react-v3";
 
 export function ScrollableContent() {
   return (
@@ -14,12 +14,11 @@ export function ScrollableContent() {
               <Drawer.Heading>Terms & Conditions</Drawer.Heading>
             </Drawer.Header>
             <Drawer.Body>
-              {Array.from({ length: 20 }).map((_, i) => (
+              {Array.from({length: 20}).map((_, i) => (
                 <p key={i} className="mb-3">
-                  Paragraph {i + 1}: Lorem ipsum dolor sit amet, consectetur
-                  adipiscing elit. Nullam pulvinar risus non risus hendrerit
-                  venenatis. Pellentesque sit amet hendrerit risus, sed
-                  porttitor quam.
+                  Paragraph {i + 1}: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam
+                  pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit
+                  risus, sed porttitor quam.
                 </p>
               ))}
             </Drawer.Body>
@@ -33,5 +32,5 @@ export function ScrollableContent() {
         </Drawer.Content>
       </Drawer.Backdrop>
     </Drawer>
-  )
+  );
 }

@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Avatar } from '@vezham/react-v3'
+import {Avatar} from "@vezham/react-v3";
 
 export function Sizes() {
   return (
@@ -26,5 +26,5 @@ export function Sizes() {
         <Avatar.Fallback>LG</Avatar.Fallback>
       </Avatar>
     </div>
-  )
+  );
 }

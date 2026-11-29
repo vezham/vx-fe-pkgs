@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Label, NumberField } from '@vezham/react-v3'
+import {Label, NumberField} from "@vezham/react-v3";
 
 export function RenderFunction() {
   return (
@@ -10,7 +10,8 @@ export function RenderFunction() {
       defaultValue={1024}
       minValue={0}
       name="width"
-      render={props => <div {...props} data-custom="foo" />}>
+      render={(props) => <div {...props} data-custom="foo" />}
+    >
       <Label>Width</Label>
       <NumberField.Group>
         <NumberField.DecrementButton />
@@ -18,5 +19,5 @@ export function RenderFunction() {
         <NumberField.IncrementButton />
       </NumberField.Group>
     </NumberField>
-  )
+  );
 }

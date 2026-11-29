@@ -1,44 +1,36 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Clock } from '@gravity-ui/icons'
-import type { Time } from '@internationalized/date'
-import { parseTime } from '@internationalized/date'
-import { useState } from 'react'
+import type {Time} from "@internationalized/date";
 
-import {
-  Button,
-  Description,
-  FieldError,
-  Form,
-  Label,
-  TimeField
-} from '@vezham/react-v3'
+import {Clock} from "@gravity-ui/icons";
+import {Button, Description, FieldError, Form, Label, TimeField} from "@vezham/react-v3";
+import {parseTime} from "@internationalized/date";
+import {useState} from "react";
 
 export function FormExample() {
-  const [value, setValue] = useState<Time | null>(null)
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const minTime = parseTime('09:00')
-  const maxTime = parseTime('17:00')
-  const isInvalid =
-    value !== null && (value.compare(minTime) < 0 || value.compare(maxTime) > 0)
+  const [value, setValue] = useState<Time | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const minTime = parseTime("09:00");
+  const maxTime = parseTime("17:00");
+  const isInvalid = value !== null && (value.compare(minTime) < 0 || value.compare(maxTime) > 0);
 
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
+    e.preventDefault();
 
     if (!value || isInvalid) {
-      return
+      return;
     }
 
-    setIsSubmitting(true)
+    setIsSubmitting(true);
 
     // Simulate API call
     setTimeout(() => {
-      console.log('Time submitted:', { time: value })
-      setValue(null)
-      setIsSubmitting(false)
-    }, 1500)
-  }
+      console.log("Time submitted:", {time: value});
+      setValue(null);
+      setIsSubmitting(false);
+    }, 1500);
+  };
 
   return (
     <Form className="flex w-[280px] flex-col gap-4" onSubmit={handleSubmit}>
@@ -50,15 +42,14 @@ export function FormExample() {
         minValue={minTime}
         name="time"
         value={value}
-        onChange={setValue}>
+        onChange={setValue}
+      >
         <Label>Appointment time</Label>
         <TimeField.Group>
           <TimeField.Prefix>
-            <Clock className="text-muted size-4" />
+            <Clock className="size-4 text-muted" />
           </TimeField.Prefix>
-          <TimeField.Input>
-            {segment => <TimeField.Segment segment={segment} />}
-          </TimeField.Input>
+          <TimeField.Input>{(segment) => <TimeField.Segment segment={segment} />}</TimeField.Input>
         </TimeField.Group>
         {isInvalid ? (
           <FieldError>Time must be between 9:00 AM and 5:00 PM</FieldError>
@@ -71,9 +62,10 @@ export function FormExample() {
         isDisabled={!value || isInvalid}
         isPending={isSubmitting}
         type="submit"
-        variant="primary">
-        {isSubmitting ? 'Submitting...' : 'Submit'}
+        variant="primary"
+      >
+        {isSubmitting ? "Submitting..." : "Submit"}
       </Button>
     </Form>
-  )
+  );
 }

@@ -1,20 +1,17 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Rocket } from '@gravity-ui/icons'
-
-import { AlertDialog, Button } from '@vezham/react-v3'
+import {Rocket} from "@gravity-ui/icons";
+import {AlertDialog, Button} from "@vezham/react-v3";
 
 export function Sizes() {
-  const sizes = ['xs', 'sm', 'md', 'lg', 'cover'] as const
+  const sizes = ["xs", "sm", "md", "lg", "cover"] as const;
 
   return (
     <div className="flex flex-wrap gap-4">
-      {sizes.map(size => (
+      {sizes.map((size) => (
         <AlertDialog key={size}>
-          <Button variant="secondary">
-            {size.charAt(0).toUpperCase() + size.slice(1)}
-          </Button>
+          <Button variant="secondary">{size.charAt(0).toUpperCase() + size.slice(1)}</Button>
           <AlertDialog.Backdrop>
             <AlertDialog.Container size={size}>
               <AlertDialog.Dialog>
@@ -29,22 +26,18 @@ export function Sizes() {
                 </AlertDialog.Header>
                 <AlertDialog.Body>
                   <p>
-                    {size === 'cover' ? (
+                    {size === "cover" ? (
                       <>
-                        This alert dialog uses the <code>cover</code> size
-                        variant. It spans the full screen with margins: 16px on
-                        mobile and 40px on desktop. Maintains rounded corners
-                        and standard padding. Perfect for critical confirmations
-                        that need maximum width while preserving alert dialog
-                        aesthetics.
+                        This alert dialog uses the <code>cover</code> size variant. It spans the
+                        full screen with margins: 16px on mobile and 40px on desktop. Maintains
+                        rounded corners and standard padding. Perfect for critical confirmations
+                        that need maximum width while preserving alert dialog aesthetics.
                       </>
                     ) : (
                       <>
-                        This alert dialog uses the <code>{size}</code> size
-                        variant. On mobile devices, all sizes adapt to near
-                        full-width for optimal viewing. On desktop, each size
-                        provides a different maximum width to suit various
-                        content needs.
+                        This alert dialog uses the <code>{size}</code> size variant. On mobile
+                        devices, all sizes adapt to near full-width for optimal viewing. On desktop,
+                        each size provides a different maximum width to suit various content needs.
                       </>
                     )}
                   </p>
@@ -61,5 +54,5 @@ export function Sizes() {
         </AlertDialog>
       ))}
     </div>
-  )
+  );
 }

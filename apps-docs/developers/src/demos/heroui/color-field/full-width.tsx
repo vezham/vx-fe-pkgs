@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { ColorField, Label } from '@vezham/react-v3'
+import {ColorField, Label} from "@vezham/react-v3";
 
 export function FullWidth() {
   return (
@@ -17,5 +17,5 @@ export function FullWidth() {
         </ColorField.Group>
       </ColorField>
     </div>
-  )
+  );
 }

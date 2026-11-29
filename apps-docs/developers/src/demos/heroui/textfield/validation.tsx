@@ -1,23 +1,15 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import {
-  Description,
-  FieldError,
-  Input,
-  Label,
-  TextArea,
-  TextField
-} from '@vezham/react-v3'
+import {Description, FieldError, Input, Label, TextArea, TextField} from "@vezham/react-v3";
+import React from "react";
 
 export function Validation() {
-  const [username, setUsername] = React.useState('')
-  const [bio, setBio] = React.useState('')
+  const [username, setUsername] = React.useState("");
+  const [bio, setBio] = React.useState("");
 
-  const isUsernameInvalid = username.length > 0 && username.length < 3
-  const isBioInvalid = bio.length > 0 && bio.length < 20
+  const isUsernameInvalid = username.length > 0 && username.length < 3;
+  const isBioInvalid = bio.length > 0 && bio.length < 20;
 
   return (
     <div className="flex w-full max-w-64 flex-col gap-4">
@@ -26,7 +18,8 @@ export function Validation() {
         isInvalid={isUsernameInvalid}
         name="username"
         value={username}
-        onChange={setUsername}>
+        onChange={setUsername}
+      >
         <Label>Username</Label>
         <Input placeholder="jane_doe" />
         {isUsernameInvalid ? (
@@ -36,12 +29,7 @@ export function Validation() {
         )}
       </TextField>
 
-      <TextField
-        isRequired
-        isInvalid={isBioInvalid}
-        name="bio"
-        value={bio}
-        onChange={setBio}>
+      <TextField isRequired isInvalid={isBioInvalid} name="bio" value={bio} onChange={setBio}>
         <Label>Bio</Label>
         <TextArea placeholder="Tell us about yourself..." />
         {isBioInvalid ? (
@@ -51,5 +39,5 @@ export function Validation() {
         )}
       </TextField>
     </div>
-  )
+  );
 }

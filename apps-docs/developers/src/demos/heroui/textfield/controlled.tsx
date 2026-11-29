@@ -1,19 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import {
-  Description,
-  Input,
-  Label,
-  TextArea,
-  TextField
-} from '@vezham/react-v3'
+import {Description, Input, Label, TextArea, TextField} from "@vezham/react-v3";
+import React from "react";
 
 export function Controlled() {
-  const [name, setName] = React.useState('')
-  const [bio, setBio] = React.useState('')
+  const [name, setName] = React.useState("");
+  const [bio, setBio] = React.useState("");
 
   return (
     <div className="flex w-full max-w-64 flex-col gap-4">
@@ -28,5 +21,5 @@ export function Controlled() {
         <Description>Characters: {bio.length} / 200</Description>
       </TextField>
     </div>
-  )
+  );
 }

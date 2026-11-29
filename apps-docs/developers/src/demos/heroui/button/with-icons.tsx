@@ -1,7 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Envelope, Globe, Plus, TrashBin } from '@gravity-ui/icons'
-
-import { Button } from '@vezham/react-v3'
+import {Envelope, Globe, Plus, TrashBin} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
 
 export function WithIcons() {
   return (
@@ -23,5 +22,5 @@ export function WithIcons() {
         Delete
       </Button>
     </div>
-  )
+  );
 }

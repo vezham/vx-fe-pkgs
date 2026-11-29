@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Kbd } from '@vezham/react-v3'
+import {Kbd} from "@vezham/react-v3";
 
 export function Basic() {
   return (
@@ -21,5 +21,5 @@ export function Basic() {
         <Kbd.Content>D</Kbd.Content>
       </Kbd>
     </div>
-  )
+  );
 }

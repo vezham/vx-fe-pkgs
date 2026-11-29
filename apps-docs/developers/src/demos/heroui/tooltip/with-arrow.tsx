@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Button, Tooltip } from '@vezham/react-v3'
+import {Button, Tooltip} from "@vezham/react-v3";
 
 export function TooltipWithArrow() {
   return (
@@ -20,5 +20,5 @@ export function TooltipWithArrow() {
         </Tooltip.Content>
       </Tooltip>
     </div>
-  )
+  );
 }

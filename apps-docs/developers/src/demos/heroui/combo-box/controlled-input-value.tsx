@@ -1,19 +1,15 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
-
-import { ComboBox, Input, Label, ListBox } from '@vezham/react-v3'
+import {ComboBox, Input, Label, ListBox} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function ControlledInputValue() {
-  const [inputValue, setInputValue] = useState('')
+  const [inputValue, setInputValue] = useState("");
 
   return (
     <div className="space-y-2">
-      <ComboBox
-        className="w-[256px]"
-        inputValue={inputValue}
-        onInputChange={setInputValue}>
+      <ComboBox className="w-[256px]" inputValue={inputValue} onInputChange={setInputValue}>
         <Label>Search (controlled input)</Label>
         <ComboBox.InputGroup>
           <Input placeholder="Type to search..." />
@@ -48,9 +44,7 @@ export function ControlledInputValue() {
           </ListBox>
         </ComboBox.Popover>
       </ComboBox>
-      <p className="text-muted text-sm">
-        Input value: {inputValue || '(empty)'}
-      </p>
+      <p className="text-sm text-muted">Input value: {inputValue || "(empty)"}</p>
     </div>
-  )
+  );
 }

@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Checkbox, Label } from '@vezham/react-v3'
+import {Checkbox, Label} from "@vezham/react-v3";
 
 export function ExternalLabel() {
   return (
@@ -13,5 +13,5 @@ export function ExternalLabel() {
       </Checkbox>
       <Label htmlFor="label-marketing">Send me marketing emails</Label>
     </div>
-  )
+  );
 }

@@ -1,12 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import { Description, TextArea } from '@vezham/react-v3'
+import {Description, TextArea} from "@vezham/react-v3";
+import React from "react";
 
 export function Controlled() {
-  const [value, setValue] = React.useState('')
+  const [value, setValue] = React.useState("");
 
   return (
     <div className="flex w-96 flex-col gap-2">
@@ -15,11 +14,11 @@ export function Controlled() {
         aria-label="Announcement"
         placeholder="Compose an announcement..."
         value={value}
-        onChange={event => setValue(event.target.value)}
+        onChange={(event) => setValue(event.target.value)}
       />
       <Description id="textarea-controlled-description">
         Characters: {value.length} / 280
       </Description>
     </div>
-  )
+  );
 }

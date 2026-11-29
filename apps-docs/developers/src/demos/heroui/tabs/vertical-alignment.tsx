@@ -1,13 +1,9 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Tabs } from '@vezham/react-v3'
+import {Tabs} from "@vezham/react-v3";
 
 export function VerticalAlignment() {
   return (
-    <Tabs
-      align="start"
-      className="w-full max-w-lg"
-      orientation="vertical"
-      variant="secondary">
+    <Tabs align="start" className="w-full max-w-lg" orientation="vertical" variant="secondary">
       <Tabs.ListContainer>
         <Tabs.List aria-label="Settings">
           <Tabs.Tab id="general">
@@ -34,34 +30,24 @@ export function VerticalAlignment() {
       </Tabs.ListContainer>
       <Tabs.Panel className="px-4" id="general">
         <h3 className="mb-2 font-semibold">General</h3>
-        <p className="text-muted text-sm">
-          Manage your account information and preferences.
-        </p>
+        <p className="text-sm text-muted">Manage your account information and preferences.</p>
       </Tabs.Panel>
       <Tabs.Panel className="px-4" id="billing">
         <h3 className="mb-2 font-semibold">Subscription &amp; Billing</h3>
-        <p className="text-muted text-sm">
-          View and manage your plan and payment methods.
-        </p>
+        <p className="text-sm text-muted">View and manage your plan and payment methods.</p>
       </Tabs.Panel>
       <Tabs.Panel className="px-4" id="appearance">
         <h3 className="mb-2 font-semibold">Appearance</h3>
-        <p className="text-muted text-sm">
-          Choose a theme and adjust the interface density.
-        </p>
+        <p className="text-sm text-muted">Choose a theme and adjust the interface density.</p>
       </Tabs.Panel>
       <Tabs.Panel className="px-4" id="notifications">
         <h3 className="mb-2 font-semibold">Notifications</h3>
-        <p className="text-muted text-sm">
-          Choose how and when you want to receive notifications.
-        </p>
+        <p className="text-sm text-muted">Choose how and when you want to receive notifications.</p>
       </Tabs.Panel>
       <Tabs.Panel className="px-4" id="privacy">
         <h3 className="mb-2 font-semibold">Privacy</h3>
-        <p className="text-muted text-sm">
-          Control what you share and who can see your activity.
-        </p>
+        <p className="text-sm text-muted">Control what you share and who can see your activity.</p>
       </Tabs.Panel>
     </Tabs>
-  )
+  );
 }

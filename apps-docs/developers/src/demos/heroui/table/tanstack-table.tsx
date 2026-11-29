@@ -1,7 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import type { SortingState } from '@tanstack/react-table'
+import type {SortDescriptor} from "@vezham/react-v3";
+import type {SortingState} from "@tanstack/react-table";
+
+import {Chip, Pagination, Table} from "@vezham/react-v3";
 import {
   createColumnHelper,
   createPaginatedRowModel,
@@ -11,86 +14,53 @@ import {
   rowSortingFeature,
   sortFn_alphanumeric,
   tableFeatures,
-  useTable
-} from '@tanstack/react-table'
-import { useMemo, useState } from 'react'
-
-import type { SortDescriptor } from '@vezham/react-v3'
-import { Chip, Pagination, Table } from '@vezham/react-v3'
+  useTable,
+} from "@tanstack/react-table";
+import {useMemo, useState} from "react";
 
 // --- Data -----------------------------------------------------------------
 interface User {
-  id: number
-  name: string
-  role: string
-  status: 'Active' | 'Inactive' | 'On Leave'
-  email: string
+  id: number;
+  name: string;
+  role: string;
+  status: "Active" | "Inactive" | "On Leave";
+  email: string;
 }
 
-const statusColorMap: Record<string, 'success' | 'danger' | 'warning'> = {
-  Active: 'success',
-  Inactive: 'danger',
-  'On Leave': 'warning'
-}
+const statusColorMap: Record<string, "success" | "danger" | "warning"> = {
+  Active: "success",
+  Inactive: "danger",
+  "On Leave": "warning",
+};
 
 const users: User[] = [
+  {email: "kate@acme.com", id: 1, name: "Kate Moore", role: "CEO", status: "Active"},
+  {email: "john@acme.com", id: 2, name: "John Smith", role: "CTO", status: "Active"},
+  {email: "sara@acme.com", id: 3, name: "Sara Johnson", role: "CMO", status: "On Leave"},
+  {email: "michael@acme.com", id: 4, name: "Michael Brown", role: "CFO", status: "Active"},
   {
-    email: 'kate@acme.com',
-    id: 1,
-    name: 'Kate Moore',
-    role: 'CEO',
-    status: 'Active'
-  },
-  {
-    email: 'john@acme.com',
-    id: 2,
-    name: 'John Smith',
-    role: 'CTO',
-    status: 'Active'
-  },
-  {
-    email: 'sara@acme.com',
-    id: 3,
-    name: 'Sara Johnson',
-    role: 'CMO',
-    status: 'On Leave'
-  },
-  {
-    email: 'michael@acme.com',
-    id: 4,
-    name: 'Michael Brown',
-    role: 'CFO',
-    status: 'Active'
-  },
-  {
-    email: 'emily@acme.com',
+    email: "emily@acme.com",
     id: 5,
-    name: 'Emily Davis',
-    role: 'Product Manager',
-    status: 'Inactive'
+    name: "Emily Davis",
+    role: "Product Manager",
+    status: "Inactive",
   },
+  {email: "davis@acme.com", id: 6, name: "Davis Wilson", role: "Lead Designer", status: "Active"},
   {
-    email: 'davis@acme.com',
-    id: 6,
-    name: 'Davis Wilson',
-    role: 'Lead Designer',
-    status: 'Active'
-  },
-  {
-    email: 'olivia@acme.com',
+    email: "olivia@acme.com",
     id: 7,
-    name: 'Olivia Martinez',
-    role: 'Frontend Engineer',
-    status: 'Active'
+    name: "Olivia Martinez",
+    role: "Frontend Engineer",
+    status: "Active",
   },
   {
-    email: 'james@acme.com',
+    email: "james@acme.com",
     id: 8,
-    name: 'James Taylor',
-    role: 'Backend Engineer',
-    status: 'Active'
-  }
-]
+    name: "James Taylor",
+    role: "Backend Engineer",
+    status: "Active",
+  },
+];
 
 // --- TanStack Features & Column Definitions -------------------------------
 const features = tableFeatures({
@@ -98,72 +68,67 @@ const features = tableFeatures({
   rowPaginationFeature,
   rowSortingFeature,
   sortFns: {
-    alphanumeric: sortFn_alphanumeric
+    alphanumeric: sortFn_alphanumeric,
   },
-  sortedRowModel: createSortedRowModel()
-})
+  sortedRowModel: createSortedRowModel(),
+});
 
-const columnHelper = createColumnHelper<typeof features, User>()
+const columnHelper = createColumnHelper<typeof features, User>();
 
 const columns = columnHelper.columns([
-  columnHelper.accessor('name', { header: 'Name' }),
-  columnHelper.accessor('role', { header: 'Role' }),
-  columnHelper.accessor('status', {
-    cell: info => (
+  columnHelper.accessor("name", {header: "Name"}),
+  columnHelper.accessor("role", {header: "Role"}),
+  columnHelper.accessor("status", {
+    cell: (info) => (
       <Chip color={statusColorMap[info.getValue()]} size="sm" variant="soft">
         {info.getValue()}
       </Chip>
     ),
-    header: 'Status'
+    header: "Status",
   }),
-  columnHelper.accessor('email', { header: 'Email' })
-])
+  columnHelper.accessor("email", {header: "Email"}),
+]);
 
 // --- Sorting Bridge -------------------------------------------------------
 // Convert TanStack SortingState → React Aria SortDescriptor
 function toSortDescriptor(sorting: SortingState): SortDescriptor | undefined {
-  const first = sorting[0]
+  const first = sorting[0];
 
-  if (!first) return undefined
+  if (!first) return undefined;
 
   return {
     column: first.id,
-    direction: first.desc ? 'descending' : 'ascending'
-  }
+    direction: first.desc ? "descending" : "ascending",
+  };
 }
 
 // Convert React Aria SortDescriptor → TanStack SortingState
 function toSortingState(descriptor: SortDescriptor): SortingState {
-  return [
-    {
-      desc: descriptor.direction === 'descending',
-      id: descriptor.column as string
-    }
-  ]
+  return [{desc: descriptor.direction === "descending", id: descriptor.column as string}];
 }
 
 // --- Component ------------------------------------------------------------
-const PAGE_SIZE = 4
+const PAGE_SIZE = 4;
 
 export function TanstackTable() {
-  const [sorting, setSorting] = useState<SortingState>([])
+  const [sorting, setSorting] = useState<SortingState>([]);
 
   const table = useTable({
     columns,
     data: users,
     features,
-    initialState: { pagination: { pageIndex: 0, pageSize: PAGE_SIZE } },
+    initialState: {pagination: {pageIndex: 0, pageSize: PAGE_SIZE}},
     onSortingChange: setSorting,
-    state: { sorting }
-  })
+    state: {sorting},
+  });
 
-  const sortDescriptor = useMemo(() => toSortDescriptor(sorting), [sorting])
+  const sortDescriptor = useMemo(() => toSortDescriptor(sorting), [sorting]);
 
-  const { pageIndex } = table.state.pagination
-  const pageCount = table.getPageCount()
-  const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
-  const start = pageIndex * PAGE_SIZE + 1
-  const end = Math.min((pageIndex + 1) * PAGE_SIZE, users.length)
+  const {pageIndex} = table.state.pagination;
+  const pageCount = table.getPageCount();
+  const pages = Array.from({length: pageCount}, (_, i) => i + 1);
+  const start = pageIndex * PAGE_SIZE + 1;
+  const end = Math.min((pageIndex + 1) * PAGE_SIZE, users.length);
 
   return (
     <Table>
@@ -172,29 +137,28 @@ export function TanstackTable() {
           aria-label="TanStack Table example"
           className="min-w-[600px]"
           sortDescriptor={sortDescriptor}
-          onSortChange={d => setSorting(toSortingState(d))}>
+          onSortChange={(d) => setSorting(toSortingState(d))}
+        >
           <Table.Header>
-            {table.getHeaderGroups()[0]?.headers.map(header => (
+            {table.getHeaderGroups()[0]?.headers.map((header) => (
               <Table.Column
                 key={header.id}
                 allowsSorting={header.column.getCanSort()}
                 id={header.id}
-                isRowHeader={header.id === 'name'}>
-                {({ sortDirection }) => (
+                isRowHeader={header.id === "name"}
+              >
+                {({sortDirection}) => (
                   <Table.SortableColumnHeader sortDirection={sortDirection}>
-                    {flexRender(
-                      header.column.columnDef.header,
-                      header.getContext()
-                    )}
+                    {flexRender(header.column.columnDef.header, header.getContext())}
                   </Table.SortableColumnHeader>
                 )}
               </Table.Column>
             ))}
           </Table.Header>
           <Table.Body>
-            {table.getRowModel().rows.map(row => (
+            {table.getRowModel().rows.map((row) => (
               <Table.Row key={row.id} id={row.id}>
-                {row.getAllCells().map(cell => (
+                {row.getAllCells().map((cell) => (
                   <Table.Cell key={cell.id}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </Table.Cell>
@@ -213,16 +177,18 @@ export function TanstackTable() {
             <Pagination.Item>
               <Pagination.Previous
                 isDisabled={!table.getCanPreviousPage()}
-                onPress={() => table.previousPage()}>
+                onPress={() => table.previousPage()}
+              >
                 <Pagination.PreviousIcon />
                 Prev
               </Pagination.Previous>
             </Pagination.Item>
-            {pages.map(p => (
+            {pages.map((p) => (
               <Pagination.Item key={p}>
                 <Pagination.Link
                   isActive={p === pageIndex + 1}
-                  onPress={() => table.setPageIndex(p - 1)}>
+                  onPress={() => table.setPageIndex(p - 1)}
+                >
                   {p}
                 </Pagination.Link>
               </Pagination.Item>
@@ -230,7 +196,8 @@ export function TanstackTable() {
             <Pagination.Item>
               <Pagination.Next
                 isDisabled={!table.getCanNextPage()}
-                onPress={() => table.nextPage()}>
+                onPress={() => table.nextPage()}
+              >
                 Next
                 <Pagination.NextIcon />
               </Pagination.Next>
@@ -239,5 +206,5 @@ export function TanstackTable() {
         </Pagination>
       </Table.Footer>
     </Table>
-  )
+  );
 }

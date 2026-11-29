@@ -1,22 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import {
-  EllipsisVertical,
-  Pencil,
-  SquarePlus,
-  TrashBin
-} from '@gravity-ui/icons'
-
-import {
-  Button,
-  Description,
-  Dropdown,
-  Header,
-  Kbd,
-  Label,
-  Separator
-} from '@vezham/react-v3'
+import {EllipsisVertical, Pencil, SquarePlus, TrashBin} from "@gravity-ui/icons";
+import {Button, Description, Dropdown, Header, Kbd, Label, Separator} from "@vezham/react-v3";
 
 export function WithSections() {
   return (
@@ -25,12 +11,12 @@ export function WithSections() {
         <EllipsisVertical className="outline-none" />
       </Button>
       <Dropdown.Popover>
-        <Dropdown.Menu onAction={key => console.log(`Selected: ${key}`)}>
+        <Dropdown.Menu onAction={(key) => console.log(`Selected: ${key}`)}>
           <Dropdown.Section>
             <Header>Actions</Header>
             <Dropdown.Item id="new-file" textValue="New file">
               <div className="flex h-8 items-start justify-center pt-px">
-                <SquarePlus className="text-muted size-4 shrink-0" />
+                <SquarePlus className="size-4 shrink-0 text-muted" />
               </div>
               <div className="flex flex-col">
                 <Label>New file</Label>
@@ -43,7 +29,7 @@ export function WithSections() {
             </Dropdown.Item>
             <Dropdown.Item id="edit-file" textValue="Edit file">
               <div className="flex h-8 items-start justify-center pt-px">
-                <Pencil className="text-muted size-4 shrink-0" />
+                <Pencil className="size-4 shrink-0 text-muted" />
               </div>
               <div className="flex flex-col">
                 <Label>Edit file</Label>
@@ -58,12 +44,9 @@ export function WithSections() {
           <Separator />
           <Dropdown.Section>
             <Header>Danger zone</Header>
-            <Dropdown.Item
-              id="delete-file"
-              textValue="Delete file"
-              variant="danger">
+            <Dropdown.Item id="delete-file" textValue="Delete file" variant="danger">
               <div className="flex h-8 items-start justify-center pt-px">
-                <TrashBin className="text-danger size-4 shrink-0" />
+                <TrashBin className="size-4 shrink-0 text-danger" />
               </div>
               <div className="flex flex-col">
                 <Label>Delete file</Label>
@@ -79,5 +62,5 @@ export function WithSections() {
         </Dropdown.Menu>
       </Dropdown.Popover>
     </Dropdown>
-  )
+  );
 }

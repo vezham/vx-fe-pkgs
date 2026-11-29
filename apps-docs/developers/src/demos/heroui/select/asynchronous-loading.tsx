@@ -1,29 +1,26 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useAsyncList } from '@react-stately/data'
-import { Collection, ListBoxLoadMoreItem } from 'react-aria-components'
-
-import { Label, ListBox, Select, Spinner } from '@vezham/react-v3'
+import {Label, ListBox, Select, Spinner} from "@vezham/react-v3";
+import {useAsyncList} from "@react-stately/data";
+import {Collection, ListBoxLoadMoreItem} from "react-aria-components";
 
 interface Pokemon {
-  name: string
+  name: string;
 }
 
 export function AsynchronousLoading() {
   const list = useAsyncList<Pokemon>({
-    async load({ cursor, signal }) {
-      const res = await fetch(cursor || `https://pokeapi.co/api/v2/pokemon`, {
-        signal
-      })
-      const json = await res.json()
+    async load({cursor, signal}) {
+      const res = await fetch(cursor || `https://pokeapi.co/api/v2/pokemon`, {signal});
+      const json = await res.json();
 
       return {
         cursor: json.next,
-        items: json.results
-      }
-    }
-  })
+        items: json.results,
+      };
+    },
+  });
 
   return (
     <Select className="w-[256px]" placeholder="Select a Pokemon">
@@ -43,15 +40,16 @@ export function AsynchronousLoading() {
             )}
           </Collection>
           <ListBoxLoadMoreItem
-            isLoading={list.loadingState === 'loadingMore'}
-            onLoadMore={list.loadMore}>
+            isLoading={list.loadingState === "loadingMore"}
+            onLoadMore={list.loadMore}
+          >
             <div className="flex items-center justify-center gap-2 py-2">
               <Spinner size="sm" />
-              <span className="text-muted text-sm">Loading more...</span>
+              <span className="text-sm text-muted">Loading more...</span>
             </div>
           </ListBoxLoadMoreItem>
         </ListBox>
       </Select.Popover>
     </Select>
-  )
+  );
 }

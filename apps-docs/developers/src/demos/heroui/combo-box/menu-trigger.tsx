@@ -1,13 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { ComboBox, Description, Input, Label, ListBox } from '@vezham/react-v3'
+import {ComboBox, Description, Input, Label, ListBox} from "@vezham/react-v3";
 
 export function MenuTrigger() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
-        <p className="text-muted text-sm font-medium">Focus (default)</p>
+        <p className="text-sm font-medium text-muted">Focus (default)</p>
         <ComboBox className="w-[256px]" menuTrigger="focus">
           <Label>Favorite Animal</Label>
           <ComboBox.InputGroup>
@@ -47,7 +47,7 @@ export function MenuTrigger() {
       </div>
 
       <div className="flex flex-col gap-2">
-        <p className="text-muted text-sm font-medium">Input</p>
+        <p className="text-sm font-medium text-muted">Input</p>
         <ComboBox className="w-[256px]" menuTrigger="input">
           <Label>Favorite Animal</Label>
           <ComboBox.InputGroup>
@@ -82,14 +82,12 @@ export function MenuTrigger() {
               </ListBox.Item>
             </ListBox>
           </ComboBox.Popover>
-          <Description>
-            Popover opens when the user edits the input text
-          </Description>
+          <Description>Popover opens when the user edits the input text</Description>
         </ComboBox>
       </div>
 
       <div className="flex flex-col gap-2">
-        <p className="text-muted text-sm font-medium">Manual</p>
+        <p className="text-sm font-medium text-muted">Manual</p>
         <ComboBox className="w-[256px]" menuTrigger="manual">
           <Label>Favorite Animal</Label>
           <ComboBox.InputGroup>
@@ -125,11 +123,10 @@ export function MenuTrigger() {
             </ListBox>
           </ComboBox.Popover>
           <Description>
-            Popover only opens when the trigger button is pressed or arrow keys
-            are used
+            Popover only opens when the trigger button is pressed or arrow keys are used
           </Description>
         </ComboBox>
       </div>
     </div>
-  )
+  );
 }

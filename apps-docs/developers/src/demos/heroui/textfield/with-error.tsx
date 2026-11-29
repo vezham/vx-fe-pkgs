@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { FieldError, Input, Label, TextField } from '@vezham/react-v3'
+import {FieldError, Input, Label, TextField} from "@vezham/react-v3";
 
 export function WithError() {
   return (
@@ -8,5 +8,5 @@ export function WithError() {
       <Input placeholder="user@example.com" />
       <FieldError>Please enter a valid email address</FieldError>
     </TextField>
-  )
+  );
 }

@@ -1,14 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Label, ListBox, Select } from '@vezham/react-v3'
+import {Label, ListBox, Select} from "@vezham/react-v3";
 
 export function Disabled() {
   return (
     <div className="flex flex-col gap-4">
-      <Select
-        isDisabled
-        className="w-[256px]"
-        defaultValue="california"
-        placeholder="Select one">
+      <Select isDisabled className="w-[256px]" defaultValue="california" placeholder="Select one">
         <Label>State</Label>
         <Select.Trigger>
           <Select.Value />
@@ -46,9 +42,10 @@ export function Disabled() {
       <Select
         isDisabled
         className="w-[256px]"
-        defaultValue={['argentina', 'japan', 'france']}
+        defaultValue={["argentina", "japan", "france"]}
         placeholder="Select countries"
-        selectionMode="multiple">
+        selectionMode="multiple"
+      >
         <Label>Countries to Visit</Label>
         <Select.Trigger>
           <Select.Value />
@@ -84,5 +81,5 @@ export function Disabled() {
         </Select.Popover>
       </Select>
     </div>
-  )
+  );
 }

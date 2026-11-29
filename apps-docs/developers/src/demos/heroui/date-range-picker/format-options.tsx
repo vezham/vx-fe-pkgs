@@ -1,16 +1,9 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import type { DateValue } from '@internationalized/date'
-import {
-  DateFormatter,
-  getLocalTimeZone,
-  parseDate,
-  parseZonedDateTime
-} from '@internationalized/date'
-import { useMemo, useState } from 'react'
+import type {TimeValue} from "@vezham/react-v3";
+import type {DateValue} from "@internationalized/date";
 
-import type { TimeValue } from '@vezham/react-v3'
 import {
   DateField,
   DateRangePicker,
@@ -21,66 +14,73 @@ import {
   Separator,
   Switch,
   TimeField,
-  useLocale
-} from '@vezham/react-v3'
+  useLocale,
+} from "@vezham/react-v3";
+import {
+  DateFormatter,
+  getLocalTimeZone,
+  parseDate,
+  parseZonedDateTime,
+} from "@internationalized/date";
+import {useMemo, useState} from "react";
 
-type Granularity = 'day' | 'hour' | 'minute' | 'second'
-type HourCycle = 12 | 24
+type Granularity = "day" | "hour" | "minute" | "second";
+type HourCycle = 12 | 24;
 type DateRange = {
-  start: DateValue
-  end: DateValue
-}
+  start: DateValue;
+  end: DateValue;
+};
 
-const granularityOptions: { label: string; value: Granularity }[] = [
-  { label: 'Day', value: 'day' },
-  { label: 'Hour', value: 'hour' },
-  { label: 'Minute', value: 'minute' },
-  { label: 'Second', value: 'second' }
-]
+const granularityOptions: {label: string; value: Granularity}[] = [
+  {label: "Day", value: "day"},
+  {label: "Hour", value: "hour"},
+  {label: "Minute", value: "minute"},
+  {label: "Second", value: "second"},
+];
 
-const hourCycleOptions: { label: string; value: HourCycle }[] = [
-  { label: '12-hour', value: 12 },
-  { label: '24-hour', value: 24 }
-]
+const hourCycleOptions: {label: string; value: HourCycle}[] = [
+  {label: "12-hour", value: 12},
+  {label: "24-hour", value: 24},
+];
 
 export function FormatOptions() {
-  const [granularity, setGranularity] = useState<Granularity>('minute')
-  const [hourCycle, setHourCycle] = useState<HourCycle>(12)
-  const [hideTimeZone, setHideTimeZone] = useState(false)
-  const [shouldForceLeadingZeros, setShouldForceLeadingZeros] = useState(false)
-  const { locale } = useLocale()
+  const [granularity, setGranularity] = useState<Granularity>("minute");
+  const [hourCycle, setHourCycle] = useState<HourCycle>(12);
+  const [hideTimeZone, setHideTimeZone] = useState(false);
+  const [shouldForceLeadingZeros, setShouldForceLeadingZeros] = useState(false);
+  const {locale} = useLocale();
   const dateFormatter = new DateFormatter(locale, {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric'
-  })
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
 
   const formatDate = (date: DateRange) => {
-    const localTimeZone = getLocalTimeZone()
-    const start = date.start.toDate(localTimeZone)
-    const end = date.end.toDate(localTimeZone)
+    const localTimeZone = getLocalTimeZone();
+    const start = date.start.toDate(localTimeZone);
+    const end = date.end.toDate(localTimeZone);
 
-    return dateFormatter.formatRange(start, end)
-  }
+    return dateFormatter.formatRange(start, end);
+  };
 
   const defaultValue = useMemo<DateRange>(() => {
-    const localTimeZone = getLocalTimeZone()
+    const localTimeZone = getLocalTimeZone();
 
-    if (granularity === 'day') {
+    if (granularity === "day") {
       return {
-        end: parseDate('2025-02-10'),
-        start: parseDate('2025-02-03')
-      }
+        end: parseDate("2025-02-10"),
+        start: parseDate("2025-02-03"),
+      };
     }
 
     return {
       end: parseZonedDateTime(`2026-02-10T18:45:00[${localTimeZone}]`),
-      start: parseZonedDateTime(`2026-02-03T08:45:00[${localTimeZone}]`)
-    }
-  }, [granularity])
+      start: parseZonedDateTime(`2026-02-03T08:45:00[${localTimeZone}]`),
+    };
+  }, [granularity]);
 
-  const timeGranularity = granularity !== 'day' ? granularity : undefined
-  const showTimeField = !!timeGranularity
+  const timeGranularity = granularity !== "day" ? granularity : undefined;
+  const showTimeField = !!timeGranularity;
 
   return (
     <div className="flex w-full flex-col gap-4">
@@ -93,18 +93,19 @@ export function FormatOptions() {
         hideTimeZone={hideTimeZone}
         hourCycle={hourCycle}
         shouldForceLeadingZeros={shouldForceLeadingZeros}
-        startName="startDate">
-        {({ state }) => (
+        startName="startDate"
+      >
+        {({state}) => (
           <>
             <Label>Date range</Label>
             <DateField.Group>
               <DateField.InputContainer>
                 <DateField.Input slot="start">
-                  {segment => <DateField.Segment segment={segment} />}
+                  {(segment) => <DateField.Segment segment={segment} />}
                 </DateField.Input>
                 <DateRangePicker.RangeSeparator />
                 <DateField.Input slot="end">
-                  {segment => <DateField.Segment segment={segment} />}
+                  {(segment) => <DateField.Segment segment={segment} />}
                 </DateField.Input>
               </DateField.InputContainer>
               <DateField.Suffix>
@@ -125,17 +126,15 @@ export function FormatOptions() {
                 </RangeCalendar.Header>
                 <RangeCalendar.Grid>
                   <RangeCalendar.GridHeader>
-                    {day => (
-                      <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
-                    )}
+                    {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
                   </RangeCalendar.GridHeader>
                   <RangeCalendar.GridBody>
-                    {date => <RangeCalendar.Cell date={date} />}
+                    {(date) => <RangeCalendar.Cell date={date} />}
                   </RangeCalendar.GridBody>
                 </RangeCalendar.Grid>
                 <RangeCalendar.YearPickerGrid>
                   <RangeCalendar.YearPickerGridBody>
-                    {({ year }) => <RangeCalendar.YearPickerCell year={year} />}
+                    {({year}) => <RangeCalendar.YearPickerCell year={year} />}
                   </RangeCalendar.YearPickerGridBody>
                 </RangeCalendar.YearPickerGrid>
               </RangeCalendar>
@@ -151,15 +150,16 @@ export function FormatOptions() {
                       name="startTime"
                       shouldForceLeadingZeros={shouldForceLeadingZeros}
                       value={state.timeRange?.start ?? null}
-                      onChange={v =>
+                      onChange={(v) =>
                         state.setTimeRange({
                           end: state.timeRange?.end as TimeValue,
-                          start: v as TimeValue
+                          start: v as TimeValue,
                         })
-                      }>
+                      }
+                    >
                       <TimeField.Group variant="secondary">
                         <TimeField.Input>
-                          {segment => <TimeField.Segment segment={segment} />}
+                          {(segment) => <TimeField.Segment segment={segment} />}
                         </TimeField.Input>
                       </TimeField.Group>
                     </TimeField>
@@ -174,29 +174,27 @@ export function FormatOptions() {
                       name="endTime"
                       shouldForceLeadingZeros={shouldForceLeadingZeros}
                       value={state.timeRange?.end ?? null}
-                      onChange={v =>
+                      onChange={(v) =>
                         state.setTimeRange({
                           end: v as TimeValue,
-                          start: state.timeRange?.start as TimeValue
+                          start: state.timeRange?.start as TimeValue,
                         })
-                      }>
+                      }
+                    >
                       <TimeField.Group variant="secondary">
                         <TimeField.Input>
-                          {segment => <TimeField.Segment segment={segment} />}
+                          {(segment) => <TimeField.Segment segment={segment} />}
                         </TimeField.Input>
                       </TimeField.Group>
                     </TimeField>
                   </div>
                 </div>
               )}
-              <span className="text-muted mt-1 text-xs">
-                Selected:{' '}
+              <span className="mt-1 text-xs text-muted">
+                Selected:{" "}
                 {state.value && state.value.start && state.value.end
-                  ? formatDate({
-                      end: state.value.end,
-                      start: state.value.start
-                    })
-                  : 'No date selected'}
+                  ? formatDate({end: state.value.end, start: state.value.start})
+                  : "No date selected"}
               </span>
             </DateRangePicker.Popover>
           </>
@@ -205,7 +203,7 @@ export function FormatOptions() {
 
       <Separator className="my-5" />
 
-      <Label className="text-muted text-xs font-medium">Format Options</Label>
+      <Label className="text-xs font-medium text-muted">Format Options</Label>
 
       <div className="flex flex-wrap gap-4">
         <div className="flex flex-col gap-1">
@@ -214,7 +212,8 @@ export function FormatOptions() {
             name="granularity"
             value={granularity}
             variant="secondary"
-            onChange={value => setGranularity(value as Granularity)}>
+            onChange={(value) => setGranularity(value as Granularity)}
+          >
             <Label>Granularity</Label>
             <Select.Trigger>
               <Select.Value />
@@ -222,11 +221,8 @@ export function FormatOptions() {
             </Select.Trigger>
             <Select.Popover>
               <ListBox>
-                {granularityOptions.map(option => (
-                  <ListBox.Item
-                    key={option.value}
-                    id={option.value}
-                    textValue={option.label}>
+                {granularityOptions.map((option) => (
+                  <ListBox.Item key={option.value} id={option.value} textValue={option.label}>
                     {option.label}
                     <ListBox.ItemIndicator />
                   </ListBox.Item>
@@ -241,7 +237,8 @@ export function FormatOptions() {
             className="w-[120px]"
             value={hourCycle}
             variant="secondary"
-            onChange={value => setHourCycle(Number(value) as HourCycle)}>
+            onChange={(value) => setHourCycle(Number(value) as HourCycle)}
+          >
             <Label>Hour cycle</Label>
             <Select.Trigger>
               <Select.Value />
@@ -249,11 +246,8 @@ export function FormatOptions() {
             </Select.Trigger>
             <Select.Popover>
               <ListBox>
-                {hourCycleOptions.map(option => (
-                  <ListBox.Item
-                    key={option.value}
-                    id={option.value}
-                    textValue={option.label}>
+                {hourCycleOptions.map((option) => (
+                  <ListBox.Item key={option.value} id={option.value} textValue={option.label}>
                     {option.label}
                     <ListBox.ItemIndicator />
                   </ListBox.Item>
@@ -273,9 +267,7 @@ export function FormatOptions() {
             Hide timezone
           </Switch.Content>
         </Switch>
-        <Switch
-          isSelected={shouldForceLeadingZeros}
-          onChange={setShouldForceLeadingZeros}>
+        <Switch isSelected={shouldForceLeadingZeros} onChange={setShouldForceLeadingZeros}>
           <Switch.Content>
             <Switch.Control>
               <Switch.Thumb />
@@ -285,5 +277,5 @@ export function FormatOptions() {
         </Switch>
       </div>
     </div>
-  )
+  );
 }

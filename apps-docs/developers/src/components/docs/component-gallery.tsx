@@ -20,6 +20,7 @@ type GalleryPage = Pick<
   images?: { light: string; dark: string }
   variants?: number
   video?: { light: string; dark: string }
+  pro?: boolean
 }
 
 const NativeGalleryVideo = ({ page }: { page: GalleryPage }) => {
@@ -57,6 +58,7 @@ export const ComponentTile = ({
   const label = (
     <span className="flex items-center gap-2 text-sm">
       {page.title}
+      {page.pro && <span className="text-muted text-xs">Pro</span>}
       {status && status !== 'new-dot' && (
         <Chip
           size="sm"
@@ -165,6 +167,33 @@ export const ComponentsCategory = ({ category }: { category: string }) => (
   <ComponentCategory category={category} platform="web" />
 )
 
+export const ComponentsIndex = ({
+  platform
+}: {
+  platform: 'react' | 'native'
+}) => {
+  const target = platform === 'react' ? 'web' : 'native'
+  const pro = target === 'native' ? nativeProGallery : proGallery
+  const categories = [
+    ...new Set([
+      ...componentGalleryGroups[target].map(group => group.category),
+      ...pro.groups.map(group => group.title)
+    ])
+  ]
+  return categories.map(category => {
+    const group = pro.groups.find(item => item.title === category)
+    return (
+      <section key={category}>
+        <h2>{category}</h2>
+        <ComponentCategory category={category} platform={target} />
+        {group && (
+          <ProComponentCategory category={group.category} platform={target} />
+        )}
+      </section>
+    )
+  })
+}
+
 const ProComponentCategory = ({
   category,
   platform
@@ -187,7 +216,10 @@ const ProComponentCategory = ({
         if (!page) return null
         return (
           <li key={component.slug} className="min-w-0">
-            <ComponentTile page={{ ...component, ...page }} href={page.url} />
+            <ComponentTile
+              page={{ ...component, ...page, pro: true }}
+              href={page.url}
+            />
           </li>
         )
       })}

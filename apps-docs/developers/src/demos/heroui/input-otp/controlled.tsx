@@ -1,12 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import { Description, InputOTP, Label } from '@vezham/react-v3'
+import {Description, InputOTP, Label} from "@vezham/react-v3";
+import React from "react";
 
 export function Controlled() {
-  const [value, setValue] = React.useState('')
+  const [value, setValue] = React.useState("");
 
   return (
     <div className="flex w-[280px] flex-col gap-2">
@@ -27,17 +26,15 @@ export function Controlled() {
       <Description>
         {value.length > 0 ? (
           <>
-            Value: {value} ({value.length}/6) •{' '}
-            <button
-              className="text-foreground font-medium underline"
-              onClick={() => setValue('')}>
+            Value: {value} ({value.length}/6) •{" "}
+            <button className="font-medium text-foreground underline" onClick={() => setValue("")}>
               Clear
             </button>
           </>
         ) : (
-          'Enter a 6-digit code'
+          "Enter a 6-digit code"
         )}
       </Description>
     </div>
-  )
+  );
 }

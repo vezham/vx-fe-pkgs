@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Link } from '@vezham/react-v3'
+import {Link} from "@vezham/react-v3";
 
 export function LinkBasic() {
   return (
@@ -7,5 +7,5 @@ export function LinkBasic() {
       Call to action
       <Link.Icon />
     </Link>
-  )
+  );
 }

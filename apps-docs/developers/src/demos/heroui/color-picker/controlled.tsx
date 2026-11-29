@@ -1,8 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
-
-import { Icon } from '@iconify/react'
-import { useState } from 'react'
+"use client";
 
 import {
   Button,
@@ -13,33 +10,33 @@ import {
   ColorSwatch,
   ColorSwatchPicker,
   Label,
-  parseColor
-} from '@vezham/react-v3'
+  parseColor,
+} from "@vezham/react-v3";
+import {Icon} from "@iconify/react";
+import {useState} from "react";
 
 export function Controlled() {
-  const [color, setColor] = useState(parseColor('#325578'))
+  const [color, setColor] = useState(parseColor("#325578"));
 
   const colorPresets = [
-    '#ef4444',
-    '#f97316',
-    '#eab308',
-    '#22c55e',
-    '#06b6d4',
-    '#3b82f6',
-    '#8b5cf6',
-    '#ec4899',
-    '#f43f5e'
-  ]
+    "#ef4444",
+    "#f97316",
+    "#eab308",
+    "#22c55e",
+    "#06b6d4",
+    "#3b82f6",
+    "#8b5cf6",
+    "#ec4899",
+    "#f43f5e",
+  ];
 
   const shuffleColor = () => {
-    const randomHue = Math.floor(Math.random() * 360)
-    const randomSaturation = 50 + Math.floor(Math.random() * 50) // 50-100%
-    const randomLightness = 40 + Math.floor(Math.random() * 30) // 40-70%
+    const randomHue = Math.floor(Math.random() * 360);
+    const randomSaturation = 50 + Math.floor(Math.random() * 50); // 50-100%
+    const randomLightness = 40 + Math.floor(Math.random() * 30); // 40-70%
 
-    setColor(
-      parseColor(`hsl(${randomHue}, ${randomSaturation}%, ${randomLightness}%)`)
-    )
-  }
+    setColor(parseColor(`hsl(${randomHue}, ${randomSaturation}%, ${randomLightness}%)`));
+  };
 
   return (
     <div className="flex flex-col gap-4">
@@ -50,7 +47,7 @@ export function Controlled() {
         </ColorPicker.Trigger>
         <ColorPicker.Popover className="gap-2">
           <ColorSwatchPicker className="justify-center pt-2" size="xs">
-            {colorPresets.map(preset => (
+            {colorPresets.map((preset) => (
               <ColorSwatchPicker.Item key={preset} color={preset}>
                 <ColorSwatchPicker.Swatch />
               </ColorSwatchPicker.Item>
@@ -61,15 +58,12 @@ export function Controlled() {
             className="max-w-full"
             colorSpace="hsb"
             xChannel="saturation"
-            yChannel="brightness">
+            yChannel="brightness"
+          >
             <ColorArea.Thumb />
           </ColorArea>
           <div className="flex items-center gap-2 px-1">
-            <ColorSlider
-              aria-label="Hue slider"
-              channel="hue"
-              className="flex-1"
-              colorSpace="hsb">
+            <ColorSlider aria-label="Hue slider" channel="hue" className="flex-1" colorSpace="hsb">
               <ColorSlider.Track>
                 <ColorSlider.Thumb />
               </ColorSlider.Track>
@@ -79,7 +73,8 @@ export function Controlled() {
               aria-label="Shuffle color"
               size="sm"
               variant="tertiary"
-              onPress={shuffleColor}>
+              onPress={shuffleColor}
+            >
               <Icon className="size-4" icon="gravity-ui:shuffle" />
             </Button>
           </div>
@@ -93,9 +88,9 @@ export function Controlled() {
           </ColorField>
         </ColorPicker.Popover>
       </ColorPicker>
-      <p className="text-muted w-60 text-sm">
-        Selected: <span className="font-medium">{color.toString('hex')}</span>
+      <p className="w-60 text-sm text-muted">
+        Selected: <span className="font-medium">{color.toString("hex")}</span>
       </p>
     </div>
-  )
+  );
 }

@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
 import {
   BellFill,
@@ -11,48 +11,46 @@ import {
   Power,
   Sun,
   VolumeFill,
-  VolumeSlashFill
-} from '@gravity-ui/icons'
-
-import { Switch } from '@vezham/react-v3'
+  VolumeSlashFill,
+} from "@gravity-ui/icons";
+import {Switch} from "@vezham/react-v3";
 
 export function WithIcons() {
   const icons = {
     check: {
       off: Power,
       on: Check,
-      selectedControlClass: 'bg-green-500/80'
+      selectedControlClass: "bg-green-500/80",
     },
     darkMode: {
       off: Moon,
       on: Sun,
-      selectedControlClass: ''
+      selectedControlClass: "",
     },
     microphone: {
       off: Microphone,
       on: MicrophoneSlash,
-      selectedControlClass: 'bg-red-500/80'
+      selectedControlClass: "bg-red-500/80",
     },
     notification: {
       off: BellSlash,
       on: BellFill,
-      selectedControlClass: 'bg-purple-500/80'
+      selectedControlClass: "bg-purple-500/80",
     },
     volume: {
       off: VolumeFill,
       on: VolumeSlashFill,
-      selectedControlClass: 'bg-blue-500/80'
-    }
-  }
+      selectedControlClass: "bg-blue-500/80",
+    },
+  };
 
   return (
     <div className="flex gap-3">
       {Object.entries(icons).map(([key, value]) => (
         <Switch key={key} defaultSelected aria-label={key} size="lg">
-          {({ isSelected }) => (
+          {({isSelected}) => (
             <Switch.Content>
-              <Switch.Control
-                className={isSelected ? value.selectedControlClass : ''}>
+              <Switch.Control className={isSelected ? value.selectedControlClass : ""}>
                 <Switch.Thumb>
                   <Switch.Icon>
                     {isSelected ? (
@@ -68,5 +66,5 @@ export function WithIcons() {
         </Switch>
       ))}
     </div>
-  )
+  );
 }

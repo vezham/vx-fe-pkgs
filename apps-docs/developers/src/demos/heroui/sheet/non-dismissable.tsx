@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Button, Sheet } from '@vezham/react-v3'
+import {Button, Sheet} from "@vezham/react-v3";
 
 export function NonDismissable() {
   return (
@@ -16,9 +16,9 @@ export function NonDismissable() {
               <Sheet.Heading>Confirm Action</Sheet.Heading>
             </Sheet.Header>
             <Sheet.Body>
-              <p className="text-muted text-sm">
-                This sheet cannot be dismissed by clicking outside or dragging.
-                You must use one of the buttons below.
+              <p className="text-sm text-muted">
+                This sheet cannot be dismissed by clicking outside or dragging. You must use one of
+                the buttons below.
               </p>
             </Sheet.Body>
             <Sheet.Footer>
@@ -33,5 +33,5 @@ export function NonDismissable() {
         </Sheet.Content>
       </Sheet.Backdrop>
     </Sheet>
-  )
+  );
 }

@@ -1,24 +1,15 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Icon } from '@iconify/react'
-
-import {
-  Calendar,
-  DateField,
-  DatePicker,
-  Description,
-  Label
-} from '@vezham/react-v3'
+import {Calendar, DateField, DatePicker, Description, Label} from "@vezham/react-v3";
+import {Icon} from "@iconify/react";
 
 export function WithCustomIndicator() {
   return (
     <DatePicker className="w-72" name="date">
       <Label>Date</Label>
       <DateField.Group fullWidth>
-        <DateField.Input>
-          {segment => <DateField.Segment segment={segment} />}
-        </DateField.Input>
+        <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>
         <DateField.Suffix>
           <DatePicker.Trigger>
             <DatePicker.TriggerIndicator>
@@ -27,9 +18,7 @@ export function WithCustomIndicator() {
           </DatePicker.Trigger>
         </DateField.Suffix>
       </DateField.Group>
-      <Description>
-        Replace the default calendar icon by passing custom children.
-      </Description>
+      <Description>Replace the default calendar icon by passing custom children.</Description>
       <DatePicker.Popover>
         <Calendar aria-label="Event date">
           <Calendar.Header>
@@ -42,19 +31,17 @@ export function WithCustomIndicator() {
           </Calendar.Header>
           <Calendar.Grid>
             <Calendar.GridHeader>
-              {day => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+              {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
             </Calendar.GridHeader>
-            <Calendar.GridBody>
-              {date => <Calendar.Cell date={date} />}
-            </Calendar.GridBody>
+            <Calendar.GridBody>{(date) => <Calendar.Cell date={date} />}</Calendar.GridBody>
           </Calendar.Grid>
           <Calendar.YearPickerGrid>
             <Calendar.YearPickerGridBody>
-              {({ year }) => <Calendar.YearPickerCell year={year} />}
+              {({year}) => <Calendar.YearPickerCell year={year} />}
             </Calendar.YearPickerGridBody>
           </Calendar.YearPickerGrid>
         </Calendar>
       </DatePicker.Popover>
     </DatePicker>
-  )
+  );
 }

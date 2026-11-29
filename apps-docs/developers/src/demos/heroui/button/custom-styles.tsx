@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Button } from '@vezham/react-v3'
+import {Button} from "@vezham/react-v3";
 
 /**
  * The `gradient-border` class below depends on a global utility.
@@ -42,9 +42,10 @@ export function CustomStyles() {
       variant="ghost"
       style={{
         boxShadow:
-          'rgba(0, 0, 0, 0.02) 0px 1px 6px, rgba(0, 0, 0, 0.02) 0px 3px 12px, rgba(0, 0, 0, 0.01) 0px 8px 24px, rgba(0, 0, 0, 0.02) 0px 18px 40px, rgba(0, 0, 0, 0.02) 0px 40px 80px'
-      }}>
+          "rgba(0, 0, 0, 0.02) 0px 1px 6px, rgba(0, 0, 0, 0.02) 0px 3px 12px, rgba(0, 0, 0, 0.01) 0px 8px 24px, rgba(0, 0, 0, 0.02) 0px 18px 40px, rgba(0, 0, 0, 0.02) 0px 40px 80px",
+      }}
+    >
       Upgrade
     </Button>
-  )
+  );
 }

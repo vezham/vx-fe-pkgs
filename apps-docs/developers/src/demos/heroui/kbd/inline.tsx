@@ -1,43 +1,43 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Kbd } from '@vezham/react-v3'
+import {Kbd} from "@vezham/react-v3";
 
 export function InlineUsage() {
   return (
     <div className="space-y-4">
       <p className="text-sm">
-        Press{' '}
+        Press{" "}
         <Kbd>
           <Kbd.Content>Esc</Kbd.Content>
-        </Kbd>{' '}
+        </Kbd>{" "}
         to close the dialog.
       </p>
       <p className="text-sm">
-        Use{' '}
+        Use{" "}
         <Kbd>
           <Kbd.Abbr keyValue="command" />
           <Kbd.Content>K</Kbd.Content>
-        </Kbd>{' '}
+        </Kbd>{" "}
         to open the command palette.
       </p>
       <p className="text-sm">
-        Navigate with{' '}
+        Navigate with{" "}
         <Kbd>
           <Kbd.Abbr keyValue="up" />
-        </Kbd>{' '}
-        and{' '}
+        </Kbd>{" "}
+        and{" "}
         <Kbd>
           <Kbd.Abbr keyValue="down" />
-        </Kbd>{' '}
+        </Kbd>{" "}
         arrow keys.
       </p>
       <p className="text-sm">
-        Save your work with{' '}
+        Save your work with{" "}
         <Kbd>
           <Kbd.Abbr keyValue="command" />
           <Kbd.Content>S</Kbd.Content>
-        </Kbd>{' '}
+        </Kbd>{" "}
         regularly.
       </p>
     </div>
-  )
+  );
 }

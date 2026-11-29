@@ -1,9 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { FloppyDisk } from '@gravity-ui/icons'
-import React from 'react'
-
+import {FloppyDisk} from "@gravity-ui/icons";
 import {
   Button,
   Description,
@@ -14,25 +12,26 @@ import {
   Label,
   Surface,
   TextArea,
-  TextField
-} from '@vezham/react-v3'
+  TextField,
+} from "@vezham/react-v3";
+import React from "react";
 
 export function OnSurface() {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const formData = new FormData(e.currentTarget)
-    const data: Record<string, string> = {}
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const data: Record<string, string> = {};
 
     // Convert FormData to plain object
     formData.forEach((value, key) => {
-      data[key] = value.toString()
-    })
+      data[key] = value.toString();
+    });
 
-    alert('Form submitted successfully!')
-  }
+    alert("Form submitted successfully!");
+  };
 
   return (
-    <div className="bg-surface flex items-center justify-center rounded-3xl p-6">
+    <div className="flex items-center justify-center rounded-3xl bg-surface p-6">
       <Surface className="w-full min-w-[380px]">
         <Form onSubmit={onSubmit}>
           <Fieldset className="w-full">
@@ -42,13 +41,14 @@ export function OnSurface() {
               <TextField
                 isRequired
                 name="name"
-                validate={value => {
+                validate={(value) => {
                   if (value.length < 3) {
-                    return 'Name must be at least 3 characters'
+                    return "Name must be at least 3 characters";
                   }
 
-                  return null
-                }}>
+                  return null;
+                }}
+              >
                 <Label>Name</Label>
                 <Input placeholder="John Doe" variant="secondary" />
                 <FieldError />
@@ -61,18 +61,16 @@ export function OnSurface() {
               <TextField
                 isRequired
                 name="bio"
-                validate={value => {
+                validate={(value) => {
                   if (value.length < 10) {
-                    return 'Bio must be at least 10 characters'
+                    return "Bio must be at least 10 characters";
                   }
 
-                  return null
-                }}>
+                  return null;
+                }}
+              >
                 <Label>Bio</Label>
-                <TextArea
-                  placeholder="Tell us about yourself..."
-                  variant="secondary"
-                />
+                <TextArea placeholder="Tell us about yourself..." variant="secondary" />
                 <Description>Minimum 10 characters</Description>
                 <FieldError />
               </TextField>
@@ -90,5 +88,5 @@ export function OnSurface() {
         </Form>
       </Surface>
     </div>
-  )
+  );
 }

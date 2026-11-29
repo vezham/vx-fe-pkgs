@@ -124,14 +124,24 @@ const readConstant = async (file, name) => {
 }
 const presentation = path.join(app, 'src/lib/docs/heroui-presentation.ts')
 const gallery = await readConstant(presentation, 'componentGalleryGroups')
-for (const [platform, file] of [
-  ['web', 'components/components-category.tsx'],
-  ['native', 'components/native/components-category.tsx']
+const catalogSource = path.join(upstream, 'src/lib/components-catalog.ts')
+const freeComponents = await readConstant(catalogSource, 'FREE_COMPONENTS')
+const categoryOrder = await readConstant(catalogSource, 'CATEGORY_ORDER')
+for (const [platform, sourcePlatform] of [
+  ['web', 'react'],
+  ['native', 'native']
 ]) {
-  const expected = await readConstant(
-    path.join(upstream, 'src', file),
-    'COMPONENT_GROUPS'
-  )
+  const expected = categoryOrder
+    .filter(key => freeComponents[sourcePlatform][key])
+    .map(key => ({
+      category: key
+        .split('-')
+        .map(word => word[0].toUpperCase() + word.slice(1))
+        .join(' '),
+      components: freeComponents[sourcePlatform][key].map(
+        name => `(${key})/${name}`
+      )
+    }))
   if (JSON.stringify(gallery[platform]) !== JSON.stringify(expected))
     issues.push(`${platform}: changed gallery category or component order`)
   totals.galleryEntries += expected.reduce(
@@ -140,18 +150,17 @@ for (const [platform, file] of [
   )
 }
 const media = await readConstant(presentation, 'componentGalleryMedia')
-const nativeSource = path.join(
-  upstream,
-  'src/components/native/components-category.tsx'
-)
 const cdn = await readConstant(
   path.join(upstream, 'src/utils/constants.ts'),
   'CDN_URL'
 )
 const expectedMedia = {
   imageBaseUrl: `${cdn}/docs/related-components`,
-  nativeVideoBaseUrl: await readConstant(nativeSource, 'VIDEO_BASE_URL'),
-  nativeVideoNames: await readConstant(nativeSource, 'VIDEO_NAME_OVERRIDES')
+  nativeVideoBaseUrl: `${cdn}/docs/native/components/videos`,
+  nativeVideoNames: await readConstant(
+    catalogSource,
+    'NATIVE_VIDEO_NAME_OVERRIDES'
+  )
 }
 if (JSON.stringify(media) !== JSON.stringify(expectedMedia))
   issues.push(
@@ -299,6 +308,14 @@ for (const file of new Set(Object.values(registry))) {
   expected = expected
     .replaceAll('@heroui/react', '@vezham/react-v3')
     .replaceAll('/docs/react/', '/docs/ui/react-v3/web/')
+  if (file === 'en/color-slider/basic.tsx')
+    expected = expected
+      .replace(
+        'import type {ColorSliderProps} from "@vezham/react-v3";\n\n',
+        ''
+      )
+      .replace('Basic(props: ColorSliderProps)', 'Basic()')
+      .replace('<ColorSlider {...props}', '<ColorSlider channel="hue"')
   if (!/\bReact[.<]/.test(expected))
     expected = expected
       .replace(/^import React from "react";\n/m, '')

@@ -1,14 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import {
-  ComboBox,
-  Header,
-  Input,
-  Label,
-  ListBox,
-  Separator
-} from '@vezham/react-v3'
+import {ComboBox, Header, Input, Label, ListBox, Separator} from "@vezham/react-v3";
 
 export function WithSections() {
   return (
@@ -82,5 +75,5 @@ export function WithSections() {
         </ListBox>
       </ComboBox.Popover>
     </ComboBox>
-  )
+  );
 }

@@ -5,15 +5,11 @@ github:
   pull: 6850
 ---
 
-import {
-  Callout,
-  PRContributors,
-  Tab,
-  Tabs
-} from '../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, PRContributors, Tab, Tabs } from '../../../../src/components/docs/heroui-mdx.tsx'
 
-<div className="mb-6 flex items-center gap-3">
-  <span className="text-muted text-sm">September 17, 2026</span>
+
+<div className="flex items-center gap-3 mb-6">
+  <span className="text-sm text-muted">September 17, 2026</span>
 </div>
 
 Patch release: [AvatarGroup](https://heroui.com/docs/components/avatar-group) returns as a dedicated component, focus rings are keyboard-only again on [ListBox](https://heroui.com/docs/components/list-box), [Dropdown](https://heroui.com/docs/components/dropdown), [Select](https://heroui.com/docs/components/select), and overlay triggers after a mouse-driven open, `@internationalized/date` moves to `peerDependencies` while `tailwind-merge` and `@react-aria/i18n` are dropped, [ColorSlider](https://heroui.com/docs/components/color-slider) no longer warns on every render in production, bare `.tag` markup keeps its default padding, [Breadcrumbs](https://heroui.com/docs/components/breadcrumbs) sit back on the spacing grid, and React Aria is upgraded to `1.21.1` (`react-aria@3.52.1`). Context values are also memoized across 43 components, so consumers no longer re-render on every root render.
@@ -22,44 +18,42 @@ Patch release: [AvatarGroup](https://heroui.com/docs/components/avatar-group) re
 
 Update to the latest version:
 
-<Tabs items={['npm', 'pnpm', 'yarn', 'bun']}>
+<Tabs items={["npm", "pnpm", "yarn", "bun"]}>
   <Tab value="npm">
-    ```bash npm i @heroui/styles@latest @heroui/react@latest ```
+    ```bash
+    npm i @heroui/styles@latest @heroui/react@latest
+    ```
   </Tab>
   <Tab value="pnpm">
-    ```bash pnpm add @heroui/styles@latest @heroui/react@latest ```
+    ```bash
+    pnpm add @heroui/styles@latest @heroui/react@latest
+    ```
   </Tab>
   <Tab value="yarn">
-    ```bash yarn add @heroui/styles@latest @heroui/react@latest ```
+    ```bash
+    yarn add @heroui/styles@latest @heroui/react@latest
+    ```
   </Tab>
   <Tab value="bun">
-    ```bash bun add @heroui/styles@latest @heroui/react@latest ```
+    ```bash
+    bun add @heroui/styles@latest @heroui/react@latest
+    ```
   </Tab>
 </Tabs>
 
 <Callout type="warning">
-  **Peer dependencies changed.** `@internationalized/date@^3.12.4` is now a peer
-  dependency — it was always imported at runtime by
-  [Calendar](https://heroui.com/docs/components/calendar),
-  [RangeCalendar](https://heroui.com/docs/components/range-calendar), and the
-  date utilities, and only resolved by accident through `react-aria-components`.
-  Install it explicitly if your package manager does not hoist it. This release
-  also requires `react-aria-components@^1.21.1` and `react-aria@^3.52.1`, and no
-  longer requires `@react-aria/i18n`.
+  **Peer dependencies changed.** `@internationalized/date@^3.12.4` is now a peer dependency: it was always imported at runtime by [Calendar](https://heroui.com/docs/components/calendar), [RangeCalendar](https://heroui.com/docs/components/range-calendar), and the date utilities, and only resolved by accident through `react-aria-components`. Install it explicitly if your package manager does not hoist it. This release also requires `react-aria-components@^1.21.1` and `react-aria@^3.52.1`, and no longer requires `@react-aria/i18n`.
 </Callout>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI to the
-  latest version" and your AI assistant will automatically compare versions and
-  apply the necessary changes. Learn more about the [HeroUI MCP
-  Server](https://heroui.com/docs/ui-for-agents/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI MCP Server](https://heroui.com/docs/ui-for-agents/mcp-server).
 </Callout>
 
 ## Features
 
 ### AvatarGroup
 
-[AvatarGroup](https://heroui.com/docs/components/avatar-group) stacks compound [Avatar](https://heroui.com/docs/components/avatar) children and passes `size`, `color`, and `variant` down to its direct children, so a group is styled in one place. `max` truncates the visible avatars and counts the rest, `isGrid` swaps the overlap for a wrapping grid, and `overlap` chooses between the default crescent clip (`"clip"`) and a solid outline (`"ring"`). For a known total from the server, render an explicit `AvatarGroup.Count` — it is not truncated by `max` and replaces the v2 `total` prop. The group carries no implicit `role="group"`; add `role` and a label when the stack is meaningful.
+[AvatarGroup](https://heroui.com/docs/components/avatar-group) stacks compound [Avatar](https://heroui.com/docs/components/avatar) children and passes `size`, `color`, and `variant` down to its direct children, so a group is styled in one place. `max` truncates the visible avatars and counts the rest, `isGrid` swaps the overlap for a wrapping grid, and `overlap` chooses between the default crescent clip (`"clip"`) and a solid outline (`"ring"`). For a known total from the server, render an explicit `AvatarGroup.Count`: it is not truncated by `max` and replaces the v2 `total` prop. The group carries no implicit `role="group"`; add `role` and a label when the stack is meaningful.
 
 - **AvatarGroup**: Add the `AvatarGroup` component with `max`, `isGrid`, `overlap`, context-driven `size` / `color` / `variant`, and an `AvatarGroup.Count` overflow indicator ([#6861](https://github.com/heroui-inc/heroui/pull/6861)).
 
@@ -80,13 +74,13 @@ Update to the latest version:
 
 ## Styles
 
-- **Dead classes removed**: Drop CSS classes that were never applied by any component — the unused `separator__*` element classes, `.checkbox--disabled`, `.radio--disabled`, and `.switch__label` ([Switch](https://heroui.com/docs/components/switch) composes the shared [Label](https://heroui.com/docs/components/label)). If you targeted any of these in a custom stylesheet, they never had an effect ([#6853](https://github.com/heroui-inc/heroui/pull/6853)).
+- **Dead classes removed**: Drop CSS classes that were never applied by any component - the unused `separator__*` element classes, `.checkbox--disabled`, `.radio--disabled`, and `.switch__label` ([Switch](https://heroui.com/docs/components/switch) composes the shared [Label](https://heroui.com/docs/components/label)). If you targeted any of these in a custom stylesheet, they never had an effect ([#6853](https://github.com/heroui-inc/heroui/pull/6853)).
 - **Fieldset**: Rename `fieldset__field_group` to `fieldset__field-group` for BEM consistency. Update any CSS override that targets the old class name ([#6853](https://github.com/heroui-inc/heroui/pull/6853)).
 
 ## Dependencies
 
 - **React Aria**: Upgrade to `react-aria-components@1.21.1` and `react-aria@3.52.1` ([#6848](https://github.com/heroui-inc/heroui/pull/6848)).
-- **Runtime dependencies**: Bump the packages that ship with `@heroui/react` — `@radix-ui/react-avatar` to `1.2.6`, which backs [Avatar](https://heroui.com/docs/components/avatar) and [AvatarGroup](https://heroui.com/docs/components/avatar-group), and `input-otp` to `1.5.0`, which backs [InputOTP](https://heroui.com/docs/components/input-otp) ([#6866](https://github.com/heroui-inc/heroui/pull/6866)).
+- **Runtime dependencies**: Bump the packages that ship with `@heroui/react` - `@radix-ui/react-avatar` to `1.2.6`, which backs [Avatar](https://heroui.com/docs/components/avatar) and [AvatarGroup](https://heroui.com/docs/components/avatar-group), and `input-otp` to `1.5.0`, which backs [InputOTP](https://heroui.com/docs/components/input-otp) ([#6866](https://github.com/heroui-inc/heroui/pull/6866)).
 - **Declarations**: Promote `@internationalized/date` to `peerDependencies`, drop the unused `tailwind-merge` dependency (it already ships transitively through `tailwind-variants`, and pinning it directly caused duplicate copies), and drop `@react-aria/i18n`, which nothing in the library referenced but every consumer had to install ([#6847](https://github.com/heroui-inc/heroui/pull/6847)).
 - **Security**: Pin the transitive `js-yaml` and `svgo` used by the build tooling to patched versions ([#6844](https://github.com/heroui-inc/heroui/pull/6844)).
 

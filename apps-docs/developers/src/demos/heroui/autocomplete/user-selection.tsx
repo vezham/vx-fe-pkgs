@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Key} from "@vezham/react-v3";
 
-import type { Key } from '@vezham/react-v3'
 import {
   Autocomplete,
   Avatar,
@@ -14,55 +13,51 @@ import {
   Label,
   ListBox,
   SearchField,
-  useFilter
-} from '@vezham/react-v3'
+  useFilter,
+} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function UserSelection() {
   const users = [
     {
-      avatarUrl:
-        'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg',
-      email: 'bob@heroui.com',
-      fallback: 'B',
-      id: '1',
-      name: 'Bob'
+      avatarUrl: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg",
+      email: "bob@heroui.com",
+      fallback: "B",
+      id: "1",
+      name: "Bob",
     },
     {
-      avatarUrl:
-        'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg',
-      email: 'fred@heroui.com',
-      fallback: 'F',
-      id: '2',
-      name: 'Fred'
+      avatarUrl: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg",
+      email: "fred@heroui.com",
+      fallback: "F",
+      id: "2",
+      name: "Fred",
     },
     {
-      avatarUrl:
-        'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/purple.jpg',
-      email: 'martha@heroui.com',
-      fallback: 'M',
-      id: '3',
-      name: 'Martha'
+      avatarUrl: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/purple.jpg",
+      email: "martha@heroui.com",
+      fallback: "M",
+      id: "3",
+      name: "Martha",
     },
     {
-      avatarUrl:
-        'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg',
-      email: 'john@heroui.com',
-      fallback: 'J',
-      id: '4',
-      name: 'John'
+      avatarUrl: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg",
+      email: "john@heroui.com",
+      fallback: "J",
+      id: "4",
+      name: "John",
     },
     {
-      avatarUrl:
-        'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg',
-      email: 'jane@heroui.com',
-      fallback: 'J',
-      id: '5',
-      name: 'Jane'
-    }
-  ]
+      avatarUrl: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg",
+      email: "jane@heroui.com",
+      fallback: "J",
+      id: "5",
+      name: "Jane",
+    },
+  ];
 
-  const [selectedKey, setSelectedKey] = useState<Key | null>(null)
-  const { contains } = useFilter({ sensitivity: 'base' })
+  const [selectedKey, setSelectedKey] = useState<Key | null>(null);
+  const {contains} = useFilter({sensitivity: "base"});
 
   return (
     <Autocomplete
@@ -70,27 +65,26 @@ export function UserSelection() {
       placeholder="Select a user"
       selectionMode="single"
       value={selectedKey}
-      onChange={setSelectedKey}>
+      onChange={setSelectedKey}
+    >
       <Label>User</Label>
       <Autocomplete.Trigger>
         <Autocomplete.Value>
-          {({ defaultChildren, isPlaceholder, state }) => {
+          {({defaultChildren, isPlaceholder, state}) => {
             if (isPlaceholder || state.selectedItems.length === 0) {
-              return defaultChildren
+              return defaultChildren;
             }
 
-            const selectedItems = state.selectedItems
+            const selectedItems = state.selectedItems;
 
             if (selectedItems.length > 1) {
-              return `${selectedItems.length} users selected`
+              return `${selectedItems.length} users selected`;
             }
 
-            const selectedItem = users.find(
-              user => user.id === selectedItems[0]?.key
-            )
+            const selectedItem = users.find((user) => user.id === selectedItems[0]?.key);
 
             if (!selectedItem) {
-              return defaultChildren
+              return defaultChildren;
             }
 
             return (
@@ -101,7 +95,7 @@ export function UserSelection() {
                 </Avatar>
                 <span>{selectedItem.name}</span>
               </div>
-            )
+            );
           }}
         </Autocomplete.Value>
         <Autocomplete.ClearButton />
@@ -109,20 +103,15 @@ export function UserSelection() {
       </Autocomplete.Trigger>
       <Autocomplete.Popover>
         <Autocomplete.Filter filter={contains}>
-          <SearchField
-            autoFocus
-            aria-label="Search users"
-            name="search"
-            variant="secondary">
+          <SearchField autoFocus aria-label="Search users" name="search" variant="secondary">
             <SearchField.Group>
               <SearchField.SearchIcon />
               <SearchField.Input placeholder="Search users..." />
               <SearchField.ClearButton />
             </SearchField.Group>
           </SearchField>
-          <ListBox
-            renderEmptyState={() => <EmptyState>No results found</EmptyState>}>
-            {users.map(user => (
+          <ListBox renderEmptyState={() => <EmptyState>No results found</EmptyState>}>
+            {users.map((user) => (
               <ListBox.Item key={user.id} id={user.id} textValue={user.name}>
                 <Avatar size="sm">
                   <AvatarImage src={user.avatarUrl} />
@@ -139,5 +128,5 @@ export function UserSelection() {
         </Autocomplete.Filter>
       </Autocomplete.Popover>
     </Autocomplete>
-  )
+  );
 }

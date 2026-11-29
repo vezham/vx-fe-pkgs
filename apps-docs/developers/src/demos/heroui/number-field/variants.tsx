@@ -1,14 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Label, NumberField } from '@vezham/react-v3'
+import {Label, NumberField} from "@vezham/react-v3";
 
 export function Variants() {
   return (
     <div className="flex flex-col gap-4">
-      <NumberField
-        defaultValue={100}
-        minValue={0}
-        name="primary-width"
-        variant="primary">
+      <NumberField defaultValue={100} minValue={0} name="primary-width" variant="primary">
         <Label>Primary variant</Label>
         <NumberField.Group>
           <NumberField.DecrementButton />
@@ -16,11 +12,7 @@ export function Variants() {
           <NumberField.IncrementButton />
         </NumberField.Group>
       </NumberField>
-      <NumberField
-        defaultValue={100}
-        minValue={0}
-        name="secondary-width"
-        variant="secondary">
+      <NumberField defaultValue={100} minValue={0} name="secondary-width" variant="secondary">
         <Label>Secondary variant</Label>
         <NumberField.Group>
           <NumberField.DecrementButton />
@@ -29,5 +21,5 @@ export function Variants() {
         </NumberField.Group>
       </NumberField>
     </div>
-  )
+  );
 }

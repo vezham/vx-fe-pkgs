@@ -1,30 +1,29 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Bell, Comment, Envelope } from '@gravity-ui/icons'
-import clsx from 'clsx'
-
-import { Checkbox, CheckboxGroup, Description, Label } from '@vezham/react-v3'
+import {Bell, Comment, Envelope} from "@gravity-ui/icons";
+import {Checkbox, CheckboxGroup, Description, Label} from "@vezham/react-v3";
+import clsx from "clsx";
 
 export function FeaturesAndAddOns() {
   const addOns = [
     {
-      description: 'Receive updates via email',
+      description: "Receive updates via email",
       icon: Envelope,
-      title: 'Email Notifications',
-      value: 'email'
+      title: "Email Notifications",
+      value: "email",
     },
     {
-      description: 'Get instant SMS notifications',
+      description: "Get instant SMS notifications",
       icon: Comment,
-      title: 'SMS Alerts',
-      value: 'sms'
+      title: "SMS Alerts",
+      value: "sms",
     },
     {
-      description: 'Browser and mobile push alerts',
+      description: "Browser and mobile push alerts",
       icon: Bell,
-      title: 'Push Notifications',
-      value: 'push'
-    }
-  ]
+      title: "Push Notifications",
+      value: "push",
+    },
+  ];
 
   return (
     <div className="flex w-full flex-col items-center gap-10 px-4 py-8">
@@ -33,20 +32,18 @@ export function FeaturesAndAddOns() {
           <Label>Notification preferences</Label>
           <Description>Choose how you want to receive updates</Description>
           <div className="flex flex-col gap-2">
-            {addOns.map(addon => (
-              <Checkbox
-                key={addon.value}
-                value={addon.value}
-                variant="secondary">
+            {addOns.map((addon) => (
+              <Checkbox key={addon.value} value={addon.value} variant="secondary">
                 <Checkbox.Content
                   className={clsx(
-                    'group bg-surface relative flex w-full flex-row items-start justify-start gap-4 rounded-3xl px-5 py-4 transition-all',
-                    'data-[selected=true]:bg-accent/10'
-                  )}>
+                    "group relative flex w-full flex-row items-start justify-start gap-4 rounded-3xl bg-surface px-5 py-4 transition-all",
+                    "data-[selected=true]:bg-accent/10",
+                  )}
+                >
                   <Checkbox.Control className="absolute end-4 top-3 size-5 rounded-full before:rounded-full">
                     <Checkbox.Indicator />
                   </Checkbox.Control>
-                  <addon.icon className="text-accent-soft-foreground size-5" />
+                  <addon.icon className="size-5 text-accent-soft-foreground" />
                   <div className="flex flex-col gap-1">
                     <span>{addon.title}</span>
                     <Description>{addon.description}</Description>
@@ -58,5 +55,5 @@ export function FeaturesAndAddOns() {
         </CheckboxGroup>
       </section>
     </div>
-  )
+  );
 }

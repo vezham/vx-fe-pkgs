@@ -1,11 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Button, Popover } from '@vezham/react-v3'
+import {Button, Popover} from "@vezham/react-v3";
 
 export function CustomStyles() {
   return (
     <Popover>
       <Button variant="secondary">Details</Button>
-      <Popover.Content className="border-border/80 bg-surface/90 dark:border-border/90 dark:bg-surface/85 max-w-56 overflow-hidden rounded-xl border p-0 shadow-xl ring-1 ring-black/5 backdrop-blur-xl dark:ring-white/10">
+      <Popover.Content className="max-w-56 overflow-hidden rounded-xl border border-border/80 bg-surface/90 p-0 shadow-xl ring-1 ring-black/5 backdrop-blur-xl dark:border-border/90 dark:bg-surface/85 dark:ring-white/10">
         <Popover.Dialog className="relative p-4">
           <div
             aria-hidden="true"
@@ -17,19 +17,15 @@ export function CustomStyles() {
           <dl className="relative mt-3 space-y-2 text-sm">
             <div className="flex justify-between gap-4">
               <dt className="text-muted">Save</dt>
-              <dd className="font-mono text-neutral-700 dark:text-neutral-300">
-                ⌘ S
-              </dd>
+              <dd className="font-mono text-neutral-700 dark:text-neutral-300">⌘ S</dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-muted">Search</dt>
-              <dd className="font-mono text-neutral-700 dark:text-neutral-300">
-                ⌘ K
-              </dd>
+              <dd className="font-mono text-neutral-700 dark:text-neutral-300">⌘ K</dd>
             </div>
           </dl>
         </Popover.Dialog>
       </Popover.Content>
     </Popover>
-  )
+  );
 }

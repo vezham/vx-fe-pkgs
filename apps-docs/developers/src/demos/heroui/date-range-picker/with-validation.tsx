@@ -1,29 +1,22 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import type { DateValue } from '@internationalized/date'
-import { getLocalTimeZone, today } from '@internationalized/date'
-import { useState } from 'react'
+import type {DateValue} from "@internationalized/date";
 
-import {
-  DateField,
-  DateRangePicker,
-  FieldError,
-  Label,
-  RangeCalendar
-} from '@vezham/react-v3'
+import {DateField, DateRangePicker, FieldError, Label, RangeCalendar} from "@vezham/react-v3";
+import {getLocalTimeZone, today} from "@internationalized/date";
+import {useState} from "react";
 
 type DateRange = {
-  start: DateValue
-  end: DateValue
-}
+  start: DateValue;
+  end: DateValue;
+};
 
 export function WithValidation() {
-  const [value, setValue] = useState<DateRange | null>(null)
-  const currentDate = today(getLocalTimeZone())
+  const [value, setValue] = useState<DateRange | null>(null);
+  const currentDate = today(getLocalTimeZone());
   const isInvalid =
-    value != null &&
-    (value.start.compare(currentDate) < 0 || value.end.compare(value.start) < 0)
+    value != null && (value.start.compare(currentDate) < 0 || value.end.compare(value.start) < 0);
 
   return (
     <DateRangePicker
@@ -34,15 +27,16 @@ export function WithValidation() {
       minValue={currentDate}
       startName="startDate"
       value={value}
-      onChange={setValue}>
+      onChange={setValue}
+    >
       <Label>Booking period</Label>
       <DateField.Group fullWidth>
         <DateField.Input slot="start">
-          {segment => <DateField.Segment segment={segment} />}
+          {(segment) => <DateField.Segment segment={segment} />}
         </DateField.Input>
         <DateRangePicker.RangeSeparator />
         <DateField.Input slot="end">
-          {segment => <DateField.Segment segment={segment} />}
+          {(segment) => <DateField.Segment segment={segment} />}
         </DateField.Input>
         <DateField.Suffix>
           <DateRangePicker.Trigger>
@@ -63,21 +57,19 @@ export function WithValidation() {
           </RangeCalendar.Header>
           <RangeCalendar.Grid>
             <RangeCalendar.GridHeader>
-              {day => (
-                <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
-              )}
+              {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
-              {date => <RangeCalendar.Cell date={date} />}
+              {(date) => <RangeCalendar.Cell date={date} />}
             </RangeCalendar.GridBody>
           </RangeCalendar.Grid>
           <RangeCalendar.YearPickerGrid>
             <RangeCalendar.YearPickerGridBody>
-              {({ year }) => <RangeCalendar.YearPickerCell year={year} />}
+              {({year}) => <RangeCalendar.YearPickerCell year={year} />}
             </RangeCalendar.YearPickerGridBody>
           </RangeCalendar.YearPickerGrid>
         </RangeCalendar>
       </DateRangePicker.Popover>
     </DateRangePicker>
-  )
+  );
 }

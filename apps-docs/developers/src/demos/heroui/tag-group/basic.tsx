@@ -1,14 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import {
-  PlanetEarth,
-  Rocket,
-  ShoppingBag,
-  SquareArticle
-} from '@gravity-ui/icons'
-
-import { Tag, TagGroup } from '@vezham/react-v3'
+import {PlanetEarth, Rocket, ShoppingBag, SquareArticle} from "@gravity-ui/icons";
+import {Tag, TagGroup} from "@vezham/react-v3";
 
 export function TagGroupBasic() {
   return (
@@ -32,5 +26,5 @@ export function TagGroupBasic() {
         </Tag>
       </TagGroup.List>
     </TagGroup>
-  )
+  );
 }

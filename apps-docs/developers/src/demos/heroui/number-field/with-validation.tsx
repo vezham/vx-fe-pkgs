@@ -1,26 +1,26 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import { Description, FieldError, Label, NumberField } from '@vezham/react-v3'
+import {Description, FieldError, Label, NumberField} from "@vezham/react-v3";
+import React from "react";
 
 export function WithValidation() {
-  const [value, setValue] = React.useState<number | undefined>(undefined)
-  const isInvalid = value !== undefined && (value < 0 || value > 100)
+  const [value, setValue] = React.useState<number | undefined>(undefined);
+  const isInvalid = value !== undefined && (value < 0 || value > 100);
 
   return (
     <div className="flex w-full max-w-64 flex-col gap-4">
       <NumberField
         isRequired
-        formatOptions={{ style: 'percent' }}
+        formatOptions={{style: "percent"}}
         isInvalid={isInvalid}
         maxValue={1}
         minValue={0}
         name="percentage"
         step={0.1}
         value={value}
-        onChange={setValue}>
+        onChange={setValue}
+      >
         <Label>Percentage</Label>
         <NumberField.Group>
           <NumberField.DecrementButton />
@@ -34,5 +34,5 @@ export function WithValidation() {
         )}
       </NumberField>
     </div>
-  )
+  );
 }

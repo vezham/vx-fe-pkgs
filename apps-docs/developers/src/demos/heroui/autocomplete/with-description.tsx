@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Key} from "@vezham/react-v3";
 
-import type { Key } from '@vezham/react-v3'
 import {
   Autocomplete,
   Description,
@@ -11,21 +10,22 @@ import {
   Label,
   ListBox,
   SearchField,
-  useFilter
-} from '@vezham/react-v3'
+  useFilter,
+} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function WithDescription() {
-  const [selectedKey, setSelectedKey] = useState<Key | null>(null)
-  const { contains } = useFilter({ sensitivity: 'base' })
+  const [selectedKey, setSelectedKey] = useState<Key | null>(null);
+  const {contains} = useFilter({sensitivity: "base"});
 
   const items = [
-    { id: 'florida', name: 'Florida' },
-    { id: 'delaware', name: 'Delaware' },
-    { id: 'california', name: 'California' },
-    { id: 'texas', name: 'Texas' },
-    { id: 'new-york', name: 'New York' },
-    { id: 'washington', name: 'Washington' }
-  ]
+    {id: "florida", name: "Florida"},
+    {id: "delaware", name: "Delaware"},
+    {id: "california", name: "California"},
+    {id: "texas", name: "Texas"},
+    {id: "new-york", name: "New York"},
+    {id: "washington", name: "Washington"},
+  ];
 
   return (
     <Autocomplete
@@ -33,7 +33,8 @@ export function WithDescription() {
       placeholder="Select one"
       selectionMode="single"
       value={selectedKey}
-      onChange={setSelectedKey}>
+      onChange={setSelectedKey}
+    >
       <Label>State</Label>
       <Autocomplete.Trigger>
         <Autocomplete.Value />
@@ -42,20 +43,15 @@ export function WithDescription() {
       </Autocomplete.Trigger>
       <Autocomplete.Popover>
         <Autocomplete.Filter filter={contains}>
-          <SearchField
-            autoFocus
-            aria-label="Search states"
-            name="search"
-            variant="secondary">
+          <SearchField autoFocus aria-label="Search states" name="search" variant="secondary">
             <SearchField.Group>
               <SearchField.SearchIcon />
               <SearchField.Input placeholder="Search states..." />
               <SearchField.ClearButton />
             </SearchField.Group>
           </SearchField>
-          <ListBox
-            renderEmptyState={() => <EmptyState>No results found</EmptyState>}>
-            {items.map(item => (
+          <ListBox renderEmptyState={() => <EmptyState>No results found</EmptyState>}>
+            {items.map((item) => (
               <ListBox.Item key={item.id} id={item.id} textValue={item.name}>
                 {item.name}
                 <ListBox.ItemIndicator />
@@ -66,5 +62,5 @@ export function WithDescription() {
       </Autocomplete.Popover>
       <Description>Select your state of residence</Description>
     </Autocomplete>
-  )
+  );
 }

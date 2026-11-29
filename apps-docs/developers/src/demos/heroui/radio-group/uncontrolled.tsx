@@ -1,19 +1,19 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import { Description, Label, Radio, RadioGroup } from '@vezham/react-v3'
+import {Description, Label, Radio, RadioGroup} from "@vezham/react-v3";
+import React from "react";
 
 export function Uncontrolled() {
-  const [selection, setSelection] = React.useState('pro')
+  const [selection, setSelection] = React.useState("pro");
 
   return (
     <div className="flex flex-col gap-4">
       <RadioGroup
         defaultValue="pro"
         name="plan-uncontrolled"
-        onChange={nextValue => setSelection(nextValue)}>
+        onChange={(nextValue) => setSelection(nextValue)}
+      >
         <Label>Subscription plan</Label>
         <Radio value="starter">
           <Radio.Content>
@@ -43,9 +43,9 @@ export function Uncontrolled() {
           <Description>Share access with up to 10 teammates</Description>
         </Radio>
       </RadioGroup>
-      <p className="text-muted text-sm">
+      <p className="text-sm text-muted">
         Last chosen plan: <span className="font-medium">{selection}</span>
       </p>
     </div>
-  )
+  );
 }

@@ -1,11 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Skeleton } from '@vezham/react-v3'
+import {Skeleton} from "@vezham/react-v3";
 
-const bone = 'animate-shine rounded-lg bg-neutral-200/90 dark:bg-neutral-800/90'
+const bone = "animate-shine rounded-lg bg-neutral-200/90 dark:bg-neutral-800/90";
 
 export function CustomStyles() {
   return (
-    <div className="border-border/80 bg-surface w-[250px] space-y-5 rounded-xl border p-4 shadow-sm ring-1 ring-black/5 dark:ring-white/10">
+    <div className="w-[250px] space-y-5 rounded-xl border border-border/80 bg-surface p-4 shadow-sm ring-1 ring-black/5 dark:ring-white/10">
       <Skeleton className={`h-32 ${bone}`} />
       <div className="space-y-3">
         <Skeleton className={`h-3 w-3/5 ${bone}`} />
@@ -13,5 +13,5 @@ export function CustomStyles() {
         <Skeleton className={`h-3 w-2/5 ${bone}`} />
       </div>
     </div>
-  )
+  );
 }

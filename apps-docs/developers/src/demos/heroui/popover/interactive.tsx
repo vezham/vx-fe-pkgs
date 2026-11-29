@@ -1,12 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
-
-import { Avatar, Button, Popover } from '@vezham/react-v3'
+import {Avatar, Button, Popover} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function PopoverInteractive() {
-  const [isFollowing, setIsFollowing] = useState(false)
+  const [isFollowing, setIsFollowing] = useState(false);
 
   return (
     <div className="flex items-center gap-6">
@@ -22,7 +21,7 @@ export function PopoverInteractive() {
             </Avatar>
             <div className="flex flex-col">
               <p className="text-sm font-medium">Sarah Johnson</p>
-              <p className="text-muted text-xs">@sarahj</p>
+              <p className="text-xs text-muted">@sarahj</p>
             </div>
           </div>
         </Popover.Trigger>
@@ -40,35 +39,35 @@ export function PopoverInteractive() {
                   </Avatar>
                   <div>
                     <p className="font-semibold">Sarah Johnson</p>
-                    <p className="text-muted text-sm">@sarahj</p>
+                    <p className="text-sm text-muted">@sarahj</p>
                   </div>
                 </div>
                 <Button
                   className="rounded-full"
                   size="sm"
-                  variant={isFollowing ? 'tertiary' : 'primary'}
-                  onPress={() => setIsFollowing(!isFollowing)}>
-                  {isFollowing ? 'Following' : 'Follow'}
+                  variant={isFollowing ? "tertiary" : "primary"}
+                  onPress={() => setIsFollowing(!isFollowing)}
+                >
+                  {isFollowing ? "Following" : "Follow"}
                 </Button>
               </div>
             </Popover.Heading>
-            <p className="text-muted mt-3 text-sm">
-              Product designer and creative director. Building beautiful
-              experiences that matter.
+            <p className="mt-3 text-sm text-muted">
+              Product designer and creative director. Building beautiful experiences that matter.
             </p>
             <div className="mt-3 flex gap-4">
               <div>
                 <span className="font-semibold">892</span>
-                <span className="text-muted ms-1 text-sm">Following</span>
+                <span className="ms-1 text-sm text-muted">Following</span>
               </div>
               <div>
                 <span className="font-semibold">12.5K</span>
-                <span className="text-muted ms-1 text-sm">Followers</span>
+                <span className="ms-1 text-sm text-muted">Followers</span>
               </div>
             </div>
           </Popover.Dialog>
         </Popover.Content>
       </Popover>
     </div>
-  )
+  );
 }

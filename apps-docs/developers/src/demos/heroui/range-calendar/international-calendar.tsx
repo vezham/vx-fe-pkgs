@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { I18nProvider } from 'react-aria-components'
-
-import { RangeCalendar } from '@vezham/react-v3'
+import {RangeCalendar} from "@vezham/react-v3";
+import {I18nProvider} from "react-aria-components";
 
 export function InternationalCalendar() {
   return (
@@ -19,18 +18,18 @@ export function InternationalCalendar() {
         </RangeCalendar.Header>
         <RangeCalendar.Grid>
           <RangeCalendar.GridHeader>
-            {day => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+            {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
           </RangeCalendar.GridHeader>
           <RangeCalendar.GridBody>
-            {date => <RangeCalendar.Cell date={date} />}
+            {(date) => <RangeCalendar.Cell date={date} />}
           </RangeCalendar.GridBody>
         </RangeCalendar.Grid>
         <RangeCalendar.YearPickerGrid>
           <RangeCalendar.YearPickerGridBody>
-            {({ year }) => <RangeCalendar.YearPickerCell year={year} />}
+            {({year}) => <RangeCalendar.YearPickerCell year={year} />}
           </RangeCalendar.YearPickerGridBody>
         </RangeCalendar.YearPickerGrid>
       </RangeCalendar>
     </I18nProvider>
-  )
+  );
 }

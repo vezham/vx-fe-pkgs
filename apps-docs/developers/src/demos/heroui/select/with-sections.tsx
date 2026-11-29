@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Header, Label, ListBox, Select, Separator } from '@vezham/react-v3'
+import {Header, Label, ListBox, Select, Separator} from "@vezham/react-v3";
 
 export function WithSections() {
   return (
@@ -73,5 +73,5 @@ export function WithSections() {
         </ListBox>
       </Select.Popover>
     </Select>
-  )
+  );
 }

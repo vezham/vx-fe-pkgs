@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Button, Popover } from '@vezham/react-v3'
+import {Button, Popover} from "@vezham/react-v3";
 
 export function PopoverPlacement() {
   return (
@@ -31,7 +31,7 @@ export function PopoverPlacement() {
       </Popover>
 
       <div className="flex items-center justify-center">
-        <span className="text-muted text-sm">Click buttons</span>
+        <span className="text-sm text-muted">Click buttons</span>
       </div>
 
       <Popover>
@@ -60,5 +60,5 @@ export function PopoverPlacement() {
       </Popover>
       <div />
     </div>
-  )
+  );
 }

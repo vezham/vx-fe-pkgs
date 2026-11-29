@@ -1,17 +1,17 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Color} from "@vezham/react-v3";
 
-import type { Color } from '@vezham/react-v3'
-import { ColorField, ColorSwatch, Label, parseColor } from '@vezham/react-v3'
+import {ColorField, ColorSwatch, Label, parseColor} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function ChannelEditing() {
-  const [color, setColor] = useState<Color | null>(parseColor('#7F007F'))
+  const [color, setColor] = useState<Color | null>(parseColor("#7F007F"));
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-muted text-sm">Edit individual HSL channels:</p>
+      <p className="text-sm text-muted">Edit individual HSL channels:</p>
       <div className="flex gap-4">
         <ColorField
           channel="hue"
@@ -19,7 +19,8 @@ export function ChannelEditing() {
           colorSpace="hsl"
           name="hue"
           value={color}
-          onChange={setColor}>
+          onChange={setColor}
+        >
           <Label>Hue</Label>
           <ColorField.Group>
             <ColorField.Input />
@@ -31,12 +32,13 @@ export function ChannelEditing() {
           colorSpace="hsl"
           name="saturation"
           value={color}
-          onChange={setColor}>
+          onChange={setColor}
+        >
           <Label>Saturation</Label>
           <ColorField.Group>
             <ColorField.Input />
             <ColorField.Suffix>
-              <span className="text-muted text-sm">%</span>
+              <span className="text-sm text-muted">%</span>
             </ColorField.Suffix>
           </ColorField.Group>
         </ColorField>
@@ -46,22 +48,21 @@ export function ChannelEditing() {
           colorSpace="hsl"
           name="lightness"
           value={color}
-          onChange={setColor}>
+          onChange={setColor}
+        >
           <Label>Lightness</Label>
           <ColorField.Group>
             <ColorField.Input />
             <ColorField.Suffix>
-              <span className="text-muted text-sm">%</span>
+              <span className="text-sm text-muted">%</span>
             </ColorField.Suffix>
           </ColorField.Group>
         </ColorField>
       </div>
       <div className="flex items-center gap-2">
         <ColorSwatch color={color ?? undefined} size="md" />
-        <span className="text-sm">
-          Current: {color ? color.toString('hex') : '(empty)'}
-        </span>
+        <span className="text-sm">Current: {color ? color.toString("hex") : "(empty)"}</span>
       </div>
     </div>
-  )
+  );
 }

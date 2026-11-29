@@ -1,12 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
-
-import { Button, Sheet } from '@vezham/react-v3'
+import {Button, Sheet} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function Controlled() {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div className="flex flex-col items-start gap-4">
@@ -14,16 +13,13 @@ export function Controlled() {
         <Button size="sm" variant="secondary" onPress={() => setIsOpen(true)}>
           Open Sheet
         </Button>
-        <Button
-          size="sm"
-          variant="secondary"
-          onPress={() => setIsOpen(!isOpen)}>
+        <Button size="sm" variant="secondary" onPress={() => setIsOpen(!isOpen)}>
           Toggle
         </Button>
-        <p className="text-muted text-xs">
-          Status:{' '}
-          <span className="text-foreground font-mono font-medium">
-            {isOpen ? 'open' : 'closed'}
+        <p className="text-xs text-muted">
+          Status:{" "}
+          <span className="font-mono font-medium text-foreground">
+            {isOpen ? "open" : "closed"}
           </span>
         </p>
       </div>
@@ -38,10 +34,9 @@ export function Controlled() {
                 <Sheet.Heading>Controlled Sheet</Sheet.Heading>
               </Sheet.Header>
               <Sheet.Body>
-                <p className="text-muted text-sm">
-                  This sheet is controlled via <code>isOpen</code> and{' '}
-                  <code>onOpenChange</code> props. The parent manages the state
-                  externally.
+                <p className="text-sm text-muted">
+                  This sheet is controlled via <code>isOpen</code> and <code>onOpenChange</code>{" "}
+                  props. The parent manages the state externally.
                 </p>
               </Sheet.Body>
               <Sheet.Footer>
@@ -54,5 +49,5 @@ export function Controlled() {
         </Sheet.Backdrop>
       </Sheet>
     </div>
-  )
+  );
 }

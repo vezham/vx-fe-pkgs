@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Description, Label, TimeField } from '@vezham/react-v3'
+import {Description, Label, TimeField} from "@vezham/react-v3";
 
 export function Required() {
   return (
@@ -9,20 +9,16 @@ export function Required() {
       <TimeField isRequired className="w-[256px]" name="time">
         <Label>Time</Label>
         <TimeField.Group>
-          <TimeField.Input>
-            {segment => <TimeField.Segment segment={segment} />}
-          </TimeField.Input>
+          <TimeField.Input>{(segment) => <TimeField.Segment segment={segment} />}</TimeField.Input>
         </TimeField.Group>
       </TimeField>
       <TimeField isRequired className="w-[256px]" name="appointment-time">
         <Label>Appointment time</Label>
         <TimeField.Group>
-          <TimeField.Input>
-            {segment => <TimeField.Segment segment={segment} />}
-          </TimeField.Input>
+          <TimeField.Input>{(segment) => <TimeField.Segment segment={segment} />}</TimeField.Input>
         </TimeField.Group>
         <Description>Required field</Description>
       </TimeField>
     </div>
-  )
+  );
 }

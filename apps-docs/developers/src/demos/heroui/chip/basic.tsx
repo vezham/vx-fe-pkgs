@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Chip } from '@vezham/react-v3'
+import {Chip} from "@vezham/react-v3";
 
 export function ChipBasic() {
   return (
@@ -10,5 +10,5 @@ export function ChipBasic() {
       <Chip color="warning">Warning</Chip>
       <Chip color="danger">Danger</Chip>
     </div>
-  )
+  );
 }

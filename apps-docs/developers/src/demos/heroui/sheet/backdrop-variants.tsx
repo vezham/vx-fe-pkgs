@@ -1,19 +1,17 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Button, Sheet } from '@vezham/react-v3'
+import {Button, Sheet} from "@vezham/react-v3";
 
 export function BackdropVariants() {
-  const variants = ['opaque', 'blur', 'transparent'] as const
+  const variants = ["opaque", "blur", "transparent"] as const;
 
   return (
     <div className="flex flex-wrap gap-4">
-      {variants.map(v => (
+      {variants.map((v) => (
         <Sheet key={v}>
           <Sheet.Trigger>
-            <Button variant="secondary">
-              {v.charAt(0).toUpperCase() + v.slice(1)}
-            </Button>
+            <Button variant="secondary">{v.charAt(0).toUpperCase() + v.slice(1)}</Button>
           </Sheet.Trigger>
           <Sheet.Backdrop variant={v}>
             <Sheet.Content className="mx-auto max-h-[95vh] max-w-[420px]">
@@ -21,14 +19,11 @@ export function BackdropVariants() {
                 <Sheet.Handle />
                 <Sheet.CloseTrigger />
                 <Sheet.Header>
-                  <Sheet.Heading>
-                    Backdrop: {v.charAt(0).toUpperCase() + v.slice(1)}
-                  </Sheet.Heading>
+                  <Sheet.Heading>Backdrop: {v.charAt(0).toUpperCase() + v.slice(1)}</Sheet.Heading>
                 </Sheet.Header>
                 <Sheet.Body>
-                  <p className="text-muted text-sm">
-                    This sheet uses the{' '}
-                    <code className="text-foreground">{v}</code> backdrop
+                  <p className="text-sm text-muted">
+                    This sheet uses the <code className="text-foreground">{v}</code> backdrop
                     variant.
                   </p>
                 </Sheet.Body>
@@ -43,5 +38,5 @@ export function BackdropVariants() {
         </Sheet>
       ))}
     </div>
-  )
+  );
 }

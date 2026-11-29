@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Checkbox, CheckboxGroup, Description, Label } from '@vezham/react-v3'
+import {Checkbox, CheckboxGroup, Description, Label} from "@vezham/react-v3";
 
 export function WithCustomIndicator() {
   return (
@@ -12,7 +12,7 @@ export function WithCustomIndicator() {
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator>
-              {({ isSelected }) =>
+              {({isSelected}) =>
                 isSelected ? (
                   <svg
                     aria-hidden="true"
@@ -20,7 +20,8 @@ export function WithCustomIndicator() {
                     stroke="currentColor"
                     strokeLinecap="round"
                     strokeWidth={2}
-                    viewBox="0 0 24 24">
+                    viewBox="0 0 24 24"
+                  >
                     <path d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 ) : null
@@ -35,7 +36,7 @@ export function WithCustomIndicator() {
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator>
-              {({ isSelected }) =>
+              {({isSelected}) =>
                 isSelected ? (
                   <svg
                     aria-hidden="true"
@@ -43,7 +44,8 @@ export function WithCustomIndicator() {
                     stroke="currentColor"
                     strokeLinecap="round"
                     strokeWidth={2}
-                    viewBox="0 0 24 24">
+                    viewBox="0 0 24 24"
+                  >
                     <path d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 ) : null
@@ -55,5 +57,5 @@ export function WithCustomIndicator() {
         <Description>Get weekly newsletters</Description>
       </Checkbox>
     </CheckboxGroup>
-  )
+  );
 }

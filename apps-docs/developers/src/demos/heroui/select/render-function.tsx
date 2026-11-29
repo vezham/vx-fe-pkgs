@@ -1,14 +1,15 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Label, ListBox, Select } from '@vezham/react-v3'
+import {Label, ListBox, Select} from "@vezham/react-v3";
 
 export function RenderFunction() {
   return (
     <Select
       className="w-[256px]"
       placeholder="Select one"
-      render={props => <div {...props} data-custom="foo" />}>
+      render={(props) => <div {...props} data-custom="foo" />}
+    >
       <Label>State</Label>
       <Select.Trigger>
         <Select.Value />
@@ -43,5 +44,5 @@ export function RenderFunction() {
         </ListBox>
       </Select.Popover>
     </Select>
-  )
+  );
 }

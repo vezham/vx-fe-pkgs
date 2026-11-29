@@ -1,8 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { FloppyDisk } from '@gravity-ui/icons'
-
+import {FloppyDisk} from "@gravity-ui/icons";
 import {
   Button,
   Description,
@@ -13,22 +12,22 @@ import {
   Input,
   Label,
   TextArea,
-  TextField
-} from '@vezham/react-v3'
+  TextField,
+} from "@vezham/react-v3";
 
 export function Basic() {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const formData = new FormData(e.currentTarget)
-    const data: Record<string, string> = {}
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const data: Record<string, string> = {};
 
     // Convert FormData to plain object
     formData.forEach((value, key) => {
-      data[key] = value.toString()
-    })
+      data[key] = value.toString();
+    });
 
-    alert('Form submitted successfully!')
-  }
+    alert("Form submitted successfully!");
+  };
 
   return (
     <Form className="w-full max-w-96" onSubmit={onSubmit}>
@@ -39,13 +38,14 @@ export function Basic() {
           <TextField
             isRequired
             name="name"
-            validate={value => {
+            validate={(value) => {
               if (value.length < 3) {
-                return 'Name must be at least 3 characters'
+                return "Name must be at least 3 characters";
               }
 
-              return null
-            }}>
+              return null;
+            }}
+          >
             <Label>Name</Label>
             <Input placeholder="John Doe" />
             <FieldError />
@@ -58,13 +58,14 @@ export function Basic() {
           <TextField
             isRequired
             name="bio"
-            validate={value => {
+            validate={(value) => {
               if (value.length < 10) {
-                return 'Bio must be at least 10 characters'
+                return "Bio must be at least 10 characters";
               }
 
-              return null
-            }}>
+              return null;
+            }}
+          >
             <Label>Bio</Label>
             <TextArea placeholder="Tell us about yourself..." />
             <Description>Minimum 10 characters</Description>
@@ -82,5 +83,5 @@ export function Basic() {
         </Fieldset.Actions>
       </Fieldset>
     </Form>
-  )
+  );
 }

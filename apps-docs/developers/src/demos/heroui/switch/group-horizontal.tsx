@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Switch, SwitchGroup } from '@vezham/react-v3'
+import {Switch, SwitchGroup} from "@vezham/react-v3";
 
 export function GroupHorizontal() {
   return (
@@ -29,5 +29,5 @@ export function GroupHorizontal() {
         </Switch.Content>
       </Switch>
     </SwitchGroup>
-  )
+  );
 }

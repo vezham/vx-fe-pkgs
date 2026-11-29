@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Button, Dropdown, Kbd, Label } from '@vezham/react-v3'
+import {Button, Dropdown, Kbd, Label} from "@vezham/react-v3";
 
 export function WithKeyboardShortcuts() {
   return (
@@ -10,7 +10,7 @@ export function WithKeyboardShortcuts() {
         Actions
       </Button>
       <Dropdown.Popover>
-        <Dropdown.Menu onAction={key => console.log(`Selected: ${key}`)}>
+        <Dropdown.Menu onAction={(key) => console.log(`Selected: ${key}`)}>
           <Dropdown.Item id="new" textValue="New">
             <Label>New</Label>
             <Kbd className="ms-auto" slot="keyboard" variant="light">
@@ -43,5 +43,5 @@ export function WithKeyboardShortcuts() {
         </Dropdown.Menu>
       </Dropdown.Popover>
     </Dropdown>
-  )
+  );
 }

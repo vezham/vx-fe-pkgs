@@ -1,14 +1,15 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Calendar } from '@vezham/react-v3'
+import {Calendar} from "@vezham/react-v3";
 
 export function MultipleMonths() {
   return (
     <Calendar
       aria-label="Trip dates"
       className="@container-normal w-full max-w-none overflow-x-auto"
-      visibleDuration={{ months: 2 }}>
+      visibleDuration={{months: 2}}
+    >
       <div className="mx-auto flex w-max gap-8">
         <div className="w-64">
           <Calendar.Header>
@@ -18,29 +19,25 @@ export function MultipleMonths() {
           </Calendar.Header>
           <Calendar.Grid>
             <Calendar.GridHeader>
-              {day => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+              {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
             </Calendar.GridHeader>
-            <Calendar.GridBody>
-              {date => <Calendar.Cell date={date} />}
-            </Calendar.GridBody>
+            <Calendar.GridBody>{(date) => <Calendar.Cell date={date} />}</Calendar.GridBody>
           </Calendar.Grid>
         </div>
         <div className="w-64">
           <Calendar.Header>
             <div className="size-6" />
-            <Calendar.Heading className="flex-none" offset={{ months: 1 }} />
+            <Calendar.Heading className="flex-none" offset={{months: 1}} />
             <Calendar.NavButton slot="next" />
           </Calendar.Header>
-          <Calendar.Grid offset={{ months: 1 }}>
+          <Calendar.Grid offset={{months: 1}}>
             <Calendar.GridHeader>
-              {day => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+              {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
             </Calendar.GridHeader>
-            <Calendar.GridBody>
-              {date => <Calendar.Cell date={date} />}
-            </Calendar.GridBody>
+            <Calendar.GridBody>{(date) => <Calendar.Cell date={date} />}</Calendar.GridBody>
           </Calendar.Grid>
         </div>
       </div>
     </Calendar>
-  )
+  );
 }

@@ -1,20 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import {
-  ArrowUturnCcwLeft,
-  ArrowUturnCwRight,
-  Bold,
-  Italic,
-  Underline
-} from '@gravity-ui/icons'
-
+import {ArrowUturnCcwLeft, ArrowUturnCwRight, Bold, Italic, Underline} from "@gravity-ui/icons";
 import {
   Button,
   ButtonGroup,
   Separator,
   ToggleButton,
   ToggleButtonGroup,
-  Toolbar
-} from '@vezham/react-v3'
+  Toolbar,
+} from "@vezham/react-v3";
 
 export function Vertical() {
   return (
@@ -43,5 +36,5 @@ export function Vertical() {
         </Button>
       </ButtonGroup>
     </Toolbar>
-  )
+  );
 }

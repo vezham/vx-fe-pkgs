@@ -1,38 +1,35 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Person } from '@gravity-ui/icons'
-
-import { Avatar, Separator } from '@vezham/react-v3'
+import {Person} from "@gravity-ui/icons";
+import {Avatar, Separator} from "@vezham/react-v3";
 
 export function Variants() {
-  const colors = ['accent', 'default', 'success', 'warning', 'danger'] as const
+  const colors = ["accent", "default", "success", "warning", "danger"] as const;
   const variants = [
-    { content: 'AG', label: 'letter', type: 'letter' },
-    { content: 'AG', label: 'letter soft', type: 'letter-soft' },
-    { content: <Person />, label: 'icon', type: 'icon' },
-    { content: <Person />, label: 'icon soft', type: 'icon-soft' },
+    {content: "AG", label: "letter", type: "letter"},
+    {content: "AG", label: "letter soft", type: "letter-soft"},
+    {content: <Person />, label: "icon", type: "icon"},
+    {content: <Person />, label: "icon soft", type: "icon-soft"},
     {
       content: [
-        'https://img.heroui.chat/image/avatar?w=400&h=400&u=3',
-        'https://img.heroui.chat/image/avatar?w=400&h=400&u=4',
-        'https://img.heroui.chat/image/avatar?w=400&h=400&u=5',
-        'https://img.heroui.chat/image/avatar?w=400&h=400&u=8',
-        'https://img.heroui.chat/image/avatar?w=400&h=400&u=16'
+        "https://img.heroui.chat/image/avatar?w=400&h=400&u=3",
+        "https://img.heroui.chat/image/avatar?w=400&h=400&u=4",
+        "https://img.heroui.chat/image/avatar?w=400&h=400&u=5",
+        "https://img.heroui.chat/image/avatar?w=400&h=400&u=8",
+        "https://img.heroui.chat/image/avatar?w=400&h=400&u=16",
       ],
-      label: 'img',
-      type: 'img'
-    }
-  ] as const
+      label: "img",
+      type: "img",
+    },
+  ] as const;
 
   return (
     <div className="flex flex-col gap-4">
       {/* Color labels header */}
       <div className="flex items-center gap-3">
         <div className="w-24 shrink-0" />
-        {colors.map(color => (
-          <div
-            key={color}
-            className="flex w-20 shrink-0 items-center justify-center">
-            <span className="text-muted text-xs capitalize">{color}</span>
+        {colors.map((color) => (
+          <div key={color} className="flex w-20 shrink-0 items-center justify-center">
+            <span className="text-xs text-muted capitalize">{color}</span>
           </div>
         ))}
       </div>
@@ -40,31 +37,19 @@ export function Variants() {
       <Separator />
 
       {/* Variant rows */}
-      {variants.map(variant => (
+      {variants.map((variant) => (
         <div key={variant.label} className="flex items-center gap-3">
-          <div className="text-muted w-24 shrink-0 text-sm">
-            {variant.label}
-          </div>
+          <div className="w-24 shrink-0 text-sm text-muted">{variant.label}</div>
           {colors.map((color, colorIndex) => (
-            <div
-              key={color}
-              className="flex w-20 shrink-0 items-center justify-center">
-              <Avatar
-                color={color}
-                variant={variant.type.includes('soft') ? 'soft' : undefined}>
-                {variant.type === 'img' ? (
+            <div key={color} className="flex w-20 shrink-0 items-center justify-center">
+              <Avatar color={color} variant={variant.type.includes("soft") ? "soft" : undefined}>
+                {variant.type === "img" ? (
                   <>
                     <Avatar.Image
                       alt={`Avatar ${color}`}
-                      src={
-                        Array.isArray(variant.content)
-                          ? variant.content[colorIndex]
-                          : ''
-                      }
+                      src={Array.isArray(variant.content) ? variant.content[colorIndex] : ""}
                     />
-                    <Avatar.Fallback>
-                      {color.charAt(0).toUpperCase()}
-                    </Avatar.Fallback>
+                    <Avatar.Fallback>{color.charAt(0).toUpperCase()}</Avatar.Fallback>
                   </>
                 ) : (
                   <Avatar.Fallback>{variant.content}</Avatar.Fallback>
@@ -75,5 +60,5 @@ export function Variants() {
         </div>
       ))}
     </div>
-  )
+  );
 }

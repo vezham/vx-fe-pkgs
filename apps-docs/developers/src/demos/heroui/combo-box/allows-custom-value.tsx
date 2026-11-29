@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { ComboBox, Description, Input, Label, ListBox } from '@vezham/react-v3'
+import {ComboBox, Description, Input, Label, ListBox} from "@vezham/react-v3";
 
 export function AllowsCustomValue() {
   return (
@@ -39,9 +39,7 @@ export function AllowsCustomValue() {
           </ListBox.Item>
         </ListBox>
       </ComboBox.Popover>
-      <Description>
-        You can type any animal name, even if it's not in the list
-      </Description>
+      <Description>You can type any animal name, even if it's not in the list</Description>
     </ComboBox>
-  )
+  );
 }

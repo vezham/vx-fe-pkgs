@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { ArrowRight } from '@gravity-ui/icons'
-
-import { Button, Dropdown, Label } from '@vezham/react-v3'
+import {ArrowRight} from "@gravity-ui/icons";
+import {Button, Dropdown, Label} from "@vezham/react-v3";
 
 export function WithCustomSubmenuIndicator() {
   return (
@@ -12,7 +11,7 @@ export function WithCustomSubmenuIndicator() {
         Share
       </Button>
       <Dropdown.Popover>
-        <Dropdown.Menu onAction={key => console.log(`Selected: ${key}`)}>
+        <Dropdown.Menu onAction={(key) => console.log(`Selected: ${key}`)}>
           <Dropdown.Item id="copy-link" textValue="Copy Link">
             <Label>Copy Link</Label>
           </Dropdown.Item>
@@ -23,7 +22,7 @@ export function WithCustomSubmenuIndicator() {
             <Dropdown.Item id="share" textValue="Share">
               <Label>More options</Label>
               <Dropdown.SubmenuIndicator>
-                <ArrowRight className="text-muted size-3.5" />
+                <ArrowRight className="size-3.5 text-muted" />
               </Dropdown.SubmenuIndicator>
             </Dropdown.Item>
             <Dropdown.Popover>
@@ -39,13 +38,14 @@ export function WithCustomSubmenuIndicator() {
                     <Label>Email</Label>
                     <Dropdown.SubmenuIndicator>
                       <svg
-                        className="text-muted size-3.5"
+                        className="size-3.5 text-muted"
                         fill="none"
                         stroke="currentColor"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         strokeWidth="2"
-                        viewBox="0 0 24 24">
+                        viewBox="0 0 24 24"
+                      >
                         <path d="M9 18l6-6-6-6" />
                       </svg>
                     </Dropdown.SubmenuIndicator>
@@ -83,5 +83,5 @@ export function WithCustomSubmenuIndicator() {
         </Dropdown.Menu>
       </Dropdown.Popover>
     </Dropdown>
-  )
+  );
 }

@@ -1,7 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Icon } from '@iconify/react'
-
-import { Button } from '@vezham/react-v3'
+import {Button} from "@vezham/react-v3";
+import {Icon} from "@iconify/react";
 
 export function Social() {
   return (
@@ -19,5 +18,5 @@ export function Social() {
         Sign in with Apple
       </Button>
     </div>
-  )
+  );
 }

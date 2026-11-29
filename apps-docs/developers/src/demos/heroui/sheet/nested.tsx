@@ -1,9 +1,9 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Button, Sheet } from '@vezham/react-v3'
+import {Button, Sheet} from "@vezham/react-v3";
 
-const NESTED_DIALOG_HEIGHT = 'h-[320px]'
+const NESTED_DIALOG_HEIGHT = "h-[320px]";
 
 export function Nested() {
   return (
@@ -20,9 +20,9 @@ export function Nested() {
               <Sheet.Heading>Parent Sheet</Sheet.Heading>
             </Sheet.Header>
             <Sheet.Body className="flex flex-col justify-between pb-4">
-              <p className="text-muted mb-4 text-sm">
-                This is the parent sheet. Open a nested sheet from here — the
-                parent will scale down and the child slides on top.
+              <p className="mb-4 text-sm text-muted">
+                This is the parent sheet. Open a nested sheet from here — the parent will scale down
+                and the child slides on top.
               </p>
               <Sheet.NestedRoot>
                 <Sheet.Trigger>
@@ -39,10 +39,9 @@ export function Nested() {
                         <Sheet.Heading>Nested Sheet</Sheet.Heading>
                       </Sheet.Header>
                       <Sheet.Body>
-                        <p className="text-muted mb-4 text-sm">
-                          This is a nested sheet that sits on top of the parent.
-                          Drag it down to dismiss and return to the parent
-                          sheet.
+                        <p className="mb-4 text-sm text-muted">
+                          This is a nested sheet that sits on top of the parent. Drag it down to
+                          dismiss and return to the parent sheet.
                         </p>
                         <Sheet.NestedRoot>
                           <Sheet.Trigger>
@@ -59,10 +58,9 @@ export function Nested() {
                                   <Sheet.Heading>Third Level</Sheet.Heading>
                                 </Sheet.Header>
                                 <Sheet.Body>
-                                  <p className="text-muted text-sm">
-                                    Three levels deep! Each parent sheet scales
-                                    down as the next one opens, creating a
-                                    stacking effect.
+                                  <p className="text-sm text-muted">
+                                    Three levels deep! Each parent sheet scales down as the next one
+                                    opens, creating a stacking effect.
                                   </p>
                                 </Sheet.Body>
                                 <Sheet.Footer>
@@ -89,5 +87,5 @@ export function Nested() {
         </Sheet.Content>
       </Sheet.Backdrop>
     </Sheet>
-  )
+  );
 }

@@ -1,13 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import {
-  Ban,
-  Check,
-  CircleFill,
-  CircleInfo,
-  TriangleExclamation
-} from '@gravity-ui/icons'
-
-import { Chip } from '@vezham/react-v3'
+import {Ban, Check, CircleFill, CircleInfo, TriangleExclamation} from "@gravity-ui/icons";
+import {Chip} from "@vezham/react-v3";
 
 export function ChipStatuses() {
   return (
@@ -50,5 +43,5 @@ export function ChipStatuses() {
         </Chip>
       </div>
     </div>
-  )
+  );
 }

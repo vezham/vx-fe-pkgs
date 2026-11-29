@@ -1,13 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Globe, Plus, TrashBin } from '@gravity-ui/icons'
-
-import { Button, ButtonGroup } from '@vezham/react-v3'
+import {Globe, Plus, TrashBin} from "@gravity-ui/icons";
+import {Button, ButtonGroup} from "@vezham/react-v3";
 
 export function WithIcons() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col items-start gap-2">
-        <p className="text-muted text-sm">With icons</p>
+        <p className="text-sm text-muted">With icons</p>
         <ButtonGroup variant="secondary">
           <Button>
             <Globe />
@@ -26,7 +25,7 @@ export function WithIcons() {
         </ButtonGroup>
       </div>
       <div className="flex flex-col items-start gap-2">
-        <p className="text-muted text-sm">Icon only buttons</p>
+        <p className="text-sm text-muted">Icon only buttons</p>
         <ButtonGroup variant="tertiary">
           <Button isIconOnly aria-label="Search">
             <Globe />
@@ -42,5 +41,5 @@ export function WithIcons() {
         </ButtonGroup>
       </div>
     </div>
-  )
+  );
 }

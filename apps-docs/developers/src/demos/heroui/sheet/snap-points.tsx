@@ -1,9 +1,9 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Button, Sheet } from '@vezham/react-v3'
+import {Button, Sheet} from "@vezham/react-v3";
 
-const snapPointValues = ['148px', '355px']
+const snapPointValues = ["148px", "355px"];
 
 export function SnapPoints() {
   return (
@@ -20,15 +20,14 @@ export function SnapPoints() {
             </Sheet.Header>
             <Sheet.Body>
               <div className="flex flex-col gap-4">
-                <p className="text-muted text-sm">
-                  This sheet opens at 148px and snaps again at 355px. Dragging
-                  past the last detent reveals the full sheet, and the backdrop
-                  fades in after that point.
+                <p className="text-sm text-muted">
+                  This sheet opens at 148px and snaps again at 355px. Dragging past the last detent
+                  reveals the full sheet, and the backdrop fades in after that point.
                 </p>
-                {Array.from({ length: 6 }).map((_, i) => (
-                  <p key={i} className="text-muted text-sm">
+                {Array.from({length: 6}).map((_, i) => (
+                  <p key={i} className="text-sm text-muted">
                     {i === 0
-                      ? 'Swipe up to reveal more content and fade the backdrop in.'
+                      ? "Swipe up to reveal more content and fade the backdrop in."
                       : `More content at this level (${i + 1}).`}
                   </p>
                 ))}
@@ -38,5 +37,5 @@ export function SnapPoints() {
         </Sheet.Content>
       </Sheet.Backdrop>
     </Sheet>
-  )
+  );
 }

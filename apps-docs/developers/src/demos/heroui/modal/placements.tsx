@@ -1,16 +1,15 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Rocket } from '@gravity-ui/icons'
-
-import { Button, Modal } from '@vezham/react-v3'
+import {Rocket} from "@gravity-ui/icons";
+import {Button, Modal} from "@vezham/react-v3";
 
 export function Placements() {
-  const placements = ['auto', 'top', 'center', 'bottom'] as const
+  const placements = ["auto", "top", "center", "bottom"] as const;
 
   return (
     <div className="flex flex-wrap gap-4">
-      {placements.map(placement => (
+      {placements.map((placement) => (
         <Modal key={placement}>
           <Button variant="secondary">
             {placement.charAt(0).toUpperCase() + placement.slice(1)}
@@ -24,15 +23,13 @@ export function Placements() {
                     <Rocket className="size-5" />
                   </Modal.Icon>
                   <Modal.Heading>
-                    Placement:{' '}
-                    {placement.charAt(0).toUpperCase() + placement.slice(1)}
+                    Placement: {placement.charAt(0).toUpperCase() + placement.slice(1)}
                   </Modal.Heading>
                 </Modal.Header>
                 <Modal.Body>
                   <p>
-                    This modal uses the <code>{placement}</code> placement
-                    option. Try different placements to see how the modal
-                    positions itself on the screen.
+                    This modal uses the <code>{placement}</code> placement option. Try different
+                    placements to see how the modal positions itself on the screen.
                   </p>
                 </Modal.Body>
                 <Modal.Footer>
@@ -46,5 +43,5 @@ export function Placements() {
         </Modal>
       ))}
     </div>
-  )
+  );
 }

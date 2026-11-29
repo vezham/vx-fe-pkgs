@@ -1,9 +1,9 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Button, Sheet } from '@vezham/react-v3'
+import {Button, Sheet} from "@vezham/react-v3";
 
-const snapPointValues = ['148px', '355px']
+const snapPointValues = ["148px", "355px"];
 
 export function SnapPointsSequential() {
   return (
@@ -19,14 +19,14 @@ export function SnapPointsSequential() {
               <Sheet.Heading>Snap points</Sheet.Heading>
             </Sheet.Header>
             <Sheet.Body>
-              <p className="text-muted text-sm">
-                A swipe can move across several detents. Full height is the end
-                of the gesture, so it is not listed as its own snap point.
+              <p className="text-sm text-muted">
+                A swipe can move across several detents. Full height is the end of the gesture, so
+                it is not listed as its own snap point.
               </p>
             </Sheet.Body>
           </Sheet.Dialog>
         </Sheet.Content>
       </Sheet.Backdrop>
     </Sheet>
-  )
+  );
 }

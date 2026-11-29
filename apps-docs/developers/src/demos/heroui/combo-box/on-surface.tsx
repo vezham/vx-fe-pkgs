@@ -1,38 +1,25 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import {
-  Button,
-  ComboBox,
-  FieldError,
-  Form,
-  Input,
-  Label,
-  ListBox,
-  Surface
-} from '@vezham/react-v3'
+import {Button, ComboBox, FieldError, Form, Input, Label, ListBox, Surface} from "@vezham/react-v3";
 
 export function OnSurface() {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const formData = new FormData(e.currentTarget)
-    const data: Record<string, string> = {}
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const data: Record<string, string> = {};
 
     formData.forEach((value, key) => {
-      data[key] = value.toString()
-    })
+      data[key] = value.toString();
+    });
 
-    alert('Form submitted successfully!')
-  }
+    alert("Form submitted successfully!");
+  };
 
   return (
     <Surface className="w-[320px] rounded-3xl p-6">
       <Form className="flex w-full flex-col gap-4" onSubmit={onSubmit}>
-        <ComboBox
-          isRequired
-          className="w-full"
-          name="animal"
-          variant="secondary">
+        <ComboBox isRequired className="w-full" name="animal" variant="secondary">
           <Label>Favorite Animal</Label>
           <ComboBox.InputGroup>
             <Input placeholder="Search animals..." />
@@ -71,5 +58,5 @@ export function OnSurface() {
         <Button type="submit">Submit</Button>
       </Form>
     </Surface>
-  )
+  );
 }

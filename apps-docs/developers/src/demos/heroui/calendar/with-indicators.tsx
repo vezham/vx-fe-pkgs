@@ -1,11 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { getLocalTimeZone, isToday } from '@internationalized/date'
+import {Calendar} from "@vezham/react-v3";
+import {getLocalTimeZone, isToday} from "@internationalized/date";
 
-import { Calendar } from '@vezham/react-v3'
-
-const datesWithEvents = [3, 7, 12, 15, 21, 28]
+const datesWithEvents = [3, 7, 12, 15, 21, 28];
 
 export function WithIndicators() {
   return (
@@ -17,16 +16,15 @@ export function WithIndicators() {
       </Calendar.Header>
       <Calendar.Grid>
         <Calendar.GridHeader>
-          {day => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+          {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
         </Calendar.GridHeader>
         <Calendar.GridBody>
-          {date => (
+          {(date) => (
             <Calendar.Cell date={date}>
-              {({ formattedDate }) => (
+              {({formattedDate}) => (
                 <>
                   {formattedDate}
-                  {(isToday(date, getLocalTimeZone()) ||
-                    datesWithEvents.includes(date.day)) && (
+                  {(isToday(date, getLocalTimeZone()) || datesWithEvents.includes(date.day)) && (
                     <Calendar.CellIndicator />
                   )}
                 </>
@@ -36,5 +34,5 @@ export function WithIndicators() {
         </Calendar.GridBody>
       </Calendar.Grid>
     </Calendar>
-  )
+  );
 }

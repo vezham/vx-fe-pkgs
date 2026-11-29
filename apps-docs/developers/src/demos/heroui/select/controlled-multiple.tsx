@@ -1,13 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
+import type {Key} from "@vezham/react-v3";
 
-import type { Key } from '@vezham/react-v3'
-import { Label, ListBox, Select } from '@vezham/react-v3'
+import {Label, ListBox, Select} from "@vezham/react-v3";
+import React from "react";
 
 export function ControlledMultiple() {
-  const [selected, setSelected] = React.useState<Key[]>(['california', 'texas'])
+  const [selected, setSelected] = React.useState<Key[]>(["california", "texas"]);
 
   return (
     <div className="space-y-4">
@@ -16,7 +16,8 @@ export function ControlledMultiple() {
         placeholder="Select states"
         selectionMode="multiple"
         value={selected}
-        onChange={keys => setSelected(keys as Key[])}>
+        onChange={(keys) => setSelected(keys as Key[])}
+      >
         <Label>States (controlled multiple)</Label>
         <Select.Trigger>
           <Select.Value />
@@ -51,9 +52,9 @@ export function ControlledMultiple() {
           </ListBox>
         </Select.Popover>
       </Select>
-      <p className="text-muted text-sm">
-        Selected: {selected.length > 0 ? selected.join(', ') : 'None'}
+      <p className="text-sm text-muted">
+        Selected: {selected.length > 0 ? selected.join(", ") : "None"}
       </p>
     </div>
-  )
+  );
 }

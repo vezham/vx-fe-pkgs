@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { HardDrive, Persons } from '@gravity-ui/icons'
-
-import { Button, toast } from '@vezham/react-v3'
+import {HardDrive, Persons} from "@gravity-ui/icons";
+import {Button, toast} from "@vezham/react-v3";
 
 export function Variants() {
   return (
@@ -13,31 +12,30 @@ export function Variants() {
           size="sm"
           variant="tertiary"
           onPress={() => {
-            const id = toast('You have been invited to join a team', {
+            const id = toast("You have been invited to join a team", {
               actionProps: {
-                children: 'Dismiss',
+                children: "Dismiss",
                 onPress: () => toast.close(id),
-                variant: 'tertiary'
+                variant: "tertiary",
               },
-              description: 'Bob sent you an invitation to join HeroUI team',
+              description: "Bob sent you an invitation to join HeroUI team",
               indicator: <Persons />,
-              variant: 'default'
-            })
-          }}>
+              variant: "default",
+            });
+          }}
+        >
           Default toast
         </Button>
         <Button
           size="sm"
           variant="secondary"
           onPress={() => {
-            const id = toast.info('You have 2 credits left', {
-              actionProps: {
-                children: 'Upgrade',
-                onPress: () => toast.close(id)
-              },
-              description: 'Get a paid plan for more credits'
-            })
-          }}>
+            const id = toast.info("You have 2 credits left", {
+              actionProps: {children: "Upgrade", onPress: () => toast.close(id)},
+              description: "Get a paid plan for more credits",
+            });
+          }}
+        >
           Accent toast
         </Button>
         <Button
@@ -45,15 +43,16 @@ export function Variants() {
           size="sm"
           variant="tertiary"
           onPress={() => {
-            const id = toast.success('You have upgraded your plan', {
+            const id = toast.success("You have upgraded your plan", {
               actionProps: {
-                children: 'Billing',
-                className: 'bg-success text-success-foreground',
-                onPress: () => toast.close(id)
+                children: "Billing",
+                className: "bg-success text-success-foreground",
+                onPress: () => toast.close(id),
               },
-              description: 'You can continue using HeroUI Chat'
-            })
-          }}>
+              description: "You can continue using HeroUI Chat",
+            });
+          }}
+        >
           Success toast
         </Button>
         <Button
@@ -61,35 +60,33 @@ export function Variants() {
           size="sm"
           variant="tertiary"
           onPress={() => {
-            const id = toast.warning('You have no credits left', {
+            const id = toast.warning("You have no credits left", {
               actionProps: {
-                children: 'Upgrade',
-                className: 'bg-warning text-warning-foreground',
-                onPress: () => toast.close(id)
+                children: "Upgrade",
+                className: "bg-warning text-warning-foreground",
+                onPress: () => toast.close(id),
               },
-              description: 'Upgrade to a paid plan to continue'
-            })
-          }}>
+              description: "Upgrade to a paid plan to continue",
+            });
+          }}
+        >
           Warning toast
         </Button>
         <Button
           size="sm"
           variant="danger-soft"
           onPress={() => {
-            const id = toast.danger('Storage is full', {
-              actionProps: {
-                children: 'Remove',
-                onPress: () => toast.close(id),
-                variant: 'danger'
-              },
+            const id = toast.danger("Storage is full", {
+              actionProps: {children: "Remove", onPress: () => toast.close(id), variant: "danger"},
               description:
-                'Remove files to release space. Adding more text to demonstrate longer content display',
-              indicator: <HardDrive />
-            })
-          }}>
+                "Remove files to release space. Adding more text to demonstrate longer content display",
+              indicator: <HardDrive />,
+            });
+          }}
+        >
           Danger toast
         </Button>
       </div>
     </div>
-  )
+  );
 }

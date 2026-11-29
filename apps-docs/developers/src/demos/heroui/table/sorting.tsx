@@ -1,77 +1,53 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useMemo, useState } from 'react'
+import type {SortDescriptor} from "@vezham/react-v3";
 
-import type { SortDescriptor } from '@vezham/react-v3'
-import { Table } from '@vezham/react-v3'
+import {Table} from "@vezham/react-v3";
+import {useMemo, useState} from "react";
 
 interface User {
-  id: number
-  name: string
-  role: string
-  status: string
-  email: string
+  id: number;
+  name: string;
+  role: string;
+  status: string;
+  email: string;
 }
 
 const users: User[] = [
+  {email: "kate@acme.com", id: 1, name: "Kate Moore", role: "CEO", status: "Active"},
+  {email: "john@acme.com", id: 2, name: "John Smith", role: "CTO", status: "Active"},
+  {email: "sara@acme.com", id: 3, name: "Sara Johnson", role: "CMO", status: "On Leave"},
+  {email: "michael@acme.com", id: 4, name: "Michael Brown", role: "CFO", status: "Active"},
   {
-    email: 'kate@acme.com',
-    id: 1,
-    name: 'Kate Moore',
-    role: 'CEO',
-    status: 'Active'
-  },
-  {
-    email: 'john@acme.com',
-    id: 2,
-    name: 'John Smith',
-    role: 'CTO',
-    status: 'Active'
-  },
-  {
-    email: 'sara@acme.com',
-    id: 3,
-    name: 'Sara Johnson',
-    role: 'CMO',
-    status: 'On Leave'
-  },
-  {
-    email: 'michael@acme.com',
-    id: 4,
-    name: 'Michael Brown',
-    role: 'CFO',
-    status: 'Active'
-  },
-  {
-    email: 'emily@acme.com',
+    email: "emily@acme.com",
     id: 5,
-    name: 'Emily Davis',
-    role: 'Product Manager',
-    status: 'Inactive'
-  }
-]
+    name: "Emily Davis",
+    role: "Product Manager",
+    status: "Inactive",
+  },
+];
 
 export function Sorting() {
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
-    column: 'name',
-    direction: 'ascending'
-  })
+    column: "name",
+    direction: "ascending",
+  });
 
   const sortedUsers = useMemo(() => {
     return [...users].sort((a, b) => {
-      const col = sortDescriptor.column as keyof User
-      const first = String(a[col])
-      const second = String(b[col])
-      let cmp = first.localeCompare(second)
+      const col = sortDescriptor.column as keyof User;
+      const first = String(a[col]);
+      const second = String(b[col]);
+      let cmp = first.localeCompare(second);
 
-      if (sortDescriptor.direction === 'descending') {
-        cmp *= -1
+      if (sortDescriptor.direction === "descending") {
+        cmp *= -1;
       }
 
-      return cmp
-    })
-  }, [sortDescriptor])
+      return cmp;
+    });
+  }, [sortDescriptor]);
 
   return (
     <Table>
@@ -80,31 +56,32 @@ export function Sorting() {
           aria-label="Sortable table"
           className="min-w-[600px]"
           sortDescriptor={sortDescriptor}
-          onSortChange={setSortDescriptor}>
+          onSortChange={setSortDescriptor}
+        >
           <Table.Header>
             <Table.Column allowsSorting isRowHeader id="name">
-              {({ sortDirection }) => (
+              {({sortDirection}) => (
                 <Table.SortableColumnHeader sortDirection={sortDirection}>
                   Name
                 </Table.SortableColumnHeader>
               )}
             </Table.Column>
             <Table.Column allowsSorting id="role">
-              {({ sortDirection }) => (
+              {({sortDirection}) => (
                 <Table.SortableColumnHeader sortDirection={sortDirection}>
                   Role
                 </Table.SortableColumnHeader>
               )}
             </Table.Column>
             <Table.Column allowsSorting id="status">
-              {({ sortDirection }) => (
+              {({sortDirection}) => (
                 <Table.SortableColumnHeader sortDirection={sortDirection}>
                   Status
                 </Table.SortableColumnHeader>
               )}
             </Table.Column>
             <Table.Column allowsSorting id="email">
-              {({ sortDirection }) => (
+              {({sortDirection}) => (
                 <Table.SortableColumnHeader sortDirection={sortDirection}>
                   Email
                 </Table.SortableColumnHeader>
@@ -112,7 +89,7 @@ export function Sorting() {
             </Table.Column>
           </Table.Header>
           <Table.Body>
-            {sortedUsers.map(user => (
+            {sortedUsers.map((user) => (
               <Table.Row key={user.id} id={user.id}>
                 <Table.Cell>{user.name}</Table.Cell>
                 <Table.Cell>{user.role}</Table.Cell>
@@ -124,5 +101,5 @@ export function Sorting() {
         </Table.Content>
       </Table.ScrollContainer>
     </Table>
-  )
+  );
 }

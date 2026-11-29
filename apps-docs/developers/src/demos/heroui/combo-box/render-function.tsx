@@ -1,13 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { ComboBox, Input, Label, ListBox } from '@vezham/react-v3'
+import {ComboBox, Input, Label, ListBox} from "@vezham/react-v3";
 
 export function RenderFunction() {
   return (
-    <ComboBox
-      className="w-[256px]"
-      render={props => <div {...props} data-custom="foo" />}>
+    <ComboBox className="w-[256px]" render={(props) => <div {...props} data-custom="foo" />}>
       <Label>Favorite Animal</Label>
       <ComboBox.InputGroup>
         <Input placeholder="Search animals..." />
@@ -42,5 +40,5 @@ export function RenderFunction() {
         </ListBox>
       </ComboBox.Popover>
     </ComboBox>
-  )
+  );
 }

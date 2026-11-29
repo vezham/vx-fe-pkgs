@@ -1,19 +1,16 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { CircleCheck } from '@gravity-ui/icons'
-
-import { Button, Modal } from '@vezham/react-v3'
+import {CircleCheck} from "@gravity-ui/icons";
+import {Button, Modal} from "@vezham/react-v3";
 
 export function CustomStyles() {
   return (
     <Modal>
       <Button variant="secondary">Open</Button>
-      <Modal.Backdrop
-        className="bg-overlay/50 dark:bg-overlay/65"
-        variant="blur">
+      <Modal.Backdrop className="bg-overlay/50 dark:bg-overlay/65" variant="blur">
         <Modal.Container>
-          <Modal.Dialog className="border-border/80 bg-surface/90 dark:border-border/90 dark:bg-surface/85 relative overflow-hidden border shadow-2xl ring-1 ring-black/5 backdrop-blur-xl sm:max-w-[340px] dark:ring-white/10">
+          <Modal.Dialog className="relative overflow-hidden border border-border/80 bg-surface/90 shadow-2xl ring-1 ring-black/5 backdrop-blur-xl sm:max-w-[340px] dark:border-border/90 dark:bg-surface/85 dark:ring-white/10">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-linear-to-b from-neutral-500/8 to-transparent dark:from-neutral-400/10"
@@ -30,9 +27,7 @@ export function CustomStyles() {
               <Modal.Heading>Changes saved</Modal.Heading>
             </Modal.Header>
             <Modal.Body className="relative">
-              <p className="text-muted text-sm">
-                Your draft is synced across devices.
-              </p>
+              <p className="text-sm text-muted">Your draft is synced across devices.</p>
             </Modal.Body>
             <Modal.Footer>
               <Button className="w-full" slot="close">
@@ -43,5 +38,5 @@ export function CustomStyles() {
         </Modal.Container>
       </Modal.Backdrop>
     </Modal>
-  )
+  );
 }

@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Key} from "@vezham/react-v3";
 
-import type { Key } from '@vezham/react-v3'
 import {
   Autocomplete,
   Description,
@@ -13,36 +12,25 @@ import {
   SearchField,
   Tag,
   TagGroup,
-  useFilter
-} from '@vezham/react-v3'
+  useFilter,
+} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function EmailRecipients() {
   const emails = [
-    {
-      email: 'alice@example.com',
-      id: 'alice@example.com',
-      name: 'Alice Johnson'
-    },
-    { email: 'bob@example.com', id: 'bob@example.com', name: 'Bob Smith' },
-    {
-      email: 'charlie@example.com',
-      id: 'charlie@example.com',
-      name: 'Charlie Brown'
-    },
-    {
-      email: 'diana@example.com',
-      id: 'diana@example.com',
-      name: 'Diana Prince'
-    },
-    { email: 'eve@example.com', id: 'eve@example.com', name: 'Eve Wilson' }
-  ]
+    {email: "alice@example.com", id: "alice@example.com", name: "Alice Johnson"},
+    {email: "bob@example.com", id: "bob@example.com", name: "Bob Smith"},
+    {email: "charlie@example.com", id: "charlie@example.com", name: "Charlie Brown"},
+    {email: "diana@example.com", id: "diana@example.com", name: "Diana Prince"},
+    {email: "eve@example.com", id: "eve@example.com", name: "Eve Wilson"},
+  ];
 
-  const [selectedKeys, setSelectedKeys] = useState<Key[]>([])
-  const { contains } = useFilter({ sensitivity: 'base' })
+  const [selectedKeys, setSelectedKeys] = useState<Key[]>([]);
+  const {contains} = useFilter({sensitivity: "base"});
 
   const onRemoveTags = (keys: Set<Key>) => {
-    setSelectedKeys(prev => prev.filter(key => !keys.has(key)))
-  }
+    setSelectedKeys((prev) => prev.filter((key) => !keys.has(key)));
+  };
 
   return (
     <Autocomplete
@@ -50,34 +38,35 @@ export function EmailRecipients() {
       placeholder="Add recipients"
       selectionMode="multiple"
       value={selectedKeys}
-      onChange={keys => setSelectedKeys(keys as Key[])}>
+      onChange={(keys) => setSelectedKeys(keys as Key[])}
+    >
       <Label>To</Label>
       <Autocomplete.Trigger>
         <Autocomplete.Value>
-          {({ defaultChildren, isPlaceholder, state }) => {
+          {({defaultChildren, isPlaceholder, state}) => {
             if (isPlaceholder || state.selectedItems.length === 0) {
-              return defaultChildren
+              return defaultChildren;
             }
 
-            const selectedItemsKeys = state.selectedItems.map(item => item.key)
+            const selectedItemsKeys = state.selectedItems.map((item) => item.key);
 
             return (
               <TagGroup size="sm" onRemove={onRemoveTags}>
                 <TagGroup.List>
-                  {selectedItemsKeys.map(selectedItemKey => {
-                    const email = emails.find(e => e.id === selectedItemKey)
+                  {selectedItemsKeys.map((selectedItemKey) => {
+                    const email = emails.find((e) => e.id === selectedItemKey);
 
-                    if (!email) return null
+                    if (!email) return null;
 
                     return (
                       <Tag key={email.id} id={email.id}>
                         {email.email}
                       </Tag>
-                    )
+                    );
                   })}
                 </TagGroup.List>
               </TagGroup>
-            )
+            );
           }}
         </Autocomplete.Value>
         <Autocomplete.ClearButton />
@@ -85,26 +74,16 @@ export function EmailRecipients() {
       </Autocomplete.Trigger>
       <Autocomplete.Popover>
         <Autocomplete.Filter filter={contains}>
-          <SearchField
-            autoFocus
-            aria-label="Search emails"
-            name="search"
-            variant="secondary">
+          <SearchField autoFocus aria-label="Search emails" name="search" variant="secondary">
             <SearchField.Group>
               <SearchField.SearchIcon />
               <SearchField.Input placeholder="Search emails..." />
               <SearchField.ClearButton />
             </SearchField.Group>
           </SearchField>
-          <ListBox
-            renderEmptyState={() => (
-              <EmptyState>No recipients found</EmptyState>
-            )}>
-            {emails.map(email => (
-              <ListBox.Item
-                key={email.id}
-                id={email.id}
-                textValue={email.email}>
+          <ListBox renderEmptyState={() => <EmptyState>No recipients found</EmptyState>}>
+            {emails.map((email) => (
+              <ListBox.Item key={email.id} id={email.id} textValue={email.email}>
                 <div className="flex flex-col">
                   <Label>{email.name}</Label>
                   <Description>{email.email}</Description>
@@ -116,5 +95,5 @@ export function EmailRecipients() {
         </Autocomplete.Filter>
       </Autocomplete.Popover>
     </Autocomplete>
-  )
+  );
 }

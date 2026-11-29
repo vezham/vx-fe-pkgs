@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Description, Label, SearchField } from '@vezham/react-v3'
+import {Description, Label, SearchField} from "@vezham/react-v3";
 
 export function Disabled() {
   return (
@@ -23,5 +23,5 @@ export function Disabled() {
         <Description>This search field is disabled</Description>
       </SearchField>
     </div>
-  )
+  );
 }

@@ -5,36 +5,44 @@ github:
   pull: 298
 ---
 
-import {
-  Callout,
-  NativeTryOnDevice,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs
-} from '../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, NativeTryOnDevice, NativeVideoPlayerView, Tab, Tabs } from '../../../../src/components/docs/heroui-mdx.tsx'
 
-<div className="mb-6 flex items-center gap-3">
-  <span className="text-muted text-sm">February 20, 2026</span>
+
+<div className="flex items-center gap-3 mb-6">
+  <span className="text-sm text-muted">February 20, 2026</span>
 </div>
 
-RC 2 continues the march toward production readiness with three new components—SearchField, ListGroup, and Slider—and a powerful multi-selection mode for Select backed by type-safe generics. The Button feedback API has been refactored into a cleaner unified `feedbackVariant` + `animation` prop pattern, and peer dependency constraints are relaxed for broader compatibility with Expo SDK 55. Several Select and Avatar bug fixes round out the release.
+RC 2 continues the march toward production readiness with three new components - SearchField, ListGroup, and Slider - and a powerful multi-selection mode for Select backed by type-safe generics. The Button feedback API has been refactored into a cleaner unified `feedbackVariant` + `animation` prop pattern, and peer dependency constraints are relaxed for broader compatibility with Expo SDK 55. Several Select and Avatar bug fixes round out the release.
 
 ## Installation
 
 Update to the latest version:
 
-<Tabs items={['npm', 'pnpm', 'yarn', 'bun']}>
-  <Tab value="npm">```bash npm i heroui-native ```</Tab>
-  <Tab value="pnpm">``` bash pnpm add heroui-native ```</Tab>
-  <Tab value="yarn">```bash yarn add heroui-native ```</Tab>
-  <Tab value="bun">```bash bun add heroui-native ```</Tab>
+<Tabs items={["npm", "pnpm", "yarn", "bun"]}>
+<Tab value="npm">
+  ```bash
+  npm i heroui-native
+  ```
+</Tab>
+<Tab value="pnpm">
+  ``` bash
+  pnpm add heroui-native
+  ```
+</Tab>
+<Tab value="yarn">
+  ```bash
+  yarn add heroui-native
+  ```
+</Tab>
+<Tab value="bun">
+  ```bash
+  bun add heroui-native
+  ```
+</Tab>
 </Tabs>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI Native to
-  the latest version" and your AI assistant will automatically compare versions
-  and apply the necessary changes. Learn more about the [HeroUI Native MCP
-  Server](/docs/ui/react-v3/native/getting-started/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI Native MCP Server](/docs/ui/react-v3/native/getting-started/mcp-server).
 </Callout>
 
 ## Try It on Your Device
@@ -77,7 +85,7 @@ The Slider component supports single-value and range (multi-thumb) modes, horizo
 **Usage:**
 
 ```tsx
-import { Slider } from 'heroui-native'
+import { Slider } from "heroui-native";
 
 export function BasicSlider() {
   return (
@@ -88,7 +96,7 @@ export function BasicSlider() {
         <Slider.Thumb />
       </Slider.Track>
     </Slider>
-  )
+  );
 }
 
 export function RangeSlider() {
@@ -106,7 +114,7 @@ export function RangeSlider() {
         )}
       </Slider.Track>
     </Slider>
-  )
+  );
 }
 ```
 
@@ -136,21 +144,19 @@ The ListGroup component renders grouped list items inside a Surface container, p
 **Usage:**
 
 ```tsx
-import { ListGroup } from 'heroui-native'
+import { ListGroup } from "heroui-native";
 
 export function Example() {
   return (
     <ListGroup>
-      <ListGroup.Item onPress={() => console.log('Profile')}>
+      <ListGroup.Item onPress={() => console.log("Profile")}>
         <ListGroup.ItemContent>
           <ListGroup.ItemTitle>Profile</ListGroup.ItemTitle>
-          <ListGroup.ItemDescription>
-            Manage your account
-          </ListGroup.ItemDescription>
+          <ListGroup.ItemDescription>Manage your account</ListGroup.ItemDescription>
         </ListGroup.ItemContent>
         <ListGroup.ItemSuffix />
       </ListGroup.Item>
-      <ListGroup.Item onPress={() => console.log('Settings')}>
+      <ListGroup.Item onPress={() => console.log("Settings")}>
         <ListGroup.ItemContent>
           <ListGroup.ItemTitle>Settings</ListGroup.ItemTitle>
           <ListGroup.ItemDescription>App preferences</ListGroup.ItemDescription>
@@ -158,7 +164,7 @@ export function Example() {
         <ListGroup.ItemSuffix />
       </ListGroup.Item>
     </ListGroup>
-  )
+  );
 }
 ```
 
@@ -189,7 +195,7 @@ The SearchField component provides a dedicated input for search and filtering sc
 **Usage:**
 
 ```tsx
-import { Label, SearchField } from 'heroui-native'
+import { Label, SearchField } from "heroui-native";
 
 export function Example() {
   return (
@@ -201,7 +207,7 @@ export function Example() {
         <SearchField.ClearButton />
       </SearchField.Group>
     </SearchField>
-  )
+  );
 }
 ```
 
@@ -211,7 +217,7 @@ For complete documentation and examples, see the [SearchField component page](/d
 
 ### Select Multi-Selection Mode
 
-The [Select](/docs/ui/react-v3/native/components/select) component now supports multi-item selection via a new `selectionMode` prop. The `RootProps` type is now generic on `SelectionMode`, so TypeScript correctly resolves `value` and `onValueChange` types per mode—`SelectOption` for single, `SelectOption[]` for multiple.
+The [Select](/docs/ui/react-v3/native/components/select) component now supports multi-item selection via a new `selectionMode` prop. The `RootProps` type is now generic on `SelectionMode`, so TypeScript correctly resolves `value` and `onValueChange` types per mode: `SelectOption` for single, `SelectOption[]` for multiple.
 
 **Features:**
 
@@ -223,7 +229,7 @@ The [Select](/docs/ui/react-v3/native/components/select) component now supports 
 **Usage:**
 
 ```tsx
-import { Select } from 'heroui-native'
+import { Select } from "heroui-native";
 
 export function MultiSelect() {
   return (
@@ -240,7 +246,7 @@ export function MultiSelect() {
         </Select.Content>
       </Select.Portal>
     </Select>
-  )
+  );
 }
 ```
 
@@ -250,15 +256,17 @@ export function MultiSelect() {
 
 #### PressableFeedback.Scale
 
-A new compound sub-component for opt-in scale animation composability. `PressableFeedback.Scale` lets you add scale press animations to any pressable element—such as `ListGroup.Item`—without needing the root `PressableFeedback` to manage scale.
+A new compound sub-component for opt-in scale animation composability. `PressableFeedback.Scale` lets you add scale press animations to any pressable element - such as `ListGroup.Item` - without needing the root `PressableFeedback` to manage scale.
 
 **Usage:**
 
 ```tsx
-import { PressableFeedback } from 'heroui-native'
+import { PressableFeedback } from "heroui-native";
 
 <PressableFeedback.Scale>
-  <ListGroup.Item onPress={handlePress}>{/* item content */}</ListGroup.Item>
+  <ListGroup.Item onPress={handlePress}>
+    {/* item content */}
+  </ListGroup.Item>
 </PressableFeedback.Scale>
 ```
 
@@ -333,11 +341,11 @@ Peer dependency version constraints have been relaxed to use caret (`^`) and ran
 - `react-native-svg`: `15.12.1` → `^15.12.1` (allows patch/minor updates)
 - `react-native-worklets`: `0.5.1` → `>=0.5.1` (allows any version 0.5.1+)
 
-No runtime code changes are included—existing projects with previously valid versions continue to work without modification.
+No runtime code changes are included: existing projects with previously valid versions continue to work without modification.
 
 **Related PR:** [#306](https://github.com/heroui-inc/heroui-native/pull/306)
 
-## ⚠️ Breaking Changes
+## Breaking Changes
 
 ### Button Feedback API
 

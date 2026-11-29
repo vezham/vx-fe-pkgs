@@ -1,7 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Ellipsis } from '@gravity-ui/icons'
-
-import { Button, Popover } from '@vezham/react-v3'
+import {Ellipsis} from "@gravity-ui/icons";
+import {Button, Popover} from "@vezham/react-v3";
 
 export function PopoverWithArrow() {
   return (
@@ -12,7 +11,7 @@ export function PopoverWithArrow() {
           <Popover.Dialog>
             <Popover.Arrow />
             <Popover.Heading>Popover with Arrow</Popover.Heading>
-            <p className="text-muted mt-2 text-sm">
+            <p className="mt-2 text-sm text-muted">
               The arrow shows which element triggered the popover.
             </p>
           </Popover.Dialog>
@@ -27,12 +26,12 @@ export function PopoverWithArrow() {
           <Popover.Dialog>
             <Popover.Arrow />
             <Popover.Heading>Popover with Arrow</Popover.Heading>
-            <p className="text-muted mt-2 text-sm">
+            <p className="mt-2 text-sm text-muted">
               The arrow shows which element triggered the popover.
             </p>
           </Popover.Dialog>
         </Popover.Content>
       </Popover>
     </div>
-  )
+  );
 }

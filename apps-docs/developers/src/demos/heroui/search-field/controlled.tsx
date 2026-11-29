@@ -1,12 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import { Button, Description, Label, SearchField } from '@vezham/react-v3'
+import {Button, Description, Label, SearchField} from "@vezham/react-v3";
+import React from "react";
 
 export function Controlled() {
-  const [value, setValue] = React.useState('')
+  const [value, setValue] = React.useState("");
 
   return (
     <div className="flex flex-col gap-4">
@@ -17,16 +16,16 @@ export function Controlled() {
           <SearchField.Input className="w-[280px]" placeholder="Search..." />
           <SearchField.ClearButton />
         </SearchField.Group>
-        <Description>Current value: {value || '(empty)'}</Description>
+        <Description>Current value: {value || "(empty)"}</Description>
       </SearchField>
       <div className="flex gap-2">
-        <Button variant="tertiary" onPress={() => setValue('')}>
+        <Button variant="tertiary" onPress={() => setValue("")}>
           Clear
         </Button>
-        <Button variant="tertiary" onPress={() => setValue('example query')}>
+        <Button variant="tertiary" onPress={() => setValue("example query")}>
           Set example
         </Button>
       </div>
     </div>
-  )
+  );
 }

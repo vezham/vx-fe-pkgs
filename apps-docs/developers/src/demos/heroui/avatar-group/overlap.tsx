@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import type { ReactNode } from 'react'
+import type {ReactNode} from "react";
 
-import { Avatar, AvatarGroup } from '@vezham/react-v3'
+import {Avatar, AvatarGroup} from "@vezham/react-v3";
 
 const STRIPE_STYLES = `
 @keyframes ag-stripes {
@@ -20,21 +20,18 @@ const STRIPE_STYLES = `
   background-size: 24px 24px;
   animation: ag-stripes 2.8s linear infinite;
 }
-`
+`;
 
-function StripeBackdrop({ children }: { children: ReactNode }) {
+function StripeBackdrop({children}: {children: ReactNode}) {
   return (
     <div className="relative inline-flex rounded-xl p-6">
-      <div
-        aria-hidden
-        className="ag-stripes pointer-events-none absolute inset-0 rounded-xl"
-      />
+      <div aria-hidden className="ag-stripes pointer-events-none absolute inset-0 rounded-xl" />
       <div className="relative z-10">{children}</div>
     </div>
-  )
+  );
 }
 
-function DemoGroup({ overlap }: { overlap: 'clip' | 'ring' }) {
+function DemoGroup({overlap}: {overlap: "clip" | "ring"}) {
   return (
     <AvatarGroup overlap={overlap} size="lg">
       <Avatar>
@@ -59,7 +56,7 @@ function DemoGroup({ overlap }: { overlap: 'clip' | 'ring' }) {
       </Avatar>
       <AvatarGroup.Count>+2</AvatarGroup.Count>
     </AvatarGroup>
-  )
+  );
 }
 
 export function Overlap() {
@@ -67,17 +64,17 @@ export function Overlap() {
     <div className="flex flex-col items-start gap-6">
       <style>{STRIPE_STYLES}</style>
       <div className="flex flex-col gap-2">
-        <p className="text-muted text-sm">clip</p>
+        <p className="text-sm text-muted">clip</p>
         <StripeBackdrop>
           <DemoGroup overlap="clip" />
         </StripeBackdrop>
       </div>
       <div className="flex flex-col gap-2">
-        <p className="text-muted text-sm">ring</p>
+        <p className="text-sm text-muted">ring</p>
         <StripeBackdrop>
           <DemoGroup overlap="ring" />
         </StripeBackdrop>
       </div>
     </div>
-  )
+  );
 }

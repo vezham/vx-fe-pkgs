@@ -1,25 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Selection} from "@vezham/react-v3";
 
-import type { Selection } from '@vezham/react-v3'
-import {
-  Button,
-  Dropdown,
-  Header,
-  Kbd,
-  Label,
-  Separator
-} from '@vezham/react-v3'
+import {Button, Dropdown, Header, Kbd, Label, Separator} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function WithSectionLevelSelection() {
-  const [textStyles, setTextStyles] = useState<Selection>(
-    new Set(['bold', 'italic'])
-  )
-  const [textAlignment, setTextAlignment] = useState<Selection>(
-    new Set(['left'])
-  )
+  const [textStyles, setTextStyles] = useState<Selection>(new Set(["bold", "italic"]));
+  const [textAlignment, setTextAlignment] = useState<Selection>(new Set(["left"]));
 
   return (
     <Dropdown>
@@ -56,7 +45,8 @@ export function WithSectionLevelSelection() {
           <Dropdown.Section
             selectedKeys={textStyles}
             selectionMode="multiple"
-            onSelectionChange={setTextStyles}>
+            onSelectionChange={setTextStyles}
+          >
             <Header>Text Style</Header>
             <Dropdown.Item id="bold" textValue="Bold">
               <Dropdown.ItemIndicator />
@@ -87,7 +77,8 @@ export function WithSectionLevelSelection() {
           <Dropdown.Section
             selectedKeys={textAlignment}
             selectionMode="single"
-            onSelectionChange={setTextAlignment}>
+            onSelectionChange={setTextAlignment}
+          >
             <Header>Text Alignment</Header>
             <Dropdown.Item id="left" textValue="Left">
               <Dropdown.ItemIndicator type="dot" />
@@ -117,5 +108,5 @@ export function WithSectionLevelSelection() {
         </Dropdown.Menu>
       </Dropdown.Popover>
     </Dropdown>
-  )
+  );
 }

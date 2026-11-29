@@ -1,19 +1,17 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { CircleCheck, CircleInfo } from '@gravity-ui/icons'
-
-import { Button, Modal } from '@vezham/react-v3'
+import {CircleCheck, CircleInfo} from "@gravity-ui/icons";
+import {Button, Modal} from "@vezham/react-v3";
 
 export function CloseMethods() {
   return (
     <div className="flex max-w-2xl flex-col gap-8">
       <div className="flex flex-col gap-2">
         <h3 className="text-lg font-semibold">Using slot="close"</h3>
-        <p className="text-muted text-sm">
-          The simplest way to close a modal. Add <code>slot="close"</code> to
-          any Button component within the modal. When clicked, it will
-          automatically close the modal.
+        <p className="text-sm text-muted">
+          The simplest way to close a modal. Add <code>slot="close"</code> to any Button component
+          within the modal. When clicked, it will automatically close the modal.
         </p>
         <Modal>
           <Button variant="secondary">Open Modal</Button>
@@ -28,9 +26,8 @@ export function CloseMethods() {
                 </Modal.Header>
                 <Modal.Body>
                   <p>
-                    Click either button below - both have{' '}
-                    <code>slot="close"</code> and will close the modal
-                    automatically.
+                    Click either button below - both have <code>slot="close"</code> and will close
+                    the modal automatically.
                   </p>
                 </Modal.Body>
                 <Modal.Footer>
@@ -47,17 +44,17 @@ export function CloseMethods() {
 
       <div className="flex flex-col gap-2">
         <h3 className="text-lg font-semibold">Using Dialog render props</h3>
-        <p className="text-muted text-sm">
-          Access the <code>close</code> method from the Dialog's render props.
-          This gives you full control over when and how to close the modal,
-          allowing you to add custom logic before closing.
+        <p className="text-sm text-muted">
+          Access the <code>close</code> method from the Dialog's render props. This gives you full
+          control over when and how to close the modal, allowing you to add custom logic before
+          closing.
         </p>
         <Modal>
           <Button variant="secondary">Open Modal</Button>
           <Modal.Backdrop>
             <Modal.Container>
               <Modal.Dialog className="sm:max-w-[360px]">
-                {renderProps => (
+                {(renderProps) => (
                   <>
                     <Modal.Header>
                       <Modal.Icon className="bg-success-soft text-success-soft-foreground">
@@ -67,20 +64,16 @@ export function CloseMethods() {
                     </Modal.Header>
                     <Modal.Body>
                       <p>
-                        The buttons below use the <code>close</code> method from
-                        render props. You can add validation or other logic
-                        before calling <code>renderProps.close()</code>.
+                        The buttons below use the <code>close</code> method from render props. You
+                        can add validation or other logic before calling{" "}
+                        <code>renderProps.close()</code>.
                       </p>
                     </Modal.Body>
                     <Modal.Footer>
-                      <Button
-                        variant="secondary"
-                        onPress={() => renderProps.close()}>
+                      <Button variant="secondary" onPress={() => renderProps.close()}>
                         Cancel
                       </Button>
-                      <Button onPress={() => renderProps.close()}>
-                        Confirm
-                      </Button>
+                      <Button onPress={() => renderProps.close()}>Confirm</Button>
                     </Modal.Footer>
                   </>
                 )}
@@ -90,5 +83,5 @@ export function CloseMethods() {
         </Modal>
       </div>
     </div>
-  )
+  );
 }

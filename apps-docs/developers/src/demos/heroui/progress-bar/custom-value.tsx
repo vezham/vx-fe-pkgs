@@ -1,36 +1,28 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import {Label, ListBox, NumberField, ProgressBar, Select, Separator} from "@vezham/react-v3";
+import {useState} from "react";
 
-import {
-  Label,
-  ListBox,
-  NumberField,
-  ProgressBar,
-  Select,
-  Separator
-} from '@vezham/react-v3'
-
-const formatStyleOptions: { label: string; value: string }[] = [
-  { label: 'Currency', value: 'currency' },
-  { label: 'Percent', value: 'percent' },
-  { label: 'Decimal', value: 'decimal' },
-  { label: 'Unit', value: 'unit' }
-]
+const formatStyleOptions: {label: string; value: string}[] = [
+  {label: "Currency", value: "currency"},
+  {label: "Percent", value: "percent"},
+  {label: "Decimal", value: "decimal"},
+  {label: "Unit", value: "unit"},
+];
 
 const formatOptionsMap: Record<string, Intl.NumberFormatOptions> = {
-  currency: { currency: 'USD', style: 'currency' },
-  decimal: { style: 'decimal' },
-  percent: { style: 'percent' },
-  unit: { style: 'unit', unit: 'mile' }
-}
+  currency: {currency: "USD", style: "currency"},
+  decimal: {style: "decimal"},
+  percent: {style: "percent"},
+  unit: {style: "unit", unit: "mile"},
+};
 
 export function CustomValue() {
-  const [value, setValue] = useState(750)
-  const [minValue, setMinValue] = useState(0)
-  const [maxValue, setMaxValue] = useState(1000)
-  const [format, setFormat] = useState<string>('percent')
+  const [value, setValue] = useState(750);
+  const [minValue, setMinValue] = useState(0);
+  const [maxValue, setMaxValue] = useState(1000);
+  const [format, setFormat] = useState<string>("percent");
 
   return (
     <div className="flex w-full flex-col gap-6 md:flex-row md:items-center md:gap-10">
@@ -41,7 +33,8 @@ export function CustomValue() {
           formatOptions={formatOptionsMap[format]}
           maxValue={maxValue}
           minValue={minValue}
-          value={value}>
+          value={value}
+        >
           <Label>Progress</Label>
           <ProgressBar.Output />
           <ProgressBar.Track>
@@ -54,14 +47,15 @@ export function CustomValue() {
       <Separator className="hidden md:block" orientation="vertical" />
 
       <div className="flex max-w-52 flex-col gap-3">
-        <Label className="text-muted text-xs font-medium">Options</Label>
+        <Label className="text-xs font-medium text-muted">Options</Label>
 
         <NumberField
           maxValue={maxValue}
           minValue={minValue}
           value={value}
           variant="secondary"
-          onChange={v => setValue(v)}>
+          onChange={(v) => setValue(v)}
+        >
           <Label>Value</Label>
           <NumberField.Group>
             <NumberField.DecrementButton />
@@ -75,10 +69,11 @@ export function CustomValue() {
           minValue={0}
           value={minValue}
           variant="secondary"
-          onChange={v => {
-            setMinValue(v)
-            if (value < v) setValue(v)
-          }}>
+          onChange={(v) => {
+            setMinValue(v);
+            if (value < v) setValue(v);
+          }}
+        >
           <Label>Min Value</Label>
           <NumberField.Group>
             <NumberField.DecrementButton />
@@ -92,10 +87,11 @@ export function CustomValue() {
           minValue={minValue + 1}
           value={maxValue}
           variant="secondary"
-          onChange={v => {
-            setMaxValue(v)
-            if (value > v) setValue(v)
-          }}>
+          onChange={(v) => {
+            setMaxValue(v);
+            if (value > v) setValue(v);
+          }}
+        >
           <Label>Max Value</Label>
           <NumberField.Group>
             <NumberField.DecrementButton />
@@ -104,10 +100,7 @@ export function CustomValue() {
           </NumberField.Group>
         </NumberField>
 
-        <Select
-          value={format}
-          variant="secondary"
-          onChange={key => setFormat(key as string)}>
+        <Select value={format} variant="secondary" onChange={(key) => setFormat(key as string)}>
           <Label>Format</Label>
           <Select.Trigger>
             <Select.Value />
@@ -115,11 +108,8 @@ export function CustomValue() {
           </Select.Trigger>
           <Select.Popover>
             <ListBox>
-              {formatStyleOptions.map(option => (
-                <ListBox.Item
-                  key={option.value}
-                  id={option.value}
-                  textValue={option.label}>
+              {formatStyleOptions.map((option) => (
+                <ListBox.Item key={option.value} id={option.value} textValue={option.label}>
                   {option.label}
                   <ListBox.ItemIndicator />
                 </ListBox.Item>
@@ -129,5 +119,5 @@ export function CustomValue() {
         </Select>
       </div>
     </div>
-  )
+  );
 }

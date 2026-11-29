@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Description, Label, Radio, RadioGroup } from '@vezham/react-v3'
+import {Description, Label, Radio, RadioGroup} from "@vezham/react-v3";
 
 export function CustomIndicator() {
   return (
@@ -12,12 +12,8 @@ export function CustomIndicator() {
         <Radio.Content>
           <Radio.Control>
             <Radio.Indicator>
-              {({ isSelected }) =>
-                isSelected ? (
-                  <span className="text-background text-xs leading-none">
-                    ✓
-                  </span>
-                ) : null
+              {({isSelected}) =>
+                isSelected ? <span className="text-xs leading-none text-background">✓</span> : null
               }
             </Radio.Indicator>
           </Radio.Control>
@@ -29,12 +25,8 @@ export function CustomIndicator() {
         <Radio.Content>
           <Radio.Control>
             <Radio.Indicator>
-              {({ isSelected }) =>
-                isSelected ? (
-                  <span className="text-background text-xs leading-none">
-                    ✓
-                  </span>
-                ) : null
+              {({isSelected}) =>
+                isSelected ? <span className="text-xs leading-none text-background">✓</span> : null
               }
             </Radio.Indicator>
           </Radio.Control>
@@ -46,12 +38,8 @@ export function CustomIndicator() {
         <Radio.Content>
           <Radio.Control>
             <Radio.Indicator>
-              {({ isSelected }) =>
-                isSelected ? (
-                  <span className="text-background text-xs leading-none">
-                    ✓
-                  </span>
-                ) : null
+              {({isSelected}) =>
+                isSelected ? <span className="text-xs leading-none text-background">✓</span> : null
               }
             </Radio.Indicator>
           </Radio.Control>
@@ -60,5 +48,5 @@ export function CustomIndicator() {
         <Description>Unlimited messages</Description>
       </Radio>
     </RadioGroup>
-  )
+  );
 }

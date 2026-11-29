@@ -1,20 +1,19 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Gear } from '@gravity-ui/icons'
-
-import { Button, Modal } from '@vezham/react-v3'
+import {Gear} from "@gravity-ui/icons";
+import {Button, Modal} from "@vezham/react-v3";
 
 export function CustomTrigger() {
   return (
     <Modal>
-      <Modal.Trigger className="group bg-surface hover:bg-surface-secondary flex items-center gap-3 rounded-2xl p-4 shadow-xs select-none">
-        <div className="bg-accent-soft text-accent-soft-foreground flex size-12 shrink-0 items-center justify-center rounded-xl">
+      <Modal.Trigger className="group flex items-center gap-3 rounded-2xl bg-surface p-4 shadow-xs select-none hover:bg-surface-secondary">
+        <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-soft-foreground">
           <Gear className="size-6" />
         </div>
         <div className="flex flex-1 flex-col gap-0.5">
           <p className="text-sm font-semibold">Settings</p>
-          <p className="text-muted text-xs">Manage your preferences</p>
+          <p className="text-xs text-muted">Manage your preferences</p>
         </div>
       </Modal.Trigger>
       <Modal.Backdrop>
@@ -29,9 +28,8 @@ export function CustomTrigger() {
             </Modal.Header>
             <Modal.Body>
               <p>
-                Use <code>Modal.Trigger</code> to create custom trigger elements
-                beyond standard buttons. This example shows a card-style trigger
-                with icons and descriptive text.
+                Use <code>Modal.Trigger</code> to create custom trigger elements beyond standard
+                buttons. This example shows a card-style trigger with icons and descriptive text.
               </p>
             </Modal.Body>
             <Modal.Footer>
@@ -44,5 +42,5 @@ export function CustomTrigger() {
         </Modal.Container>
       </Modal.Backdrop>
     </Modal>
-  )
+  );
 }

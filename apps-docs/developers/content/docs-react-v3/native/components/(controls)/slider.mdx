@@ -1,13 +1,13 @@
 ---
 title: Slider
 description: A draggable input for selecting a value or range within a bounded interval.
-status: updated
 links:
   source_native: slider/slider.tsx
   styles_native: slider/slider.styles.ts
 ---
 
 import { NativeVideoPlayerView } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
 
 <NativeVideoPlayerView
   target="auto"
@@ -18,7 +18,7 @@ import { NativeVideoPlayerView } from '../../../../../src/components/docs/heroui
 ## Import
 
 ```tsx
-import { Slider } from 'heroui-native'
+import { Slider } from 'heroui-native';
 ```
 
 ## Anatomy
@@ -36,7 +36,7 @@ import { Slider } from 'heroui-native'
 - **Slider**: Main container that manages slider value state, orientation, and provides context to all sub-components. Supports single value and range modes.
 - **Slider.Output**: Optional display of the current value(s). Supports render functions for custom formatting. Shows a formatted value label by default.
 - **Slider.Track**: Sizing container for Fill and Thumb elements. Reports its layout size for position calculations. Supports tap-to-position and render-function children for dynamic content (e.g. multiple thumbs for range sliders).
-- **Slider.TrackBackground**: Optional theme-aware background container rendered behind the track surface. Mounted automatically whenever the active theme registers default background content (e.g. `glass`) — the track background always uses the default color. Replace or remove it via the `background` prop on `Slider.Track`.
+- **Slider.TrackBackground**: Optional theme-aware background container rendered behind the track surface. Mounted automatically whenever the active theme registers default background content (e.g. `glass`): the track background always uses the default color. Replace or remove it via the `background` prop on `Slider.Track`.
 - **Slider.Fill**: Responsive fill bar that stretches the full cross-axis of the Track. Only the main-axis position and size are computed.
 - **Slider.Thumb**: Draggable thumb element using react-native-gesture-handler. Centered on the cross-axis by the Track layout. Animates scale on press via react-native-reanimated. Each thumb gets `role="slider"` with full `accessibilityValue`.
 
@@ -98,7 +98,8 @@ Pass an array as the value and use a render function on `Slider.Track` to create
   minValue={0}
   maxValue={1000}
   step={10}
-  formatOptions={{ style: 'currency', currency: 'USD' }}>
+  formatOptions={{ style: 'currency', currency: 'USD' }}
+>
   <View className="flex-row items-center justify-between">
     <Label>Price range</Label>
     <Slider.Output />
@@ -123,13 +124,13 @@ Use `value` and `onChange` for controlled mode. The `onChangeEnd` callback fires
 ```tsx
 const [volume, setVolume] = useState(50);
 
-<Slider value={volume} onChange={setVolume} onChangeEnd={v => save(v)}>
+<Slider value={volume} onChange={setVolume} onChangeEnd={(v) => save(v)}>
   <Slider.Output />
   <Slider.Track>
     <Slider.Fill />
     <Slider.Thumb />
   </Slider.Track>
-</Slider>
+</Slider>;
 ```
 
 ### Custom Styling
@@ -138,15 +139,15 @@ Apply custom styles using `className`, `classNames`, or `styles` on the thumb an
 
 ```tsx
 <Slider defaultValue={65}>
-  <Slider.Track className="bg-success/10 h-3 rounded-full">
-    <Slider.Fill className="bg-success rounded-full" />
+  <Slider.Track className="h-3 rounded-full bg-success/10">
+    <Slider.Fill className="rounded-full bg-success" />
     <Slider.Thumb
       classNames={{
         thumbContainer: 'size-6 rounded-full bg-success',
-        thumbKnob: 'bg-success-foreground rounded-full'
+        thumbKnob: 'bg-success-foreground rounded-full',
       }}
       animation={{
-        scale: { value: [1, 0.7] }
+        scale: { value: [1, 0.7] },
       }}
     />
   </Slider.Track>
@@ -169,15 +170,15 @@ Disable the entire slider to prevent interaction.
 ## Example
 
 ```tsx
-import { Label, Slider } from 'heroui-native'
-import { useState } from 'react'
-import { Text, View } from 'react-native'
+import { Label, Slider } from 'heroui-native';
+import { useState } from 'react';
+import { View, Text } from 'react-native';
 
 export default function SliderExample() {
-  const [price, setPrice] = useState<number[]>([200, 800])
+  const [price, setPrice] = useState<number[]>([200, 800]);
 
   return (
-    <View className="gap-8 px-8">
+    <View className="px-8 gap-8">
       <Slider defaultValue={30}>
         <View className="flex-row items-center justify-between">
           <Label>Volume</Label>
@@ -195,7 +196,8 @@ export default function SliderExample() {
         minValue={0}
         maxValue={1000}
         step={10}
-        formatOptions={{ style: 'currency', currency: 'USD' }}>
+        formatOptions={{ style: 'currency', currency: 'USD' }}
+      >
         <View className="flex-row items-center justify-between">
           <Label>Price range</Label>
           <Slider.Output />
@@ -212,7 +214,7 @@ export default function SliderExample() {
         </Slider.Track>
       </Slider>
     </View>
-  )
+  );
 }
 ```
 
@@ -271,13 +273,13 @@ Animation configuration for the slider root component. Can be:
 
 ### Slider.Track
 
-| prop           | type                                                                 | default | description                                                                                                                                                                                       |
-| -------------- | -------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `children`     | `React.ReactNode \| ((props: SliderRenderProps) => React.ReactNode)` | -       | Content or render function receiving slider state for dynamic thumb rendering                                                                                                                     |
-| `className`    | `string`                                                             | -       | Additional CSS classes                                                                                                                                                                            |
-| `hitSlop`      | `number`                                                             | `8`     | Extra touch area around the track                                                                                                                                                                 |
-| `background`   | `React.ReactNode`                                                    | -       | Background layer behind the track surface. `undefined` renders the theme-aware default whenever the active theme registers default background content; custom node replaces it; `null` removes it |
-| `...ViewProps` | `ViewProps`                                                          | -       | All standard React Native View props are supported                                                                                                                                                |
+| prop           | type                                                                 | default | description                                                                   |
+| -------------- | -------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------- |
+| `children`     | `React.ReactNode \| ((props: SliderRenderProps) => React.ReactNode)` | -       | Content or render function receiving slider state for dynamic thumb rendering |
+| `className`    | `string`                                                             | -       | Additional CSS classes                                                        |
+| `hitSlop`      | `number`                                                             | `8`     | Extra touch area around the track                                             |
+| `background` | `React.ReactNode` | - | Background layer behind the track surface. `undefined` renders the theme-aware default whenever the active theme registers default background content; custom node replaces it; `null` removes it |
+| `...ViewProps` | `ViewProps`                                                          | -       | All standard React Native View props are supported                            |
 
 ### Slider.TrackBackground
 
@@ -344,9 +346,9 @@ Animation configuration for the thumb knob scale effect. Can be:
 Hook to access the slider context. Must be used within a `Slider` component.
 
 ```tsx
-import { useSlider } from 'heroui-native'
+import { useSlider } from 'heroui-native';
 
-const { values, orientation, isDisabled, getThumbValueLabel } = useSlider()
+const { values, orientation, isDisabled, getThumbValueLabel } = useSlider();
 ```
 
 #### Returns

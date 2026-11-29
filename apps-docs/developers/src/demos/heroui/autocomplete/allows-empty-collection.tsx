@@ -1,24 +1,18 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import {
-  Autocomplete,
-  EmptyState,
-  Label,
-  ListBox,
-  SearchField,
-  useFilter
-} from '@vezham/react-v3'
+import {Autocomplete, EmptyState, Label, ListBox, SearchField, useFilter} from "@vezham/react-v3";
 
 export function AllowsEmptyCollection() {
-  const { contains } = useFilter({ sensitivity: 'base' })
+  const {contains} = useFilter({sensitivity: "base"});
 
   return (
     <Autocomplete
       allowsEmptyCollection
       className="w-[256px]"
       placeholder="Select one"
-      selectionMode="single">
+      selectionMode="single"
+    >
       <Label>State</Label>
       <Autocomplete.Trigger>
         <Autocomplete.Value />
@@ -27,22 +21,16 @@ export function AllowsEmptyCollection() {
       </Autocomplete.Trigger>
       <Autocomplete.Popover>
         <Autocomplete.Filter filter={contains}>
-          <SearchField
-            autoFocus
-            aria-label="Search states"
-            name="search"
-            variant="secondary">
+          <SearchField autoFocus aria-label="Search states" name="search" variant="secondary">
             <SearchField.Group>
               <SearchField.SearchIcon />
               <SearchField.Input placeholder="Search states..." />
               <SearchField.ClearButton />
             </SearchField.Group>
           </SearchField>
-          <ListBox
-            renderEmptyState={() => <EmptyState>No results found</EmptyState>}
-          />
+          <ListBox renderEmptyState={() => <EmptyState>No results found</EmptyState>} />
         </Autocomplete.Filter>
       </Autocomplete.Popover>
     </Autocomplete>
-  )
+  );
 }

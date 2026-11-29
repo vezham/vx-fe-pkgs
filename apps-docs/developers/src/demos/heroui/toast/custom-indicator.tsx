@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Star } from '@gravity-ui/icons'
-
-import { Button, toast } from '@vezham/react-v3'
+import {Star} from "@gravity-ui/icons";
+import {Button, toast} from "@vezham/react-v3";
 
 export function CustomIndicator() {
   return (
@@ -12,12 +11,13 @@ export function CustomIndicator() {
         size="sm"
         variant="secondary"
         onPress={() =>
-          toast('Custom icon indicator', {
-            indicator: <Star />
+          toast("Custom icon indicator", {
+            indicator: <Star />,
           })
-        }>
+        }
+      >
         Custom indicator
       </Button>
     </div>
-  )
+  );
 }

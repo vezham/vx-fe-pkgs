@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { LockOpen } from '@gravity-ui/icons'
-
-import { AlertDialog, Button } from '@vezham/react-v3'
+import {LockOpen} from "@gravity-ui/icons";
+import {AlertDialog, Button} from "@vezham/react-v3";
 
 export function CustomIcon() {
   return (
@@ -21,8 +20,8 @@ export function CustomIcon() {
             </AlertDialog.Header>
             <AlertDialog.Body>
               <p>
-                We'll send a password reset link to your email address. You'll
-                need to create a new password to regain access to your account.
+                We'll send a password reset link to your email address. You'll need to create a new
+                password to regain access to your account.
               </p>
             </AlertDialog.Body>
             <AlertDialog.Footer>
@@ -35,5 +34,5 @@ export function CustomIcon() {
         </AlertDialog.Container>
       </AlertDialog.Backdrop>
     </AlertDialog>
-  )
+  );
 }

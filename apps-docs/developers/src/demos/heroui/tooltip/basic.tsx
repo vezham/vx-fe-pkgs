@@ -1,7 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { CircleInfo } from '@gravity-ui/icons'
-
-import { Button, Tooltip } from '@vezham/react-v3'
+import {CircleInfo} from "@gravity-ui/icons";
+import {Button, Tooltip} from "@vezham/react-v3";
 
 export function TooltipBasic() {
   return (
@@ -22,5 +21,5 @@ export function TooltipBasic() {
         </Tooltip.Content>
       </Tooltip>
     </div>
-  )
+  );
 }

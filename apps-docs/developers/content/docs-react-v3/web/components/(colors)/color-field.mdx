@@ -8,36 +8,27 @@ links:
   storybook: Components/Colors/ColorField
 ---
 
-import {
-  ComponentPreview,
-  RelatedComponents
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { ComponentPreview, RelatedComponents } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
 
 ## Usage
 
-```tsx
-import { ColorField, parseColor } from '@heroui/react'
-```
 
 <ComponentPreview name="color-field-basic">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useState } from 'react'
+import type {Color, ColorFieldProps} from "@vezham/react-v3";
 
-import type { Color } from '@vezham/react-v3'
-import { ColorField, ColorSwatch, Label, parseColor } from '@vezham/react-v3'
+import {ColorField, ColorSwatch, Label, parseColor} from "@vezham/react-v3";
+import {useState} from "react";
 
-export function Basic() {
-  const [color, setColor] = useState<Color | null>(parseColor('#0485F7'))
+export function Basic(props: ColorFieldProps) {
+  const [color, setColor] = useState<Color | null>(parseColor("#0485F7"));
 
   return (
-    <ColorField
-      className="w-[280px]"
-      name="color"
-      value={color}
-      onChange={setColor}>
+    <ColorField {...props} className="w-[280px]" name="color" value={color} onChange={setColor}>
       <Label>Color</Label>
       <ColorField.Group>
         <ColorField.Prefix>
@@ -46,23 +37,17 @@ export function Basic() {
         <ColorField.Input />
       </ColorField.Group>
     </ColorField>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ## Anatomy
 
 ```tsx
-import {
-  ColorField,
-  ColorSwatch,
-  Description,
-  FieldError,
-  Label,
-  parseColor
-} from '@heroui/react'
+import {ColorField, Label, ColorSwatch, Description, FieldError, parseColor} from '@heroui/react';
 
 export default () => (
   <ColorField>
@@ -90,47 +75,44 @@ The ColorField.Group component supports two visual variants:
 - **`primary`** (default) - Standard styling with shadow, suitable for most use cases
 - **`secondary`** - Lower emphasis variant without shadow, suitable for use in Surface components
 
+
 <ComponentPreview name="color-field-variants">
 
-```tsx
-import { ColorField, Label } from '@vezham/react-v3'
+````tsx
+import {ColorField, Label} from "@vezham/react-v3";
 
 export function Variants() {
   return (
     <div className="flex flex-col gap-4">
-      <ColorField
-        className="w-[280px]"
-        defaultValue="#0485F7"
-        name="primary-color">
+      <ColorField className="w-[280px]" defaultValue="#0485F7" name="primary-color">
         <Label>Primary variant</Label>
         <ColorField.Group variant="primary">
           <ColorField.Input />
         </ColorField.Group>
       </ColorField>
-      <ColorField
-        className="w-[280px]"
-        defaultValue="#F43F5E"
-        name="secondary-color">
+      <ColorField className="w-[280px]" defaultValue="#F43F5E" name="secondary-color">
         <Label>Secondary variant</Label>
         <ColorField.Group variant="secondary">
           <ColorField.Input />
         </ColorField.Group>
       </ColorField>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ### On Surface
 
 When used inside a [Surface](/docs/ui/react-v3/web/components/surface) component, use `variant="secondary"` on ColorField.Group to apply the lower emphasis variant suitable for surface backgrounds.
 
+
 <ComponentPreview name="color-field-on-surface">
 
-```tsx
-import { ColorField, Description, Label, Surface } from '@vezham/react-v3'
+````tsx
+import {ColorField, Description, Label, Surface} from "@vezham/react-v3";
 
 export function OnSurface() {
   return (
@@ -143,18 +125,20 @@ export function OnSurface() {
         <Description>Select your theme color</Description>
       </ColorField>
     </Surface>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### With Description
+
 
 <ComponentPreview name="color-field-with-description">
 
-```tsx
-import { ColorField, Description, Label } from '@vezham/react-v3'
+````tsx
+import {ColorField, Description, Label} from "@vezham/react-v3";
 
 export function WithDescription() {
   return (
@@ -166,10 +150,7 @@ export function WithDescription() {
         </ColorField.Group>
         <Description>Enter your brand's primary color</Description>
       </ColorField>
-      <ColorField
-        className="w-[280px]"
-        defaultValue="#F59E0B"
-        name="accent-color">
+      <ColorField className="w-[280px]" defaultValue="#F59E0B" name="accent-color">
         <Label>Accent Color</Label>
         <ColorField.Group>
           <ColorField.Input />
@@ -177,18 +158,20 @@ export function WithDescription() {
         <Description>Used for highlights and CTAs</Description>
       </ColorField>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Required Field
+
 
 <ComponentPreview name="color-field-required">
 
-```tsx
-import { ColorField, Description, Label } from '@vezham/react-v3'
+````tsx
+import {ColorField, Description, Label} from "@vezham/react-v3";
 
 export function Required() {
   return (
@@ -207,29 +190,27 @@ export function Required() {
         <Description>Required field</Description>
       </ColorField>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Disabled State
+
 
 <ComponentPreview name="color-field-disabled">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { ColorField, Description, Label } from '@vezham/react-v3'
+import {ColorField, Description, Label} from "@vezham/react-v3";
 
 export function Disabled() {
   return (
     <div className="flex flex-col gap-4">
-      <ColorField
-        isDisabled
-        className="w-[280px]"
-        defaultValue="#0485F7"
-        name="color">
+      <ColorField isDisabled className="w-[280px]" defaultValue="#0485F7" name="color">
         <Label>Color</Label>
         <ColorField.Group>
           <ColorField.Input />
@@ -244,18 +225,20 @@ export function Disabled() {
         <Description>This color field is disabled</Description>
       </ColorField>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Full Width
+
 
 <ComponentPreview name="color-field-full-width">
 
-```tsx
-import { ColorField, Label } from '@vezham/react-v3'
+````tsx
+import {ColorField, Label} from "@vezham/react-v3";
 
 export function FullWidth() {
   return (
@@ -273,20 +256,22 @@ export function FullWidth() {
         </ColorField.Group>
       </ColorField>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ### Validation
 
 Use `isInvalid` together with `FieldError` to surface validation messages.
 
+
 <ComponentPreview name="color-field-invalid">
 
-```tsx
-import { ColorField, FieldError, Label } from '@vezham/react-v3'
+````tsx
+import {ColorField, FieldError, Label} from "@vezham/react-v3";
 
 export function Invalid() {
   return (
@@ -306,32 +291,34 @@ export function Invalid() {
         <FieldError>Invalid color format. Use hex (e.g., #FF5733)</FieldError>
       </ColorField>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ### Channel Editing
 
 ColorField supports editing individual color channels (hue, saturation, lightness, red, green, blue, alpha) by setting the `colorSpace` and `channel` props.
 
+
 <ComponentPreview name="color-field-channel-editing">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useState } from 'react'
+import type {Color} from "@vezham/react-v3";
 
-import type { Color } from '@vezham/react-v3'
-import { ColorField, ColorSwatch, Label, parseColor } from '@vezham/react-v3'
+import {ColorField, ColorSwatch, Label, parseColor} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function ChannelEditing() {
-  const [color, setColor] = useState<Color | null>(parseColor('#7F007F'))
+  const [color, setColor] = useState<Color | null>(parseColor("#7F007F"));
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-muted text-sm">Edit individual HSL channels:</p>
+      <p className="text-sm text-muted">Edit individual HSL channels:</p>
       <div className="flex gap-4">
         <ColorField
           channel="hue"
@@ -339,7 +326,8 @@ export function ChannelEditing() {
           colorSpace="hsl"
           name="hue"
           value={color}
-          onChange={setColor}>
+          onChange={setColor}
+        >
           <Label>Hue</Label>
           <ColorField.Group>
             <ColorField.Input />
@@ -351,12 +339,13 @@ export function ChannelEditing() {
           colorSpace="hsl"
           name="saturation"
           value={color}
-          onChange={setColor}>
+          onChange={setColor}
+        >
           <Label>Saturation</Label>
           <ColorField.Group>
             <ColorField.Input />
             <ColorField.Suffix>
-              <span className="text-muted text-sm">%</span>
+              <span className="text-sm text-muted">%</span>
             </ColorField.Suffix>
           </ColorField.Group>
         </ColorField>
@@ -366,60 +355,50 @@ export function ChannelEditing() {
           colorSpace="hsl"
           name="lightness"
           value={color}
-          onChange={setColor}>
+          onChange={setColor}
+        >
           <Label>Lightness</Label>
           <ColorField.Group>
             <ColorField.Input />
             <ColorField.Suffix>
-              <span className="text-muted text-sm">%</span>
+              <span className="text-sm text-muted">%</span>
             </ColorField.Suffix>
           </ColorField.Group>
         </ColorField>
       </div>
       <div className="flex items-center gap-2">
         <ColorSwatch color={color ?? undefined} size="md" />
-        <span className="text-sm">
-          Current: {color ? color.toString('hex') : '(empty)'}
-        </span>
+        <span className="text-sm">Current: {color ? color.toString("hex") : "(empty)"}</span>
       </div>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ### Controlled
 
 Control the value to synchronize with other components or state management.
 
+
 <ComponentPreview name="color-field-controlled">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useState } from 'react'
+import type {Color} from "@vezham/react-v3";
 
-import type { Color } from '@vezham/react-v3'
-import {
-  Button,
-  ColorField,
-  ColorSwatch,
-  Description,
-  Label,
-  parseColor
-} from '@vezham/react-v3'
+import {Button, ColorField, ColorSwatch, Description, Label, parseColor} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function Controlled() {
-  const [value, setValue] = useState<Color | null>(parseColor('#0485F7'))
+  const [value, setValue] = useState<Color | null>(parseColor("#0485F7"));
 
   return (
     <div className="flex flex-col gap-4">
-      <ColorField
-        className="w-[280px]"
-        name="color"
-        value={value}
-        onChange={setValue}>
+      <ColorField className="w-[280px]" name="color" value={value} onChange={setValue}>
         <Label>Color</Label>
         <ColorField.Group>
           <ColorField.Prefix>
@@ -427,19 +406,13 @@ export function Controlled() {
           </ColorField.Prefix>
           <ColorField.Input />
         </ColorField.Group>
-        <Description>
-          Current value: {value ? value.toString('hex') : '(empty)'}
-        </Description>
+        <Description>Current value: {value ? value.toString("hex") : "(empty)"}</Description>
       </ColorField>
       <div className="flex gap-2">
-        <Button
-          variant="tertiary"
-          onPress={() => setValue(parseColor('#EF4444'))}>
+        <Button variant="tertiary" onPress={() => setValue(parseColor("#EF4444"))}>
           Set Red
         </Button>
-        <Button
-          variant="tertiary"
-          onPress={() => setValue(parseColor('#10B981'))}>
+        <Button variant="tertiary" onPress={() => setValue(parseColor("#10B981"))}>
           Set Green
         </Button>
         <Button variant="tertiary" onPress={() => setValue(null)}>
@@ -447,53 +420,48 @@ export function Controlled() {
         </Button>
       </div>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ### Form Example
 
 Complete form example with validation and submission handling.
 
+
 <ComponentPreview name="color-field-form-example">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useState } from 'react'
+import type {Color} from "@vezham/react-v3";
 
-import type { Color } from '@vezham/react-v3'
-import {
-  Button,
-  ColorField,
-  ColorSwatch,
-  Description,
-  Form,
-  Label
-} from '@vezham/react-v3'
+import {Button, ColorField, ColorSwatch, Description, Form, Label} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function FormExample() {
-  const [value, setValue] = useState<Color | null>(null)
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [value, setValue] = useState<Color | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
+    e.preventDefault();
 
     if (!value) {
-      return
+      return;
     }
 
-    setIsSubmitting(true)
+    setIsSubmitting(true);
 
     // Simulate API call
     setTimeout(() => {
-      console.log('Color submitted:', { color: value.toString('hex') })
-      setValue(null)
-      setIsSubmitting(false)
-    }, 1500)
-  }
+      console.log("Color submitted:", {color: value.toString("hex")});
+      setValue(null);
+      setIsSubmitting(false);
+    }, 1500);
+  };
 
   return (
     <Form className="flex w-[280px] flex-col gap-4" onSubmit={handleSubmit}>
@@ -503,7 +471,8 @@ export function FormExample() {
         className="w-full"
         name="brand-color"
         value={value}
-        onChange={setValue}>
+        onChange={setValue}
+      >
         <Label>Brand Color</Label>
         <ColorField.Group>
           <ColorField.Prefix>
@@ -518,102 +487,101 @@ export function FormExample() {
         isDisabled={!value}
         isPending={isSubmitting}
         type="submit"
-        variant="primary">
-        {isSubmitting ? 'Saving...' : 'Save Color'}
+        variant="primary"
+      >
+        {isSubmitting ? "Saving..." : "Save Color"}
       </Button>
     </Form>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Render Function
+
 
 <ComponentPreview
   name="color-field-render-function">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useState } from 'react'
+import type {Color} from "@vezham/react-v3";
 
-import type { Color } from '@vezham/react-v3'
-import { ColorField, ColorSwatch, Label, parseColor } from '@vezham/react-v3'
+import {ColorField, ColorSwatch, Label, parseColor} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function RenderFunction() {
-  const [color, setColor] = useState<Color | null>(parseColor('#0485F7'))
+  const [color, setColor] = useState<Color | null>(parseColor("#0485F7"));
 
   return (
     <ColorField
       className="w-[280px]"
       name="color"
-      render={props => <div {...props} data-custom="foo" />}
+      render={(props) => <div {...props} data-custom="foo" />}
       value={color}
-      onChange={setColor}>
+      onChange={setColor}
+    >
       <Label>Color</Label>
-      <ColorField.Group render={props => <div {...props} data-custom="foo" />}>
+      <ColorField.Group render={(props) => <div {...props} data-custom="foo" />}>
         <ColorField.Prefix>
           <ColorSwatch color={color ?? undefined} size="xs" />
         </ColorField.Prefix>
         <ColorField.Input />
       </ColorField.Group>
     </ColorField>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ## Customization
 
 ### Tailwind CSS
 
+
 <ComponentPreview name="color-field-custom-styles">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useState } from 'react'
+import type {Color} from "@vezham/react-v3";
 
-import type { Color } from '@vezham/react-v3'
-import {
-  ColorField,
-  ColorSwatch,
-  Description,
-  Label,
-  parseColor
-} from '@vezham/react-v3'
+import {ColorField, ColorSwatch, Description, Label, parseColor} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function CustomStyles() {
-  const [color, setColor] = useState<Color | null>(parseColor('#6366F1'))
+  const [color, setColor] = useState<Color | null>(parseColor("#6366F1"));
 
   return (
     <ColorField
       className="w-full max-w-xs gap-1.5"
       name="accent-color"
       value={color}
-      onChange={setColor}>
-      <Label className="text-foreground font-medium">Accent color</Label>
+      onChange={setColor}
+    >
+      <Label className="font-medium text-foreground">Accent color</Label>
       <Description>Applied to buttons, links, and focus rings.</Description>
       <ColorField.Group
-        className="bg-default focus-within:ring-accent/15 rounded-xl shadow-none focus-within:ring-2"
-        variant="secondary">
+        className="rounded-xl bg-default shadow-none focus-within:ring-2 focus-within:ring-accent/15"
+        variant="secondary"
+      >
         <ColorField.Prefix>
-          <ColorSwatch
-            className="rounded-md"
-            color={color ?? undefined}
-            size="xs"
-          />
+          <ColorSwatch className="rounded-md" color={color ?? undefined} size="xs" />
         </ColorField.Prefix>
-        <ColorField.Input className="text-foreground placeholder:text-muted font-mono text-sm" />
+        <ColorField.Input className="font-mono text-sm text-foreground placeholder:text-muted" />
       </ColorField.Group>
     </ColorField>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ### Global CSS
 
@@ -624,18 +592,18 @@ ColorField has minimal default styling. Override the `.color-field` class to cus
   .color-field {
     @apply flex flex-col gap-1;
 
-    &[data-invalid='true'],
-    &[aria-invalid='true'] {
-      [data-slot='description'] {
+    &[data-invalid="true"],
+    &[aria-invalid="true"] {
+      [data-slot="description"] {
         @apply hidden;
       }
     }
 
-    [data-slot='label'] {
+    [data-slot="label"] {
       @apply w-fit;
     }
 
-    [data-slot='description'] {
+    [data-slot="description"] {
       @apply px-1;
     }
   }
@@ -644,7 +612,7 @@ ColorField has minimal default styling. Override the `.color-field` class to cus
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://getbem.com/) methodology to ensure component variants and states are reusable and easy to customize.
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
 
@@ -669,62 +637,62 @@ ColorField inherits all props from React Aria's [ColorField](https://react-aria.
 
 #### Base Props
 
-| Prop        | Type                                                                            | Default | Description                                                          |
-| ----------- | ------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------- |
-| `children`  | `React.ReactNode \| (values: ColorFieldRenderProps) => React.ReactNode`         | -       | Child components (Label, ColorField.Group, etc.) or render function. |
-| `className` | `string \| (values: ColorFieldRenderProps) => string`                           | -       | CSS classes for styling, supports render props.                      |
-| `style`     | `React.CSSProperties \| (values: ColorFieldRenderProps) => React.CSSProperties` | -       | Inline styles, supports render props.                                |
-| `fullWidth` | `boolean`                                                                       | `false` | Whether the color field should take full width of its container      |
-| `id`        | `string`                                                                        | -       | The element's unique identifier.                                     |
-| `render`    | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorFieldRenderProps>`   | -       | Overrides the default DOM element with a custom render function.     |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `children` | `React.ReactNode \| (values: ColorFieldRenderProps) => React.ReactNode` | - | Child components (Label, ColorField.Group, etc.) or render function. |
+| `className` | `string \| (values: ColorFieldRenderProps) => string` | - | CSS classes for styling, supports render props. |
+| `style` | `React.CSSProperties \| (values: ColorFieldRenderProps) => React.CSSProperties` | - | Inline styles, supports render props. |
+| `fullWidth` | `boolean` | `false` | Whether the color field should take full width of its container |
+| `id` | `string` | - | The element's unique identifier. |
+| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorFieldRenderProps>` | - | Overrides the default DOM element with a custom render function.|
 
 #### Value Props
 
-| Prop           | Type                             | Default | Description                            |
-| -------------- | -------------------------------- | ------- | -------------------------------------- |
-| `value`        | `Color \| null`                  | -       | Current value (controlled).            |
-| `defaultValue` | `Color \| null`                  | -       | Default value (uncontrolled).          |
-| `onChange`     | `(color: Color \| null) => void` | -       | Handler called when the value changes. |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `Color \| null` | - | Current value (controlled). |
+| `defaultValue` | `Color \| null` | - | Default value (uncontrolled). |
+| `onChange` | `(color: Color \| null) => void` | - | Handler called when the value changes. |
 
 #### Channel Props
 
-| Prop         | Type           | Default | Description                                                                  |
-| ------------ | -------------- | ------- | ---------------------------------------------------------------------------- |
-| `colorSpace` | `ColorSpace`   | -       | The color space that the color field operates in when `channel` is provided. |
-| `channel`    | `ColorChannel` | -       | The color channel to edit. If not provided, edits hex value.                 |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `colorSpace` | `ColorSpace` | - | The color space that the color field operates in when `channel` is provided. |
+| `channel` | `ColorChannel` | - | The color channel to edit. If not provided, edits hex value. |
 
 #### Validation Props
 
-| Prop                 | Type                                                             | Default    | Description                                                    |
-| -------------------- | ---------------------------------------------------------------- | ---------- | -------------------------------------------------------------- |
-| `isRequired`         | `boolean`                                                        | `false`    | Whether user input is required before form submission.         |
-| `isInvalid`          | `boolean`                                                        | -          | Whether the value is invalid.                                  |
-| `validate`           | `(value: Color) => ValidationError \| true \| null \| undefined` | -          | Custom validation function.                                    |
-| `validationBehavior` | `'native' \| 'aria'`                                             | `'native'` | Whether to use native HTML form validation or ARIA attributes. |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `isRequired` | `boolean` | `false` | Whether user input is required before form submission. |
+| `isInvalid` | `boolean` | - | Whether the value is invalid. |
+| `validate` | `(value: Color) => ValidationError \| true \| null \| undefined` | - | Custom validation function. |
+| `validationBehavior` | `'native' \| 'aria'` | `'native'` | Whether to use native HTML form validation or ARIA attributes. |
 
 #### State Props
 
-| Prop              | Type      | Default | Description                                        |
-| ----------------- | --------- | ------- | -------------------------------------------------- |
-| `isDisabled`      | `boolean` | -       | Whether the input is disabled.                     |
-| `isReadOnly`      | `boolean` | -       | Whether the input can be selected but not changed. |
-| `isWheelDisabled` | `boolean` | -       | Whether to disable changing the value with scroll. |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `isDisabled` | `boolean` | - | Whether the input is disabled. |
+| `isReadOnly` | `boolean` | - | Whether the input can be selected but not changed. |
+| `isWheelDisabled` | `boolean` | - | Whether to disable changing the value with scroll. |
 
 #### Form Props
 
-| Prop        | Type      | Default | Description                                          |
-| ----------- | --------- | ------- | ---------------------------------------------------- |
-| `name`      | `string`  | -       | Name of the input element, for HTML form submission. |
-| `autoFocus` | `boolean` | -       | Whether the element should receive focus on render.  |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `name` | `string` | - | Name of the input element, for HTML form submission. |
+| `autoFocus` | `boolean` | - | Whether the element should receive focus on render. |
 
 #### Accessibility Props
 
-| Prop               | Type     | Default | Description                                           |
-| ------------------ | -------- | ------- | ----------------------------------------------------- |
-| `aria-label`       | `string` | -       | Accessibility label when no visible label is present. |
-| `aria-labelledby`  | `string` | -       | ID of elements that label this field.                 |
-| `aria-describedby` | `string` | -       | ID of elements that describe this field.              |
-| `aria-details`     | `string` | -       | ID of elements with additional details.               |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `aria-label` | `string` | - | Accessibility label when no visible label is present. |
+| `aria-labelledby` | `string` | - | ID of elements that label this field. |
+| `aria-describedby` | `string` | - | ID of elements that describe this field. |
+| `aria-details` | `string` | - | ID of elements with additional details. |
 
 ### Composition Components
 
@@ -741,20 +709,18 @@ ColorField works with these separate components that should be imported and used
 Each of these components has its own props API. Use them directly within ColorField for composition:
 
 ```tsx
-import {
-  ColorField,
-  ColorSwatch,
-  Description,
-  FieldError,
-  Label,
-  parseColor
-} from '@heroui/react'
+import {ColorField, Label, ColorSwatch, Description, FieldError, parseColor} from '@heroui/react';
 
-<ColorField isRequired isInvalid={hasError} value={color} onChange={setColor}>
+<ColorField
+  isRequired
+  isInvalid={hasError}
+  value={color}
+  onChange={setColor}
+>
   <Label>Brand Color</Label>
   <ColorField.Group>
     <ColorField.Prefix>
-      <ColorSwatch color={color?.toString('hex') || '#E4E4E7'} />
+      <ColorSwatch color={color?.toString("hex") || "#E4E4E7"} />
     </ColorField.Prefix>
     <ColorField.Input />
   </ColorField.Group>
@@ -768,16 +734,16 @@ import {
 ColorField uses `Color` objects from React Aria Components:
 
 ```tsx
-import { parseColor } from '@heroui/react'
+import {parseColor} from '@heroui/react';
 
 // Parse from hex string
-const color = parseColor('#3B82F6')
+const color = parseColor('#3B82F6');
 
 // Get hex string from color
-const hex = color.toString('hex') // "#3b82f6"
+const hex = color.toString('hex'); // "#3b82f6"
 
 // Get RGB values
-const rgb = color.toString('rgb') // "rgb(59, 130, 246)"
+const rgb = color.toString('rgb'); // "rgb(59, 130, 246)"
 
 // Use in ColorField
 <ColorField value={color} onChange={setColor}>
@@ -789,53 +755,53 @@ const rgb = color.toString('rgb') // "rgb(59, 130, 246)"
 
 When using render props with `className`, `style`, or `children`, these values are available:
 
-| Prop             | Type      | Description                                     |
-| ---------------- | --------- | ----------------------------------------------- |
-| `isDisabled`     | `boolean` | Whether the field is disabled.                  |
-| `isInvalid`      | `boolean` | Whether the field is currently invalid.         |
-| `isReadOnly`     | `boolean` | Whether the field is read-only.                 |
-| `isRequired`     | `boolean` | Whether the field is required.                  |
-| `isFocused`      | `boolean` | Whether the field is currently focused.         |
-| `isFocusWithin`  | `boolean` | Whether any child element is focused.           |
+| Prop | Type | Description |
+|------|------|-------------|
+| `isDisabled` | `boolean` | Whether the field is disabled. |
+| `isInvalid` | `boolean` | Whether the field is currently invalid. |
+| `isReadOnly` | `boolean` | Whether the field is read-only. |
+| `isRequired` | `boolean` | Whether the field is required. |
+| `isFocused` | `boolean` | Whether the field is currently focused. |
+| `isFocusWithin` | `boolean` | Whether any child element is focused. |
 | `isFocusVisible` | `boolean` | Whether focus is visible (keyboard navigation). |
 
 ### ColorField.Group
 
 ColorField.Group accepts all props from React Aria's `Group` component plus the following:
 
-| Prop        | Type                                                                     | Default     | Description                                                                                                                                                        |
-| ----------- | ------------------------------------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `className` | `string`                                                                 | -           | Tailwind classes merged with the component styles.                                                                                                                 |
-| `fullWidth` | `boolean`                                                                | `false`     | Whether the color input group should take full width of its container                                                                                              |
-| `variant`   | `"primary" \| "secondary"`                                               | `"primary"` | Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
-| `render`    | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, GroupRenderProps>` | -           | Overrides the default DOM element with a custom render function.                                                                                                   |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `className` | `string` | - | Tailwind classes merged with the component styles. |
+| `fullWidth` | `boolean` | `false` | Whether the color input group should take full width of its container |
+| `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
+| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, GroupRenderProps>` | - | Overrides the default DOM element with a custom render function.|
 
 ### ColorField.Input
 
 ColorField.Input accepts all props from React Aria's `Input` component plus the following:
 
-| Prop          | Type     | Default | Description                                        |
-| ------------- | -------- | ------- | -------------------------------------------------- |
-| `className`   | `string` | -       | Tailwind classes merged with the component styles. |
-| `placeholder` | `string` | -       | Placeholder text shown when empty.                 |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `className` | `string` | - | Tailwind classes merged with the component styles. |
+| `placeholder` | `string` | - | Placeholder text shown when empty. |
 
 ### ColorField.Prefix
 
 ColorField.Prefix accepts standard HTML `div` attributes:
 
-| Prop        | Type        | Default | Description                                        |
-| ----------- | ----------- | ------- | -------------------------------------------------- |
-| `className` | `string`    | -       | Tailwind classes merged with the component styles. |
-| `children`  | `ReactNode` | -       | Content to display in the prefix slot.             |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `className` | `string` | - | Tailwind classes merged with the component styles. |
+| `children` | `ReactNode` | - | Content to display in the prefix slot. |
 
 ### ColorField.Suffix
 
 ColorField.Suffix accepts standard HTML `div` attributes:
 
-| Prop        | Type        | Default | Description                                        |
-| ----------- | ----------- | ------- | -------------------------------------------------- |
-| `className` | `string`    | -       | Tailwind classes merged with the component styles. |
-| `children`  | `ReactNode` | -       | Content to display in the suffix slot.             |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `className` | `string` | - | Tailwind classes merged with the component styles. |
+| `children` | `ReactNode` | - | Content to display in the suffix slot. |
 
 ## ColorField.Group Styling
 
@@ -846,24 +812,24 @@ The base classes power every instance. Override them once with `@layer component
 ```css
 @layer components {
   .color-input-group {
-    @apply rounded-field bg-field text-field-foreground shadow-field inline-flex h-9 items-center overflow-hidden border text-sm outline-none;
+    @apply inline-flex h-9 items-center overflow-hidden rounded-field border bg-field text-sm text-field-foreground shadow-field outline-none;
 
     &:hover,
-    &[data-hovered='true'] {
+    &[data-hovered="true"] {
       @apply bg-field-hover;
     }
 
-    &[data-focus-within='true'],
+    &[data-focus-within="true"],
     &:focus-within {
       @apply status-focused-field;
     }
 
-    &[data-invalid='true'] {
+    &[data-invalid="true"] {
       @apply status-invalid-field;
     }
 
-    &[data-disabled='true'],
-    &[aria-disabled='true'] {
+    &[data-disabled="true"],
+    &[aria-disabled="true"] {
       @apply status-disabled;
     }
   }
@@ -874,7 +840,7 @@ The base classes power every instance. Override them once with `@layer component
 
   .color-input-group__prefix,
   .color-input-group__suffix {
-    @apply text-field-placeholder flex shrink-0 items-center;
+    @apply shrink-0 text-field-placeholder flex items-center;
   }
 }
 ```

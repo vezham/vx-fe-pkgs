@@ -1,46 +1,36 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import { Button, Drawer, useOverlayState } from '@vezham/react-v3'
+import {Button, Drawer, useOverlayState} from "@vezham/react-v3";
+import React from "react";
 
 export function Controlled() {
-  const [isOpen, setIsOpen] = React.useState(false)
+  const [isOpen, setIsOpen] = React.useState(false);
 
-  const state = useOverlayState()
+  const state = useOverlayState();
 
   return (
     <div className="flex max-w-md flex-col gap-8">
       <div className="flex flex-col gap-3">
-        <h3 className="text-foreground text-lg font-semibold">
-          With React.useState()
-        </h3>
-        <p className="text-muted text-sm leading-relaxed text-pretty">
-          Control the drawer using React's{' '}
-          <code className="text-foreground">useState</code> hook for simple
-          state management.
+        <h3 className="text-lg font-semibold text-foreground">With React.useState()</h3>
+        <p className="text-sm leading-relaxed text-pretty text-muted">
+          Control the drawer using React's <code className="text-foreground">useState</code> hook
+          for simple state management.
         </p>
-        <div className="bg-surface flex flex-col items-start gap-3 rounded-2xl p-4 shadow-sm">
+        <div className="flex flex-col items-start gap-3 rounded-2xl bg-surface p-4 shadow-sm">
           <div className="flex w-full items-center justify-between">
-            <p className="text-muted text-xs">
-              Status:{' '}
-              <span className="text-foreground font-mono font-medium">
-                {isOpen ? 'open' : 'closed'}
+            <p className="text-xs text-muted">
+              Status:{" "}
+              <span className="font-mono font-medium text-foreground">
+                {isOpen ? "open" : "closed"}
               </span>
             </p>
           </div>
           <div className="flex gap-2">
-            <Button
-              size="sm"
-              variant="secondary"
-              onPress={() => setIsOpen(true)}>
+            <Button size="sm" variant="secondary" onPress={() => setIsOpen(true)}>
               Open Drawer
             </Button>
-            <Button
-              size="sm"
-              variant="tertiary"
-              onPress={() => setIsOpen(!isOpen)}>
+            <Button size="sm" variant="tertiary" onPress={() => setIsOpen(!isOpen)}>
               Toggle
             </Button>
           </div>
@@ -55,9 +45,9 @@ export function Controlled() {
               </Drawer.Header>
               <Drawer.Body>
                 <p>
-                  This drawer is controlled by React's <code>useState</code>{' '}
-                  hook. Pass <code>isOpen</code> and <code>onOpenChange</code>{' '}
-                  props to manage the drawer state externally.
+                  This drawer is controlled by React's <code>useState</code> hook. Pass{" "}
+                  <code>isOpen</code> and <code>onOpenChange</code> props to manage the drawer state
+                  externally.
                 </p>
               </Drawer.Body>
               <Drawer.Footer>
@@ -71,20 +61,18 @@ export function Controlled() {
       </div>
 
       <div className="flex flex-col gap-3">
-        <h3 className="text-foreground text-lg font-semibold">
-          With useOverlayState()
-        </h3>
-        <p className="text-muted text-sm leading-relaxed text-pretty">
-          Use the <code className="text-foreground">useOverlayState</code> hook
-          for a cleaner API with convenient methods like <code>open()</code>,{' '}
-          <code>close()</code>, and <code>toggle()</code>.
+        <h3 className="text-lg font-semibold text-foreground">With useOverlayState()</h3>
+        <p className="text-sm leading-relaxed text-pretty text-muted">
+          Use the <code className="text-foreground">useOverlayState</code> hook for a cleaner API
+          with convenient methods like <code>open()</code>, <code>close()</code>, and{" "}
+          <code>toggle()</code>.
         </p>
-        <div className="bg-surface flex flex-col items-start gap-3 rounded-2xl p-4 shadow-sm">
+        <div className="flex flex-col items-start gap-3 rounded-2xl bg-surface p-4 shadow-sm">
           <div className="flex w-full items-center justify-between">
-            <p className="text-muted text-xs">
-              Status:{' '}
-              <span className="text-foreground font-mono font-medium">
-                {state.isOpen ? 'open' : 'closed'}
+            <p className="text-xs text-muted">
+              Status:{" "}
+              <span className="font-mono font-medium text-foreground">
+                {state.isOpen ? "open" : "closed"}
               </span>
             </p>
           </div>
@@ -103,16 +91,14 @@ export function Controlled() {
             <Drawer.Dialog>
               <Drawer.CloseTrigger />
               <Drawer.Header>
-                <Drawer.Heading>
-                  Controlled with useOverlayState()
-                </Drawer.Heading>
+                <Drawer.Heading>Controlled with useOverlayState()</Drawer.Heading>
               </Drawer.Header>
               <Drawer.Body>
                 <p>
-                  The <code>useOverlayState</code> hook provides dedicated
-                  methods for common operations. No need to manually create
-                  callbacks—just use <code>state.open()</code>,{' '}
-                  <code>state.close()</code>, or <code>state.toggle()</code>.
+                  The <code>useOverlayState</code> hook provides dedicated methods for common
+                  operations. No need to manually create callbacks—just use{" "}
+                  <code>state.open()</code>, <code>state.close()</code>, or{" "}
+                  <code>state.toggle()</code>.
                 </p>
               </Drawer.Body>
               <Drawer.Footer>
@@ -125,5 +111,5 @@ export function Controlled() {
         </Drawer.Backdrop>
       </div>
     </div>
-  )
+  );
 }

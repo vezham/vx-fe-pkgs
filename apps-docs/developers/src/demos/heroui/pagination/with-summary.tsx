@@ -1,43 +1,42 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
-
-import { Pagination } from '@vezham/react-v3'
+import {Pagination} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function PaginationWithSummary() {
-  const [page, setPage] = useState(1)
-  const totalPages = 12
-  const itemsPerPage = 10
-  const totalItems = 120
+  const [page, setPage] = useState(1);
+  const totalPages = 12;
+  const itemsPerPage = 10;
+  const totalItems = 120;
 
   const getPageNumbers = () => {
-    const pages: (number | 'ellipsis')[] = []
+    const pages: (number | "ellipsis")[] = [];
 
-    pages.push(1)
+    pages.push(1);
 
     if (page > 3) {
-      pages.push('ellipsis')
+      pages.push("ellipsis");
     }
 
-    const start = Math.max(2, page - 1)
-    const end = Math.min(totalPages - 1, page + 1)
+    const start = Math.max(2, page - 1);
+    const end = Math.min(totalPages - 1, page + 1);
 
     for (let i = start; i <= end; i++) {
-      pages.push(i)
+      pages.push(i);
     }
 
     if (page < totalPages - 2) {
-      pages.push('ellipsis')
+      pages.push("ellipsis");
     }
 
-    pages.push(totalPages)
+    pages.push(totalPages);
 
-    return pages
-  }
+    return pages;
+  };
 
-  const startItem = (page - 1) * itemsPerPage + 1
-  const endItem = Math.min(page * itemsPerPage, totalItems)
+  const startItem = (page - 1) * itemsPerPage + 1;
+  const endItem = Math.min(page * itemsPerPage, totalItems);
 
   return (
     <Pagination className="w-full">
@@ -46,15 +45,13 @@ export function PaginationWithSummary() {
       </Pagination.Summary>
       <Pagination.Content>
         <Pagination.Item>
-          <Pagination.Previous
-            isDisabled={page === 1}
-            onPress={() => setPage(p => p - 1)}>
+          <Pagination.Previous isDisabled={page === 1} onPress={() => setPage((p) => p - 1)}>
             <Pagination.PreviousIcon />
             <span>Previous</span>
           </Pagination.Previous>
         </Pagination.Item>
         {getPageNumbers().map((p, i) =>
-          p === 'ellipsis' ? (
+          p === "ellipsis" ? (
             <Pagination.Item key={`ellipsis-${i}`}>
               <Pagination.Ellipsis />
             </Pagination.Item>
@@ -64,17 +61,15 @@ export function PaginationWithSummary() {
                 {p}
               </Pagination.Link>
             </Pagination.Item>
-          )
+          ),
         )}
         <Pagination.Item>
-          <Pagination.Next
-            isDisabled={page === totalPages}
-            onPress={() => setPage(p => p + 1)}>
+          <Pagination.Next isDisabled={page === totalPages} onPress={() => setPage((p) => p + 1)}>
             <span>Next</span>
             <Pagination.NextIcon />
           </Pagination.Next>
         </Pagination.Item>
       </Pagination.Content>
     </Pagination>
-  )
+  );
 }

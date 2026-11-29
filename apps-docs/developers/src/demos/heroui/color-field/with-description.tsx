@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { ColorField, Description, Label } from '@vezham/react-v3'
+import {ColorField, Description, Label} from "@vezham/react-v3";
 
 export function WithDescription() {
   return (
@@ -11,10 +11,7 @@ export function WithDescription() {
         </ColorField.Group>
         <Description>Enter your brand's primary color</Description>
       </ColorField>
-      <ColorField
-        className="w-[280px]"
-        defaultValue="#F59E0B"
-        name="accent-color">
+      <ColorField className="w-[280px]" defaultValue="#F59E0B" name="accent-color">
         <Label>Accent Color</Label>
         <ColorField.Group>
           <ColorField.Input />
@@ -22,5 +19,5 @@ export function WithDescription() {
         <Description>Used for highlights and CTAs</Description>
       </ColorField>
     </div>
-  )
+  );
 }

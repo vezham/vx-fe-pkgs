@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Description, Label, ListBox, Select } from '@vezham/react-v3'
+import {Description, Label, ListBox, Select} from "@vezham/react-v3";
 
 export function WithDescription() {
   return (
@@ -39,5 +39,5 @@ export function WithDescription() {
       </Select.Popover>
       <Description>Select your state of residence</Description>
     </Select>
-  )
+  );
 }

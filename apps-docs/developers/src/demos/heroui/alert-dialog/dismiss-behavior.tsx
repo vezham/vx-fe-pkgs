@@ -1,20 +1,18 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { CircleInfo } from '@gravity-ui/icons'
-
-import { AlertDialog, Button } from '@vezham/react-v3'
+import {CircleInfo} from "@gravity-ui/icons";
+import {AlertDialog, Button} from "@vezham/react-v3";
 
 export function DismissBehavior() {
   return (
     <div className="flex max-w-sm flex-col gap-6">
       <div className="flex flex-col gap-2">
         <h3 className="text-lg font-semibold">isDismissable</h3>
-        <p className="text-muted text-sm">
-          Controls whether the alert dialog can be dismissed by clicking the
-          overlay backdrop. Alert dialogs typically require explicit action, so
-          this defaults to <code>false</code>. Set to <code>true</code> for less
-          critical confirmations.
+        <p className="text-sm text-muted">
+          Controls whether the alert dialog can be dismissed by clicking the overlay backdrop. Alert
+          dialogs typically require explicit action, so this defaults to <code>false</code>. Set to{" "}
+          <code>true</code> for less critical confirmations.
         </p>
         <AlertDialog>
           <Button variant="secondary">Open Alert Dialog</Button>
@@ -26,17 +24,15 @@ export function DismissBehavior() {
                   <AlertDialog.Icon status="danger">
                     <CircleInfo className="size-5" />
                   </AlertDialog.Icon>
-                  <AlertDialog.Heading>
-                    isDismissable = false
-                  </AlertDialog.Heading>
-                  <p className="text-muted text-sm leading-5">
+                  <AlertDialog.Heading>isDismissable = false</AlertDialog.Heading>
+                  <p className="text-sm leading-5 text-muted">
                     Clicking the backdrop won't close this alert dialog
                   </p>
                 </AlertDialog.Header>
                 <AlertDialog.Body>
                   <p>
-                    Try clicking outside this alert dialog on the overlay - it
-                    won't close. You must use the action buttons to dismiss it.
+                    Try clicking outside this alert dialog on the overlay - it won't close. You must
+                    use the action buttons to dismiss it.
                   </p>
                 </AlertDialog.Body>
                 <AlertDialog.Footer>
@@ -53,11 +49,10 @@ export function DismissBehavior() {
 
       <div className="flex flex-col gap-2">
         <h3 className="text-lg font-semibold">isKeyboardDismissDisabled</h3>
-        <p className="text-muted text-sm">
-          Controls whether the ESC key can dismiss the alert dialog. Alert
-          dialogs typically require explicit action, so this defaults to{' '}
-          <code>true</code>. When set to <code>false</code>, the ESC key will be
-          enabled.
+        <p className="text-sm text-muted">
+          Controls whether the ESC key can dismiss the alert dialog. Alert dialogs typically require
+          explicit action, so this defaults to <code>true</code>. When set to <code>false</code>,
+          the ESC key will be enabled.
         </p>
         <AlertDialog>
           <Button variant="secondary">Open Alert Dialog</Button>
@@ -69,17 +64,13 @@ export function DismissBehavior() {
                   <AlertDialog.Icon status="accent">
                     <CircleInfo className="size-5" />
                   </AlertDialog.Icon>
-                  <AlertDialog.Heading>
-                    isKeyboardDismissDisabled = true
-                  </AlertDialog.Heading>
-                  <p className="text-muted text-sm leading-5">
-                    ESC key is disabled
-                  </p>
+                  <AlertDialog.Heading>isKeyboardDismissDisabled = true</AlertDialog.Heading>
+                  <p className="text-sm leading-5 text-muted">ESC key is disabled</p>
                 </AlertDialog.Header>
                 <AlertDialog.Body>
                   <p>
-                    Press ESC - nothing happens. You must use the action buttons
-                    to dismiss this alert dialog.
+                    Press ESC - nothing happens. You must use the action buttons to dismiss this
+                    alert dialog.
                   </p>
                 </AlertDialog.Body>
                 <AlertDialog.Footer>
@@ -94,5 +85,5 @@ export function DismissBehavior() {
         </AlertDialog>
       </div>
     </div>
-  )
+  );
 }

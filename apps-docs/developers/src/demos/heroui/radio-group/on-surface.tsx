@@ -1,19 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import {
-  Description,
-  Label,
-  Radio,
-  RadioGroup,
-  Surface
-} from '@vezham/react-v3'
+import {Description, Label, Radio, RadioGroup, Surface} from "@vezham/react-v3";
 
 export function OnSurface() {
   return (
     <Surface className="w-full rounded-3xl p-6">
-      <RadioGroup
-        defaultValue="premium"
-        name="plan-on-surface"
-        variant="secondary">
+      <RadioGroup defaultValue="premium" name="plan-on-surface" variant="secondary">
         <Label>Plan selection</Label>
         <Description>Choose the plan that suits you best</Description>
         <Radio value="basic">
@@ -45,5 +36,5 @@ export function OnSurface() {
         </Radio>
       </RadioGroup>
     </Surface>
-  )
+  );
 }

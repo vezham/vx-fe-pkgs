@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Calendar, Description } from '@vezham/react-v3'
+import {Calendar, Description} from "@vezham/react-v3";
 
 export function WeeksInMonth() {
   return (
@@ -14,16 +14,14 @@ export function WeeksInMonth() {
         </Calendar.Header>
         <Calendar.Grid>
           <Calendar.GridHeader>
-            {day => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+            {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
           </Calendar.GridHeader>
-          <Calendar.GridBody>
-            {date => <Calendar.Cell date={date} />}
-          </Calendar.GridBody>
+          <Calendar.GridBody>{(date) => <Calendar.Cell date={date} />}</Calendar.GridBody>
         </Calendar.Grid>
       </Calendar>
       <Description className="text-center">
         Always shows 6 weeks per month to avoid layout shift when navigating
       </Description>
     </div>
-  )
+  );
 }

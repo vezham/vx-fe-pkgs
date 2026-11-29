@@ -1,7 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Person } from '@gravity-ui/icons'
-
-import { Avatar } from '@vezham/react-v3'
+import {Person} from "@gravity-ui/icons";
+import {Avatar} from "@vezham/react-v3";
 
 export function Fallback() {
   return (
@@ -34,5 +33,5 @@ export function Fallback() {
         </Avatar.Fallback>
       </Avatar>
     </div>
-  )
+  );
 }

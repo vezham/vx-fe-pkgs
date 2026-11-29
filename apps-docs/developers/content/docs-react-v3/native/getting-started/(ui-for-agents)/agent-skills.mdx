@@ -3,10 +3,8 @@ title: Agent Skills
 description: Enable AI assistants to build mobile UIs with HeroUI Native components
 ---
 
-import {
-  Callout,
-  DocsImage
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, DocsImage } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
 
 HeroUI Native Skills give your AI assistant comprehensive knowledge of HeroUI Native components, patterns, and best practices for React Native development.
 
@@ -28,13 +26,13 @@ Or using the skills package:
 npx skills add heroui-inc/heroui
 ```
 
-<span className="text-muted text-sm">
-  Support Claude Code, Cursor, OpenCode and more.
+<span className="text-sm text-muted">
+Support Claude Code, Cursor, OpenCode and more.
 </span>
 
 ### Install Scope
 
-By default the install script writes to your home directory, so the skill is available in every project. Add `HEROUI_SKILL_SCOPE=project` and rerun it from a project root to install there instead — useful when only some of your projects use HeroUI Native and you don't want the skill in every agent's context.
+By default the install script writes to your home directory, so the skill is available in every project. Add `HEROUI_SKILL_SCOPE=project` and rerun it from a project root to install there instead: useful when only some of your projects use HeroUI Native and you don't want the skill in every agent's context.
 
 ```bash
 curl -fsSL https://heroui.com/install | HEROUI_SKILL_SCOPE=project bash -s heroui-native
@@ -47,16 +45,13 @@ Each detected tool gets the directory it reads from, inside the project: `.claud
 Skills are **automatically discovered** by your AI assistant, or call it directly using `/heroui-native` command.
 
 Simply ask your AI assistant to:
-
 - Build mobile components using HeroUI Native
 - Create screens with HeroUI Native components
 - Customize themes and styles
 - Access component documentation
 
 <Callout>
-  For more complex use cases, use the [MCP
-  Server](/docs/ui/react-v3/native/getting-started/mcp-server) which provides
-  real-time access to component documentation and source code.
+  For more complex use cases, use the [MCP Server](/docs/ui/react-v3/native/getting-started/mcp-server) which provides real-time access to component documentation and source code.
 </Callout>
 
 ### What's Included

@@ -1,7 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { ArrowUpRightFromSquare, Link as LinkIcon } from '@gravity-ui/icons'
-
-import { Link } from '@vezham/react-v3'
+import {ArrowUpRightFromSquare, Link as LinkIcon} from "@gravity-ui/icons";
+import {Link} from "@vezham/react-v3";
 
 export function LinkCustomIcon() {
   return (
@@ -19,5 +18,5 @@ export function LinkCustomIcon() {
         </Link.Icon>
       </Link>
     </div>
-  )
+  );
 }

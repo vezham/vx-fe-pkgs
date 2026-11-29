@@ -1,35 +1,31 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { CircleQuestion } from '@gravity-ui/icons'
-import type { DateValue } from '@internationalized/date'
-import { parseDate, parseZonedDateTime } from '@internationalized/date'
-import { useState } from 'react'
+import type {DateValue} from "@internationalized/date";
 
-import { DateField, Label, ListBox, Select, Tooltip } from '@vezham/react-v3'
+import {CircleQuestion} from "@gravity-ui/icons";
+import {DateField, Label, ListBox, Select, Tooltip} from "@vezham/react-v3";
+import {parseDate, parseZonedDateTime} from "@internationalized/date";
+import {useState} from "react";
 
 export function Granularity() {
   const granularityOptions = [
-    { id: 'day', label: 'Day' },
-    { id: 'hour', label: 'Hour' },
-    { id: 'minute', label: 'Minute' },
-    { id: 'second', label: 'Second' }
-  ] as const
+    {id: "day", label: "Day"},
+    {id: "hour", label: "Hour"},
+    {id: "minute", label: "Minute"},
+    {id: "second", label: "Second"},
+  ] as const;
 
-  const [granularity, setGranularity] = useState<
-    'day' | 'hour' | 'minute' | 'second'
-  >('day')
+  const [granularity, setGranularity] = useState<"day" | "hour" | "minute" | "second">("day");
 
   // Determine appropriate default value based on granularity
-  let defaultValue: DateValue
+  let defaultValue: DateValue;
 
-  if (granularity === 'day') {
-    defaultValue = parseDate('2025-02-03')
+  if (granularity === "day") {
+    defaultValue = parseDate("2025-02-03");
   } else {
     // hour, minute, second
-    defaultValue = parseZonedDateTime(
-      '2025-02-03T08:45:00[America/Los_Angeles]'
-    )
+    defaultValue = parseZonedDateTime("2025-02-03T08:45:00[America/Los_Angeles]");
   }
 
   return (
@@ -38,12 +34,11 @@ export function Granularity() {
         className="w-[256px]"
         defaultValue={defaultValue}
         granularity={granularity}
-        name="granularity-date">
+        name="granularity-date"
+      >
         <Label>Appointment Date</Label>
         <DateField.Group>
-          <DateField.Input>
-            {segment => <DateField.Segment segment={segment} />}
-          </DateField.Input>
+          <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>
         </DateField.Group>
       </DateField>
       <div className="flex flex-col gap-1">
@@ -51,12 +46,12 @@ export function Granularity() {
           <Label>Granularity</Label>
           <Tooltip delay={0}>
             <Tooltip.Trigger aria-label="Granularity information">
-              <CircleQuestion className="text-muted size-4" />
+              <CircleQuestion className="size-4 text-muted" />
             </Tooltip.Trigger>
             <Tooltip.Content placement="bottom start">
               <p>
-                Determines the smallest unit displayed in the date picker. By
-                default, this is "day" for dates, and "minute" for times.
+                Determines the smallest unit displayed in the date picker. By default, this is "day"
+                for dates, and "minute" for times.
               </p>
             </Tooltip.Content>
           </Tooltip>
@@ -66,18 +61,16 @@ export function Granularity() {
           placeholder="Select granularity"
           value={granularity}
           variant="secondary"
-          onChange={value => setGranularity(value as typeof granularity)}>
+          onChange={(value) => setGranularity(value as typeof granularity)}
+        >
           <Select.Trigger>
             <Select.Value />
             <Select.Indicator />
           </Select.Trigger>
           <Select.Popover>
             <ListBox>
-              {granularityOptions.map(option => (
-                <ListBox.Item
-                  key={option.id}
-                  id={option.id}
-                  textValue={option.label}>
+              {granularityOptions.map((option) => (
+                <ListBox.Item key={option.id} id={option.id} textValue={option.label}>
                   {option.label}
                   <ListBox.ItemIndicator />
                 </ListBox.Item>
@@ -87,5 +80,5 @@ export function Granularity() {
         </Select>
       </div>
     </div>
-  )
+  );
 }

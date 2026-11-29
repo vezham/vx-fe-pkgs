@@ -39,7 +39,6 @@ const load = async file => {
 }
 
 const registry = await load('components-registry.ts')
-const showcases = await load('showcases/registry/navigation.ts')
 const names = []
 // vx-bot/NOTE: Discover the complete map from the source declaration, including components without relations.
 const source = await readFile(
@@ -73,44 +72,54 @@ const related = Object.fromEntries(
       .map(item => item.name)
   ])
 )
-const cards = showcases.navigationShowcases.map(
-  ({ name, title, description, posterUrl, components }) => ({
-    name,
-    title,
-    description,
-    posterUrl,
-    components
-  })
-)
-const categorySource = 'components/components-category.tsx'
-const nativeCategorySource = 'components/native/components-category.tsx'
-const galleryGroups = {
-  web: await readConstant(categorySource, 'COMPONENT_GROUPS'),
-  native: await readConstant(nativeCategorySource, 'COMPONENT_GROUPS')
-}
+const catalogSource = 'lib/components-catalog.ts'
+const freeComponents = await readConstant(catalogSource, 'FREE_COMPONENTS')
+const categoryOrder = await readConstant(catalogSource, 'CATEGORY_ORDER')
+const makeGroups = platform =>
+  categoryOrder
+    .filter(key => freeComponents[platform][key])
+    .map(key => ({
+      category: key
+        .split('-')
+        .map(word => word[0].toUpperCase() + word.slice(1))
+        .join(' '),
+      components: freeComponents[platform][key].map(name => `(${key})/${name}`)
+    }))
+const galleryGroups = { web: makeGroups('react'), native: makeGroups('native') }
 const cdn = await readConstant('utils/constants.ts', 'CDN_URL')
 const galleryMedia = {
   imageBaseUrl: `${cdn}/docs/related-components`,
-  nativeVideoBaseUrl: await readConstant(
-    nativeCategorySource,
-    'VIDEO_BASE_URL'
-  ),
+  nativeVideoBaseUrl: `${cdn}/docs/native/components/videos`,
   nativeVideoNames: await readConstant(
-    nativeCategorySource,
-    'VIDEO_NAME_OVERRIDES'
+    catalogSource,
+    'NATIVE_VIDEO_NAME_OVERRIDES'
   )
 }
 const output = path.resolve(
   import.meta.dirname,
   '../src/lib/docs/heroui-presentation.ts'
 )
+const previous = await readFile(output, 'utf8')
+const previousAst = ts.createSourceFile(
+  output,
+  previous,
+  ts.ScriptTarget.Latest,
+  true
+)
+const showcaseDeclaration = previousAst.statements
+  .filter(ts.isVariableStatement)
+  .flatMap(statement => [...statement.declarationList.declarations])
+  .find(item => item.name.getText(previousAst) === 'relatedShowcases')
+if (!showcaseDeclaration?.initializer)
+  throw new Error('Missing local showcase data')
+const cards = showcaseDeclaration.initializer.getText(previousAst)
 await writeFile(
   output,
   await prettier.format(
-    `// vx-bot/INFO: Generated from HeroUI docs (Apache-2.0); see content/docs-react-v3/LICENSE-HeroUI.\nexport const relatedComponents: Record<string, string[]> = ${JSON.stringify(related, null, 2)}\n\nexport const relatedShowcases = ${JSON.stringify(cards, null, 2)}\n\nexport const componentGalleryGroups = ${JSON.stringify(galleryGroups, null, 2)}\n\nexport const componentGalleryMedia: { imageBaseUrl: string; nativeVideoBaseUrl: string; nativeVideoNames: Record<string, string> } = ${JSON.stringify(galleryMedia, null, 2)}\n`,
+    `// vx-bot/INFO: Generated from HeroUI docs (Apache-2.0); see content/docs-react-v3/LICENSE-HeroUI.\nexport const relatedComponents: Record<string, string[]> = ${JSON.stringify(related, null, 2)}\n\nexport const relatedShowcases = ${cards}\n\nexport const componentGalleryGroups = ${JSON.stringify(galleryGroups, null, 2)}\n\nexport const componentGalleryMedia: { imageBaseUrl: string; nativeVideoBaseUrl: string; nativeVideoNames: Record<string, string> } = ${JSON.stringify(galleryMedia, null, 2)}\n`,
     { ...(await prettier.resolveConfig(output)), filepath: output }
   )
 )
 console.log(
-  `Imported related-component data for ${Object.keys(related).length} components and ${cards.length} showcases`
+  `Imported related-component data for ${Object.keys(related).length} components and retained local showcases`
 )

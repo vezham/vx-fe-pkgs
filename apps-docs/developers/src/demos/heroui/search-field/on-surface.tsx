@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Description, Label, SearchField, Surface } from '@vezham/react-v3'
+import {Description, Label, SearchField, Surface} from "@vezham/react-v3";
 
 export function OnSurface() {
   return (
@@ -17,14 +17,11 @@ export function OnSurface() {
         <Label>Advanced search</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
-          <SearchField.Input
-            className="w-full"
-            placeholder="Advanced search..."
-          />
+          <SearchField.Input className="w-full" placeholder="Advanced search..." />
           <SearchField.ClearButton />
         </SearchField.Group>
         <Description>Use filters to refine your search</Description>
       </SearchField>
     </Surface>
-  )
+  );
 }

@@ -1,18 +1,16 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { AlertDialog, Button } from '@vezham/react-v3'
+import {AlertDialog, Button} from "@vezham/react-v3";
 
 export function BackdropVariants() {
-  const variants = ['opaque', 'blur', 'transparent'] as const
+  const variants = ["opaque", "blur", "transparent"] as const;
 
   return (
     <div className="flex flex-wrap gap-4">
-      {variants.map(variant => (
+      {variants.map((variant) => (
         <AlertDialog key={variant}>
-          <Button variant="secondary">
-            {variant.charAt(0).toUpperCase() + variant.slice(1)}
-          </Button>
+          <Button variant="secondary">{variant.charAt(0).toUpperCase() + variant.slice(1)}</Button>
           <AlertDialog.Backdrop variant={variant}>
             <AlertDialog.Container>
               <AlertDialog.Dialog className="sm:max-w-[400px]">
@@ -20,17 +18,16 @@ export function BackdropVariants() {
                 <AlertDialog.Header>
                   <AlertDialog.Icon status="accent" />
                   <AlertDialog.Heading>
-                    Backdrop:{' '}
-                    {variant.charAt(0).toUpperCase() + variant.slice(1)}
+                    Backdrop: {variant.charAt(0).toUpperCase() + variant.slice(1)}
                   </AlertDialog.Heading>
                 </AlertDialog.Header>
                 <AlertDialog.Body>
                   <p>
-                    {variant === 'opaque'
-                      ? 'An opaque dark backdrop that completely obscures the background, providing maximum focus on the dialog.'
-                      : variant === 'blur'
-                        ? 'A blurred backdrop that softly obscures the background while maintaining visual context.'
-                        : 'A transparent backdrop that keeps the background fully visible, useful for less critical confirmations.'}
+                    {variant === "opaque"
+                      ? "An opaque dark backdrop that completely obscures the background, providing maximum focus on the dialog."
+                      : variant === "blur"
+                        ? "A blurred backdrop that softly obscures the background while maintaining visual context."
+                        : "A transparent backdrop that keeps the background fully visible, useful for less critical confirmations."}
                   </p>
                 </AlertDialog.Body>
                 <AlertDialog.Footer>
@@ -45,5 +42,5 @@ export function BackdropVariants() {
         </AlertDialog>
       ))}
     </div>
-  )
+  );
 }

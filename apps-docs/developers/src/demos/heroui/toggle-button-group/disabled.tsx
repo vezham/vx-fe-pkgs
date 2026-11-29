@@ -1,13 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Bold, Italic, Underline } from '@gravity-ui/icons'
-
-import { ToggleButton, ToggleButtonGroup } from '@vezham/react-v3'
+import {Bold, Italic, Underline} from "@gravity-ui/icons";
+import {ToggleButton, ToggleButtonGroup} from "@vezham/react-v3";
 
 export function Disabled() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <span className="text-muted text-sm">All buttons disabled</span>
+        <span className="text-sm text-muted">All buttons disabled</span>
         <ToggleButtonGroup isDisabled selectionMode="multiple">
           <ToggleButton isIconOnly aria-label="Bold" id="bold">
             <Bold />
@@ -23,7 +22,7 @@ export function Disabled() {
         </ToggleButtonGroup>
       </div>
       <div className="flex flex-col gap-2">
-        <span className="text-muted text-sm">Individual button disabled</span>
+        <span className="text-sm text-muted">Individual button disabled</span>
         <ToggleButtonGroup selectionMode="multiple">
           <ToggleButton isIconOnly aria-label="Bold" id="bold">
             <Bold />
@@ -39,5 +38,5 @@ export function Disabled() {
         </ToggleButtonGroup>
       </div>
     </div>
-  )
+  );
 }

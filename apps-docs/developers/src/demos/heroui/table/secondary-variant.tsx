@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Table } from '@vezham/react-v3'
+import {Table} from "@vezham/react-v3";
 
 export function SecondaryVariant() {
   return (
@@ -41,5 +41,5 @@ export function SecondaryVariant() {
         </Table.Content>
       </Table.ScrollContainer>
     </Table>
-  )
+  );
 }

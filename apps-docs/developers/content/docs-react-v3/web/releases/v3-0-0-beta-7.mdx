@@ -5,22 +5,18 @@ github:
   pull: 6237
 ---
 
-import {
-  Callout,
-  ComponentPreview,
-  DocsImage,
-  PRContributors,
-  Tab,
-  Tabs
-} from '../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, ComponentPreview, DocsImage, PRContributors, Tab, Tabs } from '../../../../src/components/docs/heroui-mdx.tsx'
 
-<div className="mb-6 flex items-center gap-3">
-  <span className="text-muted text-sm">February 19, 2026</span>
+
+<div className="flex items-center gap-3 mb-6">
+  <span className="text-sm text-muted">February 19, 2026</span>
 </div>
 
 This release adds 4 new components: [Calendar](https://heroui.com/docs/components/calendar), [RangeCalendar](https://heroui.com/docs/components/range-calendar), [DatePicker](https://heroui.com/docs/components/date-picker), and [DateRangePicker](https://heroui.com/docs/components/date-range-picker). Also new: [Switch.Content](#switchcontent) for grouping label and description, and [Tabs.Separator](#tabsseparator) for opt-in separator lines between tabs.
 
-⚠️ **Breaking changes**: `hideSeparator` removed from Tabs; `DateInputGroup` and `ColorInputGroup` moved under `DateField.Group`, `TimeField.Group`, and `ColorField.Group`.
+<Callout type="warning">
+  **Breaking changes**: `hideSeparator` removed from Tabs; `DateInputGroup` and `ColorInputGroup` moved under `DateField.Group`, `TimeField.Group`, and `ColorField.Group`.
+</Callout>
 
 <DocsImage
   src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/versions/beta-7-light@2x.jpg"
@@ -33,36 +29,40 @@ This release adds 4 new components: [Calendar](https://heroui.com/docs/component
 
 Update to the latest version:
 
-<Tabs items={['npm', 'pnpm', 'yarn', 'bun']}>
+<Tabs items={["npm", "pnpm", "yarn", "bun"]}>
   <Tab value="npm">
-    ```bash npm i @heroui/styles@beta @heroui/react@beta ```
+    ```bash
+    npm i @heroui/styles@beta @heroui/react@beta
+    ```
   </Tab>
   <Tab value="pnpm">
-    ```bash pnpm add @heroui/styles@beta @heroui/react@beta ```
+    ```bash
+    pnpm add @heroui/styles@beta @heroui/react@beta
+    ```
   </Tab>
   <Tab value="yarn">
-    ```bash yarn add @heroui/styles@beta @heroui/react@beta ```
+    ```bash
+    yarn add @heroui/styles@beta @heroui/react@beta
+    ```
   </Tab>
   <Tab value="bun">
-    ```bash bun add @heroui/styles@beta @heroui/react@beta ```
+    ```bash
+    bun add @heroui/styles@beta @heroui/react@beta
+    ```
   </Tab>
 </Tabs>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI to the
-  latest version" and your AI assistant will automatically compare versions and
-  apply the necessary changes. Learn more about the [HeroUI MCP
-  Server](https://heroui.com/docs/ui-for-agents/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI MCP Server](https://heroui.com/docs/ui-for-agents/mcp-server).
 </Callout>
 
 ## What's New
 
 ### Date & Time System
 
-**Date & Time** — Calendar, DatePicker, RangeCalendar, and DateRangePicker built on React Aria date primitives. Supports i18n, time zones, and full keyboard/ARIA accessibility.
+**Date & Time**: Calendar, DatePicker, RangeCalendar, and DateRangePicker built on React Aria date primitives. Supports i18n, time zones, and full keyboard/ARIA accessibility.
 
 **Key features:**
-
 - **Calendar systems**: Gregorian, Buddhist, Persian, and others
 - **Year picker**: Overlay for quick year navigation
 - **Cell indicators**: Events, availability, or status dots on cells
@@ -82,17 +82,20 @@ All date values use [`@internationalized/date`](https://react-aria.adobe.com/int
 
 Single-date calendar with year picker, cell indicators, multi-month view, and i18n calendars.
 
+
 <ComponentPreview
   name="calendar-basic">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Calendar } from '@vezham/react-v3'
+import type {CalendarProps} from "@vezham/react-v3";
 
-export function Basic() {
+import {Calendar} from "@vezham/react-v3";
+
+export function Basic(props: CalendarProps) {
   return (
-    <Calendar aria-label="Event date">
+    <Calendar {...props} aria-label="Event date">
       <Calendar.Header>
         <Calendar.Heading />
         <Calendar.NavButton slot="previous" />
@@ -100,28 +103,28 @@ export function Basic() {
       </Calendar.Header>
       <Calendar.Grid>
         <Calendar.GridHeader>
-          {day => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+          {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
         </Calendar.GridHeader>
-        <Calendar.GridBody>
-          {date => <Calendar.Cell date={date} />}
-        </Calendar.GridBody>
+        <Calendar.GridBody>{(date) => <Calendar.Cell date={date} />}</Calendar.GridBody>
       </Calendar.Grid>
     </Calendar>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 **Year Picker:**
+
 
 <ComponentPreview
   name="calendar-year-picker">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Calendar } from '@vezham/react-v3'
+import {Calendar} from "@vezham/react-v3";
 
 export function YearPicker() {
   return (
@@ -136,43 +139,41 @@ export function YearPicker() {
       </Calendar.Header>
       <Calendar.Grid>
         <Calendar.GridHeader>
-          {day => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+          {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
         </Calendar.GridHeader>
-        <Calendar.GridBody>
-          {date => <Calendar.Cell date={date} />}
-        </Calendar.GridBody>
+        <Calendar.GridBody>{(date) => <Calendar.Cell date={date} />}</Calendar.GridBody>
       </Calendar.Grid>
       <Calendar.YearPickerGrid>
         <Calendar.YearPickerGridBody>
-          {({ year }) => <Calendar.YearPickerCell year={year} />}
+          {({year}) => <Calendar.YearPickerCell year={year} />}
         </Calendar.YearPickerGridBody>
       </Calendar.YearPickerGrid>
     </Calendar>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
+
 **International Calendars:**
+
 
 <ComponentPreview
   name="calendar-international-calendar">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { getLocalTimeZone, today } from '@internationalized/date'
-import { I18nProvider } from 'react-aria-components'
-
-import { Calendar } from '@vezham/react-v3'
+import {Calendar} from "@vezham/react-v3";
+import {getLocalTimeZone, today} from "@internationalized/date";
+import {I18nProvider} from "react-aria-components";
 
 export function InternationalCalendar() {
   return (
     <I18nProvider locale="hi-IN-u-ca-indian">
-      <Calendar
-        aria-label="Event date"
-        defaultValue={today(getLocalTimeZone())}>
+      <Calendar aria-label="Event date" defaultValue={today(getLocalTimeZone())}>
         <Calendar.Header>
           <Calendar.YearPickerTrigger>
             <Calendar.YearPickerTriggerHeading />
@@ -183,40 +184,42 @@ export function InternationalCalendar() {
         </Calendar.Header>
         <Calendar.Grid>
           <Calendar.GridHeader>
-            {day => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+            {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
           </Calendar.GridHeader>
-          <Calendar.GridBody>
-            {date => <Calendar.Cell date={date} />}
-          </Calendar.GridBody>
+          <Calendar.GridBody>{(date) => <Calendar.Cell date={date} />}</Calendar.GridBody>
         </Calendar.Grid>
         <Calendar.YearPickerGrid>
           <Calendar.YearPickerGridBody>
-            {({ year }) => <Calendar.YearPickerCell year={year} />}
+            {({year}) => <Calendar.YearPickerCell year={year} />}
           </Calendar.YearPickerGridBody>
         </Calendar.YearPickerGrid>
       </Calendar>
     </I18nProvider>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ### RangeCalendar
 
 Date range selection with range highlighting and multi-month views.
 
+
 <ComponentPreview
   name="range-calendar-basic">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { RangeCalendar } from '@vezham/react-v3'
+import type {RangeCalendarProps} from "@vezham/react-v3";
 
-export function Basic() {
+import {RangeCalendar} from "@vezham/react-v3";
+
+export function Basic(props: RangeCalendarProps) {
   return (
-    <RangeCalendar aria-label="Trip dates" firstDayOfWeek="mon">
+    <RangeCalendar {...props} aria-label="Trip dates">
       <RangeCalendar.Header>
         <RangeCalendar.Heading />
         <RangeCalendar.NavButton slot="previous" />
@@ -224,35 +227,38 @@ export function Basic() {
       </RangeCalendar.Header>
       <RangeCalendar.Grid>
         <RangeCalendar.GridHeader>
-          {day => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+          {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
         </RangeCalendar.GridHeader>
         <RangeCalendar.GridBody>
-          {date => <RangeCalendar.Cell date={date} />}
+          {(date) => <RangeCalendar.Cell date={date} />}
         </RangeCalendar.GridBody>
       </RangeCalendar.Grid>
     </RangeCalendar>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 **Multiple Months:**
+
 
 <ComponentPreview
   name="range-calendar-multiple-months">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { RangeCalendar } from '@vezham/react-v3'
+import {RangeCalendar} from "@vezham/react-v3";
 
 export function MultipleMonths() {
   return (
     <RangeCalendar
       aria-label="Trip dates"
       className="@container-normal w-full max-w-none overflow-x-auto"
-      visibleDuration={{ months: 2 }}>
+      visibleDuration={{months: 2}}
+    >
       <div className="mx-auto flex w-max gap-8">
         <div className="w-64">
           <RangeCalendar.Header>
@@ -262,63 +268,58 @@ export function MultipleMonths() {
           </RangeCalendar.Header>
           <RangeCalendar.Grid>
             <RangeCalendar.GridHeader>
-              {day => (
-                <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
-              )}
+              {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
-              {date => <RangeCalendar.Cell date={date} />}
+              {(date) => <RangeCalendar.Cell date={date} />}
             </RangeCalendar.GridBody>
           </RangeCalendar.Grid>
         </div>
         <div className="w-64">
           <RangeCalendar.Header>
             <div className="size-6" />
-            <RangeCalendar.Heading
-              className="flex-none"
-              offset={{ months: 1 }}
-            />
+            <RangeCalendar.Heading className="flex-none" offset={{months: 1}} />
             <RangeCalendar.NavButton slot="next" />
           </RangeCalendar.Header>
-          <RangeCalendar.Grid offset={{ months: 1 }}>
+          <RangeCalendar.Grid offset={{months: 1}}>
             <RangeCalendar.GridHeader>
-              {day => (
-                <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
-              )}
+              {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
-              {date => <RangeCalendar.Cell date={date} />}
+              {(date) => <RangeCalendar.Cell date={date} />}
             </RangeCalendar.GridBody>
           </RangeCalendar.Grid>
         </div>
       </div>
     </RangeCalendar>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ### DatePicker
 
 Date field + popover calendar. Format options, i18n, custom indicators, validation.
 
+
 <ComponentPreview
   name="date-picker-basic">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Calendar, DateField, DatePicker, Label } from '@vezham/react-v3'
+import type {DatePickerProps, DateValue} from "@vezham/react-v3";
 
-export function Basic() {
+import {Calendar, DateField, DatePicker, Label} from "@vezham/react-v3";
+
+export function Basic(props: DatePickerProps<DateValue>) {
   return (
-    <DatePicker className="w-72" name="date">
+    <DatePicker {...props} className="w-72" name="date">
       <Label>Date</Label>
       <DateField.Group fullWidth>
-        <DateField.Input>
-          {segment => <DateField.Segment segment={segment} />}
-        </DateField.Input>
+        <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>
         <DateField.Suffix>
           <DatePicker.Trigger>
             <DatePicker.TriggerIndicator />
@@ -337,43 +338,37 @@ export function Basic() {
           </Calendar.Header>
           <Calendar.Grid>
             <Calendar.GridHeader>
-              {day => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+              {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
             </Calendar.GridHeader>
-            <Calendar.GridBody>
-              {date => <Calendar.Cell date={date} />}
-            </Calendar.GridBody>
+            <Calendar.GridBody>{(date) => <Calendar.Cell date={date} />}</Calendar.GridBody>
           </Calendar.Grid>
           <Calendar.YearPickerGrid>
             <Calendar.YearPickerGridBody>
-              {({ year }) => <Calendar.YearPickerCell year={year} />}
+              {({year}) => <Calendar.YearPickerCell year={year} />}
             </Calendar.YearPickerGridBody>
           </Calendar.YearPickerGrid>
         </Calendar>
       </DatePicker.Popover>
     </DatePicker>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 **Date and Time (with TimeField):**
+
 
 <ComponentPreview
   name="date-picker-format-options">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import type { DateValue } from '@internationalized/date'
-import {
-  getLocalTimeZone,
-  parseDate,
-  parseZonedDateTime
-} from '@internationalized/date'
-import { useMemo, useState } from 'react'
+import type {TimeValue} from "@vezham/react-v3";
+import type {DateValue} from "@internationalized/date";
 
-import type { TimeValue } from '@vezham/react-v3'
 import {
   Calendar,
   DateField,
@@ -382,38 +377,40 @@ import {
   ListBox,
   Select,
   Switch,
-  TimeField
-} from '@vezham/react-v3'
+  TimeField,
+} from "@vezham/react-v3";
+import {getLocalTimeZone, parseDate, parseZonedDateTime} from "@internationalized/date";
+import {useMemo, useState} from "react";
 
-type Granularity = 'day' | 'hour' | 'minute' | 'second'
-type HourCycle = 12 | 24
-const granularityOptions: { label: string; value: Granularity }[] = [
-  { label: 'Day', value: 'day' },
-  { label: 'Hour', value: 'hour' },
-  { label: 'Minute', value: 'minute' },
-  { label: 'Second', value: 'second' }
-]
-const hourCycleOptions: { label: string; value: HourCycle }[] = [
-  { label: '12-hour', value: 12 },
-  { label: '24-hour', value: 24 }
-]
+type Granularity = "day" | "hour" | "minute" | "second";
+type HourCycle = 12 | 24;
+const granularityOptions: {label: string; value: Granularity}[] = [
+  {label: "Day", value: "day"},
+  {label: "Hour", value: "hour"},
+  {label: "Minute", value: "minute"},
+  {label: "Second", value: "second"},
+];
+const hourCycleOptions: {label: string; value: HourCycle}[] = [
+  {label: "12-hour", value: 12},
+  {label: "24-hour", value: 24},
+];
 
 export function FormatOptions() {
-  const [granularity, setGranularity] = useState<Granularity>('minute')
-  const [hourCycle, setHourCycle] = useState<HourCycle>(12)
-  const [hideTimeZone, setHideTimeZone] = useState(false)
-  const [shouldForceLeadingZeros, setShouldForceLeadingZeros] = useState(false)
-  const timeGranularity = granularity !== 'day' ? granularity : undefined
-  const showTimeField = !!timeGranularity
+  const [granularity, setGranularity] = useState<Granularity>("minute");
+  const [hourCycle, setHourCycle] = useState<HourCycle>(12);
+  const [hideTimeZone, setHideTimeZone] = useState(false);
+  const [shouldForceLeadingZeros, setShouldForceLeadingZeros] = useState(false);
+  const timeGranularity = granularity !== "day" ? granularity : undefined;
+  const showTimeField = !!timeGranularity;
   const defaultValue = useMemo<DateValue>(() => {
-    const localTimeZone = getLocalTimeZone()
+    const localTimeZone = getLocalTimeZone();
 
-    if (granularity === 'day') {
-      return parseDate('2026-02-03')
+    if (granularity === "day") {
+      return parseDate("2026-02-03");
     }
 
-    return parseZonedDateTime(`2026-02-03T08:45:00[${localTimeZone}]`)
-  }, [granularity])
+    return parseZonedDateTime(`2026-02-03T08:45:00[${localTimeZone}]`);
+  }, [granularity]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -425,13 +422,14 @@ export function FormatOptions() {
         hideTimeZone={hideTimeZone}
         hourCycle={hourCycle}
         name="date"
-        shouldForceLeadingZeros={shouldForceLeadingZeros}>
-        {({ state }) => (
+        shouldForceLeadingZeros={shouldForceLeadingZeros}
+      >
+        {({state}) => (
           <>
             <Label>Date and time</Label>
             <DateField.Group fullWidth>
               <DateField.Input>
-                {segment => <DateField.Segment segment={segment} />}
+                {(segment) => <DateField.Segment segment={segment} />}
               </DateField.Input>
               <DateField.Suffix>
                 <DatePicker.Trigger>
@@ -451,15 +449,13 @@ export function FormatOptions() {
                 </Calendar.Header>
                 <Calendar.Grid>
                   <Calendar.GridHeader>
-                    {day => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+                    {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
                   </Calendar.GridHeader>
-                  <Calendar.GridBody>
-                    {date => <Calendar.Cell date={date} />}
-                  </Calendar.GridBody>
+                  <Calendar.GridBody>{(date) => <Calendar.Cell date={date} />}</Calendar.GridBody>
                 </Calendar.Grid>
                 <Calendar.YearPickerGrid>
                   <Calendar.YearPickerGridBody>
-                    {({ year }) => <Calendar.YearPickerCell year={year} />}
+                    {({year}) => <Calendar.YearPickerCell year={year} />}
                   </Calendar.YearPickerGridBody>
                 </Calendar.YearPickerGrid>
               </Calendar>
@@ -474,10 +470,11 @@ export function FormatOptions() {
                     name="time"
                     shouldForceLeadingZeros={shouldForceLeadingZeros}
                     value={state.timeValue}
-                    onChange={v => state.setTimeValue(v as TimeValue)}>
+                    onChange={(v) => state.setTimeValue(v as TimeValue)}
+                  >
                     <TimeField.Group variant="secondary">
                       <TimeField.Input>
-                        {segment => <TimeField.Segment segment={segment} />}
+                        {(segment) => <TimeField.Segment segment={segment} />}
                       </TimeField.Input>
                     </TimeField.Group>
                   </TimeField>
@@ -494,7 +491,8 @@ export function FormatOptions() {
             className="w-[120px]"
             value={granularity}
             variant="secondary"
-            onChange={value => setGranularity(value as Granularity)}>
+            onChange={(value) => setGranularity(value as Granularity)}
+          >
             <Label>Granularity</Label>
             <Select.Trigger>
               <Select.Value />
@@ -502,11 +500,8 @@ export function FormatOptions() {
             </Select.Trigger>
             <Select.Popover>
               <ListBox>
-                {granularityOptions.map(option => (
-                  <ListBox.Item
-                    key={option.value}
-                    id={option.value}
-                    textValue={option.label}>
+                {granularityOptions.map((option) => (
+                  <ListBox.Item key={option.value} id={option.value} textValue={option.label}>
                     {option.label}
                     <ListBox.ItemIndicator />
                   </ListBox.Item>
@@ -521,7 +516,8 @@ export function FormatOptions() {
             className="w-[120px]"
             value={hourCycle}
             variant="secondary"
-            onChange={value => setHourCycle(Number(value) as HourCycle)}>
+            onChange={(value) => setHourCycle(Number(value) as HourCycle)}
+          >
             <Label>Hour cycle</Label>
             <Select.Trigger>
               <Select.Value />
@@ -529,11 +525,8 @@ export function FormatOptions() {
             </Select.Trigger>
             <Select.Popover>
               <ListBox>
-                {hourCycleOptions.map(option => (
-                  <ListBox.Item
-                    key={option.value}
-                    id={option.value}
-                    textValue={option.label}>
+                {hourCycleOptions.map((option) => (
+                  <ListBox.Item key={option.value} id={option.value} textValue={option.label}>
                     {option.label}
                     <ListBox.ItemIndicator />
                   </ListBox.Item>
@@ -553,9 +546,7 @@ export function FormatOptions() {
             Hide timezone
           </Switch.Content>
         </Switch>
-        <Switch
-          isSelected={shouldForceLeadingZeros}
-          onChange={setShouldForceLeadingZeros}>
+        <Switch isSelected={shouldForceLeadingZeros} onChange={setShouldForceLeadingZeros}>
           <Switch.Content>
             <Switch.Control>
               <Switch.Thumb />
@@ -565,40 +556,39 @@ export function FormatOptions() {
         </Switch>
       </div>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ### DateRangePicker
 
 Two date fields + popover range calendar.
 
+
 <ComponentPreview
   name="date-range-picker-basic">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import {
-  DateField,
-  DateRangePicker,
-  Label,
-  RangeCalendar
-} from '@vezham/react-v3'
+import type {DateRangePickerProps, DateValue} from "@vezham/react-v3";
 
-export function Basic() {
+import {DateField, DateRangePicker, Label, RangeCalendar} from "@vezham/react-v3";
+
+export function Basic(props: DateRangePickerProps<DateValue>) {
   return (
-    <DateRangePicker className="w-80" endName="endDate" startName="startDate">
+    <DateRangePicker {...props} className="w-80" endName="endDate" startName="startDate">
       <Label>Trip dates</Label>
       <DateField.Group fullWidth>
         <DateField.Input slot="start">
-          {segment => <DateField.Segment segment={segment} />}
+          {(segment) => <DateField.Segment segment={segment} />}
         </DateField.Input>
         <DateRangePicker.RangeSeparator />
         <DateField.Input slot="end">
-          {segment => <DateField.Segment segment={segment} />}
+          {(segment) => <DateField.Segment segment={segment} />}
         </DateField.Input>
         <DateField.Suffix>
           <DateRangePicker.Trigger>
@@ -618,27 +608,26 @@ export function Basic() {
           </RangeCalendar.Header>
           <RangeCalendar.Grid>
             <RangeCalendar.GridHeader>
-              {day => (
-                <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
-              )}
+              {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
-              {date => <RangeCalendar.Cell date={date} />}
+              {(date) => <RangeCalendar.Cell date={date} />}
             </RangeCalendar.GridBody>
           </RangeCalendar.Grid>
           <RangeCalendar.YearPickerGrid>
             <RangeCalendar.YearPickerGridBody>
-              {({ year }) => <RangeCalendar.YearPickerCell year={year} />}
+              {({year}) => <RangeCalendar.YearPickerCell year={year} />}
             </RangeCalendar.YearPickerGridBody>
           </RangeCalendar.YearPickerGrid>
         </RangeCalendar>
       </DateRangePicker.Popover>
     </DateRangePicker>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ## API Improvements
 
@@ -647,9 +636,8 @@ export function Basic() {
 `Switch.Content` groups label and description next to the switch control ([#6240](https://github.com/heroui-inc/heroui/pull/6240)).
 
 **Before:**
-
 ```tsx
-import { Description, Label, Switch } from '@heroui/react'
+import { Switch, Label, Description } from '@heroui/react';
 
 <Switch>
   <Switch.Control>
@@ -666,14 +654,15 @@ import { Description, Label, Switch } from '@heroui/react'
 
 The [Tabs](https://heroui.com/docs/components/tabs) component now includes an explicit `Tabs.Separator` sub-component for adding visual separator lines between tabs. This replaces the previous automatic CSS pseudo-element separator and the `hideSeparator` prop ([#6243](https://github.com/heroui-inc/heroui/pull/6243)).
 
-Separators are now **opt-in** — add `<Tabs.Separator />` inside each `<Tabs.Tab>` where you want a separator line.
+Separators are now **opt-in**: add `<Tabs.Separator />` inside each `<Tabs.Tab>` where you want a separator line.
+
 
 <ComponentPreview
   isBgSolid
   name="tabs-with-separator">
 
-```tsx
-import { Tabs } from '@vezham/react-v3'
+````tsx
+import {Tabs} from "@vezham/react-v3";
 
 export function WithSeparator() {
   return (
@@ -706,15 +695,16 @@ export function WithSeparator() {
         <p>Generate and download detailed reports.</p>
       </Tabs.Panel>
     </Tabs>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Field Sub-Component Consolidation
 
-`DateField`, `TimeField`, and `ColorField` now expose their input group sub-components directly, removing the need to import `DateInputGroup` or `ColorInputGroup` separately. See [Breaking Changes](#-breaking-changes) for migration details.
+`DateField`, `TimeField`, and `ColorField` now expose their input group sub-components directly, removing the need to import `DateInputGroup` or `ColorInputGroup` separately. See [Breaking Changes](#breaking-changes) for migration details.
 
 ### Breadcrumbs Fix
 
@@ -728,59 +718,41 @@ Props passed to `Breadcrumbs.Item` are now forwarded to the underlying `Link` ([
 
 ## Dependencies
 
-- **React Aria Components**: Updated from `1.14.0` to `1.15.0` — adds a new [`render` prop](https://react-aria.adobe.com/customization#dom-elements) for customizing the DOM element rendered by any React Aria component (useful for router links, animation libraries like Motion, etc.)
+- **React Aria Components**: Updated from `1.14.0` to `1.15.0` - adds a new [`render` prop](https://react-aria.adobe.com/customization#dom-elements) for customizing the DOM element rendered by any React Aria component (useful for router links, animation libraries like Motion, etc.)
 - **@react-aria/utils**: Updated from `3.32.0` to `3.33.0`
 - **@react-types/shared**: Updated from `3.32.1` to `3.33.0`
-- **@internationalized/date**: Updated from `3.10.1` to `3.11.0` — date fields now constrain on blur instead of as you type
+- **@internationalized/date**: Updated from `3.10.1` to `3.11.0` - date fields now constrain on blur instead of as you type
 - Added `@react-aria/i18n` and `@react-stately/utils` for calendar i18n
 
-## ⚠️ Breaking Changes
+## Breaking Changes
 
-### Tabs — `hideSeparator` Prop Removed
+### Tabs: `hideSeparator` Prop Removed
 
 The `hideSeparator` prop has been removed from the Tabs component. Separators are now **opt-in** using the new `<Tabs.Separator />` sub-component instead of being automatically generated via CSS pseudo-elements ([#6243](https://github.com/heroui-inc/heroui/pull/6243)).
 
 **Before:**
-
 ```tsx
-{
-  /* Separators shown by default, hidden via prop */
-};
+{/* Separators shown by default, hidden via prop */}
 <Tabs hideSeparator>
   <Tabs.List>
-    <Tabs.Tab id="tab1">
-      Tab 1<Tabs.Indicator />
-    </Tabs.Tab>
-    <Tabs.Tab id="tab2">
-      Tab 2<Tabs.Indicator />
-    </Tabs.Tab>
+    <Tabs.Tab id="tab1">Tab 1<Tabs.Indicator /></Tabs.Tab>
+    <Tabs.Tab id="tab2">Tab 2<Tabs.Indicator /></Tabs.Tab>
   </Tabs.List>
 </Tabs>
 ```
 
 **After:**
-
 ```tsx
-{
-  /* No separators by default — explicitly add them where needed */
-};
+{/* No separators by default: explicitly add them where needed */}
 <Tabs>
   <Tabs.List>
-    <Tabs.Tab id="tab1">
-      <Tabs.Indicator />
-      Tab 1
-    </Tabs.Tab>
-    <Tabs.Tab id="tab2">
-      <Tabs.Separator />
-      <Tabs.Indicator />
-      Tab 2
-    </Tabs.Tab>
+    <Tabs.Tab id="tab1"><Tabs.Indicator />Tab 1</Tabs.Tab>
+    <Tabs.Tab id="tab2"><Tabs.Separator /><Tabs.Indicator />Tab 2</Tabs.Tab>
   </Tabs.List>
 </Tabs>
 ```
 
 **CSS Changes:**
-
 - Tab separator styles moved from pseudo-element (`.tabs__tab:not(:first-child):before`) to a dedicated `.tabs__separator` class
 - The `[data-hide-separator]` data attribute has been removed
 
@@ -791,16 +763,15 @@ The `hideSeparator` prop has been removed from the Tabs component. Separators ar
 #### DateField Changes
 
 **Before:**
-
 ```tsx
-import { DateField, DateInputGroup, Description, Label } from '@heroui/react'
+import {DateField, Label, DateInputGroup, Description} from '@heroui/react';
 
 <DateField>
   <Label>Date</Label>
   <DateInputGroup>
     <DateInputGroup.Prefix>...</DateInputGroup.Prefix>
     <DateInputGroup.Input>
-      {segment => <DateInputGroup.Segment segment={segment} />}
+      {(segment) => <DateInputGroup.Segment segment={segment} />}
     </DateInputGroup.Input>
     <DateInputGroup.Suffix>...</DateInputGroup.Suffix>
   </DateInputGroup>
@@ -809,16 +780,15 @@ import { DateField, DateInputGroup, Description, Label } from '@heroui/react'
 ```
 
 **After:**
-
 ```tsx
-import { DateField, Description, Label } from '@heroui/react'
+import {DateField, Label, Description} from '@heroui/react';
 
 <DateField>
   <Label>Date</Label>
   <DateField.Group>
     <DateField.Prefix>...</DateField.Prefix>
     <DateField.Input>
-      {segment => <DateField.Segment segment={segment} />}
+      {(segment) => <DateField.Segment segment={segment} />}
     </DateField.Input>
     <DateField.Suffix>...</DateField.Suffix>
   </DateField.Group>
@@ -830,27 +800,27 @@ import { DateField, Description, Label } from '@heroui/react'
 
 Same pattern as DateField:
 
-| Before                   | After               |
-| ------------------------ | ------------------- |
-| `DateInputGroup`         | `TimeField.Group`   |
-| `DateInputGroup.Input`   | `TimeField.Input`   |
+| Before | After |
+|--------|-------|
+| `DateInputGroup` | `TimeField.Group` |
+| `DateInputGroup.Input` | `TimeField.Input` |
 | `DateInputGroup.Segment` | `TimeField.Segment` |
-| `DateInputGroup.Prefix`  | `TimeField.Prefix`  |
-| `DateInputGroup.Suffix`  | `TimeField.Suffix`  |
+| `DateInputGroup.Prefix` | `TimeField.Prefix` |
+| `DateInputGroup.Suffix` | `TimeField.Suffix` |
 
 #### ColorField Changes
 
-| Before                   | After               |
-| ------------------------ | ------------------- |
-| `ColorInputGroup`        | `ColorField.Group`  |
-| `ColorInputGroup.Input`  | `ColorField.Input`  |
+| Before | After |
+|--------|-------|
+| `ColorInputGroup` | `ColorField.Group` |
+| `ColorInputGroup.Input` | `ColorField.Input` |
 | `ColorInputGroup.Prefix` | `ColorField.Prefix` |
 | `ColorInputGroup.Suffix` | `ColorField.Suffix` |
 
 **Usage:**
 
 ```tsx
-import { ColorField, ColorInputGroup, ColorSwatch, Label } from '@heroui/react'
+import {ColorField, Label, ColorInputGroup, ColorSwatch} from '@heroui/react';
 
 <ColorField>
   <Label>Color</Label>
@@ -864,9 +834,8 @@ import { ColorField, ColorInputGroup, ColorSwatch, Label } from '@heroui/react'
 ```
 
 **After:**
-
 ```tsx
-import { ColorField, ColorSwatch, Label } from '@heroui/react'
+import {ColorField, Label, ColorSwatch} from '@heroui/react';
 
 <ColorField>
   <Label>Color</Label>

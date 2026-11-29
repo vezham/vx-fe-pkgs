@@ -5,21 +5,21 @@ import {
   ColorSlider,
   ColorSwatch,
   ColorSwatchPicker,
-  Label
-} from '@vezham/react-v3'
+  Label,
+} from "@vezham/react-v3";
 
 export function WithSwatches() {
   const presets = [
-    '#ef4444',
-    '#f97316',
-    '#eab308',
-    '#22c55e',
-    '#06b6d4',
-    '#3b82f6',
-    '#8b5cf6',
-    '#ec4899',
-    '#f43f5e'
-  ]
+    "#ef4444",
+    "#f97316",
+    "#eab308",
+    "#22c55e",
+    "#06b6d4",
+    "#3b82f6",
+    "#8b5cf6",
+    "#ec4899",
+    "#f43f5e",
+  ];
 
   return (
     <ColorPicker defaultValue="#F43F5E">
@@ -33,14 +33,11 @@ export function WithSwatches() {
           className="max-w-full"
           colorSpace="hsb"
           xChannel="saturation"
-          yChannel="brightness">
+          yChannel="brightness"
+        >
           <ColorArea.Thumb />
         </ColorArea>
-        <ColorSlider
-          aria-label="Hue slider"
-          channel="hue"
-          className="gap-1 px-1"
-          colorSpace="hsb">
+        <ColorSlider aria-label="Hue slider" channel="hue" className="gap-1 px-1" colorSpace="hsb">
           <Label>Hue</Label>
           <ColorSlider.Output className="text-muted" />
           <ColorSlider.Track>
@@ -48,7 +45,7 @@ export function WithSwatches() {
           </ColorSlider.Track>
         </ColorSlider>
         <ColorSwatchPicker className="justify-center px-1" size="xs">
-          {presets.map(preset => (
+          {presets.map((preset) => (
             <ColorSwatchPicker.Item key={preset} color={preset}>
               <ColorSwatchPicker.Swatch />
             </ColorSwatchPicker.Item>
@@ -56,5 +53,5 @@ export function WithSwatches() {
         </ColorSwatchPicker>
       </ColorPicker.Popover>
     </ColorPicker>
-  )
+  );
 }

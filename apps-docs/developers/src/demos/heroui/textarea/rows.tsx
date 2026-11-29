@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Label, TextArea } from '@vezham/react-v3'
+import {Label, TextArea} from "@vezham/react-v3";
 
 export function Rows() {
   return (
@@ -20,9 +20,9 @@ export function Rows() {
           id="textarea-rows-6"
           placeholder="Write out the full meeting notes..."
           rows={6}
-          style={{ resize: 'vertical' }}
+          style={{resize: "vertical"}}
         />
       </div>
     </div>
-  )
+  );
 }

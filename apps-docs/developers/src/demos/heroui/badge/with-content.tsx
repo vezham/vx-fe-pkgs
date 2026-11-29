@@ -1,10 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Bell } from '@gravity-ui/icons'
+import {Bell} from "@gravity-ui/icons";
+import {Avatar, Badge} from "@vezham/react-v3";
 
-import { Avatar, Badge } from '@vezham/react-v3'
-
-const AVATAR_URL =
-  'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg'
+const AVATAR_URL = "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg";
 
 export function BadgeWithContent() {
   return (
@@ -49,5 +47,5 @@ export function BadgeWithContent() {
         </Badge>
       </Badge.Anchor>
     </div>
-  )
+  );
 }

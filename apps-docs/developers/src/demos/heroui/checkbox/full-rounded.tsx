@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Checkbox, Label } from '@vezham/react-v3'
+import {Checkbox, Label} from "@vezham/react-v3";
 
 export function FullRounded() {
   return (
@@ -8,7 +8,8 @@ export function FullRounded() {
         <Label className="text-muted">Rounded checkboxes</Label>
         <Checkbox
           className="[&_[data-slot='checkbox-default-indicator--checkmark']]:size-2"
-          name="small-rounded">
+          name="small-rounded"
+        >
           <Checkbox.Content>
             <Checkbox.Control className="size-3 rounded-full before:rounded-full">
               <Checkbox.Indicator />
@@ -40,7 +41,8 @@ export function FullRounded() {
       <div className="flex flex-col gap-3">
         <Checkbox
           className="[&_[data-slot='checkbox-default-indicator--checkmark']]:size-4"
-          name="xl-rounded">
+          name="xl-rounded"
+        >
           <Checkbox.Content>
             <Checkbox.Control className="size-6 rounded-full before:rounded-full">
               <Checkbox.Indicator />
@@ -50,5 +52,5 @@ export function FullRounded() {
         </Checkbox>
       </div>
     </div>
-  )
+  );
 }

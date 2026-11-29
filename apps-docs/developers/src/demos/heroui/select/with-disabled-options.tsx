@@ -1,12 +1,9 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Label, ListBox, Select } from '@vezham/react-v3'
+import {Label, ListBox, Select} from "@vezham/react-v3";
 
 export function WithDisabledOptions() {
   return (
-    <Select
-      className="w-[256px]"
-      disabledKeys={['cat', 'kangaroo']}
-      placeholder="Select an animal">
+    <Select className="w-[256px]" disabledKeys={["cat", "kangaroo"]} placeholder="Select an animal">
       <Label>Animal</Label>
       <Select.Trigger>
         <Select.Value />
@@ -41,5 +38,5 @@ export function WithDisabledOptions() {
         </ListBox>
       </Select.Popover>
     </Select>
-  )
+  );
 }

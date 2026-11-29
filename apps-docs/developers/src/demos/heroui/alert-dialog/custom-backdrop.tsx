@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { TriangleExclamation } from '@gravity-ui/icons'
-
-import { AlertDialog, Button } from '@vezham/react-v3'
+import {TriangleExclamation} from "@gravity-ui/icons";
+import {AlertDialog, Button} from "@vezham/react-v3";
 
 export function CustomBackdrop() {
   return (
@@ -11,7 +10,8 @@ export function CustomBackdrop() {
       <Button variant="danger">Delete Account</Button>
       <AlertDialog.Backdrop
         className="bg-linear-to-t from-red-950/90 via-red-950/50 to-transparent dark:from-red-950/95 dark:via-red-950/60"
-        variant="blur">
+        variant="blur"
+      >
         <AlertDialog.Container>
           <AlertDialog.Dialog className="sm:max-w-[420px]">
             <AlertDialog.CloseTrigger />
@@ -19,16 +19,13 @@ export function CustomBackdrop() {
               <AlertDialog.Icon status="danger">
                 <TriangleExclamation className="size-5" />
               </AlertDialog.Icon>
-              <AlertDialog.Heading>
-                Permanently delete your account?
-              </AlertDialog.Heading>
+              <AlertDialog.Heading>Permanently delete your account?</AlertDialog.Heading>
             </AlertDialog.Header>
             <AlertDialog.Body>
               <p>
-                This action cannot be undone. All your data, settings, and
-                content will be permanently removed from our servers. The
-                dramatic red backdrop emphasizes the severity and
-                irreversibility of this decision.
+                This action cannot be undone. All your data, settings, and content will be
+                permanently removed from our servers. The dramatic red backdrop emphasizes the
+                severity and irreversibility of this decision.
               </p>
             </AlertDialog.Body>
             <AlertDialog.Footer className="flex-col-reverse">
@@ -43,5 +40,5 @@ export function CustomBackdrop() {
         </AlertDialog.Container>
       </AlertDialog.Backdrop>
     </AlertDialog>
-  )
+  );
 }

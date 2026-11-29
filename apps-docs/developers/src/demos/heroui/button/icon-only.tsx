@@ -1,7 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Ellipsis, Gear, TrashBin } from '@gravity-ui/icons'
-
-import { Button } from '@vezham/react-v3'
+import {Ellipsis, Gear, TrashBin} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
 
 export function IconOnly() {
   return (
@@ -16,5 +15,5 @@ export function IconOnly() {
         <TrashBin />
       </Button>
     </div>
-  )
+  );
 }

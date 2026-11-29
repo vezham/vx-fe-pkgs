@@ -1,11 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Button, ButtonGroup } from '@vezham/react-v3'
+import {Button, ButtonGroup} from "@vezham/react-v3";
 
 export function Sizes() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col items-start gap-2">
-        <p className="text-muted text-sm">Small</p>
+        <p className="text-sm text-muted">Small</p>
         <ButtonGroup size="sm" variant="secondary">
           <Button>First</Button>
           <Button>
@@ -19,7 +19,7 @@ export function Sizes() {
         </ButtonGroup>
       </div>
       <div className="flex flex-col items-start gap-2">
-        <p className="text-muted text-sm">Medium (default)</p>
+        <p className="text-sm text-muted">Medium (default)</p>
         <ButtonGroup size="md" variant="secondary">
           <Button>First</Button>
           <Button>
@@ -33,7 +33,7 @@ export function Sizes() {
         </ButtonGroup>
       </div>
       <div className="flex flex-col items-start gap-2">
-        <p className="text-muted text-sm">Large</p>
+        <p className="text-sm text-muted">Large</p>
         <ButtonGroup size="lg" variant="secondary">
           <Button>First</Button>
           <Button>
@@ -47,5 +47,5 @@ export function Sizes() {
         </ButtonGroup>
       </div>
     </div>
-  )
+  );
 }

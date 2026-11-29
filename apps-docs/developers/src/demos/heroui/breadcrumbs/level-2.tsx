@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Breadcrumbs } from '@vezham/react-v3'
+import {Breadcrumbs} from "@vezham/react-v3";
 
 export default function BreadcrumbsLevel2() {
   return (
@@ -9,5 +9,5 @@ export default function BreadcrumbsLevel2() {
       <Breadcrumbs.Item href="#">Home</Breadcrumbs.Item>
       <Breadcrumbs.Item>Current Page</Breadcrumbs.Item>
     </Breadcrumbs>
-  )
+  );
 }

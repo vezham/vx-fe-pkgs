@@ -1,45 +1,32 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import {
-  ArrowUp,
-  At,
-  Microphone,
-  PlugConnection,
-  Plus
-} from '@gravity-ui/icons'
-import { useState } from 'react'
-
-import {
-  Button,
-  InputGroup,
-  Kbd,
-  Spinner,
-  TextField,
-  Tooltip
-} from '@vezham/react-v3'
+import {ArrowUp, At, Microphone, PlugConnection, Plus} from "@gravity-ui/icons";
+import {Button, InputGroup, Kbd, Spinner, TextField, Tooltip} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function WithTextArea() {
-  const [value, setValue] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [value, setValue] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = () => {
-    if (!value.trim()) return
+    if (!value.trim()) return;
 
-    setIsSubmitting(true)
+    setIsSubmitting(true);
 
     setTimeout(() => {
-      setIsSubmitting(false)
-      setValue('')
-    }, 1000)
-  }
+      setIsSubmitting(false);
+      setValue("");
+    }, 1000);
+  };
 
   return (
     <TextField
       fullWidth
       aria-label="Prompt input"
       className="flex w-sm flex-col sm:w-lg"
-      name="prompt">
+      name="prompt"
+    >
       <InputGroup fullWidth className="flex flex-col gap-2 rounded-3xl py-2">
         <InputGroup.Prefix className="px-3 py-0">
           <Button aria-label="Add context" size="sm" variant="outline">
@@ -52,15 +39,11 @@ export function WithTextArea() {
           placeholder="Assign tasks or ask anything..."
           rows={5}
           value={value}
-          onChange={event => setValue(event.target.value)}
+          onChange={(event) => setValue(event.target.value)}
         />
         <InputGroup.Suffix className="flex w-full items-center gap-1.5 px-3 py-0">
           <Tooltip delay={0}>
-            <Button
-              isIconOnly
-              aria-label="Attach file"
-              size="sm"
-              variant="tertiary">
+            <Button isIconOnly aria-label="Attach file" size="sm" variant="tertiary">
               <Plus />
             </Button>
             <Tooltip.Content>
@@ -68,11 +51,7 @@ export function WithTextArea() {
             </Tooltip.Content>
           </Tooltip>
           <Tooltip delay={0}>
-            <Button
-              isIconOnly
-              aria-label="Connect Apps"
-              size="sm"
-              variant="tertiary">
+            <Button isIconOnly aria-label="Connect Apps" size="sm" variant="tertiary">
               <PlugConnection />
             </Button>
             <Tooltip.Content>
@@ -81,11 +60,7 @@ export function WithTextArea() {
           </Tooltip>
           <div className="ms-auto flex items-center gap-1.5">
             <Tooltip delay={0}>
-              <Button
-                isIconOnly
-                aria-label="Voice input"
-                size="sm"
-                variant="ghost">
+              <Button isIconOnly aria-label="Voice input" size="sm" variant="ghost">
                 <Microphone />
               </Button>
               <Tooltip.Content>
@@ -98,14 +73,9 @@ export function WithTextArea() {
                 aria-label="Send prompt"
                 isDisabled={!value.trim()}
                 isPending={isSubmitting}
-                onPress={handleSubmit}>
-                {({ isPending }) =>
-                  isPending ? (
-                    <Spinner color="current" size="sm" />
-                  ) : (
-                    <ArrowUp />
-                  )
-                }
+                onPress={handleSubmit}
+              >
+                {({isPending}) => (isPending ? <Spinner color="current" size="sm" /> : <ArrowUp />)}
               </Button>
               <Tooltip.Content className="flex items-center gap-1">
                 <p className="text-xs">Send</p>
@@ -118,5 +88,5 @@ export function WithTextArea() {
         </InputGroup.Suffix>
       </InputGroup>
     </TextField>
-  )
+  );
 }

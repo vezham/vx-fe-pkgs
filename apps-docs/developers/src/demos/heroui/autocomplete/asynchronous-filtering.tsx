@@ -1,46 +1,36 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useAsyncList } from '@react-stately/data'
-import { cn } from 'tailwind-variants'
-
-import {
-  Autocomplete,
-  EmptyState,
-  Label,
-  ListBox,
-  SearchField,
-  Spinner
-} from '@vezham/react-v3'
+import {Autocomplete, EmptyState, Label, ListBox, SearchField, Spinner} from "@vezham/react-v3";
+import {useAsyncList} from "@react-stately/data";
+import {cn} from "tailwind-variants";
 
 interface Character {
-  name: string
+  name: string;
 }
 
 export function AsynchronousFiltering() {
   const list = useAsyncList<Character>({
-    async load({ filterText, signal }) {
-      const res = await fetch(
-        `https://swapi.py4e.com/api/people/?search=${filterText}`,
-        {
-          signal
-        }
-      )
+    async load({filterText, signal}) {
+      const res = await fetch(`https://swapi.py4e.com/api/people/?search=${filterText}`, {
+        signal,
+      });
 
-      const json = await res.json()
+      const json = await res.json();
 
       return {
-        items: json.results
-      }
-    }
-  })
+        items: json.results,
+      };
+    },
+  });
 
   return (
     <Autocomplete
       allowsEmptyCollection
       className="w-[256px]"
       placeholder="Search..."
-      selectionMode="single">
+      selectionMode="single"
+    >
       <Label>Search a Star Wars characters</Label>
       <Autocomplete.Trigger>
         <Autocomplete.Value />
@@ -48,35 +38,33 @@ export function AsynchronousFiltering() {
         <Autocomplete.Indicator />
       </Autocomplete.Trigger>
       <Autocomplete.Popover>
-        <Autocomplete.Filter
-          inputValue={list.filterText}
-          onInputChange={list.setFilterText}>
+        <Autocomplete.Filter inputValue={list.filterText} onInputChange={list.setFilterText}>
           <SearchField
             autoFocus
             aria-label="Search characters"
             className="sticky top-0 z-10"
             name="search"
-            variant="secondary">
+            variant="secondary"
+          >
             <SearchField.Group>
               <SearchField.SearchIcon />
               <SearchField.Input placeholder="Search characters..." />
               <Spinner
                 size="sm"
-                className={cn('absolute end-2 top-1/2 -translate-y-1/2', {
-                  'pointer-events-none opacity-0': !list.isLoading
+                className={cn("absolute end-2 top-1/2 -translate-y-1/2", {
+                  "pointer-events-none opacity-0": !list.isLoading,
                 })}
               />
               <SearchField.ClearButton
-                className={cn({
-                  'pointer-events-none opacity-0': !!list.isLoading
-                })}
+                className={cn({"pointer-events-none opacity-0": !!list.isLoading})}
               />
             </SearchField.Group>
           </SearchField>
           <ListBox
             className="max-h-[420px] overflow-y-auto"
             items={list.items}
-            renderEmptyState={() => <EmptyState>No results found</EmptyState>}>
+            renderEmptyState={() => <EmptyState>No results found</EmptyState>}
+          >
             {(item: Character) => (
               <ListBox.Item id={item.name} textValue={item.name}>
                 {item.name}
@@ -87,5 +75,5 @@ export function AsynchronousFiltering() {
         </Autocomplete.Filter>
       </Autocomplete.Popover>
     </Autocomplete>
-  )
+  );
 }

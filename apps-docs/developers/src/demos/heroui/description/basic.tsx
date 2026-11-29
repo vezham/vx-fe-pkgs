@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Description, Input, Label } from '@vezham/react-v3'
+import {Description, Input, Label} from "@vezham/react-v3";
 
 export function Basic() {
   return (
@@ -16,5 +16,5 @@ export function Basic() {
         We'll never share your email with anyone else.
       </Description>
     </div>
-  )
+  );
 }

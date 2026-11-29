@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { FloppyDisk, FolderOpen, SquarePlus, TrashBin } from '@gravity-ui/icons'
-
-import { Button, Dropdown, Kbd, Label } from '@vezham/react-v3'
+import {FloppyDisk, FolderOpen, SquarePlus, TrashBin} from "@gravity-ui/icons";
+import {Button, Dropdown, Kbd, Label} from "@vezham/react-v3";
 
 export function WithIcons() {
   return (
@@ -12,9 +11,9 @@ export function WithIcons() {
         Actions
       </Button>
       <Dropdown.Popover>
-        <Dropdown.Menu onAction={key => console.log(`Selected: ${key}`)}>
+        <Dropdown.Menu onAction={(key) => console.log(`Selected: ${key}`)}>
           <Dropdown.Item id="new-file" textValue="New file">
-            <SquarePlus className="text-muted size-4 shrink-0" />
+            <SquarePlus className="size-4 shrink-0 text-muted" />
             <Label>New file</Label>
             <Kbd className="ms-auto" slot="keyboard" variant="light">
               <Kbd.Abbr keyValue="command" />
@@ -22,7 +21,7 @@ export function WithIcons() {
             </Kbd>
           </Dropdown.Item>
           <Dropdown.Item id="open-file" textValue="Open file">
-            <FolderOpen className="text-muted size-4 shrink-0" />
+            <FolderOpen className="size-4 shrink-0 text-muted" />
             <Label>Open file</Label>
             <Kbd className="ms-auto" slot="keyboard" variant="light">
               <Kbd.Abbr keyValue="command" />
@@ -30,18 +29,15 @@ export function WithIcons() {
             </Kbd>
           </Dropdown.Item>
           <Dropdown.Item id="save-file" textValue="Save file">
-            <FloppyDisk className="text-muted size-4 shrink-0" />
+            <FloppyDisk className="size-4 shrink-0 text-muted" />
             <Label>Save file</Label>
             <Kbd className="ms-auto" slot="keyboard" variant="light">
               <Kbd.Abbr keyValue="command" />
               <Kbd.Content>S</Kbd.Content>
             </Kbd>
           </Dropdown.Item>
-          <Dropdown.Item
-            id="delete-file"
-            textValue="Delete file"
-            variant="danger">
-            <TrashBin className="text-danger size-4 shrink-0" />
+          <Dropdown.Item id="delete-file" textValue="Delete file" variant="danger">
+            <TrashBin className="size-4 shrink-0 text-danger" />
             <Label>Delete file</Label>
             <Kbd className="ms-auto" slot="keyboard" variant="light">
               <Kbd.Abbr keyValue="command" />
@@ -52,5 +48,5 @@ export function WithIcons() {
         </Dropdown.Menu>
       </Dropdown.Popover>
     </Dropdown>
-  )
+  );
 }

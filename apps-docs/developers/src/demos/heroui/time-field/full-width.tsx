@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { ChevronDown, Clock } from '@gravity-ui/icons'
-
-import { Label, TimeField } from '@vezham/react-v3'
+import {ChevronDown, Clock} from "@gravity-ui/icons";
+import {Label, TimeField} from "@vezham/react-v3";
 
 export function FullWidth() {
   return (
@@ -11,25 +10,21 @@ export function FullWidth() {
       <TimeField fullWidth name="time">
         <Label>Time</Label>
         <TimeField.Group fullWidth>
-          <TimeField.Input>
-            {segment => <TimeField.Segment segment={segment} />}
-          </TimeField.Input>
+          <TimeField.Input>{(segment) => <TimeField.Segment segment={segment} />}</TimeField.Input>
         </TimeField.Group>
       </TimeField>
       <TimeField fullWidth name="time-icons">
         <Label>Time</Label>
         <TimeField.Group fullWidth>
           <TimeField.Prefix>
-            <Clock className="text-muted size-4" />
+            <Clock className="size-4 text-muted" />
           </TimeField.Prefix>
-          <TimeField.Input>
-            {segment => <TimeField.Segment segment={segment} />}
-          </TimeField.Input>
+          <TimeField.Input>{(segment) => <TimeField.Segment segment={segment} />}</TimeField.Input>
           <TimeField.Suffix>
-            <ChevronDown className="text-muted size-4" />
+            <ChevronDown className="size-4 text-muted" />
           </TimeField.Suffix>
         </TimeField.Group>
       </TimeField>
     </div>
-  )
+  );
 }

@@ -1,12 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Avatar, Badge } from '@vezham/react-v3'
+import {Avatar, Badge} from "@vezham/react-v3";
 
-const GREEN_AVATAR_URL =
-  'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg'
+const GREEN_AVATAR_URL = "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg";
 const ORANGE_AVATAR_URL =
-  'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg'
-const BLUE_AVATAR_URL =
-  'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg'
+  "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg";
+const BLUE_AVATAR_URL = "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg";
 
 export function BadgeBasic() {
   return (
@@ -39,5 +37,5 @@ export function BadgeBasic() {
         <Badge color="success" placement="bottom-right" size="sm" />
       </Badge.Anchor>
     </div>
-  )
+  );
 }

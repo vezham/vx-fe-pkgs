@@ -1,85 +1,59 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Icon } from '@iconify/react'
-import { useState } from 'react'
+import type {Selection} from "@vezham/react-v3";
 
-import type { Selection } from '@vezham/react-v3'
-import { Button, Table, cn } from '@vezham/react-v3'
+import {Button, Table, cn} from "@vezham/react-v3";
+import {Icon} from "@iconify/react";
+import {useState} from "react";
 
 export function ExpandableRows() {
   type Row = {
-    children: Row[]
-    date: string
-    id: string
-    title: string
-    type: string
-  }
+    children: Row[];
+    date: string;
+    id: string;
+    title: string;
+    type: string;
+  };
 
   const data: Row[] = [
     {
       children: [
         {
           children: [
-            {
-              children: [],
-              date: '7/10/2025',
-              id: '3',
-              title: 'Weekly Report',
-              type: 'File'
-            },
-            {
-              children: [],
-              date: '8/20/2025',
-              id: '4',
-              title: 'Budget',
-              type: 'File'
-            }
+            {children: [], date: "7/10/2025", id: "3", title: "Weekly Report", type: "File"},
+            {children: [], date: "8/20/2025", id: "4", title: "Budget", type: "File"},
           ],
-          date: '8/2/2025',
-          id: '2',
-          title: 'Project',
-          type: 'Directory'
-        }
+          date: "8/2/2025",
+          id: "2",
+          title: "Project",
+          type: "Directory",
+        },
       ],
-      date: '10/20/2025',
-      id: '1',
-      title: 'Documents',
-      type: 'Directory'
+      date: "10/20/2025",
+      id: "1",
+      title: "Documents",
+      type: "Directory",
     },
     {
       children: [
-        {
-          children: [],
-          date: '1/23/2026',
-          id: '6',
-          title: 'Image 1',
-          type: 'File'
-        },
-        {
-          children: [],
-          date: '2/3/2026',
-          id: '7',
-          title: 'Image 2',
-          type: 'File'
-        }
+        {children: [], date: "1/23/2026", id: "6", title: "Image 1", type: "File"},
+        {children: [], date: "2/3/2026", id: "7", title: "Image 2", type: "File"},
       ],
-      date: '2/3/2026',
-      id: '5',
-      title: 'Photos',
-      type: 'Directory'
-    }
-  ]
+      date: "2/3/2026",
+      id: "5",
+      title: "Photos",
+      type: "Directory",
+    },
+  ];
 
-  const [expandedKeys, setExpandedKeys] = useState<Selection>(
-    () => new Set(['1'])
-  )
+  const [expandedKeys, setExpandedKeys] = useState<Selection>(() => new Set(["1"]));
 
   const renderExpandableRow = (item: Row) => {
     return (
       <Table.Row id={item.id} textValue={item.title}>
         <Table.Cell textValue={item.title}>
-          {({ hasChildItems, isDisabled, isExpanded, isTreeColumn }) => (
+          {({hasChildItems, isDisabled, isExpanded, isTreeColumn}) => (
             <span className="flex items-center gap-1">
               {hasChildItems && isTreeColumn ? (
                 <Button
@@ -88,13 +62,14 @@ export function ExpandableRows() {
                   isDisabled={isDisabled}
                   size="sm"
                   slot="chevron"
-                  variant="ghost">
+                  variant="ghost"
+                >
                   <Icon
                     aria-hidden
                     icon="gravity-ui:chevron-right"
                     className={cn(
-                      'text-muted size-4 transition-transform duration-150',
-                      isExpanded ? 'rotate-90' : 'rtl:rotate-180'
+                      "size-4 text-muted transition-transform duration-150",
+                      isExpanded ? "rotate-90" : "rtl:rotate-180",
                     )}
                   />
                 </Button>
@@ -105,12 +80,10 @@ export function ExpandableRows() {
         </Table.Cell>
         <Table.Cell>{item.type}</Table.Cell>
         <Table.Cell>{item.date}</Table.Cell>
-        <Table.Collection items={item.children}>
-          {renderExpandableRow}
-        </Table.Collection>
+        <Table.Collection items={item.children}>{renderExpandableRow}</Table.Collection>
       </Table.Row>
-    )
-  }
+    );
+  };
 
   return (
     <Table>
@@ -120,7 +93,8 @@ export function ExpandableRows() {
           className="min-w-[520px]"
           expandedKeys={expandedKeys}
           treeColumn="name"
-          onExpandedChange={setExpandedKeys}>
+          onExpandedChange={setExpandedKeys}
+        >
           <Table.Header>
             <Table.Column isRowHeader id="name">
               Name
@@ -132,5 +106,5 @@ export function ExpandableRows() {
         </Table.Content>
       </Table.ScrollContainer>
     </Table>
-  )
+  );
 }

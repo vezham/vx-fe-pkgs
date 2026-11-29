@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Button, Dropdown, Label } from '@vezham/react-v3'
+import {Button, Dropdown, Label} from "@vezham/react-v3";
 
 export function WithSubmenus() {
   return (
@@ -10,7 +10,7 @@ export function WithSubmenus() {
         Share
       </Button>
       <Dropdown.Popover>
-        <Dropdown.Menu onAction={key => console.log(`Selected: ${key}`)}>
+        <Dropdown.Menu onAction={(key) => console.log(`Selected: ${key}`)}>
           <Dropdown.Item id="copy-link" textValue="Copy Link">
             <Label>Copy Link</Label>
           </Dropdown.Item>
@@ -58,5 +58,5 @@ export function WithSubmenus() {
         </Dropdown.Menu>
       </Dropdown.Popover>
     </Dropdown>
-  )
+  );
 }

@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { FieldError, Label, NumberField } from '@vezham/react-v3'
+import {FieldError, Label, NumberField} from "@vezham/react-v3";
 
 export function Validation() {
   return (
@@ -15,12 +15,13 @@ export function Validation() {
       </NumberField>
       <NumberField
         isInvalid
-        formatOptions={{ style: 'percent' }}
+        formatOptions={{style: "percent"}}
         maxValue={1}
         minValue={0}
         name="percentage"
         step={0.1}
-        value={1.5}>
+        value={1.5}
+      >
         <Label>Percentage</Label>
         <NumberField.Group>
           <NumberField.DecrementButton />
@@ -30,5 +31,5 @@ export function Validation() {
         <FieldError>Percentage must be between 0 and 100</FieldError>
       </NumberField>
     </div>
-  )
+  );
 }

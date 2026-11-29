@@ -1,14 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Bold, Copy, Italic, Scissors, Underline } from '@gravity-ui/icons'
-
+import {Bold, Copy, Italic, Scissors, Underline} from "@gravity-ui/icons";
 import {
   Button,
   ButtonGroup,
   Separator,
   ToggleButton,
   ToggleButtonGroup,
-  Toolbar
-} from '@vezham/react-v3'
+  Toolbar,
+} from "@vezham/react-v3";
 
 export function Basic() {
   return (
@@ -37,5 +36,5 @@ export function Basic() {
         </Button>
       </ButtonGroup>
     </Toolbar>
-  )
+  );
 }

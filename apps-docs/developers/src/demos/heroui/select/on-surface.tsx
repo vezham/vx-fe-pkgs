@@ -1,29 +1,21 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import {
-  Button,
-  FieldError,
-  Form,
-  Label,
-  ListBox,
-  Select,
-  Surface
-} from '@vezham/react-v3'
+import {Button, FieldError, Form, Label, ListBox, Select, Surface} from "@vezham/react-v3";
 
 export function OnSurface() {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const formData = new FormData(e.currentTarget)
-    const data: Record<string, string> = {}
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const data: Record<string, string> = {};
 
     // Convert FormData to plain object
     formData.forEach((value, key) => {
-      data[key] = value.toString()
-    })
+      data[key] = value.toString();
+    });
 
-    alert('Form submitted successfully!')
-  }
+    alert("Form submitted successfully!");
+  };
 
   return (
     <Surface className="w-[320px] rounded-3xl p-6">
@@ -33,7 +25,8 @@ export function OnSurface() {
           className="w-full"
           name="state"
           placeholder="Select one"
-          variant="secondary">
+          variant="secondary"
+        >
           <Label>State</Label>
           <Select.Trigger>
             <Select.Value />
@@ -74,7 +67,8 @@ export function OnSurface() {
           className="w-full"
           name="country"
           placeholder="Select a country"
-          variant="secondary">
+          variant="secondary"
+        >
           <Label>Country</Label>
           <Select.Trigger>
             <Select.Value />
@@ -113,5 +107,5 @@ export function OnSurface() {
         <Button type="submit">Submit</Button>
       </Form>
     </Surface>
-  )
+  );
 }

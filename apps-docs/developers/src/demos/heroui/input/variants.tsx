@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Input } from '@vezham/react-v3'
+import {Input} from "@vezham/react-v3";
 
 export function Variants() {
   return (
@@ -7,5 +7,5 @@ export function Variants() {
       <Input fullWidth placeholder="Primary input" variant="primary" />
       <Input fullWidth placeholder="Secondary input" variant="secondary" />
     </div>
-  )
+  );
 }

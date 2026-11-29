@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Skeleton } from '@vezham/react-v3'
+import {Skeleton} from "@vezham/react-v3";
 
 export function UserProfile() {
   return (
@@ -10,5 +10,5 @@ export function UserProfile() {
         <Skeleton className="h-3 w-24 rounded-lg" />
       </div>
     </div>
-  )
+  );
 }

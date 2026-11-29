@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { FieldError, Input, Label, TextField } from '@vezham/react-v3'
+import {FieldError, Input, Label, TextField} from "@vezham/react-v3";
 
 export function FullWidth() {
   return (
@@ -14,5 +14,5 @@ export function FullWidth() {
         <FieldError>Password must be longer than 8 characters</FieldError>
       </TextField>
     </div>
-  )
+  );
 }

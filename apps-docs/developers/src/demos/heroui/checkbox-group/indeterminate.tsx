@@ -1,25 +1,23 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
-
-import { Checkbox, CheckboxGroup } from '@vezham/react-v3'
+import {Checkbox, CheckboxGroup} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function Indeterminate() {
-  const [selected, setSelected] = useState(['coding'])
-  const allOptions = ['coding', 'design', 'writing']
+  const [selected, setSelected] = useState(["coding"]);
+  const allOptions = ["coding", "design", "writing"];
 
   return (
     <div>
       <Checkbox
-        isIndeterminate={
-          selected.length > 0 && selected.length < allOptions.length
-        }
+        isIndeterminate={selected.length > 0 && selected.length < allOptions.length}
         isSelected={selected.length === allOptions.length}
         name="select-all"
         onChange={(isSelected: boolean) => {
-          setSelected(isSelected ? allOptions : [])
-        }}>
+          setSelected(isSelected ? allOptions : []);
+        }}
+      >
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator />
@@ -56,5 +54,5 @@ export function Indeterminate() {
         </CheckboxGroup>
       </div>
     </div>
-  )
+  );
 }

@@ -1,8 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { InputOTP, Label, Link } from '@vezham/react-v3'
+import {InputOTP, Label, Link} from "@vezham/react-v3";
 
 const slotClass =
-  'rounded-lg border-border/80 bg-default data-[active=true]:border-accent/40 data-[active=true]:bg-accent-soft'
+  "rounded-lg border-border/80 bg-default data-[active=true]:border-accent/40 data-[active=true]:bg-accent-soft";
 
 export function CustomStyles() {
   return (
@@ -21,9 +21,9 @@ export function CustomStyles() {
           <InputOTP.Slot className={slotClass} index={5} />
         </InputOTP.Group>
       </InputOTP>
-      <Link className="text-link text-sm" href="#">
+      <Link className="text-sm text-link" href="#">
         Resend code
       </Link>
     </div>
-  )
+  );
 }

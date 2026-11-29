@@ -1,15 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Label, Slider } from '@vezham/react-v3'
+import {Label, Slider} from "@vezham/react-v3";
 
 export function VerticalWithStepsAndMarks() {
   return (
     <div className="flex h-64 items-center justify-center">
-      <Slider
-        className="h-full"
-        defaultValue={0.4}
-        maxValue={1}
-        orientation="vertical"
-        step={0.1}>
+      <Slider className="h-full" defaultValue={0.4} maxValue={1} orientation="vertical" step={0.1}>
         <Label>Volume</Label>
         <Slider.Output />
         <Slider.Track>
@@ -24,5 +19,5 @@ export function VerticalWithStepsAndMarks() {
         </Slider.Marks>
       </Slider>
     </div>
-  )
+  );
 }

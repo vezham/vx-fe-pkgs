@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Label, Tag, TagGroup } from '@vezham/react-v3'
+import {Label, Tag, TagGroup} from "@vezham/react-v3";
 
 export function TagGroupVariants() {
   return (
@@ -24,5 +24,5 @@ export function TagGroupVariants() {
         </TagGroup.List>
       </TagGroup>
     </div>
-  )
+  );
 }

@@ -1,28 +1,20 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import {
-  Button,
-  ComboBox,
-  FieldError,
-  Form,
-  Input,
-  Label,
-  ListBox
-} from '@vezham/react-v3'
+import {Button, ComboBox, FieldError, Form, Input, Label, ListBox} from "@vezham/react-v3";
 
 export function Required() {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const formData = new FormData(e.currentTarget)
-    const data: Record<string, string> = {}
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const data: Record<string, string> = {};
 
     formData.forEach((value, key) => {
-      data[key] = value.toString()
-    })
+      data[key] = value.toString();
+    });
 
-    alert('Form submitted successfully!')
-  }
+    alert("Form submitted successfully!");
+  };
 
   return (
     <Form className="flex w-[256px] flex-col gap-4" onSubmit={onSubmit}>
@@ -64,5 +56,5 @@ export function Required() {
       </ComboBox>
       <Button type="submit">Submit</Button>
     </Form>
-  )
+  );
 }

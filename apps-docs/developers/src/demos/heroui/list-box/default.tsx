@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Avatar, Description, Label, ListBox } from '@vezham/react-v3'
+import {Avatar, Description, Label, ListBox} from "@vezham/react-v3";
 
 export function Default() {
   return (
@@ -47,5 +47,5 @@ export function Default() {
         <ListBox.ItemIndicator />
       </ListBox.Item>
     </ListBox>
-  )
+  );
 }

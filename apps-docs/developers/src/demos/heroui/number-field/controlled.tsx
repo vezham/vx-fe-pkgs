@@ -1,12 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import { Button, Description, Label, NumberField } from '@vezham/react-v3'
+import {Button, Description, Label, NumberField} from "@vezham/react-v3";
+import React from "react";
 
 export function Controlled() {
-  const [value, setValue] = React.useState(1024)
+  const [value, setValue] = React.useState(1024);
 
   return (
     <div className="flex w-full max-w-64 flex-col gap-4">
@@ -28,5 +27,5 @@ export function Controlled() {
         </Button>
       </div>
     </div>
-  )
+  );
 }

@@ -1,37 +1,30 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Button, Sheet } from '@vezham/react-v3'
+import {Button, Sheet} from "@vezham/react-v3";
 
 export function Placements() {
-  const placements = ['bottom', 'top', 'left', 'right'] as const
+  const placements = ["bottom", "top", "left", "right"] as const;
 
   return (
     <div className="flex flex-wrap gap-4">
-      {placements.map(p => (
+      {placements.map((p) => (
         <Sheet key={p} placement={p}>
           <Sheet.Trigger>
-            <Button variant="secondary">
-              {p.charAt(0).toUpperCase() + p.slice(1)}
-            </Button>
+            <Button variant="secondary">{p.charAt(0).toUpperCase() + p.slice(1)}</Button>
           </Sheet.Trigger>
           <Sheet.Backdrop variant="blur">
-            <Sheet.Content
-              className={
-                p === 'left' || p === 'right' ? 'w-[400px]' : undefined
-              }>
+            <Sheet.Content className={p === "left" || p === "right" ? "w-[400px]" : undefined}>
               <Sheet.Dialog>
                 <Sheet.CloseTrigger />
-                {p === 'bottom' && <Sheet.Handle />}
+                {p === "bottom" && <Sheet.Handle />}
                 <Sheet.Header>
-                  <Sheet.Heading>
-                    {p.charAt(0).toUpperCase() + p.slice(1)} Sheet
-                  </Sheet.Heading>
+                  <Sheet.Heading>{p.charAt(0).toUpperCase() + p.slice(1)} Sheet</Sheet.Heading>
                 </Sheet.Header>
                 <Sheet.Body>
-                  <p className="text-muted text-sm">
-                    This sheet slides in from the <strong>{p}</strong> edge of
-                    the screen with a smooth spring-like animation.
+                  <p className="text-sm text-muted">
+                    This sheet slides in from the <strong>{p}</strong> edge of the screen with a
+                    smooth spring-like animation.
                   </p>
                 </Sheet.Body>
                 <Sheet.Footer>
@@ -42,12 +35,12 @@ export function Placements() {
                     <Button variant="secondary">Done</Button>
                   </Sheet.Close>
                 </Sheet.Footer>
-                {p === 'top' && <Sheet.Handle />}
+                {p === "top" && <Sheet.Handle />}
               </Sheet.Dialog>
             </Sheet.Content>
           </Sheet.Backdrop>
         </Sheet>
       ))}
     </div>
-  )
+  );
 }

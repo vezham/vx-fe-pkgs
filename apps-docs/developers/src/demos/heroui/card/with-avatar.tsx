@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Avatar, Card } from '@vezham/react-v3'
+import {Avatar, Card} from "@vezham/react-v3";
 
 export function WithAvatar() {
   return (
@@ -50,5 +50,5 @@ export function WithAvatar() {
         </Card.Footer>
       </Card>
     </div>
-  )
+  );
 }

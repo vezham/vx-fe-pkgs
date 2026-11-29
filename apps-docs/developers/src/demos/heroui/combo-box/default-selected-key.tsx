@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { ComboBox, Input, Label, ListBox } from '@vezham/react-v3'
+import {ComboBox, Input, Label, ListBox} from "@vezham/react-v3";
 
 export function DefaultSelectedKey() {
   return (
@@ -40,5 +40,5 @@ export function DefaultSelectedKey() {
         </ListBox>
       </ComboBox.Popover>
     </ComboBox>
-  )
+  );
 }

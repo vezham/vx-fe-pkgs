@@ -1,13 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Checkbox, CheckboxGroup, Description, Label } from '@vezham/react-v3'
+import {Checkbox, CheckboxGroup, Description, Label} from "@vezham/react-v3";
 
 export function RenderFunction() {
   return (
-    <CheckboxGroup
-      name="interests"
-      render={props => <div {...props} data-custom="foo" />}>
+    <CheckboxGroup name="interests" render={(props) => <div {...props} data-custom="foo" />}>
       <Label>Select your interests</Label>
       <Description>Choose all that apply</Description>
       <Checkbox value="coding">
@@ -38,5 +36,5 @@ export function RenderFunction() {
         <Description>Passionate about content creation</Description>
       </Checkbox>
     </CheckboxGroup>
-  )
+  );
 }

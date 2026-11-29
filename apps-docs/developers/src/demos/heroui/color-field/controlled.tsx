@@ -1,28 +1,17 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Color} from "@vezham/react-v3";
 
-import type { Color } from '@vezham/react-v3'
-import {
-  Button,
-  ColorField,
-  ColorSwatch,
-  Description,
-  Label,
-  parseColor
-} from '@vezham/react-v3'
+import {Button, ColorField, ColorSwatch, Description, Label, parseColor} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function Controlled() {
-  const [value, setValue] = useState<Color | null>(parseColor('#0485F7'))
+  const [value, setValue] = useState<Color | null>(parseColor("#0485F7"));
 
   return (
     <div className="flex flex-col gap-4">
-      <ColorField
-        className="w-[280px]"
-        name="color"
-        value={value}
-        onChange={setValue}>
+      <ColorField className="w-[280px]" name="color" value={value} onChange={setValue}>
         <Label>Color</Label>
         <ColorField.Group>
           <ColorField.Prefix>
@@ -30,19 +19,13 @@ export function Controlled() {
           </ColorField.Prefix>
           <ColorField.Input />
         </ColorField.Group>
-        <Description>
-          Current value: {value ? value.toString('hex') : '(empty)'}
-        </Description>
+        <Description>Current value: {value ? value.toString("hex") : "(empty)"}</Description>
       </ColorField>
       <div className="flex gap-2">
-        <Button
-          variant="tertiary"
-          onPress={() => setValue(parseColor('#EF4444'))}>
+        <Button variant="tertiary" onPress={() => setValue(parseColor("#EF4444"))}>
           Set Red
         </Button>
-        <Button
-          variant="tertiary"
-          onPress={() => setValue(parseColor('#10B981'))}>
+        <Button variant="tertiary" onPress={() => setValue(parseColor("#10B981"))}>
           Set Green
         </Button>
         <Button variant="tertiary" onPress={() => setValue(null)}>
@@ -50,5 +33,5 @@ export function Controlled() {
         </Button>
       </div>
     </div>
-  )
+  );
 }

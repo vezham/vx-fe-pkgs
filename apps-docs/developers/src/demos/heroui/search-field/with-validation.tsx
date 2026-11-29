@@ -1,22 +1,16 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import { Description, FieldError, Label, SearchField } from '@vezham/react-v3'
+import {Description, FieldError, Label, SearchField} from "@vezham/react-v3";
+import React from "react";
 
 export function WithValidation() {
-  const [value, setValue] = React.useState('')
-  const isInvalid = value.length > 0 && value.length < 3
+  const [value, setValue] = React.useState("");
+  const isInvalid = value.length > 0 && value.length < 3;
 
   return (
     <div className="flex flex-col gap-4">
-      <SearchField
-        isRequired
-        isInvalid={isInvalid}
-        name="search"
-        value={value}
-        onChange={setValue}>
+      <SearchField isRequired isInvalid={isInvalid} name="search" value={value} onChange={setValue}>
         <Label>Search</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
@@ -30,5 +24,5 @@ export function WithValidation() {
         )}
       </SearchField>
     </div>
-  )
+  );
 }

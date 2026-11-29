@@ -1,11 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import {
-  Checkbox,
-  CheckboxGroup,
-  Description,
-  Label,
-  Surface
-} from '@vezham/react-v3'
+import {Checkbox, CheckboxGroup, Description, Label, Surface} from "@vezham/react-v3";
 
 export function OnSurface() {
   return (
@@ -42,5 +36,5 @@ export function OnSurface() {
         </Checkbox>
       </CheckboxGroup>
     </Surface>
-  )
+  );
 }

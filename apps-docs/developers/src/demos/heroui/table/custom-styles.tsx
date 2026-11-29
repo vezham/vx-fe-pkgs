@@ -1,15 +1,15 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Table } from '@vezham/react-v3'
+import {Table} from "@vezham/react-v3";
 
 const headerCell =
-  'text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400'
+  "text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400";
 
 const rowClass =
-  'border-t border-border/60 transition-colors hover:bg-neutral-100/60 even:bg-neutral-50/50 dark:hover:bg-neutral-800/50 dark:even:bg-neutral-900/30'
+  "border-t border-border/60 transition-colors hover:bg-neutral-100/60 even:bg-neutral-50/50 dark:hover:bg-neutral-800/50 dark:even:bg-neutral-900/30";
 
 export function CustomStyles() {
   return (
-    <Table className="border-border/80 w-full max-w-2xl overflow-hidden rounded-xl border shadow-sm ring-1 ring-black/5 dark:ring-white/10">
+    <Table className="w-full max-w-2xl overflow-hidden rounded-xl border border-border/80 shadow-sm ring-1 ring-black/5 dark:ring-white/10">
       <Table.ScrollContainer>
         <Table.Content aria-label="Team members" className="min-w-[600px]">
           <Table.Header className="bg-neutral-100/80 dark:bg-neutral-800/80">
@@ -45,5 +45,5 @@ export function CustomStyles() {
         </Table.Content>
       </Table.ScrollContainer>
     </Table>
-  )
+  );
 }

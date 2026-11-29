@@ -1,31 +1,23 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Pencil, SquarePlus, TrashBin } from '@gravity-ui/icons'
-
-import {
-  Description,
-  Header,
-  Kbd,
-  Label,
-  ListBox,
-  Separator,
-  Surface
-} from '@vezham/react-v3'
+import {Pencil, SquarePlus, TrashBin} from "@gravity-ui/icons";
+import {Description, Header, Kbd, Label, ListBox, Separator, Surface} from "@vezham/react-v3";
 
 export function WithSections() {
   return (
-    <Surface className="shadow-surface w-[256px] rounded-3xl">
+    <Surface className="w-[256px] rounded-3xl shadow-surface">
       <ListBox
         aria-label="File actions"
         className="w-full p-2"
         selectionMode="none"
-        onAction={key => alert(`Selected item: ${key}`)}>
+        onAction={(key) => alert(`Selected item: ${key}`)}
+      >
         <ListBox.Section>
           <Header>Actions</Header>
           <ListBox.Item id="new-file" textValue="New file">
             <div className="flex h-8 items-start justify-center pt-px">
-              <SquarePlus className="text-muted size-4 shrink-0" />
+              <SquarePlus className="size-4 shrink-0 text-muted" />
             </div>
             <div className="flex flex-col">
               <Label>New file</Label>
@@ -38,7 +30,7 @@ export function WithSections() {
           </ListBox.Item>
           <ListBox.Item id="edit-file" textValue="Edit file">
             <div className="flex h-8 items-start justify-center pt-px">
-              <Pencil className="text-muted size-4 shrink-0" />
+              <Pencil className="size-4 shrink-0 text-muted" />
             </div>
             <div className="flex flex-col">
               <Label>Edit file</Label>
@@ -53,12 +45,9 @@ export function WithSections() {
         <Separator />
         <ListBox.Section>
           <Header>Danger zone</Header>
-          <ListBox.Item
-            id="delete-file"
-            textValue="Delete file"
-            variant="danger">
+          <ListBox.Item id="delete-file" textValue="Delete file" variant="danger">
             <div className="flex h-8 items-start justify-center pt-px">
-              <TrashBin className="text-danger size-4 shrink-0" />
+              <TrashBin className="size-4 shrink-0 text-danger" />
             </div>
             <div className="flex flex-col">
               <Label>Delete file</Label>
@@ -73,5 +62,5 @@ export function WithSections() {
         </ListBox.Section>
       </ListBox>
     </Surface>
-  )
+  );
 }

@@ -1,7 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Envelope } from '@gravity-ui/icons'
-
-import { InputGroup, Label, TextField } from '@vezham/react-v3'
+import {Envelope} from "@gravity-ui/icons";
+import {InputGroup, Label, TextField} from "@vezham/react-v3";
 
 export function Variants() {
   return (
@@ -10,7 +9,7 @@ export function Variants() {
         <Label>Primary variant</Label>
         <InputGroup variant="primary">
           <InputGroup.Prefix>
-            <Envelope className="text-muted size-4" />
+            <Envelope className="size-4 text-muted" />
           </InputGroup.Prefix>
           <InputGroup.Input placeholder="name@email.com" />
         </InputGroup>
@@ -19,11 +18,11 @@ export function Variants() {
         <Label>Secondary variant</Label>
         <InputGroup variant="secondary">
           <InputGroup.Prefix>
-            <Envelope className="text-muted size-4" />
+            <Envelope className="size-4 text-muted" />
           </InputGroup.Prefix>
           <InputGroup.Input placeholder="name@email.com" />
         </InputGroup>
       </TextField>
     </div>
-  )
+  );
 }

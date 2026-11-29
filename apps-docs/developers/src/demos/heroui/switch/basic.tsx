@@ -1,9 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Switch } from '@vezham/react-v3'
+import type {SwitchProps} from "@vezham/react-v3";
 
-export function Basic() {
+import {Switch} from "@vezham/react-v3";
+
+export function Basic(props: SwitchProps) {
   return (
-    <Switch>
+    <Switch {...props}>
       <Switch.Content>
         <Switch.Control>
           <Switch.Thumb />
@@ -11,5 +13,5 @@ export function Basic() {
         Enable notifications
       </Switch.Content>
     </Switch>
-  )
+  );
 }

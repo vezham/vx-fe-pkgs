@@ -1,36 +1,36 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { CircleXmarkFill } from '@gravity-ui/icons'
-import { useState } from 'react'
+import type {Key} from "@vezham/react-v3";
 
-import type { Key } from '@vezham/react-v3'
-import { Description, EmptyState, Label, Tag, TagGroup } from '@vezham/react-v3'
+import {CircleXmarkFill} from "@gravity-ui/icons";
+import {Description, EmptyState, Label, Tag, TagGroup} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function TagGroupWithRemoveButton() {
-  type TagItem = { id: string; name: string }
+  type TagItem = {id: string; name: string};
 
   const [tags, setTags] = useState<TagItem[]>([
-    { id: 'news', name: 'News' },
-    { id: 'travel', name: 'Travel' },
-    { id: 'gaming', name: 'Gaming' },
-    { id: 'shopping', name: 'Shopping' }
-  ])
+    {id: "news", name: "News"},
+    {id: "travel", name: "Travel"},
+    {id: "gaming", name: "Gaming"},
+    {id: "shopping", name: "Shopping"},
+  ]);
 
   const [frameworks, setFrameworks] = useState<TagItem[]>([
-    { id: 'react', name: 'React' },
-    { id: 'vue', name: 'Vue' },
-    { id: 'angular', name: 'Angular' },
-    { id: 'svelte', name: 'Svelte' }
-  ])
+    {id: "react", name: "React"},
+    {id: "vue", name: "Vue"},
+    {id: "angular", name: "Angular"},
+    {id: "svelte", name: "Svelte"},
+  ]);
 
   const onRemoveTags = (keys: Set<Key>) => {
-    setTags(tags.filter(tag => !keys.has(tag.id)))
-  }
+    setTags(tags.filter((tag) => !keys.has(tag.id)));
+  };
 
   const onRemoveFrameworks = (keys: Set<Key>) => {
-    setFrameworks(frameworks.filter(framework => !keys.has(framework.id)))
-  }
+    setFrameworks(frameworks.filter((framework) => !keys.has(framework.id)));
+  };
 
   return (
     <div className="flex flex-col gap-8">
@@ -39,10 +39,9 @@ export function TagGroupWithRemoveButton() {
           <Label>Default Remove Button</Label>
           <TagGroup.List
             items={tags}
-            renderEmptyState={() => (
-              <EmptyState className="p-1">No categories found</EmptyState>
-            )}>
-            {tag => (
+            renderEmptyState={() => <EmptyState className="p-1">No categories found</EmptyState>}
+          >
+            {(tag) => (
               <Tag key={tag.name} id={tag.id} textValue={tag.name}>
                 {tag.name}
               </Tag>
@@ -57,12 +56,11 @@ export function TagGroupWithRemoveButton() {
           <Label>Custom Remove Button</Label>
           <TagGroup.List
             items={frameworks}
-            renderEmptyState={() => (
-              <EmptyState className="p-1">No frameworks found</EmptyState>
-            )}>
-            {tag => (
+            renderEmptyState={() => <EmptyState className="p-1">No frameworks found</EmptyState>}
+          >
+            {(tag) => (
               <Tag key={tag.id} id={tag.id} textValue={tag.name}>
-                {renderProps => (
+                {(renderProps) => (
                   <>
                     {tag.name}
                     {!!renderProps.allowsRemoving && (
@@ -79,5 +77,5 @@ export function TagGroupWithRemoveButton() {
         </TagGroup>
       </div>
     </div>
-  )
+  );
 }

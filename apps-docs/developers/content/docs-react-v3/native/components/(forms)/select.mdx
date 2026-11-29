@@ -1,6 +1,6 @@
 ---
 title: Select
-description: Displays a list of options for the user to pick from — triggered by a button.
+description: Displays a list of options for the user to pick from - triggered by a button.
 status: updated
 links:
   source_native: select/select.tsx
@@ -8,6 +8,7 @@ links:
 ---
 
 import { NativeVideoPlayerView } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
 
 <NativeVideoPlayerView
   target="auto"
@@ -18,7 +19,7 @@ import { NativeVideoPlayerView } from '../../../../../src/components/docs/heroui
 ## Import
 
 ```tsx
-import { Select } from 'heroui-native'
+import { Select } from 'heroui-native';
 ```
 
 ## Anatomy
@@ -122,7 +123,7 @@ Control the width of the select content using the `width` prop. This only works 
 ```tsx
 {
   /* Fixed width in pixels */
-};
+}
 <Select>
   <Select.Trigger>...</Select.Trigger>
   <Select.Portal>
@@ -131,11 +132,11 @@ Control the width of the select content using the `width` prop. This only works 
       <Select.Item value="1" label="Item 1" />
     </Select.Content>
   </Select.Portal>
-</Select>
+</Select>;
 
 {
   /* Match trigger width */
-};
+}
 <Select>
   <Select.Trigger>...</Select.Trigger>
   <Select.Portal>
@@ -144,11 +145,11 @@ Control the width of the select content using the `width` prop. This only works 
       <Select.Item value="1" label="Item 1" />
     </Select.Content>
   </Select.Portal>
-</Select>
+</Select>;
 
 {
   /* Full width (100%) */
-};
+}
 <Select>
   <Select.Trigger>...</Select.Trigger>
   <Select.Portal>
@@ -157,11 +158,11 @@ Control the width of the select content using the `width` prop. This only works 
       <Select.Item value="1" label="Item 1" />
     </Select.Content>
   </Select.Portal>
-</Select>
+</Select>;
 
 {
   /* Auto-size to content (default) */
-};
+}
 <Select>
   <Select.Trigger>...</Select.Trigger>
   <Select.Portal>
@@ -170,10 +171,10 @@ Control the width of the select content using the `width` prop. This only works 
       <Select.Item value="1" label="Item 1" />
     </Select.Content>
   </Select.Portal>
-</Select>
+</Select>;
 ```
 
-### Bottom Sheet Presentation
+### BottomSheet Presentation
 
 Use bottom sheet for mobile-optimized selection experience.
 
@@ -182,7 +183,7 @@ Use bottom sheet for mobile-optimized selection experience.
   <Select.Trigger>...</Select.Trigger>
   <Select.Portal>
     <Select.Overlay />
-    <Select.Content presentation="bottom-sheet" snapPoints={['35%']}>
+    <Select.Content presentation="bottom-sheet" detents={[0.35]}>
       <Select.Item value="1" label="Item 1" />
       <Select.Item value="2" label="Item 2" />
     </Select.Content>
@@ -220,14 +221,14 @@ Customize item appearance with custom content and indicators.
     <Select.Overlay />
     <Select.Content presentation="popover">
       <Select.Item value="us" label="United States">
-        <View className="flex-1 flex-row items-center gap-3">
+        <View className="flex-row items-center gap-3 flex-1">
           <Text>🇺🇸</Text>
           <Select.ItemLabel />
         </View>
         <Select.ItemIndicator />
       </Select.Item>
       <Select.Item value="uk" label="United Kingdom">
-        <View className="flex-1 flex-row items-center gap-3">
+        <View className="flex-row items-center gap-3 flex-1">
           <Text>🇬🇧</Text>
           <Select.ItemLabel />
         </View>
@@ -251,7 +252,7 @@ Use a render function on `Select.Item` to access state and customize content bas
       <Select.Item value="us" label="United States">
         {({ isSelected, value, isDisabled }) => (
           <>
-            <View className="flex-1 flex-row items-center gap-3">
+            <View className="flex-row items-center gap-3 flex-1">
               <Text>🇺🇸</Text>
               <Select.ItemLabel
                 className={
@@ -266,7 +267,7 @@ Use a render function on `Select.Item` to access state and customize content bas
       <Select.Item value="uk" label="United Kingdom">
         {({ isSelected }) => (
           <>
-            <View className="flex-1 flex-row items-center gap-3">
+            <View className="flex-row items-center gap-3 flex-1">
               <Text>🇬🇧</Text>
               <Select.ItemLabel
                 className={
@@ -354,14 +355,15 @@ Use the `unstyled` variant when composing a custom trigger with other components
 Control the select state programmatically.
 
 ```tsx
-const [value, setValue] = useState()
+const [value, setValue] = useState();
 const [isOpen, setIsOpen] = useState(false);
 
 <Select
   value={value}
   onValueChange={setValue}
   isOpen={isOpen}
-  onOpenChange={setIsOpen}>
+  onOpenChange={setIsOpen}
+>
   <Select.Trigger>
     <Select.Value placeholder="Select..." />
     <Select.TriggerIndicator />
@@ -373,29 +375,29 @@ const [isOpen, setIsOpen] = useState(false);
       <Select.Item value="2" label="Option 2" />
     </Select.Content>
   </Select.Portal>
-</Select>
+</Select>;
 ```
 
 ## Example
 
 ```tsx
-import { Select, Separator } from 'heroui-native'
-import React, { useState } from 'react'
+import { Select, Separator } from 'heroui-native';
+import React, { useState } from 'react';
 
 type SelectOption = {
-  value: string
-  label: string
-}
+  value: string;
+  label: string;
+};
 
 const US_STATES: SelectOption[] = [
   { value: 'CA', label: 'California' },
   { value: 'NY', label: 'New York' },
   { value: 'TX', label: 'Texas' },
-  { value: 'FL', label: 'Florida' }
-]
+  { value: 'FL', label: 'Florida' },
+];
 
 export default function SelectExample() {
-  const [value, setValue] = useState<SelectOption | undefined>()
+  const [value, setValue] = useState<SelectOption | undefined>();
 
   return (
     <Select value={value} onValueChange={setValue}>
@@ -416,11 +418,11 @@ export default function SelectExample() {
         </Select.Content>
       </Select.Portal>
     </Select>
-  )
+  );
 }
 ```
 
-You can find more examples in the [GitHub repository](<https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/select.tsx>).
+You can find more examples in the [GitHub repository](https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/select.tsx).
 
 ## API Reference
 
@@ -605,14 +607,18 @@ Animation configuration for Select.Content component (popover presentation). Can
 | `entering` | `EntryOrExitLayoutType` | -       | Custom Keyframe animation for entering transition (default: Keyframe with translateY/translateX, scale, opacity based on placement, 200ms) |
 | `exiting`  | `EntryOrExitLayoutType` | -       | Custom Keyframe animation for exiting transition (default: Keyframe mirroring entering animation, 150ms)                                   |
 
-### Select.Content (Bottom Sheet Presentation)
+### Select.Content (BottomSheet Presentation)
 
-| prop                        | type               | default | description                                      |
-| --------------------------- | ------------------ | ------- | ------------------------------------------------ |
-| `children`                  | `ReactNode`        | -       | The bottom sheet content                         |
-| `presentation`              | `'bottom-sheet'`   | -       | Presentation mode for the select                 |
-| `contentContainerClassName` | `string`           | -       | Additional CSS classes for the content container |
-| `...BottomSheetProps`       | `BottomSheetProps` | -       | All @gorhom/bottom-sheet props are supported     |
+| prop                        | type                                 | default    | description                                                                                                 |
+| --------------------------- | ------------------------------------ | ---------- | ----------------------------------------------------------------------------------------------------------- |
+| `children`                  | `ReactNode`                          | -          | The bottom sheet content                                                                                    |
+| `presentation`              | `'bottom-sheet'`                     | -          | Presentation mode - must be 'bottom-sheet' and match Select.Root presentation prop (required)               |
+| `detents`                   | `('auto' \| 'peek' \| number)[]`     | `['auto']` | Sizes the sheet can rest at, smallest first, up to 3                                                        |
+| `contentContainerClassName` | `string`                             | -          | Additional CSS classes for the content container                                                            |
+| `scrollableRef`             | `RefObject<ScrollViewInstance \| …>` | -          | Ref of a scroll view inside the sheet                                                                       |
+| `...BottomSheetProps`       | `BottomSheetProps`                   | -          | All [`BottomSheet`](/docs/ui/react-v3/native/components/bottom-sheet) props except `name` and TrueSheet's own `presentation` |
+
+The sheet is presented when the Select opens and dismissed when it closes. Dismissing the sheet natively (dragging it down, tapping the dimmed area, Android back) closes the Select. Requires `@lodev09/react-native-true-sheet`.
 
 ### Select.Content (Dialog Presentation)
 
@@ -651,7 +657,7 @@ Animation configuration for Select.Content component (dialog presentation). Can 
 
 ### Select.Close
 
-Select.Close extends [CloseButton](./close-button) and automatically handles select dismissal when pressed.
+Select.Close extends [CloseButton](/docs/ui/react-v3/native/components/close-button) and automatically handles select dismissal when pressed.
 
 ### Select.ListLabel
 
@@ -720,7 +726,7 @@ When using a render function for `children`, the following props are provided:
 Hook to access the Select root context. Returns the select state and control functions.
 
 ```tsx
-import { useSelect } from 'heroui-native'
+import { useSelect } from 'heroui-native';
 
 const {
   isOpen,
@@ -734,8 +740,8 @@ const {
   setContentLayout,
   nativeID,
   value,
-  onValueChange
-} = useSelect()
+  onValueChange,
+} = useSelect();
 ```
 
 #### Return Value
@@ -762,10 +768,10 @@ const {
 Hook to access the Select animation state values within custom components or compound components.
 
 ```tsx
-import { useSelectAnimation } from 'heroui-native'
+import { useSelectAnimation } from 'heroui-native';
 
 const { selectState, progress, isDragging, isGestureReleaseAnimationRunning } =
-  useSelectAnimation()
+  useSelectAnimation();
 ```
 
 #### Return Value
@@ -790,9 +796,9 @@ const { selectState, progress, isDragging, isGestureReleaseAnimationRunning } =
 Hook to access the Select Item context. Returns the item's value and label.
 
 ```tsx
-import { useSelectItem } from 'heroui-native'
+import { useSelectItem } from 'heroui-native';
 
-const { itemValue, label } = useSelectItem()
+const { itemValue, label } = useSelectItem();
 ```
 
 #### Return Value
@@ -813,11 +819,13 @@ Select uses FullWindowOverlay on iOS. To enable the React Native element inspect
 When a `Select` is opened inside a screen presented as a native modal (`presentation: 'modal' | 'formSheet' | 'pageSheet'`), the dropdown may render shifted upward. In the new architecture (Fabric), `react-native-screens` marks `RNSModalScreen` as a Fabric root, so the trigger's position is reported relative to the modal's origin while `FullWindowOverlay` (where the dropdown is mounted) is anchored to the iOS application window. Compensate by adding `safeAreaInsets.top` to `offset`:
 
 ```tsx
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const insets = useSafeAreaInsets();
 
 <Select.Content presentation="popover" offset={insets.top + 10}>
   ...
-</Select.Content>
+</Select.Content>;
 ```
+
+See `example/src/app/(home)/components/select-native-modal.tsx` for a complete example.

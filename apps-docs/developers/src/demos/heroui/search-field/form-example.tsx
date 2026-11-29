@@ -1,66 +1,45 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import {
-  Button,
-  Description,
-  FieldError,
-  Form,
-  Label,
-  SearchField,
-  Spinner
-} from '@vezham/react-v3'
+import {Button, Description, FieldError, Form, Label, SearchField, Spinner} from "@vezham/react-v3";
+import React from "react";
 
 export function FormExample() {
-  const [value, setValue] = React.useState('')
-  const [isSubmitting, setIsSubmitting] = React.useState(false)
-  const MIN_LENGTH = 3
-  const isInvalid = value.length > 0 && value.length < MIN_LENGTH
+  const [value, setValue] = React.useState("");
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const MIN_LENGTH = 3;
+  const isInvalid = value.length > 0 && value.length < MIN_LENGTH;
 
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
+    e.preventDefault();
 
     if (value.length < MIN_LENGTH) {
-      return
+      return;
     }
 
-    setIsSubmitting(true)
+    setIsSubmitting(true);
 
     // Simulate API call
     setTimeout(() => {
-      console.log('Search submitted:', { query: value })
-      setValue('')
-      setIsSubmitting(false)
-    }, 1500)
-  }
+      console.log("Search submitted:", {query: value});
+      setValue("");
+      setIsSubmitting(false);
+    }, 1500);
+  };
 
   return (
     <Form className="flex w-[280px] flex-col gap-4" onSubmit={handleSubmit}>
-      <SearchField
-        isRequired
-        isInvalid={isInvalid}
-        name="search"
-        value={value}
-        onChange={setValue}>
+      <SearchField isRequired isInvalid={isInvalid} name="search" value={value} onChange={setValue}>
         <Label>Search products</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
-          <SearchField.Input
-            className="w-full"
-            placeholder="Search products..."
-          />
+          <SearchField.Input className="w-full" placeholder="Search products..." />
           <SearchField.ClearButton />
         </SearchField.Group>
         {isInvalid ? (
-          <FieldError>
-            Search query must be at least {MIN_LENGTH} characters
-          </FieldError>
+          <FieldError>Search query must be at least {MIN_LENGTH} characters</FieldError>
         ) : (
-          <Description>
-            Enter at least {MIN_LENGTH} characters to search
-          </Description>
+          <Description>Enter at least {MIN_LENGTH} characters to search</Description>
         )}
       </SearchField>
       <Button
@@ -68,16 +47,17 @@ export function FormExample() {
         isDisabled={value.length < MIN_LENGTH}
         isPending={isSubmitting}
         type="submit"
-        variant="primary">
+        variant="primary"
+      >
         {isSubmitting ? (
           <>
             <Spinner color="current" size="sm" />
             Searching...
           </>
         ) : (
-          'Search'
+          "Search"
         )}
       </Button>
     </Form>
-  )
+  );
 }

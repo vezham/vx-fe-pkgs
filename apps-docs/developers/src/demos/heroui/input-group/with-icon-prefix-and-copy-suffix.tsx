@@ -1,20 +1,16 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Copy, Globe } from '@gravity-ui/icons'
-
-import { Button, InputGroup, Label, TextField } from '@vezham/react-v3'
+import {Copy, Globe} from "@gravity-ui/icons";
+import {Button, InputGroup, Label, TextField} from "@vezham/react-v3";
 
 export function WithIconPrefixAndCopySuffix() {
   return (
-    <TextField
-      className="w-full max-w-[280px]"
-      defaultValue="heroui.com"
-      name="website">
+    <TextField className="w-full max-w-[280px]" defaultValue="heroui.com" name="website">
       <Label>Website</Label>
       <InputGroup>
         <InputGroup.Prefix>
-          <Globe className="text-muted size-4" />
+          <Globe className="size-4 text-muted" />
         </InputGroup.Prefix>
         <InputGroup.Input className="w-full max-w-[280px]" />
         <InputGroup.Suffix className="pe-0">
@@ -24,5 +20,5 @@ export function WithIconPrefixAndCopySuffix() {
         </InputGroup.Suffix>
       </InputGroup>
     </TextField>
-  )
+  );
 }

@@ -23,6 +23,10 @@ for file in sorted(set(registries['en'].values())):
     target = demo_output / Path(file).relative_to('en')
     target.parent.mkdir(parents=True, exist_ok=True)
     code = source.read_text().replace('@heroui/react', '@vezham/react-v3')
+    if file == 'en/color-slider/basic.tsx':
+        code = code.replace('import type {ColorSliderProps} from "@vezham/react-v3";\n\n', '')
+        code = code.replace('Basic(props: ColorSliderProps)', 'Basic()')
+        code = code.replace('<ColorSlider {...props}', '<ColorSlider channel="hue"')
     code = code.replace('/docs/react/', '/docs/ui/react-v3/web/')
     if not re.search(r'\bReact[.<]', code):
         code = re.sub(r'^import React from "react";\n', '', code, flags=re.M)
@@ -32,6 +36,8 @@ for file in sorted(set(registries['en'].values())):
     code = '\n'.join(line.rstrip() for line in code.splitlines()).rstrip() + '\n'
     target.write_text('// vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.\n' + code)
 registry = (upstream / 'src/demos/en/index.ts').read_text()
+registry = re.sub(r'import\s*\{[\s\S]*?\}\s*from "\.\./controls";\s*', '', registry)
+registry = re.sub(r'^\s*controls:\s*\w+,\s*$', '', registry, flags=re.M)
 registry = registry.replace('import type {DemoItem} from "@/demos";', 'import type {ComponentType} from "react";\ntype DemoItem = {loader: () => Promise<ComponentType>; file: string};')
 registry = registry.replace('file: "en/', 'file: "').replace('/format-options-no-ssr', '/format-options')
 (demo_output / 'index.ts').write_text('// vx-bot/INFO: Generated from the HeroUI demo registry by scripts/import-heroui-docs.py.\n' + registry)
@@ -61,7 +67,7 @@ def rewrite_links(text, locale):
     text = re.sub(r'(?<=[("\'\s])/(?:cn/)?docs/(react|native)(?=[/\s)"#]|$)',
                   lambda m: f'{prefix}/docs/ui/react-v3/{"web" if m[1] == "react" else "native"}', text)
     # vx-bot/NOTE: These pages belong to the upstream marketing site.
-    text = re.sub(r'(?<=[("\'])/(showcase|blog|themes|figma|docs)(?=[/\s)"#])',
+    text = re.sub(r'(?<=[("\'])/(showcase|blog|themes|figma|docs(?!/ui/))(?=[/\s)"#])',
                   r'https://heroui.com/\1', text)
     text = text.replace('/docs/ui/react-v3/native/components/radio)', '/docs/ui/react-v3/native/components/radio-group#radio)')
     text = text.replace('/docs/ui/react-v3/native/releases/create-heroui-native-app', '/docs/ui/react-v3/native/releases/cli-v1-0-0')

@@ -7,17 +7,16 @@ import {
   TextAlignCenter,
   TextAlignLeft,
   TextAlignRight,
-  Underline
-} from '@gravity-ui/icons'
-
+  Underline,
+} from "@gravity-ui/icons";
 import {
   Button,
   ButtonGroup,
   Separator,
   ToggleButton,
   ToggleButtonGroup,
-  Toolbar
-} from '@vezham/react-v3'
+  Toolbar,
+} from "@vezham/react-v3";
 
 export function WithButtonGroup() {
   return (
@@ -62,5 +61,5 @@ export function WithButtonGroup() {
         </Button>
       </ButtonGroup>
     </Toolbar>
-  )
+  );
 }

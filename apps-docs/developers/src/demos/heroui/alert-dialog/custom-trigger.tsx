@@ -1,20 +1,19 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { TrashBin } from '@gravity-ui/icons'
-
-import { AlertDialog, Button } from '@vezham/react-v3'
+import {TrashBin} from "@gravity-ui/icons";
+import {AlertDialog, Button} from "@vezham/react-v3";
 
 export function CustomTrigger() {
   return (
     <AlertDialog>
-      <AlertDialog.Trigger className="group bg-surface hover:bg-surface-secondary flex items-center gap-3 rounded-2xl p-4 shadow-xs select-none">
-        <div className="bg-danger-soft text-danger-soft-foreground flex size-12 shrink-0 items-center justify-center rounded-xl">
+      <AlertDialog.Trigger className="group flex items-center gap-3 rounded-2xl bg-surface p-4 shadow-xs select-none hover:bg-surface-secondary">
+        <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-danger-soft text-danger-soft-foreground">
           <TrashBin className="size-6" />
         </div>
         <div className="flex flex-1 flex-col gap-0.5">
           <p className="text-sm font-semibold">Delete Item</p>
-          <p className="text-muted text-xs">Permanently remove this item</p>
+          <p className="text-xs text-muted">Permanently remove this item</p>
         </div>
       </AlertDialog.Trigger>
       <AlertDialog.Backdrop>
@@ -29,9 +28,9 @@ export function CustomTrigger() {
             </AlertDialog.Header>
             <AlertDialog.Body>
               <p>
-                Use <code>AlertDialog.Trigger</code> to create custom trigger
-                elements beyond standard buttons. This example shows a
-                card-style trigger with icons and descriptive text.
+                Use <code>AlertDialog.Trigger</code> to create custom trigger elements beyond
+                standard buttons. This example shows a card-style trigger with icons and descriptive
+                text.
               </p>
             </AlertDialog.Body>
             <AlertDialog.Footer>
@@ -46,5 +45,5 @@ export function CustomTrigger() {
         </AlertDialog.Container>
       </AlertDialog.Backdrop>
     </AlertDialog>
-  )
+  );
 }

@@ -1,16 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { ColorField, Description, Label } from '@vezham/react-v3'
+import {ColorField, Description, Label} from "@vezham/react-v3";
 
 export function Disabled() {
   return (
     <div className="flex flex-col gap-4">
-      <ColorField
-        isDisabled
-        className="w-[280px]"
-        defaultValue="#0485F7"
-        name="color">
+      <ColorField isDisabled className="w-[280px]" defaultValue="#0485F7" name="color">
         <Label>Color</Label>
         <ColorField.Group>
           <ColorField.Input />
@@ -25,5 +21,5 @@ export function Disabled() {
         <Description>This color field is disabled</Description>
       </ColorField>
     </div>
-  )
+  );
 }

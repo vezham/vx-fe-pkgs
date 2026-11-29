@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { ChevronDown, Clock } from '@gravity-ui/icons'
-
-import { Description, Label, TimeField } from '@vezham/react-v3'
+import {ChevronDown, Clock} from "@gravity-ui/icons";
+import {Description, Label, TimeField} from "@vezham/react-v3";
 
 export function WithPrefixAndSuffix() {
   return (
@@ -11,16 +10,14 @@ export function WithPrefixAndSuffix() {
       <Label>Time</Label>
       <TimeField.Group>
         <TimeField.Prefix>
-          <Clock className="text-muted size-4" />
+          <Clock className="size-4 text-muted" />
         </TimeField.Prefix>
-        <TimeField.Input>
-          {segment => <TimeField.Segment segment={segment} />}
-        </TimeField.Input>
+        <TimeField.Input>{(segment) => <TimeField.Segment segment={segment} />}</TimeField.Input>
         <TimeField.Suffix>
-          <ChevronDown className="text-muted size-4" />
+          <ChevronDown className="size-4 text-muted" />
         </TimeField.Suffix>
       </TimeField.Group>
       <Description>Enter a time</Description>
     </TimeField>
-  )
+  );
 }

@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Label, ListBox, Select } from '@vezham/react-v3'
+import {Label, ListBox, Select} from "@vezham/react-v3";
 
 export function FullWidth() {
   return (
@@ -28,5 +28,5 @@ export function FullWidth() {
         </Select.Popover>
       </Select>
     </div>
-  )
+  );
 }

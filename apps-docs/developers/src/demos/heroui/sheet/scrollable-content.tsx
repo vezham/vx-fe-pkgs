@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Button, Sheet } from '@vezham/react-v3'
+import {Button, Sheet} from "@vezham/react-v3";
 
 export function ScrollableContent() {
   return (
@@ -18,12 +18,11 @@ export function ScrollableContent() {
               <Sheet.Heading>Terms &amp; Conditions</Sheet.Heading>
             </Sheet.Header>
             <Sheet.Body>
-              {Array.from({ length: 20 }).map((_, i) => (
-                <p key={i} className="text-muted mb-3 text-sm">
-                  Paragraph {i + 1}: Lorem ipsum dolor sit amet, consectetur
-                  adipiscing elit. Nullam pulvinar risus non risus hendrerit
-                  venenatis. Pellentesque sit amet hendrerit risus, sed
-                  porttitor quam. Donec nec vestibulum libero.
+              {Array.from({length: 20}).map((_, i) => (
+                <p key={i} className="mb-3 text-sm text-muted">
+                  Paragraph {i + 1}: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam
+                  pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit
+                  risus, sed porttitor quam. Donec nec vestibulum libero.
                 </p>
               ))}
             </Sheet.Body>
@@ -39,5 +38,5 @@ export function ScrollableContent() {
         </Sheet.Content>
       </Sheet.Backdrop>
     </Sheet>
-  )
+  );
 }

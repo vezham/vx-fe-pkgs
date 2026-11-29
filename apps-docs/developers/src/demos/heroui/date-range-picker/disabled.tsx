@@ -1,18 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { getLocalTimeZone, today } from '@internationalized/date'
-
-import {
-  DateField,
-  DateRangePicker,
-  Description,
-  Label,
-  RangeCalendar
-} from '@vezham/react-v3'
+import {DateField, DateRangePicker, Description, Label, RangeCalendar} from "@vezham/react-v3";
+import {getLocalTimeZone, today} from "@internationalized/date";
 
 export function Disabled() {
-  const start = today(getLocalTimeZone())
+  const start = today(getLocalTimeZone());
 
   return (
     <DateRangePicker
@@ -20,15 +13,16 @@ export function Disabled() {
       className="w-80"
       endName="endDate"
       startName="startDate"
-      value={{ end: start.add({ days: 4 }), start }}>
+      value={{end: start.add({days: 4}), start}}
+    >
       <Label>Trip dates</Label>
       <DateField.Group fullWidth>
         <DateField.Input slot="start">
-          {segment => <DateField.Segment segment={segment} />}
+          {(segment) => <DateField.Segment segment={segment} />}
         </DateField.Input>
         <DateRangePicker.RangeSeparator />
         <DateField.Input slot="end">
-          {segment => <DateField.Segment segment={segment} />}
+          {(segment) => <DateField.Segment segment={segment} />}
         </DateField.Input>
         <DateField.Suffix>
           <DateRangePicker.Trigger>
@@ -49,21 +43,19 @@ export function Disabled() {
           </RangeCalendar.Header>
           <RangeCalendar.Grid>
             <RangeCalendar.GridHeader>
-              {day => (
-                <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
-              )}
+              {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
-              {date => <RangeCalendar.Cell date={date} />}
+              {(date) => <RangeCalendar.Cell date={date} />}
             </RangeCalendar.GridBody>
           </RangeCalendar.Grid>
           <RangeCalendar.YearPickerGrid>
             <RangeCalendar.YearPickerGridBody>
-              {({ year }) => <RangeCalendar.YearPickerCell year={year} />}
+              {({year}) => <RangeCalendar.YearPickerCell year={year} />}
             </RangeCalendar.YearPickerGridBody>
           </RangeCalendar.YearPickerGrid>
         </RangeCalendar>
       </DateRangePicker.Popover>
     </DateRangePicker>
-  )
+  );
 }

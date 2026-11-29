@@ -1,12 +1,9 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Label, ListBox, Select } from '@vezham/react-v3'
+import {Label, ListBox, Select} from "@vezham/react-v3";
 
 export function WithClearButton() {
   return (
-    <Select
-      className="w-[256px]"
-      defaultValue="california"
-      placeholder="Select one">
+    <Select className="w-[256px]" defaultValue="california" placeholder="Select one">
       <Label>State</Label>
       <Select.Trigger>
         <Select.Value />
@@ -42,5 +39,5 @@ export function WithClearButton() {
         </ListBox>
       </Select.Popover>
     </Select>
-  )
+  );
 }

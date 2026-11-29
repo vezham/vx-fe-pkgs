@@ -1,13 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Bold, Italic, Strikethrough, Underline } from '@gravity-ui/icons'
-
-import { ToggleButton, ToggleButtonGroup } from '@vezham/react-v3'
+import {Bold, Italic, Strikethrough, Underline} from "@gravity-ui/icons";
+import {ToggleButton, ToggleButtonGroup} from "@vezham/react-v3";
 
 export function Attached() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <span className="text-muted text-sm">Attached (default)</span>
+        <span className="text-sm text-muted">Attached (default)</span>
         <ToggleButtonGroup selectionMode="multiple">
           <ToggleButton isIconOnly aria-label="Bold" id="bold">
             <Bold />
@@ -20,17 +19,14 @@ export function Attached() {
             <ToggleButtonGroup.Separator />
             <Underline />
           </ToggleButton>
-          <ToggleButton
-            isIconOnly
-            aria-label="Strikethrough"
-            id="strikethrough">
+          <ToggleButton isIconOnly aria-label="Strikethrough" id="strikethrough">
             <ToggleButtonGroup.Separator />
             <Strikethrough />
           </ToggleButton>
         </ToggleButtonGroup>
       </div>
       <div className="flex flex-col gap-2">
-        <span className="text-muted text-sm">Detached</span>
+        <span className="text-sm text-muted">Detached</span>
         <ToggleButtonGroup isDetached selectionMode="multiple">
           <ToggleButton isIconOnly aria-label="Bold" id="bold">
             <Bold />
@@ -41,14 +37,11 @@ export function Attached() {
           <ToggleButton isIconOnly aria-label="Underline" id="underline">
             <Underline />
           </ToggleButton>
-          <ToggleButton
-            isIconOnly
-            aria-label="Strikethrough"
-            id="strikethrough">
+          <ToggleButton isIconOnly aria-label="Strikethrough" id="strikethrough">
             <Strikethrough />
           </ToggleButton>
         </ToggleButtonGroup>
       </div>
     </div>
-  )
+  );
 }

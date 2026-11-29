@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { ProgressCircle } from '@vezham/react-v3'
+import {ProgressCircle} from "@vezham/react-v3";
 
 export function CustomSvg() {
   return (
@@ -25,5 +25,5 @@ export function CustomSvg() {
         </ProgressCircle.Track>
       </ProgressCircle>
     </div>
-  )
+  );
 }

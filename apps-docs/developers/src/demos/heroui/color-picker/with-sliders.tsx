@@ -1,26 +1,19 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {ColorChannel, ColorSpace} from "@vezham/react-v3";
 
-import type { ColorChannel, ColorSpace } from '@vezham/react-v3'
-import {
-  ColorPicker,
-  ColorSlider,
-  ColorSwatch,
-  Label,
-  ListBox,
-  Select
-} from '@vezham/react-v3'
+import {ColorPicker, ColorSlider, ColorSwatch, Label, ListBox, Select} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function WithSliders() {
-  const [colorSpace, setColorSpace] = useState<ColorSpace>('hsl')
+  const [colorSpace, setColorSpace] = useState<ColorSpace>("hsl");
 
   const colorChannelsByColorSpace: Record<ColorSpace, ColorChannel[]> = {
-    hsb: ['hue', 'saturation', 'brightness', 'alpha'],
-    hsl: ['hue', 'saturation', 'lightness', 'alpha'],
-    rgb: ['red', 'green', 'blue', 'alpha']
-  }
+    hsb: ["hue", "saturation", "brightness", "alpha"],
+    hsl: ["hue", "saturation", "lightness", "alpha"],
+    rgb: ["red", "green", "blue", "alpha"],
+  };
 
   return (
     <ColorPicker defaultValue="hsl(219, 58%, 93%)">
@@ -33,19 +26,16 @@ export function WithSliders() {
           aria-label="Color space"
           value={colorSpace}
           variant="secondary"
-          onChange={value => setColorSpace(value as ColorSpace)}>
+          onChange={(value) => setColorSpace(value as ColorSpace)}
+        >
           <Select.Trigger>
             <Select.Value className="uppercase" />
             <Select.Indicator />
           </Select.Trigger>
           <Select.Popover>
             <ListBox>
-              {Object.keys(colorChannelsByColorSpace).map(space => (
-                <ListBox.Item
-                  key={space}
-                  className="uppercase"
-                  id={space}
-                  textValue={space}>
+              {Object.keys(colorChannelsByColorSpace).map((space) => (
+                <ListBox.Item key={space} className="uppercase" id={space} textValue={space}>
                   {space}
                   <ListBox.ItemIndicator />
                 </ListBox.Item>
@@ -54,25 +44,24 @@ export function WithSliders() {
           </Select.Popover>
         </Select>
         <div className="flex flex-col gap-2">
-          {colorChannelsByColorSpace[colorSpace].map(
-            (channel: ColorChannel) => (
-              // @ts-expect-error - TypeScript can't correlate dynamic colorSpace with channel type
-              <ColorSlider
-                key={channel}
-                aria-label={channel}
-                channel={channel}
-                className="gap-1 px-1"
-                colorSpace={colorSpace}>
-                <Label className="capitalize">{channel}</Label>
-                <ColorSlider.Output className="text-muted" />
-                <ColorSlider.Track>
-                  <ColorSlider.Thumb />
-                </ColorSlider.Track>
-              </ColorSlider>
-            )
-          )}
+          {colorChannelsByColorSpace[colorSpace].map((channel: ColorChannel) => (
+            // @ts-expect-error - TypeScript can't correlate dynamic colorSpace with channel type
+            <ColorSlider
+              key={channel}
+              aria-label={channel}
+              channel={channel}
+              className="gap-1 px-1"
+              colorSpace={colorSpace}
+            >
+              <Label className="capitalize">{channel}</Label>
+              <ColorSlider.Output className="text-muted" />
+              <ColorSlider.Track>
+                <ColorSlider.Thumb />
+              </ColorSlider.Track>
+            </ColorSlider>
+          ))}
         </div>
       </ColorPicker.Popover>
     </ColorPicker>
-  )
+  );
 }

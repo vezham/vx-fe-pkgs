@@ -1,10 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import {
-  Description,
-  InputOTP,
-  Label,
-  REGEXP_ONLY_CHARS
-} from '@vezham/react-v3'
+import {Description, InputOTP, Label, REGEXP_ONLY_CHARS} from "@vezham/react-v3";
 
 export function WithPattern() {
   return (
@@ -25,5 +20,5 @@ export function WithPattern() {
         </InputOTP.Group>
       </InputOTP>
     </div>
-  )
+  );
 }

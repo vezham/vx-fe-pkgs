@@ -1,7 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Plus } from '@gravity-ui/icons'
-
-import { Button } from '@vezham/react-v3'
+import {Plus} from "@gravity-ui/icons";
+import {Button} from "@vezham/react-v3";
 
 export function FullWidth() {
   return (
@@ -12,5 +11,5 @@ export function FullWidth() {
         With Icon
       </Button>
     </div>
-  )
+  );
 }

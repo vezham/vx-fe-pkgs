@@ -1,19 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
-
-import { Checkbox, CheckboxGroup, Label } from '@vezham/react-v3'
+import {Checkbox, CheckboxGroup, Label} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function Controlled() {
-  const [selected, setSelected] = useState(['coding', 'design'])
+  const [selected, setSelected] = useState(["coding", "design"]);
 
   return (
-    <CheckboxGroup
-      className="min-w-[320px]"
-      name="skills"
-      value={selected}
-      onChange={setSelected}>
+    <CheckboxGroup className="min-w-[320px]" name="skills" value={selected} onChange={setSelected}>
       <Label>Your skills</Label>
       <Checkbox value="coding">
         <Checkbox.Content>
@@ -39,9 +34,7 @@ export function Controlled() {
           Writing
         </Checkbox.Content>
       </Checkbox>
-      <Label className="text-muted my-4 text-sm">
-        Selected: {selected.join(', ') || 'None'}
-      </Label>
+      <Label className="my-4 text-sm text-muted">Selected: {selected.join(", ") || "None"}</Label>
     </CheckboxGroup>
-  )
+  );
 }

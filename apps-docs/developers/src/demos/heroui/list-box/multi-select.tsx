@@ -1,9 +1,9 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Avatar, Description, Label, ListBox, Surface } from '@vezham/react-v3'
+import {Avatar, Description, Label, ListBox, Surface} from "@vezham/react-v3";
 
 export function MultiSelect() {
   return (
-    <Surface className="shadow-surface w-[256px] rounded-3xl">
+    <Surface className="w-[256px] rounded-3xl shadow-surface">
       <ListBox aria-label="Users" selectionMode="multiple">
         <ListBox.Item id="1" textValue="Bob">
           <Avatar size="sm">
@@ -49,5 +49,5 @@ export function MultiSelect() {
         </ListBox.Item>
       </ListBox>
     </Surface>
-  )
+  );
 }

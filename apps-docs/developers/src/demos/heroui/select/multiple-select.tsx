@@ -1,12 +1,9 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Label, ListBox, Select } from '@vezham/react-v3'
+import {Label, ListBox, Select} from "@vezham/react-v3";
 
 export function MultipleSelect() {
   return (
-    <Select
-      className="w-[256px]"
-      placeholder="Select countries"
-      selectionMode="multiple">
+    <Select className="w-[256px]" placeholder="Select countries" selectionMode="multiple">
       <Label>Countries to Visit</Label>
       <Select.Trigger>
         <Select.Value />
@@ -53,5 +50,5 @@ export function MultipleSelect() {
         </ListBox>
       </Select.Popover>
     </Select>
-  )
+  );
 }

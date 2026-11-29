@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Calendar, DateField, DatePicker, Label } from '@vezham/react-v3'
+import {Calendar, DateField, DatePicker, Label} from "@vezham/react-v3";
 
 export function CustomStyles() {
   return (
@@ -9,44 +9,33 @@ export function CustomStyles() {
       <Label>Event date</Label>
       <DateField.Group
         fullWidth
-        className="border-border/80 bg-default rounded-xl border shadow-sm"
-        variant="secondary">
-        <DateField.Input>
-          {segment => <DateField.Segment segment={segment} />}
-        </DateField.Input>
+        className="rounded-xl border border-border/80 bg-default shadow-sm"
+        variant="secondary"
+      >
+        <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>
         <DateField.Suffix>
           <DatePicker.Trigger className="text-muted">
             <DatePicker.TriggerIndicator />
           </DatePicker.Trigger>
         </DateField.Suffix>
       </DateField.Group>
-      <DatePicker.Popover className="border-border/80 border shadow-sm">
-        <Calendar
-          aria-label="Event date"
-          className="bg-surface rounded-2xl p-2">
+      <DatePicker.Popover className="border border-border/80 shadow-sm">
+        <Calendar aria-label="Event date" className="rounded-2xl bg-surface p-2">
           <Calendar.Header>
-            <Calendar.Heading className="text-foreground font-medium" />
-            <Calendar.NavButton
-              className="text-muted hover:bg-default"
-              slot="previous"
-            />
-            <Calendar.NavButton
-              className="text-muted hover:bg-default"
-              slot="next"
-            />
+            <Calendar.Heading className="font-medium text-foreground" />
+            <Calendar.NavButton className="text-muted hover:bg-default" slot="previous" />
+            <Calendar.NavButton className="text-muted hover:bg-default" slot="next" />
           </Calendar.Header>
           <Calendar.Grid>
             <Calendar.GridHeader>
-              {day => (
-                <Calendar.HeaderCell className="text-muted text-xs">
-                  {day}
-                </Calendar.HeaderCell>
+              {(day) => (
+                <Calendar.HeaderCell className="text-xs text-muted">{day}</Calendar.HeaderCell>
               )}
             </Calendar.GridHeader>
             <Calendar.GridBody>
-              {date => (
+              {(date) => (
                 <Calendar.Cell
-                  className="data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground rounded-lg"
+                  className="rounded-lg data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground"
                   date={date}
                 />
               )}
@@ -55,5 +44,5 @@ export function CustomStyles() {
         </Calendar>
       </DatePicker.Popover>
     </DatePicker>
-  )
+  );
 }

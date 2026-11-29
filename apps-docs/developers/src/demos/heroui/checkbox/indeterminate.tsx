@@ -1,13 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
-
-import { Checkbox, Description } from '@vezham/react-v3'
+import {Checkbox, Description} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function Indeterminate() {
-  const [isIndeterminate, setIsIndeterminate] = useState(true)
-  const [isSelected, setIsSelected] = useState(false)
+  const [isIndeterminate, setIsIndeterminate] = useState(true);
+  const [isSelected, setIsSelected] = useState(false);
 
   return (
     <Checkbox
@@ -15,9 +14,10 @@ export function Indeterminate() {
       isIndeterminate={isIndeterminate}
       isSelected={isSelected}
       onChange={(selected: boolean) => {
-        setIsSelected(selected)
-        setIsIndeterminate(false)
-      }}>
+        setIsSelected(selected);
+        setIsIndeterminate(false);
+      }}
+    >
       <Checkbox.Content>
         <Checkbox.Control>
           <Checkbox.Indicator />
@@ -26,5 +26,5 @@ export function Indeterminate() {
       </Checkbox.Content>
       <Description>Shows indeterminate state (dash icon)</Description>
     </Checkbox>
-  )
+  );
 }

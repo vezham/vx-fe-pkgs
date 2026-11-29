@@ -1,19 +1,19 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
-
-import { Button, Modal, Radio, RadioGroup } from '@vezham/react-v3'
+import {Button, Modal, Radio, RadioGroup} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function ScrollComparison() {
-  const [scroll, setScroll] = useState<'inside' | 'outside'>('inside')
+  const [scroll, setScroll] = useState<"inside" | "outside">("inside");
 
   return (
     <div className="flex flex-col gap-4">
       <RadioGroup
         orientation="horizontal"
         value={scroll}
-        onChange={value => setScroll(value as 'inside' | 'outside')}>
+        onChange={(value) => setScroll(value as "inside" | "outside")}
+      >
         <Radio value="inside">
           <Radio.Content>
             <Radio.Control>
@@ -43,18 +43,17 @@ export function ScrollComparison() {
                 <Modal.Heading>
                   Scroll: {scroll.charAt(0).toUpperCase() + scroll.slice(1)}
                 </Modal.Heading>
-                <p className="text-muted text-sm leading-5">
-                  Compare scroll behaviors - inside keeps content scrollable
-                  within the modal, outside allows page scrolling
+                <p className="text-sm leading-5 text-muted">
+                  Compare scroll behaviors - inside keeps content scrollable within the modal,
+                  outside allows page scrolling
                 </p>
               </Modal.Header>
               <Modal.Body>
-                {Array.from({ length: 30 }).map((_, i) => (
+                {Array.from({length: 30}).map((_, i) => (
                   <p key={i} className="mb-3">
-                    Paragraph {i + 1}: Lorem ipsum dolor sit amet, consectetur
-                    adipiscing elit. Nullam pulvinar risus non risus hendrerit
-                    venenatis. Pellentesque sit amet hendrerit risus, sed
-                    porttitor quam.
+                    Paragraph {i + 1}: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    Nullam pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet
+                    hendrerit risus, sed porttitor quam.
                   </p>
                 ))}
               </Modal.Body>
@@ -70,5 +69,5 @@ export function ScrollComparison() {
         </Modal.Backdrop>
       </Modal>
     </div>
-  )
+  );
 }

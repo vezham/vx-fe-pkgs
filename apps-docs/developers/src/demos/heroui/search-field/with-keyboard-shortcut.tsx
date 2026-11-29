@@ -1,41 +1,34 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import { Description, Kbd, Label, SearchField } from '@vezham/react-v3'
+import {Description, Kbd, Label, SearchField} from "@vezham/react-v3";
+import React from "react";
 
 export function WithKeyboardShortcut() {
-  const inputRef = React.useRef<HTMLInputElement>(null)
-  const [value, setValue] = React.useState('')
+  const inputRef = React.useRef<HTMLInputElement>(null);
+  const [value, setValue] = React.useState("");
 
   React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       // Check for Shift+S
-      if (
-        e.shiftKey &&
-        e.key === 'S' &&
-        !e.metaKey &&
-        !e.ctrlKey &&
-        !e.altKey
-      ) {
-        e.preventDefault()
-        inputRef.current?.focus()
+      if (e.shiftKey && e.key === "S" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        inputRef.current?.focus();
       }
       // Check for ESC key to blur the input
-      if (e.key === 'Escape' && document.activeElement === inputRef.current) {
-        inputRef.current?.blur()
+      if (e.key === "Escape" && document.activeElement === inputRef.current) {
+        inputRef.current?.blur();
       }
-    }
+    };
 
     // Add global event listener
-    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener("keydown", handleKeyDown);
 
     // Cleanup on unmount
     return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [])
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   return (
     <div className="flex flex-col gap-4">
@@ -44,16 +37,10 @@ export function WithKeyboardShortcut() {
           <Label>Search</Label>
           <SearchField.Group>
             <SearchField.SearchIcon />
-            <SearchField.Input
-              ref={inputRef}
-              className="w-[280px]"
-              placeholder="Search..."
-            />
+            <SearchField.Input ref={inputRef} className="w-[280px]" placeholder="Search..." />
             <SearchField.ClearButton />
           </SearchField.Group>
-          <Description>
-            Use keyboard shortcut to quickly focus this field
-          </Description>
+          <Description>Use keyboard shortcut to quickly focus this field</Description>
         </SearchField>
       </div>
       <div className="text-default-500 flex items-center gap-2 text-sm">
@@ -65,5 +52,5 @@ export function WithKeyboardShortcut() {
         <span>to focus the search field</span>
       </div>
     </div>
-  )
+  );
 }

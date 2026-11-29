@@ -6,10 +6,9 @@ import {
   TextAlignCenter,
   TextAlignLeft,
   TextAlignRight,
-  Underline
-} from '@gravity-ui/icons'
-
-import { ToggleButton, ToggleButtonGroup } from '@vezham/react-v3'
+  Underline,
+} from "@gravity-ui/icons";
+import {ToggleButton, ToggleButtonGroup} from "@vezham/react-v3";
 
 export function FullWidth() {
   return (
@@ -48,5 +47,5 @@ export function FullWidth() {
         </ToggleButton>
       </ToggleButtonGroup>
     </div>
-  )
+  );
 }

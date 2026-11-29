@@ -1,13 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import {
-  ChevronDown,
-  CircleCheckFill,
-  CircleFill,
-  Clock,
-  Xmark
-} from '@gravity-ui/icons'
-
-import { Chip } from '@vezham/react-v3'
+import {ChevronDown, CircleCheckFill, CircleFill, Clock, Xmark} from "@gravity-ui/icons";
+import {Chip} from "@vezham/react-v3";
 
 export function ChipWithIcon() {
   return (
@@ -33,5 +26,5 @@ export function ChipWithIcon() {
         <ChevronDown width={12} />
       </Chip>
     </div>
-  )
+  );
 }

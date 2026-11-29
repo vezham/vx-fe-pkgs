@@ -1,31 +1,27 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { ChevronDown, ChevronUp, QrCode } from '@gravity-ui/icons'
-import { Icon } from '@iconify/react'
-import React from 'react'
-import { cn } from 'tailwind-variants'
-
+import {ChevronDown, ChevronUp, QrCode} from "@gravity-ui/icons";
 import {
   Button,
   Disclosure,
   DisclosureGroup,
   Separator,
-  useDisclosureGroupNavigation
-} from '@vezham/react-v3'
+  useDisclosureGroupNavigation,
+} from "@vezham/react-v3";
+import {Icon} from "@iconify/react";
+import React from "react";
+import {cn} from "tailwind-variants";
 
 export function Controlled() {
-  const [expandedKeys, setExpandedKeys] = React.useState(
-    new Set<string | number>(['preview'])
-  )
-  const itemIds = ['preview', 'download'] // Track our disclosure items
+  const [expandedKeys, setExpandedKeys] = React.useState(new Set<string | number>(["preview"]));
+  const itemIds = ["preview", "download"]; // Track our disclosure items
 
-  const { isNextDisabled, isPrevDisabled, onNext, onPrevious } =
-    useDisclosureGroupNavigation({
-      expandedKeys,
-      itemIds,
-      onExpandedChange: setExpandedKeys
-    })
+  const {isNextDisabled, isPrevDisabled, onNext, onPrevious} = useDisclosureGroupNavigation({
+    expandedKeys,
+    itemIds,
+    onExpandedChange: setExpandedKeys,
+  });
 
   return (
     <div className="w-full max-w-md">
@@ -38,7 +34,8 @@ export function Controlled() {
               isDisabled={isPrevDisabled}
               size="sm"
               variant="secondary"
-              onPress={onPrevious}>
+              onPress={onPrevious}
+            >
               <ChevronUp className="size-4" />
             </Button>
             <Button
@@ -46,22 +43,22 @@ export function Controlled() {
               isDisabled={isNextDisabled}
               size="sm"
               variant="secondary"
-              onPress={onNext}>
+              onPress={onNext}
+            >
               <ChevronDown className="size-4" />
             </Button>
           </div>
         </div>
-        <DisclosureGroup
-          expandedKeys={expandedKeys}
-          onExpandedChange={setExpandedKeys}>
+        <DisclosureGroup expandedKeys={expandedKeys} onExpandedChange={setExpandedKeys}>
           <Disclosure aria-label="Preview HeroUI Native" id="preview">
             <Disclosure.Heading>
               <Button
                 slot="trigger"
-                variant={expandedKeys.has('preview') ? 'secondary' : 'tertiary'}
-                className={cn('w-full border-none', {
-                  'bg-transparent': !expandedKeys.has('preview')
-                })}>
+                variant={expandedKeys.has("preview") ? "secondary" : "tertiary"}
+                className={cn("w-full border-none", {
+                  "bg-transparent": !expandedKeys.has("preview"),
+                })}
+              >
                 <div className="flex w-full items-center justify-start gap-2">
                   <QrCode />
                   Preview HeroUI Native
@@ -71,23 +68,17 @@ export function Controlled() {
             </Disclosure.Heading>
             <Disclosure.Content>
               <Disclosure.Body className="mx-2 flex flex-col items-center gap-2 p-4 text-center">
-                <p className="text-muted text-sm">
-                  Scan this QR code with your camera app to preview the HeroUI
-                  native components.
+                <p className="text-sm text-muted">
+                  Scan this QR code with your camera app to preview the HeroUI native components.
                 </p>
                 <img
                   alt="Expo Go QR Code"
                   className="aspect-square w-full max-w-54 object-cover"
                   src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/images/qr-code-native.png"
                 />
-                <p className="text-muted text-sm">
-                  Expo must be installed on your device.
-                </p>
+                <p className="text-sm text-muted">Expo must be installed on your device.</p>
                 <Button className="mt-4" variant="primary">
-                  <Icon
-                    className="[&_path]:fill-accent-foreground"
-                    icon="logos:expo-icon"
-                  />
+                  <Icon className="[&_path]:fill-accent-foreground" icon="logos:expo-icon" />
                   Preview on Expo Go
                 </Button>
               </Disclosure.Body>
@@ -98,12 +89,11 @@ export function Controlled() {
             <Disclosure.Heading aria-label="Download HeroUI Native">
               <Button
                 slot="trigger"
-                variant={
-                  expandedKeys.has('download') ? 'secondary' : 'tertiary'
-                }
-                className={cn('w-full border-none', {
-                  'bg-transparent': !expandedKeys.has('download')
-                })}>
+                variant={expandedKeys.has("download") ? "secondary" : "tertiary"}
+                className={cn("w-full border-none", {
+                  "bg-transparent": !expandedKeys.has("download"),
+                })}
+              >
                 <div className="flex w-full items-center justify-start gap-2">
                   <Icon icon="tabler:brand-apple-filled" />
                   Download HeroUI Native
@@ -113,18 +103,15 @@ export function Controlled() {
             </Disclosure.Heading>
             <Disclosure.Content>
               <Disclosure.Body className="mx-2 flex flex-col items-center gap-2 p-4 text-center">
-                <p className="text-muted text-sm">
-                  Scan this QR code with your camera app to preview the HeroUI
-                  native components.
+                <p className="text-sm text-muted">
+                  Scan this QR code with your camera app to preview the HeroUI native components.
                 </p>
                 <img
                   alt="Expo Go QR Code"
                   className="aspect-square w-full max-w-54 object-cover"
                   src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/images/qr-code-native.png"
                 />
-                <p className="text-muted text-sm">
-                  Expo must be installed on your device.
-                </p>
+                <p className="text-sm text-muted">Expo must be installed on your device.</p>
                 <Button className="mt-4" variant="primary">
                   <Icon icon="tabler:brand-apple-filled" />
                   Download on App Store
@@ -135,5 +122,5 @@ export function Controlled() {
         </DisclosureGroup>
       </div>
     </div>
-  )
+  );
 }

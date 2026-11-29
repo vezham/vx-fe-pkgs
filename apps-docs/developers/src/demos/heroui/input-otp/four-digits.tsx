@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { InputOTP, Label } from '@vezham/react-v3'
+import {InputOTP, Label} from "@vezham/react-v3";
 
 export function FourDigits() {
   return (
@@ -14,5 +14,5 @@ export function FourDigits() {
         </InputOTP.Group>
       </InputOTP>
     </div>
-  )
+  );
 }

@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Rocket } from '@gravity-ui/icons'
-
-import { Button, Modal } from '@vezham/react-v3'
+import {Rocket} from "@gravity-ui/icons";
+import {Button, Modal} from "@vezham/react-v3";
 
 export function Default() {
   return (
@@ -21,8 +20,8 @@ export function Default() {
             </Modal.Header>
             <Modal.Body>
               <p>
-                A beautiful, fast, and modern React UI library for building
-                accessible and customizable web applications with ease.
+                A beautiful, fast, and modern React UI library for building accessible and
+                customizable web applications with ease.
               </p>
             </Modal.Body>
             <Modal.Footer>
@@ -34,5 +33,5 @@ export function Default() {
         </Modal.Container>
       </Modal.Backdrop>
     </Modal>
-  )
+  );
 }

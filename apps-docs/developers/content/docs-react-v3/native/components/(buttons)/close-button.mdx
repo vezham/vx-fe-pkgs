@@ -1,12 +1,14 @@
 ---
 title: CloseButton
 description: Button component for closing dialogs, modals, or dismissing content.
+status: updated
 links:
   source_native: close-button/close-button.tsx
   styles_native: close-button/close-button.styles.ts
 ---
 
 import { NativeVideoPlayerView } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
 
 <NativeVideoPlayerView
   target="auto"
@@ -17,7 +19,7 @@ import { NativeVideoPlayerView } from '../../../../../src/components/docs/heroui
 ## Import
 
 ```tsx
-import { CloseButton } from 'heroui-native'
+import { CloseButton } from 'heroui-native';
 ```
 
 ## Usage
@@ -68,19 +70,19 @@ Disable the button to prevent interactions.
 ## Example
 
 ```tsx
-import { Ionicons } from '@expo/vector-icons'
-import { CloseButton, useThemeColor } from 'heroui-native'
-import { View } from 'react-native'
-import { withUniwind } from 'uniwind'
+import { CloseButton, useThemeColor } from 'heroui-native';
+import { Ionicons } from '@expo/vector-icons';
+import { View } from 'react-native';
+import { withUniwind } from 'uniwind';
 
-const StyledIonicons = withUniwind(Ionicons)
+const StyledIonicons = withUniwind(Ionicons);
 
 export default function CloseButtonExample() {
-  const themeColorForeground = useThemeColor('foreground')
-  const themeColorDanger = useThemeColor('danger')
+  const themeColorForeground = useThemeColor('foreground');
+  const themeColorDanger = useThemeColor('danger');
 
   return (
-    <View className="flex-1 items-center justify-center px-5">
+    <View className="flex-1 px-5 items-center justify-center">
       <View className="flex-row items-center gap-4">
         <CloseButton />
         <CloseButton iconProps={{ color: themeColorDanger }} />
@@ -94,24 +96,25 @@ export default function CloseButtonExample() {
         <CloseButton isDisabled />
       </View>
     </View>
-  )
+  );
 }
 ```
 
-You can find more examples in the [GitHub repository](<https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/close-button.tsx>).
+You can find more examples in the [GitHub repository](https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/close-button.tsx).
 
 ## API Reference
 
 ### CloseButton
 
-CloseButton extends all props from [Button](./button) component. It defaults to `variant='tertiary'`, `size='sm'`, and `isIconOnly=true`.
+CloseButton extends all props from [Button](/docs/ui/react-v3/native/components/button) component. It defaults to `variant='tertiary'`, `size='sm'`, `isIconOnly=true`, and `aria-label="Close"`.
 
-| prop        | type                   | default | description                                      |
-| ----------- | ---------------------- | ------- | ------------------------------------------------ |
-| `iconProps` | `CloseButtonIconProps` | -       | Props for customizing the close icon             |
-| `children`  | `React.ReactNode`      | -       | Custom content to replace the default close icon |
+| prop         | type                   | default   | description                                      |
+| ------------ | ---------------------- | --------- | ------------------------------------------------ |
+| `iconProps`  | `CloseButtonIconProps` | -         | Props for customizing the close icon             |
+| `children`   | `React.ReactNode`      | -         | Custom content to replace the default close icon |
+| `aria-label` | `string`               | `"Close"` | Label screen readers announce for the button     |
 
-For inherited props including `isDisabled`, `className`, `animation`, `feedbackVariant` and all Pressable props, see [Button API Reference](./button#api-reference).
+For inherited props including `isDisabled`, `className`, `animation`, `feedbackVariant`, and all Pressable props, see [Button API Reference](/docs/ui/react-v3/native/components/button#api-reference).
 
 #### CloseButtonIconProps
 

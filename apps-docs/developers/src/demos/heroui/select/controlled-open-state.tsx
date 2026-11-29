@@ -1,12 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
-
-import { Button, Label, ListBox, Select } from '@vezham/react-v3'
+import {Button, Label, ListBox, Select} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function ControlledOpenState() {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -14,7 +13,8 @@ export function ControlledOpenState() {
         className="w-[256px]"
         isOpen={isOpen}
         placeholder="Select one"
-        onOpenChange={setIsOpen}>
+        onOpenChange={setIsOpen}
+      >
         <Label>State</Label>
         <Select.Trigger>
           <Select.Value />
@@ -49,12 +49,8 @@ export function ControlledOpenState() {
           </ListBox>
         </Select.Popover>
       </Select>
-      <Button onPress={() => setIsOpen(!isOpen)}>
-        {isOpen ? 'Close' : 'Open'} Select
-      </Button>
-      <p className="text-muted text-sm">
-        Select is {isOpen ? 'open' : 'closed'}
-      </p>
+      <Button onPress={() => setIsOpen(!isOpen)}>{isOpen ? "Close" : "Open"} Select</Button>
+      <p className="text-sm text-muted">Select is {isOpen ? "open" : "closed"}</p>
     </div>
-  )
+  );
 }

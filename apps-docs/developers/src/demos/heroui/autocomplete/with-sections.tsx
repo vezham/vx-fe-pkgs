@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Key} from "@vezham/react-v3";
 
-import type { Key } from '@vezham/react-v3'
 import {
   Autocomplete,
   EmptyState,
@@ -12,12 +11,13 @@ import {
   ListBox,
   SearchField,
   Separator,
-  useFilter
-} from '@vezham/react-v3'
+  useFilter,
+} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function WithSections() {
-  const [selectedKey, setSelectedKey] = useState<Key | null>(null)
-  const { contains } = useFilter({ sensitivity: 'base' })
+  const [selectedKey, setSelectedKey] = useState<Key | null>(null);
+  const {contains} = useFilter({sensitivity: "base"});
 
   return (
     <Autocomplete
@@ -25,7 +25,8 @@ export function WithSections() {
       placeholder="Select a country"
       selectionMode="single"
       value={selectedKey}
-      onChange={setSelectedKey}>
+      onChange={setSelectedKey}
+    >
       <Label>Country</Label>
       <Autocomplete.Trigger>
         <Autocomplete.Value />
@@ -34,19 +35,14 @@ export function WithSections() {
       </Autocomplete.Trigger>
       <Autocomplete.Popover>
         <Autocomplete.Filter filter={contains}>
-          <SearchField
-            autoFocus
-            aria-label="Search countries"
-            name="search"
-            variant="secondary">
+          <SearchField autoFocus aria-label="Search countries" name="search" variant="secondary">
             <SearchField.Group>
               <SearchField.SearchIcon />
               <SearchField.Input placeholder="Search countries..." />
               <SearchField.ClearButton />
             </SearchField.Group>
           </SearchField>
-          <ListBox
-            renderEmptyState={() => <EmptyState>No results found</EmptyState>}>
+          <ListBox renderEmptyState={() => <EmptyState>No results found</EmptyState>}>
             <ListBox.Section>
               <Header>North America</Header>
               <ListBox.Item id="usa" textValue="United States">
@@ -110,5 +106,5 @@ export function WithSections() {
         </Autocomplete.Filter>
       </Autocomplete.Popover>
     </Autocomplete>
-  )
+  );
 }

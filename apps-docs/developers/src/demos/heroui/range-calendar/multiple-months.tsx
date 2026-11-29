@@ -1,14 +1,15 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { RangeCalendar } from '@vezham/react-v3'
+import {RangeCalendar} from "@vezham/react-v3";
 
 export function MultipleMonths() {
   return (
     <RangeCalendar
       aria-label="Trip dates"
       className="@container-normal w-full max-w-none overflow-x-auto"
-      visibleDuration={{ months: 2 }}>
+      visibleDuration={{months: 2}}
+    >
       <div className="mx-auto flex w-max gap-8">
         <div className="w-64">
           <RangeCalendar.Header>
@@ -18,36 +19,29 @@ export function MultipleMonths() {
           </RangeCalendar.Header>
           <RangeCalendar.Grid>
             <RangeCalendar.GridHeader>
-              {day => (
-                <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
-              )}
+              {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
-              {date => <RangeCalendar.Cell date={date} />}
+              {(date) => <RangeCalendar.Cell date={date} />}
             </RangeCalendar.GridBody>
           </RangeCalendar.Grid>
         </div>
         <div className="w-64">
           <RangeCalendar.Header>
             <div className="size-6" />
-            <RangeCalendar.Heading
-              className="flex-none"
-              offset={{ months: 1 }}
-            />
+            <RangeCalendar.Heading className="flex-none" offset={{months: 1}} />
             <RangeCalendar.NavButton slot="next" />
           </RangeCalendar.Header>
-          <RangeCalendar.Grid offset={{ months: 1 }}>
+          <RangeCalendar.Grid offset={{months: 1}}>
             <RangeCalendar.GridHeader>
-              {day => (
-                <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
-              )}
+              {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
-              {date => <RangeCalendar.Cell date={date} />}
+              {(date) => <RangeCalendar.Cell date={date} />}
             </RangeCalendar.GridBody>
           </RangeCalendar.Grid>
         </div>
       </div>
     </RangeCalendar>
-  )
+  );
 }

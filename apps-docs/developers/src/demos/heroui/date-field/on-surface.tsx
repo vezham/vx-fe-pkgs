@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Calendar } from '@gravity-ui/icons'
-
-import { DateField, Description, Label, Surface } from '@vezham/react-v3'
+import {Calendar} from "@gravity-ui/icons";
+import {DateField, Description, Label, Surface} from "@vezham/react-v3";
 
 export function OnSurface() {
   return (
@@ -11,9 +10,7 @@ export function OnSurface() {
       <DateField className="w-full" name="date">
         <Label>Date</Label>
         <DateField.Group variant="secondary">
-          <DateField.Input>
-            {segment => <DateField.Segment segment={segment} />}
-          </DateField.Input>
+          <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>
         </DateField.Group>
         <Description>Enter a date</Description>
       </DateField>
@@ -21,14 +18,12 @@ export function OnSurface() {
         <Label>Appointment date</Label>
         <DateField.Group variant="secondary">
           <DateField.Prefix>
-            <Calendar className="text-muted size-4" />
+            <Calendar className="size-4 text-muted" />
           </DateField.Prefix>
-          <DateField.Input>
-            {segment => <DateField.Segment segment={segment} />}
-          </DateField.Input>
+          <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>
         </DateField.Group>
         <Description>Enter a date for your appointment</Description>
       </DateField>
     </Surface>
-  )
+  );
 }

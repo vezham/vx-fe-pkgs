@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Button, Sheet } from '@vezham/react-v3'
+import {Button, Sheet} from "@vezham/react-v3";
 
 export function HandleOnly() {
   return (
@@ -18,10 +18,9 @@ export function HandleOnly() {
               <Sheet.Heading>Swipe the sheet</Sheet.Heading>
             </Sheet.Header>
             <Sheet.Body>
-              <p className="text-muted text-sm">
-                The handle is a visual grip. Swipe anywhere on the sheet until
-                it is fully expanded. After that, the body scrolls instead of
-                moving the sheet.
+              <p className="text-sm text-muted">
+                The handle is a visual grip. Swipe anywhere on the sheet until it is fully expanded.
+                After that, the body scrolls instead of moving the sheet.
               </p>
             </Sheet.Body>
             <Sheet.Footer>
@@ -33,5 +32,5 @@ export function HandleOnly() {
         </Sheet.Content>
       </Sheet.Backdrop>
     </Sheet>
-  )
+  );
 }

@@ -1,45 +1,31 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import {
-  Button,
-  Description,
-  FieldError,
-  Form,
-  Label,
-  NumberField,
-  Spinner
-} from '@vezham/react-v3'
+import {Button, Description, FieldError, Form, Label, NumberField, Spinner} from "@vezham/react-v3";
+import React from "react";
 
 export function FormExample() {
-  const [value, setValue] = React.useState<number | undefined>(undefined)
-  const [isSubmitting, setIsSubmitting] = React.useState(false)
-  const STOCK_AVAILABLE = 3
-  const isOutOfStock = value !== undefined && value > STOCK_AVAILABLE
+  const [value, setValue] = React.useState<number | undefined>(undefined);
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const STOCK_AVAILABLE = 3;
+  const isOutOfStock = value !== undefined && value > STOCK_AVAILABLE;
 
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
+    e.preventDefault();
 
-    if (
-      value === undefined ||
-      value === null ||
-      value < 1 ||
-      value > STOCK_AVAILABLE
-    ) {
-      return
+    if (value === undefined || value === null || value < 1 || value > STOCK_AVAILABLE) {
+      return;
     }
 
-    setIsSubmitting(true)
+    setIsSubmitting(true);
 
     // Simulate API call
     setTimeout(() => {
-      console.log('Order submitted:', { quantity: value })
-      setValue(undefined)
-      setIsSubmitting(false)
-    }, 1500)
-  }
+      console.log("Order submitted:", {quantity: value});
+      setValue(undefined);
+      setIsSubmitting(false);
+    }, 1500);
+  };
 
   return (
     <Form className="flex w-[280px] flex-col gap-4" onSubmit={handleSubmit}>
@@ -50,7 +36,8 @@ export function FormExample() {
         minValue={1}
         name="quantity"
         value={value}
-        onChange={setValue}>
+        onChange={setValue}
+      >
         <Label>Order quantity</Label>
         <NumberField.Group>
           <NumberField.DecrementButton />
@@ -68,16 +55,17 @@ export function FormExample() {
         isDisabled={value === undefined || value < 1 || value > STOCK_AVAILABLE}
         isPending={isSubmitting}
         type="submit"
-        variant="primary">
+        variant="primary"
+      >
         {isSubmitting ? (
           <>
             <Spinner color="current" size="sm" />
             Processing...
           </>
         ) : (
-          'Place Order'
+          "Place Order"
         )}
       </Button>
     </Form>
-  )
+  );
 }

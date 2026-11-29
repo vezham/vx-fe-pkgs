@@ -1,9 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import type { DateValue } from '@internationalized/date'
-import { getLocalTimeZone, today } from '@internationalized/date'
-import { useState } from 'react'
+import type {DateValue} from "@internationalized/date";
 
 import {
   Button,
@@ -13,34 +11,35 @@ import {
   FieldError,
   Form,
   Label,
-  RangeCalendar
-} from '@vezham/react-v3'
+  RangeCalendar,
+} from "@vezham/react-v3";
+import {getLocalTimeZone, today} from "@internationalized/date";
+import {useState} from "react";
 
 type DateRange = {
-  start: DateValue
-  end: DateValue
-}
+  start: DateValue;
+  end: DateValue;
+};
 
 export function FormExample() {
-  const [value, setValue] = useState<DateRange | null>(null)
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const currentDate = today(getLocalTimeZone())
+  const [value, setValue] = useState<DateRange | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const currentDate = today(getLocalTimeZone());
   const isInvalid =
-    value != null &&
-    (value.start.compare(currentDate) < 0 || value.end.compare(value.start) < 0)
+    value != null && (value.start.compare(currentDate) < 0 || value.end.compare(value.start) < 0);
 
   const handleSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+    event.preventDefault();
 
-    if (!value || isInvalid) return
+    if (!value || isInvalid) return;
 
-    setIsSubmitting(true)
+    setIsSubmitting(true);
 
     setTimeout(() => {
-      setValue(null)
-      setIsSubmitting(false)
-    }, 1200)
-  }
+      setValue(null);
+      setIsSubmitting(false);
+    }, 1200);
+  };
 
   return (
     <Form className="flex w-80 flex-col gap-3" onSubmit={handleSubmit}>
@@ -51,15 +50,16 @@ export function FormExample() {
         minValue={currentDate}
         startName="tripStartDate"
         value={value}
-        onChange={setValue}>
+        onChange={setValue}
+      >
         <Label>Trip dates</Label>
         <DateField.Group fullWidth>
           <DateField.Input slot="start">
-            {segment => <DateField.Segment segment={segment} />}
+            {(segment) => <DateField.Segment segment={segment} />}
           </DateField.Input>
           <DateRangePicker.RangeSeparator />
           <DateField.Input slot="end">
-            {segment => <DateField.Segment segment={segment} />}
+            {(segment) => <DateField.Segment segment={segment} />}
           </DateField.Input>
           <DateField.Suffix>
             <DateRangePicker.Trigger>
@@ -84,17 +84,15 @@ export function FormExample() {
             </RangeCalendar.Header>
             <RangeCalendar.Grid>
               <RangeCalendar.GridHeader>
-                {day => (
-                  <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
-                )}
+                {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
               </RangeCalendar.GridHeader>
               <RangeCalendar.GridBody>
-                {date => <RangeCalendar.Cell date={date} />}
+                {(date) => <RangeCalendar.Cell date={date} />}
               </RangeCalendar.GridBody>
             </RangeCalendar.Grid>
             <RangeCalendar.YearPickerGrid>
               <RangeCalendar.YearPickerGridBody>
-                {({ year }) => <RangeCalendar.YearPickerCell year={year} />}
+                {({year}) => <RangeCalendar.YearPickerCell year={year} />}
               </RangeCalendar.YearPickerGridBody>
             </RangeCalendar.YearPickerGrid>
           </RangeCalendar>
@@ -104,9 +102,10 @@ export function FormExample() {
         className="w-full"
         isDisabled={!value || isInvalid}
         isPending={isSubmitting}
-        type="submit">
-        {isSubmitting ? 'Submitting...' : 'Submit'}
+        type="submit"
+      >
+        {isSubmitting ? "Submitting..." : "Submit"}
       </Button>
     </Form>
-  )
+  );
 }

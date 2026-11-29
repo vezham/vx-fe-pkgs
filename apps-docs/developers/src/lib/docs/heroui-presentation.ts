@@ -131,7 +131,7 @@ export const componentGalleryGroups = {
       ]
     },
     {
-      category: 'Date and Time',
+      category: 'Date And Time',
       components: [
         '(date-and-time)/calendar',
         '(date-and-time)/date-field',
@@ -247,14 +247,6 @@ export const componentGalleryGroups = {
       ]
     },
     {
-      category: 'Collections',
-      components: ['(collections)/menu', '(collections)/tag-group']
-    },
-    {
-      category: 'Controls',
-      components: ['(controls)/slider', '(controls)/switch']
-    },
-    {
       category: 'Forms',
       components: [
         '(forms)/checkbox',
@@ -290,6 +282,14 @@ export const componentGalleryGroups = {
       ]
     },
     {
+      category: 'Collections',
+      components: ['(collections)/menu', '(collections)/tag-group']
+    },
+    {
+      category: 'Controls',
+      components: ['(controls)/slider', '(controls)/switch']
+    },
+    {
       category: 'Feedback',
       components: [
         '(feedback)/alert',
@@ -307,12 +307,12 @@ export const componentGalleryGroups = {
       components: ['(media)/avatar']
     },
     {
-      category: 'Data Display',
-      components: ['(data-display)/chip']
-    },
-    {
       category: 'Typography',
       components: ['(typography)/text']
+    },
+    {
+      category: 'Data Display',
+      components: ['(data-display)/chip']
     },
     {
       category: 'Utilities',

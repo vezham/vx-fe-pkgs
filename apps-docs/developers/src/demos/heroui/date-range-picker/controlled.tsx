@@ -1,46 +1,32 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import type { DateValue } from '@internationalized/date'
-import { getLocalTimeZone, today } from '@internationalized/date'
-import { useState } from 'react'
+import type {DateValue} from "@internationalized/date";
 
-import {
-  Button,
-  DateField,
-  DateRangePicker,
-  Description,
-  Label,
-  RangeCalendar
-} from '@vezham/react-v3'
+import {Button, DateField, DateRangePicker, Description, Label, RangeCalendar} from "@vezham/react-v3";
+import {getLocalTimeZone, today} from "@internationalized/date";
+import {useState} from "react";
 
 type DateRange = {
-  start: DateValue
-  end: DateValue
-}
+  start: DateValue;
+  end: DateValue;
+};
 
 export function Controlled() {
-  const start = today(getLocalTimeZone())
-  const [value, setValue] = useState<DateRange | null>({
-    end: start.add({ days: 4 }),
-    start
-  })
+  const start = today(getLocalTimeZone());
+  const [value, setValue] = useState<DateRange | null>({end: start.add({days: 4}), start});
 
   return (
     <div className="flex w-80 flex-col gap-4">
-      <DateRangePicker
-        endName="endDate"
-        startName="startDate"
-        value={value}
-        onChange={setValue}>
+      <DateRangePicker endName="endDate" startName="startDate" value={value} onChange={setValue}>
         <Label>Trip dates</Label>
         <DateField.Group fullWidth>
           <DateField.Input slot="start">
-            {segment => <DateField.Segment segment={segment} />}
+            {(segment) => <DateField.Segment segment={segment} />}
           </DateField.Input>
           <DateRangePicker.RangeSeparator />
           <DateField.Input slot="end">
-            {segment => <DateField.Segment segment={segment} />}
+            {(segment) => <DateField.Segment segment={segment} />}
           </DateField.Input>
           <DateField.Suffix>
             <DateRangePicker.Trigger>
@@ -60,36 +46,32 @@ export function Controlled() {
             </RangeCalendar.Header>
             <RangeCalendar.Grid>
               <RangeCalendar.GridHeader>
-                {day => (
-                  <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
-                )}
+                {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
               </RangeCalendar.GridHeader>
               <RangeCalendar.GridBody>
-                {date => <RangeCalendar.Cell date={date} />}
+                {(date) => <RangeCalendar.Cell date={date} />}
               </RangeCalendar.GridBody>
             </RangeCalendar.Grid>
             <RangeCalendar.YearPickerGrid>
               <RangeCalendar.YearPickerGridBody>
-                {({ year }) => <RangeCalendar.YearPickerCell year={year} />}
+                {({year}) => <RangeCalendar.YearPickerCell year={year} />}
               </RangeCalendar.YearPickerGridBody>
             </RangeCalendar.YearPickerGrid>
           </RangeCalendar>
         </DateRangePicker.Popover>
       </DateRangePicker>
       <Description>
-        Current value:{' '}
-        {value
-          ? `${value.start.toString()} -> ${value.end.toString()}`
-          : '(empty)'}
+        Current value: {value ? `${value.start.toString()} -> ${value.end.toString()}` : "(empty)"}
       </Description>
       <div className="flex gap-2">
         <Button
           variant="tertiary"
           onPress={() => {
-            const nextStart = today(getLocalTimeZone())
+            const nextStart = today(getLocalTimeZone());
 
-            setValue({ end: nextStart.add({ days: 6 }), start: nextStart })
-          }}>
+            setValue({end: nextStart.add({days: 6}), start: nextStart});
+          }}
+        >
           Set week
         </Button>
         <Button variant="tertiary" onPress={() => setValue(null)}>
@@ -97,5 +79,5 @@ export function Controlled() {
         </Button>
       </div>
     </div>
-  )
+  );
 }

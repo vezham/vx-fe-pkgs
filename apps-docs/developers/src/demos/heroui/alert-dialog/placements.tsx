@@ -1,14 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { AlertDialog, Button } from '@vezham/react-v3'
+import {AlertDialog, Button} from "@vezham/react-v3";
 
 export function Placements() {
-  const placements = ['auto', 'top', 'center', 'bottom'] as const
+  const placements = ["auto", "top", "center", "bottom"] as const;
 
   return (
     <div className="flex flex-wrap gap-4">
-      {placements.map(placement => (
+      {placements.map((placement) => (
         <AlertDialog key={placement}>
           <Button variant="secondary">
             {placement.charAt(0).toUpperCase() + placement.slice(1)}
@@ -20,15 +20,15 @@ export function Placements() {
                 <AlertDialog.Header>
                   <AlertDialog.Icon status="accent" />
                   <AlertDialog.Heading>
-                    {placement === 'auto'
-                      ? 'Auto Placement'
+                    {placement === "auto"
+                      ? "Auto Placement"
                       : `${placement.charAt(0).toUpperCase() + placement.slice(1)} Position`}
                   </AlertDialog.Heading>
                 </AlertDialog.Header>
                 <AlertDialog.Body>
                   <p>
-                    {placement === 'auto'
-                      ? 'Automatically positions at the bottom on mobile and center on desktop for optimal user experience.'
+                    {placement === "auto"
+                      ? "Automatically positions at the bottom on mobile and center on desktop for optimal user experience."
                       : `This dialog is positioned at the ${placement} of the viewport. Critical confirmations are typically centered for maximum attention.`}
                   </p>
                 </AlertDialog.Body>
@@ -44,5 +44,5 @@ export function Placements() {
         </AlertDialog>
       ))}
     </div>
-  )
+  );
 }

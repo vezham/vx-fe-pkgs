@@ -1,12 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import {
-  Description,
-  Input,
-  Label,
-  Surface,
-  TextArea,
-  TextField
-} from '@vezham/react-v3'
+import {Description, Input, Label, Surface, TextArea, TextField} from "@vezham/react-v3";
 
 export function OnSurface() {
   return (
@@ -22,13 +15,9 @@ export function OnSurface() {
       </TextField>
       <TextField name="bio" variant="secondary">
         <Label>Bio</Label>
-        <TextArea
-          className="w-full"
-          placeholder="Tell us about yourself..."
-          rows={4}
-        />
+        <TextArea className="w-full" placeholder="Tell us about yourself..." rows={4} />
         <Description>Minimum 4 rows</Description>
       </TextField>
     </Surface>
-  )
+  );
 }

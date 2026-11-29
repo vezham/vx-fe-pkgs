@@ -1,23 +1,18 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import type { DateValue } from '@internationalized/date'
-import { parseDate } from '@internationalized/date'
-import { useState } from 'react'
+import type {DateValue} from "@internationalized/date";
 
-import { Button, Calendar, Description } from '@vezham/react-v3'
+import {Button, Calendar, Description} from "@vezham/react-v3";
+import {parseDate} from "@internationalized/date";
+import {useState} from "react";
 
 export function FocusedValue() {
-  const [focusedDate, setFocusedDate] = useState<DateValue>(
-    parseDate('2025-06-15')
-  )
+  const [focusedDate, setFocusedDate] = useState<DateValue>(parseDate("2025-06-15"));
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <Calendar
-        aria-label="Event date"
-        focusedValue={focusedDate}
-        onFocusChange={setFocusedDate}>
+      <Calendar aria-label="Event date" focusedValue={focusedDate} onFocusChange={setFocusedDate}>
         <Calendar.Header>
           <Calendar.Heading />
           <Calendar.NavButton slot="previous" />
@@ -25,38 +20,37 @@ export function FocusedValue() {
         </Calendar.Header>
         <Calendar.Grid>
           <Calendar.GridHeader>
-            {day => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+            {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
           </Calendar.GridHeader>
-          <Calendar.GridBody>
-            {date => <Calendar.Cell date={date} />}
-          </Calendar.GridBody>
+          <Calendar.GridBody>{(date) => <Calendar.Cell date={date} />}</Calendar.GridBody>
         </Calendar.Grid>
       </Calendar>
 
-      <Description className="text-center">
-        Focused: {focusedDate.toString()}
-      </Description>
+      <Description className="text-center">Focused: {focusedDate.toString()}</Description>
 
       <div className="flex flex-wrap justify-center gap-2">
         <Button
           size="sm"
           variant="secondary"
-          onPress={() => setFocusedDate(parseDate('2025-01-01'))}>
+          onPress={() => setFocusedDate(parseDate("2025-01-01"))}
+        >
           Go to Jan
         </Button>
         <Button
           size="sm"
           variant="secondary"
-          onPress={() => setFocusedDate(parseDate('2025-06-15'))}>
+          onPress={() => setFocusedDate(parseDate("2025-06-15"))}
+        >
           Go to Jun
         </Button>
         <Button
           size="sm"
           variant="secondary"
-          onPress={() => setFocusedDate(parseDate('2025-12-25'))}>
+          onPress={() => setFocusedDate(parseDate("2025-12-25"))}
+        >
           Go to Christmas
         </Button>
       </div>
     </div>
-  )
+  );
 }

@@ -1,20 +1,17 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Rocket } from '@gravity-ui/icons'
-
-import { Button, Modal } from '@vezham/react-v3'
+import {Rocket} from "@gravity-ui/icons";
+import {Button, Modal} from "@vezham/react-v3";
 
 export function BackdropVariants() {
-  const variants = ['opaque', 'blur', 'transparent'] as const
+  const variants = ["opaque", "blur", "transparent"] as const;
 
   return (
     <div className="flex flex-wrap gap-4">
-      {variants.map(variant => (
+      {variants.map((variant) => (
         <Modal key={variant}>
-          <Button variant="secondary">
-            {variant.charAt(0).toUpperCase() + variant.slice(1)}
-          </Button>
+          <Button variant="secondary">{variant.charAt(0).toUpperCase() + variant.slice(1)}</Button>
           <Modal.Backdrop variant={variant}>
             <Modal.Container>
               <Modal.Dialog className="sm:max-w-[360px]">
@@ -24,16 +21,14 @@ export function BackdropVariants() {
                     <Rocket className="size-5" />
                   </Modal.Icon>
                   <Modal.Heading>
-                    Backdrop:{' '}
-                    {variant.charAt(0).toUpperCase() + variant.slice(1)}
+                    Backdrop: {variant.charAt(0).toUpperCase() + variant.slice(1)}
                   </Modal.Heading>
                 </Modal.Header>
                 <Modal.Body>
                   <p>
-                    This modal uses the <code>{variant}</code> backdrop variant.
-                    Compare the different visual effects: opaque provides full
-                    opacity, blur adds a backdrop filter, and transparent
-                    removes the background.
+                    This modal uses the <code>{variant}</code> backdrop variant. Compare the
+                    different visual effects: opaque provides full opacity, blur adds a backdrop
+                    filter, and transparent removes the background.
                   </p>
                 </Modal.Body>
                 <Modal.Footer>
@@ -47,5 +42,5 @@ export function BackdropVariants() {
         </Modal>
       ))}
     </div>
-  )
+  );
 }

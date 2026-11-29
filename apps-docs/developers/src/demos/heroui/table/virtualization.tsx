@@ -1,109 +1,110 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Table, TableLayout, Virtualizer } from '@vezham/react-v3'
+import {Table, TableLayout, Virtualizer} from "@vezham/react-v3";
 
 interface User {
-  id: number
-  name: string
-  role: string
-  email: string
+  id: number;
+  name: string;
+  role: string;
+  email: string;
 }
 
 export function Virtualization() {
   const roles = [
-    'Software Engineer',
-    'Senior Engineer',
-    'Staff Engineer',
-    'Product Manager',
-    'Designer',
-    'Data Analyst',
-    'QA Engineer',
-    'DevOps Engineer',
-    'Marketing Manager',
-    'Sales Representative'
-  ]
+    "Software Engineer",
+    "Senior Engineer",
+    "Staff Engineer",
+    "Product Manager",
+    "Designer",
+    "Data Analyst",
+    "QA Engineer",
+    "DevOps Engineer",
+    "Marketing Manager",
+    "Sales Representative",
+  ];
 
   const firstNames = [
-    'Emma',
-    'Liam',
-    'Olivia',
-    'Noah',
-    'Ava',
-    'James',
-    'Sophia',
-    'Oliver',
-    'Isabella',
-    'Lucas',
-    'Mia',
-    'Ethan',
-    'Charlotte',
-    'Mason',
-    'Amelia',
-    'Logan',
-    'Harper',
-    'Alexander',
-    'Ella',
-    'Benjamin'
-  ]
+    "Emma",
+    "Liam",
+    "Olivia",
+    "Noah",
+    "Ava",
+    "James",
+    "Sophia",
+    "Oliver",
+    "Isabella",
+    "Lucas",
+    "Mia",
+    "Ethan",
+    "Charlotte",
+    "Mason",
+    "Amelia",
+    "Logan",
+    "Harper",
+    "Alexander",
+    "Ella",
+    "Benjamin",
+  ];
 
   const lastNames = [
-    'Smith',
-    'Johnson',
-    'Williams',
-    'Brown',
-    'Jones',
-    'Garcia',
-    'Miller',
-    'Davis',
-    'Rodriguez',
-    'Martinez',
-    'Anderson',
-    'Taylor',
-    'Thomas',
-    'Jackson',
-    'White',
-    'Harris',
-    'Clark',
-    'Lewis',
-    'Robinson',
-    'Walker'
-  ]
+    "Smith",
+    "Johnson",
+    "Williams",
+    "Brown",
+    "Jones",
+    "Garcia",
+    "Miller",
+    "Davis",
+    "Rodriguez",
+    "Martinez",
+    "Anderson",
+    "Taylor",
+    "Thomas",
+    "Jackson",
+    "White",
+    "Harris",
+    "Clark",
+    "Lewis",
+    "Robinson",
+    "Walker",
+  ];
 
   function generateUsers(count: number): User[] {
-    const users: User[] = []
+    const users: User[] = [];
 
     for (let i = 0; i < count; i++) {
-      const firstName = firstNames[i % firstNames.length]
-      const lastName =
-        lastNames[Math.floor(i / firstNames.length) % lastNames.length]
-      const name = `${firstName} ${lastName}`
+      const firstName = firstNames[i % firstNames.length];
+      const lastName = lastNames[Math.floor(i / firstNames.length) % lastNames.length];
+      const name = `${firstName} ${lastName}`;
 
       users.push({
         email: `${firstName?.toLowerCase()}.${lastName?.toLowerCase()}@acme.com`,
         id: i + 1,
         name,
-        role: roles[i % roles.length] || ''
-      })
+        role: roles[i % roles.length] || "",
+      });
     }
 
-    return users
+    return users;
   }
 
-  const virtualizedUsers = generateUsers(1000)
+  const virtualizedUsers = generateUsers(1000);
 
   return (
     <Virtualizer
       layout={TableLayout}
       layoutOptions={{
         headingHeight: 42,
-        rowHeight: 42
-      }}>
+        rowHeight: 42,
+      }}
+    >
       <Table>
         <Table.ScrollContainer>
           <Table.Content
             aria-label="Virtualized table with 1000 rows"
-            className="h-[300px] min-w-[700px] overflow-auto">
+            className="h-[300px] min-w-[700px] overflow-auto"
+          >
             <Table.Header className="h-full w-full">
               <Table.Column isRowHeader id="name" minWidth={160}>
                 Name
@@ -116,7 +117,7 @@ export function Virtualization() {
               </Table.Column>
             </Table.Header>
             <Table.Body items={virtualizedUsers}>
-              {user => (
+              {(user) => (
                 <Table.Row>
                   <Table.Cell>{user.name}</Table.Cell>
                   <Table.Cell>{user.role}</Table.Cell>
@@ -128,5 +129,5 @@ export function Virtualization() {
         </Table.ScrollContainer>
       </Table>
     </Virtualizer>
-  )
+  );
 }

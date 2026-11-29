@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Label, ListBox, Select } from '@vezham/react-v3'
+import {Label, ListBox, Select} from "@vezham/react-v3";
 
 export function Variants() {
   return (
@@ -23,10 +23,7 @@ export function Variants() {
           </ListBox>
         </Select.Popover>
       </Select>
-      <Select
-        className="w-[256px]"
-        placeholder="Select one"
-        variant="secondary">
+      <Select className="w-[256px]" placeholder="Select one" variant="secondary">
         <Label>Secondary variant</Label>
         <Select.Trigger>
           <Select.Value />
@@ -46,5 +43,5 @@ export function Variants() {
         </Select.Popover>
       </Select>
     </div>
-  )
+  );
 }

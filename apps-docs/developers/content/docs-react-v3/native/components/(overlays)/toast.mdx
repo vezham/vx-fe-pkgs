@@ -1,12 +1,14 @@
 ---
 title: Toast
 description: Displays temporary notification messages that appear at the top or bottom of the screen.
+status: updated
 links:
   source_native: toast/toast.tsx
   styles_native: toast/toast.styles.ts
 ---
 
 import { NativeVideoPlayerView } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
 
 <NativeVideoPlayerView
   target="auto"
@@ -17,7 +19,7 @@ import { NativeVideoPlayerView } from '../../../../../src/components/docs/heroui
 ## Import
 
 ```tsx
-import { Toast, useToast } from 'heroui-native'
+import { Toast, useToast } from 'heroui-native';
 ```
 
 ## Anatomy
@@ -44,9 +46,9 @@ import { Toast, useToast } from 'heroui-native'
 Show a toast with a simple string message.
 
 ```tsx
-const { toast } = useToast()
+const { toast } = useToast();
 
-toast.show('This is a toast message')
+toast.show('This is a toast message');
 ```
 
 ### Usage Pattern 2: Config Object
@@ -54,7 +56,7 @@ toast.show('This is a toast message')
 Show a toast with label, description, variant, and action button using a config object.
 
 ```tsx
-const { toast } = useToast()
+const { toast } = useToast();
 
 toast.show({
   variant: 'success',
@@ -62,8 +64,8 @@ toast.show({
   description: 'You can continue using HeroUI Chat',
   icon: <Icon name="check" />,
   actionLabel: 'Close',
-  onActionPress: ({ hide }) => hide()
-})
+  onActionPress: ({ hide }) => hide(),
+});
 ```
 
 ### Usage Pattern 3: Custom Component
@@ -71,17 +73,17 @@ toast.show({
 Show a toast with a fully custom component for complete control over styling and layout.
 
 ```tsx
-const { toast } = useToast()
+const { toast } = useToast();
 
 toast.show({
-  component: props => (
+  component: (props) => (
     <Toast variant="accent" placement="top" {...props}>
       <Toast.Title>Custom Toast</Toast.Title>
       <Toast.Description>This is a custom toast component</Toast.Description>
       <Toast.Close />
     </Toast>
-  )
-})
+  ),
+});
 ```
 
 **Note**: Toast items are memoized for performance. If you need to pass external state (like loading state) to a custom toast component, it will not update automatically. Use shared state techniques instead, such as React Context, state management libraries, or refs to ensure state updates propagate to the toast component.
@@ -91,23 +93,23 @@ toast.show({
 Disable all animations including children by using `"disable-all"`. This cascades down to all child components (like Button in Toast.Action).
 
 ```tsx
-const { toast } = useToast()
+const { toast } = useToast();
 
 toast.show({
   variant: 'success',
   label: 'Operation completed',
   description: 'All animations are disabled',
-  animation: 'disable-all'
-})
+  animation: 'disable-all',
+});
 ```
 
 Or with a custom component:
 
 ```tsx
-const { toast } = useToast()
+const { toast } = useToast();
 
 toast.show({
-  component: props => (
+  component: (props) => (
     <Toast variant="accent" animation="disable-all" {...props}>
       <Toast.Title>No animations</Toast.Title>
       <Toast.Description>
@@ -115,19 +117,19 @@ toast.show({
       </Toast.Description>
       <Toast.Action>Action</Toast.Action>
     </Toast>
-  )
-})
+  ),
+});
 ```
 
 ## Example
 
 ```tsx
-import { Button, Toast, useThemeColor, useToast } from 'heroui-native'
-import { View } from 'react-native'
+import { Button, Toast, useToast, useThemeColor } from 'heroui-native';
+import { View } from 'react-native';
 
 export default function ToastExample() {
-  const { toast } = useToast()
-  const themeColorForeground = useThemeColor('foreground')
+  const { toast } = useToast();
+  const themeColorForeground = useThemeColor('foreground');
 
   return (
     <View className="gap-4 p-4">
@@ -138,16 +140,17 @@ export default function ToastExample() {
             label: 'You have upgraded your plan',
             description: 'You can continue using HeroUI Chat',
             actionLabel: 'Close',
-            onActionPress: ({ hide }) => hide()
+            onActionPress: ({ hide }) => hide(),
           })
-        }>
+        }
+      >
         Show Success Toast
       </Button>
 
       <Button
         onPress={() =>
           toast.show({
-            component: props => (
+            component: (props) => (
               <Toast variant="accent" {...props}>
                 <Toast.Title>Custom Toast</Toast.Title>
                 <Toast.Description>
@@ -156,17 +159,18 @@ export default function ToastExample() {
                 <Toast.Action onPress={() => props.hide()}>Undo</Toast.Action>
                 <Toast.Close className="absolute top-0 right-0" />
               </Toast>
-            )
+            ),
           })
-        }>
+        }
+      >
         Show Custom Toast
       </Button>
     </View>
-  )
+  );
 }
 ```
 
-You can find more examples in the [GitHub repository](<https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/toast.tsx>).
+You can find more examples in the [GitHub repository](https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/toast.tsx).
 
 ## Global Configuration
 
@@ -186,10 +190,11 @@ Insets control the distance of toast sides from screen edges. Insets are added t
         top: 20,
         bottom: 20,
         left: 20,
-        right: 20
-      }
-    }
-  }}>
+        right: 20,
+      },
+    },
+  }}
+>
   {children}
 </HeroUINativeProvider>
 ```
@@ -199,12 +204,12 @@ Insets control the distance of toast sides from screen edges. Insets are added t
 Wrap toast content with KeyboardAvoidingView to ensure toasts adjust when the keyboard appears:
 
 ```tsx
-import { HeroUINativeProvider } from 'heroui-native'
-import { useCallback } from 'react'
 import {
   KeyboardAvoidingView,
-  KeyboardProvider
-} from 'react-native-keyboard-controller'
+  KeyboardProvider,
+} from 'react-native-keyboard-controller';
+import { HeroUINativeProvider } from 'heroui-native';
+import { useCallback } from 'react';
 
 function AppContent() {
   const contentWrapper = useCallback(
@@ -213,25 +218,27 @@ function AppContent() {
         pointerEvents="box-none"
         behavior="padding"
         keyboardVerticalOffset={12}
-        className="flex-1">
+        className="flex-1"
+      >
         {children}
       </KeyboardAvoidingView>
     ),
     []
-  )
+  );
 
   return (
     <KeyboardProvider>
       <HeroUINativeProvider
         config={{
           toast: {
-            contentWrapper
-          }
-        }}>
+            contentWrapper,
+          },
+        }}
+      >
         {children}
       </HeroUINativeProvider>
     </KeyboardProvider>
-  )
+  );
 }
 ```
 
@@ -246,13 +253,32 @@ Set global defaults for variant, placement, animation, and swipe behavior:
       defaultProps: {
         variant: 'accent',
         placement: 'bottom',
-        isSwipeable: false
-      }
-    }
-  }}>
+        isSwipeable: false,
+      },
+    },
+  }}
+>
   {children}
 </HeroUINativeProvider>
 ```
+
+### Limiting the Number of Toasts
+
+By default every toast is kept until it is dismissed: `maxVisibleToasts` only controls how many are drawn, and the rest wait behind the stack and come back when the toasts in front of them are dismissed. Set `maxToasts` to drop the oldest toasts instead. With `maxToasts: 1`, every new toast replaces the previous one:
+
+```tsx
+<HeroUINativeProvider
+  config={{
+    toast: {
+      maxToasts: 1,
+    },
+  }}
+>
+  {children}
+</HeroUINativeProvider>
+```
+
+A toast dropped by the limit is dismissed as if `toast.hide(id)` had been called: it plays its exit animation, its auto-dismiss timer is cleared and its `onHide` callback runs.
 
 ## API Reference
 
@@ -309,7 +335,7 @@ Animation configuration for Toast component. Can be:
 
 ### Toast.Action
 
-Toast.Action extends all props from [Button](button) component. Button variant is automatically determined based on toast variant but can be overridden.
+Toast.Action extends all props from [Button](/docs/ui/react-v3/native/components/button) component. Button variant is automatically determined based on toast variant but can be overridden.
 
 | prop        | type                   | default | description                                                                  |
 | ----------- | ---------------------- | ------- | ---------------------------------------------------------------------------- |
@@ -318,11 +344,11 @@ Toast.Action extends all props from [Button](button) component. Button variant i
 | `size`      | `'sm' \| 'md' \| 'lg'` | `'sm'`  | Size of the action button                                                    |
 | `className` | `string`               | -       | Additional CSS classes                                                       |
 
-For inherited props including `onPress`, `isDisabled`, and all Button props, see [Button API Reference](button#api-reference).
+For inherited props including `onPress`, `isDisabled`, and all Button props, see [Button API Reference](/docs/ui/react-v3/native/components/button#api-reference).
 
 ### Toast.Close
 
-Toast.Close extends all props from [Button](button) component.
+Toast.Close extends all props from [Button](/docs/ui/react-v3/native/components/button) component.
 
 | prop        | type                                | default | description                                    |
 | ----------- | ----------------------------------- | ------- | ---------------------------------------------- |
@@ -332,7 +358,7 @@ Toast.Close extends all props from [Button](button) component.
 | `className` | `string`                            | -       | Additional CSS classes                         |
 | `onPress`   | `(event: any) => void`              | -       | Custom press handler. Defaults to hiding toast |
 
-For inherited props including `isDisabled` and all Button props, see [Button API Reference](button#api-reference).
+For inherited props including `isDisabled` and all Button props, see [Button API Reference](/docs/ui/react-v3/native/components/button#api-reference).
 
 ### ToastProviderProps
 
@@ -345,6 +371,7 @@ Props for configuring toast behavior globally via `HeroUINativeProvider` config 
 | `unstable_accessibilityContainerViewIsModal` | `boolean`                                           | `false` | Controls whether VoiceOver treats the overlay window as a modal container. When `true`, VoiceOver is restricted to elements inside the overlay. iOS only. Unstable: may change with react-native-screens updates |
 | `insets`                                     | `ToastInsets`                                       | -       | Insets for spacing from screen edges (added to safe area insets)                                                                                                                                                 |
 | `maxVisibleToasts`                           | `number`                                            | `3`     | Maximum number of visible toasts before opacity starts fading                                                                                                                                                    |
+| `maxToasts`                                  | `number`                                            | -       | Maximum number of toasts kept at once. A new toast past the limit dismisses the oldest ones, so `1` makes each toast replace the previous one                                                                    |
 | `contentWrapper`                             | `(children: React.ReactNode) => React.ReactElement` | -       | Custom wrapper function to wrap toast content                                                                                                                                                                    |
 | `children`                                   | `React.ReactNode`                                   | -       | Children to render                                                                                                                                                                                               |
 
@@ -394,33 +421,45 @@ Options for showing a toast. Can be either a config object with default styling 
 
 **When using config object (without component):**
 
-| prop            | type                                                                                                                              | default | description                                                                                                                            |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `variant`       | `'default' \| 'accent' \| 'success' \| 'warning' \| 'danger'`                                                                     | -       | Visual variant of the toast                                                                                                            |
-| `placement`     | `'top' \| 'bottom'`                                                                                                               | -       | Placement of the toast on screen                                                                                                       |
-| `isSwipeable`   | `boolean`                                                                                                                         | -       | Whether the toast can be swiped to dismiss                                                                                             |
-| `animation`     | `ToastRootAnimation \| false \| "disabled" \| "disable-all"`                                                                      | -       | Animation configuration for toast                                                                                                      |
+| prop            | type                                                                                                                              | default | description                                                                         |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------- |
+| `variant`       | `'default' \| 'accent' \| 'success' \| 'warning' \| 'danger'`                                                                     | -       | Visual variant of the toast                                                         |
+| `placement`     | `'top' \| 'bottom'`                                                                                                               | -       | Placement of the toast on screen                                                    |
+| `isSwipeable`   | `boolean`                                                                                                                         | -       | Whether the toast can be swiped to dismiss                                          |
+| `animation`     | `ToastRootAnimation \| false \| "disabled" \| "disable-all"`                                                                      | -       | Animation configuration for toast                                                   |
 | `duration`      | `number \| 'persistent'`                                                                                                          | `4000`  | Duration in milliseconds before auto-hide. `0` auto-hides on the next tick; only `'persistent'` keeps the toast on screen indefinitely |
-| `id`            | `string`                                                                                                                          | -       | Optional ID for the toast. If not provided, one will be generated                                                                      |
-| `label`         | `string`                                                                                                                          | -       | Label text for the toast                                                                                                               |
-| `description`   | `string`                                                                                                                          | -       | Description text for the toast                                                                                                         |
-| `actionLabel`   | `string`                                                                                                                          | -       | Action button label text                                                                                                               |
-| `onActionPress` | `(helpers: { show: (options: string \| ToastShowOptions) => string; hide: (ids?: string \| string[] \| 'all') => void }) => void` | -       | Callback function called when the action button is pressed                                                                             |
-| `icon`          | `React.ReactNode`                                                                                                                 | -       | Icon element to display in the toast                                                                                                   |
-| `onShow`        | `() => void`                                                                                                                      | -       | Callback function called when the toast is shown                                                                                       |
-| `onHide`        | `() => void`                                                                                                                      | -       | Callback function called when the toast is hidden                                                                                      |
+| `id`            | `string`                                                                                                                          | -       | Optional ID for the toast. If not provided, one will be generated                   |
+| `label`         | `string`                                                                                                                          | -       | Label text for the toast                                                            |
+| `description`   | `string`                                                                                                                          | -       | Description text for the toast                                                      |
+| `actionLabel`   | `string`                                                                                                                          | -       | Action button label text                                                            |
+| `onActionPress` | `(helpers: { show: (options: string \| ToastShowOptions) => string; hide: (ids?: string \| string[] \| 'all') => void }) => void` | -       | Callback function called when the action button is pressed                          |
+| `icon`          | `React.ReactNode`                                                                                                                 | -       | Icon element to display in the toast                                                |
+| `onShow`        | `() => void`                                                                                                                      | -       | Callback function called when the toast is shown                                    |
+| `onHide`        | `() => void`                                                                                                                      | -       | Callback function called when the toast is hidden                                   |
 
 **When using custom component:**
 
-| prop        | type                                                 | default | description                                                                                                                            |
-| ----------- | ---------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`        | `string`                                             | -       | Optional ID for the toast. If not provided, one will be generated                                                                      |
-| `component` | `(props: ToastComponentProps) => React.ReactElement` | -       | A function that receives toast props and returns a React element                                                                       |
+| prop        | type                                                 | default | description                                                                         |
+| ----------- | ---------------------------------------------------- | ------- | ----------------------------------------------------------------------------------- |
+| `id`        | `string`                                             | -       | Optional ID for the toast. If not provided, one will be generated                   |
+| `component` | `(props: ToastComponentProps) => React.ReactElement` | -       | A function that receives toast props and returns a React element                    |
 | `duration`  | `number \| 'persistent'`                             | `4000`  | Duration in milliseconds before auto-hide. `0` auto-hides on the next tick; only `'persistent'` keeps the toast on screen indefinitely |
-| `onShow`    | `() => void`                                         | -       | Callback function called when the toast is shown                                                                                       |
-| `onHide`    | `() => void`                                         | -       | Callback function called when the toast is hidden                                                                                      |
+| `onShow`    | `() => void`                                         | -       | Callback function called when the toast is shown                                    |
+| `onHide`    | `() => void`                                         | -       | Callback function called when the toast is hidden                                   |
 
 ## Special Notes
+
+### Showing Many Toasts
+
+Toasts that are pushed behind the visible stack (beyond `maxVisibleToasts`) are fully transparent, so only the visible stack and the one toast fading out behind it are mounted. The others stay queued with their auto-dismiss timers running and mount again, without an entering animation, once toasts in front of them are dismissed. Calling `toast.show()` many times in a row therefore keeps the rendering cost bounded by `maxVisibleToasts`.
+
+To drop older toasts instead of queueing them, set `maxToasts`. With `maxToasts={1}` every new toast replaces the previous one: the old toast plays its exit animation and its `onHide` runs, and it does not come back when the new toast is dismissed.
+
+Stack positions and heights live in Reanimated shared values and are animated on the UI thread: showing or dismissing a toast mounts or unmounts only that toast, and the toasts already on screen do not re-render. Toasts built from a string or config object never re-render when their position changes; a custom `component` toast re-renders when its `index` changes, since it receives the live `index` in its props. Only the front toast lays out at its natural height; the toasts behind it spring to that height and their content is covered. While the front toast is dragged, the toast behind it shows its content, so it is readable as the front one is swiped away.
+
+The `toast` object returned by `useToast()` is referentially stable, so showing or hiding a toast does not re-render the components that call the hook. A component re-renders when the first toast appears or the last one leaves only if it reads `isToastVisible`.
+
+While a toast is being dragged, its auto-dismiss timer is paused and resumes with the time it had left when the toast is released. The toast overlay stays mounted for a moment after the last toast is hidden, so its exit animation can finish.
 
 ### Element Inspector (iOS)
 

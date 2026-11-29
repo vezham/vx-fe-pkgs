@@ -1,38 +1,31 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Color} from "@vezham/react-v3";
 
-import type { Color } from '@vezham/react-v3'
-import {
-  Button,
-  ColorField,
-  ColorSwatch,
-  Description,
-  Form,
-  Label
-} from '@vezham/react-v3'
+import {Button, ColorField, ColorSwatch, Description, Form, Label} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function FormExample() {
-  const [value, setValue] = useState<Color | null>(null)
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [value, setValue] = useState<Color | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
+    e.preventDefault();
 
     if (!value) {
-      return
+      return;
     }
 
-    setIsSubmitting(true)
+    setIsSubmitting(true);
 
     // Simulate API call
     setTimeout(() => {
-      console.log('Color submitted:', { color: value.toString('hex') })
-      setValue(null)
-      setIsSubmitting(false)
-    }, 1500)
-  }
+      console.log("Color submitted:", {color: value.toString("hex")});
+      setValue(null);
+      setIsSubmitting(false);
+    }, 1500);
+  };
 
   return (
     <Form className="flex w-[280px] flex-col gap-4" onSubmit={handleSubmit}>
@@ -42,7 +35,8 @@ export function FormExample() {
         className="w-full"
         name="brand-color"
         value={value}
-        onChange={setValue}>
+        onChange={setValue}
+      >
         <Label>Brand Color</Label>
         <ColorField.Group>
           <ColorField.Prefix>
@@ -57,9 +51,10 @@ export function FormExample() {
         isDisabled={!value}
         isPending={isSubmitting}
         type="submit"
-        variant="primary">
-        {isSubmitting ? 'Saving...' : 'Save Color'}
+        variant="primary"
+      >
+        {isSubmitting ? "Saving..." : "Save Color"}
       </Button>
     </Form>
-  )
+  );
 }

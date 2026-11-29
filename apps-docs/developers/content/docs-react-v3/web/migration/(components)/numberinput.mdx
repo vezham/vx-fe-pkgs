@@ -3,17 +3,11 @@ title: NumberInput
 description: Migration guide for NumberInput to NumberField from HeroUI v2 to v3
 ---
 
-import {
-  Callout,
-  Tab,
-  Tabs
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, Tab, Tabs } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
 
 <Callout type="info">
-  Refer to the [v3 NumberField
-  documentation](/docs/ui/react-v3/web/components/number-field) for complete API
-  reference, styling guide, and advanced examples. This guide only focuses on
-  migrating from HeroUI v2.
+  Refer to the [v3 NumberField documentation](/docs/ui/react-v3/web/components/number-field) for complete API reference, styling guide, and advanced examples. This guide only focuses on migrating from HeroUI v2.
 </Callout>
 
 ## Structure Changes
@@ -21,17 +15,17 @@ import {
 In v2, NumberInput was a single component with props:
 
 ```tsx
-import { NumberInput } from '@heroui/react'
+import { NumberInput } from "@heroui/react";
 
 export default function App() {
-  return <NumberInput label="Amount" defaultValue={1024} />
+  return <NumberInput label="Amount" defaultValue={1024} />;
 }
 ```
 
 In v3, NumberField requires compound components:
 
 ```tsx
-import { Label, NumberField } from '@heroui/react'
+import { NumberField, Label } from "@heroui/react";
 
 export default function App() {
   return (
@@ -43,7 +37,7 @@ export default function App() {
         <NumberField.IncrementButton />
       </NumberField.Group>
     </NumberField>
-  )
+  );
 }
 ```
 
@@ -61,23 +55,23 @@ export default function App() {
 
 ### 3. Prop Changes
 
-| v2 Prop           | v3 Location                | Notes                                                                |
-| ----------------- | -------------------------- | -------------------------------------------------------------------- |
-| `onValueChange`   | `onChange`                 | Renamed event handler                                                |
-| `label`           | —                          | Use `Label` component                                                |
-| `description`     | —                          | Use `Description` component                                          |
-| `errorMessage`    | —                          | Use `FieldError` component                                           |
-| `variant`         | `variant` (on NumberField) | Simplified to `primary` \| `secondary` only                          |
-| `color`           | —                          | Removed (use Tailwind CSS)                                           |
-| `size`            | —                          | Removed (use Tailwind CSS)                                           |
-| `radius`          | —                          | Removed (use Tailwind CSS)                                           |
-| `startContent`    | —                          | Place content manually in Group                                      |
-| `endContent`      | —                          | Place content manually in Group                                      |
-| `labelPlacement`  | —                          | Handle with layout classes                                           |
-| `hideStepper`     | —                          | Omit `NumberField.IncrementButton` and `NumberField.DecrementButton` |
-| `isClearable`     | —                          | Handle clear functionality manually                                  |
-| `classNames`      | —                          | Use `className` props on individual components                       |
-| `isWheelDisabled` | —                          | Removed                                                              |
+| v2 Prop | v3 Location | Notes |
+|---------|-------------|-------|
+| `onValueChange` | `onChange` | Renamed event handler |
+| `label` | - | Use `Label` component |
+| `description` | - | Use `Description` component |
+| `errorMessage` | - | Use `FieldError` component |
+| `variant` | `variant` (on NumberField) | Simplified to `primary` \| `secondary` only |
+| `color` | - | Removed (use Tailwind CSS) |
+| `size` | - | Removed (use Tailwind CSS) |
+| `radius` | - | Removed (use Tailwind CSS) |
+| `startContent` | - | Place content manually in Group |
+| `endContent` | - | Place content manually in Group |
+| `labelPlacement` | - | Handle with layout classes |
+| `hideStepper` | - | Omit `NumberField.IncrementButton` and `NumberField.DecrementButton` |
+| `isClearable` | - | Handle clear functionality manually |
+| `classNames` | - | Use `className` props on individual components |
+| `isWheelDisabled` | - | Removed |
 
 ## Migration Examples
 
@@ -102,7 +96,6 @@ export default function App() {
     {/* Required */}
     <NumberInput isRequired label="Quantity" />
     ```
-
   </Tab>
   <Tab value="v3">
     ```tsx
@@ -140,7 +133,6 @@ export default function App() {
       </NumberField.Group>
     </NumberField>
     ```
-
   </Tab>
 </Tabs>
 
@@ -158,7 +150,6 @@ export default function App() {
       onValueChange={setValue}
     />
     ```
-
   </Tab>
   <Tab value="v3">
     ```tsx
@@ -175,13 +166,12 @@ export default function App() {
       </NumberField.Group>
     </NumberField>
     ```
-
   </Tab>
 </Tabs>
 
 ### Without Stepper Buttons
 
-<Tabs items={['v2', 'v3']}>
+<Tabs items={["v2", "v3"]}>
   <Tab value="v2">
     ```tsx
     <NumberInput hideStepper label="Amount" />
@@ -220,7 +210,6 @@ export default function App() {
       label="Price"
     />
     ```
-
   </Tab>
   <Tab value="v3">
     ```tsx
@@ -254,7 +243,6 @@ export default function App() {
       </NumberField.Group>
     </NumberField>
     ```
-
   </Tab>
 </Tabs>
 
@@ -280,7 +268,7 @@ NumberField (Root)
 3. **Label/Description/Error**: Use separate components (`Label`, `Description`, `FieldError`)
 4. **Stepper Buttons**: Must explicitly include `NumberField.IncrementButton` and `NumberField.DecrementButton`
 5. **Event Handler**: `onValueChange` → `onChange`
-6. **Variant Simplified**: v3 supports only `variant="primary"` and `variant="secondary"`; `color`, `size`, `radius` removed — use Tailwind CSS
+6. **Variant Simplified**: v3 supports only `variant="primary"` and `variant="secondary"`; `color`, `size`, `radius` removed - use Tailwind CSS
 7. **Content Props Removed**: `startContent`, `endContent` - place manually
 8. **Clear Button Removed**: `isClearable` removed - handle manually
 9. **Stepper Control**: `hideStepper` removed - omit buttons instead

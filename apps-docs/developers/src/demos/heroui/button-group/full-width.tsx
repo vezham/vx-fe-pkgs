@@ -1,11 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import {
-  TextAlignCenter,
-  TextAlignLeft,
-  TextAlignRight
-} from '@gravity-ui/icons'
-
-import { Button, ButtonGroup } from '@vezham/react-v3'
+import {TextAlignCenter, TextAlignLeft, TextAlignRight} from "@gravity-ui/icons";
+import {Button, ButtonGroup} from "@vezham/react-v3";
 
 export function FullWidth() {
   return (
@@ -35,5 +30,5 @@ export function FullWidth() {
         </Button>
       </ButtonGroup>
     </div>
-  )
+  );
 }

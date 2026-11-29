@@ -1,37 +1,27 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import {
-  Button,
-  Card,
-  Form,
-  Input,
-  Label,
-  Link,
-  TextField
-} from '@vezham/react-v3'
+import {Button, Card, Form, Input, Label, Link, TextField} from "@vezham/react-v3";
 
 export function WithForm() {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const formData = new FormData(e.currentTarget)
-    const data: Record<string, string> = {}
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const data: Record<string, string> = {};
 
     // Convert FormData to plain object
     formData.forEach((value, key) => {
-      data[key] = value.toString()
-    })
+      data[key] = value.toString();
+    });
 
-    alert('Form submitted successfully!')
-  }
+    alert("Form submitted successfully!");
+  };
 
   return (
     <Card className="w-full max-w-md">
       <Card.Header>
         <Card.Title>Login</Card.Title>
-        <Card.Description>
-          Enter your credentials to access your account
-        </Card.Description>
+        <Card.Description>Enter your credentials to access your account</Card.Description>
       </Card.Header>
       <Form onSubmit={onSubmit}>
         <Card.Content>
@@ -56,5 +46,5 @@ export function WithForm() {
         </Card.Footer>
       </Form>
     </Card>
-  )
+  );
 }

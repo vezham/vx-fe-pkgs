@@ -1,21 +1,20 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import { Button, Switch, SwitchGroup } from '@vezham/react-v3'
+import {Button, Switch, SwitchGroup} from "@vezham/react-v3";
+import React from "react";
 
 export function Form() {
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const formData = new FormData(e.target as HTMLFormElement)
+    e.preventDefault();
+    const formData = new FormData(e.target as HTMLFormElement);
 
     alert(
       `Form submitted with:\n${Array.from(formData.entries())
         .map(([key, value]) => `${key}: ${value}`)
-        .join('\n')}`
-    )
-  }
+        .join("\n")}`,
+    );
+  };
 
   return (
     <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
@@ -49,5 +48,5 @@ export function Form() {
         Submit
       </Button>
     </form>
-  )
+  );
 }

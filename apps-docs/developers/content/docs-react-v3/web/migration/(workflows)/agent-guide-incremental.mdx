@@ -6,14 +6,13 @@ index: false
 
 import { Callout } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
+
 ## Overview
 
 This guide is designed for AI assistants (agents) helping users migrate from HeroUI v2 to v3 using **incremental coexistence migration**. This approach allows v2 and v3 components to work side-by-side, enabling component-by-component migration while keeping the project functional.
 
 <Callout type="info">
-  **Key Difference**: Unlike full migration, incremental coexistence migration
-  allows the project to remain functional during migration. Both v2 and v3
-  components can coexist temporarily.
+  **Key Difference**: Unlike full migration, incremental coexistence migration allows the project to remain functional during migration. Both v2 and v3 components can coexist temporarily.
 </Callout>
 
 ## Key Principles
@@ -111,7 +110,7 @@ For projects using incremental coexistence strategies, agents should:
 
 When encountering v2 components with no v3 counterpart (Code, Image, Navbar, Ripple, Snippet, Spacer, User):
 
-- **Leave them in place** — do not attempt to migrate them unless the user explicitly requests removal
+- **Leave them in place**: do not attempt to migrate them unless the user explicitly requests removal
 - **If the user wants to remove them**: Use `get_component_migration_guides` (where available) or the [Component Migration Reference](/docs/ui/react-v3/web/migration#component-migration-reference) to fetch guides and help replace with native HTML or manual implementations
 
 ## CSS Conflict Handling
@@ -242,7 +241,7 @@ Once all components are migrated:
 
 ### Project Uses v2 Navbar (or Other Removed Components)
 
-- Leave in place — v2 Navbar and other removed components (Code, Image, Ripple, Snippet, Spacer, User) will continue to work during coexistence
+- Leave in place: v2 Navbar and other removed components (Code, Image, Ripple, Snippet, Spacer, User) will continue to work during coexistence
 - Inform the user they can optionally remove them later with agent assistance and the [Component Migration Reference](/docs/ui/react-v3/web/migration#component-migration-reference) guides
 
 ## Next Steps
@@ -258,7 +257,5 @@ After completing migration:
 ---
 
 <Callout type="info">
-  This agent migration guide is designed to work with the Migration MCP server.
-  Ensure the MCP server is properly configured and tools are available before
-  starting migration.
+  This agent migration guide is designed to work with the Migration MCP server. Ensure the MCP server is properly configured and tools are available before starting migration.
 </Callout>

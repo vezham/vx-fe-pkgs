@@ -1,20 +1,20 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Selection} from "@vezham/react-v3";
 
-import type { Selection } from '@vezham/react-v3'
-import { Button, Dropdown, Label } from '@vezham/react-v3'
+import {Button, Dropdown, Label} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function Controlled() {
-  const [selected, setSelected] = useState<Selection>(new Set(['bold']))
+  const [selected, setSelected] = useState<Selection>(new Set(["bold"]));
 
-  const selectedItems = Array.from(selected)
+  const selectedItems = Array.from(selected);
 
   return (
     <div className="flex min-w-sm flex-col items-center justify-center gap-4">
-      <p className="text-muted text-sm">
-        Selected: {selectedItems.length > 0 ? selectedItems.join(', ') : 'None'}
+      <p className="text-sm text-muted">
+        Selected: {selectedItems.length > 0 ? selectedItems.join(", ") : "None"}
       </p>
       <Dropdown>
         <Button aria-label="Menu" variant="secondary">
@@ -24,7 +24,8 @@ export function Controlled() {
           <Dropdown.Menu
             selectedKeys={selected}
             selectionMode="multiple"
-            onSelectionChange={setSelected}>
+            onSelectionChange={setSelected}
+          >
             <Dropdown.Item id="bold" textValue="Bold">
               <Label>Bold</Label>
               <Dropdown.ItemIndicator />
@@ -41,5 +42,5 @@ export function Controlled() {
         </Dropdown.Popover>
       </Dropdown>
     </div>
-  )
+  );
 }

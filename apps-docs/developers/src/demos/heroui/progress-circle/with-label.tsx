@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Label, ProgressCircle } from '@vezham/react-v3'
+import {Label, ProgressCircle} from "@vezham/react-v3";
 
 export function WithLabel() {
   return (
@@ -12,5 +12,5 @@ export function WithLabel() {
       </ProgressCircle>
       <Label>75% Complete</Label>
     </div>
-  )
+  );
 }

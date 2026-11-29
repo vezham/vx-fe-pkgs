@@ -1,12 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import { Description, Label, Radio, RadioGroup } from '@vezham/react-v3'
+import {Description, Label, Radio, RadioGroup} from "@vezham/react-v3";
+import React from "react";
 
 export function Controlled() {
-  const [value, setValue] = React.useState('pro')
+  const [value, setValue] = React.useState("pro");
 
   return (
     <div className="flex flex-col gap-4">
@@ -40,9 +39,9 @@ export function Controlled() {
           <Description>Share access with up to 10 teammates</Description>
         </Radio>
       </RadioGroup>
-      <p className="text-muted text-sm">
+      <p className="text-sm text-muted">
         Selected plan: <span className="font-medium">{value}</span>
       </p>
     </div>
-  )
+  );
 }

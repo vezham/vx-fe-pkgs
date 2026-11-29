@@ -1,29 +1,18 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import {
-  Bars,
-  Bell,
-  Envelope,
-  Gear,
-  House,
-  Magnifier,
-  Person
-} from '@gravity-ui/icons'
-import type { ComponentType, SVGProps } from 'react'
+import type {ComponentType, SVGProps} from "react";
 
-import { Button, Drawer } from '@vezham/react-v3'
+import {Bars, Bell, Envelope, Gear, House, Magnifier, Person} from "@gravity-ui/icons";
+import {Button, Drawer} from "@vezham/react-v3";
 
 export function Navigation() {
-  const navItems: {
-    icon: ComponentType<SVGProps<SVGSVGElement>>
-    label: string
-  }[] = [
-    { icon: House, label: 'Home' },
-    { icon: Magnifier, label: 'Search' },
-    { icon: Bell, label: 'Notifications' },
-    { icon: Envelope, label: 'Messages' },
-    { icon: Person, label: 'Profile' },
-    { icon: Gear, label: 'Settings' }
-  ]
+  const navItems: {icon: ComponentType<SVGProps<SVGSVGElement>>; label: string}[] = [
+    {icon: House, label: "Home"},
+    {icon: Magnifier, label: "Search"},
+    {icon: Bell, label: "Notifications"},
+    {icon: Envelope, label: "Messages"},
+    {icon: Person, label: "Profile"},
+    {icon: Gear, label: "Settings"},
+  ];
 
   return (
     <Drawer>
@@ -40,12 +29,13 @@ export function Navigation() {
             </Drawer.Header>
             <Drawer.Body>
               <nav className="flex flex-col gap-1">
-                {navItems.map(item => (
+                {navItems.map((item) => (
                   <button
                     key={item.label}
-                    className="text-foreground hover:bg-default flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors"
-                    type="button">
-                    <item.icon className="text-muted size-5" />
+                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground transition-colors hover:bg-default"
+                    type="button"
+                  >
+                    <item.icon className="size-5 text-muted" />
                     {item.label}
                   </button>
                 ))}
@@ -55,5 +45,5 @@ export function Navigation() {
         </Drawer.Content>
       </Drawer.Backdrop>
     </Drawer>
-  )
+  );
 }

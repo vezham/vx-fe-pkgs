@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Description, Switch } from '@vezham/react-v3'
+import {Description, Switch} from "@vezham/react-v3";
 
 export function WithDescription() {
   return (
@@ -14,5 +14,5 @@ export function WithDescription() {
         <Description>Allow others to see your profile information</Description>
       </Switch>
     </div>
-  )
+  );
 }

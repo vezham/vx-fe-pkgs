@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Button, Drawer } from '@vezham/react-v3'
+import {Button, Drawer} from "@vezham/react-v3";
 
 export function NonDismissable() {
   return (
@@ -13,8 +13,8 @@ export function NonDismissable() {
             </Drawer.Header>
             <Drawer.Body>
               <p>
-                This drawer cannot be dismissed by clicking outside or dragging.
-                You must use one of the buttons below.
+                This drawer cannot be dismissed by clicking outside or dragging. You must use one of
+                the buttons below.
               </p>
             </Drawer.Body>
             <Drawer.Footer>
@@ -27,5 +27,5 @@ export function NonDismissable() {
         </Drawer.Content>
       </Drawer.Backdrop>
     </Drawer>
-  )
+  );
 }

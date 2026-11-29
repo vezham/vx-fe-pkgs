@@ -1,7 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { CircleDollar } from '@gravity-ui/icons'
-
-import { Avatar, Button, Card, CloseButton, Link } from '@vezham/react-v3'
+import {CircleDollar} from "@gravity-ui/icons";
+import {Avatar, Button, Card, CloseButton, Link} from "@vezham/react-v3";
 
 export function WithImages() {
   return (
@@ -21,22 +20,15 @@ export function WithImages() {
             <Card.Header className="gap-1">
               <Card.Title className="pe-8">Become an ACME Creator!</Card.Title>
               <Card.Description>
-                Lorem ipsum dolor sit amet consectetur. Sed arcu donec id
-                aliquam dolor sed amet faucibus etiam.
+                Lorem ipsum dolor sit amet consectetur. Sed arcu donec id aliquam dolor sed amet
+                faucibus etiam.
               </Card.Description>
-              <CloseButton
-                aria-label="Close banner"
-                className="absolute end-3 top-3"
-              />
+              <CloseButton aria-label="Close banner" className="absolute end-3 top-3" />
             </Card.Header>
             <Card.Footer className="mt-auto flex w-full flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-col">
-                <span className="text-foreground text-sm font-medium">
-                  Only 10 spots
-                </span>
-                <span className="text-muted text-xs">
-                  Submission ends Oct 10.
-                </span>
+                <span className="text-sm font-medium text-foreground">Only 10 spots</span>
+                <span className="text-xs text-muted">Submission ends Oct 10.</span>
               </div>
               <Button className="w-full sm:w-auto">Apply Now</Button>
             </Card.Footer>
@@ -59,9 +51,7 @@ export function WithImages() {
                   role="img"
                 />
                 <div className="flex flex-col gap-1">
-                  <span className="text-muted text-xs font-medium uppercase">
-                    PAYMENT
-                  </span>
+                  <span className="text-xs font-medium text-muted uppercase">PAYMENT</span>
                   <Card.Title className="pe-8 text-sm sm:text-base">
                     You can now withdraw on crypto
                   </Card.Title>
@@ -73,8 +63,10 @@ export function WithImages() {
               <Card.Footer>
                 <Link
                   aria-label="Go to settings"
+                  className="text-sm"
                   href="#"
-                  rel="noopener noreferrer">
+                  rel="noopener noreferrer"
+                >
                   Go to settings
                   <Link.Icon aria-hidden="true" />
                 </Link>
@@ -95,7 +87,7 @@ export function WithImages() {
                 </Card.Header>
                 <Card.Content className="mt-1">
                   <p className="text-sm leading-4 font-medium">Indie Hackers</p>
-                  <p className="text-muted text-xs">148 members</p>
+                  <p className="text-xs text-muted">148 members</p>
                 </Card.Content>
                 <Card.Footer className="flex items-center gap-2">
                   <Avatar className="size-4">
@@ -105,7 +97,7 @@ export function WithImages() {
                     />
                     <Avatar.Fallback>JK</Avatar.Fallback>
                   </Avatar>
-                  <p className="text-muted text-xs">By John</p>
+                  <p className="text-xs text-muted">By John</p>
                 </Card.Footer>
               </Card>
               {/* Right Card */}
@@ -121,7 +113,7 @@ export function WithImages() {
                 </Card.Header>
                 <Card.Content className="mt-1">
                   <p className="text-sm leading-4 font-medium">AI Builders</p>
-                  <p className="text-muted text-xs">362 members</p>
+                  <p className="text-xs text-muted">362 members</p>
                 </Card.Content>
                 <Card.Footer className="flex items-center gap-2">
                   <Avatar className="size-4">
@@ -131,7 +123,7 @@ export function WithImages() {
                     />
                     <Avatar.Fallback>M</Avatar.Fallback>
                   </Avatar>
-                  <p className="text-muted text-xs">By Martha</p>
+                  <p className="text-xs text-muted">By Martha</p>
                 </Card.Footer>
               </Card>
             </div>
@@ -159,15 +151,10 @@ export function WithImages() {
             {/* Footer */}
             <Card.Footer className="z-10 mt-auto flex items-center justify-between">
               <div>
-                <div className="text-sm font-medium text-black">
-                  Available soon
-                </div>
+                <div className="text-sm font-medium text-black">Available soon</div>
                 <div className="text-xs text-black/60">Get notified</div>
               </div>
-              <Button
-                className="bg-white text-black"
-                size="sm"
-                variant="tertiary">
+              <Button className="bg-white text-black" size="sm" variant="tertiary">
                 Notify me
               </Button>
             </Card.Footer>
@@ -177,7 +164,7 @@ export function WithImages() {
         {/* Row 3 */}
         <div className="col-span-12 grid grid-cols-12 gap-4">
           {/* Left Column: Card */}
-          <Card className="relative col-span-12 h-[250px] sm:h-[300px] md:col-span-8 md:h-[350px]">
+          <Card className="relative col-span-12 h-[250px] overflow-hidden sm:h-[300px] md:col-span-8 md:h-[350px]">
             <img
               alt="NEO Home Robot"
               aria-hidden="true"
@@ -187,17 +174,10 @@ export function WithImages() {
 
             <Card.Footer className="z-10 mt-auto flex items-end justify-between">
               <div>
-                <div className="text-base font-medium text-black sm:text-lg">
-                  NEO
-                </div>
-                <div className="text-xs font-medium text-black/50 sm:text-sm">
-                  $499/m
-                </div>
+                <div className="text-base font-medium text-black sm:text-lg">NEO</div>
+                <div className="text-xs font-medium text-black/50 sm:text-sm">$499/m</div>
               </div>
-              <Button
-                className="bg-white text-black"
-                size="sm"
-                variant="tertiary">
+              <Button className="bg-white text-black" size="sm" variant="tertiary">
                 Get now
               </Button>
             </Card.Footer>
@@ -215,9 +195,7 @@ export function WithImages() {
               />
               <div className="flex flex-1 flex-col justify-center gap-1">
                 <Card.Title className="text-sm">Bridging the Future</Card.Title>
-                <Card.Description className="text-xs">
-                  Today, 6:30 PM
-                </Card.Description>
+                <Card.Description className="text-xs">Today, 6:30 PM</Card.Description>
               </div>
             </Card>
             {/* 2 */}
@@ -230,9 +208,7 @@ export function WithImages() {
               />
               <div className="flex flex-1 flex-col justify-center gap-1">
                 <Card.Title className="text-sm">Avocado Hackathon</Card.Title>
-                <Card.Description className="text-xs">
-                  Wed, 4:30 PM
-                </Card.Description>
+                <Card.Description className="text-xs">Wed, 4:30 PM</Card.Description>
               </div>
             </Card>
             {/* 3 */}
@@ -244,17 +220,13 @@ export function WithImages() {
                 src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/oranges.jpeg"
               />
               <div className="flex flex-1 flex-col justify-center gap-1">
-                <Card.Title className="text-sm">
-                  Sound Electro | Beyond art
-                </Card.Title>
-                <Card.Description className="text-xs">
-                  Fri, 8:00 PM
-                </Card.Description>
+                <Card.Title className="text-sm">Sound Electro | Beyond art</Card.Title>
+                <Card.Description className="text-xs">Fri, 8:00 PM</Card.Description>
               </div>
             </Card>
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }

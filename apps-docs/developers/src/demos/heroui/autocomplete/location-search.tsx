@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Key} from "@vezham/react-v3";
 
-import type { Key } from '@vezham/react-v3'
 import {
   Autocomplete,
   Description,
@@ -11,40 +10,41 @@ import {
   Label,
   ListBox,
   SearchField,
-  useFilter
-} from '@vezham/react-v3'
+  useFilter,
+} from "@vezham/react-v3";
+import {useState} from "react";
 
 interface City {
-  name: string
-  country: string
+  name: string;
+  country: string;
 }
 
 export function LocationSearch() {
   const allCities: City[] = [
-    { country: 'USA', name: 'New York' },
-    { country: 'USA', name: 'Los Angeles' },
-    { country: 'USA', name: 'Chicago' },
-    { country: 'UK', name: 'London' },
-    { country: 'France', name: 'Paris' },
-    { country: 'Japan', name: 'Tokyo' },
-    { country: 'Australia', name: 'Sydney' },
-    { country: 'Canada', name: 'Toronto' },
-    { country: 'Germany', name: 'Berlin' },
-    { country: 'Spain', name: 'Madrid' }
-  ]
+    {country: "USA", name: "New York"},
+    {country: "USA", name: "Los Angeles"},
+    {country: "USA", name: "Chicago"},
+    {country: "UK", name: "London"},
+    {country: "France", name: "Paris"},
+    {country: "Japan", name: "Tokyo"},
+    {country: "Australia", name: "Sydney"},
+    {country: "Canada", name: "Toronto"},
+    {country: "Germany", name: "Berlin"},
+    {country: "Spain", name: "Madrid"},
+  ];
 
-  const [selectedKey, setSelectedKey] = useState<Key | null>(null)
-  const [isLoading, setIsLoading] = useState(false)
-  const { contains } = useFilter({ sensitivity: 'base' })
+  const [selectedKey, setSelectedKey] = useState<Key | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const {contains} = useFilter({sensitivity: "base"});
 
   // Simulate async filtering
   const customFilter = (text: string, inputValue: string) => {
-    if (!inputValue) return true
-    setIsLoading(true)
-    setTimeout(() => setIsLoading(false), 300)
+    if (!inputValue) return true;
+    setIsLoading(true);
+    setTimeout(() => setIsLoading(false), 300);
 
-    return contains(text, inputValue)
-  }
+    return contains(text, inputValue);
+  };
 
   return (
     <Autocomplete
@@ -52,7 +52,8 @@ export function LocationSearch() {
       placeholder="Search for a city"
       selectionMode="single"
       value={selectedKey}
-      onChange={setSelectedKey}>
+      onChange={setSelectedKey}
+    >
       <Label>City</Label>
       <Autocomplete.Trigger>
         <Autocomplete.Value />
@@ -61,11 +62,7 @@ export function LocationSearch() {
       </Autocomplete.Trigger>
       <Autocomplete.Popover>
         <Autocomplete.Filter filter={customFilter}>
-          <SearchField
-            autoFocus
-            aria-label="Search cities"
-            name="search"
-            variant="secondary">
+          <SearchField autoFocus aria-label="Search cities" name="search" variant="secondary">
             <SearchField.Group>
               <SearchField.SearchIcon />
               <SearchField.Input placeholder="Search cities..." />
@@ -74,15 +71,11 @@ export function LocationSearch() {
           </SearchField>
           <ListBox
             renderEmptyState={() => (
-              <EmptyState>
-                {isLoading ? 'Searching...' : 'No cities found'}
-              </EmptyState>
-            )}>
-            {allCities.map(city => (
-              <ListBox.Item
-                key={city.name}
-                id={city.name}
-                textValue={city.name}>
+              <EmptyState>{isLoading ? "Searching..." : "No cities found"}</EmptyState>
+            )}
+          >
+            {allCities.map((city) => (
+              <ListBox.Item key={city.name} id={city.name} textValue={city.name}>
                 <div className="flex flex-col">
                   <Label>{city.name}</Label>
                   <Description>{city.country}</Description>
@@ -94,5 +87,5 @@ export function LocationSearch() {
         </Autocomplete.Filter>
       </Autocomplete.Popover>
     </Autocomplete>
-  )
+  );
 }

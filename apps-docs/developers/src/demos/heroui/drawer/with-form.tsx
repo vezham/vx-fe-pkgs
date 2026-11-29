@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Button, Drawer, Input, Label, TextField } from '@vezham/react-v3'
+import {Button, Drawer, Input, Label, TextField} from "@vezham/react-v3";
 
 export function WithForm() {
   return (
@@ -24,10 +24,7 @@ export function WithForm() {
                 </TextField>
                 <TextField className="w-full" name="bio">
                   <Label>Bio</Label>
-                  <Input
-                    placeholder="Tell us about yourself"
-                    variant="secondary"
-                  />
+                  <Input placeholder="Tell us about yourself" variant="secondary" />
                 </TextField>
               </form>
             </Drawer.Body>
@@ -41,5 +38,5 @@ export function WithForm() {
         </Drawer.Content>
       </Drawer.Backdrop>
     </Drawer>
-  )
+  );
 }

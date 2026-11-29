@@ -1,8 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { FloppyDisk } from '@gravity-ui/icons'
-
+import {FloppyDisk} from "@gravity-ui/icons";
 import {
   Button,
   Description,
@@ -13,20 +12,20 @@ import {
   Input,
   Label,
   TextArea,
-  TextField
-} from '@vezham/react-v3'
+  TextField,
+} from "@vezham/react-v3";
 
 const shell =
-  'rounded-xl border border-border/70 bg-linear-to-b from-neutral-50/90 to-white p-4 ring-1 ring-black/5 dark:from-neutral-900/80 dark:to-neutral-900 dark:ring-white/10'
+  "rounded-xl border border-border/70 bg-linear-to-b from-neutral-50/90 to-white p-4 ring-1 ring-black/5 dark:from-neutral-900/80 dark:to-neutral-900 dark:ring-white/10";
 
 const field =
-  'rounded-xl border border-border/80 bg-surface shadow-sm ring-1 ring-black/5 transition-[box-shadow,border-color] focus-visible:ring-2 focus-visible:ring-neutral-400/25 dark:ring-white/10 dark:focus-visible:ring-neutral-500/30'
+  "rounded-xl border border-border/80 bg-surface shadow-sm ring-1 ring-black/5 transition-[box-shadow,border-color] focus-visible:ring-2 focus-visible:ring-neutral-400/25 dark:ring-white/10 dark:focus-visible:ring-neutral-500/30";
 
 export function CustomStyles() {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    alert('Form submitted successfully!')
-  }
+    e.preventDefault();
+    alert("Form submitted successfully!");
+  };
 
   return (
     <Form className="w-full max-w-96" onSubmit={onSubmit}>
@@ -41,13 +40,14 @@ export function CustomStyles() {
           <TextField
             isRequired
             name="name"
-            validate={value => {
+            validate={(value) => {
               if (value.length < 3) {
-                return 'Name must be at least 3 characters'
+                return "Name must be at least 3 characters";
               }
 
-              return null
-            }}>
+              return null;
+            }}
+          >
             <Label>Name</Label>
             <Input className={field} placeholder="John Doe" />
             <FieldError />
@@ -60,18 +60,16 @@ export function CustomStyles() {
           <TextField
             isRequired
             name="bio"
-            validate={value => {
+            validate={(value) => {
               if (value.length < 10) {
-                return 'Bio must be at least 10 characters'
+                return "Bio must be at least 10 characters";
               }
 
-              return null
-            }}>
+              return null;
+            }}
+          >
             <Label>Bio</Label>
-            <TextArea
-              className={field}
-              placeholder="Tell us about yourself..."
-            />
+            <TextArea className={field} placeholder="Tell us about yourself..." />
             <Description>Minimum 10 characters</Description>
             <FieldError />
           </TextField>
@@ -87,5 +85,5 @@ export function CustomStyles() {
         </Fieldset.Actions>
       </Fieldset>
     </Form>
-  )
+  );
 }

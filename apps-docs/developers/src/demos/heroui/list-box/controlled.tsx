@@ -1,25 +1,26 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Check } from '@gravity-ui/icons'
-import { useState } from 'react'
+import type {Selection} from "@vezham/react-v3";
 
-import type { Selection } from '@vezham/react-v3'
-import { Avatar, Description, Label, ListBox, Surface } from '@vezham/react-v3'
+import {Check} from "@gravity-ui/icons";
+import {Avatar, Description, Label, ListBox, Surface} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function Controlled() {
-  const [selected, setSelected] = useState<Selection>(new Set(['1']))
+  const [selected, setSelected] = useState<Selection>(new Set(["1"]));
 
-  const selectedItems = Array.from(selected)
+  const selectedItems = Array.from(selected);
 
   return (
     <div className="space-y-4">
-      <Surface className="shadow-surface w-[256px] rounded-3xl">
+      <Surface className="w-[256px] rounded-3xl shadow-surface">
         <ListBox
           aria-label="Users"
           selectedKeys={selected}
           selectionMode="multiple"
-          onSelectionChange={setSelected}>
+          onSelectionChange={setSelected}
+        >
           <ListBox.Item id="1" textValue="Bob">
             <Avatar size="sm">
               <Avatar.Image
@@ -33,10 +34,8 @@ export function Controlled() {
               <Description>bob@heroui.com</Description>
             </div>
             <ListBox.ItemIndicator>
-              {({ isSelected }) =>
-                isSelected ? (
-                  <Check className="text-accent-soft-foreground size-4" />
-                ) : null
+              {({isSelected}) =>
+                isSelected ? <Check className="size-4 text-accent-soft-foreground" /> : null
               }
             </ListBox.ItemIndicator>
           </ListBox.Item>
@@ -53,10 +52,8 @@ export function Controlled() {
               <Description>fred@heroui.com</Description>
             </div>
             <ListBox.ItemIndicator>
-              {({ isSelected }) =>
-                isSelected ? (
-                  <Check className="text-accent-soft-foreground size-4" />
-                ) : null
+              {({isSelected}) =>
+                isSelected ? <Check className="size-4 text-accent-soft-foreground" /> : null
               }
             </ListBox.ItemIndicator>
           </ListBox.Item>
@@ -73,18 +70,16 @@ export function Controlled() {
               <Description>martha@heroui.com</Description>
             </div>
             <ListBox.ItemIndicator>
-              {({ isSelected }) =>
-                isSelected ? (
-                  <Check className="text-accent-soft-foreground size-4" />
-                ) : null
+              {({isSelected}) =>
+                isSelected ? <Check className="size-4 text-accent-soft-foreground" /> : null
               }
             </ListBox.ItemIndicator>
           </ListBox.Item>
         </ListBox>
       </Surface>
-      <p className="text-muted text-sm">
-        Selected: {selectedItems.length > 0 ? selectedItems.join(', ') : 'None'}
+      <p className="text-sm text-muted">
+        Selected: {selectedItems.length > 0 ? selectedItems.join(", ") : "None"}
       </p>
     </div>
-  )
+  );
 }

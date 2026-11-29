@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Sparkles } from '@gravity-ui/icons'
-
-import { Button, Modal } from '@vezham/react-v3'
+import {Sparkles} from "@gravity-ui/icons";
+import {Button, Modal} from "@vezham/react-v3";
 
 export function CustomBackdrop() {
   return (
@@ -11,7 +10,8 @@ export function CustomBackdrop() {
       <Button variant="secondary">Custom Backdrop</Button>
       <Modal.Backdrop
         className="bg-linear-to-t from-black/80 via-black/40 to-transparent dark:from-zinc-800/80 dark:via-zinc-800/40"
-        variant="blur">
+        variant="blur"
+      >
         <Modal.Container>
           <Modal.Dialog className="sm:max-w-[360px]">
             <Modal.Header className="items-center text-center">
@@ -22,10 +22,9 @@ export function CustomBackdrop() {
             </Modal.Header>
             <Modal.Body>
               <p>
-                This backdrop features a sophisticated gradient that transitions
-                from a dark color at the bottom to complete transparency at the
-                top, combined with a smooth blur effect. The gradient
-                automatically adapts its intensity for optimal contrast in both
+                This backdrop features a sophisticated gradient that transitions from a dark color
+                at the bottom to complete transparency at the top, combined with a smooth blur
+                effect. The gradient automatically adapts its intensity for optimal contrast in both
                 light and dark modes.
               </p>
             </Modal.Body>
@@ -42,5 +41,5 @@ export function CustomBackdrop() {
         </Modal.Container>
       </Modal.Backdrop>
     </Modal>
-  )
+  );
 }

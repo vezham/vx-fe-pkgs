@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Separator } from '@vezham/react-v3'
+import {Separator} from "@vezham/react-v3";
 
 export function Vertical() {
   return (
@@ -10,5 +10,5 @@ export function Vertical() {
       <Separator orientation="vertical" />
       <div>Source</div>
     </div>
-  )
+  );
 }

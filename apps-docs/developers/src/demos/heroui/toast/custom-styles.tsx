@@ -1,7 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import type { ToastContentValue } from '@vezham/react-v3'
+import type {ToastContentValue} from "@vezham/react-v3";
+
 import {
   Button,
   Toast,
@@ -9,23 +10,24 @@ import {
   ToastDescription,
   ToastIndicator,
   ToastQueue,
-  ToastTitle
-} from '@vezham/react-v3'
+  ToastTitle,
+} from "@vezham/react-v3";
 
 export function CustomStyles() {
-  const queue = new ToastQueue()
+  const queue = new ToastQueue();
 
   return (
     <div className="flex flex-col items-center gap-4">
       <Toast.Provider placement="bottom" queue={queue}>
-        {({ toast: toastItem }) => {
-          const content = toastItem.content as ToastContentValue
+        {({toast: toastItem}) => {
+          const content = toastItem.content as ToastContentValue;
 
           return (
             <Toast
-              className="border-border/80 bg-surface rounded-xl border shadow-lg ring-1 ring-black/5 dark:ring-white/10"
+              className="rounded-xl border border-border/80 bg-surface shadow-lg ring-1 ring-black/5 dark:ring-white/10"
               toast={toastItem}
-              variant={content.variant}>
+              variant={content.variant}
+            >
               <ToastContent>
                 <div className="flex items-center gap-2.5">
                   <ToastIndicator
@@ -47,7 +49,7 @@ export function CustomStyles() {
                 </div>
               </ToastContent>
             </Toast>
-          )
+          );
         }}
       </Toast.Provider>
       <Button
@@ -55,13 +57,14 @@ export function CustomStyles() {
         variant="secondary"
         onPress={() => {
           queue.add({
-            description: 'Draft synced',
-            title: 'Saved',
-            variant: 'default'
-          })
-        }}>
+            description: "Draft synced",
+            title: "Saved",
+            variant: "default",
+          });
+        }}
+      >
         Show toast
       </Button>
     </div>
-  )
+  );
 }

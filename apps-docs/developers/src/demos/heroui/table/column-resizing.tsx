@@ -1,19 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Chip, Table } from '@vezham/react-v3'
+import {Chip, Table} from "@vezham/react-v3";
 
 export function ColumnResizing() {
   return (
     <Table>
       <Table.ResizableContainer>
-        <Table.Content
-          aria-label="Table with resizable columns"
-          className="min-w-[700px]">
+        <Table.Content aria-label="Table with resizable columns" className="min-w-[700px]">
           <Table.Header>
-            <Table.Column
-              isRowHeader
-              defaultWidth="1fr"
-              id="name"
-              minWidth={160}>
+            <Table.Column isRowHeader defaultWidth="1fr" id="name" minWidth={160}>
               Name
               <Table.ColumnResizer />
             </Table.Column>
@@ -84,5 +78,5 @@ export function ColumnResizing() {
         </Table.Content>
       </Table.ResizableContainer>
     </Table>
-  )
+  );
 }

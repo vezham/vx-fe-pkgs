@@ -10,26 +10,23 @@ links:
   figma: true
 ---
 
-import {
-  ComponentPreview,
-  RelatedComponents
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { ComponentPreview, RelatedComponents } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
 
 ## Usage
 
-```tsx
-import { Label, Switch, SwitchGroup } from '@heroui/react'
-```
 
 <ComponentPreview
   name="switch-basic">
 
-```tsx
-import { Switch } from '@vezham/react-v3'
+````tsx
+import type {SwitchProps} from "@vezham/react-v3";
 
-export function Basic() {
+import {Switch} from "@vezham/react-v3";
+
+export function Basic(props: SwitchProps) {
   return (
-    <Switch>
+    <Switch {...props}>
       <Switch.Content>
         <Switch.Control>
           <Switch.Thumb />
@@ -37,22 +34,23 @@ export function Basic() {
         Enable notifications
       </Switch.Content>
     </Switch>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ## Anatomy
 
 ```tsx
-import { Description, Label, Switch } from '@heroui/react'
+import { Switch, Label, Description } from '@heroui/react';
 
 export default () => (
   <Switch>
     <Switch.Control>
       <Switch.Thumb>
-        <Switch.Icon /> {/* Optional */}
+        <Switch.Icon/> {/* Optional */}
       </Switch.Thumb>
     </Switch.Control>
     <Switch.Content>
@@ -60,13 +58,13 @@ export default () => (
       <Description /> {/* Optional */}
     </Switch.Content>
   </Switch>
-)
+);
 ```
 
 For grouping multiple switches, use the `SwitchGroup` component:
 
 ```tsx
-import { Label, Switch, SwitchGroup } from '@heroui/react'
+import { Switch, SwitchGroup, Label } from '@heroui/react';
 
 export default () => (
   <SwitchGroup>
@@ -83,18 +81,19 @@ export default () => (
       <Label>Option 2</Label>
     </Switch>
   </SwitchGroup>
-)
+);
 ```
 
 ## Examples
 
 ### Sizes
 
+
 <ComponentPreview
   name="switch-sizes">
 
-```tsx
-import { Switch } from '@vezham/react-v3'
+````tsx
+import {Switch} from "@vezham/react-v3";
 
 export function Sizes() {
   return (
@@ -124,19 +123,21 @@ export function Sizes() {
         </Switch.Content>
       </Switch>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### With Icons
+
 
 <ComponentPreview
   name="switch-with-icons">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
 import {
   BellFill,
@@ -148,48 +149,46 @@ import {
   Power,
   Sun,
   VolumeFill,
-  VolumeSlashFill
-} from '@gravity-ui/icons'
-
-import { Switch } from '@vezham/react-v3'
+  VolumeSlashFill,
+} from "@gravity-ui/icons";
+import {Switch} from "@vezham/react-v3";
 
 export function WithIcons() {
   const icons = {
     check: {
       off: Power,
       on: Check,
-      selectedControlClass: 'bg-green-500/80'
+      selectedControlClass: "bg-green-500/80",
     },
     darkMode: {
       off: Moon,
       on: Sun,
-      selectedControlClass: ''
+      selectedControlClass: "",
     },
     microphone: {
       off: Microphone,
       on: MicrophoneSlash,
-      selectedControlClass: 'bg-red-500/80'
+      selectedControlClass: "bg-red-500/80",
     },
     notification: {
       off: BellSlash,
       on: BellFill,
-      selectedControlClass: 'bg-purple-500/80'
+      selectedControlClass: "bg-purple-500/80",
     },
     volume: {
       off: VolumeFill,
       on: VolumeSlashFill,
-      selectedControlClass: 'bg-blue-500/80'
-    }
-  }
+      selectedControlClass: "bg-blue-500/80",
+    },
+  };
 
   return (
     <div className="flex gap-3">
       {Object.entries(icons).map(([key, value]) => (
         <Switch key={key} defaultSelected aria-label={key} size="lg">
-          {({ isSelected }) => (
+          {({isSelected}) => (
             <Switch.Content>
-              <Switch.Control
-                className={isSelected ? value.selectedControlClass : ''}>
+              <Switch.Control className={isSelected ? value.selectedControlClass : ""}>
                 <Switch.Thumb>
                   <Switch.Icon>
                     {isSelected ? (
@@ -205,19 +204,21 @@ export function WithIcons() {
         </Switch>
       ))}
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Disabled
+
 
 <ComponentPreview
   name="switch-disabled">
 
-```tsx
-import { Switch } from '@vezham/react-v3'
+````tsx
+import {Switch} from "@vezham/react-v3";
 
 export function Disabled() {
   return (
@@ -229,19 +230,21 @@ export function Disabled() {
         Enable notifications
       </Switch.Content>
     </Switch>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Without Label
+
 
 <ComponentPreview
   name="switch-without-label">
 
-```tsx
-import { Switch } from '@vezham/react-v3'
+````tsx
+import {Switch} from "@vezham/react-v3";
 
 export function WithoutLabel() {
   return (
@@ -252,19 +255,21 @@ export function WithoutLabel() {
         </Switch.Control>
       </Switch.Content>
     </Switch>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### With Description
+
 
 <ComponentPreview
   name="switch-with-description">
 
-```tsx
-import { Description, Switch } from '@vezham/react-v3'
+````tsx
+import {Description, Switch} from "@vezham/react-v3";
 
 export function WithDescription() {
   return (
@@ -279,19 +284,21 @@ export function WithDescription() {
         <Description>Allow others to see your profile information</Description>
       </Switch>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Default Selected
+
 
 <ComponentPreview
   name="switch-default-selected">
 
-```tsx
-import { Switch } from '@vezham/react-v3'
+````tsx
+import {Switch} from "@vezham/react-v3";
 
 export function DefaultSelected() {
   return (
@@ -303,26 +310,27 @@ export function DefaultSelected() {
         Enable notifications
       </Switch.Content>
     </Switch>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Controlled
+
 
 <ComponentPreview
   name="switch-controlled">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import React from 'react'
-
-import { Switch } from '@vezham/react-v3'
+import {Switch} from "@vezham/react-v3";
+import React from "react";
 
 export function Controlled() {
-  const [isSelected, setIsSelected] = React.useState(false)
+  const [isSelected, setIsSelected] = React.useState(false);
 
   return (
     <div className="flex flex-col gap-4">
@@ -334,23 +342,23 @@ export function Controlled() {
           Enable notifications
         </Switch.Content>
       </Switch>
-      <p className="text-muted text-sm">
-        Switch is {isSelected ? 'on' : 'off'}
-      </p>
+      <p className="text-sm text-muted">Switch is {isSelected ? "on" : "off"}</p>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Label Position
+
 
 <ComponentPreview
   name="switch-label-position">
 
-```tsx
-import { Switch } from '@vezham/react-v3'
+````tsx
+import {Switch} from "@vezham/react-v3";
 
 export function LabelPosition() {
   return (
@@ -372,19 +380,21 @@ export function LabelPosition() {
         </Switch.Content>
       </Switch>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Group
+
 
 <ComponentPreview
   name="switch-group">
 
-```tsx
-import { Switch, SwitchGroup } from '@vezham/react-v3'
+````tsx
+import {Switch, SwitchGroup} from "@vezham/react-v3";
 
 export function Group() {
   return (
@@ -414,19 +424,21 @@ export function Group() {
         </Switch.Content>
       </Switch>
     </SwitchGroup>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Group Horizontal
+
 
 <ComponentPreview
   name="switch-group-horizontal">
 
-```tsx
-import { Switch, SwitchGroup } from '@vezham/react-v3'
+````tsx
+import {Switch, SwitchGroup} from "@vezham/react-v3";
 
 export function GroupHorizontal() {
   return (
@@ -456,35 +468,36 @@ export function GroupHorizontal() {
         </Switch.Content>
       </Switch>
     </SwitchGroup>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Form Integration
+
 
 <ComponentPreview
   name="switch-form">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import React from 'react'
-
-import { Button, Switch, SwitchGroup } from '@vezham/react-v3'
+import {Button, Switch, SwitchGroup} from "@vezham/react-v3";
+import React from "react";
 
 export function Form() {
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const formData = new FormData(e.target as HTMLFormElement)
+    e.preventDefault();
+    const formData = new FormData(e.target as HTMLFormElement);
 
     alert(
       `Form submitted with:\n${Array.from(formData.entries())
         .map(([key, value]) => `${key}: ${value}`)
-        .join('\n')}`
-    )
-  }
+        .join("\n")}`,
+    );
+  };
 
   return (
     <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
@@ -518,53 +531,57 @@ export function Form() {
         Submit
       </Button>
     </form>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Render Props
+
 
 <ComponentPreview
   name="switch-render-props">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Switch } from '@vezham/react-v3'
+import {Switch} from "@vezham/react-v3";
 
 export function RenderProps() {
   return (
     <Switch>
-      {({ isSelected }) => (
+      {({isSelected}) => (
         <Switch.Content>
           <Switch.Control>
             <Switch.Thumb />
           </Switch.Control>
-          {isSelected ? 'Enabled' : 'Disabled'}
+          {isSelected ? "Enabled" : "Disabled"}
         </Switch.Content>
       )}
     </Switch>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Render Function
+
 
 <ComponentPreview
   name="switch-render-function">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Switch } from '@vezham/react-v3'
+import {Switch} from "@vezham/react-v3";
 
 export function RenderFunction() {
   return (
-    <Switch render={props => <div {...props} data-custom="foo" />}>
+    <Switch render={(props) => <div {...props} data-custom="foo" />}>
       <Switch.Content>
         <Switch.Control>
           <Switch.Thumb />
@@ -572,22 +589,24 @@ export function RenderFunction() {
         Enable notifications
       </Switch.Content>
     </Switch>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ## Customization
 
 ### Tailwind CSS
 
+
 <ComponentPreview name="switch-custom-styles">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Description, Label, Switch } from '@vezham/react-v3'
+import {Description, Label, Switch} from "@vezham/react-v3";
 
 export function CustomStyles() {
   return (
@@ -602,11 +621,12 @@ export function CustomStyles() {
         </div>
       </Switch.Content>
     </Switch>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ### Global CSS
 
@@ -616,7 +636,7 @@ To customize the Switch component classes, you can use the `@layer components` d
 ```css
 @layer components {
   .switch {
-    @apply inline-flex items-center gap-3;
+    @apply inline-flex gap-3 items-center;
   }
 
   .switch__control {
@@ -639,7 +659,7 @@ To customize the Switch component classes, you can use the `@layer components` d
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://getbem.com/) methodology to ensure component variants and states are reusable and easy to customize.
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
 
@@ -681,48 +701,48 @@ The switch supports both CSS pseudo-classes and data attributes for flexibility:
 
 Inherits from [React Aria Switch](https://react-spectrum.adobe.com/react-aria/Switch.html).
 
-| Prop                 | Type                                                                      | Default    | Description                                                       |
-| -------------------- | ------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------- |
-| `size`               | `'sm' \| 'md' \| 'lg'`                                                    | `'md'`     | The size of the switch                                            |
-| `isSelected`         | `boolean`                                                                 | `false`    | Whether the switch is on                                          |
-| `defaultSelected`    | `boolean`                                                                 | `false`    | Whether the switch is on by default (uncontrolled)                |
-| `isDisabled`         | `boolean`                                                                 | `false`    | Whether the switch is disabled                                    |
-| `isInvalid`          | `boolean`                                                                 | `false`    | Whether the switch is invalid                                     |
-| `isReadOnly`         | `boolean`                                                                 | `false`    | Whether the switch is read only                                   |
-| `isRequired`         | `boolean`                                                                 | `false`    | Whether the switch must be selected                               |
-| `validate`           | `(value: boolean) => ValidationError \| true \| null \| undefined`        | -          | Custom validation function                                        |
-| `validationBehavior` | `'native' \| 'aria'`                                                      | `'native'` | Whether to use native HTML form validation or ARIA                |
-| `name`               | `string`                                                                  | -          | The name of the input element, used when submitting an HTML form  |
-| `value`              | `string`                                                                  | -          | The value of the input element, used when submitting an HTML form |
-| `onChange`           | `(isSelected: boolean) => void`                                           | -          | Handler called when the switch value changes                      |
-| `onPress`            | `(e: PressEvent) => void`                                                 | -          | Handler called when the switch is pressed                         |
-| `children`           | `React.ReactNode \| (values: SwitchRenderProps) => React.ReactNode`       | -          | Switch content or render prop                                     |
-| `render`             | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, SwitchRenderProps>` | -          | Overrides the default DOM element with a custom render function.  |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | The size of the switch |
+| `isSelected` | `boolean` | `false` | Whether the switch is on |
+| `defaultSelected` | `boolean` | `false` | Whether the switch is on by default (uncontrolled) |
+| `isDisabled` | `boolean` | `false` | Whether the switch is disabled |
+| `isInvalid` | `boolean` | `false` | Whether the switch is invalid |
+| `isReadOnly` | `boolean` | `false` | Whether the switch is read only |
+| `isRequired` | `boolean` | `false` | Whether the switch must be selected |
+| `validate` | `(value: boolean) => ValidationError \| true \| null \| undefined` | - | Custom validation function |
+| `validationBehavior` | `'native' \| 'aria'` | `'native'` | Whether to use native HTML form validation or ARIA |
+| `name` | `string` | - | The name of the input element, used when submitting an HTML form |
+| `value` | `string` | - | The value of the input element, used when submitting an HTML form |
+| `onChange` | `(isSelected: boolean) => void` | - | Handler called when the switch value changes |
+| `onPress` | `(e: PressEvent) => void` | - | Handler called when the switch is pressed |
+| `children` | `React.ReactNode \| (values: SwitchRenderProps) => React.ReactNode` | - | Switch content or render prop |
+| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, SwitchRenderProps>` | - | Overrides the default DOM element with a custom render function.|
 
 ### Render Props
 
 When using the render prop pattern, these values are provided:
 
-| Prop             | Type      | Description                             |
-| ---------------- | --------- | --------------------------------------- |
-| `isSelected`     | `boolean` | Whether the switch is currently on      |
-| `isHovered`      | `boolean` | Whether the switch is hovered           |
-| `isPressed`      | `boolean` | Whether the switch is currently pressed |
-| `isFocused`      | `boolean` | Whether the switch is focused           |
-| `isFocusVisible` | `boolean` | Whether the switch is keyboard focused  |
-| `isDisabled`     | `boolean` | Whether the switch is disabled          |
-| `isReadOnly`     | `boolean` | Whether the switch is read only         |
-| `isInvalid`      | `boolean` | Whether the switch is invalid           |
-| `isRequired`     | `boolean` | Whether the switch is required          |
-| `state`          | `-`       | State of the switch.                    |
+| Prop | Type | Description |
+|------|------|-------------|
+| `isSelected` | `boolean` | Whether the switch is currently on |
+| `isHovered` | `boolean` | Whether the switch is hovered |
+| `isPressed` | `boolean` | Whether the switch is currently pressed |
+| `isFocused` | `boolean` | Whether the switch is focused |
+| `isFocusVisible` | `boolean` | Whether the switch is keyboard focused |
+| `isDisabled` | `boolean` | Whether the switch is disabled |
+| `isReadOnly` | `boolean` | Whether the switch is read only |
+| `isInvalid` | `boolean` | Whether the switch is invalid |
+| `isRequired` | `boolean` | Whether the switch is required |
+| `state` | `-` | State of the switch. |
 
 ### SwitchGroup
 
-| Prop          | Type                         | Default      | Description                         |
-| ------------- | ---------------------------- | ------------ | ----------------------------------- |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
 | `orientation` | `'horizontal' \| 'vertical'` | `'vertical'` | The orientation of the switch group |
-| `children`    | `React.ReactNode`            | -            | The switch items to render          |
-| `className`   | `string`                     | -            | Additional CSS class names          |
+| `children` | `React.ReactNode` | - | The switch items to render |
+| `className` | `string` | - | Additional CSS class names |
 
 ## Related Components
 

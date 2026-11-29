@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Key} from "@vezham/react-v3";
 
-import type { Key } from '@vezham/react-v3'
 import {
   Autocomplete,
   EmptyState,
@@ -12,25 +11,26 @@ import {
   SearchField,
   Tag,
   TagGroup,
-  useFilter
-} from '@vezham/react-v3'
+  useFilter,
+} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function MultipleSelect() {
-  const [selectedKeys, setSelectedKeys] = useState<Key[]>([])
-  const { contains } = useFilter({ sensitivity: 'base' })
+  const [selectedKeys, setSelectedKeys] = useState<Key[]>([]);
+  const {contains} = useFilter({sensitivity: "base"});
 
   const items = [
-    { id: 'california', name: 'California' },
-    { id: 'texas', name: 'Texas' },
-    { id: 'florida', name: 'Florida' },
-    { id: 'new-york', name: 'New York' },
-    { id: 'illinois', name: 'Illinois' },
-    { id: 'pennsylvania', name: 'Pennsylvania' }
-  ]
+    {id: "california", name: "California"},
+    {id: "texas", name: "Texas"},
+    {id: "florida", name: "Florida"},
+    {id: "new-york", name: "New York"},
+    {id: "illinois", name: "Illinois"},
+    {id: "pennsylvania", name: "Pennsylvania"},
+  ];
 
   const onRemoveTags = (keys: Set<Key>) => {
-    setSelectedKeys(prev => prev.filter(key => !keys.has(key)))
-  }
+    setSelectedKeys((prev) => prev.filter((key) => !keys.has(key)));
+  };
 
   return (
     <Autocomplete
@@ -38,34 +38,35 @@ export function MultipleSelect() {
       placeholder="Select states"
       selectionMode="multiple"
       value={selectedKeys}
-      onChange={keys => setSelectedKeys(keys as Key[])}>
+      onChange={(keys) => setSelectedKeys(keys as Key[])}
+    >
       <Label>States</Label>
       <Autocomplete.Trigger>
         <Autocomplete.Value>
-          {({ defaultChildren, isPlaceholder, state }) => {
+          {({defaultChildren, isPlaceholder, state}) => {
             if (isPlaceholder || state.selectedItems.length === 0) {
-              return defaultChildren
+              return defaultChildren;
             }
 
-            const selectedItemsKeys = state.selectedItems.map(item => item.key)
+            const selectedItemsKeys = state.selectedItems.map((item) => item.key);
 
             return (
               <TagGroup size="sm" onRemove={onRemoveTags}>
                 <TagGroup.List>
-                  {selectedItemsKeys.map(selectedItemKey => {
-                    const item = items.find(s => s.id === selectedItemKey)
+                  {selectedItemsKeys.map((selectedItemKey) => {
+                    const item = items.find((s) => s.id === selectedItemKey);
 
-                    if (!item) return null
+                    if (!item) return null;
 
                     return (
                       <Tag key={item.id} id={item.id}>
                         {item.name}
                       </Tag>
-                    )
+                    );
                   })}
                 </TagGroup.List>
               </TagGroup>
-            )
+            );
           }}
         </Autocomplete.Value>
         <Autocomplete.ClearButton />
@@ -73,20 +74,15 @@ export function MultipleSelect() {
       </Autocomplete.Trigger>
       <Autocomplete.Popover>
         <Autocomplete.Filter filter={contains}>
-          <SearchField
-            autoFocus
-            aria-label="Search options"
-            name="search"
-            variant="secondary">
+          <SearchField autoFocus aria-label="Search options" name="search" variant="secondary">
             <SearchField.Group>
               <SearchField.SearchIcon />
               <SearchField.Input placeholder="Search..." />
               <SearchField.ClearButton />
             </SearchField.Group>
           </SearchField>
-          <ListBox
-            renderEmptyState={() => <EmptyState>No results found</EmptyState>}>
-            {items.map(item => (
+          <ListBox renderEmptyState={() => <EmptyState>No results found</EmptyState>}>
+            {items.map((item) => (
               <ListBox.Item key={item.id} id={item.id} textValue={item.name}>
                 {item.name}
                 <ListBox.ItemIndicator />
@@ -96,5 +92,5 @@ export function MultipleSelect() {
         </Autocomplete.Filter>
       </Autocomplete.Popover>
     </Autocomplete>
-  )
+  );
 }

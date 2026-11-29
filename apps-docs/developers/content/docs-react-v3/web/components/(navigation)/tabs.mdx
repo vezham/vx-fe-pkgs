@@ -10,24 +10,18 @@ links:
   figma: true
 ---
 
-import {
-  ComponentPreview,
-  RelatedComponents,
-  RelatedShowcases
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { ComponentPreview, RelatedComponents } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
 
 ## Usage
 
-```tsx
-import { Tabs } from '@heroui/react'
-```
 
 <ComponentPreview
   isBgSolid
   name="tabs-basic">
 
-```tsx
-import { Tabs } from '@vezham/react-v3'
+````tsx
+import {Tabs} from "@vezham/react-v3";
 
 export function Basic() {
   return (
@@ -58,16 +52,17 @@ export function Basic() {
         <p>Generate and download detailed reports.</p>
       </Tabs.Panel>
     </Tabs>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ## Anatomy
 
 ```tsx
-import { Tabs } from '@heroui/react'
+import { Tabs } from '@heroui/react';
 
 export default () => (
   <Tabs>
@@ -79,7 +74,7 @@ export default () => (
         </Tabs.Tab>
       </Tabs.List>
     </Tabs.ListContainer>
-    <Tabs.Panel />
+    <Tabs.Panel/>
   </Tabs>
 )
 ```
@@ -88,12 +83,13 @@ export default () => (
 
 ### Vertical
 
+
 <ComponentPreview
   isBgSolid
   name="tabs-vertical">
 
-```tsx
-import { Tabs } from '@vezham/react-v3'
+````tsx
+import {Tabs} from "@vezham/react-v3";
 
 export function Vertical() {
   return (
@@ -120,57 +116,53 @@ export function Vertical() {
       </Tabs.ListContainer>
       <Tabs.Panel className="px-4" id="account">
         <h3 className="mb-2 font-semibold">Account Settings</h3>
-        <p className="text-muted text-sm">
-          Manage your account information and preferences.
-        </p>
+        <p className="text-sm text-muted">Manage your account information and preferences.</p>
       </Tabs.Panel>
       <Tabs.Panel className="px-4" id="security">
         <h3 className="mb-2 font-semibold">Security Settings</h3>
-        <p className="text-muted text-sm">
+        <p className="text-sm text-muted">
           Configure two-factor authentication and password settings.
         </p>
       </Tabs.Panel>
       <Tabs.Panel className="px-4" id="notifications">
         <h3 className="mb-2 font-semibold">Notification Preferences</h3>
-        <p className="text-muted text-sm">
-          Choose how and when you want to receive notifications.
-        </p>
+        <p className="text-sm text-muted">Choose how and when you want to receive notifications.</p>
       </Tabs.Panel>
       <Tabs.Panel className="px-4" id="billing">
         <h3 className="mb-2 font-semibold">Billing Information</h3>
-        <p className="text-muted text-sm">
-          View and manage your subscription and payment methods.
-        </p>
+        <p className="text-sm text-muted">View and manage your subscription and payment methods.</p>
       </Tabs.Panel>
     </Tabs>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ### Overflow
 
 When the tab list exceeds the available space, `Tabs.ListContainer` automatically renders scroll chevrons and fading edges so users can navigate the hidden tabs. This works the same way for both horizontal and vertical orientations.
 
+
 <ComponentPreview
   isBgSolid
   name="tabs-overflow">
 
-```tsx
-import { Tabs } from '@vezham/react-v3'
+````tsx
+import {Tabs} from "@vezham/react-v3";
 
 const items = [
-  { id: 'overview', label: 'Overview' },
-  { id: 'analytics', label: 'Analytics' },
-  { id: 'reports', label: 'Reports' },
-  { id: 'performance', label: 'Performance' },
-  { id: 'engagement', label: 'Engagement' },
-  { id: 'audience', label: 'Audience' },
-  { id: 'acquisition', label: 'Acquisition' },
-  { id: 'retention', label: 'Retention' },
-  { id: 'settings', label: 'Settings' }
-]
+  {id: "overview", label: "Overview"},
+  {id: "analytics", label: "Analytics"},
+  {id: "reports", label: "Reports"},
+  {id: "performance", label: "Performance"},
+  {id: "engagement", label: "Engagement"},
+  {id: "audience", label: "Audience"},
+  {id: "acquisition", label: "Acquisition"},
+  {id: "retention", label: "Retention"},
+  {id: "settings", label: "Settings"},
+];
 
 export function Overflow() {
   return (
@@ -178,7 +170,7 @@ export function Overflow() {
       <Tabs>
         <Tabs.ListContainer>
           <Tabs.List aria-label="Overflow options">
-            {items.map(item => (
+            {items.map((item) => (
               <Tabs.Tab key={item.id} id={item.id}>
                 {item.label}
                 <Tabs.Indicator />
@@ -186,27 +178,29 @@ export function Overflow() {
             ))}
           </Tabs.List>
         </Tabs.ListContainer>
-        {items.map(item => (
+        {items.map((item) => (
           <Tabs.Panel key={item.id} className="pt-4" id={item.id}>
             <p>{item.label} panel content.</p>
           </Tabs.Panel>
         ))}
       </Tabs>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Disabled Tab
+
 
 <ComponentPreview
   isBgSolid
   name="tabs-disabled">
 
-```tsx
-import { Tabs } from '@vezham/react-v3'
+````tsx
+import {Tabs} from "@vezham/react-v3";
 
 export function Disabled() {
   return (
@@ -237,22 +231,24 @@ export function Disabled() {
         <p>This tab is also available for selection.</p>
       </Tabs.Panel>
     </Tabs>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ### With Separator
 
 Add `<Tabs.Separator />` inside each `<Tabs.Tab>` (except the first) to display separator lines between tabs.
 
+
 <ComponentPreview
   isBgSolid
   name="tabs-with-separator">
 
-```tsx
-import { Tabs } from '@vezham/react-v3'
+````tsx
+import {Tabs} from "@vezham/react-v3";
 
 export function WithSeparator() {
   return (
@@ -285,20 +281,22 @@ export function WithSeparator() {
         <p>Generate and download detailed reports.</p>
       </Tabs.Panel>
     </Tabs>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Secondary Variant
+
 
 <ComponentPreview
   isBgSolid
   name="tabs-secondary">
 
-```tsx
-import { Tabs } from '@vezham/react-v3'
+````tsx
+import {Tabs} from "@vezham/react-v3";
 
 export function Secondary() {
   return (
@@ -329,27 +327,26 @@ export function Secondary() {
         <p>Generate and download detailed reports.</p>
       </Tabs.Panel>
     </Tabs>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Secondary Variant Vertical
+
 
 <ComponentPreview
   isBgSolid
   name="tabs-secondary-vertical">
 
-```tsx
-import { Tabs } from '@vezham/react-v3'
+````tsx
+import {Tabs} from "@vezham/react-v3";
 
 export function SecondaryVertical() {
   return (
-    <Tabs
-      className="w-full max-w-lg"
-      orientation="vertical"
-      variant="secondary">
+    <Tabs className="w-full max-w-lg" orientation="vertical" variant="secondary">
       <Tabs.ListContainer>
         <Tabs.List aria-label="Vertical tabs">
           <Tabs.Tab id="account">
@@ -372,34 +369,29 @@ export function SecondaryVertical() {
       </Tabs.ListContainer>
       <Tabs.Panel className="px-4" id="account">
         <h3 className="mb-2 font-semibold">Account Settings</h3>
-        <p className="text-muted text-sm">
-          Manage your account information and preferences.
-        </p>
+        <p className="text-sm text-muted">Manage your account information and preferences.</p>
       </Tabs.Panel>
       <Tabs.Panel className="px-4" id="security">
         <h3 className="mb-2 font-semibold">Security Settings</h3>
-        <p className="text-muted text-sm">
+        <p className="text-sm text-muted">
           Configure two-factor authentication and password settings.
         </p>
       </Tabs.Panel>
       <Tabs.Panel className="px-4" id="notifications">
         <h3 className="mb-2 font-semibold">Notification Preferences</h3>
-        <p className="text-muted text-sm">
-          Choose how and when you want to receive notifications.
-        </p>
+        <p className="text-sm text-muted">Choose how and when you want to receive notifications.</p>
       </Tabs.Panel>
       <Tabs.Panel className="px-4" id="billing">
         <h3 className="mb-2 font-semibold">Billing Information</h3>
-        <p className="text-muted text-sm">
-          View and manage your subscription and payment methods.
-        </p>
+        <p className="text-sm text-muted">View and manage your subscription and payment methods.</p>
       </Tabs.Panel>
     </Tabs>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ### Alignment
 
@@ -407,20 +399,17 @@ Tab content is centered by default. Use `align` to align it to the `start` or `e
 especially useful for vertical, sidebar-style navigation. Individual tabs can still be overridden with
 `className` on `Tabs.Tab`.
 
+
 <ComponentPreview
   isBgSolid
   name="tabs-vertical-alignment">
 
-```tsx
-import { Tabs } from '@vezham/react-v3'
+````tsx
+import {Tabs} from "@vezham/react-v3";
 
 export function VerticalAlignment() {
   return (
-    <Tabs
-      align="start"
-      className="w-full max-w-lg"
-      orientation="vertical"
-      variant="secondary">
+    <Tabs align="start" className="w-full max-w-lg" orientation="vertical" variant="secondary">
       <Tabs.ListContainer>
         <Tabs.List aria-label="Settings">
           <Tabs.Tab id="general">
@@ -447,80 +436,72 @@ export function VerticalAlignment() {
       </Tabs.ListContainer>
       <Tabs.Panel className="px-4" id="general">
         <h3 className="mb-2 font-semibold">General</h3>
-        <p className="text-muted text-sm">
-          Manage your account information and preferences.
-        </p>
+        <p className="text-sm text-muted">Manage your account information and preferences.</p>
       </Tabs.Panel>
       <Tabs.Panel className="px-4" id="billing">
         <h3 className="mb-2 font-semibold">Subscription &amp; Billing</h3>
-        <p className="text-muted text-sm">
-          View and manage your plan and payment methods.
-        </p>
+        <p className="text-sm text-muted">View and manage your plan and payment methods.</p>
       </Tabs.Panel>
       <Tabs.Panel className="px-4" id="appearance">
         <h3 className="mb-2 font-semibold">Appearance</h3>
-        <p className="text-muted text-sm">
-          Choose a theme and adjust the interface density.
-        </p>
+        <p className="text-sm text-muted">Choose a theme and adjust the interface density.</p>
       </Tabs.Panel>
       <Tabs.Panel className="px-4" id="notifications">
         <h3 className="mb-2 font-semibold">Notifications</h3>
-        <p className="text-muted text-sm">
-          Choose how and when you want to receive notifications.
-        </p>
+        <p className="text-sm text-muted">Choose how and when you want to receive notifications.</p>
       </Tabs.Panel>
       <Tabs.Panel className="px-4" id="privacy">
         <h3 className="mb-2 font-semibold">Privacy</h3>
-        <p className="text-muted text-sm">
-          Control what you share and who can see your activity.
-        </p>
+        <p className="text-sm text-muted">Control what you share and who can see your activity.</p>
       </Tabs.Panel>
     </Tabs>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Render Function
+
 
 <ComponentPreview
   name="tabs-render-function">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import type { ComponentProps } from 'react'
+import {Tabs} from "@vezham/react-v3";
+import type {ComponentProps} from "react";
 
-import { Tabs } from '@vezham/react-v3'
-
-const Link = (props: ComponentProps<'a'>) => <a {...props} />
+const Link = (props: ComponentProps<"a">) => <a {...props} />;
 
 export function RenderFunction() {
   return (
-    <Tabs
-      className="w-full max-w-md"
-      render={props => <div {...props} data-custom="foo" />}>
+    <Tabs className="w-full max-w-md" render={(props) => <div {...props} data-custom="foo" />}>
       <Tabs.ListContainer>
         <Tabs.List aria-label="Options">
           <Tabs.Tab
             href="/docs/ui/react-v3/web/getting-started"
             id="getting-started"
-            render={(domProps: any) => <Link {...domProps} />}>
+            render={(domProps: any) => <Link {...domProps} />}
+          >
             Getting Started
             <Tabs.Indicator />
           </Tabs.Tab>
           <Tabs.Tab
             href="/docs/ui/react-v3/web/components"
             id="components"
-            render={(domProps: any) => <Link {...domProps} />}>
+            render={(domProps: any) => <Link {...domProps} />}
+          >
             Components
             <Tabs.Indicator />
           </Tabs.Tab>
           <Tabs.Tab
             href="/docs/ui/react-v3/web/releases"
             id="releases"
-            render={(domProps: any) => <Link {...domProps} />}>
+            render={(domProps: any) => <Link {...domProps} />}
+          >
             Releases
             <Tabs.Indicator />
           </Tabs.Tab>
@@ -536,40 +517,42 @@ export function RenderFunction() {
         <p>Generate and download detailed reports.</p>
       </Tabs.Panel>
     </Tabs>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ## Customization
 
 ### Tailwind CSS
 
+
 <ComponentPreview name="tabs-custom-styles">
 
-```tsx
-import { Tabs } from '@vezham/react-v3'
+````tsx
+import {Tabs} from "@vezham/react-v3";
 
 const listClassName = [
-  'rounded-xl border border-accent/10 bg-accent-soft/30 p-1',
-  '**:data-[slot=tabs-tab]:rounded-lg',
-  '**:data-[slot=tabs-tab]:bg-transparent',
-  '**:data-[slot=tabs-tab]:text-muted',
-  '**:data-[slot=tabs-tab]:opacity-100',
-  '**:data-[slot=tabs-tab]:transition-colors',
-  '**:data-[slot=tabs-tab]:data-[hovered=true]:not-data-[selected=true]:bg-accent-soft',
-  '**:data-[slot=tabs-tab]:data-[hovered=true]:not-data-[selected=true]:text-accent-soft-foreground',
-  '**:data-[slot=tabs-tab]:data-[pressed=true]:not-data-[selected=true]:bg-accent-soft-hover',
-  '**:data-[slot=tabs-tab]:data-[focus-visible=true]:ring-2',
-  '**:data-[slot=tabs-tab]:data-[focus-visible=true]:ring-accent/15',
-  '**:data-[slot=tabs-tab]:data-[selected=true]:font-medium',
-  '**:data-[slot=tabs-tab]:data-[selected=true]:text-accent-foreground',
-  '**:data-[slot=tabs-tab]:shadow-none',
-  '**:data-[slot=tabs-indicator]:rounded-lg',
-  '**:data-[slot=tabs-indicator]:bg-accent',
-  '**:data-[slot=tabs-indicator]:shadow-none'
-].join(' ')
+  "rounded-xl border border-accent/10 bg-accent-soft/30 p-1",
+  "**:data-[slot=tabs-tab]:rounded-lg",
+  "**:data-[slot=tabs-tab]:bg-transparent",
+  "**:data-[slot=tabs-tab]:text-muted",
+  "**:data-[slot=tabs-tab]:opacity-100",
+  "**:data-[slot=tabs-tab]:transition-colors",
+  "**:data-[slot=tabs-tab]:data-[hovered=true]:not-data-[selected=true]:bg-accent-soft",
+  "**:data-[slot=tabs-tab]:data-[hovered=true]:not-data-[selected=true]:text-accent-soft-foreground",
+  "**:data-[slot=tabs-tab]:data-[pressed=true]:not-data-[selected=true]:bg-accent-soft-hover",
+  "**:data-[slot=tabs-tab]:data-[focus-visible=true]:ring-2",
+  "**:data-[slot=tabs-tab]:data-[focus-visible=true]:ring-accent/15",
+  "**:data-[slot=tabs-tab]:data-[selected=true]:font-medium",
+  "**:data-[slot=tabs-tab]:data-[selected=true]:text-accent-foreground",
+  "**:data-[slot=tabs-tab]:shadow-none",
+  "**:data-[slot=tabs-indicator]:rounded-lg",
+  "**:data-[slot=tabs-indicator]:bg-accent",
+  "**:data-[slot=tabs-indicator]:shadow-none",
+].join(" ");
 
 export function CustomStyles() {
   return (
@@ -586,18 +569,19 @@ export function CustomStyles() {
           </Tabs.Tab>
         </Tabs.List>
       </Tabs.ListContainer>
-      <Tabs.Panel className="text-muted pt-3 text-sm" id="monthly">
+      <Tabs.Panel className="pt-3 text-sm text-muted" id="monthly">
         Billed monthly, cancel anytime.
       </Tabs.Panel>
-      <Tabs.Panel className="text-muted pt-3 text-sm" id="yearly">
+      <Tabs.Panel className="pt-3 text-sm text-muted" id="yearly">
         Save 20% with annual billing.
       </Tabs.Panel>
     </Tabs>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ### Global CSS
 
@@ -607,7 +591,7 @@ To customize the Tabs component classes, you can use the `@layer components` dir
 ```css
 @layer components {
   .tabs__list {
-    @apply border-border bg-surface rounded-xl border p-1;
+    @apply rounded-xl border border-border bg-surface p-1;
   }
 
   .tabs__tab {
@@ -615,29 +599,28 @@ To customize the Tabs component classes, you can use the `@layer components` dir
   }
 
   .tabs__indicator {
-    @apply bg-foreground rounded-lg shadow-sm;
+    @apply rounded-lg bg-foreground shadow-sm;
   }
 
   .tabs--secondary > .tabs__list-container > .tabs__list {
-    @apply border-border border-b bg-transparent p-0;
+    @apply border-b border-border bg-transparent p-0;
   }
 
   .tabs--secondary > .tabs__list-container .tabs__indicator {
-    @apply bg-accent rounded-none;
+    @apply rounded-none bg-accent;
   }
 }
 ```
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://getbem.com/) methodology to ensure component variants and states are reusable and easy to customize.
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
 
 The Tabs component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/tabs.css)):
 
 #### Base Classes [!toc]
-
 - `.tabs` - Base tabs container
 - `.tabs__list-container` - Tab list container wrapper
 - `.tabs__list-container__scroller` - Scrollable wrapper around the tab list (handles overflow and fading edges)
@@ -650,16 +633,13 @@ The Tabs component uses these CSS classes ([View source styles](https://github.c
 - `.tabs__indicator` - Tab indicator
 
 #### Orientation Attributes [!toc]
-
 - `.tabs[data-orientation="horizontal"]` - Horizontal tab layout (default)
 - `.tabs[data-orientation="vertical"]` - Vertical tab layout
 
 #### Variant Classes [!toc]
-
 - `.tabs--secondary` - Secondary variant with underline indicator
 
 #### Alignment Classes [!toc]
-
 - `.tabs--align-start` - Aligns tab content to the start
 - `.tabs--align-end` - Aligns tab content to the end
 
@@ -676,51 +656,47 @@ The component supports both CSS pseudo-classes and data attributes:
 
 ### Tabs
 
-| Prop                 | Type                                                                    | Default        | Description                                                                                  |
-| -------------------- | ----------------------------------------------------------------------- | -------------- | -------------------------------------------------------------------------------------------- |
-| `variant`            | `"primary" \| "secondary"`                                              | `"primary"`    | Visual style variant. Primary uses a filled indicator, secondary uses an underline indicator |
-| `orientation`        | `"horizontal" \| "vertical"`                                            | `"horizontal"` | Tab layout orientation                                                                       |
-| `align`              | `"start" \| "center" \| "end"`                                          | `"center"`     | Alignment of the content inside each tab                                                     |
-| `selectedKey`        | `string`                                                                | -              | Controlled selected tab key                                                                  |
-| `defaultSelectedKey` | `string`                                                                | -              | Default selected tab key                                                                     |
-| `onSelectionChange`  | `(key: Key) => void`                                                    | -              | Selection change handler                                                                     |
-| `className`          | `string`                                                                | -              | Additional CSS classes                                                                       |
-| `render`             | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, TabsRenderProps>` | -              | Overrides the default DOM element with a custom render function.                             |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `variant` | `"primary" \| "secondary"` | `"primary"` | Visual style variant. Primary uses a filled indicator, secondary uses an underline indicator |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Tab layout orientation |
+| `align` | `"start" \| "center" \| "end"` | `"center"` | Alignment of the content inside each tab |
+| `selectedKey` | `string` | - | Controlled selected tab key |
+| `defaultSelectedKey` | `string` | - | Default selected tab key |
+| `onSelectionChange` | `(key: Key) => void` | - | Selection change handler |
+| `className` | `string` | - | Additional CSS classes |
+| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, TabsRenderProps>` | - | Overrides the default DOM element with a custom render function.|
 
 ### Tabs.List
 
-| Prop         | Type                                                                       | Default | Description                                                      |
-| ------------ | -------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------- |
-| `aria-label` | `string`                                                                   | -       | Accessibility label for tab list                                 |
-| `className`  | `string`                                                                   | -       | Additional CSS classes                                           |
-| `render`     | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, TabListRenderProps>` | -       | Overrides the default DOM element with a custom render function. |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `aria-label` | `string` | - | Accessibility label for tab list |
+| `className` | `string` | - | Additional CSS classes |
+| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, TabListRenderProps>` | - | Overrides the default DOM element with a custom render function.|
 
 ### Tabs.Tab
 
-| Prop         | Type                                                                   | Default | Description                                                      |
-| ------------ | ---------------------------------------------------------------------- | ------- | ---------------------------------------------------------------- |
-| `id`         | `string`                                                               | -       | Unique tab identifier                                            |
-| `isDisabled` | `boolean`                                                              | `false` | Whether tab is disabled                                          |
-| `className`  | `string`                                                               | -       | Additional CSS classes                                           |
-| `render`     | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, TabRenderProps>` | -       | Overrides the default DOM element with a custom render function. |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `id` | `string` | - | Unique tab identifier |
+| `isDisabled` | `boolean` | `false` | Whether tab is disabled |
+| `className` | `string` | - | Additional CSS classes |
+| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, TabRenderProps>` | - | Overrides the default DOM element with a custom render function.|
 
 ### Tabs.Separator
 
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `className` | `string` | - | Additional CSS classes |
 
 ### Tabs.Panel
 
-| Prop        | Type                                                                        | Default | Description                                                      |
-| ----------- | --------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------- |
-| `id`        | `string`                                                                    | -       | Panel identifier matching tab id                                 |
-| `className` | `string`                                                                    | -       | Additional CSS classes                                           |
-| `render`    | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, TabPanelRenderProps>` | -       | Overrides the default DOM element with a custom render function. |
-
-## Related Showcases
-
-<RelatedShowcases component="Tabs" />
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `id` | `string` | - | Panel identifier matching tab id |
+| `className` | `string` | - | Additional CSS classes |
+| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, TabPanelRenderProps>` | - | Overrides the default DOM element with a custom render function.|
 
 ## Related Components
 

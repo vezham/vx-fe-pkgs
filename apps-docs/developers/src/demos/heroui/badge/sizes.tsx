@@ -1,15 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Avatar, Badge } from '@vezham/react-v3'
+import {Avatar, Badge} from "@vezham/react-v3";
 
-const AVATAR_URL =
-  'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg'
+const AVATAR_URL = "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg";
 
 export function BadgeSizes() {
-  const sizes = ['sm', 'md', 'lg'] as const
+  const sizes = ["sm", "md", "lg"] as const;
 
   return (
     <div className="flex items-center gap-6">
-      {sizes.map(size => (
+      {sizes.map((size) => (
         <Badge.Anchor key={size}>
           <Avatar size={size}>
             <Avatar.Image src={AVATAR_URL} />
@@ -21,5 +20,5 @@ export function BadgeSizes() {
         </Badge.Anchor>
       ))}
     </div>
-  )
+  );
 }

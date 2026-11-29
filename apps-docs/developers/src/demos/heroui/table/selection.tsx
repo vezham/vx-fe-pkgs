@@ -1,44 +1,20 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Selection} from "@vezham/react-v3";
 
-import type { Selection } from '@vezham/react-v3'
-import { Checkbox, Table } from '@vezham/react-v3'
+import {Checkbox, Table} from "@vezham/react-v3";
+import {useState} from "react";
 
 const users = [
-  {
-    email: 'kate@acme.com',
-    id: 1,
-    name: 'Kate Moore',
-    role: 'CEO',
-    status: 'Active'
-  },
-  {
-    email: 'john@acme.com',
-    id: 2,
-    name: 'John Smith',
-    role: 'CTO',
-    status: 'Active'
-  },
-  {
-    email: 'sara@acme.com',
-    id: 3,
-    name: 'Sara Johnson',
-    role: 'CMO',
-    status: 'On Leave'
-  },
-  {
-    email: 'michael@acme.com',
-    id: 4,
-    name: 'Michael Brown',
-    role: 'CFO',
-    status: 'Active'
-  }
-]
+  {email: "kate@acme.com", id: 1, name: "Kate Moore", role: "CEO", status: "Active"},
+  {email: "john@acme.com", id: 2, name: "John Smith", role: "CTO", status: "Active"},
+  {email: "sara@acme.com", id: 3, name: "Sara Johnson", role: "CMO", status: "On Leave"},
+  {email: "michael@acme.com", id: 4, name: "Michael Brown", role: "CFO", status: "Active"},
+];
 
 export function SelectionDemo() {
-  const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set())
+  const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
 
   return (
     <div className="flex flex-col gap-3">
@@ -49,7 +25,8 @@ export function SelectionDemo() {
             className="min-w-[600px]"
             selectedKeys={selectedKeys}
             selectionMode="multiple"
-            onSelectionChange={setSelectedKeys}>
+            onSelectionChange={setSelectedKeys}
+          >
             <Table.Header>
               <Table.Column className="pe-0">
                 <Checkbox aria-label="Select all" slot="selection">
@@ -66,13 +43,14 @@ export function SelectionDemo() {
               <Table.Column>Email</Table.Column>
             </Table.Header>
             <Table.Body>
-              {users.map(user => (
+              {users.map((user) => (
                 <Table.Row key={user.id} id={user.id}>
                   <Table.Cell className="pe-0">
                     <Checkbox
                       aria-label={`Select ${user.name}`}
                       slot="selection"
-                      variant="secondary">
+                      variant="secondary"
+                    >
                       <Checkbox.Content>
                         <Checkbox.Control>
                           <Checkbox.Indicator />
@@ -90,16 +68,16 @@ export function SelectionDemo() {
           </Table.Content>
         </Table.ScrollContainer>
       </Table>
-      <p className="text-muted text-sm">
-        Selected:{' '}
+      <p className="text-sm text-muted">
+        Selected:{" "}
         <span className="font-medium">
-          {selectedKeys === 'all'
-            ? 'All'
+          {selectedKeys === "all"
+            ? "All"
             : selectedKeys.size > 0
-              ? Array.from(selectedKeys).join(', ')
-              : 'None'}
+              ? Array.from(selectedKeys).join(", ")
+              : "None"}
         </span>
       </p>
     </div>
-  )
+  );
 }

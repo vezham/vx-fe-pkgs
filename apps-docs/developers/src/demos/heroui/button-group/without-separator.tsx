@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Button, ButtonGroup } from '@vezham/react-v3'
+import {Button, ButtonGroup} from "@vezham/react-v3";
 
 export function WithoutSeparator() {
   return (
@@ -8,5 +8,5 @@ export function WithoutSeparator() {
       <Button>Second</Button>
       <Button>Third</Button>
     </ButtonGroup>
-  )
+  );
 }

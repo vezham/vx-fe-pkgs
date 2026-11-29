@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Accordion } from '@vezham/react-v3'
+import {Accordion} from "@vezham/react-v3";
 
 export function Multiple() {
   return (
@@ -13,9 +13,8 @@ export function Multiple() {
         </Accordion.Heading>
         <Accordion.Panel>
           <Accordion.Body>
-            Learn the basics of HeroUI and how to integrate it into your React
-            project. This section covers installation, setup, and your first
-            component.
+            Learn the basics of HeroUI and how to integrate it into your React project. This section
+            covers installation, setup, and your first component.
           </Accordion.Body>
         </Accordion.Panel>
       </Accordion.Item>
@@ -29,9 +28,8 @@ export function Multiple() {
         </Accordion.Heading>
         <Accordion.Panel>
           <Accordion.Body>
-            Understand the fundamental concepts behind HeroUI, including the
-            compound component pattern, styling with Tailwind CSS, and
-            accessibility features.
+            Understand the fundamental concepts behind HeroUI, including the compound component
+            pattern, styling with Tailwind CSS, and accessibility features.
           </Accordion.Body>
         </Accordion.Panel>
       </Accordion.Item>
@@ -45,8 +43,8 @@ export function Multiple() {
         </Accordion.Heading>
         <Accordion.Panel>
           <Accordion.Body>
-            Explore advanced features like custom variants, theme customization,
-            and integration with other libraries in your React ecosystem.
+            Explore advanced features like custom variants, theme customization, and integration
+            with other libraries in your React ecosystem.
           </Accordion.Body>
         </Accordion.Panel>
       </Accordion.Item>
@@ -60,11 +58,11 @@ export function Multiple() {
         </Accordion.Heading>
         <Accordion.Panel>
           <Accordion.Body>
-            Follow our recommended best practices for building performant,
-            accessible, and maintainable applications with HeroUI components.
+            Follow our recommended best practices for building performant, accessible, and
+            maintainable applications with HeroUI components.
           </Accordion.Body>
         </Accordion.Panel>
       </Accordion.Item>
     </Accordion>
-  )
+  );
 }

@@ -6,19 +6,16 @@ import {
   TextAlignCenter,
   TextAlignLeft,
   TextAlignRight,
-  Underline
-} from '@gravity-ui/icons'
-
-import { ToggleButton, ToggleButtonGroup } from '@vezham/react-v3'
+  Underline,
+} from "@gravity-ui/icons";
+import {ToggleButton, ToggleButtonGroup} from "@vezham/react-v3";
 
 export function SelectionMode() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <span className="text-muted text-sm">Single selection</span>
-        <ToggleButtonGroup
-          defaultSelectedKeys={['center']}
-          selectionMode="single">
+        <span className="text-sm text-muted">Single selection</span>
+        <ToggleButtonGroup defaultSelectedKeys={["center"]} selectionMode="single">
           <ToggleButton id="left">
             <TextAlignLeft />
             Left
@@ -36,10 +33,8 @@ export function SelectionMode() {
         </ToggleButtonGroup>
       </div>
       <div className="flex flex-col gap-2">
-        <span className="text-muted text-sm">Multiple selection</span>
-        <ToggleButtonGroup
-          defaultSelectedKeys={['bold', 'underline']}
-          selectionMode="multiple">
+        <span className="text-sm text-muted">Multiple selection</span>
+        <ToggleButtonGroup defaultSelectedKeys={["bold", "underline"]} selectionMode="multiple">
           <ToggleButton isIconOnly aria-label="Bold" id="bold">
             <Bold />
           </ToggleButton>
@@ -51,15 +46,12 @@ export function SelectionMode() {
             <ToggleButtonGroup.Separator />
             <Underline />
           </ToggleButton>
-          <ToggleButton
-            isIconOnly
-            aria-label="Strikethrough"
-            id="strikethrough">
+          <ToggleButton isIconOnly aria-label="Strikethrough" id="strikethrough">
             <ToggleButtonGroup.Separator />
             <Strikethrough />
           </ToggleButton>
         </ToggleButtonGroup>
       </div>
     </div>
-  )
+  );
 }

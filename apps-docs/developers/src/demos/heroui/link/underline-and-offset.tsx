@@ -1,13 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Link } from '@vezham/react-v3'
+import {Link} from "@vezham/react-v3";
 
 export function LinkUnderlineAndOffset() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <p className="text-muted text-sm font-medium">
-          Default hover underline
-        </p>
+        <p className="text-sm font-medium text-muted">Default hover underline</p>
         <Link href="#">
           Hover to see the underline
           <Link.Icon />
@@ -15,9 +13,7 @@ export function LinkUnderlineAndOffset() {
       </div>
 
       <div className="flex flex-col gap-2">
-        <p className="text-muted text-sm font-medium">
-          Always visible underline
-        </p>
+        <p className="text-sm font-medium text-muted">Always visible underline</p>
         <Link className="underline" href="#">
           Underline always visible
           <Link.Icon />
@@ -25,7 +21,7 @@ export function LinkUnderlineAndOffset() {
       </div>
 
       <div className="flex flex-col gap-2">
-        <p className="text-muted text-sm font-medium">No underline</p>
+        <p className="text-sm font-medium text-muted">No underline</p>
         <Link className="no-underline" href="#">
           Link without any underline
           <Link.Icon />
@@ -33,9 +29,7 @@ export function LinkUnderlineAndOffset() {
       </div>
 
       <div className="flex flex-col gap-2">
-        <p className="text-muted text-sm font-medium">
-          Changing the underline offset
-        </p>
+        <p className="text-sm font-medium text-muted">Changing the underline offset</p>
         <div className="flex flex-col gap-3">
           <Link className="underline-offset-1" href="#">
             Offset 1 (1px space)
@@ -56,5 +50,5 @@ export function LinkUnderlineAndOffset() {
         </div>
       </div>
     </div>
-  )
+  );
 }

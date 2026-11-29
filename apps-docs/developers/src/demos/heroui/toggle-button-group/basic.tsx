@@ -1,11 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Bold, Italic, Strikethrough, Underline } from '@gravity-ui/icons'
+import type {ToggleButtonGroupProps} from "@vezham/react-v3";
 
-import { ToggleButton, ToggleButtonGroup } from '@vezham/react-v3'
+import {Bold, Italic, Strikethrough, Underline} from "@gravity-ui/icons";
+import {ToggleButton, ToggleButtonGroup} from "@vezham/react-v3";
 
-export function Basic() {
+export function Basic(props: ToggleButtonGroupProps) {
   return (
-    <ToggleButtonGroup selectionMode="multiple">
+    <ToggleButtonGroup {...props} selectionMode="multiple">
       <ToggleButton isIconOnly aria-label="Bold" id="bold">
         <Bold />
       </ToggleButton>
@@ -22,5 +23,5 @@ export function Basic() {
         <Strikethrough />
       </ToggleButton>
     </ToggleButtonGroup>
-  )
+  );
 }

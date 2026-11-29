@@ -1,9 +1,9 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Button, Sheet } from '@vezham/react-v3'
+import {Button, Sheet} from "@vezham/react-v3";
 
-const fadeSnapPoints = ['150px', '300px', '450px']
+const fadeSnapPoints = ["150px", "300px", "450px"];
 
 export function SnapPointsCustomFade() {
   return (
@@ -19,15 +19,14 @@ export function SnapPointsCustomFade() {
               <Sheet.Heading>Backdrop fade</Sheet.Heading>
             </Sheet.Header>
             <Sheet.Body>
-              <p className="text-muted text-sm">
-                The backdrop stays clear through the snap points and fades in
-                only after the last detent, as the sheet opens to its full
-                height.
+              <p className="text-sm text-muted">
+                The backdrop stays clear through the snap points and fades in only after the last
+                detent, as the sheet opens to its full height.
               </p>
             </Sheet.Body>
           </Sheet.Dialog>
         </Sheet.Content>
       </Sheet.Backdrop>
     </Sheet>
-  )
+  );
 }

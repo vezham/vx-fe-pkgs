@@ -1,32 +1,24 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import {
-  Button,
-  Description,
-  FieldError,
-  Form,
-  Label,
-  Radio,
-  RadioGroup
-} from '@vezham/react-v3'
+import {Button, Description, FieldError, Form, Label, Radio, RadioGroup} from "@vezham/react-v3";
+import React from "react";
 
 export function Validation() {
-  const [message, setMessage] = React.useState<string | null>(null)
+  const [message, setMessage] = React.useState<string | null>(null);
 
   return (
     <Form
       className="flex flex-col gap-4"
-      onSubmit={e => {
-        e.preventDefault()
+      onSubmit={(e) => {
+        e.preventDefault();
 
-        const formData = new FormData(e.currentTarget)
-        const value = formData.get('plan-validation')
+        const formData = new FormData(e.currentTarget);
+        const value = formData.get("plan-validation");
 
-        setMessage(`Your chosen plan is: ${value}`)
-      }}>
+        setMessage(`Your chosen plan is: ${value}`);
+      }}
+    >
       <RadioGroup isRequired name="plan-validation">
         <Label>Subscription plan</Label>
         <Radio value="starter">
@@ -61,7 +53,7 @@ export function Validation() {
       <Button className="mt-2 w-fit" type="submit">
         Submit
       </Button>
-      {!!message && <p className="text-muted text-sm">{message}</p>}
+      {!!message && <p className="text-sm text-muted">{message}</p>}
     </Form>
-  )
+  );
 }

@@ -15,17 +15,9 @@ import {
   TextAlignRight,
   ThumbsDown,
   ThumbsUp,
-  Video
-} from '@gravity-ui/icons'
-
-import {
-  Button,
-  ButtonGroup,
-  Chip,
-  Description,
-  Dropdown,
-  Label
-} from '@vezham/react-v3'
+  Video,
+} from "@gravity-ui/icons";
+import {Button, ButtonGroup, Chip, Description, Dropdown, Label} from "@vezham/react-v3";
 
 export function Basic() {
   return (
@@ -44,31 +36,32 @@ export function Basic() {
                 <Dropdown.Item
                   className="flex flex-col items-start gap-1"
                   id="merge"
-                  textValue="Create a merge commit">
+                  textValue="Create a merge commit"
+                >
                   <Label>Create a merge commit</Label>
                   <Description>
-                    All commits from this branch will be added to the base
-                    branch
+                    All commits from this branch will be added to the base branch
                   </Description>
                 </Dropdown.Item>
                 <Dropdown.Item
                   className="flex flex-col items-start gap-1"
                   id="squash-and-merge"
-                  textValue="Squash and merge">
+                  textValue="Squash and merge"
+                >
                   <Label>Squash and merge</Label>
                   <Description>
-                    The 14 commits from this branch will be combined into one
-                    commit in the base branch
+                    The 14 commits from this branch will be combined into one commit in the base
+                    branch
                   </Description>
                 </Dropdown.Item>
                 <Dropdown.Item
                   className="flex flex-col items-start gap-1"
                   id="rebase-and-merge"
-                  textValue="Rebase and merge">
+                  textValue="Rebase and merge"
+                >
                   <Label>Rebase and merge</Label>
                   <Description>
-                    The 14 commits from this branch will be rebased and added to
-                    the base branch
+                    The 14 commits from this branch will be rebased and added to the base branch
                   </Description>
                 </Dropdown.Item>
               </Dropdown.Menu>
@@ -207,5 +200,5 @@ export function Basic() {
         </ButtonGroup>
       </div>
     </div>
-  )
+  );
 }

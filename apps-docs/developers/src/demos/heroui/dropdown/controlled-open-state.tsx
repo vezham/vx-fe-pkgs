@@ -1,17 +1,16 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
-
-import { Button, Dropdown, Label } from '@vezham/react-v3'
+import {Button, Dropdown, Label} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function ControlledOpenState() {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <div className="flex min-w-sm flex-col items-center justify-center gap-4">
-      <p className="text-muted text-sm">
-        Dropdown is: <strong>{open ? 'open' : 'closed'}</strong>
+      <p className="text-sm text-muted">
+        Dropdown is: <strong>{open ? "open" : "closed"}</strong>
       </p>
       <Dropdown isOpen={open} onOpenChange={setOpen}>
         <Button aria-label="Menu" variant="secondary">
@@ -28,15 +27,12 @@ export function ControlledOpenState() {
             <Dropdown.Item id="save-file" textValue="Save file">
               <Label>Save file</Label>
             </Dropdown.Item>
-            <Dropdown.Item
-              id="delete-file"
-              textValue="Delete file"
-              variant="danger">
+            <Dropdown.Item id="delete-file" textValue="Delete file" variant="danger">
               <Label>Delete file</Label>
             </Dropdown.Item>
           </Dropdown.Menu>
         </Dropdown.Popover>
       </Dropdown>
     </div>
-  )
+  );
 }

@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Description, Label, NumberField } from '@vezham/react-v3'
+import {Description, Label, NumberField} from "@vezham/react-v3";
 
 export function Disabled() {
   return (
@@ -16,11 +16,12 @@ export function Disabled() {
       <NumberField
         isDisabled
         defaultValue={0.5}
-        formatOptions={{ style: 'percent' }}
+        formatOptions={{style: "percent"}}
         maxValue={1}
         minValue={0}
         name="percentage"
-        step={0.1}>
+        step={0.1}
+      >
         <Label>Percentage</Label>
         <NumberField.Group>
           <NumberField.DecrementButton />
@@ -30,5 +31,5 @@ export function Disabled() {
         <Description>Value must be between 0 and 100</Description>
       </NumberField>
     </div>
-  )
+  );
 }

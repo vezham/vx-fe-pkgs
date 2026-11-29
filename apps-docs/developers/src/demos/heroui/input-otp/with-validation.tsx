@@ -1,35 +1,34 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import { Button, Description, Form, InputOTP, Label } from '@vezham/react-v3'
+import {Button, Description, Form, InputOTP, Label} from "@vezham/react-v3";
+import React from "react";
 
 export function WithValidation() {
-  const [value, setValue] = React.useState('')
-  const [isInvalid, setIsInvalid] = React.useState(false)
+  const [value, setValue] = React.useState("");
+  const [isInvalid, setIsInvalid] = React.useState(false);
 
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const formData = new FormData(e.currentTarget)
-    const code = formData.get('code')
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const code = formData.get("code");
 
-    if (code !== '123456') {
-      setIsInvalid(true)
+    if (code !== "123456") {
+      setIsInvalid(true);
 
-      return
+      return;
     }
 
-    setIsInvalid(false)
-    setValue('')
+    setIsInvalid(false);
+    setValue("");
 
-    alert('Code verified successfully!')
-  }
+    alert("Code verified successfully!");
+  };
 
   const handleChange = (val: string) => {
-    setValue(val)
-    setIsInvalid(false)
-  }
+    setValue(val);
+    setIsInvalid(false);
+  };
 
   return (
     <div className="flex w-[280px] flex-col gap-2">
@@ -37,12 +36,13 @@ export function WithValidation() {
         <Label>Verify account</Label>
         <Description>Hint: The code is 123456</Description>
         <InputOTP
-          aria-describedby={isInvalid ? 'code-error' : undefined}
+          aria-describedby={isInvalid ? "code-error" : undefined}
           isInvalid={isInvalid}
           maxLength={6}
           name="code"
           value={value}
-          onChange={handleChange}>
+          onChange={handleChange}
+        >
           <InputOTP.Group>
             <InputOTP.Slot index={0} />
             <InputOTP.Slot index={1} />
@@ -63,5 +63,5 @@ export function WithValidation() {
         </Button>
       </Form>
     </div>
-  )
+  );
 }

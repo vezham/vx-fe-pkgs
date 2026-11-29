@@ -1,7 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
-
-import { useAsyncList } from '@react-stately/data'
+"use client";
 
 import {
   Collection,
@@ -11,41 +9,40 @@ import {
   Label,
   ListBox,
   ListBoxLoadMoreItem,
-  Spinner
-} from '@vezham/react-v3'
+  Spinner,
+} from "@vezham/react-v3";
+import {useAsyncList} from "@react-stately/data";
 
 interface Character {
-  name: string
+  name: string;
 }
 
 export function AsynchronousLoading() {
   const list = useAsyncList<Character>({
-    async load({ cursor, filterText, signal }) {
+    async load({cursor, filterText, signal}) {
       if (cursor) {
-        cursor = cursor.replace(/^http:\/\//i, 'https://')
+        cursor = cursor.replace(/^http:\/\//i, "https://");
       }
 
-      const res = await fetch(
-        cursor || `https://swapi.py4e.com/api/people/?search=${filterText}`,
-        {
-          signal
-        }
-      )
-      const json = await res.json()
+      const res = await fetch(cursor || `https://swapi.py4e.com/api/people/?search=${filterText}`, {
+        signal,
+      });
+      const json = await res.json();
 
       return {
         cursor: json.next,
-        items: json.results
-      }
-    }
-  })
+        items: json.results,
+      };
+    },
+  });
 
   return (
     <ComboBox
       allowsEmptyCollection
       className="w-[256px]"
       inputValue={list.filterText}
-      onInputChange={list.setFilterText}>
+      onInputChange={list.setFilterText}
+    >
       <Label>Pick a Character</Label>
       <ComboBox.InputGroup>
         <Input placeholder="Star Wars characters..." />
@@ -54,7 +51,7 @@ export function AsynchronousLoading() {
       <ComboBox.Popover>
         <ListBox renderEmptyState={() => <EmptyState />}>
           <Collection items={list.items}>
-            {item => (
+            {(item) => (
               <ListBox.Item id={item.name} textValue={item.name}>
                 {item.name}
                 <ListBox.ItemIndicator />
@@ -62,8 +59,9 @@ export function AsynchronousLoading() {
             )}
           </Collection>
           <ListBoxLoadMoreItem
-            isLoading={list.loadingState === 'loadingMore'}
-            onLoadMore={list.loadMore}>
+            isLoading={list.loadingState === "loadingMore"}
+            onLoadMore={list.loadMore}
+          >
             <div className="flex items-center justify-center gap-2 py-2">
               <Spinner size="sm" />
               <span className="muted text-sm">Loading more...</span>
@@ -72,5 +70,5 @@ export function AsynchronousLoading() {
         </ListBox>
       </ComboBox.Popover>
     </ComboBox>
-  )
+  );
 }

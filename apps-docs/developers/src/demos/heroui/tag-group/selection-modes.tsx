@@ -1,25 +1,24 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Key} from "@vezham/react-v3";
 
-import type { Key } from '@vezham/react-v3'
-import { Description, Label, Tag, TagGroup } from '@vezham/react-v3'
+import {Description, Label, Tag, TagGroup} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function TagGroupSelectionModes() {
-  const [singleSelected, setSingleSelected] = useState<Iterable<Key>>(
-    new Set(['news'])
-  )
+  const [singleSelected, setSingleSelected] = useState<Iterable<Key>>(new Set(["news"]));
   const [multipleSelected, setMultipleSelected] = useState<Iterable<Key>>(
-    new Set(['news', 'travel'])
-  )
+    new Set(["news", "travel"]),
+  );
 
   return (
     <div className="flex flex-col gap-8">
       <TagGroup
         selectedKeys={singleSelected}
         selectionMode="single"
-        onSelectionChange={keys => setSingleSelected(keys)}>
+        onSelectionChange={(keys) => setSingleSelected(keys)}
+      >
         <Label>Single Selection</Label>
         <TagGroup.List>
           <Tag>News</Tag>
@@ -33,7 +32,8 @@ export function TagGroupSelectionModes() {
       <TagGroup
         selectedKeys={multipleSelected}
         selectionMode="multiple"
-        onSelectionChange={keys => setMultipleSelected(keys)}>
+        onSelectionChange={(keys) => setMultipleSelected(keys)}
+      >
         <Label>Multiple Selection</Label>
         <TagGroup.List>
           <Tag>News</Tag>
@@ -44,5 +44,5 @@ export function TagGroupSelectionModes() {
         <Description>Choose multiple categories</Description>
       </TagGroup>
     </div>
-  )
+  );
 }

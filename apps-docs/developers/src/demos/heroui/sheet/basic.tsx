@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Button, Sheet } from '@vezham/react-v3'
+import {Button, Sheet} from "@vezham/react-v3";
 
 export function Basic() {
   return (
@@ -18,10 +18,9 @@ export function Basic() {
               <Sheet.Heading>Sheet Title</Sheet.Heading>
             </Sheet.Header>
             <Sheet.Body>
-              <p className="text-muted text-sm">
-                This is a bottom sheet built with smooth drag-to-dismiss
-                animations. Try dragging the handle down to close, or use the
-                close button.
+              <p className="text-sm text-muted">
+                This is a bottom sheet built with smooth drag-to-dismiss animations. Try dragging
+                the handle down to close, or use the close button.
               </p>
             </Sheet.Body>
             <Sheet.Footer>
@@ -36,5 +35,5 @@ export function Basic() {
         </Sheet.Content>
       </Sheet.Backdrop>
     </Sheet>
-  )
+  );
 }

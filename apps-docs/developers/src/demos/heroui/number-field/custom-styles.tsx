@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Label, NumberField } from '@vezham/react-v3'
+import {Label, NumberField} from "@vezham/react-v3";
 
 export function CustomStyles() {
   return (
@@ -8,13 +8,14 @@ export function CustomStyles() {
       defaultValue={2}
       minValue={1}
       name="guests"
-      variant="secondary">
-      <Label className="text-foreground font-medium">Guests</Label>
-      <NumberField.Group className="bg-default rounded-xl">
+      variant="secondary"
+    >
+      <Label className="font-medium text-foreground">Guests</Label>
+      <NumberField.Group className="rounded-xl bg-default">
         <NumberField.DecrementButton className="text-muted hover:text-foreground" />
         <NumberField.Input className="text-center tabular-nums" />
         <NumberField.IncrementButton className="text-muted hover:text-foreground" />
       </NumberField.Group>
     </NumberField>
-  )
+  );
 }

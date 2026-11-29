@@ -5,17 +5,11 @@ github:
   pull: 347
 ---
 
-import {
-  Callout,
-  NativeTryOnDevice,
-  NativeVideoPlayerView,
-  Tab,
-  Tabs,
-  VideoPlayer
-} from '../../../../src/components/docs/heroui-mdx.tsx'
+import { Callout, NativeTryOnDevice, NativeVideoPlayerView, Tab, Tabs, VideoPlayer } from '../../../../src/components/docs/heroui-mdx.tsx'
 
-<div className="mb-6 flex items-center gap-3">
-  <span className="text-muted text-sm">March 19, 2026</span>
+
+<div className="flex items-center gap-3 mb-6">
+  <span className="text-sm text-muted">March 19, 2026</span>
 </div>
 
 <VideoPlayer
@@ -24,24 +18,37 @@ import {
   muted
 />
 
-🎉 HeroUI Native reaches v1.0.0 — the first stable release, marking the library's graduation from beta and release candidate stages into a production-ready foundation for React Native apps. Alongside this milestone, the release includes the new LinkButton component, sub-menu conflict resolution, an optional `@gorhom/bottom-sheet` peer dependency, and improved type safety for `useThemeColor`.
+HeroUI Native reaches v1.0.0: the first stable release, marking the library's graduation from beta and release candidate stages into a production-ready foundation for React Native apps. Alongside this milestone, the release includes the new LinkButton component, sub-menu conflict resolution, an optional `@gorhom/bottom-sheet` peer dependency, and improved type safety for `useThemeColor`.
 
 ## Installation
 
 Update to the latest version:
 
-<Tabs items={['npm', 'pnpm', 'yarn', 'bun']}>
-  <Tab value="npm">```bash npm i heroui-native ```</Tab>
-  <Tab value="pnpm">``` bash pnpm add heroui-native ```</Tab>
-  <Tab value="yarn">```bash yarn add heroui-native ```</Tab>
-  <Tab value="bun">```bash bun add heroui-native ```</Tab>
+<Tabs items={["npm", "pnpm", "yarn", "bun"]}>
+<Tab value="npm">
+  ```bash
+  npm i heroui-native
+  ```
+</Tab>
+<Tab value="pnpm">
+  ``` bash
+  pnpm add heroui-native
+  ```
+</Tab>
+<Tab value="yarn">
+  ```bash
+  yarn add heroui-native
+  ```
+</Tab>
+<Tab value="bun">
+  ```bash
+  bun add heroui-native
+  ```
+</Tab>
 </Tabs>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI Native to
-  the latest version" and your AI assistant will automatically compare versions
-  and apply the necessary changes. Learn more about the [HeroUI Native MCP
-  Server](/docs/ui/react-v3/native/getting-started/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI Native MCP Server](/docs/ui/react-v3/native/getting-started/mcp-server).
 </Callout>
 
 ## Try It on Your Device
@@ -64,7 +71,7 @@ The new [LinkButton](/docs/ui/react-v3/native/components/button) compound compon
 **Features:**
 
 - Compound sub-component: `LinkButton.Label` for styled text content
-- Ghost variant enforced internally — no `variant` prop exposed
+- Ghost variant enforced internally: no `variant` prop exposed
 - Highlight feedback disabled by default via `resolveAnimationObject`
 - `h-auto p-0` base class removes default button height and padding for inline use
 - Consumer animation config merged while preserving `highlight: false`
@@ -72,14 +79,14 @@ The new [LinkButton](/docs/ui/react-v3/native/components/button) compound compon
 **Usage:**
 
 ```tsx
-import { LinkButton } from 'heroui-native'
+import { LinkButton } from "heroui-native";
 
 export function TermsLink() {
   return (
-    <LinkButton onPress={() => openURL('https://example.com/terms')}>
+    <LinkButton onPress={() => openURL("https://example.com/terms")}>
       <LinkButton.Label>Terms of Service</LinkButton.Label>
     </LinkButton>
-  )
+  );
 }
 ```
 
@@ -93,7 +100,7 @@ The [Menu](/docs/ui/react-v3/native/components/menu) sub-menu system has been re
 
 **Improvements:**
 
-- `openSubMenuId` replaces the boolean flag — only one sub-menu can be active at a time; opening a new one automatically closes the previous
+- `openSubMenuId` replaces the boolean flag: only one sub-menu can be active at a time; opening a new one automatically closes the previous
 - A `Pressable` overlay renders over the menu content when a sub-menu is open, allowing tap-to-dismiss
 - Non-active sub-menu triggers receive `opacity-40` and `pointer-events-none` via the new `isOtherSubMenuOpen` style variant
 - Open sub-menu content uses `z-50`; closed uses `z-40` to avoid stacking issues
@@ -116,13 +123,13 @@ The `useThemeColor` hook now returns a `ThemeColorValue` branded type for single
 **New behavior:**
 
 ```tsx
-import { useThemeColor } from 'heroui-native'
+import { useThemeColor } from "heroui-native";
 
-// Correct — direct assignment
-const mutedColor = useThemeColor('muted')
+// Correct: direct assignment
+const mutedColor = useThemeColor("muted");
 
-// Incorrect — IDE immediately surfaces `never` type
-const [color] = useThemeColor('muted') // color: never
+// Incorrect: IDE immediately surfaces `never` type
+const [color] = useThemeColor("muted"); // color: never
 ```
 
 `ThemeColorValue` extends `string`, so it is assignable everywhere a `string` is expected. Existing call sites are unaffected at runtime. The `_colorValueBrand` symbol is declared with `declare const` so it has zero runtime footprint.
@@ -136,18 +143,18 @@ The `useBottomSheetAwareHandlers` hook is now exported as a public API, giving c
 **Usage:**
 
 ```tsx
-import { Input, useBottomSheetAwareHandlers } from 'heroui-native'
+import { useBottomSheetAwareHandlers, Input } from "heroui-native";
 
 export function BottomSheetInput() {
-  const { onFocus, onBlur } = useBottomSheetAwareHandlers()
+  const { onFocus, onBlur } = useBottomSheetAwareHandlers();
 
-  return <Input onFocus={onFocus} onBlur={onBlur} placeholder="Type here..." />
+  return <Input onFocus={onFocus} onBlur={onBlur} placeholder="Type here..." />;
 }
 ```
 
 **Related PR:** [#347](https://github.com/heroui-inc/heroui-native/pull/347)
 
-## ⚠️ Breaking Changes
+## Breaking Changes
 
 ### `Input` and `InputOTP` Inside Bottom Sheet
 
@@ -156,11 +163,11 @@ The `isBottomSheetAware` prop has been removed from `Input` and `InputOTP`. Prev
 **Migration:**
 
 ```tsx
-// After
-import { useBottomSheetAwareHandlers } from 'heroui-native'
-
 // Before
 <Input isBottomSheetAware placeholder="Type here..." />
+
+// After
+import { useBottomSheetAwareHandlers } from "heroui-native";
 
 const { onFocus, onBlur } = useBottomSheetAwareHandlers();
 <Input onFocus={onFocus} onBlur={onBlur} placeholder="Type here..." />

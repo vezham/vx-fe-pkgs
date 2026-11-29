@@ -1,16 +1,18 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Avatar, Description, Label, ListBox } from '@vezham/react-v3'
+import {Avatar, Description, Label, ListBox} from "@vezham/react-v3";
 
 export function CustomStyles() {
   return (
     <ListBox
       aria-label="Assignee"
-      className="border-border/80 bg-surface w-56 rounded-xl border p-1 shadow-sm"
-      selectionMode="single">
+      className="w-56 rounded-xl border border-border/80 bg-surface p-1 shadow-sm"
+      selectionMode="single"
+    >
       <ListBox.Item
-        className="data-[focused=true]:bg-accent/10 data-[selected=true]:bg-accent/5 rounded-lg"
+        className="rounded-lg data-[focused=true]:bg-accent/10 data-[selected=true]:bg-accent/5"
         id="1"
-        textValue="Bob">
+        textValue="Bob"
+      >
         <Avatar size="sm">
           <Avatar.Image
             alt="Bob"
@@ -25,9 +27,10 @@ export function CustomStyles() {
         <ListBox.ItemIndicator />
       </ListBox.Item>
       <ListBox.Item
-        className="data-[focused=true]:bg-accent/10 data-[selected=true]:bg-accent/5 rounded-lg"
+        className="rounded-lg data-[focused=true]:bg-accent/10 data-[selected=true]:bg-accent/5"
         id="2"
-        textValue="Fred">
+        textValue="Fred"
+      >
         <Avatar size="sm">
           <Avatar.Image
             alt="Fred"
@@ -42,5 +45,5 @@ export function CustomStyles() {
         <ListBox.ItemIndicator />
       </ListBox.Item>
     </ListBox>
-  )
+  );
 }

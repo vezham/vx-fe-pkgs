@@ -1,11 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { ComboBox, Input, Label, ListBox } from '@vezham/react-v3'
+import {ComboBox, Input, Label, ListBox} from "@vezham/react-v3";
 
 export function WithDisabledOptions() {
   return (
-    <ComboBox className="w-[256px]" disabledKeys={['cat', 'kangaroo']}>
+    <ComboBox className="w-[256px]" disabledKeys={["cat", "kangaroo"]}>
       <Label>Animal</Label>
       <ComboBox.InputGroup>
         <Input placeholder="Search animals..." />
@@ -40,5 +40,5 @@ export function WithDisabledOptions() {
         </ListBox>
       </ComboBox.Popover>
     </ComboBox>
-  )
+  );
 }

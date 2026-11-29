@@ -1,13 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Label, SearchField } from '@vezham/react-v3'
+import {Label, SearchField} from "@vezham/react-v3";
 
 export function RenderFunction() {
   return (
-    <SearchField
-      name="search"
-      render={props => <div {...props} data-custom="foo" />}>
+    <SearchField name="search" render={(props) => <div {...props} data-custom="foo" />}>
       <Label>Search</Label>
       <SearchField.Group>
         <SearchField.SearchIcon />
@@ -15,5 +13,5 @@ export function RenderFunction() {
         <SearchField.ClearButton />
       </SearchField.Group>
     </SearchField>
-  )
+  );
 }

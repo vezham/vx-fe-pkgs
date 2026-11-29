@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { ColorField, FieldError, Label } from '@vezham/react-v3'
+import {ColorField, FieldError, Label} from "@vezham/react-v3";
 
 export function Invalid() {
   return (
@@ -19,5 +19,5 @@ export function Invalid() {
         <FieldError>Invalid color format. Use hex (e.g., #FF5733)</FieldError>
       </ColorField>
     </div>
-  )
+  );
 }

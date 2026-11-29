@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Description, Label, Switch } from '@vezham/react-v3'
+import {Description, Label, Switch} from "@vezham/react-v3";
 
 export function CustomStyles() {
   return (
@@ -16,5 +16,5 @@ export function CustomStyles() {
         </div>
       </Switch.Content>
     </Switch>
-  )
+  );
 }

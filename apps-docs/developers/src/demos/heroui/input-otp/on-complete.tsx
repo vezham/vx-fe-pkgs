@@ -1,32 +1,31 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import React from 'react'
-
-import { Button, Form, InputOTP, Label, Spinner } from '@vezham/react-v3'
+import {Button, Form, InputOTP, Label, Spinner} from "@vezham/react-v3";
+import React from "react";
 
 export function OnComplete() {
-  const [value, setValue] = React.useState('')
-  const [isComplete, setIsComplete] = React.useState(false)
-  const [isSubmitting, setIsSubmitting] = React.useState(false)
+  const [value, setValue] = React.useState("");
+  const [isComplete, setIsComplete] = React.useState(false);
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
 
   const handleComplete = (code: string) => {
-    setIsComplete(true)
+    setIsComplete(true);
 
-    console.log('Code complete:', code)
-  }
+    console.log("Code complete:", code);
+  };
 
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
+    e.preventDefault();
 
-    setIsSubmitting(true)
+    setIsSubmitting(true);
     // Simulate API call
     setTimeout(() => {
-      setIsSubmitting(false)
-      setValue('')
-      setIsComplete(false)
-    }, 2000)
-  }
+      setIsSubmitting(false);
+      setValue("");
+      setIsComplete(false);
+    }, 2000);
+  };
 
   return (
     <Form className="flex w-[280px] flex-col gap-2" onSubmit={handleSubmit}>
@@ -35,10 +34,11 @@ export function OnComplete() {
         maxLength={6}
         value={value}
         onComplete={handleComplete}
-        onChange={val => {
-          setValue(val)
-          setIsComplete(false)
-        }}>
+        onChange={(val) => {
+          setValue(val);
+          setIsComplete(false);
+        }}
+      >
         <InputOTP.Group>
           <InputOTP.Slot index={0} />
           <InputOTP.Slot index={1} />
@@ -56,16 +56,17 @@ export function OnComplete() {
         isDisabled={!isComplete}
         isPending={isSubmitting}
         type="submit"
-        variant="primary">
+        variant="primary"
+      >
         {isSubmitting ? (
           <>
             <Spinner color="current" size="sm" />
             Verifying...
           </>
         ) : (
-          'Verify Code'
+          "Verify Code"
         )}
       </Button>
     </Form>
-  )
+  );
 }

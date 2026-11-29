@@ -1,13 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
-import { parseColor } from 'react-aria-components'
-
-import { ColorSlider, ColorSwatch, Label } from '@vezham/react-v3'
+import {ColorSlider, ColorSwatch, Label} from "@vezham/react-v3";
+import {useState} from "react";
+import {parseColor} from "react-aria-components";
 
 export function RGBChannels() {
-  const [color, setColor] = useState(parseColor('rgb(255, 100, 50)'))
+  const [color, setColor] = useState(parseColor("rgb(255, 100, 50)"));
 
   return (
     <div className="flex w-full max-w-xs flex-col gap-4">
@@ -34,11 +33,10 @@ export function RGBChannels() {
       </ColorSlider>
       <div className="flex items-center gap-2">
         <ColorSwatch color={color} size="sm" />
-        <p className="text-muted text-sm">
-          Current color:{' '}
-          <code className="font-mono">{color.toString('rgb')}</code>
+        <p className="text-sm text-muted">
+          Current color: <code className="font-mono">{color.toString("rgb")}</code>
         </p>
       </div>
     </div>
-  )
+  );
 }

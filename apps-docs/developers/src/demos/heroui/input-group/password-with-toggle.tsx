@@ -1,13 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Eye, EyeSlash } from '@gravity-ui/icons'
-import { useState } from 'react'
-
-import { Button, InputGroup, Label, TextField } from '@vezham/react-v3'
+import {Eye, EyeSlash} from "@gravity-ui/icons";
+import {Button, InputGroup, Label, TextField} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function PasswordWithToggle() {
-  const [isVisible, setIsVisible] = useState(false)
+  const [isVisible, setIsVisible] = useState(false);
 
   return (
     <TextField className="w-full max-w-[280px]" name="password">
@@ -15,24 +14,21 @@ export function PasswordWithToggle() {
       <InputGroup>
         <InputGroup.Input
           className="w-full max-w-[280px]"
-          type={isVisible ? 'text' : 'password'}
-          value={isVisible ? '87$2h.3diua' : '••••••••'}
+          type={isVisible ? "text" : "password"}
+          value={isVisible ? "87$2h.3diua" : "••••••••"}
         />
         <InputGroup.Suffix className="pe-0">
           <Button
             isIconOnly
-            aria-label={isVisible ? 'Hide password' : 'Show password'}
+            aria-label={isVisible ? "Hide password" : "Show password"}
             size="sm"
             variant="ghost"
-            onPress={() => setIsVisible(!isVisible)}>
-            {isVisible ? (
-              <Eye className="size-4" />
-            ) : (
-              <EyeSlash className="size-4" />
-            )}
+            onPress={() => setIsVisible(!isVisible)}
+          >
+            {isVisible ? <Eye className="size-4" /> : <EyeSlash className="size-4" />}
           </Button>
         </InputGroup.Suffix>
       </InputGroup>
     </TextField>
-  )
+  );
 }

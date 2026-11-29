@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { InputOTP, Label } from '@vezham/react-v3'
+import {InputOTP, Label} from "@vezham/react-v3";
 
 export function Variants() {
   return (
@@ -37,5 +37,5 @@ export function Variants() {
         </InputOTP>
       </div>
     </div>
-  )
+  );
 }

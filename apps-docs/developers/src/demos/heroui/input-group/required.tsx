@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Envelope } from '@gravity-ui/icons'
-
-import { Description, InputGroup, Label, TextField } from '@vezham/react-v3'
+import {Envelope} from "@gravity-ui/icons";
+import {Description, InputGroup, Label, TextField} from "@vezham/react-v3";
 
 export function Required() {
   return (
@@ -12,27 +11,20 @@ export function Required() {
         <Label>Email address</Label>
         <InputGroup>
           <InputGroup.Prefix>
-            <Envelope className="text-muted size-4" />
+            <Envelope className="size-4 text-muted" />
           </InputGroup.Prefix>
-          <InputGroup.Input
-            className="w-full max-w-[280px]"
-            placeholder="name@email.com"
-          />
+          <InputGroup.Input className="w-full max-w-[280px]" placeholder="name@email.com" />
         </InputGroup>
       </TextField>
       <TextField isRequired className="w-full max-w-[280px]" name="price">
         <Label>Set a price</Label>
         <InputGroup>
           <InputGroup.Prefix>$</InputGroup.Prefix>
-          <InputGroup.Input
-            className="w-full max-w-[200px]"
-            placeholder="0"
-            type="number"
-          />
+          <InputGroup.Input className="w-full max-w-[200px]" placeholder="0" type="number" />
           <InputGroup.Suffix>USD</InputGroup.Suffix>
         </InputGroup>
         <Description>What customers would pay</Description>
       </TextField>
     </div>
-  )
+  );
 }

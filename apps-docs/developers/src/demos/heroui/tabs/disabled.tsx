@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Tabs } from '@vezham/react-v3'
+import {Tabs} from "@vezham/react-v3";
 
 export function Disabled() {
   return (
@@ -30,5 +30,5 @@ export function Disabled() {
         <p>This tab is also available for selection.</p>
       </Tabs.Panel>
     </Tabs>
-  )
+  );
 }

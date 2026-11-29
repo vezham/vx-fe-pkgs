@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Button, Dropdown, Label } from '@vezham/react-v3'
+import {Button, Dropdown, Label} from "@vezham/react-v3";
 
 export function LongPressTrigger() {
   return (
@@ -18,14 +18,11 @@ export function LongPressTrigger() {
           <Dropdown.Item id="save-file" textValue="Save file">
             <Label>Save file</Label>
           </Dropdown.Item>
-          <Dropdown.Item
-            id="delete-file"
-            textValue="Delete file"
-            variant="danger">
+          <Dropdown.Item id="delete-file" textValue="Delete file" variant="danger">
             <Label>Delete file</Label>
           </Dropdown.Item>
         </Dropdown.Menu>
       </Dropdown.Popover>
     </Dropdown>
-  )
+  );
 }

@@ -1,42 +1,42 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Key} from "@vezham/react-v3";
 
-import type { Key } from '@vezham/react-v3'
-import { Label, ListBox, Select } from '@vezham/react-v3'
+import {Label, ListBox, Select} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function Controlled() {
   const states = [
     {
-      id: 'california',
-      name: 'California'
+      id: "california",
+      name: "California",
     },
     {
-      id: 'texas',
-      name: 'Texas'
+      id: "texas",
+      name: "Texas",
     },
     {
-      id: 'florida',
-      name: 'Florida'
+      id: "florida",
+      name: "Florida",
     },
     {
-      id: 'new-york',
-      name: 'New York'
+      id: "new-york",
+      name: "New York",
     },
     {
-      id: 'illinois',
-      name: 'Illinois'
+      id: "illinois",
+      name: "Illinois",
     },
     {
-      id: 'pennsylvania',
-      name: 'Pennsylvania'
-    }
-  ]
+      id: "pennsylvania",
+      name: "Pennsylvania",
+    },
+  ];
 
-  const [state, setState] = useState<Key | null>('california')
+  const [state, setState] = useState<Key | null>("california");
 
-  const selectedState = states.find(s => s.id === state)
+  const selectedState = states.find((s) => s.id === state);
 
   return (
     <div className="space-y-2">
@@ -44,7 +44,8 @@ export function Controlled() {
         className="w-[256px]"
         placeholder="Select a state"
         value={state}
-        onChange={value => setState(value)}>
+        onChange={(value) => setState(value)}
+      >
         <Label>State (controlled)</Label>
         <Select.Trigger>
           <Select.Value />
@@ -52,7 +53,7 @@ export function Controlled() {
         </Select.Trigger>
         <Select.Popover>
           <ListBox>
-            {states.map(state => (
+            {states.map((state) => (
               <ListBox.Item key={state.id} id={state.id} textValue={state.name}>
                 {state.name}
                 <ListBox.ItemIndicator />
@@ -61,9 +62,7 @@ export function Controlled() {
           </ListBox>
         </Select.Popover>
       </Select>
-      <p className="text-muted text-sm">
-        Selected: {selectedState?.name || 'None'}
-      </p>
+      <p className="text-sm text-muted">Selected: {selectedState?.name || "None"}</p>
     </div>
-  )
+  );
 }

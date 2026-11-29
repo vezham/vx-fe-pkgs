@@ -1,14 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Description, Label, Radio, RadioGroup } from '@vezham/react-v3'
+import {Description, Label, Radio, RadioGroup} from "@vezham/react-v3";
 
 export function Horizontal() {
   return (
     <div className="flex flex-col gap-4">
       <Label>Subscription plan</Label>
-      <RadioGroup
-        defaultValue="pro"
-        name="plan-orientation"
-        orientation="horizontal">
+      <RadioGroup defaultValue="pro" name="plan-orientation" orientation="horizontal">
         <Radio value="starter">
           <Radio.Content>
             <Radio.Control>
@@ -38,5 +35,5 @@ export function Horizontal() {
         </Radio>
       </RadioGroup>
     </div>
-  )
+  );
 }

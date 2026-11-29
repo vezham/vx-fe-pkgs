@@ -10,26 +10,23 @@ links:
   figma: true
 ---
 
-import {
-  ComponentPreview,
-  RelatedComponents
-} from '../../../../../src/components/docs/heroui-mdx.tsx'
+import { ComponentPreview, RelatedComponents } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
 
 ## Usage
 
-```tsx
-import { Checkbox } from '@heroui/react'
-```
 
 <ComponentPreview
   name="checkbox-basic">
 
-```tsx
-import { Checkbox } from '@vezham/react-v3'
+````tsx
+import type {CheckboxProps} from "@vezham/react-v3";
 
-export function Basic() {
+import {Checkbox} from "@vezham/react-v3";
+
+export function Basic(props: CheckboxProps) {
   return (
-    <Checkbox name="basic-terms">
+    <Checkbox {...props} name="basic-terms">
       <Checkbox.Content>
         <Checkbox.Control>
           <Checkbox.Indicator />
@@ -37,16 +34,17 @@ export function Basic() {
         Accept terms and conditions
       </Checkbox.Content>
     </Checkbox>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ## Anatomy
 
 ```tsx
-import { Checkbox, Description, FieldError } from '@heroui/react'
+import { Checkbox, Description, FieldError } from '@heroui/react';
 
 export default () => (
   <Checkbox>
@@ -54,12 +52,12 @@ export default () => (
       <Checkbox.Control>
         <Checkbox.Indicator />
       </Checkbox.Control>
-      Label {/* plain text — the clickable label + accessible name */}
+      Label {/* plain text: the clickable label + accessible name */}
     </Checkbox.Content>
-    <Description /> {/* Optional — field-level help text */}
-    <FieldError /> {/* Optional — validation message */}
+    <Description /> {/* Optional: field-level help text */}
+    <FieldError /> {/* Optional: validation message */}
   </Checkbox>
-)
+);
 ```
 
 ## Examples
@@ -71,16 +69,17 @@ The Checkbox component supports two visual variants:
 - **`primary`** (default) - Standard styling with default background, suitable for most use cases
 - **`secondary`** - Lower emphasis variant, suitable for use in Surface components
 
+
 <ComponentPreview name="checkbox-variants">
 
-```tsx
-import { Checkbox, Description } from '@vezham/react-v3'
+````tsx
+import {Checkbox, Description} from "@vezham/react-v3";
 
 export function Variants() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <p className="text-muted text-sm font-medium">Primary variant</p>
+        <p className="text-sm font-medium text-muted">Primary variant</p>
         <Checkbox id="primary" name="primary" variant="primary">
           <Checkbox.Content>
             <Checkbox.Control>
@@ -92,7 +91,7 @@ export function Variants() {
         </Checkbox>
       </div>
       <div className="flex flex-col gap-2">
-        <p className="text-muted text-sm font-medium">Secondary variant</p>
+        <p className="text-sm font-medium text-muted">Secondary variant</p>
         <Checkbox id="secondary" name="secondary" variant="secondary">
           <Checkbox.Content>
             <Checkbox.Control>
@@ -104,19 +103,21 @@ export function Variants() {
         </Checkbox>
       </div>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Full Rounded
+
 
 <ComponentPreview
   name="checkbox-full-rounded">
 
-```tsx
-import { Checkbox, Label } from '@vezham/react-v3'
+````tsx
+import {Checkbox, Label} from "@vezham/react-v3";
 
 export function FullRounded() {
   return (
@@ -125,7 +126,8 @@ export function FullRounded() {
         <Label className="text-muted">Rounded checkboxes</Label>
         <Checkbox
           className="[&_[data-slot='checkbox-default-indicator--checkmark']]:size-2"
-          name="small-rounded">
+          name="small-rounded"
+        >
           <Checkbox.Content>
             <Checkbox.Control className="size-3 rounded-full before:rounded-full">
               <Checkbox.Indicator />
@@ -157,7 +159,8 @@ export function FullRounded() {
       <div className="flex flex-col gap-3">
         <Checkbox
           className="[&_[data-slot='checkbox-default-indicator--checkmark']]:size-4"
-          name="xl-rounded">
+          name="xl-rounded"
+        >
           <Checkbox.Content>
             <Checkbox.Control className="size-6 rounded-full before:rounded-full">
               <Checkbox.Indicator />
@@ -167,19 +170,21 @@ export function FullRounded() {
         </Checkbox>
       </div>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Disabled
+
 
 <ComponentPreview
   name="checkbox-disabled">
 
-```tsx
-import { Checkbox, Description } from '@vezham/react-v3'
+````tsx
+import {Checkbox, Description} from "@vezham/react-v3";
 
 export function Disabled() {
   return (
@@ -192,19 +197,21 @@ export function Disabled() {
       </Checkbox.Content>
       <Description>This feature is coming soon</Description>
     </Checkbox>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### External Label
+
 
 <ComponentPreview
   name="checkbox-external-label">
 
-```tsx
-import { Checkbox, Label } from '@vezham/react-v3'
+````tsx
+import {Checkbox, Label} from "@vezham/react-v3";
 
 export function ExternalLabel() {
   return (
@@ -218,19 +225,21 @@ export function ExternalLabel() {
       </Checkbox>
       <Label htmlFor="label-marketing">Send me marketing emails</Label>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### With Description
+
 
 <ComponentPreview
   name="checkbox-with-description">
 
-```tsx
-import { Checkbox, Description } from '@vezham/react-v3'
+````tsx
+import {Checkbox, Description} from "@vezham/react-v3";
 
 export function WithDescription() {
   return (
@@ -241,23 +250,23 @@ export function WithDescription() {
         </Checkbox.Control>
         Email notifications
       </Checkbox.Content>
-      <Description>
-        Get notified when someone mentions you in a comment
-      </Description>
+      <Description>Get notified when someone mentions you in a comment</Description>
     </Checkbox>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Default Selected
+
 
 <ComponentPreview
   name="checkbox-default-selected">
 
-```tsx
-import { Checkbox } from '@vezham/react-v3'
+````tsx
+import {Checkbox} from "@vezham/react-v3";
 
 export function DefaultSelected() {
   return (
@@ -269,19 +278,21 @@ export function DefaultSelected() {
         Enable email notifications
       </Checkbox.Content>
     </Checkbox>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Invalid
+
 
 <ComponentPreview
   name="checkbox-invalid">
 
-```tsx
-import { Checkbox, FieldError } from '@vezham/react-v3'
+````tsx
+import {Checkbox, FieldError} from "@vezham/react-v3";
 
 export function Invalid() {
   return (
@@ -294,33 +305,31 @@ export function Invalid() {
       </Checkbox.Content>
       <FieldError>You must accept the terms to continue</FieldError>
     </Checkbox>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Controlled
+
 
 <ComponentPreview
   name="checkbox-controlled">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useState } from 'react'
-
-import { Checkbox } from '@vezham/react-v3'
+import {Checkbox} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function Controlled() {
-  const [isSelected, setIsSelected] = useState(true)
+  const [isSelected, setIsSelected] = useState(true);
 
   return (
     <div className="flex flex-col gap-3">
-      <Checkbox
-        id="email-notifications"
-        isSelected={isSelected}
-        onChange={setIsSelected}>
+      <Checkbox id="email-notifications" isSelected={isSelected} onChange={setIsSelected}>
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator />
@@ -328,34 +337,32 @@ export function Controlled() {
           Email notifications
         </Checkbox.Content>
       </Checkbox>
-      <p className="text-muted text-sm">
-        Status:{' '}
-        <span className="font-medium">
-          {isSelected ? 'Enabled' : 'Disabled'}
-        </span>
+      <p className="text-sm text-muted">
+        Status: <span className="font-medium">{isSelected ? "Enabled" : "Disabled"}</span>
       </p>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Indeterminate
+
 
 <ComponentPreview
   name="checkbox-indeterminate">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { useState } from 'react'
-
-import { Checkbox, Description } from '@vezham/react-v3'
+import {Checkbox, Description} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function Indeterminate() {
-  const [isIndeterminate, setIsIndeterminate] = useState(true)
-  const [isSelected, setIsSelected] = useState(false)
+  const [isIndeterminate, setIsIndeterminate] = useState(true);
+  const [isSelected, setIsSelected] = useState(false);
 
   return (
     <Checkbox
@@ -363,9 +370,10 @@ export function Indeterminate() {
       isIndeterminate={isIndeterminate}
       isSelected={isSelected}
       onChange={(selected: boolean) => {
-        setIsSelected(selected)
-        setIsIndeterminate(false)
-      }}>
+        setIsSelected(selected);
+        setIsIndeterminate(false);
+      }}
+    >
       <Checkbox.Content>
         <Checkbox.Control>
           <Checkbox.Indicator />
@@ -374,35 +382,36 @@ export function Indeterminate() {
       </Checkbox.Content>
       <Description>Shows indeterminate state (dash icon)</Description>
     </Checkbox>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Form Integration
+
 
 <ComponentPreview
   name="checkbox-form">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import React from 'react'
-
-import { Button, Checkbox } from '@vezham/react-v3'
+import {Button, Checkbox} from "@vezham/react-v3";
+import React from "react";
 
 export function Form() {
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const formData = new FormData(e.target as HTMLFormElement)
+    e.preventDefault();
+    const formData = new FormData(e.target as HTMLFormElement);
 
     alert(
       `Form submitted with:\n${Array.from(formData.entries())
         .map(([key, value]) => `${key}: ${value}`)
-        .join('\n')}`
-    )
-  }
+        .join("\n")}`,
+    );
+  };
 
   return (
     <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
@@ -436,60 +445,62 @@ export function Form() {
         Submit
       </Button>
     </form>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Render Props
+
 
 <ComponentPreview
   name="checkbox-render-props">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Checkbox, Description } from '@vezham/react-v3'
+import {Checkbox, Description} from "@vezham/react-v3";
 
 export function RenderProps() {
   return (
     <Checkbox id="render-props-terms">
-      {({ isSelected }) => (
+      {({isSelected}) => (
         <>
           <Checkbox.Content>
             <Checkbox.Control>
               <Checkbox.Indicator />
             </Checkbox.Control>
-            {isSelected ? 'Terms accepted' : 'Accept terms'}
+            {isSelected ? "Terms accepted" : "Accept terms"}
           </Checkbox.Content>
           <Description>
-            {isSelected
-              ? 'Thank you for accepting'
-              : 'Please read and accept the terms'}
+            {isSelected ? "Thank you for accepting" : "Please read and accept the terms"}
           </Description>
         </>
       )}
     </Checkbox>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Render Function
+
 
 <ComponentPreview
   name="checkbox-render-function">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Checkbox } from '@vezham/react-v3'
+import {Checkbox} from "@vezham/react-v3";
 
 export function RenderFunction() {
   return (
-    <Checkbox render={props => <div {...props} data-custom="bar" />}>
+    <Checkbox render={(props) => <div {...props} data-custom="bar" />}>
       <Checkbox.Content>
         <Checkbox.Control>
           <Checkbox.Indicator />
@@ -497,21 +508,23 @@ export function RenderFunction() {
         Accept terms and conditions
       </Checkbox.Content>
     </Checkbox>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
 
+
 ### Custom Indicator
+
 
 <ComponentPreview
   name="checkbox-custom-indicator">
 
-```tsx
-'use client'
+````tsx
+"use client";
 
-import { Checkbox } from '@vezham/react-v3'
+import {Checkbox} from "@vezham/react-v3";
 
 export function CustomIndicator() {
   return (
@@ -520,7 +533,7 @@ export function CustomIndicator() {
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator>
-              {({ isSelected }) =>
+              {({isSelected}) =>
                 isSelected ? (
                   <svg fill="currentColor" viewBox="0 0 24 24">
                     <path
@@ -539,7 +552,7 @@ export function CustomIndicator() {
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator>
-              {({ isSelected }) =>
+              {({isSelected}) =>
                 isSelected ? (
                   <svg fill="none" viewBox="0 0 24 24">
                     <path
@@ -568,12 +581,9 @@ export function CustomIndicator() {
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator>
-              {({ isIndeterminate }) =>
+              {({isIndeterminate}) =>
                 isIndeterminate ? (
-                  <svg
-                    stroke="currentColor"
-                    strokeWidth={3}
-                    viewBox="0 0 24 24">
+                  <svg stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24">
                     <line x1="21" x2="3" y1="12" y2="12" />
                   </svg>
                 ) : null
@@ -584,20 +594,22 @@ export function CustomIndicator() {
         </Checkbox.Content>
       </Checkbox>
     </div>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ## Customization
 
 ### Tailwind CSS
 
+
 <ComponentPreview name="checkbox-custom-styles">
 
-```tsx
-import { Checkbox } from '@vezham/react-v3'
+````tsx
+import {Checkbox} from "@vezham/react-v3";
 
 export function CustomStyles() {
   return (
@@ -609,11 +621,12 @@ export function CustomStyles() {
         Custom styled checkbox
       </Checkbox.Content>
     </Checkbox>
-  )
+  );
 }
-```
+````
 
 </ComponentPreview>
+
 
 ### Global CSS
 
@@ -623,11 +636,11 @@ To customize the Checkbox component classes, you can use the `@layer components`
 ```css
 @layer components {
   .checkbox {
-    @apply inline-flex items-center gap-3;
+    @apply inline-flex gap-3 items-center;
   }
 
   .checkbox__control {
-    @apply size-5 rounded border-2 border-gray-400 data-[selected=true]:border-blue-500 data-[selected=true]:bg-blue-500;
+    @apply size-5 border-2 border-gray-400 rounded data-[selected=true]:bg-blue-500 data-[selected=true]:border-blue-500;
 
     /* Animated background indicator */
     &::before {
@@ -640,7 +653,7 @@ To customize the Checkbox component classes, you can use the `@layer components`
     }
 
     /* Show indicator when selected */
-    &[data-selected='true']::before {
+    &[data-selected="true"]::before {
       @apply scale-100 opacity-100;
     }
   }
@@ -657,7 +670,7 @@ To customize the Checkbox component classes, you can use the `@layer components`
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://getbem.com/) methodology to ensure component variants and states are reusable and easy to customize.
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
 
@@ -688,45 +701,45 @@ The checkbox supports both CSS pseudo-classes and data attributes for flexibilit
 
 Inherits from [React Aria CheckboxField](https://react-spectrum.adobe.com/react-aria/Checkbox.html).
 
-| Prop                 | Type                                                                             | Default     | Description                                                                                                                                                        |
-| -------------------- | -------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `isSelected`         | `boolean`                                                                        | `false`     | Whether the checkbox is checked                                                                                                                                    |
-| `defaultSelected`    | `boolean`                                                                        | `false`     | Whether the checkbox is checked by default (uncontrolled)                                                                                                          |
-| `isIndeterminate`    | `boolean`                                                                        | `false`     | Whether the checkbox is in an indeterminate state                                                                                                                  |
-| `isDisabled`         | `boolean`                                                                        | `false`     | Whether the checkbox is disabled                                                                                                                                   |
-| `isInvalid`          | `boolean`                                                                        | `false`     | Whether the checkbox is invalid                                                                                                                                    |
-| `isReadOnly`         | `boolean`                                                                        | `false`     | Whether the checkbox is read only                                                                                                                                  |
-| `isRequired`         | `boolean`                                                                        | `false`     | Whether the checkbox must be selected                                                                                                                              |
-| `validate`           | `(value: boolean) => ValidationError \| true \| null \| undefined`               | -           | Custom validation function                                                                                                                                         |
-| `validationBehavior` | `'native' \| 'aria'`                                                             | `'native'`  | Whether to use native HTML form validation or ARIA                                                                                                                 |
-| `variant`            | `"primary" \| "secondary"`                                                       | `"primary"` | Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
-| `name`               | `string`                                                                         | -           | The name of the input element, used when submitting an HTML form                                                                                                   |
-| `value`              | `string`                                                                         | -           | The value of the input element, used when submitting an HTML form                                                                                                  |
-| `onChange`           | `(isSelected: boolean) => void`                                                  | -           | Handler called when the checkbox value changes                                                                                                                     |
-| `children`           | `React.ReactNode \| (values: CheckboxFieldRenderProps) => React.ReactNode`       | -           | Checkbox content or field render prop                                                                                                                              |
-| `render`             | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, CheckboxFieldRenderProps>` | -           | Overrides the default DOM element with a custom render function.                                                                                                   |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `isSelected` | `boolean` | `false` | Whether the checkbox is checked |
+| `defaultSelected` | `boolean` | `false` | Whether the checkbox is checked by default (uncontrolled) |
+| `isIndeterminate` | `boolean` | `false` | Whether the checkbox is in an indeterminate state |
+| `isDisabled` | `boolean` | `false` | Whether the checkbox is disabled |
+| `isInvalid` | `boolean` | `false` | Whether the checkbox is invalid |
+| `isReadOnly` | `boolean` | `false` | Whether the checkbox is read only |
+| `isRequired` | `boolean` | `false` | Whether the checkbox must be selected |
+| `validate` | `(value: boolean) => ValidationError \| true \| null \| undefined` | - | Custom validation function |
+| `validationBehavior` | `'native' \| 'aria'` | `'native'` | Whether to use native HTML form validation or ARIA |
+| `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
+| `name` | `string` | - | The name of the input element, used when submitting an HTML form |
+| `value` | `string` | - | The value of the input element, used when submitting an HTML form |
+| `onChange` | `(isSelected: boolean) => void` | - | Handler called when the checkbox value changes |
+| `children` | `React.ReactNode \| (values: CheckboxFieldRenderProps) => React.ReactNode` | - | Checkbox content or field render prop |
+| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, CheckboxFieldRenderProps>` | - | Overrides the default DOM element with a custom render function.|
 
 ### Checkbox.Content
 
 The clickable `<label>` that wraps the control and label text. Put `Checkbox.Control` and the `Label` inside it; keep `Description`/`FieldError` as siblings of `Checkbox.Content`. For a checkbox with no label, omit the `Label` and pass an `aria-label` on `Checkbox`.
 
-| Prop        | Type                                                                        | Default | Description                                               |
-| ----------- | --------------------------------------------------------------------------- | ------- | --------------------------------------------------------- |
-| `children`  | `React.ReactNode \| (values: CheckboxButtonRenderProps) => React.ReactNode` | -       | Button content (control + label), or a button render prop |
-| `className` | `string \| (values: CheckboxButtonRenderProps) => string`                   | -       | Classes applied to the clickable label                    |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `children` | `React.ReactNode \| (values: CheckboxButtonRenderProps) => React.ReactNode` | - | Button content (control + label), or a button render prop |
+| `className` | `string \| (values: CheckboxButtonRenderProps) => string` | - | Classes applied to the clickable label |
 
 ### CheckboxFieldRenderProps
 
 When using a render prop on the root `Checkbox`, these field-level values are provided:
 
-| Prop              | Type      | Description                                       |
-| ----------------- | --------- | ------------------------------------------------- |
-| `isSelected`      | `boolean` | Whether the checkbox is currently checked         |
+| Prop | Type | Description |
+|------|------|-------------|
+| `isSelected` | `boolean` | Whether the checkbox is currently checked |
 | `isIndeterminate` | `boolean` | Whether the checkbox is in an indeterminate state |
-| `isDisabled`      | `boolean` | Whether the checkbox is disabled                  |
-| `isReadOnly`      | `boolean` | Whether the checkbox is read only                 |
-| `isInvalid`       | `boolean` | Whether the checkbox is invalid                   |
-| `isRequired`      | `boolean` | Whether the checkbox is required                  |
+| `isDisabled` | `boolean` | Whether the checkbox is disabled |
+| `isReadOnly` | `boolean` | Whether the checkbox is read only |
+| `isInvalid` | `boolean` | Whether the checkbox is invalid |
+| `isRequired` | `boolean` | Whether the checkbox is required |
 
 ### CheckboxButtonRenderProps
 

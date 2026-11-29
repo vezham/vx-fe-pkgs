@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { ColorSwatch } from '@vezham/react-v3'
+import {ColorSwatch} from "@vezham/react-v3";
 
 export function ColorSwatchTransparency() {
   return (
@@ -10,5 +10,5 @@ export function ColorSwatchTransparency() {
       <ColorSwatch aria-label="25% opacity" color="rgba(4, 133, 247, 0.25)" />
       <ColorSwatch aria-label="0% opacity" color="rgba(4, 133, 247, 0)" />
     </div>
-  )
+  );
 }

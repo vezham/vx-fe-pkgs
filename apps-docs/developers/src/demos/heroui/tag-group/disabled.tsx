@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Description, Label, Tag, TagGroup } from '@vezham/react-v3'
+import {Description, Label, Tag, TagGroup} from "@vezham/react-v3";
 
 export function TagGroupDisabled() {
   return (
@@ -16,7 +16,7 @@ export function TagGroupDisabled() {
         <Description>Some tags are disabled</Description>
       </TagGroup>
 
-      <TagGroup disabledKeys={['travel']} selectionMode="single">
+      <TagGroup disabledKeys={["travel"]} selectionMode="single">
         <Label>Disabled Keys</Label>
         <TagGroup.List>
           <Tag id="news">News</Tag>
@@ -26,5 +26,5 @@ export function TagGroupDisabled() {
         <Description>Tags disabled via disabledKeys prop</Description>
       </TagGroup>
     </div>
-  )
+  );
 }

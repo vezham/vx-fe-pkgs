@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Label, ProgressBar } from '@vezham/react-v3'
+import {Label, ProgressBar} from "@vezham/react-v3";
 
 export function Sizes() {
   return (
@@ -26,5 +26,5 @@ export function Sizes() {
         </ProgressBar.Track>
       </ProgressBar>
     </div>
-  )
+  );
 }

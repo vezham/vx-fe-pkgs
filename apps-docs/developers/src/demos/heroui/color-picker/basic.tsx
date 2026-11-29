@@ -1,11 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import {
-  ColorArea,
-  ColorPicker,
-  ColorSlider,
-  ColorSwatch,
-  Label
-} from '@vezham/react-v3'
+import {ColorArea, ColorPicker, ColorSlider, ColorSwatch, Label} from "@vezham/react-v3";
 
 export function Basic() {
   return (
@@ -20,7 +14,8 @@ export function Basic() {
           className="max-w-full"
           colorSpace="hsb"
           xChannel="saturation"
-          yChannel="brightness">
+          yChannel="brightness"
+        >
           <ColorArea.Thumb />
         </ColorArea>
         <ColorSlider channel="hue" className="gap-1 px-1" colorSpace="hsb">
@@ -32,5 +27,5 @@ export function Basic() {
         </ColorSlider>
       </ColorPicker.Popover>
     </ColorPicker>
-  )
+  );
 }

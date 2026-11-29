@@ -1,9 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {ColorChannel, ColorSpace} from "@vezham/react-v3";
 
-import type { ColorChannel, ColorSpace } from '@vezham/react-v3'
 import {
   ColorArea,
   ColorField,
@@ -12,17 +11,18 @@ import {
   ColorSwatch,
   Label,
   ListBox,
-  Select
-} from '@vezham/react-v3'
+  Select,
+} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function WithFields() {
-  const [colorSpace, setColorSpace] = useState<ColorSpace>('hsl')
+  const [colorSpace, setColorSpace] = useState<ColorSpace>("hsl");
 
   const colorChannelsByColorSpace: Record<ColorSpace, ColorChannel[]> = {
-    hsb: ['hue', 'saturation', 'brightness'],
-    hsl: ['hue', 'saturation', 'lightness'],
-    rgb: ['red', 'green', 'blue']
-  }
+    hsb: ["hue", "saturation", "brightness"],
+    hsl: ["hue", "saturation", "lightness"],
+    rgb: ["red", "green", "blue"],
+  };
 
   return (
     <ColorPicker defaultValue="hsla(220, 90%, 50%, 0.8)">
@@ -35,7 +35,8 @@ export function WithFields() {
           className="max-w-full"
           colorSpace="hsb"
           xChannel="saturation"
-          yChannel="brightness">
+          yChannel="brightness"
+        >
           <ColorArea.Thumb />
         </ColorArea>
         <ColorSlider channel="hue" className="gap-1 px-1" colorSpace="hsb">
@@ -49,19 +50,16 @@ export function WithFields() {
           aria-label="Color space"
           value={colorSpace}
           variant="secondary"
-          onChange={value => setColorSpace(value as ColorSpace)}>
+          onChange={(value) => setColorSpace(value as ColorSpace)}
+        >
           <Select.Trigger>
             <Select.Value className="uppercase" />
             <Select.Indicator />
           </Select.Trigger>
           <Select.Popover>
             <ListBox>
-              {Object.keys(colorChannelsByColorSpace).map(space => (
-                <ListBox.Item
-                  key={space}
-                  className="uppercase"
-                  id={space}
-                  textValue={space}>
+              {Object.keys(colorChannelsByColorSpace).map((space) => (
+                <ListBox.Item key={space} className="uppercase" id={space} textValue={space}>
                   {space}
                   <ListBox.ItemIndicator />
                 </ListBox.Item>
@@ -70,12 +68,13 @@ export function WithFields() {
           </Select.Popover>
         </Select>
         <div className="grid w-full grid-cols-3 items-center gap-2">
-          {colorChannelsByColorSpace[colorSpace].map(channel => (
+          {colorChannelsByColorSpace[colorSpace].map((channel) => (
             <ColorField
               key={channel}
               aria-label={channel}
               channel={channel}
-              colorSpace={colorSpace}>
+              colorSpace={colorSpace}
+            >
               <ColorField.Group variant="secondary">
                 <ColorField.Input />
               </ColorField.Group>
@@ -84,5 +83,5 @@ export function WithFields() {
         </div>
       </ColorPicker.Popover>
     </ColorPicker>
-  )
+  );
 }

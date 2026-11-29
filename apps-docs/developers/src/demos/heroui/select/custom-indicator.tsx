@@ -1,7 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { ChevronsExpandVertical } from '@gravity-ui/icons'
-
-import { Label, ListBox, Select } from '@vezham/react-v3'
+import {ChevronsExpandVertical} from "@gravity-ui/icons";
+import {Label, ListBox, Select} from "@vezham/react-v3";
 
 export function CustomIndicator() {
   return (
@@ -42,5 +41,5 @@ export function CustomIndicator() {
         </ListBox>
       </Select.Popover>
     </Select>
-  )
+  );
 }

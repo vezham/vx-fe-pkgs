@@ -1,7 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Envelope, Eye } from '@gravity-ui/icons'
-
-import { InputGroup, Label, TextField } from '@vezham/react-v3'
+import {Envelope, Eye} from "@gravity-ui/icons";
+import {InputGroup, Label, TextField} from "@vezham/react-v3";
 
 export function FullWidth() {
   return (
@@ -10,7 +9,7 @@ export function FullWidth() {
         <Label>Email address</Label>
         <InputGroup fullWidth>
           <InputGroup.Prefix>
-            <Envelope className="text-muted size-4" />
+            <Envelope className="size-4 text-muted" />
           </InputGroup.Prefix>
           <InputGroup.Input placeholder="name@email.com" />
         </InputGroup>
@@ -20,10 +19,10 @@ export function FullWidth() {
         <InputGroup fullWidth>
           <InputGroup.Input placeholder="Enter password" type="password" />
           <InputGroup.Suffix>
-            <Eye className="text-muted size-4" />
+            <Eye className="size-4 text-muted" />
           </InputGroup.Suffix>
         </InputGroup>
       </TextField>
     </div>
-  )
+  );
 }

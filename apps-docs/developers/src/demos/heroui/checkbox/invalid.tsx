@@ -1,5 +1,5 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Checkbox, FieldError } from '@vezham/react-v3'
+import {Checkbox, FieldError} from "@vezham/react-v3";
 
 export function Invalid() {
   return (
@@ -12,5 +12,5 @@ export function Invalid() {
       </Checkbox.Content>
       <FieldError>You must accept the terms to continue</FieldError>
     </Checkbox>
-  )
+  );
 }

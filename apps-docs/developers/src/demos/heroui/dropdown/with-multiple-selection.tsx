@@ -1,13 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { useState } from 'react'
+import type {Selection} from "@vezham/react-v3";
 
-import type { Selection } from '@vezham/react-v3'
-import { Button, Dropdown, Header, Label } from '@vezham/react-v3'
+import {Button, Dropdown, Header, Label} from "@vezham/react-v3";
+import {useState} from "react";
 
 export function WithMultipleSelection() {
-  const [selected, setSelected] = useState<Selection>(new Set(['apple']))
+  const [selected, setSelected] = useState<Selection>(new Set(["apple"]));
 
   return (
     <Dropdown>
@@ -18,7 +18,8 @@ export function WithMultipleSelection() {
         <Dropdown.Menu
           selectedKeys={selected}
           selectionMode="multiple"
-          onSelectionChange={setSelected}>
+          onSelectionChange={setSelected}
+        >
           <Dropdown.Section>
             <Header>Select a fruit</Header>
             <Dropdown.Item id="apple" textValue="Apple">
@@ -45,5 +46,5 @@ export function WithMultipleSelection() {
         </Dropdown.Menu>
       </Dropdown.Popover>
     </Dropdown>
-  )
+  );
 }

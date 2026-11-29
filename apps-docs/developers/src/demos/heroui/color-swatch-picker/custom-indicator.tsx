@@ -1,22 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { HeartFill } from '@gravity-ui/icons'
-
-import { ColorSwatchPicker } from '@vezham/react-v3'
+import {HeartFill} from "@gravity-ui/icons";
+import {ColorSwatchPicker} from "@vezham/react-v3";
 
 export function CustomIndicator() {
-  const colors = [
-    '#F43F5E',
-    '#D946EF',
-    '#8B5CF6',
-    '#3B82F6',
-    '#06B6D4',
-    '#10B981',
-    '#84CC16'
-  ]
+  const colors = ["#F43F5E", "#D946EF", "#8B5CF6", "#3B82F6", "#06B6D4", "#10B981", "#84CC16"];
 
   return (
     <ColorSwatchPicker>
-      {colors.map(color => (
+      {colors.map((color) => (
         <ColorSwatchPicker.Item key={color} color={color}>
           <ColorSwatchPicker.Swatch />
           <ColorSwatchPicker.Indicator>
@@ -25,5 +16,5 @@ export function CustomIndicator() {
         </ColorSwatchPicker.Item>
       ))}
     </ColorSwatchPicker>
-  )
+  );
 }

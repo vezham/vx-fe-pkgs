@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-'use client'
+"use client";
 
-import { Checkbox } from '@vezham/react-v3'
+import {Checkbox} from "@vezham/react-v3";
 
 export function CustomIndicator() {
   return (
@@ -10,7 +10,7 @@ export function CustomIndicator() {
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator>
-              {({ isSelected }) =>
+              {({isSelected}) =>
                 isSelected ? (
                   <svg fill="currentColor" viewBox="0 0 24 24">
                     <path
@@ -29,7 +29,7 @@ export function CustomIndicator() {
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator>
-              {({ isSelected }) =>
+              {({isSelected}) =>
                 isSelected ? (
                   <svg fill="none" viewBox="0 0 24 24">
                     <path
@@ -58,12 +58,9 @@ export function CustomIndicator() {
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator>
-              {({ isIndeterminate }) =>
+              {({isIndeterminate}) =>
                 isIndeterminate ? (
-                  <svg
-                    stroke="currentColor"
-                    strokeWidth={3}
-                    viewBox="0 0 24 24">
+                  <svg stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24">
                     <line x1="21" x2="3" y1="12" y2="12" />
                   </svg>
                 ) : null
@@ -74,5 +71,5 @@ export function CustomIndicator() {
         </Checkbox.Content>
       </Checkbox>
     </div>
-  )
+  );
 }

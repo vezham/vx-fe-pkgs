@@ -1,3 +1,9 @@
+import {
+  CircleCheckFill,
+  CircleXmarkFill,
+  TriangleExclamationFill
+} from '@gravity-ui/icons'
+import { Icon } from '@iconify/react'
 import { type ComponentProps, type ReactNode, use, useState } from 'react'
 
 import { Callout } from '@vezham/docs-react/components/callout'
@@ -11,22 +17,69 @@ import { Button } from '@vezham/react-v3'
 import { PageMetadata } from './page-metadata'
 
 export { Callout, Tab, Tabs }
-export { InstallTabs } from '@vezham/react/components/install-tabs'
+
+type Props = { children?: ReactNode; className?: string; label?: string }
+
+export const StatusCheck = ({ children, className, label = 'Yes' }: Props) => (
+  <span className={className}>
+    <CircleCheckFill
+      className="text-success inline-block size-[1em]"
+      aria-label={children ? undefined : label}
+      aria-hidden={children ? true : undefined}
+    />
+    {children}
+  </span>
+)
+export const StatusCross = ({ children, className, label = 'No' }: Props) => (
+  <span className={className}>
+    <CircleXmarkFill
+      className="text-danger inline-block size-[1em]"
+      aria-label={children ? undefined : label}
+      aria-hidden={children ? true : undefined}
+    />
+    {children}
+  </span>
+)
+export const StatusWarning = ({
+  children,
+  className,
+  label = 'Warning'
+}: Props) => (
+  <span className={className}>
+    <TriangleExclamationFill
+      className="text-warning inline-block size-[1em]"
+      aria-label={children ? undefined : label}
+      aria-hidden={children ? true : undefined}
+    />
+    {children}
+  </span>
+)
+export const InlineIcon = ({
+  icon,
+  className
+}: {
+  icon: string
+  className?: string
+}) => (
+  <Icon icon={`gravity-ui:${icon}`} className={className} aria-hidden="true" />
+)
 export { ComponentPreview } from '@components/docs/component-preview'
+export { InstallTabs } from '@vezham/react/components/install-tabs'
 export { DocsVideoPlayer as VideoPlayer } from './docs-video-player'
 
 export {
   DocsImage,
-  NativeVideoPlayerView,
   NativeImageHeroView,
-  NativeTryOnDevice
+  NativeTryOnDevice,
+  NativeVideoPlayerView
 } from './docs-media'
 
 export {
   ComponentsCategory,
-  ProComponentsCategory,
+  ComponentsIndex,
+  NativeComponentsCategory,
   NativeProComponentsCategory,
-  NativeComponentsCategory
+  ProComponentsCategory
 } from './component-gallery'
 
 export const CollapsibleCode = ({

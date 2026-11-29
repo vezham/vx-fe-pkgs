@@ -1,11 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import { Button, ButtonGroup } from '@vezham/react-v3'
+import {Button, ButtonGroup} from "@vezham/react-v3";
 
 export function Variants() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <p className="text-muted text-sm">Primary</p>
+        <p className="text-sm text-muted">Primary</p>
         <ButtonGroup variant="primary">
           <Button>First</Button>
           <Button>
@@ -19,7 +19,7 @@ export function Variants() {
         </ButtonGroup>
       </div>
       <div className="flex flex-col gap-2">
-        <p className="text-muted text-sm">Secondary</p>
+        <p className="text-sm text-muted">Secondary</p>
         <ButtonGroup variant="secondary">
           <Button>First</Button>
           <Button>
@@ -33,7 +33,7 @@ export function Variants() {
         </ButtonGroup>
       </div>
       <div className="flex flex-col gap-2">
-        <p className="text-muted text-sm">Tertiary</p>
+        <p className="text-sm text-muted">Tertiary</p>
         <ButtonGroup variant="tertiary">
           <Button>First</Button>
           <Button>
@@ -47,7 +47,7 @@ export function Variants() {
         </ButtonGroup>
       </div>
       <div className="flex flex-col gap-2">
-        <p className="text-muted text-sm">Outline</p>
+        <p className="text-sm text-muted">Outline</p>
         <ButtonGroup variant="outline">
           <Button>First</Button>
           <Button>
@@ -61,7 +61,7 @@ export function Variants() {
         </ButtonGroup>
       </div>
       <div className="flex flex-col gap-2">
-        <p className="text-muted text-sm">Ghost</p>
+        <p className="text-sm text-muted">Ghost</p>
         <ButtonGroup variant="ghost">
           <Button>First</Button>
           <Button>
@@ -75,7 +75,7 @@ export function Variants() {
         </ButtonGroup>
       </div>
       <div className="flex flex-col gap-2">
-        <p className="text-muted text-sm">Danger</p>
+        <p className="text-sm text-muted">Danger</p>
         <ButtonGroup variant="danger">
           <Button>First</Button>
           <Button>
@@ -89,5 +89,5 @@ export function Variants() {
         </ButtonGroup>
       </div>
     </div>
-  )
+  );
 }
