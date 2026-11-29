@@ -17,7 +17,8 @@ export type ComponentLinks = z.infer<typeof componentLinksSchema>
 type Resource = {
   label: string
   href: string
-  icon: 'figma' | 'storybook' | 'rac' | 'radix' | 'github' | 'tailwind'
+  icon:
+    'figma' | 'storybook' | 'rac' | 'radix' | 'github' | 'tailwind' | 'external'
 }
 
 const webRepo = 'https://github.com/heroui-inc/heroui/tree/v3'
@@ -100,7 +101,12 @@ export const getComponentResources = (links?: ComponentLinks): Resource[] => {
       href: href(links.tailwind, 'https://tailwindcss.com/docs')
     }
   ]
-  return resources.filter((resource): resource is Resource =>
-    Boolean(resource.href)
-  )
+  return resources
+    .filter((resource): resource is Resource => Boolean(resource.href))
+    .map(resource =>
+      resource.icon === 'github' &&
+      new URL(resource.href).hostname !== 'github.com'
+        ? { ...resource, icon: 'external' }
+        : resource
+    )
 }

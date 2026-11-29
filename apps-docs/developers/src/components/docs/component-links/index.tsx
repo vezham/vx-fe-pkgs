@@ -1,9 +1,6 @@
-import { useParams } from '@tanstack/react-router'
-
 import { LinkSquare } from '@vezham/icons-react'
 import { Link, buttonVariants } from '@vezham/react-v3'
 
-import type { UiLibrary } from '@config/ui-libraries'
 import {
   type ComponentLinks as Links,
   getComponentResources
@@ -32,29 +29,22 @@ const icons = {
 
 export const ComponentLinks = ({
   links,
-  sourceUrl,
-  library
+  sourceUrl
 }: {
   links?: Links
   sourceUrl?: string
-  library: UiLibrary
 }) => {
-  const { platform, _splat } = useParams({ strict: false })
   const resources: { label: string; icon: keyof typeof icons; href: string }[] =
     getComponentResources(links)
   if (!resources.length && !sourceUrl) return null
-  if (library === 'react') {
-    if (sourceUrl)
-      resources.push({ label: 'Reference', icon: 'external', href: sourceUrl })
-  } else {
-    const pro = library === 'react-pro-v3'
-    const site = pro ? 'https://heroui.pro' : 'https://heroui.com'
+  if (sourceUrl) {
+    const hostname = new URL(sourceUrl).hostname
+    const pro = hostname === 'heroui.pro' || hostname === 'www.heroui.pro'
+    const heroui = hostname === 'heroui.com' || hostname === 'www.heroui.com'
     resources.push({
-      label: pro ? 'HeroUI Pro' : 'HeroUI',
-      icon: 'heroui',
-      href:
-        sourceUrl ??
-        `${site}/docs/${platform === 'native' ? 'native' : 'react'}/${_splat ?? ''}`
+      label: pro ? 'HeroUI Pro' : heroui ? 'HeroUI' : 'Reference',
+      icon: pro || heroui ? 'heroui' : 'external',
+      href: sourceUrl
     })
   }
   return (

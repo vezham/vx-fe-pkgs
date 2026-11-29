@@ -26,13 +26,11 @@ const Content = ({
   path,
   markdownUrl,
   platform,
-  library,
   shell
 }: Pick<Props, 'docs' | 'shell'> & {
   path: string
   markdownUrl: string
   platform: 'web' | 'native'
-  library: UiLibrary
 }) => {
   const page = docs.getPage(path)
   if (!page) throw new Error(`Unknown platform docs page: ${path}`)
@@ -61,11 +59,7 @@ const Content = ({
       markdownUrl={markdownUrl}
       shell={shell}
       toc={toc}>
-      <ComponentLinks
-        library={library}
-        links={page.links}
-        sourceUrl={page.sourceUrl}
-      />
+      <ComponentLinks links={page.links} sourceUrl={page.sourceUrl} />
       <PageMetadata
         value={{
           platform,
@@ -81,7 +75,6 @@ export const PlatformDocsRoutePage = ({
   data,
   docs,
   platform,
-  library,
   getLayoutOptions,
   shell = 'notebook'
 }: Props) => {
@@ -96,7 +89,6 @@ export const PlatformDocsRoutePage = ({
         <Content
           docs={docs}
           platform={platform}
-          library={library}
           path={page.path}
           markdownUrl={page.markdownUrl}
           shell={shell}
