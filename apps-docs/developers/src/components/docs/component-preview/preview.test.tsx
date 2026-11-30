@@ -98,10 +98,19 @@ describe('local component previews', () => {
       { timeout: 10000 }
     )
     fireEvent.click(screen.getByRole('tab', { name: 'Preview' }))
+    expect(screen.getByRole('button', { name: 'Click me' })).toBe(demo)
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(screen.getByRole('button', { name: 'Click me' })).toBeEnabled()
     expect(screen.getByRole('button', { name: /variant/ })).toHaveTextContent(
       'primary'
+    )
+    fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
+    await waitFor(() =>
+      expect(
+        screen
+          .getByRole('region', { name: 'Example source code' })
+          .querySelector('code span[style*="--shiki-dark"]')
+      ).not.toBeNull()
     )
   }, 20000)
 

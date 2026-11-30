@@ -100,6 +100,7 @@ const ComponentPreviewContent = ({
   const [visible, setVisible] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [controlsOpen, setControlsOpen] = useState(false)
+  const [codeVisited, setCodeVisited] = useState(false)
   const controlsId = useId()
   const controls = ossDemos[name]?.controls
   const [values, setValues] = useState(() =>
@@ -165,7 +166,12 @@ const ComponentPreviewContent = ({
       style={style}
       data-component-preview={name}
       className="not-prose my-6 min-w-0">
-      <Tabs defaultSelectedKey="preview" className="gap-3">
+      <Tabs
+        defaultSelectedKey="preview"
+        className="gap-3"
+        onSelectionChange={key => {
+          if (key === 'code') setCodeVisited(true)
+        }}>
         <Tabs.ListContainer className="w-fit max-w-full self-start rounded-full">
           <Tabs.List aria-label={`Example: ${name}`} className="p-0.5">
             <Tabs.Tab
@@ -184,7 +190,10 @@ const ComponentPreviewContent = ({
             </Tabs.Tab>
           </Tabs.List>
         </Tabs.ListContainer>
-        <Tabs.Panel id="preview" className="m-0 p-0">
+        <Tabs.Panel
+          id="preview"
+          shouldForceMount
+          className="m-0 p-0 data-[inert]:hidden">
           <div
             className={
               controls
@@ -252,14 +261,18 @@ const ComponentPreviewContent = ({
             )}
           </div>
         </Tabs.Panel>
-        <Tabs.Panel id="code" className="m-0 min-w-0 p-0">
-          {controls && source?.name === name ? (
-            <LivePreviewSource
-              code={renderDemoSource(source.code, controls, values)}
-            />
-          ) : (
-            <PreviewSource>{children}</PreviewSource>
-          )}
+        <Tabs.Panel
+          id="code"
+          shouldForceMount
+          className="m-0 min-w-0 p-0 data-[inert]:hidden">
+          {codeVisited &&
+            (controls && source?.name === name ? (
+              <LivePreviewSource
+                code={renderDemoSource(source.code, controls, values)}
+              />
+            ) : (
+              <PreviewSource>{children}</PreviewSource>
+            ))}
         </Tabs.Panel>
       </Tabs>
     </div>

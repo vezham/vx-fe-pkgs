@@ -127,6 +127,7 @@ export const LivePreviewSource = ({ code }: { code: string }) => {
       .then(async ({ codeToHtml }) => {
         const html = await codeToHtml(code, {
           lang: 'tsx',
+          defaultColor: false,
           themes: { light: 'github-light', dark: 'github-dark' }
         })
         const content = /<code[^>]*>([\s\S]*?)<\/code>/.exec(html)?.[1]
@@ -144,7 +145,14 @@ export const LivePreviewSource = ({ code }: { code: string }) => {
       highlightedHtml={
         highlighted?.code === code ? highlighted.html : undefined
       }>
-      <code>{code}</code>
+      <code>
+        {code.split('\n').map((line, index, lines) => (
+          <Fragment key={`${index}:${line}`}>
+            <span className="line">{line}</span>
+            {index < lines.length - 1 ? '\n' : null}
+          </Fragment>
+        ))}
+      </code>
     </PreviewCodeBlock>
   )
 }
