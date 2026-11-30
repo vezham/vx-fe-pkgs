@@ -7,6 +7,7 @@ import { HomeLayout } from '@vezham/docs-react/layouts/home'
 import { DocsLayout as NotebookLayoutPrimitive } from '@vezham/docs-react/layouts/notebook'
 import { SidebarGroup } from '@vezham/react/components/sidebar-group'
 
+import { groupSidebarSections } from './sidebar-groups'
 import type { DocsLayoutProps } from './types'
 
 type Props = Omit<DocsLayoutProps, 'shell'>
@@ -61,6 +62,8 @@ export const FluxDocsLayout = (props: Props) => {
 export const NotebookDocsLayout = (props: Props) => {
   const { base, children, layoutProps, tabMode, tree } = getLayoutInputs(props)
   const { sidebar, ...notebookLayoutProps } = layoutProps
+  const useSharedGroups =
+    !sidebar?.components?.Folder || sidebar.components.Folder === SidebarGroup
   const notebookTabMode =
     tabMode === 'top' ? 'navbar' : tabMode === 'auto' ? 'sidebar' : tabMode
 
@@ -72,7 +75,11 @@ export const NotebookDocsLayout = (props: Props) => {
         ...sidebar,
         components: { Folder: SidebarGroup, ...sidebar?.components }
       }}
-      tree={tree}
+      tree={
+        useSharedGroups
+          ? { ...tree, children: groupSidebarSections(tree.children) }
+          : tree
+      }
       tabMode={notebookTabMode}>
       {children}
     </NotebookLayoutPrimitive>
