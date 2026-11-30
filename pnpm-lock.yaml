@@ -1128,6 +1128,9 @@ importers:
       '@vezham/hooks':
         specifier: workspace:*
         version: link:../core/hooks
+      '@vezham/react':
+        specifier: workspace:*
+        version: link:../core/react
       '@vezham/template':
         specifier: 'catalog:'
         version: link:../template

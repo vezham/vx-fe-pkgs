@@ -1,4 +1,3 @@
-import { SidebarGroup } from '@vezham/react/components/sidebar-group'
 import type { DocsLayoutProps } from '@vezham/start/layouts/docs'
 import { localizedUrl } from '@vezham/start/runtime/docs'
 
@@ -55,7 +54,6 @@ export const getPlatformLayoutOptions = ({
       )
     },
     sidebar: {
-      components: { Folder: SidebarGroup },
       banner: props => (
         <PlatformDrawerHeader
           {...props}

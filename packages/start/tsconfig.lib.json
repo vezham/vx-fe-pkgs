@@ -49,13 +49,16 @@
       "path": "../template/tsconfig.lib.json"
     },
     {
-      "path": "../core/hooks/tsconfig.lib.json"
+      "path": "../devtools/tsconfig.lib.json"
     },
     {
       "path": "../core/env/tsconfig.lib.json"
     },
     {
-      "path": "../devtools/tsconfig.lib.json"
+      "path": "../core/react/tsconfig.lib.json"
+    },
+    {
+      "path": "../core/hooks/tsconfig.lib.json"
     }
   ]
 }

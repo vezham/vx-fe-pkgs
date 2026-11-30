@@ -5,6 +5,7 @@ import { DocsLayout as FluxLayoutPrimitive } from '@vezham/docs-react/layouts/fl
 import { GlassLayout } from '@vezham/docs-react/layouts/glass'
 import { HomeLayout } from '@vezham/docs-react/layouts/home'
 import { DocsLayout as NotebookLayoutPrimitive } from '@vezham/docs-react/layouts/notebook'
+import { SidebarGroup } from '@vezham/react/components/sidebar-group'
 
 import type { DocsLayoutProps } from './types'
 
@@ -59,13 +60,18 @@ export const FluxDocsLayout = (props: Props) => {
 
 export const NotebookDocsLayout = (props: Props) => {
   const { base, children, layoutProps, tabMode, tree } = getLayoutInputs(props)
+  const { sidebar, ...notebookLayoutProps } = layoutProps
   const notebookTabMode =
     tabMode === 'top' ? 'navbar' : tabMode === 'auto' ? 'sidebar' : tabMode
 
   return (
     <NotebookLayoutPrimitive
       {...base}
-      {...layoutProps}
+      {...notebookLayoutProps}
+      sidebar={{
+        ...sidebar,
+        components: { Folder: SidebarGroup, ...sidebar?.components }
+      }}
       tree={tree}
       tabMode={notebookTabMode}>
       {children}

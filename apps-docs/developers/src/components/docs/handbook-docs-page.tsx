@@ -1,4 +1,3 @@
-import { SidebarGroup } from '@vezham/react/components/sidebar-group'
 import { Notebook } from '@vezham/react/layouts/notebook'
 import { DocsRoutePage } from '@vezham/start/pages/docs/route'
 
@@ -17,7 +16,7 @@ export const HandbookDocsPage = ({
     docs={handbookDocs}
     shell="notebook"
     getLayoutOptions={locale => {
-      const options = Notebook.getLayoutOptions({
+      return Notebook.getLayoutOptions({
         ...getNotebookConfig(locale as Locale),
         path: `/handbook${data.page ? `/${data.page}` : ''}`,
         title: data.collectionTitle ?? data.title ?? '',
@@ -27,13 +26,6 @@ export const HandbookDocsPage = ({
           path: `/handbook${section.page ? `/${section.page}` : ''}`
         }))
       })
-      return {
-        ...options,
-        sidebar: {
-          ...options.sidebar,
-          components: { Folder: SidebarGroup }
-        }
-      }
     }}
   />
 )

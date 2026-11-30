@@ -98,6 +98,7 @@
     "@vezham/devtools": "catalog:",
     "@vezham/env": "catalog:",
     "@vezham/hooks": "workspace:*",
+    "@vezham/react": "workspace:*",
     "@vezham/template": "catalog:",
     "tailwind-variants": "catalog:",
     "yaml": "catalog:"

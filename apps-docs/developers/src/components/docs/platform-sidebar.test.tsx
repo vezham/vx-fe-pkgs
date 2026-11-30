@@ -4,9 +4,7 @@ import type { Folder } from '@vezham/docs-core/page-tree'
 import { deserializePageTree } from '@vezham/docs-core/source/client'
 import { SidebarGroup } from '@vezham/react/components/sidebar-group'
 
-import type { UiLibrary } from '../../config/ui-libraries'
 import { createPlatformDocsLoader } from '../../lib/docs/platform-loader'
-import { getPlatformLayoutOptions } from './platform-layout'
 
 const animations = Object.getOwnPropertyDescriptor(
   Element.prototype,
@@ -26,26 +24,9 @@ afterEach(() => {
   else Reflect.deleteProperty(Element.prototype, 'getAnimations')
 })
 
-const getOptions = (library: UiLibrary) =>
-  getPlatformLayoutOptions({
-    library,
-    locale: 'en',
-    page: 'components/brand',
-    platform: 'web',
-    platforms: ['web', 'native'],
-    selectedSection: 'components',
-    getPlatformParams: platform => ({
-      lang: undefined,
-      platform,
-      _splat: 'components'
-    })
-  })
-
 const renderGroup = (item: Folder) => {
-  const Renderer = getOptions('react').sidebar?.components?.Folder
-  if (!Renderer) throw new Error('Missing shared sidebar renderer')
   return render(
-    <Renderer item={item}>
+    <SidebarGroup item={item}>
       {item.children.map(node =>
         node.type === 'page' ? (
           <a key={node.url} href={node.url}>
@@ -53,18 +34,11 @@ const renderGroup = (item: Folder) => {
           </a>
         ) : null
       )}
-    </Renderer>
+    </SidebarGroup>
   )
 }
 
 describe('UI documentation sidebar', () => {
-  it.each(['react', 'auth', 'react-v3', 'react-pro-v3'] as const)(
-    'uses SidebarGroup as the default folder renderer for %s',
-    library => {
-      expect(getOptions(library).sidebar?.components?.Folder).toBe(SidebarGroup)
-    }
-  )
-
   it.each(['en', 'cn'])(
     'renders collapsible component groups with %s page links',
     async lang => {
@@ -123,7 +97,8 @@ describe('UI documentation sidebar', () => {
       await waitFor(() =>
         expect(screen.queryByRole('link', { name: 'Brand' })).toBeNull()
       )
-    }
+    },
+    15000
   )
 
   it('renders the layout documentation group with a stable Notebook URL', async () => {

@@ -76,8 +76,8 @@ headers. Keep group labels, icons, and ordering in content metadata.
 The shared renderer and tree helpers live in
 `@vezham/react/components/sidebar-group`. Loaders use `SidebarGroup.filterTree`
 or `SidebarGroup.createGroups`, passing `resolveDocsIcon` from
-`src/lib/docs/icons.ts` as `resolveIcon`. Pages use `SidebarGroup` as the folder
-renderer. Keep collection-specific loading, metadata, and icon mappings in the
+`src/lib/docs/icons.ts` as `resolveIcon`. The shared `@vezham/start` notebook
+layout uses `SidebarGroup` as its default folder renderer. Keep collection-specific loading, metadata, and icon mappings in the
 app. In-house `docs-react` sidebars also use this renderer; their collapsible
 groups come from the content folders and their `meta.json` files.
 
