@@ -1,3 +1,4 @@
+import { Sliders } from '@gravity-ui/icons'
 import {
   type CSSProperties,
   Component,
@@ -6,6 +7,7 @@ import {
   type SyntheticEvent,
   lazy,
   useEffect,
+  useId,
   useRef,
   useState
 } from 'react'
@@ -97,6 +99,8 @@ const ComponentPreviewContent = ({
   const container = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
   const [attempt, setAttempt] = useState(0)
+  const [controlsOpen, setControlsOpen] = useState(false)
+  const controlsId = useId()
   const controls = ossDemos[name]?.controls
   const [values, setValues] = useState(() =>
     controls ? getInitialControlValues(controls) : {}
@@ -184,7 +188,7 @@ const ComponentPreviewContent = ({
           <div
             className={
               controls
-                ? 'flex flex-col overflow-hidden rounded-xl border sm:flex-row'
+                ? 'relative flex min-h-[340px] flex-col overflow-hidden rounded-xl border sm:flex-row'
                 : ''
             }>
             <div
@@ -221,6 +225,8 @@ const ComponentPreviewContent = ({
             </div>
             {controls && (
               <PreviewControls
+                id={controlsId}
+                isOpen={controlsOpen}
                 controls={controls}
                 values={values}
                 onChange={(key, value) =>
@@ -230,6 +236,19 @@ const ComponentPreviewContent = ({
                 }
                 onReset={() => setValues(getInitialControlValues(controls))}
               />
+            )}
+            {controls && (
+              <Button
+                isIconOnly
+                aria-label={controlsOpen ? 'Hide controls' : 'Show controls'}
+                aria-controls={controlsId}
+                aria-expanded={controlsOpen}
+                className="absolute end-3 top-3 z-10 size-8 min-w-0 rounded-full"
+                size="sm"
+                variant={controlsOpen ? 'secondary' : 'ghost'}
+                onPress={() => setControlsOpen(open => !open)}>
+                <Sliders aria-hidden="true" className="size-4" />
+              </Button>
             )}
           </div>
         </Tabs.Panel>

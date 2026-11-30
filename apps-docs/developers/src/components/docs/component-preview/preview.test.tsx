@@ -68,6 +68,13 @@ describe('local component previews', () => {
     render(<ComponentPreview name="button-basic" />)
     await act(() => vi.dynamicImportSettled())
     const demo = await screen.findByRole('button', { name: 'Click me' })
+    expect(
+      screen.getByRole('button', { name: 'Show controls' })
+    ).toHaveAttribute('aria-expanded', 'false')
+    fireEvent.click(screen.getByRole('button', { name: 'Show controls' }))
+    expect(
+      screen.getByRole('button', { name: 'Hide controls' })
+    ).toHaveAttribute('aria-expanded', 'true')
     fireEvent.click(screen.getByRole('button', { name: /variant/ }))
     fireEvent.click(await screen.findByRole('option', { name: 'danger' }))
     fireEvent.click(screen.getByLabelText('isDisabled'))
@@ -101,11 +108,11 @@ describe('local component previews', () => {
   it('keeps dependent color channels valid when the color space changes', async () => {
     render(<ComponentPreview name="color-slider-basic" />)
     await act(() => vi.dynamicImportSettled())
+    fireEvent.click(screen.getByRole('button', { name: 'Show controls' }))
     expect(screen.getByRole('button', { name: /channel/ })).toHaveTextContent(
       'hue'
     )
-    fireEvent.click(screen.getByRole('button', { name: /colorSpace/ }))
-    fireEvent.click(await screen.findByRole('option', { name: 'rgb' }))
+    fireEvent.click(screen.getByRole('radio', { name: 'rgb' }))
     expect(screen.getByRole('button', { name: /channel/ })).toHaveTextContent(
       'red'
     )

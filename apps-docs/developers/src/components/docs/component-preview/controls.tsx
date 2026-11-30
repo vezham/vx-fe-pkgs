@@ -1,4 +1,15 @@
-import { Button, ListBox, Select, Switch } from '@vezham/react-v3'
+import { ArrowRotateLeft } from '@gravity-ui/icons'
+
+import {
+  Button,
+  Label,
+  ListBox,
+  Select,
+  Slider,
+  Switch,
+  ToggleButton,
+  ToggleButtonGroup
+} from '@vezham/react-v3'
 
 import {
   type DemoControlValue,
@@ -9,28 +20,47 @@ import {
 } from './demo-controls'
 
 export const PreviewControls = ({
+  id,
+  isOpen,
   controls,
   values,
   onChange,
   onReset
 }: {
+  id: string
+  isOpen: boolean
   controls: DemoControls
   values: DemoControlValues
   onChange: (name: string, value: DemoControlValue) => void
   onReset: () => void
 }) => (
-  <div className="bg-surface flex w-full flex-col gap-3 border-t p-4 sm:w-56 sm:shrink-0 sm:border-t-0 sm:border-l">
-    <div className="flex items-center justify-between gap-2">
-      <span className="text-sm font-medium">Controls</span>
-      <Button size="sm" variant="ghost" onPress={onReset}>
+  <div
+    id={id}
+    hidden={!isOpen}
+    aria-label="Example controls"
+    role="group"
+    className="w-full shrink-0 px-4 pt-3 pb-6 sm:w-60">
+    <div className="flex h-8 items-center">
+      <Button
+        className="text-muted -ms-2.5 h-7 gap-1.5 rounded-full px-2.5 text-xs"
+        size="sm"
+        variant="ghost"
+        onPress={onReset}>
+        <ArrowRotateLeft aria-hidden="true" className="size-3.5" />
         Reset
       </Button>
     </div>
     {Object.entries(controls).map(([name, control]) => (
       <div
         key={name}
-        className="flex items-center justify-between gap-3 text-xs">
-        <span className="min-w-0 break-words">{name}</span>
+        className={
+          control.type === 'boolean'
+            ? 'mt-3 flex items-center justify-between gap-3'
+            : 'mt-5 flex flex-col gap-2'
+        }>
+        <span className="text-muted min-w-0 font-mono text-xs break-words">
+          {name}
+        </span>
         {control.type === 'boolean' ? (
           <Switch
             aria-label={name}
@@ -42,14 +72,47 @@ export const PreviewControls = ({
               </Switch.Control>
             </Switch.Content>
           </Switch>
+        ) : control.type === 'enum' &&
+          getEnumOptions({ ...control, distinctFrom: undefined }, values)
+            .length +
+            Number(isUnsettable(control)) <=
+            3 ? (
+          <ToggleButtonGroup
+            aria-label={name}
+            className="preview-controls__segmented"
+            fullWidth
+            size="sm"
+            selectionMode="single"
+            disallowEmptySelection
+            selectedKeys={new Set([String(values[name] ?? '__default')])}
+            onSelectionChange={keys => {
+              const value = [...keys][0]
+              if (value != null)
+                onChange(
+                  name,
+                  value === '__default' ? undefined : String(value)
+                )
+            }}>
+            {isUnsettable(control) && (
+              <ToggleButton id="__default" className="flex-1">
+                Default
+              </ToggleButton>
+            )}
+            {getEnumOptions(control, values).map(option => (
+              <ToggleButton key={option} id={option} className="flex-1">
+                {option}
+              </ToggleButton>
+            ))}
+          </ToggleButtonGroup>
         ) : control.type === 'enum' ? (
           <Select
             aria-label={name}
+            variant="secondary"
             value={String(values[name] ?? '__default')}
             onChange={key =>
               onChange(name, key === '__default' ? undefined : String(key))
             }>
-            <Select.Trigger className="max-w-28 min-w-0">
+            <Select.Trigger className="min-h-9 min-w-0 rounded-xl text-[13px]">
               <Select.Value />
               <Select.Indicator />
             </Select.Trigger>
@@ -70,6 +133,27 @@ export const PreviewControls = ({
               </ListBox>
             </Select.Popover>
           </Select>
+        ) : control.type === 'number' &&
+          control.min != null &&
+          control.max != null ? (
+          <Slider
+            aria-label={name}
+            minValue={control.min}
+            maxValue={control.max}
+            step={control.step}
+            value={
+              typeof values[name] === 'number' ? values[name] : control.min
+            }
+            onChange={value =>
+              onChange(name, Array.isArray(value) ? value[0] : value)
+            }>
+            <Label className="sr-only">{name}</Label>
+            <Slider.Output className="text-muted font-mono text-xs" />
+            <Slider.Track>
+              <Slider.Fill />
+              <Slider.Thumb />
+            </Slider.Track>
+          </Slider>
         ) : (
           <input
             aria-label={name}

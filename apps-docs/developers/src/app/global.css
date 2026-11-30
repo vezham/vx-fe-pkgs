@@ -2,6 +2,7 @@
 @import '../../../../packages/vx/styles/page';
 @import '../../../../packages/vx/styles/docs';
 @import '../demos/heroui/utilities.css';
+@import '../components/docs/component-preview/controls.css';
 
 /* vx-bot/NOTE: The page's 16px gap owns the spacing before component resources. */
 #nd-page > p:has(+ .prose > .platform-docs__resources) {
