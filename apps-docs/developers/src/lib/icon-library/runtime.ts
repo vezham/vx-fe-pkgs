@@ -1,5 +1,8 @@
-export const iconVersion = '27.0.4'
-export const iconCdnUrl = `https://cdn.jsdelivr.net/npm/@vezham/icons@${iconVersion}/dist/cdn/vezham-icons.js`
+export const iconVersion = '27.1.0'
+export const iconPackageUrl = `https://cdn.jsdelivr.net/npm/@vezham/icons@${iconVersion}/dist`
+export const iconCdnUrl = `${iconPackageUrl}/cdn/vezham-icons.js`
+export const iconCatalogUrl = `${iconPackageUrl}/catalog.json`
+export const iconArchiveUrl = `${iconPackageUrl}/vezham-icons.zip`
 
 type Runtime = {
   icons: string[]

@@ -1,7 +1,7 @@
 # Icon library
 
-Icons use the pinned `@vezham/icons@27.0.4` npm/jsDelivr runtime. Their metadata
-and downloadable ZIP archive remain in `public/icon-catalog`.
+Icons use the pinned `@vezham/icons@27.1.0` npm/jsDelivr runtime, catalog, and
+downloadable ZIP archive. The icons package generates these assets together.
 
 Asset library pages live under `/docs/assets`: `icons`, `illustrations`,
 `logos`, `packages`, `faq`, and framework `guides`. `/docs/assets` opens the icon
@@ -61,22 +61,14 @@ controls cache busting; there are no separate CDN version settings. Icon npm URL
 keep their pinned package version. Nx includes both CDN origins and `V_APP_VER`
 in the build cache key.
 
-## Importing the original collection
+## Maintaining collections
 
-```sh
-node apps-docs/developers/scripts/import-icon-library.mjs /path/to/icon /path/to/vx-fe-apps-cdns
-```
-
-This imports icon metadata and framework guides into this app, and writes
-illustration/logo catalogs and manifests into the matching CDN apps. Icon
-names and supported weights are extracted from the pinned npm runtime.
-The FAQ in `content.json`, guide overview, navigation metadata, and reviewed SVG
-guide are maintained locally and preserved during imports. Guide destinations
-come from `content/docs-assets/meta.json`: `(frameworks)`, `(integrations)`, and
+The icon package publishes the catalog and archive alongside its runtime. Update
+the pinned version in `runtime.ts` after publishing a new icons package.
+The FAQ in `content.json`, guide overview, navigation metadata, and SVG guide
+are maintained locally. Guide destinations come from
+`content/docs-assets/meta.json`: `(frameworks)`, `(integrations)`, and
 `(reference)` organize files without changing their public URLs.
-The import script reads the same app environment files using Vite's loader;
-`NODE_ENV` selects the mode (default: `development`). Shell overrides take
-precedence. Generated logo variant URLs use `V_LOGOS_CDN_URL`.
 
 Run asset sync and validation in the CDN repository:
 

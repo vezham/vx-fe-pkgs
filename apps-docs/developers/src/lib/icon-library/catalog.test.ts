@@ -1,4 +1,5 @@
 import { type Asset, filterAssets, parseCatalogSearch } from './catalog'
+import { iconCatalogUrl } from './runtime'
 
 const assets: Asset[] = [
   {
@@ -89,13 +90,21 @@ describe('CDN collection ownership', () => {
     vi.unstubAllEnvs()
   })
 
-  it('loads illustration and logo catalogs from their own CDN while keeping icon metadata local', async () => {
+  it('loads each catalog from its configured source', async () => {
     const fetch = vi
       .fn()
-      .mockImplementation(() => Promise.resolve(new Response('[]')))
+      .mockImplementation(() =>
+        Promise.resolve(
+          new Response(
+            JSON.stringify([
+              ['home', 'Home', 'building', 'house', '', ['outline'], null]
+            ])
+          )
+        )
+      )
     vi.stubGlobal('fetch', fetch)
     const { loadCatalog } = await import('./catalog')
-    await Promise.all([
+    const [, , icons] = await Promise.all([
       loadCatalog('illustrations'),
       loadCatalog('logos'),
       loadCatalog('icons')
@@ -103,8 +112,13 @@ describe('CDN collection ownership', () => {
     expect(fetch.mock.calls.map(([url]) => url)).toEqual([
       'https://illustrations.cdn.vezham.com/catalog.json?vx=26.0.3',
       'https://logos.cdn.vezham.com/catalog.json?vx=26.0.3',
-      '/icon-catalog/icons.json'
+      iconCatalogUrl
     ])
+    expect(icons[0]).toMatchObject({
+      slug: 'home',
+      category: 'building',
+      weights: ['outline']
+    })
   })
 
   it('resolves assets on the same origin as their catalog and falls back to an available logo variant', async () => {

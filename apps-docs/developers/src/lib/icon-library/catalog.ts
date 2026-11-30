@@ -2,6 +2,8 @@ import type { SearchSchemaInput } from '@tanstack/react-router'
 
 import { APP_VER } from '@vezham/env/vite'
 
+import { iconCatalogUrl } from './runtime'
+
 export type AssetKind = 'icons' | 'illustrations' | 'logos'
 export const iconWeights = [
   'outline',
@@ -66,9 +68,7 @@ export const loadCatalog = (kind: AssetKind): Promise<Asset[]> => {
   const cached = catalogs.get(kind)
   if (cached) return cached
   const catalogUrl =
-    kind === 'icons'
-      ? '/icon-catalog/icons.json'
-      : collectionUrl(kind, '/catalog.json')
+    kind === 'icons' ? iconCatalogUrl : collectionUrl(kind, '/catalog.json')
   const request = fetch(catalogUrl)
     .then(async response => {
       if (!response.ok)

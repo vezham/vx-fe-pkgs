@@ -32,6 +32,7 @@ import { i18n } from '@app/docs'
 import type { Locale } from '@generated/vx'
 import { assetUrl } from '@src/lib/icon-library/catalog'
 import content from '@src/lib/icon-library/content.json'
+import { iconArchiveUrl } from '@src/lib/icon-library/runtime'
 
 import { AssetShell } from './shell'
 
@@ -204,7 +205,7 @@ export const IconPackages = ({ locale }: { locale: Locale }) => {
             </Link>
             <Link
               className="no-underline"
-              href="/icon-catalog/vezham-icons.zip"
+              href={iconArchiveUrl}
               target="_blank"
               rel="noopener noreferrer">
               <Chip size="sm" variant="tertiary">
