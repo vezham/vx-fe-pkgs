@@ -32,7 +32,7 @@ const groups: Folder[] = [
   }
 ]
 
-export function Default(props: { name?: string }) {
+export const Default = (props: { name?: string }) => {
   return (
   <nav aria-label="Example documentation" className="w-full max-w-64">
     {groups.map(item => (

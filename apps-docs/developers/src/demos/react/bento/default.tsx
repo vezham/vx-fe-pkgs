@@ -2,7 +2,7 @@ import { Layers, Palette } from '@vezham/icons-react'
 import { Bento } from '@vezham/react/layouts/bento'
 import type { BentoCardProps } from '@vezham/react/layouts/bento'
 
-export function Default(props: Pick<BentoCardProps, 'headingAs'>) {
+export const Default = (props: Pick<BentoCardProps, 'headingAs'>) => {
   return (
   <Bento className="w-full">
     <Bento.Card

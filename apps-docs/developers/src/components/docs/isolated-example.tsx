@@ -32,7 +32,7 @@ export const readExampleControls = (name: string, search: string) => {
       }))
     }
   } catch {
-    // Ignore malformed example controls in a manually edited URL.
+    // vx-bot/NOTE: Ignore malformed example controls in a manually edited URL.
   }
   return values
 }

@@ -1297,6 +1297,16 @@ describe('preview controls', () => {
     expect(code).toContain('variant: "success",')
     expect(code).not.toContain('...props')
   })
+  it('removes the control parameter from arrow function examples', () => {
+    const code = renderDemoSource(
+      'export const Demo = (props: Props) => <Button {...props} />',
+      { isDisabled: { type: 'boolean' } },
+      { isDisabled: true }
+    )
+    expect(code).toContain('export const Demo = () =>')
+    expect(code).toContain('isDisabled')
+    expect(code).not.toContain('props')
+  })
   it('escapes multiline and quoted control values in JSX', () => {
     const code = renderDemoSource(
       'export function Default(props: Props) { return <Example {...props} />; }',

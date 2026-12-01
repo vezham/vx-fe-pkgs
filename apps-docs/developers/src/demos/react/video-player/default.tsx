@@ -1,7 +1,7 @@
 import { VideoPlayer } from '@vezham/react/components/video-player'
 import type { VideoPlayerProps } from '@vezham/react/components/video-player'
 
-export function Default(props: VideoPlayerProps) {
+export const Default = (props: VideoPlayerProps) => {
   return (
     <VideoPlayer
       {...props}

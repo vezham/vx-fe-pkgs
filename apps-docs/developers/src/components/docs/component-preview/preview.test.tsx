@@ -905,7 +905,7 @@ describe('local component previews', () => {
     expect(frame).toHaveAttribute('src', '/examples/react-notebook-default')
     fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
     fireEvent.click(screen.getByRole('radio', { name: 'sidebar' }))
-    expect(new URL(frame.getAttribute('src')!, 'http://localhost').searchParams.get('demoControls'))
+    expect(new URL(frame.getAttribute('src') ?? '', 'http://localhost').searchParams.get('demoControls'))
       .toBe('{"tabMode":"sidebar"}')
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(frame).toHaveAttribute('src', '/examples/react-notebook-default')

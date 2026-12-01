@@ -204,19 +204,28 @@ export const renderDemoSource = (
     }
   )
 
+  code = code.replace(
+    /(export\s+const\s+\w+\s*=)\s*\(\s*props\s*:\s*([^)]*?)\s*\)\s*=>/,
+    (_, signature: string, type: string) => {
+      propsType = type
+
+      return `${signature} () =>`
+    }
+  )
+
   const props = formatProps(getChangedProps(controls, values))
 
   // vx-bot/NOTE: A demo can spread the props more than once (a row of swatches); each one is replaced.
   while (code.includes(PROPS_SPREAD)) {
     const next = insertProps(code, props)
-    // A nested JSX element inside an attribute can confuse the tag formatter.
-    // Fall back to a direct replacement if it failed to consume this spread.
+    // vx-bot/NOTE: A nested JSX element inside an attribute can confuse the tag formatter.
+    // vx-bot/NOTE: Fall back to a direct replacement if it failed to consume this spread.
     const before = code.split(PROPS_SPREAD).length
     const after = next.split(PROPS_SPREAD).length
     code = after < before ? next : code.replace(PROPS_SPREAD, props.join(' '))
   }
 
-  // Some APIs, such as toast(), receive options in an object rather than JSX.
+  // vx-bot/NOTE: Some APIs, such as toast(), receive options in an object rather than JSX.
   const objectProps = Object.entries(getChangedProps(controls, values))
     .filter(([, value]) => value !== undefined)
     .map(([name, value]) => `${name}: ${JSON.stringify(value)},`)
@@ -377,8 +386,8 @@ const insertProps = (code: string, props: string[]): string => {
   const attributes = splitAttributes(
     code.slice(tagStart + tagName.length + 1, tagEnd)
   ).flatMap(attribute => (attribute === PROPS_SPREAD ? props : [attribute]))
-  // A controlled prop can override an explicit demo attribute. Keep the last
-  // value, matching JSX spread precedence and avoiding duplicate JSX props.
+  // vx-bot/NOTE: A controlled prop can override an explicit demo attribute. Keep the last
+  // vx-bot/NOTE: value, matching JSX spread precedence and avoiding duplicate JSX props.
   const seen = new Set<string>()
   const merged = sortAttributes(
     [...attributes].reverse().filter(attribute => {

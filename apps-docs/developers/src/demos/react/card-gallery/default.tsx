@@ -1,7 +1,7 @@
 import { CardGallery } from '@vezham/react/layouts/card-gallery'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
-export function Default(props: Pick<CardGalleryCardProps, 'headingAs'>) {
+export const Default = (props: Pick<CardGalleryCardProps, 'headingAs'>) => {
   return (
   <CardGallery
     aria-label="Example card gallery"

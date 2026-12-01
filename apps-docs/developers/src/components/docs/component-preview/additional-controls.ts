@@ -958,8 +958,8 @@ const videoPlayerControls = defineControls<VideoPlayerProps>()({
   loop: { type: 'boolean', default: true }
 })
 
-// React Aria accepts a string here, while its exported root type preserves the
-// richer Color union. Keep the documentation-facing string contract explicit.
+// vx-bot/NOTE: React Aria accepts a string here, while its exported root type preserves the
+// vx-bot/NOTE: richer Color union. Keep the documentation-facing string contract explicit.
 const colorPickerPlacementControls = defineControls<{ placement?: 'top' | 'bottom' | 'left' | 'right' }>()({
   placement: { type: 'enum', options: ['top', 'bottom', 'left', 'right'], default: 'bottom' }
 })

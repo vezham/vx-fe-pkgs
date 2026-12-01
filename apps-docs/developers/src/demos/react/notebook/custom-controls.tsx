@@ -23,7 +23,7 @@ const ReleaseNotes = () => (
   </Popover>
 )
 
-export function CustomControls(props: Pick<NotebookProps, 'tabMode'>) {
+export const CustomControls = (props: Pick<NotebookProps, 'tabMode'>) => {
   const { path, page, tree, sections } = useNotebookExample(basePath)
   const brand = <Brand.Link to={basePath} name="Acme" channel="API" />
   const controls = <ReleaseNotes />

@@ -6,7 +6,7 @@ import { NotebookExamplePage, useNotebookExample } from './shared'
 
 const basePath = '/examples/react-notebook-default'
 
-export function Default(props: Pick<NotebookProps, 'tabMode'>) {
+export const Default = (props: Pick<NotebookProps, 'tabMode'>) => {
   const { path, page, tree, sections } = useNotebookExample(basePath)
   const brand = <Brand.Link to={basePath} name="Acme" channel="Docs" />
 
