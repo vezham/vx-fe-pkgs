@@ -271,6 +271,40 @@ const selectControls = defineControls<SelectProps<object>>()({
   fullWidth: { type: 'boolean' }
 })
 
+const selectFullWidthControls = defineControls<SelectProps<object>>()({
+  variant: selectControls.variant,
+  isDisabled: selectControls.isDisabled,
+  isRequired: selectControls.isRequired,
+  isInvalid: selectControls.isInvalid
+})
+
+const selectDisabledControls = defineControls<SelectProps<object>>()({
+  variant: selectControls.variant,
+  isRequired: selectControls.isRequired,
+  isInvalid: selectControls.isInvalid,
+  fullWidth: selectControls.fullWidth
+})
+
+const selectRequiredControls = defineControls<SelectProps<object>>()({
+  variant: selectControls.variant,
+  isDisabled: selectControls.isDisabled,
+  isInvalid: selectControls.isInvalid,
+  fullWidth: selectControls.fullWidth
+})
+
+const selectComparisonControls = defineControls<SelectProps<object>>()({
+  isDisabled: selectControls.isDisabled,
+  isRequired: selectControls.isRequired,
+  isInvalid: selectControls.isInvalid,
+  fullWidth: selectControls.fullWidth
+})
+
+const selectSurfaceControls = defineControls<SelectProps<object>>()({
+  isDisabled: selectControls.isDisabled,
+  isInvalid: selectControls.isInvalid,
+  fullWidth: selectControls.fullWidth
+})
+
 const autocompleteControls = defineControls<AutocompleteProps<object>>()({
   variant: {
     type: 'enum',
@@ -2157,6 +2191,24 @@ export const additionalControls: Record<
   'combo-box-validation-behavior': { controls: comboBoxRequiredControls, source: () => import('@src/demos/heroui/combo-box/validation-behavior.tsx?raw') },
   'combo-box-menu-trigger': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/menu-trigger.tsx?raw') },
   'combo-box-render-function': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/render-function.tsx?raw') },
+  'select-asynchronous-loading': { controls: selectControls, source: () => import('@src/demos/heroui/select/asynchronous-loading.tsx?raw') },
+  'select-custom-indicator': { controls: selectControls, source: () => import('@src/demos/heroui/select/custom-indicator.tsx?raw') },
+  'select-custom-value': { controls: selectControls, source: () => import('@src/demos/heroui/select/custom-value.tsx?raw') },
+  'select-multiple-select': { controls: selectControls, source: () => import('@src/demos/heroui/select/multiple-select.tsx?raw') },
+  'select-with-clear-button': { controls: selectControls, source: () => import('@src/demos/heroui/select/with-clear-button.tsx?raw') },
+  'select-with-description': { controls: selectControls, source: () => import('@src/demos/heroui/select/with-description.tsx?raw') },
+  'select-with-disabled-options': { controls: selectControls, source: () => import('@src/demos/heroui/select/with-disabled-options.tsx?raw') },
+  'select-with-sections': { controls: selectControls, source: () => import('@src/demos/heroui/select/with-sections.tsx?raw') },
+  'select-controlled': { controls: selectControls, source: () => import('@src/demos/heroui/select/controlled.tsx?raw') },
+  'select-controlled-multiple': { controls: selectControls, source: () => import('@src/demos/heroui/select/controlled-multiple.tsx?raw') },
+  'select-controlled-open-state': { controls: selectControls, source: () => import('@src/demos/heroui/select/controlled-open-state.tsx?raw') },
+  'select-custom-styles': { controls: selectControls, source: () => import('@src/demos/heroui/select/custom-styles.tsx?raw') },
+  'select-full-width': { controls: selectFullWidthControls, source: () => import('@src/demos/heroui/select/full-width.tsx?raw') },
+  'select-disabled': { controls: selectDisabledControls, source: () => import('@src/demos/heroui/select/disabled.tsx?raw') },
+  'select-required': { controls: selectRequiredControls, source: () => import('@src/demos/heroui/select/required.tsx?raw') },
+  'select-on-surface': { controls: selectSurfaceControls, source: () => import('@src/demos/heroui/select/on-surface.tsx?raw') },
+  'select-render-function': { controls: selectControls, source: () => import('@src/demos/heroui/select/render-function.tsx?raw') },
+  'select-variants': { controls: selectComparisonControls, source: () => import('@src/demos/heroui/select/variants.tsx?raw') },
   'sheet-handle-only': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/handle-only.tsx?raw') },
   'sheet-scrollable-content': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/scrollable-content.tsx?raw') },
   'sheet-with-form': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/with-form.tsx?raw') },

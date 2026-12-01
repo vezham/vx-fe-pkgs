@@ -2,14 +2,16 @@
 "use client";
 
 import {Button, Label, ListBox, Select} from "@vezham/react-v3";
+import type {SelectProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function ControlledOpenState() {
+export function ControlledOpenState(props: Partial<Pick<SelectProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div className="space-y-4">
       <Select
+        {...props}
         className="w-[256px]"
         isOpen={isOpen}
         placeholder="Select one"

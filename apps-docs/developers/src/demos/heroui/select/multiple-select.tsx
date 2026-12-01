@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Label, ListBox, Select} from "@vezham/react-v3";
+import type {SelectProps} from "@vezham/react-v3";
 
-export function MultipleSelect() {
+export function MultipleSelect(props: Partial<Pick<SelectProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   return (
-    <Select className="w-[256px]" placeholder="Select countries" selectionMode="multiple">
+    <Select className="w-[256px]" placeholder="Select countries" selectionMode="multiple" {...props}>
       <Label>Countries to Visit</Label>
       <Select.Trigger>
         <Select.Value />

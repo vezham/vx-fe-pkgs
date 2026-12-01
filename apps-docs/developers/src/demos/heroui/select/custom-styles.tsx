@@ -1,12 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Label, ListBox, Select} from "@vezham/react-v3";
+import type {SelectProps} from "@vezham/react-v3";
 
 const itemClass =
   "rounded-lg data-[focused=true]:bg-accent/10 data-[selected=true]:text-foreground";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<Pick<SelectProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   return (
-    <Select className="w-56" placeholder="Pick a plan" variant="secondary">
+    <Select className="w-56" placeholder="Pick a plan" variant="secondary" {...props}>
       <Label className="font-medium text-foreground">Plan</Label>
       <Select.Trigger className="rounded-xl bg-default">
         <Select.Value />

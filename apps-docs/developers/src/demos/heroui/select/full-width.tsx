@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Label, ListBox, Select} from "@vezham/react-v3";
+import type {SelectProps} from "@vezham/react-v3";
 
-export function FullWidth() {
+export function FullWidth(props: Partial<Pick<SelectProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid">>) {
   return (
     <div className="w-[400px] space-y-4">
-      <Select fullWidth placeholder="Select one">
+      <Select fullWidth placeholder="Select one" {...props}>
         <Label>Favorite Animal</Label>
         <Select.Trigger>
           <Select.Value />

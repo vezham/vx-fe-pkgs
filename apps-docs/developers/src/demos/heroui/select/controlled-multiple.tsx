@@ -1,17 +1,18 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
-import type {Key} from "@vezham/react-v3";
+import type {Key, SelectProps} from "@vezham/react-v3";
 
 import {Label, ListBox, Select} from "@vezham/react-v3";
 import React from "react";
 
-export function ControlledMultiple() {
+export function ControlledMultiple(props: Partial<Pick<SelectProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const [selected, setSelected] = React.useState<Key[]>(["california", "texas"]);
 
   return (
     <div className="space-y-4">
       <Select
+        {...props}
         className="w-[256px]"
         placeholder="Select states"
         selectionMode="multiple"

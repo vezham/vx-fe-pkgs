@@ -2,8 +2,9 @@
 "use client";
 
 import {Button, FieldError, Form, Label, ListBox, Select, Surface} from "@vezham/react-v3";
+import type {SelectProps} from "@vezham/react-v3";
 
-export function OnSurface() {
+export function OnSurface(props: Partial<Pick<SelectProps<object>, "isDisabled" | "isInvalid" | "fullWidth">>) {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -21,6 +22,7 @@ export function OnSurface() {
     <Surface className="w-[320px] rounded-3xl p-6">
       <Form className="flex w-full flex-col gap-4" onSubmit={onSubmit}>
         <Select
+          {...props}
           isRequired
           className="w-full"
           name="state"
@@ -63,6 +65,7 @@ export function OnSurface() {
           <FieldError />
         </Select>
         <Select
+          {...props}
           isRequired
           className="w-full"
           name="country"

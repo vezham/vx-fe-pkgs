@@ -2,10 +2,12 @@
 "use client";
 
 import {Label, ListBox, Select} from "@vezham/react-v3";
+import type {SelectProps} from "@vezham/react-v3";
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<Pick<SelectProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   return (
     <Select
+      {...props}
       className="w-[256px]"
       placeholder="Select one"
       render={(props) => <div {...props} data-custom="foo" />}

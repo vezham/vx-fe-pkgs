@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Header, Label, ListBox, Select, Separator} from "@vezham/react-v3";
+import type {SelectProps} from "@vezham/react-v3";
 
-export function WithSections() {
+export function WithSections(props: Partial<Pick<SelectProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   return (
-    <Select className="w-[256px]" placeholder="Select a country">
+    <Select className="w-[256px]" placeholder="Select a country" {...props}>
       <Label>Country</Label>
       <Select.Trigger>
         <Select.Value />

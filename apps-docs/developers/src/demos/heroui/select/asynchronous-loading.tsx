@@ -2,6 +2,7 @@
 "use client";
 
 import {Label, ListBox, Select, Spinner} from "@vezham/react-v3";
+import type {SelectProps} from "@vezham/react-v3";
 import {useAsyncList} from "@react-stately/data";
 import {Collection, ListBoxLoadMoreItem} from "react-aria-components";
 
@@ -9,7 +10,7 @@ interface Pokemon {
   name: string;
 }
 
-export function AsynchronousLoading() {
+export function AsynchronousLoading(props: Partial<Pick<SelectProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const list = useAsyncList<Pokemon>({
     async load({cursor, signal}) {
       const res = await fetch(cursor || `https://pokeapi.co/api/v2/pokemon`, {signal});
@@ -23,7 +24,7 @@ export function AsynchronousLoading() {
   });
 
   return (
-    <Select className="w-[256px]" placeholder="Select a Pokemon">
+    <Select className="w-[256px]" placeholder="Select a Pokemon" {...props}>
       <Label>Pick a Pokemon</Label>
       <Select.Trigger>
         <Select.Value />

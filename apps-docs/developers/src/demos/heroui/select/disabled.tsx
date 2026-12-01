@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Label, ListBox, Select} from "@vezham/react-v3";
+import type {SelectProps} from "@vezham/react-v3";
 
-export function Disabled() {
+export function Disabled(props: Partial<Pick<SelectProps<object>, "variant" | "isRequired" | "isInvalid" | "fullWidth">>) {
   return (
     <div className="flex flex-col gap-4">
-      <Select isDisabled className="w-[256px]" defaultValue="california" placeholder="Select one">
+      <Select isDisabled className="w-[256px]" defaultValue="california" placeholder="Select one" {...props}>
         <Label>State</Label>
         <Select.Trigger>
           <Select.Value />
@@ -40,6 +41,7 @@ export function Disabled() {
         </Select.Popover>
       </Select>
       <Select
+        {...props}
         isDisabled
         className="w-[256px]"
         defaultValue={["argentina", "japan", "france"]}

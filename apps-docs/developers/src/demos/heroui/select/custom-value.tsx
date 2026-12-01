@@ -10,8 +10,9 @@ import {
   ListBox,
   Select,
 } from "@vezham/react-v3";
+import type {SelectProps} from "@vezham/react-v3";
 
-export function CustomValue() {
+export function CustomValue(props: Partial<Pick<SelectProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const users = [
     {
       avatarUrl: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg",
@@ -51,7 +52,7 @@ export function CustomValue() {
   ];
 
   return (
-    <Select className="w-[256px]" placeholder="Select a user">
+    <Select className="w-[256px]" placeholder="Select a user" {...props}>
       <Label>User</Label>
       <Select.Trigger>
         <Select.Value>
