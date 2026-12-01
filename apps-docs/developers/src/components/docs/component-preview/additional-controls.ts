@@ -117,7 +117,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls, calendarControls, checkboxControls, colorAreaControls, colorFieldControls, colorSliderControls, colorSwatchControls, colorSwatchPickerControls, dateFieldControls, datePickerControls, dateRangePickerControls, meterControls, numberFieldControls, progressBarControls, progressCircleControls, radioGroupControls, rangeCalendarControls, searchFieldControls, switchControls, textFieldControls, timeFieldControls, toggleButtonGroupControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls, checkboxControls, colorAreaControls, colorFieldControls, colorSliderControls, colorSwatchControls, colorSwatchPickerControls, dateFieldControls, datePickerControls, dateRangePickerControls, inputControls, meterControls, numberFieldControls, progressBarControls, progressCircleControls, radioGroupControls, rangeCalendarControls, searchFieldControls, spinnerControls, switchControls, textAreaControls, textFieldControls, timeFieldControls, toggleButtonControls, toggleButtonGroupControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1262,6 +1262,18 @@ const datePickerValidationControls = defineControls<DatePickerProps<DateValue>>(
   isDisabled: datePickerControls.isDisabled,
   isReadOnly: datePickerControls.isReadOnly
 })
+
+const inputOnSurfaceControls = { disabled: inputControls.disabled }
+const inputVariantsControls = { disabled: inputControls.disabled }
+const textareaOnSurfaceControls = { disabled: textAreaControls.disabled }
+const textareaVariantsControls = { disabled: textAreaControls.disabled }
+const toggleButtonDisabledControls = { variant: toggleButtonControls.variant, size: toggleButtonControls.size }
+const toggleButtonIconOnlyControls = { size: toggleButtonControls.size, isDisabled: toggleButtonControls.isDisabled }
+const toggleButtonSizesControls = { variant: toggleButtonControls.variant, isDisabled: toggleButtonControls.isDisabled }
+const toggleButtonVariantsControls = { size: toggleButtonControls.size, isDisabled: toggleButtonControls.isDisabled }
+const spinnerColorsControls = { size: spinnerControls.size }
+const spinnerCustomStylesControls = { color: spinnerControls.color }
+const spinnerSizesControls = { color: spinnerControls.color }
 
 const progressBarColorsControls = { value: { ...progressBarControls.value, initial: 50 }, size: progressBarControls.size, isIndeterminate: progressBarControls.isIndeterminate }
 const progressBarCustomStylesControls = { value: { ...progressBarControls.value, initial: 45 }, color: progressBarControls.color, size: progressBarControls.size, isIndeterminate: progressBarControls.isIndeterminate }
@@ -2500,6 +2512,28 @@ export const additionalControls: Record<
   'number-field-with-format-options': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-format-options.tsx?raw') },
   'number-field-with-step': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-step.tsx?raw') },
   'number-field-with-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/with-validation.tsx?raw') },
+  'input-controlled': { controls: inputControls, source: () => import('@src/demos/heroui/input/controlled.tsx?raw') },
+  'input-custom-styles': { controls: inputControls, source: () => import('@src/demos/heroui/input/custom-styles.tsx?raw') },
+  'input-full-width': { controls: inputControls, source: () => import('@src/demos/heroui/input/full-width.tsx?raw') },
+  'input-on-surface': { controls: inputOnSurfaceControls, source: () => import('@src/demos/heroui/input/on-surface.tsx?raw') },
+  'input-types': { controls: inputControls, source: () => import('@src/demos/heroui/input/types.tsx?raw') },
+  'input-variants': { controls: inputVariantsControls, source: () => import('@src/demos/heroui/input/variants.tsx?raw') },
+  'textarea-controlled': { controls: textAreaControls, source: () => import('@src/demos/heroui/textarea/controlled.tsx?raw') },
+  'textarea-custom-styles': { controls: textAreaControls, source: () => import('@src/demos/heroui/textarea/custom-styles.tsx?raw') },
+  'textarea-full-width': { controls: textAreaControls, source: () => import('@src/demos/heroui/textarea/full-width.tsx?raw') },
+  'textarea-on-surface': { controls: textareaOnSurfaceControls, source: () => import('@src/demos/heroui/textarea/on-surface.tsx?raw') },
+  'textarea-rows': { controls: textAreaControls, source: () => import('@src/demos/heroui/textarea/rows.tsx?raw') },
+  'textarea-variants': { controls: textareaVariantsControls, source: () => import('@src/demos/heroui/textarea/variants.tsx?raw') },
+  'toggle-button-controlled': { controls: toggleButtonControls, source: () => import('@src/demos/heroui/toggle-button/controlled.tsx?raw') },
+  'toggle-button-custom-styles': { controls: toggleButtonControls, source: () => import('@src/demos/heroui/toggle-button/custom-styles.tsx?raw') },
+  'toggle-button-disabled': { controls: toggleButtonDisabledControls, source: () => import('@src/demos/heroui/toggle-button/disabled.tsx?raw') },
+  'toggle-button-icon-only': { controls: toggleButtonIconOnlyControls, source: () => import('@src/demos/heroui/toggle-button/icon-only.tsx?raw') },
+  'toggle-button-sizes': { controls: toggleButtonSizesControls, source: () => import('@src/demos/heroui/toggle-button/sizes.tsx?raw') },
+  'toggle-button-variants': { controls: toggleButtonVariantsControls, source: () => import('@src/demos/heroui/toggle-button/variants.tsx?raw') },
+  'spinner-colors': { controls: spinnerColorsControls, source: () => import('@src/demos/heroui/spinner/colors.tsx?raw') },
+  'spinner-custom-styles': { controls: spinnerCustomStylesControls, source: () => import('@src/demos/heroui/spinner/custom-styles.tsx?raw') },
+  'spinner-sizes': { controls: spinnerSizesControls, source: () => import('@src/demos/heroui/spinner/sizes.tsx?raw') },
+  'spinner-speed': { controls: spinnerControls, source: () => import('@src/demos/heroui/spinner/speed.tsx?raw') },
   'modal-backdrop-variants': { controls: modalBackdropVariantsControls, source: () => import('@src/demos/heroui/modal/backdrop-variants.tsx?raw') },
   'modal-close-methods': { controls: modalBackdropPropsExtraControls, source: () => import('@src/demos/heroui/modal/close-methods.tsx?raw') },
   'modal-controlled': { controls: modalBackdropPropsExtraControls, source: () => import('@src/demos/heroui/modal/controlled.tsx?raw') },

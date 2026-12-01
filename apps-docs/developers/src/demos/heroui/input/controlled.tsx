@@ -2,14 +2,15 @@
 "use client";
 
 import {Input} from "@vezham/react-v3";
+import type {InputProps} from "@vezham/react-v3";
 import React from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<InputProps, "variant" | "disabled">>) {
   const [value, setValue] = React.useState("heroui.com");
 
   return (
     <div className="flex w-80 flex-col gap-2">
-      <Input
+      <Input {...props}
         aria-label="Domain"
         placeholder="domain"
         value={value}

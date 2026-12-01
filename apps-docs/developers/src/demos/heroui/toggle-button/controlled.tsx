@@ -3,14 +3,15 @@
 
 import {Heart, HeartFill} from "@gravity-ui/icons";
 import {ToggleButton} from "@vezham/react-v3";
+import type {ToggleButtonProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<ToggleButtonProps, "variant" | "size" | "isDisabled">>) {
   const [isSelected, setIsSelected] = useState(false);
 
   return (
     <div className="flex flex-col gap-4">
-      <ToggleButton isSelected={isSelected} onChange={setIsSelected}>
+      <ToggleButton {...props} isSelected={isSelected} onChange={setIsSelected}>
         {({isSelected: selected}) => (
           <>
             {selected ? <HeartFill /> : <Heart />}

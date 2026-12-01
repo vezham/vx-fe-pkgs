@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Input} from "@vezham/react-v3";
+import type {InputProps} from "@vezham/react-v3";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<Pick<InputProps, "variant" | "disabled">>) {
   return (
-    <Input
+    <Input {...props}
       aria-label="Search projects"
       className="w-64 rounded-xl border border-border/80 bg-default text-foreground placeholder:text-muted"
       placeholder="Search projects..."

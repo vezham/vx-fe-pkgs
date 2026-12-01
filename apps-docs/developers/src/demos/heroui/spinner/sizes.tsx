@@ -1,23 +1,24 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Spinner} from "@vezham/react-v3";
+import type {SpinnerProps} from "@vezham/react-v3";
 
-export function SpinnerSizes() {
+export function SpinnerSizes(props: Partial<Pick<SpinnerProps, "color">>) {
   return (
     <div className="flex items-center gap-8">
       <div className="flex flex-col items-center gap-2">
-        <Spinner size="sm" />
+        <Spinner {...props} size="sm" />
         <span className="text-xs text-muted">Small</span>
       </div>
       <div className="flex flex-col items-center gap-2">
-        <Spinner size="md" />
+        <Spinner {...props} size="md" />
         <span className="text-xs text-muted">Medium</span>
       </div>
       <div className="flex flex-col items-center gap-2">
-        <Spinner size="lg" />
+        <Spinner {...props} size="lg" />
         <span className="text-xs text-muted">Large</span>
       </div>
       <div className="flex flex-col items-center gap-2">
-        <Spinner size="xl" />
+        <Spinner {...props} size="xl" />
         <span className="text-xs text-muted">Extra Large</span>
       </div>
     </div>
