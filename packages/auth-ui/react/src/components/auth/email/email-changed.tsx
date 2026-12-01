@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
-import { Button, Heading, Hr, Link, Section, Text } from 'react-email'
+import { Button, Heading, Section, Text } from 'react-email'
 
 import { cn } from '@vezham/styles-v3'
 
 import { EmailLogo } from './email-logo'
 import { EmailPoweredBy } from './email-powered-by'
+import { EmailSecurityNotice } from './email-security-notice'
 import { EmailShell } from './email-shell'
 import { type EmailClassNames, type EmailColors } from './email-styles'
 
@@ -201,54 +202,13 @@ export const EmailChangedEmail = ({
         </Section>
       )}
 
-      <Hr
-        className={cn(
-          'border-border my-6 w-full border border-solid',
-          classNames?.separator
-        )}
+      <EmailSecurityNotice
+        appName={appName}
+        classNames={classNames}
+        sentBy={localization.EMAIL_SENT_BY}
+        supportEmail={supportEmail}
+        warning={localization.IF_YOU_DIDNT_AUTHORIZE_THIS_CHANGE}
       />
-
-      {appName && (
-        <Text
-          className={cn(
-            'text-muted-foreground mb-3 text-xs',
-            classNames?.description
-          )}>
-          {localization.EMAIL_SENT_BY.replace('{appName}', appName)}
-        </Text>
-      )}
-
-      <Text
-        className={cn(
-          'text-muted-foreground mt-3 text-xs',
-          classNames?.description
-        )}>
-        {(() => {
-          const [beforeSupportEmail, afterSupportEmail] =
-            localization.IF_YOU_DIDNT_AUTHORIZE_THIS_CHANGE.split(
-              '{supportEmail}'
-            )
-
-          return supportEmail ? (
-            <>
-              {beforeSupportEmail}
-              <Link
-                href={`mailto:${supportEmail}`}
-                className={cn('text-primary underline', classNames?.link)}>
-                {supportEmail}
-              </Link>
-              {afterSupportEmail}
-            </>
-          ) : (
-            localization.IF_YOU_DIDNT_AUTHORIZE_THIS_CHANGE.replace(
-              '{supportEmail}',
-              ''
-            )
-              .replaceAll(/\s{2}/g, ' ')
-              .replace(' .', '.')
-          )
-        })()}
-      </Text>
 
       {poweredBy && (
         <EmailPoweredBy

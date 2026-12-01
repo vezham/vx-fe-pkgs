@@ -64,6 +64,64 @@ const getErrorMessage = (error: Error | null) => {
 
 type SsoProviderForm = ReturnType<typeof useSsoProviderForm>
 
+const SsoRequiredInput = ({
+  form,
+  name,
+  label,
+  requiredMessage,
+  invalidUrl,
+  type,
+  autoComplete,
+  placeholder
+}: {
+  form: SsoProviderForm
+  name:
+    | 'clientId'
+    | 'clientSecret'
+    | 'domain'
+    | 'entryPoint'
+    | 'issuer'
+    | 'providerId'
+  label: string
+  requiredMessage: string
+  invalidUrl: string
+  type?: 'password' | 'url'
+  autoComplete?: string
+  placeholder?: string
+}) => (
+  <form.AppField
+    name={name}
+    validators={{
+      onChange: ({ value }) =>
+        type === 'url'
+          ? validateAbsoluteUrl(value, {
+              invalidMessage: invalidUrl,
+              requiredMessage
+            })
+          : validateStringLength(value, { requiredMessage, trim: true })
+    }}>
+    {field => (
+      <TextField
+        isInvalid={isAuthFormFieldInvalid(field.state.meta) || undefined}
+        isRequired
+        name={field.name}
+        onBlur={field.handleBlur}
+        onChange={field.handleChange}
+        value={field.state.value}
+        validationBehavior="aria">
+        <Label>{label}</Label>
+        <Input
+          autoComplete={autoComplete}
+          placeholder={placeholder}
+          type={type}
+          variant="secondary"
+        />
+        <field.AuthFormFieldError />
+      </TextField>
+    )}
+  </form.AppField>
+)
+
 type SsoProtocolFieldsProps = {
   authLocalization: { auth: { fieldRequired: string } }
   form: SsoProviderForm
@@ -99,91 +157,34 @@ const SsoProtocolFields = ({
         </Tabs.ListContainer>
         <Tabs.Panel className="pt-4" id="oidc">
           <div className="grid gap-4 sm:grid-cols-2">
-            <form.AppField
+            <SsoRequiredInput
+              form={form}
               name="clientId"
-              validators={{
-                onChange: ({ value }) =>
-                  validateStringLength(value, {
-                    requiredMessage: authLocalization.auth.fieldRequired,
-                    trim: true
-                  })
-              }}>
-              {field => (
-                <TextField
-                  isInvalid={
-                    isAuthFormFieldInvalid(field.state.meta) || undefined
-                  }
-                  isRequired
-                  name={field.name}
-                  onBlur={field.handleBlur}
-                  onChange={field.handleChange}
-                  value={field.state.value}
-                  validationBehavior="aria">
-                  <Label>{ssoLocalization.clientId}</Label>
-                  <Input autoComplete="off" variant="secondary" />
-                  <field.AuthFormFieldError />
-                </TextField>
-              )}
-            </form.AppField>
-            <form.AppField
+              label={ssoLocalization.clientId}
+              requiredMessage={authLocalization.auth.fieldRequired}
+              invalidUrl={ssoLocalization.invalidUrl}
+              autoComplete="off"
+            />
+            <SsoRequiredInput
+              form={form}
               name="clientSecret"
-              validators={{
-                onChange: ({ value }) =>
-                  validateStringLength(value, {
-                    requiredMessage: authLocalization.auth.fieldRequired,
-                    trim: true
-                  })
-              }}>
-              {field => (
-                <TextField
-                  isInvalid={
-                    isAuthFormFieldInvalid(field.state.meta) || undefined
-                  }
-                  isRequired
-                  name={field.name}
-                  onBlur={field.handleBlur}
-                  onChange={field.handleChange}
-                  value={field.state.value}
-                  validationBehavior="aria">
-                  <Label>{ssoLocalization.clientSecret}</Label>
-                  <Input
-                    autoComplete="new-password"
-                    type="password"
-                    variant="secondary"
-                  />
-                  <field.AuthFormFieldError />
-                </TextField>
-              )}
-            </form.AppField>
+              label={ssoLocalization.clientSecret}
+              requiredMessage={authLocalization.auth.fieldRequired}
+              invalidUrl={ssoLocalization.invalidUrl}
+              autoComplete="new-password"
+              type="password"
+            />
           </div>
         </Tabs.Panel>
         <Tabs.Panel className="flex flex-col gap-4 pt-4" id="saml">
-          <form.AppField
+          <SsoRequiredInput
+            form={form}
             name="entryPoint"
-            validators={{
-              onChange: ({ value }) =>
-                validateAbsoluteUrl(value, {
-                  invalidMessage: ssoLocalization.invalidUrl,
-                  requiredMessage: authLocalization.auth.fieldRequired
-                })
-            }}>
-            {field => (
-              <TextField
-                isInvalid={
-                  isAuthFormFieldInvalid(field.state.meta) || undefined
-                }
-                isRequired
-                name={field.name}
-                onBlur={field.handleBlur}
-                onChange={field.handleChange}
-                value={field.state.value}
-                validationBehavior="aria">
-                <Label>{ssoLocalization.entryPoint}</Label>
-                <Input type="url" variant="secondary" />
-                <field.AuthFormFieldError />
-              </TextField>
-            )}
-          </form.AppField>
+            label={ssoLocalization.entryPoint}
+            requiredMessage={authLocalization.auth.fieldRequired}
+            invalidUrl={ssoLocalization.invalidUrl}
+            type="url"
+          />
           <form.AppField
             name="identityProviderMetadata"
             validators={{
@@ -241,88 +242,32 @@ const SsoProviderFormFields = ({
     <form.AppForm>
       <form.AuthFormRoot className="flex flex-col gap-4">
         <div className="grid gap-4 sm:grid-cols-2">
-          <form.AppField
+          <SsoRequiredInput
+            form={form}
             name="providerId"
-            validators={{
-              onChange: ({ value }) =>
-                validateStringLength(value, {
-                  requiredMessage: authLocalization.auth.fieldRequired,
-                  trim: true
-                })
-            }}>
-            {field => (
-              <TextField
-                isInvalid={
-                  isAuthFormFieldInvalid(field.state.meta) || undefined
-                }
-                isRequired
-                name={field.name}
-                onBlur={field.handleBlur}
-                onChange={field.handleChange}
-                value={field.state.value}
-                validationBehavior="aria">
-                <Label>{ssoLocalization.providerId}</Label>
-                <Input variant="secondary" />
-                <field.AuthFormFieldError />
-              </TextField>
-            )}
-          </form.AppField>
-          <form.AppField
+            label={ssoLocalization.providerId}
+            requiredMessage={authLocalization.auth.fieldRequired}
+            invalidUrl={ssoLocalization.invalidUrl}
+          />
+          <SsoRequiredInput
+            form={form}
             name="domain"
-            validators={{
-              onChange: ({ value }) =>
-                validateStringLength(value, {
-                  requiredMessage: authLocalization.auth.fieldRequired,
-                  trim: true
-                })
-            }}>
-            {field => (
-              <TextField
-                isInvalid={
-                  isAuthFormFieldInvalid(field.state.meta) || undefined
-                }
-                isRequired
-                name={field.name}
-                onBlur={field.handleBlur}
-                onChange={field.handleChange}
-                value={field.state.value}
-                validationBehavior="aria">
-                <Label>{ssoLocalization.domain}</Label>
-                <Input placeholder="example.com" variant="secondary" />
-                <field.AuthFormFieldError />
-              </TextField>
-            )}
-          </form.AppField>
+            label={ssoLocalization.domain}
+            requiredMessage={authLocalization.auth.fieldRequired}
+            invalidUrl={ssoLocalization.invalidUrl}
+            placeholder="example.com"
+          />
         </div>
 
-        <form.AppField
+        <SsoRequiredInput
+          form={form}
           name="issuer"
-          validators={{
-            onChange: ({ value }) =>
-              validateAbsoluteUrl(value, {
-                invalidMessage: ssoLocalization.invalidUrl,
-                requiredMessage: authLocalization.auth.fieldRequired
-              })
-          }}>
-          {field => (
-            <TextField
-              isInvalid={isAuthFormFieldInvalid(field.state.meta) || undefined}
-              isRequired
-              name={field.name}
-              onBlur={field.handleBlur}
-              onChange={field.handleChange}
-              value={field.state.value}
-              validationBehavior="aria">
-              <Label>{ssoLocalization.issuer}</Label>
-              <Input
-                placeholder="https://idp.example.com"
-                type="url"
-                variant="secondary"
-              />
-              <field.AuthFormFieldError />
-            </TextField>
-          )}
-        </form.AppField>
+          label={ssoLocalization.issuer}
+          requiredMessage={authLocalization.auth.fieldRequired}
+          invalidUrl={ssoLocalization.invalidUrl}
+          placeholder="https://idp.example.com"
+          type="url"
+        />
 
         {!isOrganizationFixed ? (
           <form.Field name="organizationId">
