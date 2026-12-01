@@ -63,11 +63,9 @@ export const hasPermissionOptions = <
   } satisfies QueryOptions
 }
 
-/**
- * Get organization permission data from cache, fetching if needed.
- */
-export const ensureHasPermission = <TAuthClient extends OrganizationAuthClient>(
-  queryClient: QueryClient,
+const buildHasPermissionQueryOptions = <
+  TAuthClient extends OrganizationAuthClient
+>(
   authClient: TAuthClient,
   userId: string,
   options?: HasPermissionOptions<TAuthClient>
@@ -78,14 +76,27 @@ export const ensureHasPermission = <TAuthClient extends OrganizationAuthClient>(
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- rebuilds the generic params from their own fields
   const params = {
     fetchOptions,
-    organizationId,
-    permissions
+    permissions,
+    organizationId
   } as HasPermissionParams<TAuthClient>
-
-  return queryClient.ensureQueryData({
+  return {
     ...hasPermissionOptions(authClient, userId, params),
     ...queryOptions
-  })
+  }
+}
+
+/**
+ * Get organization permission data from cache, fetching if needed.
+ */
+export const ensureHasPermission = <TAuthClient extends OrganizationAuthClient>(
+  queryClient: QueryClient,
+  authClient: TAuthClient,
+  userId: string,
+  options?: HasPermissionOptions<TAuthClient>
+) => {
+  return queryClient.ensureQueryData(
+    buildHasPermissionQueryOptions(authClient, userId, options)
+  )
 }
 
 /**
@@ -99,20 +110,9 @@ export const prefetchHasPermission = <
   userId: string,
   options?: HasPermissionOptions<TAuthClient>
 ) => {
-  const { fetchOptions, permissions, organizationId, ...queryOptions } =
-    options ?? {}
-
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- rebuilds the generic params from their own fields
-  const params = {
-    fetchOptions,
-    organizationId,
-    permissions
-  } as HasPermissionParams<TAuthClient>
-
-  return queryClient.prefetchQuery({
-    ...hasPermissionOptions(authClient, userId, params),
-    ...queryOptions
-  })
+  return queryClient.prefetchQuery(
+    buildHasPermissionQueryOptions(authClient, userId, options)
+  )
 }
 
 /**
@@ -124,20 +124,9 @@ export const fetchHasPermission = <TAuthClient extends OrganizationAuthClient>(
   userId: string,
   options?: HasPermissionOptions<TAuthClient>
 ) => {
-  const { fetchOptions, permissions, organizationId, ...queryOptions } =
-    options ?? {}
-
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- rebuilds the generic params from their own fields
-  const params = {
-    fetchOptions,
-    organizationId,
-    permissions
-  } as HasPermissionParams<TAuthClient>
-
-  return queryClient.fetchQuery({
-    ...hasPermissionOptions(authClient, userId, params),
-    ...queryOptions
-  })
+  return queryClient.fetchQuery(
+    buildHasPermissionQueryOptions(authClient, userId, options)
+  )
 }
 /**
  * Read organization permission data synchronously from the query cache.

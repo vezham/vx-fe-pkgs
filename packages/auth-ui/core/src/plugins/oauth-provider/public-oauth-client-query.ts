@@ -91,10 +91,9 @@ export const publicOAuthClientOptions = <
   } satisfies QueryOptions
 }
 
-export const ensurePublicOAuthClient = <
+const buildPublicOAuthClientQueryOptions = <
   TAuthClient extends OAuthProviderAuthClient
 >(
-  queryClient: QueryClient,
   authClient: TAuthClient,
   clientId: string,
   options?: PublicOAuthClientOptions<TAuthClient>
@@ -106,11 +105,23 @@ export const ensurePublicOAuthClient = <
     fetchOptions,
     oauthQuery
   } as PublicOAuthClientParams<TAuthClient>
-
-  return queryClient.ensureQueryData({
+  return {
     ...publicOAuthClientOptions(authClient, clientId, params),
     ...queryOptions
-  })
+  }
+}
+
+export const ensurePublicOAuthClient = <
+  TAuthClient extends OAuthProviderAuthClient
+>(
+  queryClient: QueryClient,
+  authClient: TAuthClient,
+  clientId: string,
+  options?: PublicOAuthClientOptions<TAuthClient>
+) => {
+  return queryClient.ensureQueryData(
+    buildPublicOAuthClientQueryOptions(authClient, clientId, options)
+  )
 }
 
 export const prefetchPublicOAuthClient = <
@@ -121,18 +132,9 @@ export const prefetchPublicOAuthClient = <
   clientId: string,
   options?: PublicOAuthClientOptions<TAuthClient>
 ) => {
-  const { fetchOptions, oauthQuery, ...queryOptions } = options ?? {}
-
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- rebuilds the generic params from their own fields
-  const params = {
-    fetchOptions,
-    oauthQuery
-  } as PublicOAuthClientParams<TAuthClient>
-
-  return queryClient.prefetchQuery({
-    ...publicOAuthClientOptions(authClient, clientId, params),
-    ...queryOptions
-  })
+  return queryClient.prefetchQuery(
+    buildPublicOAuthClientQueryOptions(authClient, clientId, options)
+  )
 }
 
 export const fetchPublicOAuthClient = <
@@ -143,16 +145,7 @@ export const fetchPublicOAuthClient = <
   clientId: string,
   options?: PublicOAuthClientOptions<TAuthClient>
 ) => {
-  const { fetchOptions, oauthQuery, ...queryOptions } = options ?? {}
-
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- rebuilds the generic params from their own fields
-  const params = {
-    fetchOptions,
-    oauthQuery
-  } as PublicOAuthClientParams<TAuthClient>
-
-  return queryClient.fetchQuery({
-    ...publicOAuthClientOptions(authClient, clientId, params),
-    ...queryOptions
-  })
+  return queryClient.fetchQuery(
+    buildPublicOAuthClientQueryOptions(authClient, clientId, options)
+  )
 }

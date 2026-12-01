@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest'
 
 import { EmailChangedEmail } from './email-changed'
 import { EmailVerificationEmail } from './email-verification'
+import { MagicLinkEmail } from './magic-link'
 import { NewDeviceEmail } from './new-device'
+import { OrganizationInvitationEmail } from './organization-invitation'
 import { OtpEmail } from './otp-email'
 import { PasswordChangedEmail } from './password-changed'
 import { ResetPasswordEmail } from './reset-password'
@@ -18,7 +20,14 @@ describe('email template shell', () => {
       'email verification',
       <EmailVerificationEmail {...EmailVerificationEmail.PreviewProps} />
     ],
+    ['magic link', <MagicLinkEmail {...MagicLinkEmail.PreviewProps} />],
     ['new device', <NewDeviceEmail {...NewDeviceEmail.PreviewProps} />],
+    [
+      'organization invitation',
+      <OrganizationInvitationEmail
+        {...OrganizationInvitationEmail.PreviewProps}
+      />
+    ],
     ['OTP', <OtpEmail {...OtpEmail.PreviewProps} />],
     [
       'password changed',

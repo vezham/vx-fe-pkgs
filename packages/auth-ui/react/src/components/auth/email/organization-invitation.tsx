@@ -1,24 +1,10 @@
 import type { ReactNode } from 'react'
-import {
-  Body,
-  Button,
-  Container,
-  Heading,
-  Hr,
-  Html,
-  Img,
-  Link,
-  Preview,
-  Section,
-  Tailwind,
-  Text,
-  pixelBasedPreset
-} from 'react-email'
+import { Button, Heading, Hr, Img, Link, Section, Text } from 'react-email'
 
 import { cn } from '@vezham/styles-v3'
 
-import { EmailHead } from './email-head'
 import { EmailPoweredBy } from './email-powered-by'
+import { EmailShell } from './email-shell'
 import { type EmailClassNames, type EmailColors } from './email-styles'
 
 const organizationInvitationEmailLocalization = {
@@ -266,136 +252,115 @@ export const OrganizationInvitationEmail = ({
     : localization.YOU_RE_INVITED
 
   return (
-    <Html>
-      <EmailHead colors={colors} darkMode={darkMode}>
-        {head}
-      </EmailHead>
+    <EmailShell
+      classNames={classNames}
+      colors={colors}
+      darkMode={darkMode}
+      head={head}
+      previewText={previewText}>
+      <InvitationEmailLogo
+        logoURL={logoURL}
+        alt={appName || localization.LOGO}
+        className={classNames?.logo}
+        size={48}
+      />
 
-      <Preview>{previewText}</Preview>
+      <Heading
+        className={cn('m-0 mb-5 text-2xl font-semibold', classNames?.title)}>
+        {organizationName
+          ? localization.YOU_RE_INVITED_TO_ORGANIZATION.replace(
+              '{organizationName}',
+              organizationName
+            )
+          : localization.YOU_RE_INVITED}
+      </Heading>
 
-      <Tailwind config={{ presets: [pixelBasedPreset] }}>
-        <Body className={cn('bg-background font-sans', classNames?.body)}>
-          <Container
-            className={cn('m-auto max-w-xl px-2 py-10', classNames?.container)}>
-            <Section
-              className={cn(
-                'bg-card text-card-foreground border-border rounded-none border p-8',
-                classNames?.card
-              )}>
-              <InvitationEmailLogo
-                logoURL={logoURL}
-                alt={appName || localization.LOGO}
-                className={classNames?.logo}
-                size={48}
-              />
+      <InvitationEmailLogo
+        logoURL={organizationLogoURL}
+        alt={organizationName || localization.ORGANIZATION_LOGO}
+        className={cn('mb-5 rounded-md', classNames?.logo)}
+        size={56}
+      />
 
-              <Heading
-                className={cn(
-                  'm-0 mb-5 text-2xl font-semibold',
-                  classNames?.title
-                )}>
-                {organizationName
-                  ? localization.YOU_RE_INVITED_TO_ORGANIZATION.replace(
-                      '{organizationName}',
-                      organizationName
-                    )
-                  : localization.YOU_RE_INVITED}
-              </Heading>
+      <Text className={cn('m-0 text-sm font-normal', classNames?.content)}>
+        <OrganizationInvitationMessage
+          appName={appName}
+          inviterEmail={inviterEmail}
+          inviterName={inviterName}
+          localization={localization}
+          organizationName={organizationName}
+          role={role}
+        />
+      </Text>
 
-              <InvitationEmailLogo
-                logoURL={organizationLogoURL}
-                alt={organizationName || localization.ORGANIZATION_LOGO}
-                className={cn('mb-5 rounded-md', classNames?.logo)}
-                size={56}
-              />
+      <Section className="my-6">
+        <Button
+          href={url}
+          className={cn(
+            'bg-primary text-primary-foreground inline-block rounded-none px-6 py-2.5 text-sm font-medium whitespace-nowrap no-underline',
+            classNames?.button
+          )}>
+          {localization.ACCEPT_INVITATION}
+        </Button>
+      </Section>
 
-              <Text
-                className={cn('m-0 text-sm font-normal', classNames?.content)}>
-                <OrganizationInvitationMessage
-                  appName={appName}
-                  inviterEmail={inviterEmail}
-                  inviterName={inviterName}
-                  localization={localization}
-                  organizationName={organizationName}
-                  role={role}
-                />
-              </Text>
+      <Text
+        className={cn(
+          'text-muted-foreground m-0 mb-3 text-xs',
+          classNames?.description
+        )}>
+        {localization.OR_COPY_AND_PASTE_URL}
+      </Text>
 
-              <Section className="my-6">
-                <Button
-                  href={url}
-                  className={cn(
-                    'bg-primary text-primary-foreground inline-block rounded-none px-6 py-2.5 text-sm font-medium whitespace-nowrap no-underline',
-                    classNames?.button
-                  )}>
-                  {localization.ACCEPT_INVITATION}
-                </Button>
-              </Section>
+      <Link
+        className={cn('text-primary text-xs break-all', classNames?.link)}
+        href={url}>
+        {url}
+      </Link>
 
-              <Text
-                className={cn(
-                  'text-muted-foreground m-0 mb-3 text-xs',
-                  classNames?.description
-                )}>
-                {localization.OR_COPY_AND_PASTE_URL}
-              </Text>
+      <Hr
+        className={cn(
+          'border-border my-6 w-full border border-solid',
+          classNames?.separator
+        )}
+      />
 
-              <Link
-                className={cn(
-                  'text-primary text-xs break-all',
-                  classNames?.link
-                )}
-                href={url}>
-                {url}
-              </Link>
+      {expirationHours || appName ? (
+        <Text
+          className={cn(
+            'text-muted-foreground m-0 mb-3 text-xs',
+            classNames?.description
+          )}>
+          {expirationHours
+            ? localization.THIS_INVITATION_EXPIRES_IN_HOURS.replace(
+                '{expirationHours}',
+                expirationHours.toString()
+              )
+            : null}
+          {appName && (
+            <>
+              {expirationHours ? ' ' : ''}
+              {localization.EMAIL_SENT_BY.replace('{appName}', appName)}
+            </>
+          )}
+        </Text>
+      ) : null}
 
-              <Hr
-                className={cn(
-                  'border-border my-6 w-full border border-solid',
-                  classNames?.separator
-                )}
-              />
+      <Text
+        className={cn(
+          'text-muted-foreground m-0 text-xs',
+          classNames?.description
+        )}>
+        {localization.IF_YOU_DIDNT_EXPECT_THIS_INVITATION}
+      </Text>
 
-              {expirationHours || appName ? (
-                <Text
-                  className={cn(
-                    'text-muted-foreground m-0 mb-3 text-xs',
-                    classNames?.description
-                  )}>
-                  {expirationHours
-                    ? localization.THIS_INVITATION_EXPIRES_IN_HOURS.replace(
-                        '{expirationHours}',
-                        expirationHours.toString()
-                      )
-                    : null}
-                  {appName && (
-                    <>
-                      {expirationHours ? ' ' : ''}
-                      {localization.EMAIL_SENT_BY.replace('{appName}', appName)}
-                    </>
-                  )}
-                </Text>
-              ) : null}
-
-              <Text
-                className={cn(
-                  'text-muted-foreground m-0 text-xs',
-                  classNames?.description
-                )}>
-                {localization.IF_YOU_DIDNT_EXPECT_THIS_INVITATION}
-              </Text>
-
-              {poweredBy && (
-                <EmailPoweredBy
-                  text={localization.POWERED_BY_BETTER_AUTH}
-                  classNames={classNames}
-                />
-              )}
-            </Section>
-          </Container>
-        </Body>
-      </Tailwind>
-    </Html>
+      {poweredBy && (
+        <EmailPoweredBy
+          text={localization.POWERED_BY_BETTER_AUTH}
+          classNames={classNames}
+        />
+      )}
+    </EmailShell>
   )
 }
 

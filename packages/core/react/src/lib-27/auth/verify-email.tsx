@@ -1,5 +1,3 @@
-import { useEffect, useState } from 'react'
-
 import { getAuthCallbackURL } from '@vezham/auth-ui-core'
 import { useAuth, useSendVerificationEmail } from '@vezham/auth-ui-react'
 import {
@@ -13,6 +11,10 @@ import {
   toast
 } from '@vezham/react-v3'
 
+import {
+  RESEND_COOLDOWN_SECONDS,
+  useResendCooldown
+} from './lib/use-resend-cooldown'
 import { useSessionStorageValue } from './lib/use-session-storage-value'
 import { OpenEmailButton } from './open-email-button'
 
@@ -20,9 +22,6 @@ export type VerifyEmailProps = {
   className?: string
   variant?: CardProps['variant']
 }
-
-/** Seconds the resend button stays disabled to prevent spamming the endpoint. */
-const RESEND_COOLDOWN_SECONDS = 60
 
 /**
  * Render a card prompting the user to verify their email, with a resend button
@@ -48,29 +47,20 @@ export const VerifyEmail = ({ className, variant }: VerifyEmailProps) => {
   } = useAuth()
 
   const email = useSessionStorageValue('vezham.auth.verify-email')
-  const [cooldown, setCooldown] = useState(RESEND_COOLDOWN_SECONDS)
-
-  useEffect(() => {
-    if (cooldown <= 0 || !email) return undefined
-
-    const interval = setInterval(() => {
-      setCooldown(current => (current > 0 ? current - 1 : 0))
-    }, 1000)
-
-    return () => clearInterval(interval)
-  }, [cooldown, email])
+  const { cooldown, isCoolingDown, startCooldown } = useResendCooldown(
+    RESEND_COOLDOWN_SECONDS,
+    Boolean(email)
+  )
 
   const { mutate: sendVerificationEmail, isPending } = useSendVerificationEmail(
     authClient,
     {
       onSuccess: () => {
         toast.success(localization.auth.verificationEmailSent)
-        setCooldown(RESEND_COOLDOWN_SECONDS)
+        startCooldown()
       }
     }
   )
-
-  const isCoolingDown = cooldown > 0
 
   return (
     <Card
