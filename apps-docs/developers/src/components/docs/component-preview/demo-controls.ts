@@ -229,7 +229,7 @@ export const renderDemoSource = (
   const objectProps = Object.entries(getChangedProps(controls, values))
     .filter(([, value]) => value !== undefined)
     .map(([name, value]) => `${name}: ${JSON.stringify(value)},`)
-  code = code.replace(/^([ \t]*)\.\.\.props,[ \t]*$/gm, (_, indent: string) =>
+  code = code.replace(/^([ \t]*)\.\.\.props,?[ \t]*$/gm, (_, indent: string) =>
     objectProps.map(prop => `${indent}${prop}`).join('\n')
   )
 

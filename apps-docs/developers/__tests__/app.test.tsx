@@ -1,11 +1,16 @@
 import { RouterProvider, createMemoryHistory } from '@tanstack/react-router'
 import { fireEvent, render, waitFor, within } from '@testing-library/react'
+import { vi } from 'vitest'
 
 import { createRouter } from '@vezham/start/router/tanstack'
 
 import { docsPackages } from '../src/config/packages'
 import { vxI18n } from '../src/generated/vx'
 import { routeTree } from '../src/routeTree.gen'
+
+vi.mock('@iconify/react', () => ({
+  Icon: () => null
+}))
 
 const renderApp = async (path = '/') => {
   const router = createRouter({

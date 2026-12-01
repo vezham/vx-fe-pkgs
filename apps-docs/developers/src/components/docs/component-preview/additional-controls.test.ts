@@ -2193,6 +2193,18 @@ describe('preview controls', () => {
     expect(code).toContain('variant: "success",')
     expect(code).not.toContain('...props')
   })
+  it('prints object options when the final spread has no trailing comma', () => {
+    const source =
+      'export const Demo = (props: Props) => <Example item={{\n  ...item,\n  ...props\n}} />'
+    const controls = { name: { type: 'string' as const } }
+    const initial = renderDemoSource(source, controls, {})
+    const changed = renderDemoSource(source, controls, { name: 'Guides' })
+    expect(initial).not.toContain('...props')
+    expect(changed).toContain('name: "Guides",')
+    expect(changed).not.toContain('...props')
+    expect(syntaxErrors(initial, 'object-spread')).toEqual([])
+    expect(syntaxErrors(changed, 'object-spread')).toEqual([])
+  })
   it('removes the control parameter from arrow function examples', () => {
     const code = renderDemoSource(
       'export const Demo = (props: Props) => <Button {...props} />',
@@ -2240,14 +2252,14 @@ describe('preview controls', () => {
           for (const option of control.options) expect(row).toContain(option)
       }
       const source = await additionalControls[demo].source()
-      expect(source.default).toMatch(/\{\.\.\.props\}|\.\.\.props,/)
+      expect(source.default).toMatch(/\{\.\.\.props\}|^\s*\.\.\.props,?\s*$/m)
       const generated = renderDemoSource(
         source.default,
         additionalControls[demo].controls,
         {}
       )
       expect(generated).not.toContain('{...props}')
-      expect(generated).not.toMatch(/^\s*\.\.\.props,\s*$/m)
+      expect(generated).not.toMatch(/^\s*\.\.\.props,?\s*$/m)
       expect(generated).not.toMatch(
         /export\s+(?:default\s+)?function\s+\w+\(\s*props\s*:/
       )
