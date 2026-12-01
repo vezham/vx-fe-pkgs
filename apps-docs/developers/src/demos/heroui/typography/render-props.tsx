@@ -4,7 +4,7 @@
 import {Typography} from "@vezham/react-v3";
 import type {TypographyProps} from "@vezham/react-v3";
 
-export const RenderProps = (props: Partial<Pick<TypographyProps, "align" | "color" | "weight" | "truncate">>) => {
+export function RenderProps(props: Partial<Pick<TypographyProps, "align" | "color" | "weight" | "truncate">>) {
   return (
     <div className="flex max-w-xl flex-col gap-4">
       <Typography {...props} render={({children, ...domProps}) => <h2 {...domProps}>{children}</h2>} type="h1">
@@ -15,4 +15,4 @@ export const RenderProps = (props: Partial<Pick<TypographyProps, "align" | "colo
       </Typography>
     </div>
   );
-};
+}

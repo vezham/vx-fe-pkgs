@@ -65,7 +65,7 @@ const scale = [
   },
 ] as const;
 
-export const TypographyScale = (props: Partial<Pick<TypographyProps, "align" | "color" | "weight" | "truncate">>) => {
+export function TypographyScale(props: Partial<Pick<TypographyProps, "align" | "color" | "weight" | "truncate">>) {
   return (
     <div className="flex w-full flex-col divide-y divide-border">
       {scale.map((row) => (
@@ -79,4 +79,4 @@ export const TypographyScale = (props: Partial<Pick<TypographyProps, "align" | "
       ))}
     </div>
   );
-};
+}

@@ -1,14 +1,16 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {ToastProviderProps} from "@vezham/react-v3";
+
 import {Button, Toast, ToastQueue} from "@vezham/react-v3";
 
 const queue = new ToastQueue();
 
-export function Expanded() {
+export function Expanded(props: Partial<Pick<ToastProviderProps, "gap" | "scaleFactor">>) {
   return (
     <div className="flex h-full max-w-xl flex-col items-center justify-center">
-      <Toast.Provider
+      <Toast.Provider {...props}
         isExpanded
         aria-label="Expanded notifications"
         placement="bottom"

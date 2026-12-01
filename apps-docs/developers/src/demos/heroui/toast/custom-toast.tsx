@@ -1,6 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {ToastProviderProps} from "@vezham/react-v3";
+
 import type {ToastContentValue} from "@vezham/react-v3";
 
 import {
@@ -13,12 +15,12 @@ import {
   ToastTitle,
 } from "@vezham/react-v3";
 
-export function CustomToast() {
+export function CustomToast(props: Partial<Pick<ToastProviderProps, "gap" | "scaleFactor" | "isExpanded">>) {
   const customQueue = new ToastQueue();
 
   return (
     <div className="flex h-full max-w-xl flex-col items-center justify-center">
-      <Toast.Provider placement="bottom" queue={customQueue}>
+      <Toast.Provider {...props} placement="bottom" queue={customQueue}>
         {({toast: toastItem}) => {
           const content = toastItem.content as ToastContentValue;
 

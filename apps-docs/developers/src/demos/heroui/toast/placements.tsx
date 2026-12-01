@@ -1,6 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {ToastProviderProps} from "@vezham/react-v3";
+
 import type {ToastVariants} from "@vezham/react-v3";
 
 import {Button, Toast, ToastQueue} from "@vezham/react-v3";
@@ -14,7 +16,7 @@ const placementQueues = Object.fromEntries(
   placements.map((p) => [p, new ToastQueue({maxVisibleToasts: 3})]),
 ) as Record<Placement, ToastQueue>;
 
-export function Placements() {
+export function Placements(props: Partial<Pick<ToastProviderProps, "gap" | "scaleFactor" | "isExpanded">>) {
   const showToast = (placement: Placement) => {
     placementQueues[placement].add({
       description: "Event has been created",
@@ -27,7 +29,7 @@ export function Placements() {
     <div className="flex h-full flex-col items-center justify-center gap-6">
       {/* Render a ToastProvider for each placement */}
       {placements.map((p) => (
-        <Toast.Provider key={p} placement={p} queue={placementQueues[p]} />
+        <Toast.Provider {...props} key={p} placement={p} queue={placementQueues[p]} />
       ))}
       <div className="flex max-w-xs flex-wrap justify-center gap-2">
         {placements.map((p) => (

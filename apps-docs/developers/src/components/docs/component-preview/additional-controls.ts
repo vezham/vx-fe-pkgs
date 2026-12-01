@@ -880,6 +880,13 @@ const markdownControls = defineControls<MarkdownProps>()({
   id: { type: 'string', placeholder: 'Generated automatically' }
 })
 
+const toastProviderDemoControls = defineControls<{ gap?: number; scaleFactor?: number; isExpanded?: boolean }>()({
+  gap: { type: 'number', default: 12, min: 0, max: 32, step: 1 },
+  scaleFactor: { type: 'number', default: 0.05, min: 0, max: 1, step: 0.05 },
+  isExpanded: { type: 'boolean', default: false }
+})
+const toastExpandedDemoControls = { gap: toastProviderDemoControls.gap, scaleFactor: toastProviderDemoControls.scaleFactor }
+
 const toastControls = defineControls<HeroUIToastOptions>()({
   variant: {
     type: 'enum',
@@ -2516,6 +2523,11 @@ export const additionalControls: Record<
   'number-field-with-format-options': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-format-options.tsx?raw') },
   'number-field-with-step': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-step.tsx?raw') },
   'number-field-with-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/with-validation.tsx?raw') },
+  'toast-custom-queue': { controls: toastProviderDemoControls, source: () => import('@src/demos/heroui/toast/custom-queue.tsx?raw') },
+  'toast-custom-styles': { controls: toastProviderDemoControls, source: () => import('@src/demos/heroui/toast/custom-styles.tsx?raw') },
+  'toast-custom-toast': { controls: toastProviderDemoControls, source: () => import('@src/demos/heroui/toast/custom-toast.tsx?raw') },
+  'toast-expanded': { controls: toastExpandedDemoControls, source: () => import('@src/demos/heroui/toast/expanded.tsx?raw') },
+  'toast-placements': { controls: toastProviderDemoControls, source: () => import('@src/demos/heroui/toast/placements.tsx?raw') },
   'typography-custom-styles': { controls: typographyControls, source: () => import('@src/demos/heroui/typography/custom-styles.tsx?raw') },
   'typography-render-props': { controls: typographyControls, source: () => import('@src/demos/heroui/typography/render-props.tsx?raw') },
   'typography-typography-scale': { controls: typographyControls, source: () => import('@src/demos/heroui/typography/typography-scale.tsx?raw') },
