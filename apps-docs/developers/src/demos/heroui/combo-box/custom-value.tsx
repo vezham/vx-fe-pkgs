@@ -11,8 +11,9 @@ import {
   Label,
   ListBox,
 } from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 
-export function CustomValue() {
+export function CustomValue(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isRequired" | "isInvalid">>) {
   const users = [
     {
       avatarUrl: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg",
@@ -52,7 +53,7 @@ export function CustomValue() {
   ];
 
   return (
-    <ComboBox className="w-[256px]">
+    <ComboBox className="w-[256px]" {...props}>
       <Label>User</Label>
       <ComboBox.InputGroup>
         <Input placeholder="Search users..." />

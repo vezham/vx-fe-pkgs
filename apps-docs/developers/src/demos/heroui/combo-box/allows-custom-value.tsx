@@ -2,10 +2,11 @@
 "use client";
 
 import {ComboBox, Description, Input, Label, ListBox} from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 
-export function AllowsCustomValue() {
+export function AllowsCustomValue(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isRequired" | "isInvalid">>) {
   return (
-    <ComboBox allowsCustomValue className="w-[256px]">
+    <ComboBox allowsCustomValue className="w-[256px]" {...props}>
       <Label>Favorite Animal</Label>
       <ComboBox.InputGroup>
         <Input placeholder="Search or type an animal..." />

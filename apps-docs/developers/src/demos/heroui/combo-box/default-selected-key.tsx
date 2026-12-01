@@ -2,10 +2,11 @@
 "use client";
 
 import {ComboBox, Input, Label, ListBox} from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 
-export function DefaultSelectedKey() {
+export function DefaultSelectedKey(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isRequired" | "isInvalid">>) {
   return (
-    <ComboBox className="w-[256px]" defaultSelectedKey="cat">
+    <ComboBox className="w-[256px]" defaultSelectedKey="cat" {...props}>
       <Label>Favorite Animal</Label>
       <ComboBox.InputGroup>
         <Input placeholder="Search animals..." />

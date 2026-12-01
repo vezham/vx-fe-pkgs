@@ -2,8 +2,9 @@
 "use client";
 
 import {Button, ComboBox, FieldError, Form, Input, Label, ListBox, Surface} from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 
-export function OnSurface() {
+export function OnSurface(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isInvalid">>) {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -19,7 +20,7 @@ export function OnSurface() {
   return (
     <Surface className="w-[320px] rounded-3xl p-6">
       <Form className="flex w-full flex-col gap-4" onSubmit={onSubmit}>
-        <ComboBox isRequired className="w-full" name="animal" variant="secondary">
+        <ComboBox isRequired className="w-full" name="animal" variant="secondary" {...props}>
           <Label>Favorite Animal</Label>
           <ComboBox.InputGroup>
             <Input placeholder="Search animals..." />

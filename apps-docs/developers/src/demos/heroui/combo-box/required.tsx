@@ -2,8 +2,9 @@
 "use client";
 
 import {Button, ComboBox, FieldError, Form, Input, Label, ListBox} from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 
-export function Required() {
+export function Required(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isInvalid">>) {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -18,7 +19,7 @@ export function Required() {
 
   return (
     <Form className="flex w-[256px] flex-col gap-4" onSubmit={onSubmit}>
-      <ComboBox isRequired className="w-full" name="animal">
+      <ComboBox isRequired className="w-full" name="animal" {...props}>
         <Label>Favorite Animal</Label>
         <ComboBox.InputGroup>
           <Input placeholder="Search animals..." />

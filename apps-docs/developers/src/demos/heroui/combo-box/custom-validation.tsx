@@ -2,6 +2,7 @@
 "use client";
 
 import {Button, ComboBox, FieldError, Form, Input, Label, ListBox} from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 
 const animals = [
   {id: "aardvark", name: "Aardvark"},
@@ -12,7 +13,7 @@ const animals = [
   {id: "snake", name: "Snake"},
 ];
 
-export function CustomValidation() {
+export function CustomValidation(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isRequired" | "isInvalid">>) {
   return (
     <Form
       className="flex w-[256px] flex-col gap-4"
@@ -22,6 +23,7 @@ export function CustomValidation() {
       }}
     >
       <ComboBox
+        {...props}
         isRequired
         className="w-full"
         name="animal"

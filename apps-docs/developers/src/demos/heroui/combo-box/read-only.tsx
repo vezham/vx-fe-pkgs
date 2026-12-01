@@ -2,6 +2,7 @@
 "use client";
 
 import {ComboBox, Input, Label, ListBox} from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 
 const animals = [
   {id: "aardvark", name: "Aardvark"},
@@ -12,9 +13,9 @@ const animals = [
   {id: "snake", name: "Snake"},
 ];
 
-export function ReadOnly() {
+export function ReadOnly(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isRequired" | "isInvalid">>) {
   return (
-    <ComboBox isReadOnly className="w-[256px]" defaultSelectedKey="cat">
+    <ComboBox isReadOnly className="w-[256px]" defaultSelectedKey="cat" {...props}>
       <Label>Favorite Animal</Label>
       <ComboBox.InputGroup>
         <Input placeholder="Search animals..." />

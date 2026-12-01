@@ -2,10 +2,11 @@
 "use client";
 
 import {ComboBox, Header, Input, Label, ListBox, Separator} from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 
-export function WithSections() {
+export function WithSections(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isRequired" | "isInvalid">>) {
   return (
-    <ComboBox className="w-[256px]">
+    <ComboBox className="w-[256px]" {...props}>
       <Label>Country</Label>
       <ComboBox.InputGroup>
         <Input placeholder="Search countries..." />

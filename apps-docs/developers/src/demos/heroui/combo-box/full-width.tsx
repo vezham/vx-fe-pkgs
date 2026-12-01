@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {ComboBox, Input, Label, ListBox} from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 
-export function FullWidth() {
+export function FullWidth(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isRequired" | "isInvalid">>) {
   return (
     <div className="w-[400px] space-y-4">
-      <ComboBox fullWidth>
+      <ComboBox fullWidth {...props}>
         <Label>Favorite Animal</Label>
         <ComboBox.InputGroup>
           <Input placeholder="Search animals..." />

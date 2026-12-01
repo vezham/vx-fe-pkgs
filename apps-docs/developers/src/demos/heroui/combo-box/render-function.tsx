@@ -2,10 +2,11 @@
 "use client";
 
 import {ComboBox, Input, Label, ListBox} from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isRequired" | "isInvalid">>) {
   return (
-    <ComboBox className="w-[256px]" render={(props) => <div {...props} data-custom="foo" />}>
+    <ComboBox className="w-[256px]" render={(renderProps) => <div {...renderProps} data-custom="foo" />} {...props}>
       <Label>Favorite Animal</Label>
       <ComboBox.InputGroup>
         <Input placeholder="Search animals..." />

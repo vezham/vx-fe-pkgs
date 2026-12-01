@@ -315,6 +315,24 @@ const comboBoxControls = defineControls<ComboBoxProps<object>>()({
   isInvalid: { type: 'boolean' }
 })
 
+const comboBoxDisabledControls = defineControls<ComboBoxProps<object>>()({
+  isReadOnly: comboBoxControls.isReadOnly,
+  isRequired: comboBoxControls.isRequired,
+  isInvalid: comboBoxControls.isInvalid
+})
+
+const comboBoxReadOnlyControls = defineControls<ComboBoxProps<object>>()({
+  isDisabled: comboBoxControls.isDisabled,
+  isRequired: comboBoxControls.isRequired,
+  isInvalid: comboBoxControls.isInvalid
+})
+
+const comboBoxRequiredControls = defineControls<ComboBoxProps<object>>()({
+  isDisabled: comboBoxControls.isDisabled,
+  isReadOnly: comboBoxControls.isReadOnly,
+  isInvalid: comboBoxControls.isInvalid
+})
+
 const tagGroupControls = defineControls<TagGroupProps>()({
   size: { type: 'enum', options: ['sm', 'md', 'lg'], default: 'md' },
   variant: { type: 'enum', options: ['default', 'surface'], default: 'default' }
@@ -2116,6 +2134,29 @@ export const additionalControls: Record<
   'autocomplete-disabled': { controls: autocompleteDisabledControls, source: () => import('@src/demos/heroui/autocomplete/disabled.tsx?raw') },
   'autocomplete-required': { controls: autocompleteRequiredControls, source: () => import('@src/demos/heroui/autocomplete/required.tsx?raw') },
   'autocomplete-variants': { controls: autocompleteVariantComparisonControls, source: () => import('@src/demos/heroui/autocomplete/variants.tsx?raw') },
+  'combo-box-allows-custom-value': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/allows-custom-value.tsx?raw') },
+  'combo-box-custom-indicator': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/custom-indicator.tsx?raw') },
+  'combo-box-default-selected-key': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/default-selected-key.tsx?raw') },
+  'combo-box-multiple-selection': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/multiple-selection.tsx?raw') },
+  'combo-box-with-description': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/with-description.tsx?raw') },
+  'combo-box-with-disabled-options': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/with-disabled-options.tsx?raw') },
+  'combo-box-with-sections': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/with-sections.tsx?raw') },
+  'combo-box-asynchronous-loading': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/asynchronous-loading.tsx?raw') },
+  'combo-box-controlled-input-value': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/controlled-input-value.tsx?raw') },
+  'combo-box-controlled': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/controlled.tsx?raw') },
+  'combo-box-custom-filtering': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/custom-filtering.tsx?raw') },
+  'combo-box-custom-value': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/custom-value.tsx?raw') },
+  'combo-box-custom-styles': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/custom-styles.tsx?raw') },
+  'combo-box-disabled': { controls: comboBoxDisabledControls, source: () => import('@src/demos/heroui/combo-box/disabled.tsx?raw') },
+  'combo-box-read-only': { controls: comboBoxReadOnlyControls, source: () => import('@src/demos/heroui/combo-box/read-only.tsx?raw') },
+  'combo-box-custom-validation': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/custom-validation.tsx?raw') },
+  'combo-box-full-width': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/full-width.tsx?raw') },
+  'combo-box-required': { controls: comboBoxRequiredControls, source: () => import('@src/demos/heroui/combo-box/required.tsx?raw') },
+  'combo-box-on-surface': { controls: comboBoxRequiredControls, source: () => import('@src/demos/heroui/combo-box/on-surface.tsx?raw') },
+  'combo-box-form-value': { controls: comboBoxRequiredControls, source: () => import('@src/demos/heroui/combo-box/form-value.tsx?raw') },
+  'combo-box-validation-behavior': { controls: comboBoxRequiredControls, source: () => import('@src/demos/heroui/combo-box/validation-behavior.tsx?raw') },
+  'combo-box-menu-trigger': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/menu-trigger.tsx?raw') },
+  'combo-box-render-function': { controls: comboBoxControls, source: () => import('@src/demos/heroui/combo-box/render-function.tsx?raw') },
   'sheet-handle-only': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/handle-only.tsx?raw') },
   'sheet-scrollable-content': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/scrollable-content.tsx?raw') },
   'sheet-with-form': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/with-form.tsx?raw') },

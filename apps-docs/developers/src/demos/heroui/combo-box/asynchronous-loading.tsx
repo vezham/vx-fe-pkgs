@@ -11,13 +11,14 @@ import {
   ListBoxLoadMoreItem,
   Spinner,
 } from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 import {useAsyncList} from "@react-stately/data";
 
 interface Character {
   name: string;
 }
 
-export function AsynchronousLoading() {
+export function AsynchronousLoading(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isRequired" | "isInvalid">>) {
   const list = useAsyncList<Character>({
     async load({cursor, filterText, signal}) {
       if (cursor) {
@@ -38,6 +39,7 @@ export function AsynchronousLoading() {
 
   return (
     <ComboBox
+      {...props}
       allowsEmptyCollection
       className="w-[256px]"
       inputValue={list.filterText}

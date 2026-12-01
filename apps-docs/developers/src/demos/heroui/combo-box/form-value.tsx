@@ -11,6 +11,7 @@ import {
   Label,
   ListBox,
 } from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 import {useState} from "react";
 
 const animals = [
@@ -22,7 +23,7 @@ const animals = [
   {id: "snake", name: "Snake"},
 ];
 
-export function FormValue() {
+export function FormValue(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isInvalid">>) {
   const [message, setMessage] = useState<string | null>(null);
 
   return (
@@ -35,7 +36,7 @@ export function FormValue() {
         setMessage(`Key: ${formData.get("animal")}. Text: ${formData.get("animal-text")}.`);
       }}
     >
-      <ComboBox isRequired className="w-full" formValue="key" name="animal">
+      <ComboBox isRequired className="w-full" formValue="key" name="animal" {...props}>
         <Label>Animal</Label>
         <ComboBox.InputGroup>
           <Input placeholder="Select an animal..." />
@@ -54,7 +55,7 @@ export function FormValue() {
         <Description>Submits the selected key</Description>
         <FieldError />
       </ComboBox>
-      <ComboBox isRequired className="w-full" formValue="text" name="animal-text">
+      <ComboBox isRequired className="w-full" formValue="text" name="animal-text" {...props}>
         <Label>Animal (text)</Label>
         <ComboBox.InputGroup>
           <Input placeholder="Select an animal..." />

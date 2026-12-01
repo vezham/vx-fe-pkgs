@@ -2,13 +2,14 @@
 "use client";
 
 import {ComboBox, Description, Input, Label, ListBox} from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 
-export function MenuTrigger() {
+export function MenuTrigger(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isRequired" | "isInvalid">>) {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium text-muted">Focus (default)</p>
-        <ComboBox className="w-[256px]" menuTrigger="focus">
+        <ComboBox className="w-[256px]" menuTrigger="focus" {...props}>
           <Label>Favorite Animal</Label>
           <ComboBox.InputGroup>
             <Input placeholder="Search animals..." />
@@ -48,7 +49,7 @@ export function MenuTrigger() {
 
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium text-muted">Input</p>
-        <ComboBox className="w-[256px]" menuTrigger="input">
+        <ComboBox className="w-[256px]" menuTrigger="input" {...props}>
           <Label>Favorite Animal</Label>
           <ComboBox.InputGroup>
             <Input placeholder="Search animals..." />
@@ -88,7 +89,7 @@ export function MenuTrigger() {
 
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium text-muted">Manual</p>
-        <ComboBox className="w-[256px]" menuTrigger="manual">
+        <ComboBox className="w-[256px]" menuTrigger="manual" {...props}>
           <Label>Favorite Animal</Label>
           <ComboBox.InputGroup>
             <Input placeholder="Search animals..." />

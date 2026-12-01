@@ -1,12 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
-import type {Key} from "@vezham/react-v3";
+import type {ComboBoxProps, Key} from "@vezham/react-v3";
 
 import {ComboBox, Input, Label, ListBox} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isRequired" | "isInvalid">>) {
   const animals = [
     {
       id: "cat",
@@ -37,6 +37,7 @@ export function Controlled() {
   return (
     <div className="space-y-2">
       <ComboBox
+        {...props}
         className="w-[256px]"
         selectedKey={selectedKey}
         onSelectionChange={(key) => setSelectedKey(key)}

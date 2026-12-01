@@ -11,6 +11,7 @@ import {
   Label,
   ListBox,
 } from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 import {useState} from "react";
 
 const animals = [
@@ -22,7 +23,7 @@ const animals = [
   {id: "snake", name: "Snake"},
 ];
 
-export function ValidationBehavior() {
+export function ValidationBehavior(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isInvalid">>) {
   const [nativeMessage, setNativeMessage] = useState<string | null>(null);
   const [ariaMessage, setAriaMessage] = useState<string | null>(null);
 
@@ -35,7 +36,7 @@ export function ValidationBehavior() {
           setNativeMessage("Submitted with native validation.");
         }}
       >
-        <ComboBox isRequired className="w-full" name="animal" validationBehavior="native">
+        <ComboBox isRequired className="w-full" name="animal" validationBehavior="native" {...props}>
           <Label>Animal (native)</Label>
           <ComboBox.InputGroup>
             <Input placeholder="Select an animal..." />
@@ -66,7 +67,7 @@ export function ValidationBehavior() {
           setAriaMessage("Submitted with ARIA validation.");
         }}
       >
-        <ComboBox isRequired className="w-full" name="animal-aria" validationBehavior="aria">
+        <ComboBox isRequired className="w-full" name="animal-aria" validationBehavior="aria" {...props}>
           <Label>Animal (ARIA)</Label>
           <ComboBox.InputGroup>
             <Input placeholder="Select an animal..." />

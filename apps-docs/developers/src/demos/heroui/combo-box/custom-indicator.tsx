@@ -3,10 +3,11 @@
 
 import {ChevronsExpandVertical} from "@gravity-ui/icons";
 import {ComboBox, Input, Label, ListBox} from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 
-export function CustomIndicator() {
+export function CustomIndicator(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isRequired" | "isInvalid">>) {
   return (
-    <ComboBox className="w-[256px]">
+    <ComboBox className="w-[256px]" {...props}>
       <Label>Favorite Animal</Label>
       <ComboBox.InputGroup>
         <Input placeholder="Search animals..." />

@@ -2,10 +2,11 @@
 "use client";
 
 import {ComboBox, Input, Label, ListBox} from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 
-export function WithDisabledOptions() {
+export function WithDisabledOptions(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isRequired" | "isInvalid">>) {
   return (
-    <ComboBox className="w-[256px]" disabledKeys={["cat", "kangaroo"]}>
+    <ComboBox className="w-[256px]" disabledKeys={["cat", "kangaroo"]} {...props}>
       <Label>Animal</Label>
       <ComboBox.InputGroup>
         <Input placeholder="Search animals..." />

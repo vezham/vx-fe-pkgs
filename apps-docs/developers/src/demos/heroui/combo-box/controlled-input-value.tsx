@@ -2,14 +2,15 @@
 "use client";
 
 import {ComboBox, Input, Label, ListBox} from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function ControlledInputValue() {
+export function ControlledInputValue(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isRequired" | "isInvalid">>) {
   const [inputValue, setInputValue] = useState("");
 
   return (
     <div className="space-y-2">
-      <ComboBox className="w-[256px]" inputValue={inputValue} onInputChange={setInputValue}>
+      <ComboBox className="w-[256px]" inputValue={inputValue} onInputChange={setInputValue} {...props}>
         <Label>Search (controlled input)</Label>
         <ComboBox.InputGroup>
           <Input placeholder="Type to search..." />

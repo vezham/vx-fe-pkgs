@@ -2,10 +2,11 @@
 "use client";
 
 import {ComboBox, Input, Label, ListBox} from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 
-export function MultipleSelection() {
+export function MultipleSelection(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isRequired" | "isInvalid">>) {
   return (
-    <ComboBox className="w-[256px]" selectionMode="multiple">
+    <ComboBox className="w-[256px]" selectionMode="multiple" {...props}>
       <Label>Favorite Animals</Label>
       <ComboBox.InputGroup>
         <Input placeholder="Search animals..." />

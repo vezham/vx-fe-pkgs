@@ -2,8 +2,9 @@
 "use client";
 
 import {ComboBox, Input, Label, ListBox} from "@vezham/react-v3";
+import type {ComboBoxProps} from "@vezham/react-v3";
 
-export function CustomFiltering() {
+export function CustomFiltering(props: Partial<Pick<ComboBoxProps<object>, "isDisabled" | "isReadOnly" | "isRequired" | "isInvalid">>) {
   const animals = [
     {id: "cat", name: "Cat"},
     {id: "dog", name: "Dog"},
@@ -14,6 +15,7 @@ export function CustomFiltering() {
 
   return (
     <ComboBox
+      {...props}
       className="w-[256px]"
       defaultFilter={(text, inputValue) => {
         if (!inputValue) return true;
