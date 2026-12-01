@@ -884,6 +884,11 @@ const markdownControls = defineControls<MarkdownProps>()({
   id: { type: 'string', placeholder: 'Generated automatically' }
 })
 
+const streamdownControls = defineControls<{ animated?: boolean; caret?: 'block' | 'circle' }>()({
+  animated: { type: 'boolean', initial: true },
+  caret: { type: 'enum', options: ['block', 'circle'], initial: 'block' }
+})
+
 const toastProviderDemoControls = defineControls<{ gap?: number; scaleFactor?: number; isExpanded?: boolean }>()({
   gap: { type: 'number', default: 12, min: 0, max: 32, step: 1 },
   scaleFactor: { type: 'number', default: 0.05, min: 0, max: 1, step: 0.05 },
@@ -3954,6 +3959,7 @@ export const additionalControls: Record<
     controls: markdownControls,
     source: () => import('@src/demos/heroui-pro/markdown/default.tsx?raw')
   },
+  'pro-markdown-with-streamdown': { controls: streamdownControls, source: () => import('@src/demos/heroui-pro/markdown/with-streamdown.tsx?raw') },
   'toast-default': {
     controls: toastControls,
     source: () => import('@src/demos/heroui/toast/default.tsx?raw')

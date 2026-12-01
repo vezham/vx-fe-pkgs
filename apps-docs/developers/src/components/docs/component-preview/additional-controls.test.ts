@@ -35,6 +35,7 @@ const pages = {
   'typography-custom-styles': 'docs-react-v3/web/components/(typography)/typography.mdx',
   'typography-primitives': 'docs-react-v3/web/components/(typography)/typography.mdx',
   'typography-prose': 'docs-react-v3/web/components/(typography)/typography.mdx',
+  'pro-markdown-with-streamdown': 'docs-react-pro-v3/web/components/(ai)/markdown.mdx',
   'typography-render-props': 'docs-react-v3/web/components/(typography)/typography.mdx',
   'typography-typography-scale': 'docs-react-v3/web/components/(typography)/typography.mdx',
   'color-picker-controlled': 'docs-react-v3/web/components/(colors)/color-picker.mdx',

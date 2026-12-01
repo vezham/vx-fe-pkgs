@@ -49,7 +49,7 @@ function HeroCodeBlock({
   );
 }
 
-export function WithStreamdown() {
+export function WithStreamdown(props: {animated?: boolean; caret?: "block" | "circle"}) {
   const [text, setText] = useState("");
   const isStreaming = true;
 
@@ -73,6 +73,7 @@ export function WithStreamdown() {
       <Streamdown
         animated
         caret="block"
+        {...props}
         components={{code: HeroCodeBlock as Components["code"]}}
         isAnimating={isStreaming}
       >
