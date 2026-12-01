@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
-import type {Key} from "@vezham/react-v3";
+import type {AutocompleteProps, Key} from "@vezham/react-v3";
 
 import {
   Autocomplete,
@@ -15,7 +15,7 @@ import {
 } from "@vezham/react-v3";
 import {useState} from "react";
 
-export function MultipleSelect() {
+export function MultipleSelect(props: Partial<Pick<AutocompleteProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const [selectedKeys, setSelectedKeys] = useState<Key[]>([]);
   const {contains} = useFilter({sensitivity: "base"});
 
@@ -34,6 +34,7 @@ export function MultipleSelect() {
 
   return (
     <Autocomplete
+      {...props}
       className="w-[256px]"
       placeholder="Select states"
       selectionMode="multiple"

@@ -2,6 +2,7 @@
 "use client";
 
 import {Autocomplete, EmptyState, Label, ListBox, SearchField, Spinner} from "@vezham/react-v3";
+import type {AutocompleteProps} from "@vezham/react-v3";
 import {useAsyncList} from "@react-stately/data";
 import {cn} from "tailwind-variants";
 
@@ -9,7 +10,7 @@ interface Character {
   name: string;
 }
 
-export function AsynchronousFiltering() {
+export function AsynchronousFiltering(props: Partial<Pick<AutocompleteProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const list = useAsyncList<Character>({
     async load({filterText, signal}) {
       const res = await fetch(`https://swapi.py4e.com/api/people/?search=${filterText}`, {
@@ -26,6 +27,7 @@ export function AsynchronousFiltering() {
 
   return (
     <Autocomplete
+      {...props}
       allowsEmptyCollection
       className="w-[256px]"
       placeholder="Search..."

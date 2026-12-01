@@ -12,8 +12,9 @@ import {
   SearchField,
   useFilter,
 } from "@vezham/react-v3";
+import type {AutocompleteProps} from "@vezham/react-v3";
 
-export function Required() {
+export function Required(props: Partial<Pick<AutocompleteProps<object>, "variant" | "isDisabled" | "isInvalid" | "fullWidth">>) {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -50,6 +51,7 @@ export function Required() {
   return (
     <Form className="flex w-[256px] flex-col gap-4" onSubmit={onSubmit}>
       <Autocomplete
+        {...props}
         isRequired
         className="w-full"
         name="state"
@@ -84,6 +86,7 @@ export function Required() {
         <FieldError />
       </Autocomplete>
       <Autocomplete
+        {...props}
         isRequired
         className="w-full"
         name="country"

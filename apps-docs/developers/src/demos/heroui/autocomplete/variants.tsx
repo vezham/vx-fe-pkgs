@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
-import type {Key} from "@vezham/react-v3";
+import type {AutocompleteProps, Key} from "@vezham/react-v3";
 
 import {
   Autocomplete,
@@ -15,7 +15,7 @@ import {
 } from "@vezham/react-v3";
 import {useState} from "react";
 
-export function Variants() {
+export function Variants(props: Partial<Pick<AutocompleteProps<object>, "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const [selectedKey1, setSelectedKey1] = useState<Key | null>(null);
   const [selectedKey2, setSelectedKey2] = useState<Key | null>(null);
   const [selectedKeys1, setSelectedKeys1] = useState<Key[]>([]);
@@ -43,6 +43,7 @@ export function Variants() {
         <h3 className="text-lg font-semibold">Single Select Variants</h3>
         <div className="flex flex-col gap-4">
           <Autocomplete
+            {...props}
             className="w-[256px]"
             placeholder="Select one"
             selectionMode="single"
@@ -82,6 +83,7 @@ export function Variants() {
             </Autocomplete.Popover>
           </Autocomplete>
           <Autocomplete
+            {...props}
             className="w-[256px]"
             placeholder="Select one"
             selectionMode="single"
@@ -126,6 +128,7 @@ export function Variants() {
         <h3 className="text-lg font-semibold">Multiple Select Variants</h3>
         <div className="flex flex-col gap-4">
           <Autocomplete
+            {...props}
             className="w-[256px]"
             placeholder="Select multiple"
             selectionMode="multiple"
@@ -191,6 +194,7 @@ export function Variants() {
             </Autocomplete.Popover>
           </Autocomplete>
           <Autocomplete
+            {...props}
             className="w-[256px]"
             placeholder="Select multiple"
             selectionMode="multiple"

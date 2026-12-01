@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
-import type {Key} from "@vezham/react-v3";
+import type {AutocompleteProps, Key} from "@vezham/react-v3";
 
 import {
   Autocomplete,
@@ -84,7 +84,7 @@ function generateUsers(n: number): User[] {
   return users;
 }
 
-export function Virtualization() {
+export function Virtualization(props: Partial<Pick<AutocompleteProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const [selectedKey, setSelectedKey] = useState<Key | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const {contains} = useFilter({sensitivity: "base"});
@@ -101,6 +101,7 @@ export function Virtualization() {
 
   return (
     <Autocomplete
+      {...props}
       allowsEmptyCollection
       className="w-[300px]"
       placeholder="Select a user"

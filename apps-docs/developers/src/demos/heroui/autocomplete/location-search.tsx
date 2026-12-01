@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
-import type {Key} from "@vezham/react-v3";
+import type {AutocompleteProps, Key} from "@vezham/react-v3";
 
 import {
   Autocomplete,
@@ -19,7 +19,7 @@ interface City {
   country: string;
 }
 
-export function LocationSearch() {
+export function LocationSearch(props: Partial<Pick<AutocompleteProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const allCities: City[] = [
     {country: "USA", name: "New York"},
     {country: "USA", name: "Los Angeles"},
@@ -48,6 +48,7 @@ export function LocationSearch() {
 
   return (
     <Autocomplete
+      {...props}
       className="w-[256px]"
       placeholder="Search for a city"
       selectionMode="single"

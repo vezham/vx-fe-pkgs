@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
-import type {Key} from "@vezham/react-v3";
+import type {AutocompleteProps, Key} from "@vezham/react-v3";
 
 import {
   Autocomplete,
@@ -16,7 +16,7 @@ import {
 } from "@vezham/react-v3";
 import {useState} from "react";
 
-export function EmailRecipients() {
+export function EmailRecipients(props: Partial<Pick<AutocompleteProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const emails = [
     {email: "alice@example.com", id: "alice@example.com", name: "Alice Johnson"},
     {email: "bob@example.com", id: "bob@example.com", name: "Bob Smith"},
@@ -34,6 +34,7 @@ export function EmailRecipients() {
 
   return (
     <Autocomplete
+      {...props}
       className="w-[256px]"
       placeholder="Add recipients"
       selectionMode="multiple"

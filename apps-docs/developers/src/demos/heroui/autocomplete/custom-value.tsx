@@ -10,8 +10,9 @@ import {
   SearchField,
   useFilter,
 } from "@vezham/react-v3";
+import type {AutocompleteProps} from "@vezham/react-v3";
 
-export function CustomValue() {
+export function CustomValue(props: Partial<Pick<AutocompleteProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const {contains} = useFilter({sensitivity: "base"});
 
   const currencies = [
@@ -24,6 +25,7 @@ export function CustomValue() {
 
   return (
     <Autocomplete
+      {...props}
       className="w-[256px]"
       defaultValue="usd"
       placeholder="Select a currency"

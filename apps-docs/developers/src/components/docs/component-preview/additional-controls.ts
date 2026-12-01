@@ -283,6 +283,31 @@ const autocompleteControls = defineControls<AutocompleteProps<object>>()({
   fullWidth: { type: 'boolean' }
 })
 
+const autocompleteStateControls = defineControls<AutocompleteProps<object>>()({
+  isDisabled: autocompleteControls.isDisabled,
+  isRequired: autocompleteControls.isRequired,
+  isInvalid: autocompleteControls.isInvalid
+})
+
+const autocompleteDisabledControls = defineControls<AutocompleteProps<object>>()({
+  variant: autocompleteControls.variant,
+  isRequired: autocompleteControls.isRequired,
+  isInvalid: autocompleteControls.isInvalid,
+  fullWidth: autocompleteControls.fullWidth
+})
+
+const autocompleteRequiredControls = defineControls<AutocompleteProps<object>>()({
+  variant: autocompleteControls.variant,
+  isDisabled: autocompleteControls.isDisabled,
+  isInvalid: autocompleteControls.isInvalid,
+  fullWidth: autocompleteControls.fullWidth
+})
+
+const autocompleteVariantComparisonControls = defineControls<AutocompleteProps<object>>()({
+  ...autocompleteStateControls,
+  fullWidth: autocompleteControls.fullWidth
+})
+
 const comboBoxControls = defineControls<ComboBoxProps<object>>()({
   isDisabled: { type: 'boolean' },
   isReadOnly: { type: 'boolean' },
@@ -2068,6 +2093,29 @@ export const additionalControls: Record<
     controls: sheetExtraControls,
     source: () => import('@src/demos/heroui/sheet/basic.tsx?raw')
   },
+  'autocomplete-with-sections': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/with-sections.tsx?raw') },
+  'autocomplete-with-disabled-options': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/with-disabled-options.tsx?raw') },
+  'autocomplete-allows-empty-collection': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/allows-empty-collection.tsx?raw') },
+  'autocomplete-asynchronous-filtering': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/asynchronous-filtering.tsx?raw') },
+  'autocomplete-controlled': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/controlled.tsx?raw') },
+  'autocomplete-controlled-multiple': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/controlled-multiple.tsx?raw') },
+  'autocomplete-custom-indicator': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/custom-indicator.tsx?raw') },
+  'autocomplete-controlled-open-state': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/controlled-open-state.tsx?raw') },
+  'autocomplete-custom-value': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/custom-value.tsx?raw') },
+  'autocomplete-with-description': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/with-description.tsx?raw') },
+  'autocomplete-multiple-select': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/multiple-select.tsx?raw') },
+  'autocomplete-on-surface': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/on-surface.tsx?raw') },
+  'autocomplete-location-search': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/location-search.tsx?raw') },
+  'autocomplete-user-selection': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/user-selection.tsx?raw') },
+  'autocomplete-user-selection-multiple': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/user-selection-multiple.tsx?raw') },
+  'autocomplete-tag-group-selection': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/tag-group-selection.tsx?raw') },
+  'autocomplete-virtualization': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/virtualization.tsx?raw') },
+  'autocomplete-email-recipients': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/email-recipients.tsx?raw') },
+  'autocomplete-custom-styles': { controls: autocompleteControls, source: () => import('@src/demos/heroui/autocomplete/custom-styles.tsx?raw') },
+  'autocomplete-full-width': { controls: autocompleteStateControls, source: () => import('@src/demos/heroui/autocomplete/full-width.tsx?raw') },
+  'autocomplete-disabled': { controls: autocompleteDisabledControls, source: () => import('@src/demos/heroui/autocomplete/disabled.tsx?raw') },
+  'autocomplete-required': { controls: autocompleteRequiredControls, source: () => import('@src/demos/heroui/autocomplete/required.tsx?raw') },
+  'autocomplete-variants': { controls: autocompleteVariantComparisonControls, source: () => import('@src/demos/heroui/autocomplete/variants.tsx?raw') },
   'sheet-handle-only': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/handle-only.tsx?raw') },
   'sheet-scrollable-content': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/scrollable-content.tsx?raw') },
   'sheet-with-form': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/with-form.tsx?raw') },

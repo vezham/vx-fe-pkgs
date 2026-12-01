@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
-import type {Key} from "@vezham/react-v3";
+import type {AutocompleteProps, Key} from "@vezham/react-v3";
 
 import {
   Autocomplete,
@@ -14,7 +14,7 @@ import {
 } from "@vezham/react-v3";
 import {useState} from "react";
 
-export function FullWidth() {
+export function FullWidth(props: Partial<Pick<AutocompleteProps<object>, "isDisabled" | "isRequired" | "isInvalid">>) {
   const [selectedKey, setSelectedKey] = useState<Key | null>(null);
   const {contains} = useFilter({sensitivity: "base"});
 
@@ -30,6 +30,7 @@ export function FullWidth() {
   return (
     <Surface className="w-[380px] space-y-4 rounded-3xl p-6">
       <Autocomplete
+        {...props}
         fullWidth
         placeholder="Select one"
         selectionMode="single"

@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
-import type {Key} from "@vezham/react-v3";
+import type {AutocompleteProps, Key} from "@vezham/react-v3";
 
 import {
   Autocomplete,
@@ -17,7 +17,7 @@ import {
 } from "@vezham/react-v3";
 import {useState} from "react";
 
-export function UserSelection() {
+export function UserSelection(props: Partial<Pick<AutocompleteProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const users = [
     {
       avatarUrl: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg",
@@ -61,6 +61,7 @@ export function UserSelection() {
 
   return (
     <Autocomplete
+      {...props}
       className="w-[256px]"
       placeholder="Select a user"
       selectionMode="single"

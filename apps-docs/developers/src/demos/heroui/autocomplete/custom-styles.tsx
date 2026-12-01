@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
-import type {Key} from "@vezham/react-v3";
+import type {AutocompleteProps, Key} from "@vezham/react-v3";
 
 import {
   Autocomplete,
@@ -24,7 +24,7 @@ const TEAMMATES = [
   {id: "alex", name: "Alex Rivera", role: "Marketing"},
 ] as const;
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<Pick<AutocompleteProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const {contains} = useFilter({sensitivity: "base"});
   const [selectedKeys, setSelectedKeys] = useState<Key[]>([]);
 
@@ -35,6 +35,7 @@ export function CustomStyles() {
   return (
     <div className="w-full max-w-sm pt-6">
       <Autocomplete
+        {...props}
         className="w-full gap-1.5"
         placeholder="Search teammates..."
         selectionMode="multiple"

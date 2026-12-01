@@ -1,17 +1,18 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
-import type {Key} from "@vezham/react-v3";
+import type {AutocompleteProps, Key} from "@vezham/react-v3";
 
 import {Autocomplete, EmptyState, Label, ListBox, SearchField, useFilter} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function WithDisabledOptions() {
+export function WithDisabledOptions(props: Partial<Pick<AutocompleteProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const [selectedKey, setSelectedKey] = useState<Key | null>(null);
   const {contains} = useFilter({sensitivity: "base"});
 
   return (
     <Autocomplete
+      {...props}
       className="w-[256px]"
       disabledKeys={["cat", "kangaroo"]}
       placeholder="Select an animal"

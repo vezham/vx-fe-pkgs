@@ -1,12 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
-import type {Key} from "@vezham/react-v3";
+import type {AutocompleteProps, Key} from "@vezham/react-v3";
 
 import {Autocomplete, EmptyState, Label, ListBox, SearchField, useFilter} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<AutocompleteProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const states = [
     {id: "california", name: "California"},
     {id: "texas", name: "Texas"},
@@ -24,6 +24,7 @@ export function Controlled() {
   return (
     <div className="space-y-2">
       <Autocomplete
+        {...props}
         className="w-[256px]"
         placeholder="Select a state"
         selectionMode="single"

@@ -2,8 +2,9 @@
 "use client";
 
 import {Autocomplete, EmptyState, Label, ListBox, SearchField, useFilter} from "@vezham/react-v3";
+import type {AutocompleteProps} from "@vezham/react-v3";
 
-export function Disabled() {
+export function Disabled(props: Partial<Pick<AutocompleteProps<object>, "variant" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const {contains} = useFilter({sensitivity: "base"});
 
   const items = [
@@ -27,6 +28,7 @@ export function Disabled() {
   return (
     <div className="flex flex-col gap-4">
       <Autocomplete
+        {...props}
         isDisabled
         className="w-[256px]"
         defaultValue="california"
@@ -60,6 +62,7 @@ export function Disabled() {
         </Autocomplete.Popover>
       </Autocomplete>
       <Autocomplete
+        {...props}
         isDisabled
         className="w-[256px]"
         defaultValue={["argentina", "japan", "france"]}

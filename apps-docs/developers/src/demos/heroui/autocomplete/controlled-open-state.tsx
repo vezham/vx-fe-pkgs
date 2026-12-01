@@ -10,9 +10,10 @@ import {
   SearchField,
   useFilter,
 } from "@vezham/react-v3";
+import type {AutocompleteProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function ControlledOpenState() {
+export function ControlledOpenState(props: Partial<Pick<AutocompleteProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const [isOpen, setIsOpen] = useState(false);
   const {contains} = useFilter({sensitivity: "base"});
 
@@ -28,6 +29,7 @@ export function ControlledOpenState() {
   return (
     <div className="space-y-4">
       <Autocomplete
+        {...props}
         className="w-[256px]"
         isOpen={isOpen}
         placeholder="Select one"

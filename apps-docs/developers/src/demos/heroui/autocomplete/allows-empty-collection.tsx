@@ -2,12 +2,14 @@
 "use client";
 
 import {Autocomplete, EmptyState, Label, ListBox, SearchField, useFilter} from "@vezham/react-v3";
+import type {AutocompleteProps} from "@vezham/react-v3";
 
-export function AllowsEmptyCollection() {
+export function AllowsEmptyCollection(props: Partial<Pick<AutocompleteProps<object>, "variant" | "isDisabled" | "isRequired" | "isInvalid" | "fullWidth">>) {
   const {contains} = useFilter({sensitivity: "base"});
 
   return (
     <Autocomplete
+      {...props}
       allowsEmptyCollection
       className="w-[256px]"
       placeholder="Select one"
