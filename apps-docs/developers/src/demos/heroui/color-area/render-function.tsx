@@ -2,10 +2,11 @@
 "use client";
 
 import {ColorArea} from "@vezham/react-v3";
+import type {ColorAreaProps} from "@vezham/react-v3";
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<Pick<ColorAreaProps, "colorSpace" | "xChannel" | "yChannel" | "isDisabled" | "showDots">>) {
   return (
-    <ColorArea
+    <ColorArea {...props}
       defaultValue="rgb(116, 52, 255)"
       render={(props) => <div {...props} data-custom="slider" />}
     >

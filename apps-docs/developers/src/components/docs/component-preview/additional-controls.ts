@@ -117,7 +117,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls, calendarControls, checkboxControls, colorFieldControls, colorSwatchPickerControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, radioGroupControls, rangeCalendarControls, searchFieldControls, switchControls, textFieldControls, timeFieldControls, toggleButtonGroupControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls, checkboxControls, colorAreaControls, colorFieldControls, colorSwatchControls, colorSwatchPickerControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, radioGroupControls, rangeCalendarControls, searchFieldControls, switchControls, textFieldControls, timeFieldControls, toggleButtonGroupControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1262,6 +1262,14 @@ const datePickerValidationControls = defineControls<DatePickerProps<DateValue>>(
   isDisabled: datePickerControls.isDisabled,
   isReadOnly: datePickerControls.isReadOnly
 })
+
+const colorAreaControlledControls = { isDisabled: colorAreaControls.isDisabled, showDots: colorAreaControls.showDots }
+const colorAreaDisabledControls = { colorSpace: colorAreaControls.colorSpace, xChannel: colorAreaControls.xChannel, yChannel: colorAreaControls.yChannel, showDots: colorAreaControls.showDots }
+const colorAreaSpaceAndChannelsControls = { isDisabled: colorAreaControls.isDisabled, showDots: colorAreaControls.showDots }
+const colorAreaWithDotsControls = { colorSpace: colorAreaControls.colorSpace, xChannel: colorAreaControls.xChannel, yChannel: colorAreaControls.yChannel, isDisabled: colorAreaControls.isDisabled }
+const colorSwatchCustomStylesControls = { shape: colorSwatchControls.shape }
+const colorSwatchShapesControls = { size: colorSwatchControls.size }
+const colorSwatchSizesControls = { shape: colorSwatchControls.shape }
 
 const swatchPickerSizeControls = { variant: colorSwatchPickerControls.variant, layout: colorSwatchPickerControls.layout }
 const swatchPickerLayoutControls = { size: colorSwatchPickerControls.size, variant: colorSwatchPickerControls.variant }
@@ -2453,6 +2461,18 @@ export const additionalControls: Record<
   'number-field-with-format-options': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-format-options.tsx?raw') },
   'number-field-with-step': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-step.tsx?raw') },
   'number-field-with-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/with-validation.tsx?raw') },
+  'color-area-controlled': { controls: colorAreaControlledControls, source: () => import('@src/demos/heroui/color-area/controlled.tsx?raw') },
+  'color-area-custom-styles': { controls: colorAreaControls, source: () => import('@src/demos/heroui/color-area/custom-styles.tsx?raw') },
+  'color-area-disabled': { controls: colorAreaDisabledControls, source: () => import('@src/demos/heroui/color-area/disabled.tsx?raw') },
+  'color-area-render-function': { controls: colorAreaControls, source: () => import('@src/demos/heroui/color-area/render-function.tsx?raw') },
+  'color-area-space-and-channels': { controls: colorAreaSpaceAndChannelsControls, source: () => import('@src/demos/heroui/color-area/space-and-channels.tsx?raw') },
+  'color-area-with-dots': { controls: colorAreaWithDotsControls, source: () => import('@src/demos/heroui/color-area/with-dots.tsx?raw') },
+  'color-swatch-accessibility': { controls: colorSwatchControls, source: () => import('@src/demos/heroui/color-swatch/accessibility.tsx?raw') },
+  'color-swatch-custom-styles': { controls: colorSwatchCustomStylesControls, source: () => import('@src/demos/heroui/color-swatch/custom-styles.tsx?raw') },
+  'color-swatch-render-function': { controls: colorSwatchControls, source: () => import('@src/demos/heroui/color-swatch/render-function.tsx?raw') },
+  'color-swatch-shapes': { controls: colorSwatchShapesControls, source: () => import('@src/demos/heroui/color-swatch/shapes.tsx?raw') },
+  'color-swatch-sizes': { controls: colorSwatchSizesControls, source: () => import('@src/demos/heroui/color-swatch/sizes.tsx?raw') },
+  'color-swatch-transparency': { controls: colorSwatchControls, source: () => import('@src/demos/heroui/color-swatch/transparency.tsx?raw') },
   'color-swatch-picker-controlled': { controls: colorSwatchPickerControls, source: () => import('@src/demos/heroui/color-swatch-picker/controlled.tsx?raw') },
   'color-swatch-picker-custom-indicator': { controls: colorSwatchPickerControls, source: () => import('@src/demos/heroui/color-swatch-picker/custom-indicator.tsx?raw') },
   'color-swatch-picker-custom-styles': { controls: colorSwatchPickerControls, source: () => import('@src/demos/heroui/color-swatch-picker/custom-styles.tsx?raw') },

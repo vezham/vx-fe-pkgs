@@ -4,6 +4,7 @@
 import type {ColorSpace, Key} from "@vezham/react-v3";
 
 import {ColorArea, Label, ListBox, Select, parseColor} from "@vezham/react-v3";
+import type {ColorAreaProps} from "@vezham/react-v3";
 import {useState} from "react";
 
 type ColorChannel = "hue" | "saturation" | "brightness" | "lightness" | "red" | "green" | "blue";
@@ -37,7 +38,7 @@ const channelsBySpace: Record<ColorSpace, ChannelOption[]> = {
   ],
 };
 
-export function ColorAreaSpaceAndChannels() {
+export function ColorAreaSpaceAndChannels(props: Partial<Pick<ColorAreaProps, "isDisabled" | "showDots">>) {
   const [colorSpace, setColorSpace] = useState<ColorSpace>("hsb");
   const [color, setColor] = useState(() => parseColor("hsb(219, 58%, 93%)"));
 
@@ -141,7 +142,7 @@ export function ColorAreaSpaceAndChannels() {
         </Select>
       </div>
       {/* Color Area */}
-      <ColorArea
+      <ColorArea {...props}
         colorSpace={colorSpace}
         value={color}
         xChannel={xChannel}

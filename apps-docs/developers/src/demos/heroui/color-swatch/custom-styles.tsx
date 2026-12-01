@@ -2,8 +2,9 @@
 "use client";
 
 import {ColorSwatch} from "@vezham/react-v3";
+import type {ColorSwatchProps} from "@vezham/react-v3";
 
-export function ColorSwatchCustomStyles() {
+export function ColorSwatchCustomStyles(props: Partial<Pick<ColorSwatchProps, "shape">>) {
   const colors = ["#0485F7", "#EF4444", "#F59E0B", "#10B981", "#D946EF"];
 
   return (
@@ -13,7 +14,7 @@ export function ColorSwatchCustomStyles() {
         <span className="text-sm text-muted">Glow Effect</span>
         <div className="flex items-center gap-4">
           {colors.map((color) => (
-            <ColorSwatch
+            <ColorSwatch {...props}
               key={color}
               color={color}
               size="xl"
@@ -30,7 +31,7 @@ export function ColorSwatchCustomStyles() {
         <span className="text-sm text-muted">Gradient</span>
         <div className="flex items-center gap-4">
           {colors.map((color) => (
-            <ColorSwatch
+            <ColorSwatch {...props}
               key={color}
               color={color}
               size="xl"
