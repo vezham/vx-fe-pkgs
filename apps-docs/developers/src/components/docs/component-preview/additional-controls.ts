@@ -117,7 +117,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls, calendarControls, checkboxControls, colorFieldControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, radioGroupControls, rangeCalendarControls, searchFieldControls, switchControls, textFieldControls, timeFieldControls, toggleButtonGroupControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls, checkboxControls, colorFieldControls, colorSwatchPickerControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, radioGroupControls, rangeCalendarControls, searchFieldControls, switchControls, textFieldControls, timeFieldControls, toggleButtonGroupControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1262,6 +1262,10 @@ const datePickerValidationControls = defineControls<DatePickerProps<DateValue>>(
   isDisabled: datePickerControls.isDisabled,
   isReadOnly: datePickerControls.isReadOnly
 })
+
+const swatchPickerSizeControls = { variant: colorSwatchPickerControls.variant, layout: colorSwatchPickerControls.layout }
+const swatchPickerLayoutControls = { size: colorSwatchPickerControls.size, variant: colorSwatchPickerControls.variant }
+const swatchPickerVariantControls = { size: colorSwatchPickerControls.size, layout: colorSwatchPickerControls.layout }
 
 const toggleGroupAttachedControls = { size: toggleButtonGroupControls.size, orientation: toggleButtonGroupControls.orientation, isDisabled: toggleButtonGroupControls.isDisabled }
 const toggleGroupDisabledControls = { size: toggleButtonGroupControls.size, orientation: toggleButtonGroupControls.orientation, isDetached: toggleButtonGroupControls.isDetached }
@@ -2449,6 +2453,15 @@ export const additionalControls: Record<
   'number-field-with-format-options': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-format-options.tsx?raw') },
   'number-field-with-step': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-step.tsx?raw') },
   'number-field-with-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/with-validation.tsx?raw') },
+  'color-swatch-picker-controlled': { controls: colorSwatchPickerControls, source: () => import('@src/demos/heroui/color-swatch-picker/controlled.tsx?raw') },
+  'color-swatch-picker-custom-indicator': { controls: colorSwatchPickerControls, source: () => import('@src/demos/heroui/color-swatch-picker/custom-indicator.tsx?raw') },
+  'color-swatch-picker-custom-styles': { controls: colorSwatchPickerControls, source: () => import('@src/demos/heroui/color-swatch-picker/custom-styles.tsx?raw') },
+  'color-swatch-picker-default-value': { controls: colorSwatchPickerControls, source: () => import('@src/demos/heroui/color-swatch-picker/default-value.tsx?raw') },
+  'color-swatch-picker-disabled': { controls: colorSwatchPickerControls, source: () => import('@src/demos/heroui/color-swatch-picker/disabled.tsx?raw') },
+  'color-swatch-picker-render-function': { controls: colorSwatchPickerControls, source: () => import('@src/demos/heroui/color-swatch-picker/render-function.tsx?raw') },
+  'color-swatch-picker-sizes': { controls: swatchPickerSizeControls, source: () => import('@src/demos/heroui/color-swatch-picker/sizes.tsx?raw') },
+  'color-swatch-picker-stack-layout': { controls: swatchPickerLayoutControls, source: () => import('@src/demos/heroui/color-swatch-picker/stack-layout.tsx?raw') },
+  'color-swatch-picker-variants': { controls: swatchPickerVariantControls, source: () => import('@src/demos/heroui/color-swatch-picker/variants.tsx?raw') },
   'toggle-button-group-attached': { controls: toggleGroupAttachedControls, source: () => import('@src/demos/heroui/toggle-button-group/attached.tsx?raw') },
   'toggle-button-group-controlled': { controls: toggleButtonGroupControls, source: () => import('@src/demos/heroui/toggle-button-group/controlled.tsx?raw') },
   'toggle-button-group-custom-styles': { controls: toggleButtonGroupControls, source: () => import('@src/demos/heroui/toggle-button-group/custom-styles.tsx?raw') },

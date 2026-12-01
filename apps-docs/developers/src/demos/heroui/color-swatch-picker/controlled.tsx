@@ -2,16 +2,17 @@
 "use client";
 
 import {ColorSwatchPicker, parseColor} from "@vezham/react-v3";
+import type {ColorSwatchPickerProps} from "@vezham/react-v3";
 import {useState} from "react";
 
 const colors = ["#F43F5E", "#D946EF", "#8B5CF6", "#3B82F6", "#06B6D4", "#10B981", "#84CC16"];
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<ColorSwatchPickerProps, "size" | "variant" | "layout">>) {
   const [value, setValue] = useState(parseColor("#F43F5E"));
 
   return (
     <div className="flex flex-col gap-4">
-      <ColorSwatchPicker value={value} onChange={setValue}>
+      <ColorSwatchPicker {...props} value={value} onChange={setValue}>
         {colors.map((color) => (
           <ColorSwatchPicker.Item key={color} color={color}>
             <ColorSwatchPicker.Swatch />

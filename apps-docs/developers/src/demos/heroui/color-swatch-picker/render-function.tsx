@@ -2,12 +2,13 @@
 "use client";
 
 import {ColorSwatchPicker} from "@vezham/react-v3";
+import type {ColorSwatchPickerProps} from "@vezham/react-v3";
 
 const colors = ["#F43F5E", "#D946EF", "#8B5CF6", "#3B82F6", "#06B6D4", "#10B981", "#84CC16"];
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<Pick<ColorSwatchPickerProps, "size" | "variant" | "layout">>) {
   return (
-    <ColorSwatchPicker render={(props) => <div {...props} data-custom="foo" />}>
+    <ColorSwatchPicker {...props} render={(props) => <div {...props} data-custom="foo" />}>
       {colors.map((color) => (
         <ColorSwatchPicker.Item key={color} color={color}>
           <ColorSwatchPicker.Swatch />
