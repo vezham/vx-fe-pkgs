@@ -1,12 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
-import type {TimeValue} from "@vezham/react-v3";
+import type {DateRangePickerProps, DateValue, TimeValue} from "@vezham/react-v3";
 
 import {DateField, DateRangePicker, Label, RangeCalendar, TimeField} from "@vezham/react-v3";
 import {getLocalTimeZone, parseZonedDateTime} from "@internationalized/date";
 
-export function InputContainer() {
+export function InputContainer(props: Partial<Pick<DateRangePickerProps<DateValue>, "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   const localTimeZone = getLocalTimeZone();
 
   const defaultValue = {
@@ -16,6 +16,7 @@ export function InputContainer() {
 
   return (
     <DateRangePicker
+      {...props}
       shouldForceLeadingZeros
       className="w-full max-w-2xs min-w-80"
       defaultValue={defaultValue}

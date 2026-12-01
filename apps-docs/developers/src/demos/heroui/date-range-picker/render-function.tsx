@@ -2,10 +2,12 @@
 "use client";
 
 import {DateField, DateRangePicker, Label, RangeCalendar} from "@vezham/react-v3";
+import type {DateRangePickerProps, DateValue} from "@vezham/react-v3";
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<Pick<DateRangePickerProps<DateValue>, "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   return (
     <DateRangePicker
+      {...props}
       className="w-80"
       endName="endDate"
       render={(props) => <div data-custom="foo" {...props} />}

@@ -4,6 +4,7 @@
 import type {DateValue} from "@internationalized/date";
 
 import {DateField, DateRangePicker, FieldError, Label, RangeCalendar} from "@vezham/react-v3";
+import type {DateRangePickerProps} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 import {useState} from "react";
 
@@ -12,7 +13,7 @@ type DateRange = {
   end: DateValue;
 };
 
-export function WithValidation() {
+export function WithValidation(props: Partial<Pick<DateRangePickerProps<DateValue>, "isDisabled" | "isReadOnly">>) {
   const [value, setValue] = useState<DateRange | null>(null);
   const currentDate = today(getLocalTimeZone());
   const isInvalid =
@@ -20,6 +21,7 @@ export function WithValidation() {
 
   return (
     <DateRangePicker
+      {...props}
       isRequired
       className="w-80"
       endName="endDate"

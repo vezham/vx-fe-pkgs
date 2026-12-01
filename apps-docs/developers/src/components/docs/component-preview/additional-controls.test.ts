@@ -12,6 +12,16 @@ const syntaxErrors = (source: string, name: string) => {
 }
 
 const pages = {
+  'date-range-picker-disabled': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'date-range-picker-form-example': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'date-range-picker-format-options': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'date-range-picker-release-input-container': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'date-range-picker-with-validation': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'date-range-picker-controlled': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'date-range-picker-custom-styles': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'date-range-picker-international-calendar': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'date-range-picker-render-function': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'date-range-picker-with-custom-indicator': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
   'date-picker-form-example': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
   'date-picker-format-options': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
   'date-picker-with-validation': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',

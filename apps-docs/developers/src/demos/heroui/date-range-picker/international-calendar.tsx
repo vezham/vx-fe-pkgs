@@ -2,15 +2,17 @@
 "use client";
 
 import {DateField, DateRangePicker, Label, RangeCalendar} from "@vezham/react-v3";
+import type {DateRangePickerProps, DateValue} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 import {I18nProvider} from "react-aria-components";
 
-export function InternationalCalendar() {
+export function InternationalCalendar(props: Partial<Pick<DateRangePickerProps<DateValue>, "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   const start = today(getLocalTimeZone());
 
   return (
     <I18nProvider locale="hi-IN-u-ca-indian">
       <DateRangePicker
+        {...props}
         className="w-80"
         defaultValue={{end: start.add({days: 7}), start}}
         endName="endDate"

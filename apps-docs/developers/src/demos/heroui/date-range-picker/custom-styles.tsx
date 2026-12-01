@@ -2,10 +2,11 @@
 "use client";
 
 import {DateField, DateRangePicker, Label, RangeCalendar} from "@vezham/react-v3";
+import type {DateRangePickerProps, DateValue} from "@vezham/react-v3";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<Pick<DateRangePickerProps<DateValue>, "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   return (
-    <DateRangePicker className="w-80" endName="checkout" startName="checkin">
+    <DateRangePicker className="w-80" endName="checkout" startName="checkin" {...props}>
       <Label>Stay dates</Label>
       <DateField.Group
         fullWidth

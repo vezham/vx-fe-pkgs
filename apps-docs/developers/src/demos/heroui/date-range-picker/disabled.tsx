@@ -2,13 +2,15 @@
 "use client";
 
 import {DateField, DateRangePicker, Description, Label, RangeCalendar} from "@vezham/react-v3";
+import type {DateRangePickerProps, DateValue} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 
-export function Disabled() {
+export function Disabled(props: Partial<Pick<DateRangePickerProps<DateValue>, "isInvalid" | "isReadOnly" | "isRequired">>) {
   const start = today(getLocalTimeZone());
 
   return (
     <DateRangePicker
+      {...props}
       isDisabled
       className="w-80"
       endName="endDate"

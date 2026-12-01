@@ -4,6 +4,7 @@
 import type {DateValue} from "@internationalized/date";
 
 import {Button, DateField, DateRangePicker, Description, Label, RangeCalendar} from "@vezham/react-v3";
+import type {DateRangePickerProps, DateValue} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 import {useState} from "react";
 
@@ -12,13 +13,13 @@ type DateRange = {
   end: DateValue;
 };
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<DateRangePickerProps<DateValue>, "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   const start = today(getLocalTimeZone());
   const [value, setValue] = useState<DateRange | null>({end: start.add({days: 4}), start});
 
   return (
     <div className="flex w-80 flex-col gap-4">
-      <DateRangePicker endName="endDate" startName="startDate" value={value} onChange={setValue}>
+      <DateRangePicker endName="endDate" startName="startDate" value={value} onChange={setValue} {...props}>
         <Label>Trip dates</Label>
         <DateField.Group fullWidth>
           <DateField.Input slot="start">

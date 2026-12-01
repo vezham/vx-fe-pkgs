@@ -13,6 +13,7 @@ import {
   Label,
   RangeCalendar,
 } from "@vezham/react-v3";
+import type {DateRangePickerProps} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 import {useState} from "react";
 
@@ -21,7 +22,7 @@ type DateRange = {
   end: DateValue;
 };
 
-export function FormExample() {
+export function FormExample(props: Partial<Pick<DateRangePickerProps<DateValue>, "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   const [value, setValue] = useState<DateRange | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const currentDate = today(getLocalTimeZone());
@@ -44,6 +45,7 @@ export function FormExample() {
   return (
     <Form className="flex w-80 flex-col gap-3" onSubmit={handleSubmit}>
       <DateRangePicker
+        {...props}
         isRequired
         endName="tripEndDate"
         isInvalid={isInvalid}

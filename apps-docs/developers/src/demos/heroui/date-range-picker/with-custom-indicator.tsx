@@ -2,11 +2,12 @@
 "use client";
 
 import {DateField, DateRangePicker, Description, Label, RangeCalendar} from "@vezham/react-v3";
+import type {DateRangePickerProps, DateValue} from "@vezham/react-v3";
 import {Icon} from "@iconify/react";
 
-export function WithCustomIndicator() {
+export function WithCustomIndicator(props: Partial<Pick<DateRangePickerProps<DateValue>, "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   return (
-    <DateRangePicker className="w-80" endName="endDate" startName="startDate">
+    <DateRangePicker className="w-80" endName="endDate" startName="startDate" {...props}>
       <Label>Trip dates</Label>
       <DateField.Group fullWidth>
         <DateField.Input slot="start">
