@@ -899,6 +899,18 @@ describe('local component previews', () => {
     )
   })
 
+  it('passes notebook controls to the isolated example and resets them', async () => {
+    render(<ComponentPreview name="react-notebook-default" />)
+    const frame = await screen.findByTitle('Basic notebook layout')
+    expect(frame).toHaveAttribute('src', '/examples/react-notebook-default')
+    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(screen.getByRole('radio', { name: 'sidebar' }))
+    expect(new URL(frame.getAttribute('src')!, 'http://localhost').searchParams.get('demoControls'))
+      .toBe('{"tabMode":"sidebar"}')
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
+    expect(frame).toHaveAttribute('src', '/examples/react-notebook-default')
+  })
+
   it('loads the in-house Brand demo and exposes its import source', async () => {
     render(
       <ComponentPreview name="react-brand-channels">
