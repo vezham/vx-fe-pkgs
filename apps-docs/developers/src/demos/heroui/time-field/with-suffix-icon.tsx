@@ -3,10 +3,11 @@
 
 import {Clock} from "@gravity-ui/icons";
 import {Label, TimeField} from "@vezham/react-v3";
+import type {TimeFieldProps, TimeValue} from "@vezham/react-v3";
 
-export function WithSuffixIcon() {
+export function WithSuffixIcon(props: Partial<Pick<TimeFieldProps<TimeValue>, "granularity" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   return (
-    <TimeField className="w-[256px]" name="time">
+    <TimeField className="w-[256px]" name="time" {...props}>
       <Label>Time</Label>
       <TimeField.Group>
         <TimeField.Input>{(segment) => <TimeField.Segment segment={segment} />}</TimeField.Input>

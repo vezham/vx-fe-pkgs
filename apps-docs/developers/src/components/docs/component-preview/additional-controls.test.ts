@@ -12,6 +12,20 @@ const syntaxErrors = (source: string, name: string) => {
 }
 
 const pages = {
+  'time-field-disabled': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-invalid': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-required': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-with-validation': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-form-example': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-render-function': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-on-surface': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-full-width': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-with-description': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-controlled': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-custom-styles': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-with-prefix-icon': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-with-suffix-icon': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-with-prefix-and-suffix': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
   'date-field-granularity': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
   'date-field-variants': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
   'date-field-with-validation': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',

@@ -4,15 +4,16 @@
 import type {TimeValue} from "@vezham/react-v3";
 
 import {Button, Description, Label, TimeField} from "@vezham/react-v3";
+import type {TimeFieldProps, TimeValue} from "@vezham/react-v3";
 import {Time, getLocalTimeZone, now} from "@internationalized/date";
 import {useState} from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<TimeFieldProps<TimeValue>, "granularity" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   const [value, setValue] = useState<TimeValue | null>(null);
 
   return (
     <div className="flex flex-col gap-4">
-      <TimeField className="w-[256px]" name="time" value={value} onChange={setValue}>
+      <TimeField className="w-[256px]" name="time" value={value} onChange={setValue} {...props}>
         <Label>Time</Label>
         <TimeField.Group>
           <TimeField.Input>{(segment) => <TimeField.Segment segment={segment} />}</TimeField.Input>

@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react'
-import type { CalendarProps, DateFieldProps, DateValue } from '@vezham/react-v3'
+import type { CalendarProps, DateFieldProps, DateValue, TimeFieldProps, TimeValue } from '@vezham/react-v3'
 import type { RangeCalendarProps } from '@vezham/react-v3'
 
 import type {
@@ -117,7 +117,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls, calendarControls, dateFieldControls, rangeCalendarControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls, dateFieldControls, rangeCalendarControls, timeFieldControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1243,6 +1243,29 @@ const dateFieldValidationControls = defineControls<DateFieldProps<DateValue>>()(
   isRequired: dateFieldControls.isRequired
 })
 
+const timeFieldDisabledControls = defineControls<TimeFieldProps<TimeValue>>()({
+  granularity: timeFieldControls.granularity,
+  isInvalid: timeFieldControls.isInvalid,
+  isReadOnly: timeFieldControls.isReadOnly,
+  isRequired: timeFieldControls.isRequired
+})
+
+const timeFieldInvalidControls = defineControls<TimeFieldProps<TimeValue>>()({
+  granularity: timeFieldControls.granularity,
+  isDisabled: timeFieldControls.isDisabled,
+  isReadOnly: timeFieldControls.isReadOnly
+})
+
+const timeFieldRequiredControls = defineControls<TimeFieldProps<TimeValue>>()({
+  ...timeFieldInvalidControls,
+  isInvalid: timeFieldControls.isInvalid
+})
+
+const timeFieldValidationControls = defineControls<TimeFieldProps<TimeValue>>()({
+  ...timeFieldInvalidControls,
+  isRequired: timeFieldControls.isRequired
+})
+
 const sheetSnapControls = defineControls<SheetProps>()({
   isDismissable: sheetExtraControls.isDismissable,
   isDetached: sheetExtraControls.isDetached
@@ -2316,6 +2339,20 @@ export const additionalControls: Record<
   'date-field-granularity': { controls: dateFieldGranularityControls, source: () => import('@src/demos/heroui/date-field/granularity.tsx?raw') },
   'date-field-variants': { controls: dateFieldControls, source: () => import('@src/demos/heroui/date-field/variants.tsx?raw') },
   'date-field-with-validation': { controls: dateFieldValidationControls, source: () => import('@src/demos/heroui/date-field/with-validation.tsx?raw') },
+  'time-field-controlled': { controls: timeFieldControls, source: () => import('@src/demos/heroui/time-field/controlled.tsx?raw') },
+  'time-field-custom-styles': { controls: timeFieldControls, source: () => import('@src/demos/heroui/time-field/custom-styles.tsx?raw') },
+  'time-field-with-prefix-icon': { controls: timeFieldControls, source: () => import('@src/demos/heroui/time-field/with-prefix-icon.tsx?raw') },
+  'time-field-with-suffix-icon': { controls: timeFieldControls, source: () => import('@src/demos/heroui/time-field/with-suffix-icon.tsx?raw') },
+  'time-field-with-prefix-and-suffix': { controls: timeFieldControls, source: () => import('@src/demos/heroui/time-field/with-prefix-and-suffix.tsx?raw') },
+  'time-field-form-example': { controls: timeFieldControls, source: () => import('@src/demos/heroui/time-field/form-example.tsx?raw') },
+  'time-field-render-function': { controls: timeFieldControls, source: () => import('@src/demos/heroui/time-field/render-function.tsx?raw') },
+  'time-field-on-surface': { controls: timeFieldControls, source: () => import('@src/demos/heroui/time-field/on-surface.tsx?raw') },
+  'time-field-full-width': { controls: timeFieldControls, source: () => import('@src/demos/heroui/time-field/full-width.tsx?raw') },
+  'time-field-with-description': { controls: timeFieldControls, source: () => import('@src/demos/heroui/time-field/with-description.tsx?raw') },
+  'time-field-disabled': { controls: timeFieldDisabledControls, source: () => import('@src/demos/heroui/time-field/disabled.tsx?raw') },
+  'time-field-invalid': { controls: timeFieldInvalidControls, source: () => import('@src/demos/heroui/time-field/invalid.tsx?raw') },
+  'time-field-required': { controls: timeFieldRequiredControls, source: () => import('@src/demos/heroui/time-field/required.tsx?raw') },
+  'time-field-with-validation': { controls: timeFieldValidationControls, source: () => import('@src/demos/heroui/time-field/with-validation.tsx?raw') },
   'sheet-handle-only': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/handle-only.tsx?raw') },
   'sheet-scrollable-content': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/scrollable-content.tsx?raw') },
   'sheet-with-form': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/with-form.tsx?raw') },

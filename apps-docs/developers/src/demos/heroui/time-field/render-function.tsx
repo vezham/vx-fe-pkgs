@@ -2,10 +2,12 @@
 "use client";
 
 import {Label, TimeField} from "@vezham/react-v3";
+import type {TimeFieldProps, TimeValue} from "@vezham/react-v3";
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<Pick<TimeFieldProps<TimeValue>, "granularity" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   return (
     <TimeField
+      {...props}
       className="w-[256px]"
       name="time"
       render={(props) => <div {...props} data-custom="foo" />}

@@ -4,10 +4,11 @@
 import type {Time} from "@internationalized/date";
 
 import {Description, FieldError, Label, TimeField} from "@vezham/react-v3";
+import type {TimeFieldProps, TimeValue} from "@vezham/react-v3";
 import {parseTime} from "@internationalized/date";
 import {useState} from "react";
 
-export function WithValidation() {
+export function WithValidation(props: Partial<Pick<TimeFieldProps<TimeValue>, "granularity" | "isDisabled" | "isReadOnly" | "isRequired">>) {
   const [value, setValue] = useState<Time | null>(null);
   const minTime = parseTime("09:00");
   const maxTime = parseTime("17:00");
@@ -16,6 +17,7 @@ export function WithValidation() {
   return (
     <div className="flex flex-col gap-4">
       <TimeField
+        {...props}
         isRequired
         className="w-[256px]"
         isInvalid={isInvalid}

@@ -3,17 +3,18 @@
 
 import {ChevronDown, Clock} from "@gravity-ui/icons";
 import {Label, TimeField} from "@vezham/react-v3";
+import type {TimeFieldProps, TimeValue} from "@vezham/react-v3";
 
-export function FullWidth() {
+export function FullWidth(props: Partial<Pick<TimeFieldProps<TimeValue>, "granularity" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   return (
     <div className="w-[400px] space-y-4">
-      <TimeField fullWidth name="time">
+      <TimeField fullWidth name="time" {...props}>
         <Label>Time</Label>
         <TimeField.Group fullWidth>
           <TimeField.Input>{(segment) => <TimeField.Segment segment={segment} />}</TimeField.Input>
         </TimeField.Group>
       </TimeField>
-      <TimeField fullWidth name="time-icons">
+      <TimeField fullWidth name="time-icons" {...props}>
         <Label>Time</Label>
         <TimeField.Group fullWidth>
           <TimeField.Prefix>

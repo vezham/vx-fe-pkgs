@@ -5,10 +5,11 @@ import type {Time} from "@internationalized/date";
 
 import {Clock} from "@gravity-ui/icons";
 import {Button, Description, FieldError, Form, Label, TimeField} from "@vezham/react-v3";
+import type {TimeFieldProps, TimeValue} from "@vezham/react-v3";
 import {parseTime} from "@internationalized/date";
 import {useState} from "react";
 
-export function FormExample() {
+export function FormExample(props: Partial<Pick<TimeFieldProps<TimeValue>, "granularity" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   const [value, setValue] = useState<Time | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const minTime = parseTime("09:00");
@@ -35,6 +36,7 @@ export function FormExample() {
   return (
     <Form className="flex w-[280px] flex-col gap-4" onSubmit={handleSubmit}>
       <TimeField
+        {...props}
         isRequired
         className="w-full"
         isInvalid={isInvalid}
