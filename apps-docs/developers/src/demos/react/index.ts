@@ -35,7 +35,8 @@ export const reactDemos: Record<
   },
   'react-brand-channels': {
     file: 'brand/channels.tsx',
-    loader: () => import('./brand/channels').then(module => module.Channels)
+    loader: () =>
+      import('./brand/channels').then(module => module.BrandChannels)
   },
   'react-brand-default': {
     file: 'brand/default.tsx',

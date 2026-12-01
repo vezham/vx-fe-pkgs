@@ -140,14 +140,20 @@ export const LivePreviewSource = ({ code }: { code: string }) => {
       active = false
     }
   }, [code])
+  const occurrences = new Map<string, number>()
+  const lines = code.split('\n').map(line => {
+    const occurrence = occurrences.get(line) ?? 0
+    occurrences.set(line, occurrence + 1)
+    return { line, key: JSON.stringify([line, occurrence]) }
+  })
   return (
     <PreviewCodeBlock
       highlightedHtml={
         highlighted?.code === code ? highlighted.html : undefined
       }>
       <code>
-        {code.split('\n').map((line, index, lines) => (
-          <Fragment key={`${index}:${line}`}>
+        {lines.map(({ line, key }, index) => (
+          <Fragment key={key}>
             <span className="line">{line}</span>
             {index < lines.length - 1 ? '\n' : null}
           </Fragment>

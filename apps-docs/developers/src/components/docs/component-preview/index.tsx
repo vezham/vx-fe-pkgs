@@ -24,6 +24,8 @@ import { isolatedDemos } from '@src/demos/react/isolated'
 import { additionalControls } from './additional-controls'
 import { PreviewControls } from './controls'
 import {
+  type DemoControlValues,
+  type DemoControls,
   getChangedProps,
   getInitialControlValues,
   renderDemoSource,
@@ -89,58 +91,9 @@ export const ComponentPreview = (props: Props) => (
   <ComponentPreviewContent key={props.name} {...props} />
 )
 
-const ComponentPreviewContent = ({
-  children,
-  name,
-  align = 'center',
-  isBgSolid,
-  minHeight,
-  style
-}: Props) => {
+const usePreviewVisibility = () => {
   const container = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
-  const [attempt, setAttempt] = useState(0)
-  const [controlsOpen, setControlsOpen] = useState(false)
-  const [codeVisited, setCodeVisited] = useState(false)
-  const controlsId = useId()
-  const controls =
-    ossDemos[name]?.controls ?? additionalControls[name]?.controls
-  const [values, setValues] = useState(() =>
-    controls ? getInitialControlValues(controls) : {}
-  )
-  const [source, setSource] = useState<{ name: string; code: string }>()
-  useEffect(() => {
-    const load =
-      controlledSources[name] ??
-      (additionalControls[name]
-        ? () => additionalControls[name].source().then(module => module.default)
-        : undefined)
-    if (!controls || !load) return
-    let active = true
-    void load()
-      .then(code => {
-        if (active)
-          setSource({
-            name,
-            code: code.replace(/^\/\/ vx-bot\/INFO:[^\n]*\n/, '')
-          })
-      })
-      .catch(() => {
-        // vx-bot/NOTE: Keep the existing static source if the source module cannot load.
-      })
-    return () => {
-      active = false
-    }
-  }, [name, controls])
-  const Demo = previews[name]
-  const isolated = isolatedDemos[name]
-  const retry = () => {
-    const entry = demos[name]
-    if (!entry) return
-    previews[name] = createDemo(entry)
-    setAttempt(value => value + 1)
-  }
-
   useEffect(() => {
     const element = container.current
     if (!element) return
@@ -165,6 +118,119 @@ const ComponentPreviewContent = ({
     observer.observe(element)
     return () => observer.disconnect()
   }, [])
+  return { container, visible }
+}
+
+const usePreviewSource = (name: string, hasControls: boolean) => {
+  const [source, setSource] = useState<{ name: string; code: string }>()
+  useEffect(() => {
+    const load =
+      controlledSources[name] ??
+      (additionalControls[name]
+        ? () => additionalControls[name].source().then(module => module.default)
+        : undefined)
+    if (!hasControls || !load) return
+    let active = true
+    void load()
+      .then(code => {
+        if (active)
+          setSource({
+            name,
+            code: code.replace(/^\/\/ vx-bot\/INFO:[^\n]*\n/, '')
+          })
+      })
+      .catch(() => {
+        // vx-bot/NOTE: Keep the existing static source if the source module cannot load.
+      })
+    return () => {
+      active = false
+    }
+  }, [name, hasControls])
+  return source
+}
+
+const PreviewExample = ({
+  visible,
+  isolated,
+  Demo,
+  name,
+  attempt,
+  retry,
+  controls,
+  values
+}: {
+  visible: boolean
+  isolated: (typeof isolatedDemos)[string] | undefined
+  Demo: ReturnType<typeof createDemo> | undefined
+  name: string
+  attempt: number
+  retry: () => void
+  controls: DemoControls | undefined
+  values: DemoControlValues
+}) => {
+  if (visible && isolated)
+    return (
+      <IsolatedFrame
+        name={name}
+        title={isolated.title}
+        search={isolated.search}
+        values={controls ? getChangedProps(controls, values) : undefined}
+      />
+    )
+  if (!visible || !Demo)
+    return (
+      <p role="status" className="text-muted text-sm">
+        {Demo ? 'Loading example…' : 'Example unavailable.'}
+      </p>
+    )
+  return (
+    <PreviewBoundary key={`${name}:${attempt}`} onRetry={retry}>
+      <Suspense
+        fallback={
+          <p role="status" className="text-muted text-sm">
+            Loading example…
+          </p>
+        }>
+        <Demo
+          key={
+            name === 'color-picker-basic'
+              ? String(values.defaultValue ?? '')
+              : undefined
+          }
+          {...(controls ? getChangedProps(controls, values) : {})}
+        />
+      </Suspense>
+    </PreviewBoundary>
+  )
+}
+
+const ComponentPreviewContent = ({
+  children,
+  name,
+  align = 'center',
+  isBgSolid,
+  minHeight,
+  style
+}: Props) => {
+  const { container, visible } = usePreviewVisibility()
+  const [attempt, setAttempt] = useState(0)
+  const [controlsOpen, setControlsOpen] = useState(false)
+  const [codeVisited, setCodeVisited] = useState(false)
+  const controlsId = useId()
+  const controls =
+    ossDemos[name]?.controls ?? additionalControls[name]?.controls
+  const [values, setValues] = useState(() =>
+    controls ? getInitialControlValues(controls) : {}
+  )
+  const source = usePreviewSource(name, !!controls)
+  const Demo = previews[name]
+  const isolated = isolatedDemos[name]
+  const retry = () => {
+    const entry = demos[name]
+    if (!entry) return
+    previews[name] = createDemo(entry)
+    setAttempt(value => value + 1)
+  }
 
   return (
     <div
@@ -213,38 +279,16 @@ const ComponentPreviewContent = ({
               onKeyDownCapture={event => {
                 if (event.key === 'Enter') preventPlaceholderNavigation(event)
               }}>
-              {visible && isolated ? (
-                <IsolatedFrame
-                  name={name}
-                  title={isolated.title}
-                  search={isolated.search}
-                  values={
-                    controls ? getChangedProps(controls, values) : undefined
-                  }
-                />
-              ) : visible && Demo ? (
-                <PreviewBoundary key={`${name}:${attempt}`} onRetry={retry}>
-                  <Suspense
-                    fallback={
-                      <p role="status" className="text-muted text-sm">
-                        Loading example…
-                      </p>
-                    }>
-                    <Demo
-                      key={
-                        name === 'color-picker-basic'
-                          ? String(values.defaultValue ?? '')
-                          : undefined
-                      }
-                      {...(controls ? getChangedProps(controls, values) : {})}
-                    />
-                  </Suspense>
-                </PreviewBoundary>
-              ) : (
-                <p role="status" className="text-muted text-sm">
-                  {Demo ? 'Loading example…' : 'Example unavailable.'}
-                </p>
-              )}
+              <PreviewExample
+                visible={visible}
+                isolated={isolated}
+                Demo={Demo}
+                name={name}
+                attempt={attempt}
+                retry={retry}
+                controls={controls}
+                values={values}
+              />
             </div>
             {controls && (
               <PreviewControls

@@ -1,7 +1,7 @@
 import { Brand } from '@vezham/react/components/brand'
 import type { BrandProps } from '@vezham/react/components/brand'
 
-export const Channels = (props: Pick<BrandProps, 'logoSize'>) => (
+export const BrandChannels = (props: Pick<BrandProps, 'logoSize'>) => (
   <div className="flex flex-col items-start gap-4">
     <Brand name="Vezham" channel="" {...props} />
     <Brand name="Vezham" channel="intra" {...props} />
