@@ -2,10 +2,11 @@
 "use client";
 
 import {ColorSlider, Label} from "@vezham/react-v3";
+import type {ColorSliderProps} from "@vezham/react-v3";
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<Pick<ColorSliderProps, "isDisabled">>) {
   return (
-    <ColorSlider
+    <ColorSlider {...props}
       channel="hue"
       className="w-full max-w-xs"
       defaultValue="hsl(0, 100%, 50%)"

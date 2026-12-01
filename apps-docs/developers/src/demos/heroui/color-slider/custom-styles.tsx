@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {ColorSlider, Label} from "@vezham/react-v3";
+import type {ColorSliderProps} from "@vezham/react-v3";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<Pick<ColorSliderProps, "isDisabled">>) {
   return (
-    <ColorSlider channel="hue" className="w-full max-w-sm" defaultValue="hsl(220, 70%, 50%)">
+    <ColorSlider {...props} channel="hue" className="w-full max-w-sm" defaultValue="hsl(220, 70%, 50%)">
       <Label className="font-medium text-foreground">Hue</Label>
       <ColorSlider.Output className="text-muted tabular-nums" />
       <ColorSlider.Track className="h-4! rounded-none! ring-1 ring-border [&::after]:rounded-r-sm! [&::before]:rounded-l-sm!">

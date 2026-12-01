@@ -117,7 +117,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls, calendarControls, checkboxControls, colorAreaControls, colorFieldControls, colorSwatchControls, colorSwatchPickerControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, radioGroupControls, rangeCalendarControls, searchFieldControls, switchControls, textFieldControls, timeFieldControls, toggleButtonGroupControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls, checkboxControls, colorAreaControls, colorFieldControls, colorSliderControls, colorSwatchControls, colorSwatchPickerControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, radioGroupControls, rangeCalendarControls, searchFieldControls, switchControls, textFieldControls, timeFieldControls, toggleButtonGroupControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1262,6 +1262,9 @@ const datePickerValidationControls = defineControls<DatePickerProps<DateValue>>(
   isDisabled: datePickerControls.isDisabled,
   isReadOnly: datePickerControls.isReadOnly
 })
+
+const colorSliderDemoControls = { isDisabled: colorSliderControls.isDisabled }
+const colorSliderDisabledDemoControls = { isDisabled: { type: 'boolean', initial: true } } as const
 
 const colorAreaControlledControls = { isDisabled: colorAreaControls.isDisabled, showDots: colorAreaControls.showDots }
 const colorAreaDisabledControls = { colorSpace: colorAreaControls.colorSpace, xChannel: colorAreaControls.xChannel, yChannel: colorAreaControls.yChannel, showDots: colorAreaControls.showDots }
@@ -2461,6 +2464,14 @@ export const additionalControls: Record<
   'number-field-with-format-options': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-format-options.tsx?raw') },
   'number-field-with-step': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-step.tsx?raw') },
   'number-field-with-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/with-validation.tsx?raw') },
+  'color-slider-alpha-channel': { controls: colorSliderDemoControls, source: () => import('@src/demos/heroui/color-slider/alpha-channel.tsx?raw') },
+  'color-slider-channels': { controls: colorSliderDemoControls, source: () => import('@src/demos/heroui/color-slider/channels.tsx?raw') },
+  'color-slider-controlled': { controls: colorSliderDemoControls, source: () => import('@src/demos/heroui/color-slider/controlled.tsx?raw') },
+  'color-slider-custom-styles': { controls: colorSliderDemoControls, source: () => import('@src/demos/heroui/color-slider/custom-styles.tsx?raw') },
+  'color-slider-disabled': { controls: colorSliderDisabledDemoControls, source: () => import('@src/demos/heroui/color-slider/disabled.tsx?raw') },
+  'color-slider-render-function': { controls: colorSliderDemoControls, source: () => import('@src/demos/heroui/color-slider/render-function.tsx?raw') },
+  'color-slider-rgb-channels': { controls: colorSliderDemoControls, source: () => import('@src/demos/heroui/color-slider/rgb-channels.tsx?raw') },
+  'color-slider-vertical': { controls: colorSliderDemoControls, source: () => import('@src/demos/heroui/color-slider/vertical.tsx?raw') },
   'color-area-controlled': { controls: colorAreaControlledControls, source: () => import('@src/demos/heroui/color-area/controlled.tsx?raw') },
   'color-area-custom-styles': { controls: colorAreaControls, source: () => import('@src/demos/heroui/color-area/custom-styles.tsx?raw') },
   'color-area-disabled': { controls: colorAreaDisabledControls, source: () => import('@src/demos/heroui/color-area/disabled.tsx?raw') },

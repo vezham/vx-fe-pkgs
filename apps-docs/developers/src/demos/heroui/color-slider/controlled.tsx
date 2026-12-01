@@ -2,15 +2,16 @@
 "use client";
 
 import {ColorSlider, ColorSwatch, Label} from "@vezham/react-v3";
+import type {ColorSliderProps} from "@vezham/react-v3";
 import {useState} from "react";
 import {parseColor} from "react-aria-components";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<ColorSliderProps, "isDisabled">>) {
   const [color, setColor] = useState(parseColor("hsl(200, 100%, 50%)"));
 
   return (
     <div className="flex w-full max-w-xs flex-col gap-4">
-      <ColorSlider channel="hue" value={color} onChange={setColor}>
+      <ColorSlider {...props} channel="hue" value={color} onChange={setColor}>
         <Label>Hue</Label>
         <ColorSlider.Output />
         <ColorSlider.Track>

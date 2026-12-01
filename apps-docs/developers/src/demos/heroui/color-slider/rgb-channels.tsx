@@ -2,29 +2,30 @@
 "use client";
 
 import {ColorSlider, ColorSwatch, Label} from "@vezham/react-v3";
+import type {ColorSliderProps} from "@vezham/react-v3";
 import {useState} from "react";
 import {parseColor} from "react-aria-components";
 
-export function RGBChannels() {
+export function RGBChannels(props: Partial<Pick<ColorSliderProps, "isDisabled">>) {
   const [color, setColor] = useState(parseColor("rgb(255, 100, 50)"));
 
   return (
     <div className="flex w-full max-w-xs flex-col gap-4">
-      <ColorSlider channel="red" value={color} onChange={setColor}>
+      <ColorSlider {...props} channel="red" value={color} onChange={setColor}>
         <Label>Red</Label>
         <ColorSlider.Output />
         <ColorSlider.Track>
           <ColorSlider.Thumb />
         </ColorSlider.Track>
       </ColorSlider>
-      <ColorSlider channel="green" value={color} onChange={setColor}>
+      <ColorSlider {...props} channel="green" value={color} onChange={setColor}>
         <Label>Green</Label>
         <ColorSlider.Output />
         <ColorSlider.Track>
           <ColorSlider.Thumb />
         </ColorSlider.Track>
       </ColorSlider>
-      <ColorSlider channel="blue" value={color} onChange={setColor}>
+      <ColorSlider {...props} channel="blue" value={color} onChange={setColor}>
         <Label>Blue</Label>
         <ColorSlider.Output />
         <ColorSlider.Track>
