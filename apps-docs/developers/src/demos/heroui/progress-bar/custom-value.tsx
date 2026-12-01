@@ -2,6 +2,7 @@
 "use client";
 
 import {Label, ListBox, NumberField, ProgressBar, Select, Separator} from "@vezham/react-v3";
+import type {ProgressBarProps} from "@vezham/react-v3";
 import {useState} from "react";
 
 const formatStyleOptions: {label: string; value: string}[] = [
@@ -18,7 +19,7 @@ const formatOptionsMap: Record<string, Intl.NumberFormatOptions> = {
   unit: {style: "unit", unit: "mile"},
 };
 
-export function CustomValue() {
+export function CustomValue(props: Partial<Pick<ProgressBarProps, "color" | "size" | "isIndeterminate">>) {
   const [value, setValue] = useState(750);
   const [minValue, setMinValue] = useState(0);
   const [maxValue, setMaxValue] = useState(1000);
@@ -27,7 +28,7 @@ export function CustomValue() {
   return (
     <div className="flex w-full flex-col gap-6 md:flex-row md:items-center md:gap-10">
       <div className="flex w-full max-w-md flex-1 justify-center">
-        <ProgressBar
+        <ProgressBar {...props}
           aria-label="Revenue"
           className="w-full max-w-52"
           formatOptions={formatOptionsMap[format]}

@@ -117,7 +117,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls, calendarControls, checkboxControls, colorAreaControls, colorFieldControls, colorSliderControls, colorSwatchControls, colorSwatchPickerControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, radioGroupControls, rangeCalendarControls, searchFieldControls, switchControls, textFieldControls, timeFieldControls, toggleButtonGroupControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls, checkboxControls, colorAreaControls, colorFieldControls, colorSliderControls, colorSwatchControls, colorSwatchPickerControls, dateFieldControls, datePickerControls, dateRangePickerControls, meterControls, numberFieldControls, progressBarControls, progressCircleControls, radioGroupControls, rangeCalendarControls, searchFieldControls, switchControls, textFieldControls, timeFieldControls, toggleButtonGroupControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1262,6 +1262,24 @@ const datePickerValidationControls = defineControls<DatePickerProps<DateValue>>(
   isDisabled: datePickerControls.isDisabled,
   isReadOnly: datePickerControls.isReadOnly
 })
+
+const progressBarColorsControls = { value: { ...progressBarControls.value, initial: 50 }, size: progressBarControls.size, isIndeterminate: progressBarControls.isIndeterminate }
+const progressBarCustomStylesControls = { value: { ...progressBarControls.value, initial: 45 }, color: progressBarControls.color, size: progressBarControls.size, isIndeterminate: progressBarControls.isIndeterminate }
+const progressBarCustomValueControls = { color: progressBarControls.color, size: progressBarControls.size, isIndeterminate: progressBarControls.isIndeterminate }
+const progressBarIndeterminateControls = { color: progressBarControls.color, size: progressBarControls.size }
+const progressBarSizesControls = { color: progressBarControls.color, isIndeterminate: progressBarControls.isIndeterminate }
+const progressBarWithoutLabelControls = { value: { ...progressBarControls.value, initial: 45 }, color: progressBarControls.color, size: progressBarControls.size, isIndeterminate: progressBarControls.isIndeterminate }
+const progressCircleColorsControls = { value: { ...progressCircleControls.value, initial: 60 }, size: progressCircleControls.size, isIndeterminate: progressCircleControls.isIndeterminate }
+const progressCircleCustomStylesControls = { value: { ...progressCircleControls.value, initial: 68 }, color: progressCircleControls.color, size: progressCircleControls.size, isIndeterminate: progressCircleControls.isIndeterminate }
+const progressCircleCustomSvgControls = { value: { ...progressCircleControls.value, initial: 60 }, color: progressCircleControls.color, size: progressCircleControls.size, isIndeterminate: progressCircleControls.isIndeterminate }
+const progressCircleIndeterminateControls = { color: progressCircleControls.color, size: progressCircleControls.size }
+const progressCircleSizesControls = { color: progressCircleControls.color, isIndeterminate: progressCircleControls.isIndeterminate }
+const progressCircleWithLabelControls = { value: { ...progressCircleControls.value, initial: 75 }, color: progressCircleControls.color, size: progressCircleControls.size, isIndeterminate: progressCircleControls.isIndeterminate }
+const meterColorsControls = { value: { ...meterControls.value, initial: 50 }, size: meterControls.size }
+const meterCustomStylesControls = { value: { ...meterControls.value, initial: 68 }, color: meterControls.color, size: meterControls.size }
+const meterCustomValueControls = { color: meterControls.color, size: meterControls.size }
+const meterSizesControls = { value: { ...meterControls.value, initial: 60 } }
+const meterWithoutLabelControls = { value: { ...meterControls.value, initial: 45 }, color: meterControls.color, size: meterControls.size }
 
 const colorSliderDemoControls = { isDisabled: colorSliderControls.isDisabled }
 const colorSliderDisabledDemoControls = { isDisabled: { type: 'boolean', initial: true } } as const
@@ -2464,6 +2482,23 @@ export const additionalControls: Record<
   'number-field-with-format-options': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-format-options.tsx?raw') },
   'number-field-with-step': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-step.tsx?raw') },
   'number-field-with-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/with-validation.tsx?raw') },
+  'progress-bar-colors': { controls: progressBarColorsControls, source: () => import('@src/demos/heroui/progress-bar/colors.tsx?raw') },
+  'progress-bar-custom-styles': { controls: progressBarCustomStylesControls, source: () => import('@src/demos/heroui/progress-bar/custom-styles.tsx?raw') },
+  'progress-bar-custom-value': { controls: progressBarCustomValueControls, source: () => import('@src/demos/heroui/progress-bar/custom-value.tsx?raw') },
+  'progress-bar-indeterminate': { controls: progressBarIndeterminateControls, source: () => import('@src/demos/heroui/progress-bar/indeterminate.tsx?raw') },
+  'progress-bar-sizes': { controls: progressBarSizesControls, source: () => import('@src/demos/heroui/progress-bar/sizes.tsx?raw') },
+  'progress-bar-without-label': { controls: progressBarWithoutLabelControls, source: () => import('@src/demos/heroui/progress-bar/without-label.tsx?raw') },
+  'progress-circle-colors': { controls: progressCircleColorsControls, source: () => import('@src/demos/heroui/progress-circle/colors.tsx?raw') },
+  'progress-circle-custom-styles': { controls: progressCircleCustomStylesControls, source: () => import('@src/demos/heroui/progress-circle/custom-styles.tsx?raw') },
+  'progress-circle-custom-svg': { controls: progressCircleCustomSvgControls, source: () => import('@src/demos/heroui/progress-circle/custom-svg.tsx?raw') },
+  'progress-circle-indeterminate': { controls: progressCircleIndeterminateControls, source: () => import('@src/demos/heroui/progress-circle/indeterminate.tsx?raw') },
+  'progress-circle-sizes': { controls: progressCircleSizesControls, source: () => import('@src/demos/heroui/progress-circle/sizes.tsx?raw') },
+  'progress-circle-with-label': { controls: progressCircleWithLabelControls, source: () => import('@src/demos/heroui/progress-circle/with-label.tsx?raw') },
+  'meter-colors': { controls: meterColorsControls, source: () => import('@src/demos/heroui/meter/colors.tsx?raw') },
+  'meter-custom-styles': { controls: meterCustomStylesControls, source: () => import('@src/demos/heroui/meter/custom-styles.tsx?raw') },
+  'meter-custom-value': { controls: meterCustomValueControls, source: () => import('@src/demos/heroui/meter/custom-value.tsx?raw') },
+  'meter-sizes': { controls: meterSizesControls, source: () => import('@src/demos/heroui/meter/sizes.tsx?raw') },
+  'meter-without-label': { controls: meterWithoutLabelControls, source: () => import('@src/demos/heroui/meter/without-label.tsx?raw') },
   'color-slider-alpha-channel': { controls: colorSliderDemoControls, source: () => import('@src/demos/heroui/color-slider/alpha-channel.tsx?raw') },
   'color-slider-channels': { controls: colorSliderDemoControls, source: () => import('@src/demos/heroui/color-slider/channels.tsx?raw') },
   'color-slider-controlled': { controls: colorSliderDemoControls, source: () => import('@src/demos/heroui/color-slider/controlled.tsx?raw') },
