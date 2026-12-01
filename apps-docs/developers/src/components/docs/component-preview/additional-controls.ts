@@ -887,6 +887,10 @@ const toastProviderDemoControls = defineControls<{ gap?: number; scaleFactor?: n
 })
 const toastExpandedDemoControls = { gap: toastProviderDemoControls.gap, scaleFactor: toastProviderDemoControls.scaleFactor }
 
+const toastTimeoutControls = defineControls<HeroUIToastOptions>()({
+  timeout: { type: 'number', default: 4000, min: 0, max: 10000, step: 500 }
+})
+
 const toastControls = defineControls<HeroUIToastOptions>()({
   variant: {
     type: 'enum',
@@ -2523,6 +2527,11 @@ export const additionalControls: Record<
   'number-field-with-format-options': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-format-options.tsx?raw') },
   'number-field-with-step': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-step.tsx?raw') },
   'number-field-with-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/with-validation.tsx?raw') },
+  'toast-simple': { controls: toastTimeoutControls, source: () => import('@src/demos/heroui/toast/simple.tsx?raw') },
+  'toast-callbacks': { controls: toastTimeoutControls, source: () => import('@src/demos/heroui/toast/callbacks.tsx?raw') },
+  'toast-custom-indicator': { controls: toastTimeoutControls, source: () => import('@src/demos/heroui/toast/custom-indicator.tsx?raw') },
+  'toast-variants': { controls: toastTimeoutControls, source: () => import('@src/demos/heroui/toast/variants.tsx?raw') },
+  'toast-promise': { controls: toastTimeoutControls, source: () => import('@src/demos/heroui/toast/promise.tsx?raw') },
   'toast-custom-queue': { controls: toastProviderDemoControls, source: () => import('@src/demos/heroui/toast/custom-queue.tsx?raw') },
   'toast-custom-styles': { controls: toastProviderDemoControls, source: () => import('@src/demos/heroui/toast/custom-styles.tsx?raw') },
   'toast-custom-toast': { controls: toastProviderDemoControls, source: () => import('@src/demos/heroui/toast/custom-toast.tsx?raw') },

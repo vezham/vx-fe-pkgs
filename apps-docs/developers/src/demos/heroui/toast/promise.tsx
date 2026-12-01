@@ -2,6 +2,7 @@
 "use client";
 
 import {Button, toast} from "@vezham/react-v3";
+import type {HeroUIToastOptions} from "@vezham/react-v3";
 
 const uploadFile = (): Promise<{filename: string; size: number}> => {
   return new Promise<{filename: string; size: number}>((resolve) => {
@@ -33,7 +34,7 @@ const fetchUser = (): Promise<{name: string; email: string}> => {
   });
 };
 
-export function PromiseDemo() {
+export function PromiseDemo(props: Pick<HeroUIToastOptions, "timeout">) {
   return (
     <div className="flex h-full max-w-2xl flex-col items-center justify-center gap-8">
       {/* Promise API Section */}
@@ -119,6 +120,7 @@ export function PromiseDemo() {
 
               setTimeout(() => {
                 toast.update(loadingId, "File uploaded", {
+                  ...props,
                   description: "Your file has been uploaded successfully",
                   variant: "success",
                 });
@@ -138,6 +140,7 @@ export function PromiseDemo() {
 
               setTimeout(() => {
                 toast.update(loadingId, "Payment processed", {
+                  ...props,
                   description: "Your payment has been processed successfully",
                   variant: "success",
                 });
@@ -157,6 +160,7 @@ export function PromiseDemo() {
 
               setTimeout(() => {
                 toast.update(loadingId, "Failed to save", {
+                  ...props,
                   description: "Please try again",
                   variant: "danger",
                 });

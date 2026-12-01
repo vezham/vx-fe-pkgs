@@ -3,8 +3,9 @@
 
 import {HardDrive, Persons} from "@gravity-ui/icons";
 import {Button, toast} from "@vezham/react-v3";
+import type {HeroUIToastOptions} from "@vezham/react-v3";
 
-export function Variants() {
+export function Variants(props: Pick<HeroUIToastOptions, "timeout">) {
   return (
     <div className="flex h-full max-w-xl flex-col items-center justify-center">
       <div className="flex w-full flex-wrap items-center justify-center gap-4">
@@ -13,6 +14,7 @@ export function Variants() {
           variant="tertiary"
           onPress={() => {
             const id = toast("You have been invited to join a team", {
+              ...props,
               actionProps: {
                 children: "Dismiss",
                 onPress: () => toast.close(id),
@@ -31,6 +33,7 @@ export function Variants() {
           variant="secondary"
           onPress={() => {
             const id = toast.info("You have 2 credits left", {
+              ...props,
               actionProps: {children: "Upgrade", onPress: () => toast.close(id)},
               description: "Get a paid plan for more credits",
             });
@@ -44,6 +47,7 @@ export function Variants() {
           variant="tertiary"
           onPress={() => {
             const id = toast.success("You have upgraded your plan", {
+              ...props,
               actionProps: {
                 children: "Billing",
                 className: "bg-success text-success-foreground",
@@ -61,6 +65,7 @@ export function Variants() {
           variant="tertiary"
           onPress={() => {
             const id = toast.warning("You have no credits left", {
+              ...props,
               actionProps: {
                 children: "Upgrade",
                 className: "bg-warning text-warning-foreground",
@@ -77,6 +82,7 @@ export function Variants() {
           variant="danger-soft"
           onPress={() => {
             const id = toast.danger("Storage is full", {
+              ...props,
               actionProps: {children: "Remove", onPress: () => toast.close(id), variant: "danger"},
               description:
                 "Remove files to release space. Adding more text to demonstrate longer content display",

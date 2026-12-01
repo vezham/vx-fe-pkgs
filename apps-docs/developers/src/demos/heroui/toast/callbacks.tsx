@@ -2,9 +2,10 @@
 "use client";
 
 import {Button, toast} from "@vezham/react-v3";
+import type {HeroUIToastOptions} from "@vezham/react-v3";
 import React from "react";
 
-export function Callbacks() {
+export function Callbacks(props: Pick<HeroUIToastOptions, "timeout">) {
   const [closedHistory, setClosedHistory] = React.useState<Array<{message: string; time: string}>>(
     [],
   );
@@ -52,6 +53,7 @@ export function Callbacks() {
           variant="secondary"
           onPress={() =>
             toast.success("Event created", {
+              ...props,
               onClose: () => {
                 addToHistory("Event created (closed after default timeout)");
               },
