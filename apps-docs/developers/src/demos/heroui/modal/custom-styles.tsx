@@ -3,12 +3,13 @@
 
 import {CircleCheck} from "@gravity-ui/icons";
 import {Button, Modal} from "@vezham/react-v3";
+import type {ModalBackdropProps} from "@vezham/react-v3";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<Pick<ModalBackdropProps, "isDismissable" | "isKeyboardDismissDisabled">>) {
   return (
     <Modal>
       <Button variant="secondary">Open</Button>
-      <Modal.Backdrop className="bg-overlay/50 dark:bg-overlay/65" variant="blur">
+      <Modal.Backdrop {...props} className="bg-overlay/50 dark:bg-overlay/65" variant="blur">
         <Modal.Container>
           <Modal.Dialog className="relative overflow-hidden border border-border/80 bg-surface/90 shadow-2xl ring-1 ring-black/5 backdrop-blur-xl sm:max-w-[340px] dark:border-border/90 dark:bg-surface/85 dark:ring-white/10">
             <div

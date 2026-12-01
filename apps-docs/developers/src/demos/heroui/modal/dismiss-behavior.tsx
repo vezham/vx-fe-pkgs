@@ -3,8 +3,9 @@
 
 import {CircleInfo} from "@gravity-ui/icons";
 import {Button, Modal} from "@vezham/react-v3";
+import type {ModalBackdropProps} from "@vezham/react-v3";
 
-export function DismissBehavior() {
+export function DismissBehavior(props: Partial<Pick<ModalBackdropProps, "variant">>) {
   return (
     <div className="flex max-w-sm flex-col gap-6">
       <div className="flex flex-col gap-2">
@@ -15,7 +16,7 @@ export function DismissBehavior() {
         </p>
         <Modal>
           <Button variant="secondary">Open Modal</Button>
-          <Modal.Backdrop isDismissable={false}>
+          <Modal.Backdrop {...props} isDismissable={false}>
             <Modal.Container>
               <Modal.Dialog className="sm:max-w-[360px]">
                 <Modal.CloseTrigger />
@@ -53,7 +54,7 @@ export function DismissBehavior() {
         </p>
         <Modal>
           <Button variant="secondary">Open Modal</Button>
-          <Modal.Backdrop isKeyboardDismissDisabled>
+          <Modal.Backdrop {...props} isKeyboardDismissDisabled>
             <Modal.Container>
               <Modal.Dialog className="sm:max-w-[360px]">
                 <Modal.CloseTrigger />

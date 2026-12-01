@@ -1,11 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Button, Drawer} from "@vezham/react-v3";
+import type {DrawerBackdropProps} from "@vezham/react-v3";
 
-export function NonDismissable() {
+export function NonDismissable(props: Partial<Pick<DrawerBackdropProps, "variant" | "isKeyboardDismissDisabled">>) {
   return (
     <Drawer>
       <Button variant="secondary">Important Action</Button>
-      <Drawer.Backdrop isDismissable={false}>
+      <Drawer.Backdrop {...props} isDismissable={false}>
         <Drawer.Content>
           <Drawer.Dialog>
             <Drawer.Header>

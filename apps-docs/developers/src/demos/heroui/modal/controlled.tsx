@@ -3,9 +3,10 @@
 
 import {CircleCheck} from "@gravity-ui/icons";
 import {Button, Modal, useOverlayState} from "@vezham/react-v3";
+import type {ModalBackdropProps} from "@vezham/react-v3";
 import React from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<ModalBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   const [isOpen, setIsOpen] = React.useState(false);
 
   const state = useOverlayState();
@@ -37,7 +38,7 @@ export function Controlled() {
           </div>
         </div>
 
-        <Modal.Backdrop isOpen={isOpen} onOpenChange={setIsOpen}>
+        <Modal.Backdrop {...props} isOpen={isOpen} onOpenChange={setIsOpen}>
           <Modal.Container>
             <Modal.Dialog className="sm:max-w-[360px]">
               <Modal.CloseTrigger />
@@ -91,7 +92,7 @@ export function Controlled() {
           </div>
         </div>
 
-        <Modal.Backdrop isOpen={state.isOpen} onOpenChange={state.setOpen}>
+        <Modal.Backdrop {...props} isOpen={state.isOpen} onOpenChange={state.setOpen}>
           <Modal.Container>
             <Modal.Dialog className="sm:max-w-[360px]">
               <Modal.CloseTrigger />

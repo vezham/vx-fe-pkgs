@@ -3,8 +3,9 @@ import type {ComponentType, SVGProps} from "react";
 
 import {Bars, Bell, Envelope, Gear, House, Magnifier, Person} from "@gravity-ui/icons";
 import {Button, Drawer} from "@vezham/react-v3";
+import type {DrawerBackdropProps} from "@vezham/react-v3";
 
-export function Navigation() {
+export function Navigation(props: Partial<Pick<DrawerBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   const navItems: {icon: ComponentType<SVGProps<SVGSVGElement>>; label: string}[] = [
     {icon: House, label: "Home"},
     {icon: Magnifier, label: "Search"},
@@ -20,7 +21,7 @@ export function Navigation() {
         <Bars />
         Menu
       </Button>
-      <Drawer.Backdrop>
+      <Drawer.Backdrop {...props}>
         <Drawer.Content placement="left">
           <Drawer.Dialog>
             <Drawer.CloseTrigger />

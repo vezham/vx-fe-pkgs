@@ -2,12 +2,13 @@
 "use client";
 
 import {AlertDialog, Button} from "@vezham/react-v3";
+import type {AlertDialogBackdropProps} from "@vezham/react-v3";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<Pick<AlertDialogBackdropProps, "isDismissable" | "isKeyboardDismissDisabled">>) {
   return (
     <AlertDialog>
       <Button variant="secondary">Sign out</Button>
-      <AlertDialog.Backdrop className="bg-overlay/50 dark:bg-overlay/60" variant="blur">
+      <AlertDialog.Backdrop {...props} className="bg-overlay/50 dark:bg-overlay/60" variant="blur">
         <AlertDialog.Container>
           <AlertDialog.Dialog className="relative overflow-hidden border border-border/80 bg-surface shadow-2xl ring-1 ring-accent/10 sm:max-w-[400px] dark:border-border/90 dark:bg-surface dark:ring-accent/15">
             <div

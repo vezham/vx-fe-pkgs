@@ -2,8 +2,9 @@
 "use client";
 
 import {AlertDialog, Button} from "@vezham/react-v3";
+import type {AlertDialogBackdropProps} from "@vezham/react-v3";
 
-export function BackdropVariants() {
+export function BackdropVariants(props: Partial<Pick<AlertDialogBackdropProps, "isDismissable" | "isKeyboardDismissDisabled">>) {
   const variants = ["opaque", "blur", "transparent"] as const;
 
   return (
@@ -11,7 +12,7 @@ export function BackdropVariants() {
       {variants.map((variant) => (
         <AlertDialog key={variant}>
           <Button variant="secondary">{variant.charAt(0).toUpperCase() + variant.slice(1)}</Button>
-          <AlertDialog.Backdrop variant={variant}>
+          <AlertDialog.Backdrop {...props} variant={variant}>
             <AlertDialog.Container>
               <AlertDialog.Dialog className="sm:max-w-[400px]">
                 <AlertDialog.CloseTrigger />

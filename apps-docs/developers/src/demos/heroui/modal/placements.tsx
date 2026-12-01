@@ -3,8 +3,9 @@
 
 import {Rocket} from "@gravity-ui/icons";
 import {Button, Modal} from "@vezham/react-v3";
+import type {ModalBackdropProps} from "@vezham/react-v3";
 
-export function Placements() {
+export function Placements(props: Partial<Pick<ModalBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   const placements = ["auto", "top", "center", "bottom"] as const;
 
   return (
@@ -14,7 +15,7 @@ export function Placements() {
           <Button variant="secondary">
             {placement.charAt(0).toUpperCase() + placement.slice(1)}
           </Button>
-          <Modal.Backdrop>
+          <Modal.Backdrop {...props}>
             <Modal.Container placement={placement}>
               <Modal.Dialog className="sm:max-w-[360px]">
                 <Modal.CloseTrigger />

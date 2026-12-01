@@ -3,12 +3,13 @@
 
 import {TriangleExclamation} from "@gravity-ui/icons";
 import {AlertDialog, Button} from "@vezham/react-v3";
+import type {AlertDialogBackdropProps} from "@vezham/react-v3";
 
-export function CustomBackdrop() {
+export function CustomBackdrop(props: Partial<Pick<AlertDialogBackdropProps, "isDismissable" | "isKeyboardDismissDisabled">>) {
   return (
     <AlertDialog>
       <Button variant="danger">Delete Account</Button>
-      <AlertDialog.Backdrop
+      <AlertDialog.Backdrop {...props}
         className="bg-linear-to-t from-red-950/90 via-red-950/50 to-transparent dark:from-red-950/95 dark:via-red-950/60"
         variant="blur"
       >

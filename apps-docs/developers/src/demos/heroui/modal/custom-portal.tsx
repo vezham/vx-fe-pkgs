@@ -2,9 +2,10 @@
 "use client";
 
 import {Button, Modal} from "@vezham/react-v3";
+import type {ModalBackdropProps} from "@vezham/react-v3";
 import {useCallback, useRef, useState} from "react";
 
-export function CustomPortal() {
+export function CustomPortal(props: Partial<Pick<ModalBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   const portalRef = useRef<HTMLDivElement>(null);
   const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null);
 
@@ -33,7 +34,7 @@ export function CustomPortal() {
         {!!portalContainer && (
           <Modal>
             <Button>Open Modal</Button>
-            <Modal.Backdrop className="h-full" UNSTABLE_portalContainer={portalContainer}>
+            <Modal.Backdrop {...props} className="h-full" UNSTABLE_portalContainer={portalContainer}>
               <Modal.Container className="h-full max-h-full">
                 <Modal.Dialog className="h-full max-h-full sm:max-w-md">
                   <Modal.CloseTrigger />

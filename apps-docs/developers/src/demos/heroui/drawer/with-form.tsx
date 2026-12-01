@@ -1,11 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Button, Drawer, Input, Label, TextField} from "@vezham/react-v3";
+import type {DrawerBackdropProps} from "@vezham/react-v3";
 
-export function WithForm() {
+export function WithForm(props: Partial<Pick<DrawerBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   return (
     <Drawer>
       <Button variant="secondary">Edit Profile</Button>
-      <Drawer.Backdrop>
+      <Drawer.Backdrop {...props}>
         <Drawer.Content placement="right">
           <Drawer.Dialog>
             <Drawer.CloseTrigger />

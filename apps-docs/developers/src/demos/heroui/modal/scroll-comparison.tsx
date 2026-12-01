@@ -2,9 +2,10 @@
 "use client";
 
 import {Button, Modal, Radio, RadioGroup} from "@vezham/react-v3";
+import type {ModalBackdropProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function ScrollComparison() {
+export function ScrollComparison(props: Partial<Pick<ModalBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   const [scroll, setScroll] = useState<"inside" | "outside">("inside");
 
   return (
@@ -36,7 +37,7 @@ export function ScrollComparison() {
         <Button variant="secondary">
           Open Modal ({scroll.charAt(0).toUpperCase() + scroll.slice(1)})
         </Button>
-        <Modal.Backdrop>
+        <Modal.Backdrop {...props}>
           <Modal.Container scroll={scroll}>
             <Modal.Dialog className="sm:max-w-[360px]">
               <Modal.Header>

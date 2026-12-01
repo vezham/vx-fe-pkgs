@@ -3,8 +3,9 @@
 
 import {Rocket} from "@gravity-ui/icons";
 import {Button, Modal} from "@vezham/react-v3";
+import type {ModalBackdropProps} from "@vezham/react-v3";
 
-export function BackdropVariants() {
+export function BackdropVariants(props: Partial<Pick<ModalBackdropProps, "isDismissable" | "isKeyboardDismissDisabled">>) {
   const variants = ["opaque", "blur", "transparent"] as const;
 
   return (
@@ -12,7 +13,7 @@ export function BackdropVariants() {
       {variants.map((variant) => (
         <Modal key={variant}>
           <Button variant="secondary">{variant.charAt(0).toUpperCase() + variant.slice(1)}</Button>
-          <Modal.Backdrop variant={variant}>
+          <Modal.Backdrop {...props} variant={variant}>
             <Modal.Container>
               <Modal.Dialog className="sm:max-w-[360px]">
                 <Modal.CloseTrigger />

@@ -1437,7 +1437,9 @@ const alertDialogBackdropPropsExtraControls =
       type: 'enum',
       options: ['opaque', 'blur', 'transparent'],
       default: 'opaque'
-    }
+    },
+    isDismissable: { type: 'boolean', default: false },
+    isKeyboardDismissDisabled: { type: 'boolean', default: true }
   })
 
 const drawerBackdropPropsExtraControls = defineControls<DrawerBackdropProps>()({
@@ -1445,7 +1447,9 @@ const drawerBackdropPropsExtraControls = defineControls<DrawerBackdropProps>()({
     type: 'enum',
     options: ['opaque', 'blur', 'transparent'],
     default: 'opaque'
-  }
+  },
+  isDismissable: { type: 'boolean', default: true },
+  isKeyboardDismissDisabled: { type: 'boolean', default: false }
 })
 
 const modalBackdropPropsExtraControls = defineControls<ModalBackdropProps>()({
@@ -1453,8 +1457,22 @@ const modalBackdropPropsExtraControls = defineControls<ModalBackdropProps>()({
     type: 'enum',
     options: ['opaque', 'blur', 'transparent'],
     default: 'opaque'
-  }
+  },
+  isDismissable: { type: 'boolean', default: true },
+  isKeyboardDismissDisabled: { type: 'boolean', default: false }
 })
+
+const modalBackdropVariantsControls = { isDismissable: modalBackdropPropsExtraControls.isDismissable, isKeyboardDismissDisabled: modalBackdropPropsExtraControls.isKeyboardDismissDisabled }
+const modalCustomBackdropControls = { isDismissable: modalBackdropPropsExtraControls.isDismissable, isKeyboardDismissDisabled: modalBackdropPropsExtraControls.isKeyboardDismissDisabled }
+const modalCustomStylesControls = { isDismissable: modalBackdropPropsExtraControls.isDismissable, isKeyboardDismissDisabled: modalBackdropPropsExtraControls.isKeyboardDismissDisabled }
+const modalDismissBehaviorControls = { variant: modalBackdropPropsExtraControls.variant }
+const alertDialogBackdropVariantsControls = { isDismissable: alertDialogBackdropPropsExtraControls.isDismissable, isKeyboardDismissDisabled: alertDialogBackdropPropsExtraControls.isKeyboardDismissDisabled }
+const alertDialogCustomBackdropControls = { isDismissable: alertDialogBackdropPropsExtraControls.isDismissable, isKeyboardDismissDisabled: alertDialogBackdropPropsExtraControls.isKeyboardDismissDisabled }
+const alertDialogCustomStylesControls = { isDismissable: alertDialogBackdropPropsExtraControls.isDismissable, isKeyboardDismissDisabled: alertDialogBackdropPropsExtraControls.isKeyboardDismissDisabled }
+const alertDialogDismissBehaviorControls = { variant: alertDialogBackdropPropsExtraControls.variant }
+const drawerBackdropVariantsControls = { isDismissable: drawerBackdropPropsExtraControls.isDismissable, isKeyboardDismissDisabled: drawerBackdropPropsExtraControls.isKeyboardDismissDisabled }
+const drawerCustomStylesControls = { isDismissable: drawerBackdropPropsExtraControls.isDismissable, isKeyboardDismissDisabled: drawerBackdropPropsExtraControls.isKeyboardDismissDisabled }
+const drawerNonDismissableControls = { variant: drawerBackdropPropsExtraControls.variant, isKeyboardDismissDisabled: drawerBackdropPropsExtraControls.isKeyboardDismissDisabled }
 
 const popoverContentPropsExtraControls = defineControls<PopoverContentProps>()({
   placement: {
@@ -2482,6 +2500,40 @@ export const additionalControls: Record<
   'number-field-with-format-options': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-format-options.tsx?raw') },
   'number-field-with-step': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-step.tsx?raw') },
   'number-field-with-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/with-validation.tsx?raw') },
+  'modal-backdrop-variants': { controls: modalBackdropVariantsControls, source: () => import('@src/demos/heroui/modal/backdrop-variants.tsx?raw') },
+  'modal-close-methods': { controls: modalBackdropPropsExtraControls, source: () => import('@src/demos/heroui/modal/close-methods.tsx?raw') },
+  'modal-controlled': { controls: modalBackdropPropsExtraControls, source: () => import('@src/demos/heroui/modal/controlled.tsx?raw') },
+  'modal-custom-animations': { controls: modalBackdropPropsExtraControls, source: () => import('@src/demos/heroui/modal/custom-animations.tsx?raw') },
+  'modal-custom-backdrop': { controls: modalCustomBackdropControls, source: () => import('@src/demos/heroui/modal/custom-backdrop.tsx?raw') },
+  'modal-custom-portal': { controls: modalBackdropPropsExtraControls, source: () => import('@src/demos/heroui/modal/custom-portal.tsx?raw') },
+  'modal-custom-styles': { controls: modalCustomStylesControls, source: () => import('@src/demos/heroui/modal/custom-styles.tsx?raw') },
+  'modal-custom-trigger': { controls: modalBackdropPropsExtraControls, source: () => import('@src/demos/heroui/modal/custom-trigger.tsx?raw') },
+  'modal-dismiss-behavior': { controls: modalDismissBehaviorControls, source: () => import('@src/demos/heroui/modal/dismiss-behavior.tsx?raw') },
+  'modal-placements': { controls: modalBackdropPropsExtraControls, source: () => import('@src/demos/heroui/modal/placements.tsx?raw') },
+  'modal-scroll-comparison': { controls: modalBackdropPropsExtraControls, source: () => import('@src/demos/heroui/modal/scroll-comparison.tsx?raw') },
+  'modal-sizes': { controls: modalBackdropPropsExtraControls, source: () => import('@src/demos/heroui/modal/sizes.tsx?raw') },
+  'modal-with-form': { controls: modalBackdropPropsExtraControls, source: () => import('@src/demos/heroui/modal/with-form.tsx?raw') },
+  'alert-dialog-backdrop-variants': { controls: alertDialogBackdropVariantsControls, source: () => import('@src/demos/heroui/alert-dialog/backdrop-variants.tsx?raw') },
+  'alert-dialog-close-methods': { controls: alertDialogBackdropPropsExtraControls, source: () => import('@src/demos/heroui/alert-dialog/close-methods.tsx?raw') },
+  'alert-dialog-controlled': { controls: alertDialogBackdropPropsExtraControls, source: () => import('@src/demos/heroui/alert-dialog/controlled.tsx?raw') },
+  'alert-dialog-custom-animations': { controls: alertDialogBackdropPropsExtraControls, source: () => import('@src/demos/heroui/alert-dialog/custom-animations.tsx?raw') },
+  'alert-dialog-custom-backdrop': { controls: alertDialogCustomBackdropControls, source: () => import('@src/demos/heroui/alert-dialog/custom-backdrop.tsx?raw') },
+  'alert-dialog-custom-icon': { controls: alertDialogBackdropPropsExtraControls, source: () => import('@src/demos/heroui/alert-dialog/custom-icon.tsx?raw') },
+  'alert-dialog-custom-portal': { controls: alertDialogBackdropPropsExtraControls, source: () => import('@src/demos/heroui/alert-dialog/custom-portal.tsx?raw') },
+  'alert-dialog-custom-styles': { controls: alertDialogCustomStylesControls, source: () => import('@src/demos/heroui/alert-dialog/custom-styles.tsx?raw') },
+  'alert-dialog-custom-trigger': { controls: alertDialogBackdropPropsExtraControls, source: () => import('@src/demos/heroui/alert-dialog/custom-trigger.tsx?raw') },
+  'alert-dialog-dismiss-behavior': { controls: alertDialogDismissBehaviorControls, source: () => import('@src/demos/heroui/alert-dialog/dismiss-behavior.tsx?raw') },
+  'alert-dialog-placements': { controls: alertDialogBackdropPropsExtraControls, source: () => import('@src/demos/heroui/alert-dialog/placements.tsx?raw') },
+  'alert-dialog-sizes': { controls: alertDialogBackdropPropsExtraControls, source: () => import('@src/demos/heroui/alert-dialog/sizes.tsx?raw') },
+  'alert-dialog-statuses': { controls: alertDialogBackdropPropsExtraControls, source: () => import('@src/demos/heroui/alert-dialog/statuses.tsx?raw') },
+  'drawer-backdrop-variants': { controls: drawerBackdropVariantsControls, source: () => import('@src/demos/heroui/drawer/backdrop-variants.tsx?raw') },
+  'drawer-controlled': { controls: drawerBackdropPropsExtraControls, source: () => import('@src/demos/heroui/drawer/controlled.tsx?raw') },
+  'drawer-custom-styles': { controls: drawerCustomStylesControls, source: () => import('@src/demos/heroui/drawer/custom-styles.tsx?raw') },
+  'drawer-navigation': { controls: drawerBackdropPropsExtraControls, source: () => import('@src/demos/heroui/drawer/navigation.tsx?raw') },
+  'drawer-non-dismissable': { controls: drawerNonDismissableControls, source: () => import('@src/demos/heroui/drawer/non-dismissable.tsx?raw') },
+  'drawer-placements': { controls: drawerBackdropPropsExtraControls, source: () => import('@src/demos/heroui/drawer/placements.tsx?raw') },
+  'drawer-scrollable-content': { controls: drawerBackdropPropsExtraControls, source: () => import('@src/demos/heroui/drawer/scrollable-content.tsx?raw') },
+  'drawer-with-form': { controls: drawerBackdropPropsExtraControls, source: () => import('@src/demos/heroui/drawer/with-form.tsx?raw') },
   'progress-bar-colors': { controls: progressBarColorsControls, source: () => import('@src/demos/heroui/progress-bar/colors.tsx?raw') },
   'progress-bar-custom-styles': { controls: progressBarCustomStylesControls, source: () => import('@src/demos/heroui/progress-bar/custom-styles.tsx?raw') },
   'progress-bar-custom-value': { controls: progressBarCustomValueControls, source: () => import('@src/demos/heroui/progress-bar/custom-value.tsx?raw') },

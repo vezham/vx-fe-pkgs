@@ -2,9 +2,10 @@
 "use client";
 
 import {AlertDialog, Button} from "@vezham/react-v3";
+import type {AlertDialogBackdropProps} from "@vezham/react-v3";
 import {useCallback, useRef, useState} from "react";
 
-export function CustomPortal() {
+export function CustomPortal(props: Partial<Pick<AlertDialogBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   const portalRef = useRef<HTMLDivElement>(null);
   const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null);
 
@@ -33,7 +34,7 @@ export function CustomPortal() {
         {!!portalContainer && (
           <AlertDialog>
             <Button>Open Alert Dialog</Button>
-            <AlertDialog.Backdrop className="h-full" UNSTABLE_portalContainer={portalContainer}>
+            <AlertDialog.Backdrop {...props} className="h-full" UNSTABLE_portalContainer={portalContainer}>
               <AlertDialog.Container className="h-full max-h-full">
                 <AlertDialog.Dialog className="h-full max-h-full sm:max-w-md">
                   <AlertDialog.CloseTrigger />

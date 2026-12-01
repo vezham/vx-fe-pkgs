@@ -3,8 +3,9 @@
 
 import {TrashBin} from "@gravity-ui/icons";
 import {AlertDialog, Button} from "@vezham/react-v3";
+import type {AlertDialogBackdropProps} from "@vezham/react-v3";
 
-export function CustomTrigger() {
+export function CustomTrigger(props: Partial<Pick<AlertDialogBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   return (
     <AlertDialog>
       <AlertDialog.Trigger className="group flex items-center gap-3 rounded-2xl bg-surface p-4 shadow-xs select-none hover:bg-surface-secondary">
@@ -16,7 +17,7 @@ export function CustomTrigger() {
           <p className="text-xs text-muted">Permanently remove this item</p>
         </div>
       </AlertDialog.Trigger>
-      <AlertDialog.Backdrop>
+      <AlertDialog.Backdrop {...props}>
         <AlertDialog.Container>
           <AlertDialog.Dialog className="sm:max-w-[400px]">
             <AlertDialog.CloseTrigger />

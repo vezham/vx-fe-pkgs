@@ -1,7 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Button, Drawer} from "@vezham/react-v3";
+import type {DrawerBackdropProps} from "@vezham/react-v3";
 
-export function Placements() {
+export function Placements(props: Partial<Pick<DrawerBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   const placements = ["bottom", "top", "left", "right"] as const;
 
   return (
@@ -11,7 +12,7 @@ export function Placements() {
           <Button variant="secondary">
             {placement.charAt(0).toUpperCase() + placement.slice(1)}
           </Button>
-          <Drawer.Backdrop>
+          <Drawer.Backdrop {...props}>
             <Drawer.Content placement={placement}>
               <Drawer.Dialog>
                 <Drawer.CloseTrigger />

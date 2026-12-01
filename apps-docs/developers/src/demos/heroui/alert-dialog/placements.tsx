@@ -2,8 +2,9 @@
 "use client";
 
 import {AlertDialog, Button} from "@vezham/react-v3";
+import type {AlertDialogBackdropProps} from "@vezham/react-v3";
 
-export function Placements() {
+export function Placements(props: Partial<Pick<AlertDialogBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   const placements = ["auto", "top", "center", "bottom"] as const;
 
   return (
@@ -13,7 +14,7 @@ export function Placements() {
           <Button variant="secondary">
             {placement.charAt(0).toUpperCase() + placement.slice(1)}
           </Button>
-          <AlertDialog.Backdrop>
+          <AlertDialog.Backdrop {...props}>
             <AlertDialog.Container placement={placement}>
               <AlertDialog.Dialog className="sm:max-w-[400px]">
                 <AlertDialog.CloseTrigger />

@@ -3,6 +3,7 @@
 
 import {ArrowUpFromLine, Sparkles} from "@gravity-ui/icons";
 import {AlertDialog, Button} from "@vezham/react-v3";
+import type {AlertDialogBackdropProps} from "@vezham/react-v3";
 import React from "react";
 
 const iconMap: Record<string, React.ComponentType<{className?: string}>> = {
@@ -10,7 +11,7 @@ const iconMap: Record<string, React.ComponentType<{className?: string}>> = {
   "gravity-ui:sparkles": Sparkles,
 };
 
-export function CustomAnimations() {
+export function CustomAnimations(props: Partial<Pick<AlertDialogBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   const animations = [
     {
       classNames: {
@@ -74,7 +75,7 @@ export function CustomAnimations() {
         return (
           <AlertDialog key={name}>
             <Button variant="secondary">{name}</Button>
-            <AlertDialog.Backdrop className={classNames.backdrop}>
+            <AlertDialog.Backdrop {...props} className={classNames.backdrop}>
               <AlertDialog.Container className={classNames.container}>
                 <AlertDialog.Dialog className="sm:max-w-[400px]">
                   <AlertDialog.CloseTrigger />

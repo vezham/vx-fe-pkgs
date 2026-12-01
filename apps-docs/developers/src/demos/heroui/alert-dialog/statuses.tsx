@@ -2,8 +2,9 @@
 "use client";
 
 import {AlertDialog, Button} from "@vezham/react-v3";
+import type {AlertDialogBackdropProps} from "@vezham/react-v3";
 
-export function Statuses() {
+export function Statuses(props: Partial<Pick<AlertDialogBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   const examples = [
     {
       actions: {
@@ -56,7 +57,7 @@ export function Statuses() {
       {examples.map(({actions, body, classNames, header, status, trigger}) => (
         <AlertDialog key={status}>
           <Button className={classNames}>{trigger}</Button>
-          <AlertDialog.Backdrop>
+          <AlertDialog.Backdrop {...props}>
             <AlertDialog.Container>
               <AlertDialog.Dialog className="sm:max-w-[400px]">
                 <AlertDialog.CloseTrigger />

@@ -3,8 +3,9 @@
 
 import {Rocket} from "@gravity-ui/icons";
 import {AlertDialog, Button} from "@vezham/react-v3";
+import type {AlertDialogBackdropProps} from "@vezham/react-v3";
 
-export function Sizes() {
+export function Sizes(props: Partial<Pick<AlertDialogBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   const sizes = ["xs", "sm", "md", "lg", "cover"] as const;
 
   return (
@@ -12,7 +13,7 @@ export function Sizes() {
       {sizes.map((size) => (
         <AlertDialog key={size}>
           <Button variant="secondary">{size.charAt(0).toUpperCase() + size.slice(1)}</Button>
-          <AlertDialog.Backdrop>
+          <AlertDialog.Backdrop {...props}>
             <AlertDialog.Container size={size}>
               <AlertDialog.Dialog>
                 <AlertDialog.CloseTrigger />

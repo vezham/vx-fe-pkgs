@@ -3,12 +3,13 @@
 
 import {Sparkles} from "@gravity-ui/icons";
 import {Button, Modal} from "@vezham/react-v3";
+import type {ModalBackdropProps} from "@vezham/react-v3";
 
-export function CustomBackdrop() {
+export function CustomBackdrop(props: Partial<Pick<ModalBackdropProps, "isDismissable" | "isKeyboardDismissDisabled">>) {
   return (
     <Modal>
       <Button variant="secondary">Custom Backdrop</Button>
-      <Modal.Backdrop
+      <Modal.Backdrop {...props}
         className="bg-linear-to-t from-black/80 via-black/40 to-transparent dark:from-zinc-800/80 dark:via-zinc-800/40"
         variant="blur"
       >

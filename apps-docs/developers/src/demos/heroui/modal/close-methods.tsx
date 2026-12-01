@@ -3,8 +3,9 @@
 
 import {CircleCheck, CircleInfo} from "@gravity-ui/icons";
 import {Button, Modal} from "@vezham/react-v3";
+import type {ModalBackdropProps} from "@vezham/react-v3";
 
-export function CloseMethods() {
+export function CloseMethods(props: Partial<Pick<ModalBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   return (
     <div className="flex max-w-2xl flex-col gap-8">
       <div className="flex flex-col gap-2">
@@ -15,7 +16,7 @@ export function CloseMethods() {
         </p>
         <Modal>
           <Button variant="secondary">Open Modal</Button>
-          <Modal.Backdrop>
+          <Modal.Backdrop {...props}>
             <Modal.Container>
               <Modal.Dialog className="sm:max-w-[360px]">
                 <Modal.Header>
@@ -51,7 +52,7 @@ export function CloseMethods() {
         </p>
         <Modal>
           <Button variant="secondary">Open Modal</Button>
-          <Modal.Backdrop>
+          <Modal.Backdrop {...props}>
             <Modal.Container>
               <Modal.Dialog className="sm:max-w-[360px]">
                 {(renderProps) => (

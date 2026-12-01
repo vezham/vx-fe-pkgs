@@ -1,7 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Button, Drawer} from "@vezham/react-v3";
+import type {DrawerBackdropProps} from "@vezham/react-v3";
 
-export function BackdropVariants() {
+export function BackdropVariants(props: Partial<Pick<DrawerBackdropProps, "isDismissable" | "isKeyboardDismissDisabled">>) {
   const variants = ["opaque", "blur", "transparent"] as const;
 
   return (
@@ -9,7 +10,7 @@ export function BackdropVariants() {
       {variants.map((variant) => (
         <Drawer key={variant}>
           <Button variant="secondary">{variant.charAt(0).toUpperCase() + variant.slice(1)}</Button>
-          <Drawer.Backdrop variant={variant}>
+          <Drawer.Backdrop {...props} variant={variant}>
             <Drawer.Content>
               <Drawer.Dialog>
                 <Drawer.Handle />

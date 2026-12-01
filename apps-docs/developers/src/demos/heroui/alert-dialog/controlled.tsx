@@ -2,9 +2,10 @@
 "use client";
 
 import {AlertDialog, Button, useOverlayState} from "@vezham/react-v3";
+import type {AlertDialogBackdropProps} from "@vezham/react-v3";
 import React from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<AlertDialogBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   const [isOpen, setIsOpen] = React.useState(false);
 
   const state = useOverlayState();
@@ -36,7 +37,7 @@ export function Controlled() {
           </div>
         </div>
 
-        <AlertDialog.Backdrop isOpen={isOpen} onOpenChange={setIsOpen}>
+        <AlertDialog.Backdrop {...props} isOpen={isOpen} onOpenChange={setIsOpen}>
           <AlertDialog.Container>
             <AlertDialog.Dialog className="sm:max-w-[400px]">
               <AlertDialog.CloseTrigger />
@@ -88,7 +89,7 @@ export function Controlled() {
           </div>
         </div>
 
-        <AlertDialog.Backdrop isOpen={state.isOpen} onOpenChange={state.setOpen}>
+        <AlertDialog.Backdrop {...props} isOpen={state.isOpen} onOpenChange={state.setOpen}>
           <AlertDialog.Container>
             <AlertDialog.Dialog className="sm:max-w-[400px]">
               <AlertDialog.CloseTrigger />

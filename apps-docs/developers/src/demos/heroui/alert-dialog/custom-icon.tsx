@@ -3,12 +3,13 @@
 
 import {LockOpen} from "@gravity-ui/icons";
 import {AlertDialog, Button} from "@vezham/react-v3";
+import type {AlertDialogBackdropProps} from "@vezham/react-v3";
 
-export function CustomIcon() {
+export function CustomIcon(props: Partial<Pick<AlertDialogBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   return (
     <AlertDialog>
       <Button variant="secondary">Reset Password</Button>
-      <AlertDialog.Backdrop>
+      <AlertDialog.Backdrop {...props}>
         <AlertDialog.Container>
           <AlertDialog.Dialog className="sm:max-w-[400px]">
             <AlertDialog.CloseTrigger />

@@ -3,12 +3,13 @@
 
 import {Envelope} from "@gravity-ui/icons";
 import {Button, Input, Label, Modal, Surface, TextField} from "@vezham/react-v3";
+import type {ModalBackdropProps} from "@vezham/react-v3";
 
-export function WithForm() {
+export function WithForm(props: Partial<Pick<ModalBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   return (
     <Modal>
       <Button variant="secondary">Open Contact Form</Button>
-      <Modal.Backdrop>
+      <Modal.Backdrop {...props}>
         <Modal.Container placement="auto">
           <Modal.Dialog className="sm:max-w-md">
             <Modal.CloseTrigger />

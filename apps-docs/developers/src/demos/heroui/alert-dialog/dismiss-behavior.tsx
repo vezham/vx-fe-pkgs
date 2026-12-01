@@ -3,8 +3,9 @@
 
 import {CircleInfo} from "@gravity-ui/icons";
 import {AlertDialog, Button} from "@vezham/react-v3";
+import type {AlertDialogBackdropProps} from "@vezham/react-v3";
 
-export function DismissBehavior() {
+export function DismissBehavior(props: Partial<Pick<AlertDialogBackdropProps, "variant">>) {
   return (
     <div className="flex max-w-sm flex-col gap-6">
       <div className="flex flex-col gap-2">
@@ -16,7 +17,7 @@ export function DismissBehavior() {
         </p>
         <AlertDialog>
           <Button variant="secondary">Open Alert Dialog</Button>
-          <AlertDialog.Backdrop isDismissable={false}>
+          <AlertDialog.Backdrop {...props} isDismissable={false}>
             <AlertDialog.Container>
               <AlertDialog.Dialog className="sm:max-w-[400px]">
                 <AlertDialog.CloseTrigger />
@@ -56,7 +57,7 @@ export function DismissBehavior() {
         </p>
         <AlertDialog>
           <Button variant="secondary">Open Alert Dialog</Button>
-          <AlertDialog.Backdrop isKeyboardDismissDisabled>
+          <AlertDialog.Backdrop {...props} isKeyboardDismissDisabled>
             <AlertDialog.Container>
               <AlertDialog.Dialog className="sm:max-w-[400px]">
                 <AlertDialog.CloseTrigger />

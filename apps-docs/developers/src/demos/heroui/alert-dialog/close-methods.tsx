@@ -2,8 +2,9 @@
 "use client";
 
 import {AlertDialog, Button} from "@vezham/react-v3";
+import type {AlertDialogBackdropProps} from "@vezham/react-v3";
 
-export function CloseMethods() {
+export function CloseMethods(props: Partial<Pick<AlertDialogBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   return (
     <div className="flex max-w-2xl flex-col gap-8">
       <div className="flex flex-col gap-2">
@@ -14,7 +15,7 @@ export function CloseMethods() {
         </p>
         <AlertDialog>
           <Button variant="secondary">Open Dialog</Button>
-          <AlertDialog.Backdrop>
+          <AlertDialog.Backdrop {...props}>
             <AlertDialog.Container>
               <AlertDialog.Dialog className="sm:max-w-[400px]">
                 <AlertDialog.Header>
@@ -48,7 +49,7 @@ export function CloseMethods() {
         </p>
         <AlertDialog>
           <Button variant="secondary">Open Dialog</Button>
-          <AlertDialog.Backdrop>
+          <AlertDialog.Backdrop {...props}>
             <AlertDialog.Container>
               <AlertDialog.Dialog className="sm:max-w-[400px]">
                 {(renderProps) => (

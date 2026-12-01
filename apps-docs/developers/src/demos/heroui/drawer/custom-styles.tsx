@@ -1,11 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Button, Drawer} from "@vezham/react-v3";
+import type {DrawerBackdropProps} from "@vezham/react-v3";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<Pick<DrawerBackdropProps, "isDismissable" | "isKeyboardDismissDisabled">>) {
   return (
     <Drawer>
       <Button variant="secondary">Open filters</Button>
-      <Drawer.Backdrop variant="blur">
+      <Drawer.Backdrop {...props} variant="blur">
         <Drawer.Content placement="right">
           <Drawer.Dialog className="border-l border-border/80 bg-surface">
             <Drawer.Header>

@@ -3,8 +3,9 @@
 
 import {Gear} from "@gravity-ui/icons";
 import {Button, Modal} from "@vezham/react-v3";
+import type {ModalBackdropProps} from "@vezham/react-v3";
 
-export function CustomTrigger() {
+export function CustomTrigger(props: Partial<Pick<ModalBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   return (
     <Modal>
       <Modal.Trigger className="group flex items-center gap-3 rounded-2xl bg-surface p-4 shadow-xs select-none hover:bg-surface-secondary">
@@ -16,7 +17,7 @@ export function CustomTrigger() {
           <p className="text-xs text-muted">Manage your preferences</p>
         </div>
       </Modal.Trigger>
-      <Modal.Backdrop>
+      <Modal.Backdrop {...props}>
         <Modal.Container>
           <Modal.Dialog className="sm:max-w-[360px]">
             <Modal.CloseTrigger />

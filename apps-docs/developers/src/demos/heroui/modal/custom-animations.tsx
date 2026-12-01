@@ -3,6 +3,7 @@
 
 import {ArrowUpFromLine, Sparkles} from "@gravity-ui/icons";
 import {Button, Modal} from "@vezham/react-v3";
+import type {ModalBackdropProps} from "@vezham/react-v3";
 import React from "react";
 
 const iconMap: Record<string, React.ComponentType<{className?: string}>> = {
@@ -10,7 +11,7 @@ const iconMap: Record<string, React.ComponentType<{className?: string}>> = {
   "gravity-ui:sparkles": Sparkles,
 };
 
-export function CustomAnimations() {
+export function CustomAnimations(props: Partial<Pick<ModalBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   const animations = [
     {
       classNames: {
@@ -74,7 +75,7 @@ export function CustomAnimations() {
         return (
           <Modal key={name}>
             <Button variant="secondary">{name}</Button>
-            <Modal.Backdrop className={classNames.backdrop}>
+            <Modal.Backdrop {...props} className={classNames.backdrop}>
               <Modal.Container className={classNames.container}>
                 <Modal.Dialog className="sm:max-w-[360px]">
                   <Modal.CloseTrigger />

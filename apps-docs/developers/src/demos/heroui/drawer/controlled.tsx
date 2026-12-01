@@ -2,9 +2,10 @@
 "use client";
 
 import {Button, Drawer, useOverlayState} from "@vezham/react-v3";
+import type {DrawerBackdropProps} from "@vezham/react-v3";
 import React from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<DrawerBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
   const [isOpen, setIsOpen] = React.useState(false);
 
   const state = useOverlayState();
@@ -36,7 +37,7 @@ export function Controlled() {
           </div>
         </div>
 
-        <Drawer.Backdrop isOpen={isOpen} onOpenChange={setIsOpen}>
+        <Drawer.Backdrop {...props} isOpen={isOpen} onOpenChange={setIsOpen}>
           <Drawer.Content placement="right">
             <Drawer.Dialog>
               <Drawer.CloseTrigger />
@@ -86,7 +87,7 @@ export function Controlled() {
           </div>
         </div>
 
-        <Drawer.Backdrop isOpen={state.isOpen} onOpenChange={state.setOpen}>
+        <Drawer.Backdrop {...props} isOpen={state.isOpen} onOpenChange={state.setOpen}>
           <Drawer.Content placement="right">
             <Drawer.Dialog>
               <Drawer.CloseTrigger />
