@@ -1,13 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Bold, Italic, Strikethrough, Underline} from "@gravity-ui/icons";
 import {ToggleButton, ToggleButtonGroup} from "@vezham/react-v3";
+import type {ToggleButtonGroupProps} from "@vezham/react-v3";
 
-export function Attached() {
+export function Attached(props: Partial<Pick<ToggleButtonGroupProps, "size" | "orientation" | "isDisabled">>) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <span className="text-sm text-muted">Attached (default)</span>
-        <ToggleButtonGroup selectionMode="multiple">
+        <ToggleButtonGroup {...props} selectionMode="multiple">
           <ToggleButton isIconOnly aria-label="Bold" id="bold">
             <Bold />
           </ToggleButton>
@@ -27,7 +28,7 @@ export function Attached() {
       </div>
       <div className="flex flex-col gap-2">
         <span className="text-sm text-muted">Detached</span>
-        <ToggleButtonGroup isDetached selectionMode="multiple">
+        <ToggleButtonGroup {...props} isDetached selectionMode="multiple">
           <ToggleButton isIconOnly aria-label="Bold" id="bold">
             <Bold />
           </ToggleButton>

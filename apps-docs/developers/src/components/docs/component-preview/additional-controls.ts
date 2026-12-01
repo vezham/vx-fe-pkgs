@@ -117,7 +117,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls, calendarControls, checkboxControls, colorFieldControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, radioGroupControls, rangeCalendarControls, searchFieldControls, switchControls, textFieldControls, timeFieldControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls, checkboxControls, colorFieldControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, radioGroupControls, rangeCalendarControls, searchFieldControls, switchControls, textFieldControls, timeFieldControls, toggleButtonGroupControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1262,6 +1262,11 @@ const datePickerValidationControls = defineControls<DatePickerProps<DateValue>>(
   isDisabled: datePickerControls.isDisabled,
   isReadOnly: datePickerControls.isReadOnly
 })
+
+const toggleGroupAttachedControls = { size: toggleButtonGroupControls.size, orientation: toggleButtonGroupControls.orientation, isDisabled: toggleButtonGroupControls.isDisabled }
+const toggleGroupDisabledControls = { size: toggleButtonGroupControls.size, orientation: toggleButtonGroupControls.orientation, isDetached: toggleButtonGroupControls.isDetached }
+const toggleGroupOrientationControls = { size: toggleButtonGroupControls.size, isDetached: toggleButtonGroupControls.isDetached, isDisabled: toggleButtonGroupControls.isDisabled }
+const toggleGroupSizeControls = { orientation: toggleButtonGroupControls.orientation, isDetached: toggleButtonGroupControls.isDetached, isDisabled: toggleButtonGroupControls.isDisabled }
 
 const colorFieldChannelControls = { isDisabled: colorFieldControls.isDisabled, isInvalid: colorFieldControls.isInvalid, isReadOnly: colorFieldControls.isReadOnly, isRequired: colorFieldControls.isRequired }
 const colorFieldDisabledControls = { colorSpace: colorFieldControls.colorSpace, channel: colorFieldControls.channel, isInvalid: colorFieldControls.isInvalid, isReadOnly: colorFieldControls.isReadOnly, isRequired: colorFieldControls.isRequired }
@@ -2444,6 +2449,15 @@ export const additionalControls: Record<
   'number-field-with-format-options': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-format-options.tsx?raw') },
   'number-field-with-step': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-step.tsx?raw') },
   'number-field-with-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/with-validation.tsx?raw') },
+  'toggle-button-group-attached': { controls: toggleGroupAttachedControls, source: () => import('@src/demos/heroui/toggle-button-group/attached.tsx?raw') },
+  'toggle-button-group-controlled': { controls: toggleButtonGroupControls, source: () => import('@src/demos/heroui/toggle-button-group/controlled.tsx?raw') },
+  'toggle-button-group-custom-styles': { controls: toggleButtonGroupControls, source: () => import('@src/demos/heroui/toggle-button-group/custom-styles.tsx?raw') },
+  'toggle-button-group-disabled': { controls: toggleGroupDisabledControls, source: () => import('@src/demos/heroui/toggle-button-group/disabled.tsx?raw') },
+  'toggle-button-group-full-width': { controls: toggleButtonGroupControls, source: () => import('@src/demos/heroui/toggle-button-group/full-width.tsx?raw') },
+  'toggle-button-group-orientation': { controls: toggleGroupOrientationControls, source: () => import('@src/demos/heroui/toggle-button-group/orientation.tsx?raw') },
+  'toggle-button-group-selection-mode': { controls: toggleButtonGroupControls, source: () => import('@src/demos/heroui/toggle-button-group/selection-mode.tsx?raw') },
+  'toggle-button-group-sizes': { controls: toggleGroupSizeControls, source: () => import('@src/demos/heroui/toggle-button-group/sizes.tsx?raw') },
+  'toggle-button-group-without-separator': { controls: toggleButtonGroupControls, source: () => import('@src/demos/heroui/toggle-button-group/without-separator.tsx?raw') },
   'color-field-channel-editing': { controls: colorFieldChannelControls, source: () => import('@src/demos/heroui/color-field/channel-editing.tsx?raw') },
   'color-field-controlled': { controls: colorFieldControls, source: () => import('@src/demos/heroui/color-field/controlled.tsx?raw') },
   'color-field-custom-styles': { controls: colorFieldControls, source: () => import('@src/demos/heroui/color-field/custom-styles.tsx?raw') },

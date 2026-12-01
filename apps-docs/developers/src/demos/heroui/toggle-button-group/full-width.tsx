@@ -9,11 +9,12 @@ import {
   Underline,
 } from "@gravity-ui/icons";
 import {ToggleButton, ToggleButtonGroup} from "@vezham/react-v3";
+import type {ToggleButtonGroupProps} from "@vezham/react-v3";
 
-export function FullWidth() {
+export function FullWidth(props: Partial<Pick<ToggleButtonGroupProps, "size" | "orientation" | "isDetached" | "isDisabled">>) {
   return (
     <div className="w-full max-w-md space-y-3">
-      <ToggleButtonGroup fullWidth selectionMode="multiple">
+      <ToggleButtonGroup {...props} fullWidth selectionMode="multiple">
         <ToggleButton isIconOnly aria-label="Bold" id="bold">
           <Bold />
         </ToggleButton>
@@ -30,7 +31,7 @@ export function FullWidth() {
           <Strikethrough />
         </ToggleButton>
       </ToggleButtonGroup>
-      <ToggleButtonGroup fullWidth selectionMode="single">
+      <ToggleButtonGroup {...props} fullWidth selectionMode="single">
         <ToggleButton id="left">
           <TextAlignLeft />
           Left

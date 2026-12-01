@@ -1,13 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Bold, Italic, Underline} from "@gravity-ui/icons";
 import {ToggleButton, ToggleButtonGroup} from "@vezham/react-v3";
+import type {ToggleButtonGroupProps} from "@vezham/react-v3";
 
 const toggleClass =
   "rounded-lg text-muted data-[selected=true]:bg-accent-soft data-[selected=true]:text-accent-soft-foreground";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<Pick<ToggleButtonGroupProps, "size" | "orientation" | "isDetached" | "isDisabled">>) {
   return (
-    <ToggleButtonGroup
+    <ToggleButtonGroup {...props}
       aria-label="Text formatting"
       className="gap-1 rounded-xl border border-border/80 bg-surface p-1 shadow-sm"
       selectionMode="multiple"

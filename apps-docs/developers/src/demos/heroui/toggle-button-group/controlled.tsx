@@ -5,14 +5,15 @@ import type {Key} from "@vezham/react-v3";
 
 import {Bold, Italic, Strikethrough, Underline} from "@gravity-ui/icons";
 import {ToggleButton, ToggleButtonGroup} from "@vezham/react-v3";
+import type {ToggleButtonGroupProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<ToggleButtonGroupProps, "size" | "orientation" | "isDetached" | "isDisabled">>) {
   const [selectedKeys, setSelectedKeys] = useState(new Set<Key>(["bold"]));
 
   return (
     <div className="flex flex-col gap-4">
-      <ToggleButtonGroup
+      <ToggleButtonGroup {...props}
         selectedKeys={selectedKeys}
         selectionMode="multiple"
         onSelectionChange={setSelectedKeys}

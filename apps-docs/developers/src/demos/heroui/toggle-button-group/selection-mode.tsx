@@ -9,13 +9,14 @@ import {
   Underline,
 } from "@gravity-ui/icons";
 import {ToggleButton, ToggleButtonGroup} from "@vezham/react-v3";
+import type {ToggleButtonGroupProps} from "@vezham/react-v3";
 
-export function SelectionMode() {
+export function SelectionMode(props: Partial<Pick<ToggleButtonGroupProps, "size" | "orientation" | "isDetached" | "isDisabled">>) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <span className="text-sm text-muted">Single selection</span>
-        <ToggleButtonGroup defaultSelectedKeys={["center"]} selectionMode="single">
+        <ToggleButtonGroup {...props} defaultSelectedKeys={["center"]} selectionMode="single">
           <ToggleButton id="left">
             <TextAlignLeft />
             Left
@@ -34,7 +35,7 @@ export function SelectionMode() {
       </div>
       <div className="flex flex-col gap-2">
         <span className="text-sm text-muted">Multiple selection</span>
-        <ToggleButtonGroup defaultSelectedKeys={["bold", "underline"]} selectionMode="multiple">
+        <ToggleButtonGroup {...props} defaultSelectedKeys={["bold", "underline"]} selectionMode="multiple">
           <ToggleButton isIconOnly aria-label="Bold" id="bold">
             <Bold />
           </ToggleButton>
