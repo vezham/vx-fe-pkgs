@@ -2,13 +2,14 @@
 "use client";
 
 import {Calendar} from "@vezham/react-v3";
+import type {CalendarProps} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 import {I18nProvider} from "react-aria-components";
 
-export function InternationalCalendar() {
+export function InternationalCalendar(props: Partial<Pick<CalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   return (
     <I18nProvider locale="hi-IN-u-ca-indian">
-      <Calendar aria-label="Event date" defaultValue={today(getLocalTimeZone())}>
+      <Calendar aria-label="Event date" defaultValue={today(getLocalTimeZone())} {...props}>
         <Calendar.Header>
           <Calendar.YearPickerTrigger>
             <Calendar.YearPickerTriggerHeading />

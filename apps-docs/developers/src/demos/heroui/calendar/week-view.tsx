@@ -2,6 +2,7 @@
 "use client";
 
 import {Calendar, Label, ListBox, Select} from "@vezham/react-v3";
+import type {CalendarProps} from "@vezham/react-v3";
 import {useState} from "react";
 
 const weekOptions = [
@@ -14,7 +15,7 @@ const weekOptions = [
   {id: "8", name: "8 weeks"},
 ] as const;
 
-export function WeekView() {
+export function WeekView(props: Partial<Pick<CalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   const [weeks, setWeeks] = useState(1);
 
   return (
@@ -41,7 +42,7 @@ export function WeekView() {
         </Select.Popover>
       </Select>
 
-      <Calendar aria-label="Week view" visibleDuration={{weeks}}>
+      <Calendar aria-label="Week view" visibleDuration={{weeks}} {...props}>
         <Calendar.Header>
           <Calendar.Heading />
           <Calendar.NavButton slot="previous" />

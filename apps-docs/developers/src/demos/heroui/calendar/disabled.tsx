@@ -2,12 +2,13 @@
 "use client";
 
 import {Calendar, Description} from "@vezham/react-v3";
+import type {CalendarProps} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 
-export function Disabled() {
+export function Disabled(props: Partial<Pick<CalendarProps, "firstDayOfWeek" | "isReadOnly">>) {
   return (
     <div className="flex flex-col items-center gap-4">
-      <Calendar isDisabled aria-label="Event date" defaultValue={today(getLocalTimeZone())}>
+      <Calendar isDisabled aria-label="Event date" defaultValue={today(getLocalTimeZone())} {...props}>
         <Calendar.Header>
           <Calendar.Heading />
           <Calendar.NavButton slot="previous" />

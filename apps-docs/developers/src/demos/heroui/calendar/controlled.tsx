@@ -4,6 +4,7 @@
 import type {CalendarDate} from "@internationalized/date";
 
 import {Button, ButtonGroup, Calendar, Description} from "@vezham/react-v3";
+import type {CalendarProps} from "@vezham/react-v3";
 import {
   getLocalTimeZone,
   parseDate,
@@ -14,7 +15,7 @@ import {
 import {useState} from "react";
 import {useLocale} from "react-aria-components";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<CalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   const [value, setValue] = useState<CalendarDate | null>(null);
   const [focusedDate, setFocusedDate] = useState<CalendarDate>(parseDate("2025-12-25"));
   const {locale} = useLocale();
@@ -55,6 +56,7 @@ export function Controlled() {
       </ButtonGroup>
 
       <Calendar
+        {...props}
         aria-label="Event date"
         focusedValue={focusedDate}
         value={value}

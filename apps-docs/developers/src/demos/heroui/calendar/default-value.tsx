@@ -2,11 +2,12 @@
 "use client";
 
 import {Calendar} from "@vezham/react-v3";
+import type {CalendarProps} from "@vezham/react-v3";
 import {parseDate} from "@internationalized/date";
 
-export function DefaultValue() {
+export function DefaultValue(props: Partial<Pick<CalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   return (
-    <Calendar aria-label="Event date" defaultValue={parseDate("2025-02-14")}>
+    <Calendar aria-label="Event date" defaultValue={parseDate("2025-02-14")} {...props}>
       <Calendar.Header>
         <Calendar.Heading />
         <Calendar.NavButton slot="previous" />

@@ -2,10 +2,11 @@
 "use client";
 
 import {Calendar} from "@vezham/react-v3";
+import type {CalendarProps} from "@vezham/react-v3";
 
-export function YearPicker() {
+export function YearPicker(props: Partial<Pick<CalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   return (
-    <Calendar aria-label="Event date">
+    <Calendar aria-label="Event date" {...props}>
       <Calendar.Header>
         <Calendar.YearPickerTrigger>
           <Calendar.YearPickerTriggerHeading />

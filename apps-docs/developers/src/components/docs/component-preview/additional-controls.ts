@@ -1,4 +1,5 @@
 import type { ComponentProps } from 'react'
+import type { CalendarProps } from '@vezham/react-v3'
 
 import type {
   ChartTooltip,
@@ -115,7 +116,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1189,6 +1190,16 @@ const sheetExtraControls = defineControls<SheetProps>()({
   isDetached: { type: 'boolean' }
 })
 
+const calendarDisabledControls = defineControls<CalendarProps>()({
+  firstDayOfWeek: calendarControls.firstDayOfWeek,
+  isReadOnly: calendarControls.isReadOnly
+})
+
+const calendarReadOnlyControls = defineControls<CalendarProps>()({
+  firstDayOfWeek: calendarControls.firstDayOfWeek,
+  isDisabled: calendarControls.isDisabled
+})
+
 const sheetSnapControls = defineControls<SheetProps>()({
   isDismissable: sheetExtraControls.isDismissable,
   isDetached: sheetExtraControls.isDetached
@@ -2209,6 +2220,24 @@ export const additionalControls: Record<
   'select-on-surface': { controls: selectSurfaceControls, source: () => import('@src/demos/heroui/select/on-surface.tsx?raw') },
   'select-render-function': { controls: selectControls, source: () => import('@src/demos/heroui/select/render-function.tsx?raw') },
   'select-variants': { controls: selectComparisonControls, source: () => import('@src/demos/heroui/select/variants.tsx?raw') },
+  'calendar-custom-icons': { controls: calendarControls, source: () => import('@src/demos/heroui/calendar/custom-icons.tsx?raw') },
+  'calendar-default-value': { controls: calendarControls, source: () => import('@src/demos/heroui/calendar/default-value.tsx?raw') },
+  'calendar-with-indicators': { controls: calendarControls, source: () => import('@src/demos/heroui/calendar/with-indicators.tsx?raw') },
+  'calendar-year-picker': { controls: calendarControls, source: () => import('@src/demos/heroui/calendar/year-picker.tsx?raw') },
+  'calendar-booking-calendar': { controls: calendarControls, source: () => import('@src/demos/heroui/calendar/booking-calendar.tsx?raw') },
+  'calendar-controlled': { controls: calendarControls, source: () => import('@src/demos/heroui/calendar/controlled.tsx?raw') },
+  'calendar-focused-value': { controls: calendarControls, source: () => import('@src/demos/heroui/calendar/focused-value.tsx?raw') },
+  'calendar-min-max-dates': { controls: calendarControls, source: () => import('@src/demos/heroui/calendar/min-max-dates.tsx?raw') },
+  'calendar-multiple-selection': { controls: calendarControls, source: () => import('@src/demos/heroui/calendar/multiple-selection.tsx?raw') },
+  'calendar-unavailable-dates': { controls: calendarControls, source: () => import('@src/demos/heroui/calendar/unavailable-dates.tsx?raw') },
+  'calendar-custom-styles': { controls: calendarControls, source: () => import('@src/demos/heroui/calendar/custom-styles.tsx?raw') },
+  'calendar-day-view': { controls: calendarControls, source: () => import('@src/demos/heroui/calendar/day-view.tsx?raw') },
+  'calendar-week-view': { controls: calendarControls, source: () => import('@src/demos/heroui/calendar/week-view.tsx?raw') },
+  'calendar-international-calendar': { controls: calendarControls, source: () => import('@src/demos/heroui/calendar/international-calendar.tsx?raw') },
+  'calendar-multiple-months': { controls: calendarControls, source: () => import('@src/demos/heroui/calendar/multiple-months.tsx?raw') },
+  'calendar-weeks-in-month': { controls: calendarControls, source: () => import('@src/demos/heroui/calendar/weeks-in-month.tsx?raw') },
+  'calendar-disabled': { controls: calendarDisabledControls, source: () => import('@src/demos/heroui/calendar/disabled.tsx?raw') },
+  'calendar-read-only': { controls: calendarReadOnlyControls, source: () => import('@src/demos/heroui/calendar/read-only.tsx?raw') },
   'sheet-handle-only': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/handle-only.tsx?raw') },
   'sheet-scrollable-content': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/scrollable-content.tsx?raw') },
   'sheet-with-form': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/with-form.tsx?raw') },

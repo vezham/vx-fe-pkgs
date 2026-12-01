@@ -4,11 +4,12 @@
 import type {CalendarDate, DateValue} from "@internationalized/date";
 
 import {Button, Calendar} from "@vezham/react-v3";
+import type {CalendarProps} from "@vezham/react-v3";
 import {getLocalTimeZone, isWeekend, today} from "@internationalized/date";
 import {useState} from "react";
 import {useLocale} from "react-aria-components";
 
-export function BookingCalendar() {
+export function BookingCalendar(props: Partial<Pick<CalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   const [selectedDate, setSelectedDate] = useState<CalendarDate | null>(null);
   const {locale} = useLocale();
 
@@ -21,6 +22,7 @@ export function BookingCalendar() {
   return (
     <div className="flex flex-col items-center gap-4">
       <Calendar
+        {...props}
         aria-label="Booking date"
         isDateUnavailable={isDateUnavailable}
         minValue={today(getLocalTimeZone())}

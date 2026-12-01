@@ -4,15 +4,16 @@
 import type {DateValue} from "@internationalized/date";
 
 import {Button, Calendar, Description} from "@vezham/react-v3";
+import type {CalendarProps} from "@vezham/react-v3";
 import {parseDate} from "@internationalized/date";
 import {useState} from "react";
 
-export function FocusedValue() {
+export function FocusedValue(props: Partial<Pick<CalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   const [focusedDate, setFocusedDate] = useState<DateValue>(parseDate("2025-06-15"));
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <Calendar aria-label="Event date" focusedValue={focusedDate} onFocusChange={setFocusedDate}>
+      <Calendar aria-label="Event date" focusedValue={focusedDate} onFocusChange={setFocusedDate} {...props}>
         <Calendar.Header>
           <Calendar.Heading />
           <Calendar.NavButton slot="previous" />

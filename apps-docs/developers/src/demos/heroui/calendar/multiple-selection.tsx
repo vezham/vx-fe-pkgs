@@ -4,14 +4,15 @@
 import type {DateValue} from "@internationalized/date";
 
 import {Calendar, Description} from "@vezham/react-v3";
+import type {CalendarProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function MultipleSelection() {
+export function MultipleSelection(props: Partial<Pick<CalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   const [value, setValue] = useState<readonly DateValue[]>([]);
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <Calendar aria-label="Event dates" selectionMode="multiple" value={value} onChange={setValue}>
+      <Calendar aria-label="Event dates" selectionMode="multiple" value={value} onChange={setValue} {...props}>
         <Calendar.Header>
           <Calendar.Heading />
           <Calendar.NavButton slot="previous" />

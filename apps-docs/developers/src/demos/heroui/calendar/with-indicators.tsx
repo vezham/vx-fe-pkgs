@@ -2,13 +2,14 @@
 "use client";
 
 import {Calendar} from "@vezham/react-v3";
+import type {CalendarProps} from "@vezham/react-v3";
 import {getLocalTimeZone, isToday} from "@internationalized/date";
 
 const datesWithEvents = [3, 7, 12, 15, 21, 28];
 
-export function WithIndicators() {
+export function WithIndicators(props: Partial<Pick<CalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   return (
-    <Calendar aria-label="Event date">
+    <Calendar aria-label="Event date" {...props}>
       <Calendar.Header>
         <Calendar.Heading />
         <Calendar.NavButton slot="previous" />

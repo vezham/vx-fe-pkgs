@@ -4,16 +4,17 @@
 import type {DateValue} from "@internationalized/date";
 
 import {Calendar, Description} from "@vezham/react-v3";
+import type {CalendarProps} from "@vezham/react-v3";
 import {isWeekend} from "@internationalized/date";
 import {useLocale} from "react-aria-components";
 
-export function UnavailableDates() {
+export function UnavailableDates(props: Partial<Pick<CalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   const {locale} = useLocale();
   const isDateUnavailable = (date: DateValue) => isWeekend(date, locale);
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <Calendar aria-label="Appointment date" isDateUnavailable={isDateUnavailable}>
+      <Calendar aria-label="Appointment date" isDateUnavailable={isDateUnavailable} {...props}>
         <Calendar.Header>
           <Calendar.Heading />
           <Calendar.NavButton slot="previous" />

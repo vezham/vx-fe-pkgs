@@ -2,11 +2,12 @@
 "use client";
 
 import {Calendar, Description} from "@vezham/react-v3";
+import type {CalendarProps} from "@vezham/react-v3";
 
-export function WeeksInMonth() {
+export function WeeksInMonth(props: Partial<Pick<CalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   return (
     <div className="flex flex-col items-center gap-4">
-      <Calendar aria-label="Event date" weeksInMonth={6}>
+      <Calendar aria-label="Event date" weeksInMonth={6} {...props}>
         <Calendar.Header>
           <Calendar.Heading />
           <Calendar.NavButton slot="previous" />
