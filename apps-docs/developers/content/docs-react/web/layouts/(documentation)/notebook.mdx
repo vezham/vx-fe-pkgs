@@ -324,6 +324,10 @@ In the developers app, `src/config/notebook.tsx` centralizes the localized brand
 
 Wraps the docs notebook layout and accepts its props, including the required `tree` and `children`. Use `NotebookProps` when typing a wrapper.
 
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tabMode` | `'sidebar' \| 'navbar'` | `'navbar'` with `getLayoutOptions` | Placement of the layout tabs. |
+
 ### Notebook.getLayoutOptions
 
 Returns notebook layout props without `tree` or `children`.

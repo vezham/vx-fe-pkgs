@@ -2,7 +2,9 @@ import { useState } from 'react'
 
 import { Button } from '@vezham/react-v3'
 
-type Props = { name: string; title: string; search?: string }
+import type { DemoControlValues } from './demo-controls'
+
+type Props = { name: string; title: string; search?: string; values?: DemoControlValues }
 
 const viewports = [
   { label: 'Fit', width: undefined },
@@ -11,9 +13,13 @@ const viewports = [
   { label: 'Desktop', width: 1280 }
 ]
 
-export const IsolatedFrame = ({ name, title, search = '' }: Props) => {
+export const IsolatedFrame = ({ name, title, search = '', values }: Props) => {
   const [width, setWidth] = useState<number>()
-  const src = `/examples/${name}${search}`
+  const params = new URLSearchParams(search)
+  if (values && Object.keys(values).length)
+    params.set('demoControls', JSON.stringify(values))
+  const query = params.toString()
+  const src = `/examples/${name}${query ? `?${query}` : ''}`
 
   return (
     <div className="w-full min-w-0">

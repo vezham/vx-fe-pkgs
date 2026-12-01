@@ -1,6 +1,7 @@
 import { Button, Popover } from '@vezham/react-v3'
 import { Brand } from '@vezham/react/components/brand'
 import { Notebook } from '@vezham/react/layouts/notebook'
+import type { NotebookProps } from '@vezham/react/layouts/notebook'
 
 import { NotebookExamplePage, useNotebookExample } from './shared'
 
@@ -22,7 +23,7 @@ const ReleaseNotes = () => (
   </Popover>
 )
 
-export const CustomControls = () => {
+export function CustomControls(props: Pick<NotebookProps, 'tabMode'>) {
   const { path, page, tree, sections } = useNotebookExample(basePath)
   const brand = <Brand.Link to={basePath} name="Acme" channel="API" />
   const controls = <ReleaseNotes />
@@ -41,7 +42,8 @@ export const CustomControls = () => {
         headerProps: { brand, controls },
         drawerHeaderProps: { brand },
         drawerFooterProps: { controls }
-      })}>
+      })}
+      {...props}>
       <NotebookExamplePage page={page} />
     </Notebook>
   )

@@ -889,6 +889,10 @@ const streamdownControls = defineControls<{ animated?: boolean; caret?: 'block' 
   caret: { type: 'enum', options: ['block', 'circle'], default: 'block' }
 })
 
+const notebookTabControls = defineControls<{ tabMode?: 'sidebar' | 'navbar' }>()({
+  tabMode: { type: 'enum', options: ['sidebar', 'navbar'], default: 'navbar' }
+})
+
 const toastProviderDemoControls = defineControls<{ gap?: number; scaleFactor?: number; isExpanded?: boolean }>()({
   gap: { type: 'number', default: 12, min: 0, max: 32, step: 1 },
   scaleFactor: { type: 'number', default: 0.05, min: 0, max: 1, step: 0.05 },
@@ -3960,6 +3964,8 @@ export const additionalControls: Record<
     source: () => import('@src/demos/heroui-pro/markdown/default.tsx?raw')
   },
   'pro-markdown-with-streamdown': { controls: streamdownControls, source: () => import('@src/demos/heroui-pro/markdown/with-streamdown.tsx?raw') },
+  'react-notebook-default': { controls: notebookTabControls, source: () => import('@src/demos/react/notebook/default.tsx?raw') },
+  'react-notebook-custom-controls': { controls: notebookTabControls, source: () => import('@src/demos/react/notebook/custom-controls.tsx?raw') },
   'toast-default': {
     controls: toastControls,
     source: () => import('@src/demos/heroui/toast/default.tsx?raw')
