@@ -4,8 +4,9 @@ import type {ColorSliderProps} from "@vezham/react-v3";
 
 export function Disabled(props: Partial<Pick<ColorSliderProps, "isDisabled">>) {
   return (
-    <ColorSlider {...props}
-      isDisabled={props.isDisabled ?? true}
+    <ColorSlider
+      isDisabled
+      {...props}
       channel="hue"
       className="w-full max-w-xs"
       defaultValue="hsl(200, 100%, 50%)"

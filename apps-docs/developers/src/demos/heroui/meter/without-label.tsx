@@ -4,7 +4,7 @@ import type {MeterProps} from "@vezham/react-v3";
 
 export function WithoutLabel(props: Partial<Pick<MeterProps, "value" | "color" | "size">>) {
   return (
-    <Meter {...props} aria-label="Storage usage" className="w-64" value={props.value ?? 45}>
+    <Meter aria-label="Storage usage" className="w-64" value={45} {...props}>
       <Meter.Track>
         <Meter.Fill />
       </Meter.Track>

@@ -4,7 +4,7 @@ import type {ProgressBarProps} from "@vezham/react-v3";
 
 export function CustomStyles(props: Partial<Pick<ProgressBarProps, "value" | "color" | "size" | "isIndeterminate">>) {
   return (
-    <ProgressBar {...props} aria-label="Upload progress" className="w-64" value={props.value ?? 45}>
+    <ProgressBar aria-label="Upload progress" className="w-64" value={45} {...props}>
       <Label className="font-medium text-foreground">Uploading resume.pdf</Label>
       <ProgressBar.Output className="text-xs text-muted tabular-nums" />
       <ProgressBar.Track className="rounded-full bg-default">

@@ -885,8 +885,8 @@ const markdownControls = defineControls<MarkdownProps>()({
 })
 
 const streamdownControls = defineControls<{ animated?: boolean; caret?: 'block' | 'circle' }>()({
-  animated: { type: 'boolean', initial: true },
-  caret: { type: 'enum', options: ['block', 'circle'], initial: 'block' }
+  animated: { type: 'boolean', default: true },
+  caret: { type: 'enum', options: ['block', 'circle'], default: 'block' }
 })
 
 const toastProviderDemoControls = defineControls<{ gap?: number; scaleFactor?: number; isExpanded?: boolean }>()({
@@ -1318,7 +1318,7 @@ const meterSizesControls = { value: { ...meterControls.value, initial: 60 } }
 const meterWithoutLabelControls = { value: { ...meterControls.value, initial: 45 }, color: meterControls.color, size: meterControls.size }
 
 const colorSliderDemoControls = { isDisabled: colorSliderControls.isDisabled }
-const colorSliderDisabledDemoControls = { isDisabled: { type: 'boolean', initial: true } } as const
+const colorSliderDisabledDemoControls = { isDisabled: { type: 'boolean', default: true } } as const
 
 const colorAreaControlledControls = { isDisabled: colorAreaControls.isDisabled, showDots: colorAreaControls.showDots }
 const colorAreaDisabledControls = { colorSpace: colorAreaControls.colorSpace, xChannel: colorAreaControls.xChannel, yChannel: colorAreaControls.yChannel, showDots: colorAreaControls.showDots }

@@ -4,7 +4,7 @@ import type {MeterProps} from "@vezham/react-v3";
 
 export function CustomStyles(props: Partial<Pick<MeterProps, "value" | "color" | "size">>) {
   return (
-    <Meter {...props} aria-label="Storage used" className="w-64" value={props.value ?? 68}>
+    <Meter aria-label="Storage used" className="w-64" value={68} {...props}>
       <Label className="font-medium text-foreground">Storage used</Label>
       <Meter.Output className="text-muted tabular-nums" />
       <Meter.Track className="rounded-full bg-default">

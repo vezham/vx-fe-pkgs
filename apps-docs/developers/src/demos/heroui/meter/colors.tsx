@@ -5,35 +5,35 @@ import type {MeterProps} from "@vezham/react-v3";
 export function Colors(props: Partial<Pick<MeterProps, "value" | "size">>) {
   return (
     <div className="flex w-64 flex-col gap-6">
-      <Meter {...props} color="default" value={props.value ?? 50}>
+      <Meter color="default" value={50} {...props}>
         <Label>Default</Label>
         <Meter.Output />
         <Meter.Track>
           <Meter.Fill />
         </Meter.Track>
       </Meter>
-      <Meter {...props} color="accent" value={props.value ?? 50}>
+      <Meter color="accent" value={50} {...props}>
         <Label>Accent</Label>
         <Meter.Output />
         <Meter.Track>
           <Meter.Fill />
         </Meter.Track>
       </Meter>
-      <Meter {...props} color="success" value={props.value ?? 50}>
+      <Meter color="success" value={50} {...props}>
         <Label>Success</Label>
         <Meter.Output />
         <Meter.Track>
           <Meter.Fill />
         </Meter.Track>
       </Meter>
-      <Meter {...props} color="warning" value={props.value ?? 50}>
+      <Meter color="warning" value={50} {...props}>
         <Label>Warning</Label>
         <Meter.Output />
         <Meter.Track>
           <Meter.Fill />
         </Meter.Track>
       </Meter>
-      <Meter {...props} color="danger" value={props.value ?? 50}>
+      <Meter color="danger" value={50} {...props}>
         <Label>Danger</Label>
         <Meter.Output />
         <Meter.Track>

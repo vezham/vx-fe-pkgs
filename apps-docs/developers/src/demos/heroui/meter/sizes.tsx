@@ -5,21 +5,21 @@ import type {MeterProps} from "@vezham/react-v3";
 export function Sizes(props: Partial<Pick<MeterProps, "value">>) {
   return (
     <div className="flex w-64 flex-col gap-6">
-      <Meter {...props} color="success" size="sm" value={props.value ?? 40}>
+      <Meter color="success" size="sm" value={40} {...props}>
         <Label>Small</Label>
         <Meter.Output />
         <Meter.Track>
           <Meter.Fill />
         </Meter.Track>
       </Meter>
-      <Meter {...props} color="accent" size="md" value={props.value ?? 60}>
+      <Meter color="accent" size="md" value={60} {...props}>
         <Label>Medium</Label>
         <Meter.Output />
         <Meter.Track>
           <Meter.Fill />
         </Meter.Track>
       </Meter>
-      <Meter {...props} color="warning" size="lg" value={props.value ?? 80}>
+      <Meter color="warning" size="lg" value={80} {...props}>
         <Label>Large</Label>
         <Meter.Output />
         <Meter.Track>
