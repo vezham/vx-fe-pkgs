@@ -2,11 +2,13 @@
 "use client";
 
 import {RangeCalendar} from "@vezham/react-v3";
+import type {RangeCalendarProps} from "@vezham/react-v3";
 import {parseDate} from "@internationalized/date";
 
-export function DefaultValue() {
+export function DefaultValue(props: Partial<Pick<RangeCalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   return (
     <RangeCalendar
+      {...props}
       aria-label="Trip dates"
       defaultValue={{end: parseDate("2025-02-12"), start: parseDate("2025-02-03")}}
       firstDayOfWeek="mon"

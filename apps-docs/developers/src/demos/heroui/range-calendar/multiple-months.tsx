@@ -2,10 +2,12 @@
 "use client";
 
 import {RangeCalendar} from "@vezham/react-v3";
+import type {RangeCalendarProps} from "@vezham/react-v3";
 
-export function MultipleMonths() {
+export function MultipleMonths(props: Partial<Pick<RangeCalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   return (
     <RangeCalendar
+      {...props}
       aria-label="Trip dates"
       className="@container-normal w-full max-w-none overflow-x-auto"
       visibleDuration={{months: 2}}

@@ -2,6 +2,7 @@
 "use client";
 
 import {Label, ListBox, RangeCalendar, Select} from "@vezham/react-v3";
+import type {RangeCalendarProps} from "@vezham/react-v3";
 import {useState} from "react";
 
 const dayOptions = [
@@ -14,7 +15,7 @@ const dayOptions = [
   {id: "21", name: "21 days"},
 ] as const;
 
-export function DayView() {
+export function DayView(props: Partial<Pick<RangeCalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   const [days, setDays] = useState(5);
 
   return (
@@ -41,7 +42,7 @@ export function DayView() {
         </Select.Popover>
       </Select>
 
-      <RangeCalendar key={days} aria-label="Trip dates" visibleDuration={{days}}>
+      <RangeCalendar key={days} aria-label="Trip dates" visibleDuration={{days}} {...props}>
         <RangeCalendar.Header>
           <RangeCalendar.Heading />
           <RangeCalendar.NavButton slot="previous" />

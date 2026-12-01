@@ -4,15 +4,17 @@
 import type {DateValue} from "@internationalized/date";
 
 import {Button, Description, RangeCalendar} from "@vezham/react-v3";
+import type {RangeCalendarProps} from "@vezham/react-v3";
 import {parseDate} from "@internationalized/date";
 import {useState} from "react";
 
-export function FocusedValue() {
+export function FocusedValue(props: Partial<Pick<RangeCalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   const [focusedDate, setFocusedDate] = useState<DateValue>(parseDate("2025-06-15"));
 
   return (
     <div className="flex flex-col items-center gap-4">
       <RangeCalendar
+        {...props}
         aria-label="Trip dates"
         firstDayOfWeek="mon"
         focusedValue={focusedDate}

@@ -4,6 +4,7 @@
 import type {DateValue} from "@internationalized/date";
 
 import {Button, ButtonGroup, Description, RangeCalendar} from "@vezham/react-v3";
+import type {RangeCalendarProps} from "@vezham/react-v3";
 import {
   getLocalTimeZone,
   parseDate,
@@ -19,7 +20,7 @@ type DateRange = {
   end: DateValue;
 };
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<RangeCalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   const [value, setValue] = useState<DateRange | null>(null);
   const [focusedDate, setFocusedDate] = useState<DateValue>(parseDate("2025-12-25"));
   const {locale} = useLocale();
@@ -57,6 +58,7 @@ export function Controlled() {
       </ButtonGroup>
 
       <RangeCalendar
+        {...props}
         aria-label="Trip dates"
         firstDayOfWeek="mon"
         focusedValue={focusedDate}

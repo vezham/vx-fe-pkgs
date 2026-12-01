@@ -2,12 +2,13 @@
 "use client";
 
 import {RangeCalendar} from "@vezham/react-v3";
+import type {RangeCalendarProps} from "@vezham/react-v3";
 import {I18nProvider} from "react-aria-components";
 
-export function InternationalCalendar() {
+export function InternationalCalendar(props: Partial<Pick<RangeCalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   return (
     <I18nProvider locale="hi-IN-u-ca-indian">
-      <RangeCalendar aria-label="Trip dates">
+      <RangeCalendar aria-label="Trip dates" {...props}>
         <RangeCalendar.Header>
           <RangeCalendar.YearPickerTrigger>
             <RangeCalendar.YearPickerTriggerHeading />

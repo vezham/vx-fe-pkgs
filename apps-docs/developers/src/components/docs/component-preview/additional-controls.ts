@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react'
 import type { CalendarProps } from '@vezham/react-v3'
+import type { RangeCalendarProps } from '@vezham/react-v3'
 
 import type {
   ChartTooltip,
@@ -116,7 +117,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls, calendarControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls, rangeCalendarControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1200,6 +1201,16 @@ const calendarReadOnlyControls = defineControls<CalendarProps>()({
   isDisabled: calendarControls.isDisabled
 })
 
+const rangeCalendarDisabledControls = defineControls<RangeCalendarProps>()({
+  firstDayOfWeek: rangeCalendarControls.firstDayOfWeek,
+  isReadOnly: rangeCalendarControls.isReadOnly
+})
+
+const rangeCalendarReadOnlyControls = defineControls<RangeCalendarProps>()({
+  firstDayOfWeek: rangeCalendarControls.firstDayOfWeek,
+  isDisabled: rangeCalendarControls.isDisabled
+})
+
 const sheetSnapControls = defineControls<SheetProps>()({
   isDismissable: sheetExtraControls.isDismissable,
   isDetached: sheetExtraControls.isDetached
@@ -2238,6 +2249,25 @@ export const additionalControls: Record<
   'calendar-weeks-in-month': { controls: calendarControls, source: () => import('@src/demos/heroui/calendar/weeks-in-month.tsx?raw') },
   'calendar-disabled': { controls: calendarDisabledControls, source: () => import('@src/demos/heroui/calendar/disabled.tsx?raw') },
   'calendar-read-only': { controls: calendarReadOnlyControls, source: () => import('@src/demos/heroui/calendar/read-only.tsx?raw') },
+  'range-calendar-with-indicators': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/with-indicators.tsx?raw') },
+  'range-calendar-year-picker': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/year-picker.tsx?raw') },
+  'range-calendar-international-calendar': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/international-calendar.tsx?raw') },
+  'range-calendar-min-max-dates': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/min-max-dates.tsx?raw') },
+  'range-calendar-weeks-in-month': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/weeks-in-month.tsx?raw') },
+  'range-calendar-allows-non-contiguous-ranges': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/allows-non-contiguous-ranges.tsx?raw') },
+  'range-calendar-anchor-unavailable-dates': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/anchor-unavailable-dates.tsx?raw') },
+  'range-calendar-booking-calendar': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/booking-calendar.tsx?raw') },
+  'range-calendar-controlled': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/controlled.tsx?raw') },
+  'range-calendar-focused-value': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/focused-value.tsx?raw') },
+  'range-calendar-unavailable-dates': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/unavailable-dates.tsx?raw') },
+  'range-calendar-custom-styles': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/custom-styles.tsx?raw') },
+  'range-calendar-default-value': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/default-value.tsx?raw') },
+  'range-calendar-multiple-months': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/multiple-months.tsx?raw') },
+  'range-calendar-day-view': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/day-view.tsx?raw') },
+  'range-calendar-week-view': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/week-view.tsx?raw') },
+  'range-calendar-invalid': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/invalid.tsx?raw') },
+  'range-calendar-disabled': { controls: rangeCalendarDisabledControls, source: () => import('@src/demos/heroui/range-calendar/disabled.tsx?raw') },
+  'range-calendar-read-only': { controls: rangeCalendarReadOnlyControls, source: () => import('@src/demos/heroui/range-calendar/read-only.tsx?raw') },
   'sheet-handle-only': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/handle-only.tsx?raw') },
   'sheet-scrollable-content': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/scrollable-content.tsx?raw') },
   'sheet-with-form': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/with-form.tsx?raw') },

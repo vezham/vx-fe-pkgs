@@ -4,6 +4,7 @@
 import type {DateValue} from "@internationalized/date";
 
 import {Description, RangeCalendar} from "@vezham/react-v3";
+import type {RangeCalendarProps} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 import {useState} from "react";
 
@@ -12,7 +13,7 @@ type DateRange = {
   end: DateValue;
 };
 
-export function Invalid() {
+export function Invalid(props: Partial<Pick<RangeCalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   const now = today(getLocalTimeZone());
   const [value, setValue] = useState<DateRange>({
     end: now.add({days: 14}),
@@ -23,6 +24,7 @@ export function Invalid() {
   return (
     <div className="flex flex-col items-center gap-4">
       <RangeCalendar
+        {...props}
         aria-label="Trip dates"
         firstDayOfWeek="mon"
         isInvalid={isInvalid}

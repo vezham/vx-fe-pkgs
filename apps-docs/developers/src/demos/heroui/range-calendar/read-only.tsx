@@ -2,12 +2,14 @@
 "use client";
 
 import {Description, RangeCalendar} from "@vezham/react-v3";
+import type {RangeCalendarProps} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 
-export function ReadOnly() {
+export function ReadOnly(props: Partial<Pick<RangeCalendarProps, "firstDayOfWeek" | "isDisabled">>) {
   return (
     <div className="flex flex-col items-center gap-4">
       <RangeCalendar
+        {...props}
         isReadOnly
         aria-label="Trip dates"
         defaultValue={{

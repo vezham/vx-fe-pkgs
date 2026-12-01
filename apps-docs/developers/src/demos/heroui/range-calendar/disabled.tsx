@@ -2,11 +2,12 @@
 "use client";
 
 import {Description, RangeCalendar} from "@vezham/react-v3";
+import type {RangeCalendarProps} from "@vezham/react-v3";
 
-export function Disabled() {
+export function Disabled(props: Partial<Pick<RangeCalendarProps, "firstDayOfWeek" | "isReadOnly">>) {
   return (
     <div className="flex flex-col items-center gap-4">
-      <RangeCalendar isDisabled aria-label="Trip dates">
+      <RangeCalendar isDisabled aria-label="Trip dates" {...props}>
         <RangeCalendar.Header>
           <RangeCalendar.Heading />
           <RangeCalendar.NavButton slot="previous" />

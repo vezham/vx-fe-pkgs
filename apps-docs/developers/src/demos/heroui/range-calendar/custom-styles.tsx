@@ -2,6 +2,7 @@
 "use client";
 
 import {RangeCalendar} from "@vezham/react-v3";
+import type {RangeCalendarProps} from "@vezham/react-v3";
 import {parseDate} from "@internationalized/date";
 
 const cellClassName = [
@@ -24,9 +25,10 @@ const cellClassName = [
   "data-[selection-end=true]:data-[pressed=true]:**:data-[slot=range-calendar-cell-button]:bg-success-hover",
 ].join(" ");
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<Pick<RangeCalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   return (
     <RangeCalendar
+      {...props}
       aria-label="Hotel stay"
       className="w-63 rounded-xl border border-border/80 bg-surface p-3 shadow-sm ring-1 ring-success/10"
       defaultValue={{end: parseDate("2025-02-14"), start: parseDate("2025-02-08")}}

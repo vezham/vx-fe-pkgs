@@ -4,6 +4,7 @@
 import type {DateValue} from "@internationalized/date";
 
 import {Button, RangeCalendar} from "@vezham/react-v3";
+import type {RangeCalendarProps} from "@vezham/react-v3";
 import {getLocalTimeZone, isWeekend, today} from "@internationalized/date";
 import {useState} from "react";
 import {useLocale} from "react-aria-components";
@@ -13,7 +14,7 @@ type DateRange = {
   end: DateValue;
 };
 
-export function BookingCalendar() {
+export function BookingCalendar(props: Partial<Pick<RangeCalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   const [selectedRange, setSelectedRange] = useState<DateRange | null>(null);
   const {locale} = useLocale();
   const blockedDates = [5, 6, 12, 13, 14, 20];
@@ -25,6 +26,7 @@ export function BookingCalendar() {
   return (
     <div className="flex flex-col items-center gap-4">
       <RangeCalendar
+        {...props}
         aria-label="Booking range"
         isDateUnavailable={isDateUnavailable}
         minValue={today(getLocalTimeZone())}

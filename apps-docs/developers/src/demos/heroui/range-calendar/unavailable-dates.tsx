@@ -4,9 +4,10 @@
 import type {DateValue} from "@internationalized/date";
 
 import {Description, RangeCalendar} from "@vezham/react-v3";
+import type {RangeCalendarProps} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 
-export function UnavailableDates() {
+export function UnavailableDates(props: Partial<Pick<RangeCalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   const now = today(getLocalTimeZone());
   const blockedRanges = [
     [now.add({days: 2}), now.add({days: 5})],
@@ -20,6 +21,7 @@ export function UnavailableDates() {
   return (
     <div className="flex flex-col items-center gap-4">
       <RangeCalendar
+        {...props}
         aria-label="Trip dates"
         defaultValue={{end: now.add({days: 9}), start: now.add({days: 6})}}
         firstDayOfWeek="mon"

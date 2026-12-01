@@ -2,16 +2,17 @@
 "use client";
 
 import {Description, RangeCalendar} from "@vezham/react-v3";
+import type {RangeCalendarProps} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 
-export function MinMaxDates() {
+export function MinMaxDates(props: Partial<Pick<RangeCalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   const now = today(getLocalTimeZone());
   const minDate = now;
   const maxDate = now.add({months: 3});
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <RangeCalendar aria-label="Trip dates" maxValue={maxDate} minValue={minDate}>
+      <RangeCalendar aria-label="Trip dates" maxValue={maxDate} minValue={minDate} {...props}>
         <RangeCalendar.Header>
           <RangeCalendar.Heading />
           <RangeCalendar.NavButton slot="previous" />

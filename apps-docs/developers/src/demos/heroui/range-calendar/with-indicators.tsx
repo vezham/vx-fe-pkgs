@@ -2,13 +2,14 @@
 "use client";
 
 import {RangeCalendar} from "@vezham/react-v3";
+import type {RangeCalendarProps} from "@vezham/react-v3";
 import {getLocalTimeZone, isToday} from "@internationalized/date";
 
 const datesWithEvents = [3, 7, 12, 15, 21, 28];
 
-export function WithIndicators() {
+export function WithIndicators(props: Partial<Pick<RangeCalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   return (
-    <RangeCalendar aria-label="Trip dates">
+    <RangeCalendar aria-label="Trip dates" {...props}>
       <RangeCalendar.Header>
         <RangeCalendar.Heading />
         <RangeCalendar.NavButton slot="previous" />

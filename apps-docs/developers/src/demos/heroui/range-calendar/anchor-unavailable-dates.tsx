@@ -4,9 +4,10 @@
 import type {CalendarDate, DateValue} from "@internationalized/date";
 
 import {Description, RangeCalendar} from "@vezham/react-v3";
+import type {RangeCalendarProps} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 
-export function AnchorUnavailableDates() {
+export function AnchorUnavailableDates(props: Partial<Pick<RangeCalendarProps, "firstDayOfWeek" | "isDisabled" | "isReadOnly">>) {
   const now = today(getLocalTimeZone());
 
   const isDateUnavailable = (date: DateValue, anchorDate: CalendarDate | null) => {
@@ -15,7 +16,7 @@ export function AnchorUnavailableDates() {
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <RangeCalendar aria-label="Trip dates" isDateUnavailable={isDateUnavailable} minValue={now}>
+      <RangeCalendar aria-label="Trip dates" isDateUnavailable={isDateUnavailable} minValue={now} {...props}>
         <RangeCalendar.Header>
           <RangeCalendar.Heading />
           <RangeCalendar.NavButton slot="previous" />
