@@ -1,19 +1,20 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Typography} from "@vezham/react-v3";
+import type {TypographyProps} from "@vezham/react-v3";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<Pick<TypographyProps, "align" | "color" | "weight" | "truncate">>) {
   return (
     <div className="flex max-w-md flex-col gap-2 rounded-xl border border-border/80 bg-surface-secondary p-4">
-      <Typography
+      <Typography {...props}
         className="text-xs font-medium tracking-wide text-accent uppercase"
         type="body-xs"
       >
         Changelog
       </Typography>
-      <Typography className="font-semibold tracking-tight text-foreground" type="h4">
+      <Typography {...props} className="font-semibold tracking-tight text-foreground" type="h4">
         Faster search results
       </Typography>
-      <Typography className="text-sm leading-relaxed text-muted" type="body-sm">
+      <Typography {...props} className="text-sm leading-relaxed text-muted" type="body-sm">
         Queries now return in under 200ms thanks to an improved index.
       </Typography>
     </div>

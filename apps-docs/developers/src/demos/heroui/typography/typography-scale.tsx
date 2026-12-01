@@ -1,5 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Typography} from "@vezham/react-v3";
+import type {TypographyProps} from "@vezham/react-v3";
 
 const scale = [
   {
@@ -64,7 +65,7 @@ const scale = [
   },
 ] as const;
 
-export const TypographyScale = () => {
+export const TypographyScale = (props: Partial<Pick<TypographyProps, "align" | "color" | "weight" | "truncate">>) => {
   return (
     <div className="flex w-full flex-col divide-y divide-border">
       {scale.map((row) => (
@@ -73,7 +74,7 @@ export const TypographyScale = () => {
             <span className="text-sm font-semibold text-foreground">{row.label}</span>
             <span className="text-xs whitespace-nowrap text-muted">{row.meta}</span>
           </div>
-          <Typography type={row.type}>{row.sample}</Typography>
+          <Typography {...props} type={row.type}>{row.sample}</Typography>
         </div>
       ))}
     </div>
