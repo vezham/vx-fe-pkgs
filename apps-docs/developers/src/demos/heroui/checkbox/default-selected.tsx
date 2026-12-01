@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Checkbox} from "@vezham/react-v3";
+import type {CheckboxProps} from "@vezham/react-v3";
 
-export function DefaultSelected() {
+export function DefaultSelected(props: Partial<Pick<CheckboxProps, "variant" | "isDisabled" | "isIndeterminate" | "isInvalid">>) {
   return (
-    <Checkbox defaultSelected id="default-notifications">
+    <Checkbox {...props} defaultSelected id="default-notifications">
       <Checkbox.Content>
         <Checkbox.Control>
           <Checkbox.Indicator />

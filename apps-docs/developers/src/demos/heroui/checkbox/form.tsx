@@ -2,9 +2,10 @@
 "use client";
 
 import {Button, Checkbox} from "@vezham/react-v3";
+import type {CheckboxProps} from "@vezham/react-v3";
 import React from "react";
 
-export function Form() {
+export function Form(props: Partial<Pick<CheckboxProps, "variant" | "isDisabled" | "isIndeterminate" | "isInvalid">>) {
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.target as HTMLFormElement);
@@ -19,7 +20,7 @@ export function Form() {
   return (
     <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
       <div className="flex flex-col gap-3">
-        <Checkbox name="notifications" value="on">
+        <Checkbox {...props} name="notifications" value="on">
           <Checkbox.Content>
             <Checkbox.Control>
               <Checkbox.Indicator />
@@ -27,7 +28,7 @@ export function Form() {
             Enable notifications
           </Checkbox.Content>
         </Checkbox>
-        <Checkbox defaultSelected name="newsletter" value="on">
+        <Checkbox {...props} defaultSelected name="newsletter" value="on">
           <Checkbox.Content>
             <Checkbox.Control>
               <Checkbox.Indicator />
@@ -35,7 +36,7 @@ export function Form() {
             Subscribe to newsletter
           </Checkbox.Content>
         </Checkbox>
-        <Checkbox name="marketing" value="on">
+        <Checkbox {...props} name="marketing" value="on">
           <Checkbox.Content>
             <Checkbox.Control>
               <Checkbox.Indicator />

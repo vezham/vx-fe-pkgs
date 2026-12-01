@@ -117,7 +117,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls, calendarControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, rangeCalendarControls, timeFieldControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls, checkboxControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, rangeCalendarControls, timeFieldControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1262,6 +1262,11 @@ const datePickerValidationControls = defineControls<DatePickerProps<DateValue>>(
   isDisabled: datePickerControls.isDisabled,
   isReadOnly: datePickerControls.isReadOnly
 })
+
+const checkboxDisabledControls = { variant: checkboxControls.variant, isIndeterminate: checkboxControls.isIndeterminate, isInvalid: checkboxControls.isInvalid }
+const checkboxInvalidControls = { variant: checkboxControls.variant, isDisabled: checkboxControls.isDisabled, isIndeterminate: checkboxControls.isIndeterminate }
+const checkboxVariantsControls = { isDisabled: checkboxControls.isDisabled, isIndeterminate: checkboxControls.isIndeterminate, isInvalid: checkboxControls.isInvalid }
+const checkboxIndeterminateControls = { variant: checkboxControls.variant, isDisabled: checkboxControls.isDisabled, isInvalid: checkboxControls.isInvalid }
 
 const numberFieldDisabledControls = { variant: numberFieldControls.variant, isInvalid: numberFieldControls.isInvalid, isReadOnly: numberFieldControls.isReadOnly }
 const numberFieldVariantControls = { isDisabled: numberFieldControls.isDisabled, isInvalid: numberFieldControls.isInvalid, isReadOnly: numberFieldControls.isReadOnly }
@@ -2417,6 +2422,20 @@ export const additionalControls: Record<
   'number-field-with-format-options': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-format-options.tsx?raw') },
   'number-field-with-step': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-step.tsx?raw') },
   'number-field-with-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/with-validation.tsx?raw') },
+  'checkbox-controlled': { controls: checkboxControls, source: () => import('@src/demos/heroui/checkbox/controlled.tsx?raw') },
+  'checkbox-custom-indicator': { controls: checkboxIndeterminateControls, source: () => import('@src/demos/heroui/checkbox/custom-indicator.tsx?raw') },
+  'checkbox-custom-styles': { controls: checkboxControls, source: () => import('@src/demos/heroui/checkbox/custom-styles.tsx?raw') },
+  'checkbox-default-selected': { controls: checkboxControls, source: () => import('@src/demos/heroui/checkbox/default-selected.tsx?raw') },
+  'checkbox-disabled': { controls: checkboxDisabledControls, source: () => import('@src/demos/heroui/checkbox/disabled.tsx?raw') },
+  'checkbox-external-label': { controls: checkboxControls, source: () => import('@src/demos/heroui/checkbox/external-label.tsx?raw') },
+  'checkbox-form': { controls: checkboxControls, source: () => import('@src/demos/heroui/checkbox/form.tsx?raw') },
+  'checkbox-full-rounded': { controls: checkboxControls, source: () => import('@src/demos/heroui/checkbox/full-rounded.tsx?raw') },
+  'checkbox-indeterminate': { controls: checkboxIndeterminateControls, source: () => import('@src/demos/heroui/checkbox/indeterminate.tsx?raw') },
+  'checkbox-invalid': { controls: checkboxInvalidControls, source: () => import('@src/demos/heroui/checkbox/invalid.tsx?raw') },
+  'checkbox-render-function': { controls: checkboxControls, source: () => import('@src/demos/heroui/checkbox/render-function.tsx?raw') },
+  'checkbox-render-props': { controls: checkboxControls, source: () => import('@src/demos/heroui/checkbox/render-props.tsx?raw') },
+  'checkbox-variants': { controls: checkboxVariantsControls, source: () => import('@src/demos/heroui/checkbox/variants.tsx?raw') },
+  'checkbox-with-description': { controls: checkboxControls, source: () => import('@src/demos/heroui/checkbox/with-description.tsx?raw') },
   'number-field-controlled': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/controlled.tsx?raw') },
   'number-field-custom-icons': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/custom-icons.tsx?raw') },
   'number-field-custom-styles': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/custom-styles.tsx?raw') },

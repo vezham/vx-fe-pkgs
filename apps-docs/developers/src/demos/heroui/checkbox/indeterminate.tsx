@@ -2,14 +2,15 @@
 "use client";
 
 import {Checkbox, Description} from "@vezham/react-v3";
+import type {CheckboxProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function Indeterminate() {
+export function Indeterminate(props: Partial<Pick<CheckboxProps, "variant" | "isDisabled" | "isInvalid">>) {
   const [isIndeterminate, setIsIndeterminate] = useState(true);
   const [isSelected, setIsSelected] = useState(false);
 
   return (
-    <Checkbox
+    <Checkbox {...props}
       id="select-all"
       isIndeterminate={isIndeterminate}
       isSelected={isSelected}

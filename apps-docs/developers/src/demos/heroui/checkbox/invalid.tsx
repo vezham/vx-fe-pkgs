@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Checkbox, FieldError} from "@vezham/react-v3";
+import type {CheckboxProps} from "@vezham/react-v3";
 
-export function Invalid() {
+export function Invalid(props: Partial<Pick<CheckboxProps, "variant" | "isDisabled" | "isIndeterminate">>) {
   return (
-    <Checkbox isInvalid isRequired name="agreement">
+    <Checkbox {...props} isInvalid isRequired name="agreement">
       <Checkbox.Content>
         <Checkbox.Control>
           <Checkbox.Indicator />

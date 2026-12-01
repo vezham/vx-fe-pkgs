@@ -2,14 +2,15 @@
 "use client";
 
 import {Checkbox} from "@vezham/react-v3";
+import type {CheckboxProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<CheckboxProps, "variant" | "isDisabled" | "isIndeterminate" | "isInvalid">>) {
   const [isSelected, setIsSelected] = useState(true);
 
   return (
     <div className="flex flex-col gap-3">
-      <Checkbox id="email-notifications" isSelected={isSelected} onChange={setIsSelected}>
+      <Checkbox {...props} id="email-notifications" isSelected={isSelected} onChange={setIsSelected}>
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator />

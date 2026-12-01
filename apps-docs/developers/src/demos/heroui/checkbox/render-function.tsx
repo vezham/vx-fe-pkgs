@@ -2,10 +2,11 @@
 "use client";
 
 import {Checkbox} from "@vezham/react-v3";
+import type {CheckboxProps} from "@vezham/react-v3";
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<Pick<CheckboxProps, "variant" | "isDisabled" | "isIndeterminate" | "isInvalid">>) {
   return (
-    <Checkbox render={(props) => <div {...props} data-custom="bar" />}>
+    <Checkbox {...props} render={(props) => <div {...props} data-custom="bar" />}>
       <Checkbox.Content>
         <Checkbox.Control>
           <Checkbox.Indicator />

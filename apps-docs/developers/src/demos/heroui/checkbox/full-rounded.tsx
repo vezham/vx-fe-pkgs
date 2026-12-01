@@ -1,12 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Checkbox, Label} from "@vezham/react-v3";
+import type {CheckboxProps} from "@vezham/react-v3";
 
-export function FullRounded() {
+export function FullRounded(props: Partial<Pick<CheckboxProps, "variant" | "isDisabled" | "isIndeterminate" | "isInvalid">>) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-3">
         <Label className="text-muted">Rounded checkboxes</Label>
-        <Checkbox
+        <Checkbox {...props}
           className="[&_[data-slot='checkbox-default-indicator--checkmark']]:size-2"
           name="small-rounded"
         >
@@ -19,7 +20,7 @@ export function FullRounded() {
         </Checkbox>
       </div>
       <div className="flex flex-col gap-3">
-        <Checkbox name="default-rounded">
+        <Checkbox {...props} name="default-rounded">
           <Checkbox.Content>
             <Checkbox.Control className="size-4 rounded-full before:rounded-full">
               <Checkbox.Indicator />
@@ -29,7 +30,7 @@ export function FullRounded() {
         </Checkbox>
       </div>
       <div className="flex flex-col gap-3">
-        <Checkbox name="large-rounded">
+        <Checkbox {...props} name="large-rounded">
           <Checkbox.Content>
             <Checkbox.Control className="size-5 rounded-full before:rounded-full">
               <Checkbox.Indicator />
@@ -39,7 +40,7 @@ export function FullRounded() {
         </Checkbox>
       </div>
       <div className="flex flex-col gap-3">
-        <Checkbox
+        <Checkbox {...props}
           className="[&_[data-slot='checkbox-default-indicator--checkmark']]:size-4"
           name="xl-rounded"
         >

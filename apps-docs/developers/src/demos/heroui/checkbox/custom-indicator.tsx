@@ -2,11 +2,12 @@
 "use client";
 
 import {Checkbox} from "@vezham/react-v3";
+import type {CheckboxProps} from "@vezham/react-v3";
 
-export function CustomIndicator() {
+export function CustomIndicator(props: Partial<Pick<CheckboxProps, "variant" | "isDisabled" | "isInvalid">>) {
   return (
     <div className="flex gap-4">
-      <Checkbox defaultSelected name="heart">
+      <Checkbox {...props} defaultSelected name="heart">
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator>
@@ -25,7 +26,7 @@ export function CustomIndicator() {
           Heart
         </Checkbox.Content>
       </Checkbox>
-      <Checkbox defaultSelected name="plus">
+      <Checkbox {...props} defaultSelected name="plus">
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator>
@@ -54,7 +55,7 @@ export function CustomIndicator() {
           Plus
         </Checkbox.Content>
       </Checkbox>
-      <Checkbox isIndeterminate name="indeterminate">
+      <Checkbox {...props} isIndeterminate name="indeterminate">
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator>

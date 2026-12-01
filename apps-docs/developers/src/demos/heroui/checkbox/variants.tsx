@@ -1,12 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Checkbox, Description} from "@vezham/react-v3";
+import type {CheckboxProps} from "@vezham/react-v3";
 
-export function Variants() {
+export function Variants(props: Partial<Pick<CheckboxProps, "isDisabled" | "isIndeterminate" | "isInvalid">>) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium text-muted">Primary variant</p>
-        <Checkbox id="primary" name="primary" variant="primary">
+        <Checkbox {...props} id="primary" name="primary" variant="primary">
           <Checkbox.Content>
             <Checkbox.Control>
               <Checkbox.Indicator />
@@ -18,7 +19,7 @@ export function Variants() {
       </div>
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium text-muted">Secondary variant</p>
-        <Checkbox id="secondary" name="secondary" variant="secondary">
+        <Checkbox {...props} id="secondary" name="secondary" variant="secondary">
           <Checkbox.Content>
             <Checkbox.Control>
               <Checkbox.Indicator />
