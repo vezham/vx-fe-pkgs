@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react'
-import type { CalendarProps, DateFieldProps, DateValue, TimeFieldProps, TimeValue } from '@vezham/react-v3'
+import type { CalendarProps, DateFieldProps, DatePickerProps, DateValue, TimeFieldProps, TimeValue } from '@vezham/react-v3'
 import type { RangeCalendarProps } from '@vezham/react-v3'
 
 import type {
@@ -117,7 +117,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls, calendarControls, dateFieldControls, rangeCalendarControls, timeFieldControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls, dateFieldControls, datePickerControls, rangeCalendarControls, timeFieldControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1243,6 +1243,26 @@ const dateFieldValidationControls = defineControls<DateFieldProps<DateValue>>()(
   isRequired: dateFieldControls.isRequired
 })
 
+const datePickerFormatControls = defineControls<DatePickerProps<DateValue>>()({
+  isDisabled: datePickerControls.isDisabled,
+  isInvalid: datePickerControls.isInvalid,
+  isReadOnly: datePickerControls.isReadOnly,
+  isRequired: datePickerControls.isRequired
+})
+
+const datePickerDisabledControls = defineControls<DatePickerProps<DateValue>>()({
+  granularity: datePickerControls.granularity,
+  isInvalid: datePickerControls.isInvalid,
+  isReadOnly: datePickerControls.isReadOnly,
+  isRequired: datePickerControls.isRequired
+})
+
+const datePickerValidationControls = defineControls<DatePickerProps<DateValue>>()({
+  granularity: datePickerControls.granularity,
+  isDisabled: datePickerControls.isDisabled,
+  isReadOnly: datePickerControls.isReadOnly
+})
+
 const timeFieldDisabledControls = defineControls<TimeFieldProps<TimeValue>>()({
   granularity: timeFieldControls.granularity,
   isInvalid: timeFieldControls.isInvalid,
@@ -2353,6 +2373,15 @@ export const additionalControls: Record<
   'time-field-invalid': { controls: timeFieldInvalidControls, source: () => import('@src/demos/heroui/time-field/invalid.tsx?raw') },
   'time-field-required': { controls: timeFieldRequiredControls, source: () => import('@src/demos/heroui/time-field/required.tsx?raw') },
   'time-field-with-validation': { controls: timeFieldValidationControls, source: () => import('@src/demos/heroui/time-field/with-validation.tsx?raw') },
+  'date-picker-controlled': { controls: datePickerControls, source: () => import('@src/demos/heroui/date-picker/controlled.tsx?raw') },
+  'date-picker-custom-styles': { controls: datePickerControls, source: () => import('@src/demos/heroui/date-picker/custom-styles.tsx?raw') },
+  'date-picker-render-function': { controls: datePickerControls, source: () => import('@src/demos/heroui/date-picker/render-function.tsx?raw') },
+  'date-picker-with-custom-indicator': { controls: datePickerControls, source: () => import('@src/demos/heroui/date-picker/with-custom-indicator.tsx?raw') },
+  'date-picker-international-calendar': { controls: datePickerControls, source: () => import('@src/demos/heroui/date-picker/international-calendar.tsx?raw') },
+  'date-picker-form-example': { controls: datePickerControls, source: () => import('@src/demos/heroui/date-picker/form-example.tsx?raw') },
+  'date-picker-format-options': { controls: datePickerFormatControls, source: () => import('@src/demos/heroui/date-picker/format-options.tsx?raw') },
+  'date-picker-with-validation': { controls: datePickerValidationControls, source: () => import('@src/demos/heroui/date-picker/with-validation.tsx?raw') },
+  'date-picker-disabled': { controls: datePickerDisabledControls, source: () => import('@src/demos/heroui/date-picker/disabled.tsx?raw') },
   'sheet-handle-only': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/handle-only.tsx?raw') },
   'sheet-scrollable-content': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/scrollable-content.tsx?raw') },
   'sheet-with-form': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/with-form.tsx?raw') },

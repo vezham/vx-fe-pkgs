@@ -2,11 +2,12 @@
 "use client";
 
 import {Calendar, DateField, DatePicker, Description, Label} from "@vezham/react-v3";
+import type {DatePickerProps, DateValue} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 
-export function Disabled() {
+export function Disabled(props: Partial<Pick<DatePickerProps<DateValue>, "granularity" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   return (
-    <DatePicker isDisabled className="w-72" name="date" value={today(getLocalTimeZone())}>
+    <DatePicker isDisabled className="w-72" name="date" value={today(getLocalTimeZone())} {...props}>
       <Label>Date</Label>
       <DateField.Group fullWidth>
         <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>

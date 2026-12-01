@@ -2,13 +2,15 @@
 "use client";
 
 import {Calendar, DateField, DatePicker, Label} from "@vezham/react-v3";
+import type {DatePickerProps, DateValue} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 import {I18nProvider} from "react-aria-components";
 
-export function InternationalCalendar() {
+export function InternationalCalendar(props: Partial<Pick<DatePickerProps<DateValue>, "granularity" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   return (
     <I18nProvider locale="hi-IN-u-ca-indian">
       <DatePicker
+        {...props}
         className="w-72"
         defaultValue={today(getLocalTimeZone())}
         name="international-date"

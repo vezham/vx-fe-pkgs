@@ -12,6 +12,15 @@ const syntaxErrors = (source: string, name: string) => {
 }
 
 const pages = {
+  'date-picker-form-example': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
+  'date-picker-format-options': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
+  'date-picker-with-validation': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
+  'date-picker-disabled': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
+  'date-picker-controlled': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
+  'date-picker-custom-styles': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
+  'date-picker-render-function': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
+  'date-picker-with-custom-indicator': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
+  'date-picker-international-calendar': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
   'time-field-disabled': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
   'time-field-invalid': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
   'time-field-required': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',

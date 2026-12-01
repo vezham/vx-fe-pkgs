@@ -13,10 +13,11 @@ import {
   Form,
   Label,
 } from "@vezham/react-v3";
+import type {DatePickerProps} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 import {useState} from "react";
 
-export function FormExample() {
+export function FormExample(props: Partial<Pick<DatePickerProps<DateValue>, "granularity" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   const [value, setValue] = useState<DateValue | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const currentDate = today(getLocalTimeZone());
@@ -40,6 +41,7 @@ export function FormExample() {
   return (
     <Form className="flex w-72 flex-col gap-3" onSubmit={handleSubmit}>
       <DatePicker
+        {...props}
         isRequired
         isInvalid={isInvalid}
         minValue={currentDate}

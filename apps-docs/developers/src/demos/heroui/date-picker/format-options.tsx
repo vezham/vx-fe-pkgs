@@ -1,7 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
-import type {TimeValue} from "@vezham/react-v3";
+import type {DatePickerProps, TimeValue} from "@vezham/react-v3";
 import type {DateValue} from "@internationalized/date";
 
 import {
@@ -30,7 +30,7 @@ const hourCycleOptions: {label: string; value: HourCycle}[] = [
   {label: "24-hour", value: 24},
 ];
 
-export function FormatOptions() {
+export function FormatOptions(props: Partial<Pick<DatePickerProps<DateValue>, "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   const [granularity, setGranularity] = useState<Granularity>("minute");
   const [hourCycle, setHourCycle] = useState<HourCycle>(12);
   const [hideTimeZone, setHideTimeZone] = useState(false);
@@ -50,6 +50,7 @@ export function FormatOptions() {
   return (
     <div className="flex flex-col gap-4">
       <DatePicker
+        {...props}
         key={granularity}
         className="w-fit min-w-72"
         defaultValue={defaultValue}

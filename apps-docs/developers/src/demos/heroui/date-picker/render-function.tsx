@@ -2,10 +2,12 @@
 "use client";
 
 import {Calendar, DateField, DatePicker, Label} from "@vezham/react-v3";
+import type {DatePickerProps, DateValue} from "@vezham/react-v3";
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<Pick<DatePickerProps<DateValue>, "granularity" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   return (
     <DatePicker
+      {...props}
       className="w-72"
       name="date"
       render={(props) => <div {...props} data-custom="date-picker" />}

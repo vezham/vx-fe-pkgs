@@ -2,10 +2,11 @@
 "use client";
 
 import {Calendar, DateField, DatePicker, Label} from "@vezham/react-v3";
+import type {DatePickerProps, DateValue} from "@vezham/react-v3";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<Pick<DatePickerProps<DateValue>, "granularity" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   return (
-    <DatePicker className="w-72" name="event-date">
+    <DatePicker className="w-72" name="event-date" {...props}>
       <Label>Event date</Label>
       <DateField.Group
         fullWidth

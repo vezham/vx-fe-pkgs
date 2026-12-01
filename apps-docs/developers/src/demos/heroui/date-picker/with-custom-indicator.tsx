@@ -2,11 +2,12 @@
 "use client";
 
 import {Calendar, DateField, DatePicker, Description, Label} from "@vezham/react-v3";
+import type {DatePickerProps, DateValue} from "@vezham/react-v3";
 import {Icon} from "@iconify/react";
 
-export function WithCustomIndicator() {
+export function WithCustomIndicator(props: Partial<Pick<DatePickerProps<DateValue>, "granularity" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   return (
-    <DatePicker className="w-72" name="date">
+    <DatePicker className="w-72" name="date" {...props}>
       <Label>Date</Label>
       <DateField.Group fullWidth>
         <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>

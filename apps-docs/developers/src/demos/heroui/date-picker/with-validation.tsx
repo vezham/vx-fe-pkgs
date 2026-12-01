@@ -4,16 +4,18 @@
 import type {DateValue} from "@internationalized/date";
 
 import {Calendar, DateField, DatePicker, FieldError, Label} from "@vezham/react-v3";
+import type {DatePickerProps} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 import {useState} from "react";
 
-export function WithValidation() {
+export function WithValidation(props: Partial<Pick<DatePickerProps<DateValue>, "granularity" | "isDisabled" | "isReadOnly">>) {
   const [value, setValue] = useState<DateValue | null>(null);
   const currentDate = today(getLocalTimeZone());
   const isInvalid = value != null && value.compare(currentDate) < 0;
 
   return (
     <DatePicker
+      {...props}
       isRequired
       className="w-72"
       isInvalid={isInvalid}
