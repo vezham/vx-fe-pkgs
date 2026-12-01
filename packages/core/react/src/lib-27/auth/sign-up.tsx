@@ -42,6 +42,7 @@ import {
 } from './auth-form'
 import { FieldSeparator } from './field-separator'
 import { PasswordStrengthMeter } from './password-strength-meter'
+import { validateAuthPassword } from './password-validation'
 import { ProviderButtons, type SocialLayout } from './provider-buttons'
 
 export type SignUpProps = {
@@ -561,19 +562,11 @@ export const SignUp = ({
                 name="password"
                 validators={{
                   onChange: ({ value }) =>
-                    validateStringLength(value, {
-                      maxLength: emailAndPassword?.maxPasswordLength,
-                      maxLengthMessage: localization.auth.tooLong.replace(
-                        '{{max}}',
-                        String(emailAndPassword?.maxPasswordLength)
-                      ),
-                      minLength: emailAndPassword?.minPasswordLength,
-                      minLengthMessage: localization.auth.tooShort.replace(
-                        '{{min}}',
-                        String(emailAndPassword?.minPasswordLength)
-                      ),
-                      requiredMessage: localization.auth.fieldRequired
-                    })
+                    validateAuthPassword(
+                      value,
+                      emailAndPassword,
+                      localization.auth
+                    )
                 }}>
                 {field => (
                   <SignUpPasswordField
@@ -604,19 +597,11 @@ export const SignUp = ({
                   validators={{
                     onChangeListenTo: ['password'],
                     onChange: ({ fieldApi, value }) =>
-                      validateStringLength(value, {
-                        maxLength: emailAndPassword?.maxPasswordLength,
-                        maxLengthMessage: localization.auth.tooLong.replace(
-                          '{{max}}',
-                          String(emailAndPassword?.maxPasswordLength)
-                        ),
-                        minLength: emailAndPassword?.minPasswordLength,
-                        minLengthMessage: localization.auth.tooShort.replace(
-                          '{{min}}',
-                          String(emailAndPassword?.minPasswordLength)
-                        ),
-                        requiredMessage: localization.auth.fieldRequired
-                      }) ??
+                      validateAuthPassword(
+                        value,
+                        emailAndPassword,
+                        localization.auth
+                      ) ??
                       validateMatchingValue(
                         value,
                         fieldApi.form.getFieldValue('password'),

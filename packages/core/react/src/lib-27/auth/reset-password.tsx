@@ -3,8 +3,7 @@ import { useEffect, useState } from 'react'
 import {
   getAuthLinkURL,
   isPasswordCompromisedError,
-  validateMatchingValue,
-  validateStringLength
+  validateMatchingValue
 } from '@vezham/auth-ui-core'
 import { useAuth, useResetPassword } from '@vezham/auth-ui-react'
 import { Eye, EyeClosed as EyeSlash } from '@vezham/icons-react'
@@ -24,6 +23,7 @@ import {
 
 import { isAuthFormFieldInvalid, useAuthForm } from './auth-form'
 import { PasswordStrengthMeter } from './password-strength-meter'
+import { validateAuthPassword } from './password-validation'
 
 export type ResetPasswordProps = {
   className?: string
@@ -117,19 +117,11 @@ export const ResetPassword = ({ className, variant }: ResetPasswordProps) => {
               name="password"
               validators={{
                 onChange: ({ value }) =>
-                  validateStringLength(value, {
-                    maxLength: emailAndPassword?.maxPasswordLength,
-                    maxLengthMessage: localization.auth.tooLong.replace(
-                      '{{max}}',
-                      String(emailAndPassword?.maxPasswordLength)
-                    ),
-                    minLength: emailAndPassword?.minPasswordLength,
-                    minLengthMessage: localization.auth.tooShort.replace(
-                      '{{min}}',
-                      String(emailAndPassword?.minPasswordLength)
-                    ),
-                    requiredMessage: localization.auth.fieldRequired
-                  })
+                  validateAuthPassword(
+                    value,
+                    emailAndPassword,
+                    localization.auth
+                  )
               }}>
               {field => {
                 const isInvalid =
@@ -206,19 +198,11 @@ export const ResetPassword = ({ className, variant }: ResetPasswordProps) => {
                 validators={{
                   onChangeListenTo: ['password'],
                   onChange: ({ fieldApi, value }) =>
-                    validateStringLength(value, {
-                      maxLength: emailAndPassword?.maxPasswordLength,
-                      maxLengthMessage: localization.auth.tooLong.replace(
-                        '{{max}}',
-                        String(emailAndPassword?.maxPasswordLength)
-                      ),
-                      minLength: emailAndPassword?.minPasswordLength,
-                      minLengthMessage: localization.auth.tooShort.replace(
-                        '{{min}}',
-                        String(emailAndPassword?.minPasswordLength)
-                      ),
-                      requiredMessage: localization.auth.fieldRequired
-                    }) ??
+                    validateAuthPassword(
+                      value,
+                      emailAndPassword,
+                      localization.auth
+                    ) ??
                     validateMatchingValue(
                       value,
                       fieldApi.form.getFieldValue('password'),

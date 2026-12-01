@@ -5,8 +5,7 @@ import {
   authMutationKeys,
   getAuthErrorCode,
   getAuthLinkURL,
-  validateEmailAddress,
-  validateStringLength
+  validateEmailAddress
 } from '@vezham/auth-ui-core'
 import {
   isPasskeyAutoFillEnabled,
@@ -36,6 +35,7 @@ import {
 import { isAuthFormFieldInvalid, useAuthForm } from './auth-form'
 import { FieldSeparator } from './field-separator'
 import { useSignInContinuation } from './lib/use-sign-in-continuation'
+import { validateAuthPassword } from './password-validation'
 import { LastUsedBadge } from './plugins/last-login-method/last-used-badge'
 import { ProviderButtons, type SocialLayout } from './provider-buttons'
 import { ReauthenticationNotice } from './reauthentication'
@@ -230,19 +230,11 @@ export const SignIn = ({
                 name="password"
                 validators={{
                   onChange: ({ value }) =>
-                    validateStringLength(value, {
-                      maxLength: emailAndPassword?.maxPasswordLength,
-                      maxLengthMessage: localization.auth.tooLong.replace(
-                        '{{max}}',
-                        String(emailAndPassword?.maxPasswordLength)
-                      ),
-                      minLength: emailAndPassword?.minPasswordLength,
-                      minLengthMessage: localization.auth.tooShort.replace(
-                        '{{min}}',
-                        String(emailAndPassword?.minPasswordLength)
-                      ),
-                      requiredMessage: localization.auth.fieldRequired
-                    })
+                    validateAuthPassword(
+                      value,
+                      emailAndPassword,
+                      localization.auth
+                    )
                 }}>
                 {field => (
                   <TextField

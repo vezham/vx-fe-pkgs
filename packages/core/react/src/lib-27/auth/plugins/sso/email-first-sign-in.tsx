@@ -7,8 +7,7 @@ import {
   getAuthCallbackURL,
   getAuthErrorCode,
   getAuthLinkURL,
-  validateEmailAddress,
-  validateStringLength
+  validateEmailAddress
 } from '@vezham/auth-ui-core'
 import {
   type PasskeyAuthClient,
@@ -53,6 +52,7 @@ import {
 } from '../../auth-form'
 import { FieldSeparator } from '../../field-separator'
 import { useSignInContinuation } from '../../lib/use-sign-in-continuation'
+import { validateAuthPassword } from '../../password-validation'
 import { ProviderButtons, type SocialLayout } from '../../provider-buttons'
 import { ReauthenticationNotice } from '../../reauthentication'
 
@@ -222,19 +222,11 @@ const renderEmailFirstSignInCard = ({
                   name="password"
                   validators={{
                     onChange: ({ value }) =>
-                      validateStringLength(value, {
-                        maxLength: emailAndPassword.maxPasswordLength,
-                        maxLengthMessage: localization.auth.tooLong.replace(
-                          '{{max}}',
-                          String(emailAndPassword.maxPasswordLength)
-                        ),
-                        minLength: emailAndPassword.minPasswordLength,
-                        minLengthMessage: localization.auth.tooShort.replace(
-                          '{{min}}',
-                          String(emailAndPassword.minPasswordLength)
-                        ),
-                        requiredMessage: localization.auth.fieldRequired
-                      })
+                      validateAuthPassword(
+                        value,
+                        emailAndPassword,
+                        localization.auth
+                      )
                   }}>
                   {field => (
                     <TextField
