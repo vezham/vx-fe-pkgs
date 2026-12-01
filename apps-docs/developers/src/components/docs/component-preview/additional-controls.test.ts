@@ -6,22 +6,41 @@ import { additionalControls } from './additional-controls'
 import { renderDemoSource } from './demo-controls'
 
 const syntaxErrors = (source: string, name: string) => {
-  const file = ts.createSourceFile(`${name}.tsx`, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
-  return (file as ts.SourceFile & { parseDiagnostics: readonly ts.Diagnostic[] }).parseDiagnostics
-    .map(diagnostic => ts.flattenDiagnosticMessageText(diagnostic.messageText, '\n'))
+  const file = ts.createSourceFile(
+    `${name}.tsx`,
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX
+  )
+  return (
+    file as ts.SourceFile & { parseDiagnostics: readonly ts.Diagnostic[] }
+  ).parseDiagnostics.map(diagnostic =>
+    ts.flattenDiagnosticMessageText(diagnostic.messageText, '\n')
+  )
 }
 
 const pages = {
-  'number-field-disabled': 'docs-react-v3/web/components/(forms)/number-field.mdx',
-  'number-field-full-width': 'docs-react-v3/web/components/(forms)/number-field.mdx',
-  'number-field-on-surface': 'docs-react-v3/web/components/(forms)/number-field.mdx',
-  'number-field-required': 'docs-react-v3/web/components/(forms)/number-field.mdx',
-  'number-field-validation': 'docs-react-v3/web/components/(forms)/number-field.mdx',
-  'number-field-variants': 'docs-react-v3/web/components/(forms)/number-field.mdx',
-  'number-field-with-description': 'docs-react-v3/web/components/(forms)/number-field.mdx',
-  'number-field-with-format-options': 'docs-react-v3/web/components/(forms)/number-field.mdx',
-  'number-field-with-step': 'docs-react-v3/web/components/(forms)/number-field.mdx',
-  'number-field-with-validation': 'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-disabled':
+    'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-full-width':
+    'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-on-surface':
+    'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-required':
+    'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-validation':
+    'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-variants':
+    'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-with-description':
+    'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-with-format-options':
+    'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-with-step':
+    'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-with-validation':
+    'docs-react-v3/web/components/(forms)/number-field.mdx',
   'toast-simple': 'docs-react-v3/web/components/(overlays)/toast.mdx',
   'toast-callbacks': 'docs-react-v3/web/components/(overlays)/toast.mdx',
   'toast-custom-indicator': 'docs-react-v3/web/components/(overlays)/toast.mdx',
@@ -32,19 +51,32 @@ const pages = {
   'toast-custom-toast': 'docs-react-v3/web/components/(overlays)/toast.mdx',
   'toast-expanded': 'docs-react-v3/web/components/(overlays)/toast.mdx',
   'toast-placements': 'docs-react-v3/web/components/(overlays)/toast.mdx',
-  'typography-custom-styles': 'docs-react-v3/web/components/(typography)/typography.mdx',
-  'typography-primitives': 'docs-react-v3/web/components/(typography)/typography.mdx',
-  'typography-prose': 'docs-react-v3/web/components/(typography)/typography.mdx',
-  'pro-markdown-with-streamdown': 'docs-react-pro-v3/web/components/(ai)/markdown.mdx',
-  'react-notebook-default': 'docs-react/web/layouts/(documentation)/notebook.mdx',
-  'react-notebook-custom-controls': 'docs-react/web/layouts/(documentation)/notebook.mdx',
-  'typography-render-props': 'docs-react-v3/web/components/(typography)/typography.mdx',
-  'typography-typography-scale': 'docs-react-v3/web/components/(typography)/typography.mdx',
-  'color-picker-controlled': 'docs-react-v3/web/components/(colors)/color-picker.mdx',
-  'color-picker-custom-styles': 'docs-react-v3/web/components/(colors)/color-picker.mdx',
-  'color-picker-with-fields': 'docs-react-v3/web/components/(colors)/color-picker.mdx',
-  'color-picker-with-sliders': 'docs-react-v3/web/components/(colors)/color-picker.mdx',
-  'color-picker-with-swatches': 'docs-react-v3/web/components/(colors)/color-picker.mdx',
+  'typography-custom-styles':
+    'docs-react-v3/web/components/(typography)/typography.mdx',
+  'typography-primitives':
+    'docs-react-v3/web/components/(typography)/typography.mdx',
+  'typography-prose':
+    'docs-react-v3/web/components/(typography)/typography.mdx',
+  'pro-markdown-with-streamdown':
+    'docs-react-pro-v3/web/components/(ai)/markdown.mdx',
+  'react-notebook-default':
+    'docs-react/web/layouts/(documentation)/notebook.mdx',
+  'react-notebook-custom-controls':
+    'docs-react/web/layouts/(documentation)/notebook.mdx',
+  'typography-render-props':
+    'docs-react-v3/web/components/(typography)/typography.mdx',
+  'typography-typography-scale':
+    'docs-react-v3/web/components/(typography)/typography.mdx',
+  'color-picker-controlled':
+    'docs-react-v3/web/components/(colors)/color-picker.mdx',
+  'color-picker-custom-styles':
+    'docs-react-v3/web/components/(colors)/color-picker.mdx',
+  'color-picker-with-fields':
+    'docs-react-v3/web/components/(colors)/color-picker.mdx',
+  'color-picker-with-sliders':
+    'docs-react-v3/web/components/(colors)/color-picker.mdx',
+  'color-picker-with-swatches':
+    'docs-react-v3/web/components/(colors)/color-picker.mdx',
   'input-controlled': 'docs-react-v3/web/components/(forms)/input.mdx',
   'input-custom-styles': 'docs-react-v3/web/components/(forms)/input.mdx',
   'input-full-width': 'docs-react-v3/web/components/(forms)/input.mdx',
@@ -52,940 +84,1743 @@ const pages = {
   'input-types': 'docs-react-v3/web/components/(forms)/input.mdx',
   'input-variants': 'docs-react-v3/web/components/(forms)/input.mdx',
   'textarea-controlled': 'docs-react-v3/web/components/(forms)/text-area.mdx',
-  'text-area-custom-styles': 'docs-react-v3/web/components/(forms)/text-area.mdx',
+  'text-area-custom-styles':
+    'docs-react-v3/web/components/(forms)/text-area.mdx',
   'textarea-full-width': 'docs-react-v3/web/components/(forms)/text-area.mdx',
   'textarea-on-surface': 'docs-react-v3/web/components/(forms)/text-area.mdx',
   'textarea-rows': 'docs-react-v3/web/components/(forms)/text-area.mdx',
   'textarea-variants': 'docs-react-v3/web/components/(forms)/text-area.mdx',
-  'toggle-button-controlled': 'docs-react-v3/web/components/(buttons)/toggle-button.mdx',
-  'toggle-button-custom-styles': 'docs-react-v3/web/components/(buttons)/toggle-button.mdx',
-  'toggle-button-disabled': 'docs-react-v3/web/components/(buttons)/toggle-button.mdx',
-  'toggle-button-icon-only': 'docs-react-v3/web/components/(buttons)/toggle-button.mdx',
-  'toggle-button-sizes': 'docs-react-v3/web/components/(buttons)/toggle-button.mdx',
-  'toggle-button-variants': 'docs-react-v3/web/components/(buttons)/toggle-button.mdx',
+  'toggle-button-controlled':
+    'docs-react-v3/web/components/(buttons)/toggle-button.mdx',
+  'toggle-button-custom-styles':
+    'docs-react-v3/web/components/(buttons)/toggle-button.mdx',
+  'toggle-button-disabled':
+    'docs-react-v3/web/components/(buttons)/toggle-button.mdx',
+  'toggle-button-icon-only':
+    'docs-react-v3/web/components/(buttons)/toggle-button.mdx',
+  'toggle-button-sizes':
+    'docs-react-v3/web/components/(buttons)/toggle-button.mdx',
+  'toggle-button-variants':
+    'docs-react-v3/web/components/(buttons)/toggle-button.mdx',
   'spinner-colors': 'docs-react-v3/web/components/(feedback)/spinner.mdx',
-  'spinner-custom-styles': 'docs-react-v3/web/components/(feedback)/spinner.mdx',
+  'spinner-custom-styles':
+    'docs-react-v3/web/components/(feedback)/spinner.mdx',
   'spinner-sizes': 'docs-react-v3/web/components/(feedback)/spinner.mdx',
   'spinner-speed': 'docs-react-v3/web/components/(feedback)/spinner.mdx',
-  'modal-backdrop-variants': 'docs-react-v3/web/components/(overlays)/modal.mdx',
+  'modal-backdrop-variants':
+    'docs-react-v3/web/components/(overlays)/modal.mdx',
   'modal-close-methods': 'docs-react-v3/web/components/(overlays)/modal.mdx',
   'modal-controlled': 'docs-react-v3/web/components/(overlays)/modal.mdx',
-  'modal-custom-animations': 'docs-react-v3/web/components/(overlays)/modal.mdx',
+  'modal-custom-animations':
+    'docs-react-v3/web/components/(overlays)/modal.mdx',
   'modal-custom-backdrop': 'docs-react-v3/web/components/(overlays)/modal.mdx',
   'modal-custom-portal': 'docs-react-v3/web/components/(overlays)/modal.mdx',
   'modal-custom-styles': 'docs-react-v3/web/components/(overlays)/modal.mdx',
   'modal-custom-trigger': 'docs-react-v3/web/components/(overlays)/modal.mdx',
   'modal-dismiss-behavior': 'docs-react-v3/web/components/(overlays)/modal.mdx',
   'modal-placements': 'docs-react-v3/web/components/(overlays)/modal.mdx',
-  'modal-scroll-comparison': 'docs-react-v3/web/components/(overlays)/modal.mdx',
+  'modal-scroll-comparison':
+    'docs-react-v3/web/components/(overlays)/modal.mdx',
   'modal-sizes': 'docs-react-v3/web/components/(overlays)/modal.mdx',
   'modal-with-form': 'docs-react-v3/web/components/(overlays)/modal.mdx',
-  'alert-dialog-backdrop-variants': 'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
-  'alert-dialog-close-methods': 'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
-  'alert-dialog-controlled': 'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
-  'alert-dialog-custom-animations': 'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
-  'alert-dialog-custom-backdrop': 'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
-  'alert-dialog-custom-icon': 'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
-  'alert-dialog-custom-portal': 'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
-  'alert-dialog-custom-styles': 'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
-  'alert-dialog-custom-trigger': 'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
-  'alert-dialog-dismiss-behavior': 'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
-  'alert-dialog-placements': 'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
-  'alert-dialog-sizes': 'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
-  'alert-dialog-statuses': 'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
-  'drawer-backdrop-variants': 'docs-react-v3/web/components/(overlays)/drawer.mdx',
+  'alert-dialog-backdrop-variants':
+    'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
+  'alert-dialog-close-methods':
+    'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
+  'alert-dialog-controlled':
+    'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
+  'alert-dialog-custom-animations':
+    'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
+  'alert-dialog-custom-backdrop':
+    'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
+  'alert-dialog-custom-icon':
+    'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
+  'alert-dialog-custom-portal':
+    'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
+  'alert-dialog-custom-styles':
+    'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
+  'alert-dialog-custom-trigger':
+    'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
+  'alert-dialog-dismiss-behavior':
+    'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
+  'alert-dialog-placements':
+    'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
+  'alert-dialog-sizes':
+    'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
+  'alert-dialog-statuses':
+    'docs-react-v3/web/components/(overlays)/alert-dialog.mdx',
+  'drawer-backdrop-variants':
+    'docs-react-v3/web/components/(overlays)/drawer.mdx',
   'drawer-controlled': 'docs-react-v3/web/components/(overlays)/drawer.mdx',
   'drawer-custom-styles': 'docs-react-v3/web/components/(overlays)/drawer.mdx',
   'drawer-navigation': 'docs-react-v3/web/components/(overlays)/drawer.mdx',
-  'drawer-non-dismissable': 'docs-react-v3/web/components/(overlays)/drawer.mdx',
+  'drawer-non-dismissable':
+    'docs-react-v3/web/components/(overlays)/drawer.mdx',
   'drawer-placements': 'docs-react-v3/web/components/(overlays)/drawer.mdx',
-  'drawer-scrollable-content': 'docs-react-v3/web/components/(overlays)/drawer.mdx',
+  'drawer-scrollable-content':
+    'docs-react-v3/web/components/(overlays)/drawer.mdx',
   'drawer-with-form': 'docs-react-v3/web/components/(overlays)/drawer.mdx',
-  'progress-bar-colors': 'docs-react-v3/web/components/(feedback)/progress-bar.mdx',
-  'progress-bar-custom-styles': 'docs-react-v3/web/components/(feedback)/progress-bar.mdx',
-  'progress-bar-custom-value': 'docs-react-v3/web/components/(feedback)/progress-bar.mdx',
-  'progress-bar-indeterminate': 'docs-react-v3/web/components/(feedback)/progress-bar.mdx',
-  'progress-bar-sizes': 'docs-react-v3/web/components/(feedback)/progress-bar.mdx',
-  'progress-bar-without-label': 'docs-react-v3/web/components/(feedback)/progress-bar.mdx',
-  'progress-circle-colors': 'docs-react-v3/web/components/(feedback)/progress-circle.mdx',
-  'progress-circle-custom-styles': 'docs-react-v3/web/components/(feedback)/progress-circle.mdx',
-  'progress-circle-custom-svg': 'docs-react-v3/web/components/(feedback)/progress-circle.mdx',
-  'progress-circle-indeterminate': 'docs-react-v3/web/components/(feedback)/progress-circle.mdx',
-  'progress-circle-sizes': 'docs-react-v3/web/components/(feedback)/progress-circle.mdx',
-  'progress-circle-with-label': 'docs-react-v3/web/components/(feedback)/progress-circle.mdx',
+  'progress-bar-colors':
+    'docs-react-v3/web/components/(feedback)/progress-bar.mdx',
+  'progress-bar-custom-styles':
+    'docs-react-v3/web/components/(feedback)/progress-bar.mdx',
+  'progress-bar-custom-value':
+    'docs-react-v3/web/components/(feedback)/progress-bar.mdx',
+  'progress-bar-indeterminate':
+    'docs-react-v3/web/components/(feedback)/progress-bar.mdx',
+  'progress-bar-sizes':
+    'docs-react-v3/web/components/(feedback)/progress-bar.mdx',
+  'progress-bar-without-label':
+    'docs-react-v3/web/components/(feedback)/progress-bar.mdx',
+  'progress-circle-colors':
+    'docs-react-v3/web/components/(feedback)/progress-circle.mdx',
+  'progress-circle-custom-styles':
+    'docs-react-v3/web/components/(feedback)/progress-circle.mdx',
+  'progress-circle-custom-svg':
+    'docs-react-v3/web/components/(feedback)/progress-circle.mdx',
+  'progress-circle-indeterminate':
+    'docs-react-v3/web/components/(feedback)/progress-circle.mdx',
+  'progress-circle-sizes':
+    'docs-react-v3/web/components/(feedback)/progress-circle.mdx',
+  'progress-circle-with-label':
+    'docs-react-v3/web/components/(feedback)/progress-circle.mdx',
   'meter-colors': 'docs-react-v3/web/components/(feedback)/meter.mdx',
   'meter-custom-styles': 'docs-react-v3/web/components/(feedback)/meter.mdx',
   'meter-custom-value': 'docs-react-v3/web/components/(feedback)/meter.mdx',
   'meter-sizes': 'docs-react-v3/web/components/(feedback)/meter.mdx',
   'meter-without-label': 'docs-react-v3/web/components/(feedback)/meter.mdx',
-  'color-slider-alpha-channel': 'docs-react-v3/web/components/(colors)/color-slider.mdx',
-  'color-slider-channels': 'docs-react-v3/web/components/(colors)/color-slider.mdx',
-  'color-slider-controlled': 'docs-react-v3/web/components/(colors)/color-slider.mdx',
-  'color-slider-custom-styles': 'docs-react-v3/web/components/(colors)/color-slider.mdx',
-  'color-slider-disabled': 'docs-react-v3/web/components/(colors)/color-slider.mdx',
-  'color-slider-render-function': 'docs-react-v3/web/components/(colors)/color-slider.mdx',
-  'color-slider-rgb-channels': 'docs-react-v3/web/components/(colors)/color-slider.mdx',
-  'color-slider-vertical': 'docs-react-v3/web/components/(colors)/color-slider.mdx',
-  'color-area-controlled': 'docs-react-v3/web/components/(colors)/color-area.mdx',
-  'color-area-custom-styles': 'docs-react-v3/web/components/(colors)/color-area.mdx',
+  'color-slider-alpha-channel':
+    'docs-react-v3/web/components/(colors)/color-slider.mdx',
+  'color-slider-channels':
+    'docs-react-v3/web/components/(colors)/color-slider.mdx',
+  'color-slider-controlled':
+    'docs-react-v3/web/components/(colors)/color-slider.mdx',
+  'color-slider-custom-styles':
+    'docs-react-v3/web/components/(colors)/color-slider.mdx',
+  'color-slider-disabled':
+    'docs-react-v3/web/components/(colors)/color-slider.mdx',
+  'color-slider-render-function':
+    'docs-react-v3/web/components/(colors)/color-slider.mdx',
+  'color-slider-rgb-channels':
+    'docs-react-v3/web/components/(colors)/color-slider.mdx',
+  'color-slider-vertical':
+    'docs-react-v3/web/components/(colors)/color-slider.mdx',
+  'color-area-controlled':
+    'docs-react-v3/web/components/(colors)/color-area.mdx',
+  'color-area-custom-styles':
+    'docs-react-v3/web/components/(colors)/color-area.mdx',
   'color-area-disabled': 'docs-react-v3/web/components/(colors)/color-area.mdx',
-  'color-area-render-function': 'docs-react-v3/web/components/(colors)/color-area.mdx',
-  'color-area-space-and-channels': 'docs-react-v3/web/components/(colors)/color-area.mdx',
-  'color-area-with-dots': 'docs-react-v3/web/components/(colors)/color-area.mdx',
-  'color-swatch-accessibility': 'docs-react-v3/web/components/(colors)/color-swatch.mdx',
-  'color-swatch-custom-styles': 'docs-react-v3/web/components/(colors)/color-swatch.mdx',
-  'color-swatch-render-function': 'docs-react-v3/web/components/(colors)/color-swatch.mdx',
-  'color-swatch-shapes': 'docs-react-v3/web/components/(colors)/color-swatch.mdx',
-  'color-swatch-sizes': 'docs-react-v3/web/components/(colors)/color-swatch.mdx',
-  'color-swatch-transparency': 'docs-react-v3/web/components/(colors)/color-swatch.mdx',
-  'color-swatch-picker-controlled': 'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
-  'color-swatch-picker-custom-indicator': 'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
-  'color-swatch-picker-custom-styles': 'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
-  'color-swatch-picker-default-value': 'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
-  'color-swatch-picker-disabled': 'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
-  'color-swatch-picker-render-function': 'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
-  'color-swatch-picker-sizes': 'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
-  'color-swatch-picker-stack-layout': 'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
-  'color-swatch-picker-variants': 'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
-  'toggle-button-group-attached': 'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
-  'toggle-button-group-controlled': 'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
-  'toggle-button-group-custom-styles': 'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
-  'toggle-button-group-disabled': 'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
-  'toggle-button-group-full-width': 'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
-  'toggle-button-group-orientation': 'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
-  'toggle-button-group-selection-mode': 'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
-  'toggle-button-group-sizes': 'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
-  'toggle-button-group-without-separator': 'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
-  'color-field-channel-editing': 'docs-react-v3/web/components/(colors)/color-field.mdx',
-  'color-field-controlled': 'docs-react-v3/web/components/(colors)/color-field.mdx',
-  'color-field-custom-styles': 'docs-react-v3/web/components/(colors)/color-field.mdx',
-  'color-field-disabled': 'docs-react-v3/web/components/(colors)/color-field.mdx',
-  'color-field-form-example': 'docs-react-v3/web/components/(colors)/color-field.mdx',
-  'color-field-full-width': 'docs-react-v3/web/components/(colors)/color-field.mdx',
-  'color-field-invalid': 'docs-react-v3/web/components/(colors)/color-field.mdx',
-  'color-field-on-surface': 'docs-react-v3/web/components/(colors)/color-field.mdx',
-  'color-field-render-function': 'docs-react-v3/web/components/(colors)/color-field.mdx',
-  'color-field-required': 'docs-react-v3/web/components/(colors)/color-field.mdx',
-  'color-field-variants': 'docs-react-v3/web/components/(colors)/color-field.mdx',
-  'color-field-with-description': 'docs-react-v3/web/components/(colors)/color-field.mdx',
+  'color-area-render-function':
+    'docs-react-v3/web/components/(colors)/color-area.mdx',
+  'color-area-space-and-channels':
+    'docs-react-v3/web/components/(colors)/color-area.mdx',
+  'color-area-with-dots':
+    'docs-react-v3/web/components/(colors)/color-area.mdx',
+  'color-swatch-accessibility':
+    'docs-react-v3/web/components/(colors)/color-swatch.mdx',
+  'color-swatch-custom-styles':
+    'docs-react-v3/web/components/(colors)/color-swatch.mdx',
+  'color-swatch-render-function':
+    'docs-react-v3/web/components/(colors)/color-swatch.mdx',
+  'color-swatch-shapes':
+    'docs-react-v3/web/components/(colors)/color-swatch.mdx',
+  'color-swatch-sizes':
+    'docs-react-v3/web/components/(colors)/color-swatch.mdx',
+  'color-swatch-transparency':
+    'docs-react-v3/web/components/(colors)/color-swatch.mdx',
+  'color-swatch-picker-controlled':
+    'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
+  'color-swatch-picker-custom-indicator':
+    'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
+  'color-swatch-picker-custom-styles':
+    'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
+  'color-swatch-picker-default-value':
+    'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
+  'color-swatch-picker-disabled':
+    'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
+  'color-swatch-picker-render-function':
+    'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
+  'color-swatch-picker-sizes':
+    'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
+  'color-swatch-picker-stack-layout':
+    'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
+  'color-swatch-picker-variants':
+    'docs-react-v3/web/components/(colors)/color-swatch-picker.mdx',
+  'toggle-button-group-attached':
+    'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
+  'toggle-button-group-controlled':
+    'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
+  'toggle-button-group-custom-styles':
+    'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
+  'toggle-button-group-disabled':
+    'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
+  'toggle-button-group-full-width':
+    'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
+  'toggle-button-group-orientation':
+    'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
+  'toggle-button-group-selection-mode':
+    'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
+  'toggle-button-group-sizes':
+    'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
+  'toggle-button-group-without-separator':
+    'docs-react-v3/web/components/(buttons)/toggle-button-group.mdx',
+  'color-field-channel-editing':
+    'docs-react-v3/web/components/(colors)/color-field.mdx',
+  'color-field-controlled':
+    'docs-react-v3/web/components/(colors)/color-field.mdx',
+  'color-field-custom-styles':
+    'docs-react-v3/web/components/(colors)/color-field.mdx',
+  'color-field-disabled':
+    'docs-react-v3/web/components/(colors)/color-field.mdx',
+  'color-field-form-example':
+    'docs-react-v3/web/components/(colors)/color-field.mdx',
+  'color-field-full-width':
+    'docs-react-v3/web/components/(colors)/color-field.mdx',
+  'color-field-invalid':
+    'docs-react-v3/web/components/(colors)/color-field.mdx',
+  'color-field-on-surface':
+    'docs-react-v3/web/components/(colors)/color-field.mdx',
+  'color-field-render-function':
+    'docs-react-v3/web/components/(colors)/color-field.mdx',
+  'color-field-required':
+    'docs-react-v3/web/components/(colors)/color-field.mdx',
+  'color-field-variants':
+    'docs-react-v3/web/components/(colors)/color-field.mdx',
+  'color-field-with-description':
+    'docs-react-v3/web/components/(colors)/color-field.mdx',
   'textfield-controlled': 'docs-react-v3/web/components/(forms)/text-field.mdx',
-  'text-field-custom-styles': 'docs-react-v3/web/components/(forms)/text-field.mdx',
+  'text-field-custom-styles':
+    'docs-react-v3/web/components/(forms)/text-field.mdx',
   'textfield-disabled': 'docs-react-v3/web/components/(forms)/text-field.mdx',
   'textfield-full-width': 'docs-react-v3/web/components/(forms)/text-field.mdx',
-  'textfield-input-types': 'docs-react-v3/web/components/(forms)/text-field.mdx',
+  'textfield-input-types':
+    'docs-react-v3/web/components/(forms)/text-field.mdx',
   'textfield-on-surface': 'docs-react-v3/web/components/(forms)/text-field.mdx',
-  'textfield-render-function': 'docs-react-v3/web/components/(forms)/text-field.mdx',
+  'textfield-render-function':
+    'docs-react-v3/web/components/(forms)/text-field.mdx',
   'textfield-required': 'docs-react-v3/web/components/(forms)/text-field.mdx',
   'textfield-textarea': 'docs-react-v3/web/components/(forms)/text-field.mdx',
   'textfield-validation': 'docs-react-v3/web/components/(forms)/text-field.mdx',
-  'textfield-with-description': 'docs-react-v3/web/components/(forms)/text-field.mdx',
+  'textfield-with-description':
+    'docs-react-v3/web/components/(forms)/text-field.mdx',
   'textfield-with-error': 'docs-react-v3/web/components/(forms)/text-field.mdx',
-  'radio-group-controlled': 'docs-react-v3/web/components/(forms)/radio-group.mdx',
-  'radio-group-custom-indicator': 'docs-react-v3/web/components/(forms)/radio-group.mdx',
-  'radio-group-custom-styles': 'docs-react-v3/web/components/(forms)/radio-group.mdx',
-  'radio-group-delivery-and-payment': 'docs-react-v3/web/components/(forms)/radio-group.mdx',
-  'radio-group-disabled': 'docs-react-v3/web/components/(forms)/radio-group.mdx',
-  'radio-group-horizontal': 'docs-react-v3/web/components/(forms)/radio-group.mdx',
-  'radio-group-on-surface': 'docs-react-v3/web/components/(forms)/radio-group.mdx',
-  'radio-group-render-function': 'docs-react-v3/web/components/(forms)/radio-group.mdx',
-  'radio-group-uncontrolled': 'docs-react-v3/web/components/(forms)/radio-group.mdx',
-  'radio-group-validation': 'docs-react-v3/web/components/(forms)/radio-group.mdx',
-  'radio-group-variants': 'docs-react-v3/web/components/(forms)/radio-group.mdx',
+  'radio-group-controlled':
+    'docs-react-v3/web/components/(forms)/radio-group.mdx',
+  'radio-group-custom-indicator':
+    'docs-react-v3/web/components/(forms)/radio-group.mdx',
+  'radio-group-custom-styles':
+    'docs-react-v3/web/components/(forms)/radio-group.mdx',
+  'radio-group-delivery-and-payment':
+    'docs-react-v3/web/components/(forms)/radio-group.mdx',
+  'radio-group-disabled':
+    'docs-react-v3/web/components/(forms)/radio-group.mdx',
+  'radio-group-horizontal':
+    'docs-react-v3/web/components/(forms)/radio-group.mdx',
+  'radio-group-on-surface':
+    'docs-react-v3/web/components/(forms)/radio-group.mdx',
+  'radio-group-render-function':
+    'docs-react-v3/web/components/(forms)/radio-group.mdx',
+  'radio-group-uncontrolled':
+    'docs-react-v3/web/components/(forms)/radio-group.mdx',
+  'radio-group-validation':
+    'docs-react-v3/web/components/(forms)/radio-group.mdx',
+  'radio-group-variants':
+    'docs-react-v3/web/components/(forms)/radio-group.mdx',
   'switch-controlled': 'docs-react-v3/web/components/(controls)/switch.mdx',
   'switch-custom-styles': 'docs-react-v3/web/components/(controls)/switch.mdx',
-  'switch-default-selected': 'docs-react-v3/web/components/(controls)/switch.mdx',
+  'switch-default-selected':
+    'docs-react-v3/web/components/(controls)/switch.mdx',
   'switch-disabled': 'docs-react-v3/web/components/(controls)/switch.mdx',
   'switch-form': 'docs-react-v3/web/components/(controls)/switch.mdx',
-  'switch-group-horizontal': 'docs-react-v3/web/components/(controls)/switch.mdx',
+  'switch-group-horizontal':
+    'docs-react-v3/web/components/(controls)/switch.mdx',
   'switch-group': 'docs-react-v3/web/components/(controls)/switch.mdx',
   'switch-label-position': 'docs-react-v3/web/components/(controls)/switch.mdx',
-  'switch-render-function': 'docs-react-v3/web/components/(controls)/switch.mdx',
+  'switch-render-function':
+    'docs-react-v3/web/components/(controls)/switch.mdx',
   'switch-render-props': 'docs-react-v3/web/components/(controls)/switch.mdx',
   'switch-sizes': 'docs-react-v3/web/components/(controls)/switch.mdx',
-  'switch-with-description': 'docs-react-v3/web/components/(controls)/switch.mdx',
+  'switch-with-description':
+    'docs-react-v3/web/components/(controls)/switch.mdx',
   'switch-with-icons': 'docs-react-v3/web/components/(controls)/switch.mdx',
   'switch-without-label': 'docs-react-v3/web/components/(controls)/switch.mdx',
-  'search-field-controlled': 'docs-react-v3/web/components/(forms)/search-field.mdx',
-  'search-field-custom-icons': 'docs-react-v3/web/components/(forms)/search-field.mdx',
-  'search-field-custom-styles': 'docs-react-v3/web/components/(forms)/search-field.mdx',
-  'search-field-disabled': 'docs-react-v3/web/components/(forms)/search-field.mdx',
-  'search-field-form-example': 'docs-react-v3/web/components/(forms)/search-field.mdx',
-  'search-field-full-width': 'docs-react-v3/web/components/(forms)/search-field.mdx',
-  'search-field-on-surface': 'docs-react-v3/web/components/(forms)/search-field.mdx',
-  'search-field-render-function': 'docs-react-v3/web/components/(forms)/search-field.mdx',
-  'search-field-required': 'docs-react-v3/web/components/(forms)/search-field.mdx',
-  'search-field-validation': 'docs-react-v3/web/components/(forms)/search-field.mdx',
-  'search-field-variants': 'docs-react-v3/web/components/(forms)/search-field.mdx',
-  'search-field-with-description': 'docs-react-v3/web/components/(forms)/search-field.mdx',
-  'search-field-with-keyboard-shortcut': 'docs-react-v3/web/components/(forms)/search-field.mdx',
-  'search-field-with-validation': 'docs-react-v3/web/components/(forms)/search-field.mdx',
+  'search-field-controlled':
+    'docs-react-v3/web/components/(forms)/search-field.mdx',
+  'search-field-custom-icons':
+    'docs-react-v3/web/components/(forms)/search-field.mdx',
+  'search-field-custom-styles':
+    'docs-react-v3/web/components/(forms)/search-field.mdx',
+  'search-field-disabled':
+    'docs-react-v3/web/components/(forms)/search-field.mdx',
+  'search-field-form-example':
+    'docs-react-v3/web/components/(forms)/search-field.mdx',
+  'search-field-full-width':
+    'docs-react-v3/web/components/(forms)/search-field.mdx',
+  'search-field-on-surface':
+    'docs-react-v3/web/components/(forms)/search-field.mdx',
+  'search-field-render-function':
+    'docs-react-v3/web/components/(forms)/search-field.mdx',
+  'search-field-required':
+    'docs-react-v3/web/components/(forms)/search-field.mdx',
+  'search-field-validation':
+    'docs-react-v3/web/components/(forms)/search-field.mdx',
+  'search-field-variants':
+    'docs-react-v3/web/components/(forms)/search-field.mdx',
+  'search-field-with-description':
+    'docs-react-v3/web/components/(forms)/search-field.mdx',
+  'search-field-with-keyboard-shortcut':
+    'docs-react-v3/web/components/(forms)/search-field.mdx',
+  'search-field-with-validation':
+    'docs-react-v3/web/components/(forms)/search-field.mdx',
   'checkbox-controlled': 'docs-react-v3/web/components/(forms)/checkbox.mdx',
-  'checkbox-custom-indicator': 'docs-react-v3/web/components/(forms)/checkbox.mdx',
+  'checkbox-custom-indicator':
+    'docs-react-v3/web/components/(forms)/checkbox.mdx',
   'checkbox-custom-styles': 'docs-react-v3/web/components/(forms)/checkbox.mdx',
-  'checkbox-default-selected': 'docs-react-v3/web/components/(forms)/checkbox.mdx',
+  'checkbox-default-selected':
+    'docs-react-v3/web/components/(forms)/checkbox.mdx',
   'checkbox-disabled': 'docs-react-v3/web/components/(forms)/checkbox.mdx',
-  'checkbox-external-label': 'docs-react-v3/web/components/(forms)/checkbox.mdx',
+  'checkbox-external-label':
+    'docs-react-v3/web/components/(forms)/checkbox.mdx',
   'checkbox-form': 'docs-react-v3/web/components/(forms)/checkbox.mdx',
   'checkbox-full-rounded': 'docs-react-v3/web/components/(forms)/checkbox.mdx',
   'checkbox-indeterminate': 'docs-react-v3/web/components/(forms)/checkbox.mdx',
   'checkbox-invalid': 'docs-react-v3/web/components/(forms)/checkbox.mdx',
-  'checkbox-render-function': 'docs-react-v3/web/components/(forms)/checkbox.mdx',
+  'checkbox-render-function':
+    'docs-react-v3/web/components/(forms)/checkbox.mdx',
   'checkbox-render-props': 'docs-react-v3/web/components/(forms)/checkbox.mdx',
   'checkbox-variants': 'docs-react-v3/web/components/(forms)/checkbox.mdx',
-  'checkbox-with-description': 'docs-react-v3/web/components/(forms)/checkbox.mdx',
-  'number-field-controlled': 'docs-react-v3/web/components/(forms)/number-field.mdx',
-  'number-field-custom-icons': 'docs-react-v3/web/components/(forms)/number-field.mdx',
-  'number-field-custom-styles': 'docs-react-v3/web/components/(forms)/number-field.mdx',
-  'number-field-form-example': 'docs-react-v3/web/components/(forms)/number-field.mdx',
-  'number-field-render-function': 'docs-react-v3/web/components/(forms)/number-field.mdx',
-  'number-field-with-chevrons': 'docs-react-v3/web/components/(forms)/number-field.mdx',
-  'date-range-picker-disabled': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
-  'date-range-picker-form-example': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
-  'date-range-picker-format-options': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
-  'release-date-range-picker-input-container': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
-  'release-button-outline-variant': 'docs-react-v3/web/components/(buttons)/button.mdx',
-  'release-chip-vibrant-palette': 'docs-react-v3/web/components/(data-display)/chip.mdx',
-  'date-range-picker-with-validation': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
-  'date-range-picker-controlled': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
-  'date-range-picker-custom-styles': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
-  'date-range-picker-international-calendar': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
-  'date-range-picker-render-function': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
-  'date-range-picker-with-custom-indicator': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
-  'date-picker-form-example': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
-  'date-picker-format-options': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
-  'date-picker-with-validation': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
-  'date-picker-disabled': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
-  'date-picker-controlled': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
-  'date-picker-custom-styles': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
-  'date-picker-render-function': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
-  'date-picker-with-custom-indicator': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
-  'date-picker-international-calendar': 'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
-  'time-field-disabled': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
-  'time-field-invalid': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
-  'time-field-required': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
-  'time-field-with-validation': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
-  'time-field-form-example': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
-  'time-field-render-function': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
-  'time-field-on-surface': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
-  'time-field-full-width': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
-  'time-field-with-description': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
-  'time-field-controlled': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
-  'time-field-custom-styles': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
-  'time-field-with-prefix-icon': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
-  'time-field-with-suffix-icon': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
-  'time-field-with-prefix-and-suffix': 'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
-  'date-field-granularity': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
-  'date-field-variants': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
-  'date-field-with-validation': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
-  'date-field-disabled': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
-  'date-field-invalid': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
-  'date-field-required': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
-  'date-field-form-example': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
-  'date-field-on-surface': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
-  'date-field-render-function': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
-  'date-field-with-description': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
-  'date-field-full-width': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
-  'date-field-custom-styles': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
-  'date-field-controlled': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
-  'date-field-with-prefix-icon': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
-  'date-field-with-suffix-icon': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
-  'date-field-with-prefix-and-suffix': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
-  'range-calendar-disabled': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-read-only': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-custom-styles': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-default-value': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-multiple-months': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-day-view': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-week-view': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-invalid': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-allows-non-contiguous-ranges': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-anchor-unavailable-dates': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-booking-calendar': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-controlled': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-focused-value': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-unavailable-dates': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-with-indicators': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-year-picker': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-international-calendar': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-min-max-dates': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'range-calendar-weeks-in-month': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
-  'calendar-disabled': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
-  'calendar-read-only': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
-  'calendar-custom-styles': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
-  'calendar-day-view': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
-  'calendar-week-view': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
-  'calendar-international-calendar': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
-  'calendar-multiple-months': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
-  'calendar-weeks-in-month': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
-  'calendar-booking-calendar': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
-  'calendar-controlled': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
-  'calendar-focused-value': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
-  'calendar-min-max-dates': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
-  'calendar-multiple-selection': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
-  'calendar-unavailable-dates': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
-  'calendar-custom-icons': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
-  'calendar-default-value': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
-  'calendar-with-indicators': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
-  'calendar-year-picker': 'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'checkbox-with-description':
+    'docs-react-v3/web/components/(forms)/checkbox.mdx',
+  'number-field-controlled':
+    'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-custom-icons':
+    'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-custom-styles':
+    'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-form-example':
+    'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-render-function':
+    'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-with-chevrons':
+    'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'date-range-picker-disabled':
+    'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'date-range-picker-form-example':
+    'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'date-range-picker-format-options':
+    'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'release-date-range-picker-input-container':
+    'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'release-button-outline-variant':
+    'docs-react-v3/web/components/(buttons)/button.mdx',
+  'release-chip-vibrant-palette':
+    'docs-react-v3/web/components/(data-display)/chip.mdx',
+  'date-range-picker-with-validation':
+    'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'date-range-picker-controlled':
+    'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'date-range-picker-custom-styles':
+    'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'date-range-picker-international-calendar':
+    'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'date-range-picker-render-function':
+    'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'date-range-picker-with-custom-indicator':
+    'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
+  'date-picker-form-example':
+    'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
+  'date-picker-format-options':
+    'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
+  'date-picker-with-validation':
+    'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
+  'date-picker-disabled':
+    'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
+  'date-picker-controlled':
+    'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
+  'date-picker-custom-styles':
+    'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
+  'date-picker-render-function':
+    'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
+  'date-picker-with-custom-indicator':
+    'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
+  'date-picker-international-calendar':
+    'docs-react-v3/web/components/(date-and-time)/date-picker.mdx',
+  'time-field-disabled':
+    'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-invalid':
+    'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-required':
+    'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-with-validation':
+    'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-form-example':
+    'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-render-function':
+    'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-on-surface':
+    'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-full-width':
+    'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-with-description':
+    'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-controlled':
+    'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-custom-styles':
+    'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-with-prefix-icon':
+    'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-with-suffix-icon':
+    'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'time-field-with-prefix-and-suffix':
+    'docs-react-v3/web/components/(date-and-time)/time-field.mdx',
+  'date-field-granularity':
+    'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-variants':
+    'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-with-validation':
+    'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-disabled':
+    'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-invalid':
+    'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-required':
+    'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-form-example':
+    'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-on-surface':
+    'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-render-function':
+    'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-with-description':
+    'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-full-width':
+    'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-custom-styles':
+    'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-controlled':
+    'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-with-prefix-icon':
+    'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-with-suffix-icon':
+    'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-with-prefix-and-suffix':
+    'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'range-calendar-disabled':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-read-only':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-custom-styles':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-default-value':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-multiple-months':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-day-view':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-week-view':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-invalid':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-allows-non-contiguous-ranges':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-anchor-unavailable-dates':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-booking-calendar':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-controlled':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-focused-value':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-unavailable-dates':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-with-indicators':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-year-picker':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-international-calendar':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-min-max-dates':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'range-calendar-weeks-in-month':
+    'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
+  'calendar-disabled':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'calendar-read-only':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'calendar-custom-styles':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'calendar-day-view':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'calendar-week-view':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'calendar-international-calendar':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'calendar-multiple-months':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'calendar-weeks-in-month':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'calendar-booking-calendar':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'calendar-controlled':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'calendar-focused-value':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'calendar-min-max-dates':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'calendar-multiple-selection':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'calendar-unavailable-dates':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'calendar-custom-icons':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'calendar-default-value':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'calendar-with-indicators':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
+  'calendar-year-picker':
+    'docs-react-v3/web/components/(date-and-time)/calendar.mdx',
   'select-disabled': 'docs-react-v3/web/components/(pickers)/select.mdx',
   'select-required': 'docs-react-v3/web/components/(pickers)/select.mdx',
   'select-on-surface': 'docs-react-v3/web/components/(pickers)/select.mdx',
   'select-render-function': 'docs-react-v3/web/components/(pickers)/select.mdx',
   'select-variants': 'docs-react-v3/web/components/(pickers)/select.mdx',
   'select-controlled': 'docs-react-v3/web/components/(pickers)/select.mdx',
-  'select-controlled-multiple': 'docs-react-v3/web/components/(pickers)/select.mdx',
-  'select-controlled-open-state': 'docs-react-v3/web/components/(pickers)/select.mdx',
+  'select-controlled-multiple':
+    'docs-react-v3/web/components/(pickers)/select.mdx',
+  'select-controlled-open-state':
+    'docs-react-v3/web/components/(pickers)/select.mdx',
   'select-custom-styles': 'docs-react-v3/web/components/(pickers)/select.mdx',
   'select-full-width': 'docs-react-v3/web/components/(pickers)/select.mdx',
-  'select-asynchronous-loading': 'docs-react-v3/web/components/(pickers)/select.mdx',
-  'select-custom-indicator': 'docs-react-v3/web/components/(pickers)/select.mdx',
+  'select-asynchronous-loading':
+    'docs-react-v3/web/components/(pickers)/select.mdx',
+  'select-custom-indicator':
+    'docs-react-v3/web/components/(pickers)/select.mdx',
   'select-custom-value': 'docs-react-v3/web/components/(pickers)/select.mdx',
   'select-multiple-select': 'docs-react-v3/web/components/(pickers)/select.mdx',
-  'select-with-clear-button': 'docs-react-v3/web/components/(pickers)/select.mdx',
-  'select-with-description': 'docs-react-v3/web/components/(pickers)/select.mdx',
-  'select-with-disabled-options': 'docs-react-v3/web/components/(pickers)/select.mdx',
+  'select-with-clear-button':
+    'docs-react-v3/web/components/(pickers)/select.mdx',
+  'select-with-description':
+    'docs-react-v3/web/components/(pickers)/select.mdx',
+  'select-with-disabled-options':
+    'docs-react-v3/web/components/(pickers)/select.mdx',
   'select-with-sections': 'docs-react-v3/web/components/(pickers)/select.mdx',
-  'combo-box-form-value': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-validation-behavior': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-menu-trigger': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-render-function': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-custom-validation': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-full-width': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-form-value':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-validation-behavior':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-menu-trigger':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-render-function':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-custom-validation':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-full-width':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
   'combo-box-required': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-on-surface': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-on-surface':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
   'combo-box-disabled': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
   'combo-box-read-only': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-asynchronous-loading': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-controlled-input-value': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-controlled': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-custom-filtering': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-custom-value': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-custom-styles': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-allows-custom-value': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-custom-indicator': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-default-selected-key': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-multiple-selection': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-with-description': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-with-disabled-options': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'combo-box-with-sections': 'docs-react-v3/web/components/(pickers)/combo-box.mdx',
-  'autocomplete-required': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-variants': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-custom-styles': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-full-width': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-disabled': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-user-selection': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-user-selection-multiple': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-tag-group-selection': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-virtualization': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-email-recipients': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-controlled-open-state': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-custom-value': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-with-description': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-multiple-select': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-on-surface': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-location-search': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-allows-empty-collection': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-asynchronous-filtering': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-controlled': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-controlled-multiple': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-custom-indicator': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-with-sections': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
-  'autocomplete-with-disabled-options': 'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'combo-box-asynchronous-loading':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-controlled-input-value':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-controlled':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-custom-filtering':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-custom-value':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-custom-styles':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-allows-custom-value':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-custom-indicator':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-default-selected-key':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-multiple-selection':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-with-description':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-with-disabled-options':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'combo-box-with-sections':
+    'docs-react-v3/web/components/(pickers)/combo-box.mdx',
+  'autocomplete-required':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-variants':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-custom-styles':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-full-width':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-disabled':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-user-selection':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-user-selection-multiple':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-tag-group-selection':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-virtualization':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-email-recipients':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-controlled-open-state':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-custom-value':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-with-description':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-multiple-select':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-on-surface':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-location-search':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-allows-empty-collection':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-asynchronous-filtering':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-controlled':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-controlled-multiple':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-custom-indicator':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-with-sections':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
+  'autocomplete-with-disabled-options':
+    'docs-react-v3/web/components/(pickers)/autocomplete.mdx',
   'sheet-nested': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
-  'sheet-professions-picker': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
-  'sheet-backdrop-variants': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
+  'sheet-professions-picker':
+    'docs-react-v3/web/components/(overlays)/sheet.mdx',
+  'sheet-backdrop-variants':
+    'docs-react-v3/web/components/(overlays)/sheet.mdx',
   'sheet-placements': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
   'sheet-detached': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
   'sheet-non-dismissable': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
   'sheet-snap-points': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
-  'sheet-snap-points-sequential': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
-  'sheet-snap-points-custom-fade': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
+  'sheet-snap-points-sequential':
+    'docs-react-v3/web/components/(overlays)/sheet.mdx',
+  'sheet-snap-points-custom-fade':
+    'docs-react-v3/web/components/(overlays)/sheet.mdx',
   'sheet-handle-only': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
-  'sheet-scrollable-content': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
+  'sheet-scrollable-content':
+    'docs-react-v3/web/components/(overlays)/sheet.mdx',
   'sheet-with-form': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
   'sheet-controlled': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
-  'react-install-tabs-development': 'docs-react/web/components/(utilities)/install-tabs.mdx',
-  'react-video-player-themed': 'docs-react/web/components/(media)/video-player.mdx',
+  'react-install-tabs-development':
+    'docs-react/web/components/(utilities)/install-tabs.mdx',
+  'react-video-player-themed':
+    'docs-react/web/components/(media)/video-player.mdx',
   'react-brand-channels': 'docs-react/web/components/(navigation)/brand.mdx',
   'react-brand-link': 'docs-react/web/components/(navigation)/brand.mdx',
   'react-brand-logo-sizes': 'docs-react/web/components/(navigation)/brand.mdx',
-  'pro-pressable-feedback-with-highlight': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
-  'pro-pressable-feedback-disabled': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
-  'pro-pressable-feedback-standalone-highlight': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
-  'pro-pressable-feedback-pressable-cards': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
-  'pro-pressable-feedback-progress-feedback-no-reset': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
-  'pro-pressable-feedback-with-hold-confirm': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
-  'pro-pressable-feedback-with-progress-feedback': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
-  'pro-pressable-feedback-hold-confirm-sweep': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
-  'pro-pressable-feedback-progress-feedback-sweep': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
-  'pro-pressable-feedback-hold-confirm-durations': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
-  'pro-pressable-feedback-progress-feedback-durations': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
-  'pro-pressable-feedback-hold-confirm-callback': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
-  'pro-pressable-feedback-progress-feedback-callback': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
-  'pro-pressable-feedback-comparison': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
-  'pro-pressable-feedback-standalone-ripple': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
-  'pro-pressable-feedback-with-ripple': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
-  'pro-sidebar-meeting-notes': 'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
-  'pro-sidebar-reduced-motion': 'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
-  'pro-sidebar-right-side': 'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
-  'pro-sidebar-with-avatar': 'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
-  'pro-sidebar-collapsible-groups': 'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
-  'pro-sidebar-collapsible': 'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
-  'pro-sidebar-floating-variant': 'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
-  'pro-sidebar-inset-variant': 'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
-  'pro-sidebar-icon-only': 'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
-  'pro-sidebar-agent-hub': 'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
-  'pro-sidebar-agent-workspace': 'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
-  'pro-sidebar-compact-with-user-menu': 'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
-  'pro-sidebar-complex': 'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
-  'pro-sidebar-pages': 'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
-  'pro-sidebar-with-groups': 'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
-  'pro-app-layout-resizable-aside': 'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
-  'pro-app-layout-resizable-sidebar': 'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
-  'pro-app-layout-with-aside': 'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
-  'pro-app-layout-collapsible': 'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
-  'pro-app-layout-content-scroll': 'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
-  'pro-app-layout-inset-dashboard': 'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
-  'pro-app-layout-offcanvas': 'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
-  'pro-app-layout-with-toolbar': 'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
-  'pro-app-layout-complex': 'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
-  'pro-app-layout-docs-site': 'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
-  'pro-app-layout-floating-sidebar': 'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
-  'pro-app-layout-with-breadcrumbs': 'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
-  'pro-app-layout-with-inset-sidebar': 'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
-  'pro-data-grid-sticky-header': 'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
-  'pro-data-grid-drag-and-drop': 'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
-  'pro-data-grid-pinned-columns': 'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
-  'pro-data-grid-servers': 'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
-  'pro-data-grid-team-members': 'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
-  'pro-data-grid-virtualized': 'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
-  'pro-data-grid-bulk-actions': 'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
-  'pro-data-grid-editable-cells': 'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
-  'pro-data-grid-expandable-rows': 'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
-  'pro-data-grid-users': 'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
-  'pro-data-grid-async-loading': 'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
-  'pro-data-grid-empty-state-demo': 'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
-  'pro-data-grid-with-footer': 'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
-  'pro-command-clean': 'docs-react-pro-v3/web/components/(navigation)/command.mdx',
-  'pro-command-split-view': 'docs-react-pro-v3/web/components/(navigation)/command.mdx',
-  'pro-command-backdrop-variants': 'docs-react-pro-v3/web/components/(navigation)/command.mdx',
-  'pro-command-launcher': 'docs-react-pro-v3/web/components/(navigation)/command.mdx',
-  'pro-command-minimal': 'docs-react-pro-v3/web/components/(navigation)/command.mdx',
-  'pro-command-dev-toolbar': 'docs-react-pro-v3/web/components/(navigation)/command.mdx',
-  'pro-command-multiple-search-terms': 'docs-react-pro-v3/web/components/(navigation)/command.mdx',
-  'pro-command-sizes': 'docs-react-pro-v3/web/components/(navigation)/command.mdx',
-  'pro-rich-text-editor-extensible': 'docs-react-pro-v3/web/components/(forms)/rich-text-editor.mdx',
-  'pro-rich-text-editor-controlled': 'docs-react-pro-v3/web/components/(forms)/rich-text-editor.mdx',
-  'pro-rich-text-editor-disabled': 'docs-react-pro-v3/web/components/(forms)/rich-text-editor.mdx',
-  'pro-rich-text-editor-placeholder': 'docs-react-pro-v3/web/components/(forms)/rich-text-editor.mdx',
-  'pro-rich-text-editor-character-count': 'docs-react-pro-v3/web/components/(forms)/rich-text-editor.mdx',
-  'pro-rich-text-editor-custom-composition': 'docs-react-pro-v3/web/components/(forms)/rich-text-editor.mdx',
-  'pro-rich-text-editor-secondary': 'docs-react-pro-v3/web/components/(forms)/rich-text-editor.mdx',
-  'pro-item-card-device-list': 'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
-  'pro-item-card-vertical-stack': 'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
-  'pro-item-card-pressable': 'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
-  'pro-item-card-with-select': 'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
-  'pro-item-card-with-multi-select': 'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
-  'pro-item-card-variants': 'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
-  'pro-item-card-title-only': 'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
-  'pro-item-card-without-icon': 'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
-  'pro-item-card-email-setting': 'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
-  'pro-item-card-wallet-card': 'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
-  'pro-item-card-with-switch': 'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
-  'pro-item-card-group-variants': 'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
-  'pro-item-card-group-multiple-sections': 'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
-  'pro-item-card-group-notification-preferences': 'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
-  'pro-item-card-group-permission-levels': 'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
-  'pro-item-card-group-pressable': 'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
-  'pro-item-card-group-wallet-list': 'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
-  'pro-item-card-group-with-header': 'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
-  'pro-item-card-group-grid': 'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
-  'pro-item-card-group-grid-three-columns': 'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
-  'pro-item-card-group-linked-accounts': 'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
-  'pro-item-card-group-list': 'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
-  'pro-floating-toc-left-placement': 'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
-  'pro-floating-toc-left-aligned-bars': 'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
-  'pro-floating-toc-press-mode': 'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
-  'pro-floating-toc-press-mode-in-page': 'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
-  'pro-floating-toc-custom-delays': 'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
-  'pro-floating-toc-hierarchical': 'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
-  'pro-floating-toc-in-page-context': 'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
-  'pro-floating-toc-controlled': 'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
-  'pro-floating-toc-virtualized': 'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
-  'pro-drop-zone-compact-file-list': 'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
-  'pro-drop-zone-custom-triggers': 'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
-  'pro-prompt-input-default-with-attachments': 'docs-react-pro-v3/web/components/(ai)/prompt-input.mdx',
-  'pro-kanban-notion-board': 'docs-react-pro-v3/web/components/(data-display)/kanban.mdx',
-  'pro-kanban-project-board': 'docs-react-pro-v3/web/components/(data-display)/kanban.mdx',
-  'pro-kanban-sizes': 'docs-react-pro-v3/web/components/(data-display)/kanban.mdx',
-  'pro-chain-of-thought-status': 'docs-react-pro-v3/web/components/(ai)/chain-of-thought.mdx',
-  'pro-approval-card-custom-approval': 'docs-react-pro-v3/web/components/(ai)/approval-card.mdx',
-  'pro-approval-card-with-ai-sdk': 'docs-react-pro-v3/web/components/(ai)/approval-card.mdx',
-  'pro-hover-card-placements': 'docs-react-pro-v3/web/components/(data-display)/hover-card.mdx',
-  'pro-emoji-picker-custom-categories': 'docs-react-pro-v3/web/components/(overlays)/emoji-picker.mdx',
-  'pro-emoji-picker-inline': 'docs-react-pro-v3/web/components/(overlays)/emoji-picker.mdx',
-  'pro-emoji-picker-sizes': 'docs-react-pro-v3/web/components/(overlays)/emoji-picker.mdx',
-  'pro-area-chart-kpiwith-area-chart': 'docs-react-pro-v3/web/components/(charts)/area-chart.mdx',
-  'pro-line-chart-sparkline': 'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
-  'pro-line-chart-kpiwith-chart': 'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
-  'pro-line-chart-portfolio': 'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
-  'pro-chart-tooltip-auto-content': 'docs-react-pro-v3/web/components/(charts)/chart-tooltip.mdx',
-  'pro-chart-tooltip-custom-formatters': 'docs-react-pro-v3/web/components/(charts)/chart-tooltip.mdx',
-  'pro-radial-chart-gauge-grid': 'docs-react-pro-v3/web/components/(charts)/radial-chart.mdx',
-  'pro-radial-chart-gauge': 'docs-react-pro-v3/web/components/(charts)/radial-chart.mdx',
-  'pro-radial-chart-progress-ring': 'docs-react-pro-v3/web/components/(charts)/radial-chart.mdx',
-  'pro-radial-chart-with-legend': 'docs-react-pro-v3/web/components/(charts)/radial-chart.mdx',
-  'pro-radar-chart-comparison': 'docs-react-pro-v3/web/components/(charts)/radar-chart.mdx',
-  'pro-radar-chart-dots-only': 'docs-react-pro-v3/web/components/(charts)/radar-chart.mdx',
-  'pro-radar-chart-multi-series': 'docs-react-pro-v3/web/components/(charts)/radar-chart.mdx',
-  'pro-radar-chart-with-radius-axis': 'docs-react-pro-v3/web/components/(charts)/radar-chart.mdx',
-  'pro-composed-chart-area-with-line': 'docs-react-pro-v3/web/components/(charts)/composed-chart.mdx',
-  'pro-composed-chart-bar-with-area': 'docs-react-pro-v3/web/components/(charts)/composed-chart.mdx',
-  'pro-composed-chart-multi-type': 'docs-react-pro-v3/web/components/(charts)/composed-chart.mdx',
-  'pro-composed-chart-stacked-bar-with-line': 'docs-react-pro-v3/web/components/(charts)/composed-chart.mdx',
-  'pro-prompt-input-queue': 'docs-react-pro-v3/web/components/(ai)/prompt-input.mdx',
-  'pro-prompt-input-token-mentions': 'docs-react-pro-v3/web/components/(ai)/prompt-input.mdx',
-  'pro-prompt-input-with-suggestions': 'docs-react-pro-v3/web/components/(ai)/prompt-input.mdx',
-  'pro-prompt-input-review-composer': 'docs-react-pro-v3/web/components/(ai)/prompt-input.mdx',
-  'pro-prompt-input-run-state': 'docs-react-pro-v3/web/components/(ai)/prompt-input.mdx',
-  'pro-map-live-visitors': 'docs-react-pro-v3/web/components/(data-display)/map.mdx',
-  'pro-map-property-listings': 'docs-react-pro-v3/web/components/(data-display)/map.mdx',
-  'pro-map-live-tracking': 'docs-react-pro-v3/web/components/(data-display)/map.mdx',
-  'pro-map-store-locator': 'docs-react-pro-v3/web/components/(data-display)/map.mdx',
-  'pro-map-coverage-zones': 'docs-react-pro-v3/web/components/(data-display)/map.mdx',
-  'pro-map-fleet-dispatch': 'docs-react-pro-v3/web/components/(data-display)/map.mdx',
-  'pro-map-flight-paths': 'docs-react-pro-v3/web/components/(data-display)/map.mdx',
+  'pro-pressable-feedback-with-highlight':
+    'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-pressable-feedback-disabled':
+    'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-pressable-feedback-standalone-highlight':
+    'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-pressable-feedback-pressable-cards':
+    'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-pressable-feedback-progress-feedback-no-reset':
+    'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-pressable-feedback-with-hold-confirm':
+    'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-pressable-feedback-with-progress-feedback':
+    'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-pressable-feedback-hold-confirm-sweep':
+    'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-pressable-feedback-progress-feedback-sweep':
+    'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-pressable-feedback-hold-confirm-durations':
+    'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-pressable-feedback-progress-feedback-durations':
+    'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-pressable-feedback-hold-confirm-callback':
+    'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-pressable-feedback-progress-feedback-callback':
+    'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-pressable-feedback-comparison':
+    'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-pressable-feedback-standalone-ripple':
+    'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-pressable-feedback-with-ripple':
+    'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-sidebar-meeting-notes':
+    'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
+  'pro-sidebar-reduced-motion':
+    'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
+  'pro-sidebar-right-side':
+    'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
+  'pro-sidebar-with-avatar':
+    'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
+  'pro-sidebar-collapsible-groups':
+    'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
+  'pro-sidebar-collapsible':
+    'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
+  'pro-sidebar-floating-variant':
+    'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
+  'pro-sidebar-inset-variant':
+    'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
+  'pro-sidebar-icon-only':
+    'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
+  'pro-sidebar-agent-hub':
+    'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
+  'pro-sidebar-agent-workspace':
+    'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
+  'pro-sidebar-compact-with-user-menu':
+    'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
+  'pro-sidebar-complex':
+    'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
+  'pro-sidebar-pages':
+    'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
+  'pro-sidebar-with-groups':
+    'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
+  'pro-app-layout-resizable-aside':
+    'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
+  'pro-app-layout-resizable-sidebar':
+    'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
+  'pro-app-layout-with-aside':
+    'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
+  'pro-app-layout-collapsible':
+    'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
+  'pro-app-layout-content-scroll':
+    'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
+  'pro-app-layout-inset-dashboard':
+    'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
+  'pro-app-layout-offcanvas':
+    'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
+  'pro-app-layout-with-toolbar':
+    'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
+  'pro-app-layout-complex':
+    'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
+  'pro-app-layout-docs-site':
+    'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
+  'pro-app-layout-floating-sidebar':
+    'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
+  'pro-app-layout-with-breadcrumbs':
+    'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
+  'pro-app-layout-with-inset-sidebar':
+    'docs-react-pro-v3/web/components/(navigation)/app-layout.mdx',
+  'pro-data-grid-sticky-header':
+    'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
+  'pro-data-grid-drag-and-drop':
+    'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
+  'pro-data-grid-pinned-columns':
+    'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
+  'pro-data-grid-servers':
+    'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
+  'pro-data-grid-team-members':
+    'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
+  'pro-data-grid-virtualized':
+    'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
+  'pro-data-grid-bulk-actions':
+    'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
+  'pro-data-grid-editable-cells':
+    'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
+  'pro-data-grid-expandable-rows':
+    'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
+  'pro-data-grid-users':
+    'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
+  'pro-data-grid-async-loading':
+    'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
+  'pro-data-grid-empty-state-demo':
+    'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
+  'pro-data-grid-with-footer':
+    'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
+  'pro-command-clean':
+    'docs-react-pro-v3/web/components/(navigation)/command.mdx',
+  'pro-command-split-view':
+    'docs-react-pro-v3/web/components/(navigation)/command.mdx',
+  'pro-command-backdrop-variants':
+    'docs-react-pro-v3/web/components/(navigation)/command.mdx',
+  'pro-command-launcher':
+    'docs-react-pro-v3/web/components/(navigation)/command.mdx',
+  'pro-command-minimal':
+    'docs-react-pro-v3/web/components/(navigation)/command.mdx',
+  'pro-command-dev-toolbar':
+    'docs-react-pro-v3/web/components/(navigation)/command.mdx',
+  'pro-command-multiple-search-terms':
+    'docs-react-pro-v3/web/components/(navigation)/command.mdx',
+  'pro-command-sizes':
+    'docs-react-pro-v3/web/components/(navigation)/command.mdx',
+  'pro-rich-text-editor-extensible':
+    'docs-react-pro-v3/web/components/(forms)/rich-text-editor.mdx',
+  'pro-rich-text-editor-controlled':
+    'docs-react-pro-v3/web/components/(forms)/rich-text-editor.mdx',
+  'pro-rich-text-editor-disabled':
+    'docs-react-pro-v3/web/components/(forms)/rich-text-editor.mdx',
+  'pro-rich-text-editor-placeholder':
+    'docs-react-pro-v3/web/components/(forms)/rich-text-editor.mdx',
+  'pro-rich-text-editor-character-count':
+    'docs-react-pro-v3/web/components/(forms)/rich-text-editor.mdx',
+  'pro-rich-text-editor-custom-composition':
+    'docs-react-pro-v3/web/components/(forms)/rich-text-editor.mdx',
+  'pro-rich-text-editor-secondary':
+    'docs-react-pro-v3/web/components/(forms)/rich-text-editor.mdx',
+  'pro-item-card-device-list':
+    'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
+  'pro-item-card-vertical-stack':
+    'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
+  'pro-item-card-pressable':
+    'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
+  'pro-item-card-with-select':
+    'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
+  'pro-item-card-with-multi-select':
+    'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
+  'pro-item-card-variants':
+    'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
+  'pro-item-card-title-only':
+    'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
+  'pro-item-card-without-icon':
+    'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
+  'pro-item-card-email-setting':
+    'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
+  'pro-item-card-wallet-card':
+    'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
+  'pro-item-card-with-switch':
+    'docs-react-pro-v3/web/components/(data-display)/item-card.mdx',
+  'pro-item-card-group-variants':
+    'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
+  'pro-item-card-group-multiple-sections':
+    'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
+  'pro-item-card-group-notification-preferences':
+    'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
+  'pro-item-card-group-permission-levels':
+    'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
+  'pro-item-card-group-pressable':
+    'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
+  'pro-item-card-group-wallet-list':
+    'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
+  'pro-item-card-group-with-header':
+    'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
+  'pro-item-card-group-grid':
+    'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
+  'pro-item-card-group-grid-three-columns':
+    'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
+  'pro-item-card-group-linked-accounts':
+    'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
+  'pro-item-card-group-list':
+    'docs-react-pro-v3/web/components/(data-display)/item-card-group.mdx',
+  'pro-floating-toc-left-placement':
+    'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
+  'pro-floating-toc-left-aligned-bars':
+    'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
+  'pro-floating-toc-press-mode':
+    'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
+  'pro-floating-toc-press-mode-in-page':
+    'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
+  'pro-floating-toc-custom-delays':
+    'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
+  'pro-floating-toc-hierarchical':
+    'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
+  'pro-floating-toc-in-page-context':
+    'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
+  'pro-floating-toc-controlled':
+    'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
+  'pro-floating-toc-virtualized':
+    'docs-react-pro-v3/web/components/(data-display)/floating-toc.mdx',
+  'pro-drop-zone-compact-file-list':
+    'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
+  'pro-drop-zone-custom-triggers':
+    'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
+  'pro-prompt-input-default-with-attachments':
+    'docs-react-pro-v3/web/components/(ai)/prompt-input.mdx',
+  'pro-kanban-notion-board':
+    'docs-react-pro-v3/web/components/(data-display)/kanban.mdx',
+  'pro-kanban-project-board':
+    'docs-react-pro-v3/web/components/(data-display)/kanban.mdx',
+  'pro-kanban-sizes':
+    'docs-react-pro-v3/web/components/(data-display)/kanban.mdx',
+  'pro-chain-of-thought-status':
+    'docs-react-pro-v3/web/components/(ai)/chain-of-thought.mdx',
+  'pro-approval-card-custom-approval':
+    'docs-react-pro-v3/web/components/(ai)/approval-card.mdx',
+  'pro-approval-card-with-ai-sdk':
+    'docs-react-pro-v3/web/components/(ai)/approval-card.mdx',
+  'pro-hover-card-placements':
+    'docs-react-pro-v3/web/components/(data-display)/hover-card.mdx',
+  'pro-emoji-picker-custom-categories':
+    'docs-react-pro-v3/web/components/(overlays)/emoji-picker.mdx',
+  'pro-emoji-picker-inline':
+    'docs-react-pro-v3/web/components/(overlays)/emoji-picker.mdx',
+  'pro-emoji-picker-sizes':
+    'docs-react-pro-v3/web/components/(overlays)/emoji-picker.mdx',
+  'pro-area-chart-kpiwith-area-chart':
+    'docs-react-pro-v3/web/components/(charts)/area-chart.mdx',
+  'pro-line-chart-sparkline':
+    'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
+  'pro-line-chart-kpiwith-chart':
+    'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
+  'pro-line-chart-portfolio':
+    'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
+  'pro-chart-tooltip-auto-content':
+    'docs-react-pro-v3/web/components/(charts)/chart-tooltip.mdx',
+  'pro-chart-tooltip-custom-formatters':
+    'docs-react-pro-v3/web/components/(charts)/chart-tooltip.mdx',
+  'pro-radial-chart-gauge-grid':
+    'docs-react-pro-v3/web/components/(charts)/radial-chart.mdx',
+  'pro-radial-chart-gauge':
+    'docs-react-pro-v3/web/components/(charts)/radial-chart.mdx',
+  'pro-radial-chart-progress-ring':
+    'docs-react-pro-v3/web/components/(charts)/radial-chart.mdx',
+  'pro-radial-chart-with-legend':
+    'docs-react-pro-v3/web/components/(charts)/radial-chart.mdx',
+  'pro-radar-chart-comparison':
+    'docs-react-pro-v3/web/components/(charts)/radar-chart.mdx',
+  'pro-radar-chart-dots-only':
+    'docs-react-pro-v3/web/components/(charts)/radar-chart.mdx',
+  'pro-radar-chart-multi-series':
+    'docs-react-pro-v3/web/components/(charts)/radar-chart.mdx',
+  'pro-radar-chart-with-radius-axis':
+    'docs-react-pro-v3/web/components/(charts)/radar-chart.mdx',
+  'pro-composed-chart-area-with-line':
+    'docs-react-pro-v3/web/components/(charts)/composed-chart.mdx',
+  'pro-composed-chart-bar-with-area':
+    'docs-react-pro-v3/web/components/(charts)/composed-chart.mdx',
+  'pro-composed-chart-multi-type':
+    'docs-react-pro-v3/web/components/(charts)/composed-chart.mdx',
+  'pro-composed-chart-stacked-bar-with-line':
+    'docs-react-pro-v3/web/components/(charts)/composed-chart.mdx',
+  'pro-prompt-input-queue':
+    'docs-react-pro-v3/web/components/(ai)/prompt-input.mdx',
+  'pro-prompt-input-token-mentions':
+    'docs-react-pro-v3/web/components/(ai)/prompt-input.mdx',
+  'pro-prompt-input-with-suggestions':
+    'docs-react-pro-v3/web/components/(ai)/prompt-input.mdx',
+  'pro-prompt-input-review-composer':
+    'docs-react-pro-v3/web/components/(ai)/prompt-input.mdx',
+  'pro-prompt-input-run-state':
+    'docs-react-pro-v3/web/components/(ai)/prompt-input.mdx',
+  'pro-map-live-visitors':
+    'docs-react-pro-v3/web/components/(data-display)/map.mdx',
+  'pro-map-property-listings':
+    'docs-react-pro-v3/web/components/(data-display)/map.mdx',
+  'pro-map-live-tracking':
+    'docs-react-pro-v3/web/components/(data-display)/map.mdx',
+  'pro-map-store-locator':
+    'docs-react-pro-v3/web/components/(data-display)/map.mdx',
+  'pro-map-coverage-zones':
+    'docs-react-pro-v3/web/components/(data-display)/map.mdx',
+  'pro-map-fleet-dispatch':
+    'docs-react-pro-v3/web/components/(data-display)/map.mdx',
+  'pro-map-flight-paths':
+    'docs-react-pro-v3/web/components/(data-display)/map.mdx',
   'pro-map-heatmap': 'docs-react-pro-v3/web/components/(data-display)/map.mdx',
-  'pro-map-incident-monitor': 'docs-react-pro-v3/web/components/(data-display)/map.mdx',
-  'pro-drop-zone-custom-icon': 'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
-  'pro-drop-zone-image-only': 'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
-  'pro-drop-zone-disabled': 'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
-  'pro-drop-zone-max-size-limit': 'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
-  'pro-drop-zone-multiple-files': 'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
-  'pro-drop-zone-with-file-list': 'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
-  'pro-context-menu-disabled': 'docs-react-pro-v3/web/components/(navigation)/context-menu.mdx',
-  'pro-context-menu-long-press': 'docs-react-pro-v3/web/components/(navigation)/context-menu.mdx',
-  'pro-context-menu-with-sections': 'docs-react-pro-v3/web/components/(navigation)/context-menu.mdx',
-  'pro-context-menu-with-selection': 'docs-react-pro-v3/web/components/(navigation)/context-menu.mdx',
-  'pro-context-menu-with-submenus': 'docs-react-pro-v3/web/components/(navigation)/context-menu.mdx',
-  'pro-context-menu-controlled': 'docs-react-pro-v3/web/components/(navigation)/context-menu.mdx',
-  'pro-emoji-reaction-button-disabled': 'docs-react-pro-v3/web/components/(feedback)/emoji-reaction-button.mdx',
-  'pro-emoji-reaction-button-read-only': 'docs-react-pro-v3/web/components/(feedback)/emoji-reaction-button.mdx',
-  'pro-emoji-reaction-button-sizes': 'docs-react-pro-v3/web/components/(feedback)/emoji-reaction-button.mdx',
-  'pro-pie-chart-custom-tooltip': 'docs-react-pro-v3/web/components/(charts)/pie-chart.mdx',
-  'pro-pie-chart-donut': 'docs-react-pro-v3/web/components/(charts)/pie-chart.mdx',
-  'pro-pie-chart-donut-with-content': 'docs-react-pro-v3/web/components/(charts)/pie-chart.mdx',
-  'pro-pie-chart-donut-with-label': 'docs-react-pro-v3/web/components/(charts)/pie-chart.mdx',
-  'pro-pie-chart-nested-donut': 'docs-react-pro-v3/web/components/(charts)/pie-chart.mdx',
-  'pro-pie-chart-with-breakdown': 'docs-react-pro-v3/web/components/(charts)/pie-chart.mdx',
-  'pro-chart-tooltip-line-indicator': 'docs-react-pro-v3/web/components/(charts)/chart-tooltip.mdx',
-  'pro-chart-tooltip-no-header': 'docs-react-pro-v3/web/components/(charts)/chart-tooltip.mdx',
-  'pro-chart-tooltip-chart-colors': 'docs-react-pro-v3/web/components/(charts)/chart-tooltip.mdx',
-  'pro-chart-tooltip-inactive': 'docs-react-pro-v3/web/components/(charts)/chart-tooltip.mdx',
-  'pro-line-chart-traffic-source': 'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
-  'pro-line-chart-multi-line-chart-colors': 'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
-  'pro-line-chart-with-dots': 'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
-  'pro-line-chart-dashed-comparison': 'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
-  'pro-line-chart-custom-tooltip': 'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
-  'pro-line-chart-stats-with-chart': 'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
-  'pro-bar-chart-grouped': 'docs-react-pro-v3/web/components/(charts)/bar-chart.mdx',
-  'pro-bar-chart-stacked': 'docs-react-pro-v3/web/components/(charts)/bar-chart.mdx',
-  'pro-bar-chart-horizontal': 'docs-react-pro-v3/web/components/(charts)/bar-chart.mdx',
-  'pro-bar-chart-horizontal-stacked': 'docs-react-pro-v3/web/components/(charts)/bar-chart.mdx',
-  'pro-bar-chart-comparison': 'docs-react-pro-v3/web/components/(charts)/bar-chart.mdx',
-  'pro-bar-chart-kpiwith-bar-chart': 'docs-react-pro-v3/web/components/(charts)/bar-chart.mdx',
-  'pro-bar-chart-custom-tooltip': 'docs-react-pro-v3/web/components/(charts)/bar-chart.mdx',
-  'pro-area-chart-multi-area': 'docs-react-pro-v3/web/components/(charts)/area-chart.mdx',
-  'pro-area-chart-stacked': 'docs-react-pro-v3/web/components/(charts)/area-chart.mdx',
-  'pro-area-chart-custom-tooltip': 'docs-react-pro-v3/web/components/(charts)/area-chart.mdx',
-  'pro-area-chart-sparkline': 'docs-react-pro-v3/web/components/(charts)/area-chart.mdx',
-  'pro-hover-card-with-arrow': 'docs-react-pro-v3/web/components/(data-display)/hover-card.mdx',
-  'pro-hover-card-with-image': 'docs-react-pro-v3/web/components/(data-display)/hover-card.mdx',
-  'pro-hover-card-custom-delays': 'docs-react-pro-v3/web/components/(data-display)/hover-card.mdx',
-  'pro-hover-card-controlled': 'docs-react-pro-v3/web/components/(data-display)/hover-card.mdx',
-  'pro-kpi-with-progress': 'docs-react-pro-v3/web/components/(data-display)/kpi.mdx',
-  'pro-kpi-with-chart-inline': 'docs-react-pro-v3/web/components/(data-display)/kpi.mdx',
-  'pro-kpi-with-chart-tooltip': 'docs-react-pro-v3/web/components/(data-display)/kpi.mdx',
-  'pro-kpi-with-chart-connect-nulls': 'docs-react-pro-v3/web/components/(data-display)/kpi.mdx',
-  'pro-kpi-with-footer': 'docs-react-pro-v3/web/components/(data-display)/kpi.mdx',
-  'pro-kpi-with-actions': 'docs-react-pro-v3/web/components/(data-display)/kpi.mdx',
-  'pro-kpi-with-chart-bottom': 'docs-react-pro-v3/web/components/(data-display)/kpi.mdx',
-  'pro-kpi-with-icon': 'docs-react-pro-v3/web/components/(data-display)/kpi.mdx',
-  'pro-kpi-group-vertical': 'docs-react-pro-v3/web/components/(data-display)/kpi-group.mdx',
-  'pro-kpi-group-with-from-suffix': 'docs-react-pro-v3/web/components/(data-display)/kpi-group.mdx',
-  'pro-file-tree-guide-lines': 'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
-  'pro-file-tree-custom-indicator': 'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
-  'pro-file-tree-with-icons': 'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
-  'pro-file-tree-drag-and-drop': 'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
-  'pro-file-tree-reduced-motion': 'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
-  'pro-file-tree-prfile-review': 'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
-  'pro-file-tree-sizes': 'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
-  'pro-file-tree-dynamic-collection': 'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
-  'pro-file-tree-multiple-selection': 'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
-  'pro-segment-disabled-item': 'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
-  'pro-segment-controlled': 'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
-  'pro-segment-with-icons': 'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
-  'pro-segment-ghost': 'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
-  'pro-segment-with-separators': 'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
-  'pro-segment-icon-expand': 'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
-  'pro-segment-two-items': 'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
-  'pro-segment-disabled': 'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
-  'pro-segment-sizes': 'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
-  'pro-navbar-dashboard': 'docs-react-pro-v3/web/components/(navigation)/navbar.mdx',
-  'pro-navbar-compact': 'docs-react-pro-v3/web/components/(navigation)/navbar.mdx',
-  'pro-navbar-docs-site': 'docs-react-pro-v3/web/components/(navigation)/navbar.mdx',
-  'pro-navbar-hide-on-scroll': 'docs-react-pro-v3/web/components/(navigation)/navbar.mdx',
-  'pro-navbar-with-menu': 'docs-react-pro-v3/web/components/(navigation)/navbar.mdx',
-  'pro-navbar-with-dropdowns': 'docs-react-pro-v3/web/components/(navigation)/navbar.mdx',
-  'pro-action-bar-with-data-grid': 'docs-react-pro-v3/web/components/(data-display)/action-bar.mdx',
-  'pro-stepper-package-tracking': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-stepper-controlled-vertical': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-stepper-dynamic-icon': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-stepper-bullet-steps': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-stepper-onboarding-timeline': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-stepper-controlled': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-stepper-vertical-with-icons': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-stepper-with-icons': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-stepper-custom-color': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-stepper-vertical': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-stepper-vertical-sizes': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-stepper-display-only': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-stepper-custom-completed-icon': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-stepper-render-function': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-stepper-with-descriptions': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-stepper-custom-color-vertical': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-stepper-sizes': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-stepper-free-trial-timeline': 'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
-  'pro-timeline-studio-review': 'docs-react-pro-v3/web/components/(data-display)/timeline.mdx',
-  'pro-timeline-split-content': 'docs-react-pro-v3/web/components/(data-display)/timeline.mdx',
-  'pro-timeline-centered-milestones': 'docs-react-pro-v3/web/components/(data-display)/timeline.mdx',
-  'pro-timeline-repository-activity': 'docs-react-pro-v3/web/components/(data-display)/timeline.mdx',
-  'pro-timeline-document-revisions': 'docs-react-pro-v3/web/components/(data-display)/timeline.mdx',
-  'pro-timeline-incident-response': 'docs-react-pro-v3/web/components/(data-display)/timeline.mdx',
-  'pro-timeline-compact-log': 'docs-react-pro-v3/web/components/(data-display)/timeline.mdx',
-  'pro-resizable-resizable-layout': 'docs-react-pro-v3/web/components/(layout)/resizable.mdx',
-  'pro-resizable-nested': 'docs-react-pro-v3/web/components/(layout)/resizable.mdx',
-  'pro-resizable-types': 'docs-react-pro-v3/web/components/(layout)/resizable.mdx',
-  'pro-resizable-variants': 'docs-react-pro-v3/web/components/(layout)/resizable.mdx',
-  'pro-resizable-vertical': 'docs-react-pro-v3/web/components/(layout)/resizable.mdx',
-  'pro-resizable-with-collapse': 'docs-react-pro-v3/web/components/(layout)/resizable.mdx',
-  'pro-resizable-with-indicator': 'docs-react-pro-v3/web/components/(layout)/resizable.mdx',
-  'pro-carousel-api-access': 'docs-react-pro-v3/web/components/(data-display)/carousel.mdx',
-  'pro-carousel-multiple-slides': 'docs-react-pro-v3/web/components/(data-display)/carousel.mdx',
-  'pro-carousel-modal-type': 'docs-react-pro-v3/web/components/(data-display)/carousel.mdx',
-  'pro-carousel-autoplay-demo': 'docs-react-pro-v3/web/components/(data-display)/carousel.mdx',
-  'pro-carousel-loop': 'docs-react-pro-v3/web/components/(data-display)/carousel.mdx',
-  'pro-holo-card-static': 'docs-react-pro-v3/web/components/(data-display)/holo-card.mdx',
-  'pro-holo-card-membership-card': 'docs-react-pro-v3/web/components/(data-display)/holo-card.mdx',
-  'pro-holo-card-with-pattern': 'docs-react-pro-v3/web/components/(data-display)/holo-card.mdx',
-  'pro-holo-card-custom-gradient': 'docs-react-pro-v3/web/components/(data-display)/holo-card.mdx',
-  'pro-holo-card-image-gallery': 'docs-react-pro-v3/web/components/(data-display)/holo-card.mdx',
-  'pro-holo-card-card-grid': 'docs-react-pro-v3/web/components/(data-display)/holo-card.mdx',
-  'pro-holo-card-credit-card': 'docs-react-pro-v3/web/components/(data-display)/holo-card.mdx',
-  'pro-widget-usage-summary': 'docs-react-pro-v3/web/components/(data-display)/widget.mdx',
-  'pro-widget-with-line-chart': 'docs-react-pro-v3/web/components/(data-display)/widget.mdx',
-  'pro-widget-with-table': 'docs-react-pro-v3/web/components/(data-display)/widget.mdx',
-  'pro-widget-with-kpis': 'docs-react-pro-v3/web/components/(data-display)/widget.mdx',
-  'pro-widget-dashboard-grid': 'docs-react-pro-v3/web/components/(data-display)/widget.mdx',
-  'pro-widget-with-bar-chart': 'docs-react-pro-v3/web/components/(data-display)/widget.mdx',
-  'pro-widget-with-pie-chart': 'docs-react-pro-v3/web/components/(data-display)/widget.mdx',
-  'pro-number-stepper-with-custom-buttons': 'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
-  'pro-number-stepper-guest-picker': 'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
-  'pro-number-stepper-with-format-options': 'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
-  'pro-number-stepper-controlled': 'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
-  'pro-number-stepper-with-step': 'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
-  'pro-number-stepper-reversed-layout': 'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
-  'pro-number-stepper-custom-icons': 'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
-  'pro-number-stepper-min-max-values': 'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
-  'pro-number-stepper-custom-value': 'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
-  'pro-number-stepper-disabled': 'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
-  'pro-number-stepper-sizes': 'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
-  'pro-number-stepper-with-label': 'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
-  'pro-checkbox-button-group-grid-layout': 'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
-  'pro-checkbox-button-group-custom-indicator': 'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
-  'pro-checkbox-button-group-no-indicator': 'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
-  'pro-checkbox-button-group-controlled': 'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
-  'pro-checkbox-button-group-with-icons': 'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
-  'pro-checkbox-button-group-subscription-plans': 'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
-  'pro-checkbox-button-group-icon-cards': 'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
-  'pro-checkbox-button-group-render-prop-children': 'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
-  'pro-checkbox-button-group-with-ripple': 'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
-  'pro-checkbox-button-group-disabled-group': 'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
-  'pro-radio-button-group-grid-layout': 'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
-  'pro-radio-button-group-custom-indicator': 'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
-  'pro-radio-button-group-no-indicator': 'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
-  'pro-radio-button-group-controlled': 'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
-  'pro-radio-button-group-with-icons': 'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
-  'pro-radio-button-group-subscription-plans': 'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
-  'pro-radio-button-group-icon-cards': 'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
-  'pro-radio-button-group-render-prop-children': 'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
-  'pro-radio-button-group-with-ripple': 'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
-  'pro-radio-button-group-delivery-and-payment': 'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
-  'pro-radio-button-group-disabled-group': 'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
-  'pro-cell-slider-controlled': 'docs-react-pro-v3/web/components/(forms)/cell-slider.mdx',
-  'pro-cell-slider-integer-step': 'docs-react-pro-v3/web/components/(forms)/cell-slider.mdx',
-  'pro-cell-slider-disabled': 'docs-react-pro-v3/web/components/(forms)/cell-slider.mdx',
-  'pro-cell-slider-variants': 'docs-react-pro-v3/web/components/(forms)/cell-slider.mdx',
-  'pro-cell-slider-secondary-group': 'docs-react-pro-v3/web/components/(forms)/cell-slider.mdx',
-  'pro-cell-select-controlled': 'docs-react-pro-v3/web/components/(forms)/cell-select.mdx',
-  'pro-cell-select-custom-value': 'docs-react-pro-v3/web/components/(forms)/cell-select.mdx',
-  'pro-cell-select-disabled': 'docs-react-pro-v3/web/components/(forms)/cell-select.mdx',
-  'pro-cell-select-font-family': 'docs-react-pro-v3/web/components/(forms)/cell-select.mdx',
-  'pro-cell-select-variants': 'docs-react-pro-v3/web/components/(forms)/cell-select.mdx',
-  'pro-cell-color-picker-controlled': 'docs-react-pro-v3/web/components/(forms)/cell-color-picker.mdx',
-  'pro-cell-color-picker-with-presets': 'docs-react-pro-v3/web/components/(forms)/cell-color-picker.mdx',
-  'pro-cell-color-picker-disabled': 'docs-react-pro-v3/web/components/(forms)/cell-color-picker.mdx',
-  'pro-cell-color-picker-variants': 'docs-react-pro-v3/web/components/(forms)/cell-color-picker.mdx',
-  'pro-cell-switch-controlled': 'docs-react-pro-v3/web/components/(forms)/cell-switch.mdx',
-  'pro-cell-switch-disabled': 'docs-react-pro-v3/web/components/(forms)/cell-switch.mdx',
-  'pro-cell-switch-feature-announcement': 'docs-react-pro-v3/web/components/(forms)/cell-switch.mdx',
-  'pro-cell-switch-secondary-group': 'docs-react-pro-v3/web/components/(forms)/cell-switch.mdx',
-  'pro-cell-switch-variants': 'docs-react-pro-v3/web/components/(forms)/cell-switch.mdx',
-  'pro-inline-select-custom-indicator': 'docs-react-pro-v3/web/components/(forms)/inline-select.mdx',
-  'pro-inline-select-multi-select': 'docs-react-pro-v3/web/components/(forms)/inline-select.mdx',
-  'pro-inline-select-placements': 'docs-react-pro-v3/web/components/(forms)/inline-select.mdx',
-  'pro-inline-select-team-switcher': 'docs-react-pro-v3/web/components/(forms)/inline-select.mdx',
-  'pro-list-view-secondary': 'docs-react-pro-v3/web/components/(data-display)/list-view.mdx',
-  'pro-list-view-disabled-items': 'docs-react-pro-v3/web/components/(data-display)/list-view.mdx',
-  'pro-list-view-with-actions': 'docs-react-pro-v3/web/components/(data-display)/list-view.mdx',
-  'pro-list-view-selection-modes': 'docs-react-pro-v3/web/components/(data-display)/list-view.mdx',
-  'pro-markdown-streaming': 'docs-react-pro-v3/web/components/(ai)/markdown.mdx',
-  'pro-chat-message-card': 'docs-react-pro-v3/web/components/(ai)/chat-message.mdx',
-  'pro-chat-message-loading': 'docs-react-pro-v3/web/components/(ai)/chat-message.mdx',
-  'pro-chat-message-with-markdown': 'docs-react-pro-v3/web/components/(ai)/chat-message.mdx',
-  'pro-prompt-suggestion-cards': 'docs-react-pro-v3/web/components/(ai)/prompt-suggestion.mdx',
-  'pro-model-selector-effort-levels': 'docs-react-pro-v3/web/components/(ai)/model-selector.mdx',
-  'pro-model-selector-controlled': 'docs-react-pro-v3/web/components/(ai)/model-selector.mdx',
-  'pro-model-selector-composition': 'docs-react-pro-v3/web/components/(ai)/model-selector.mdx',
-  'pro-chat-list-view-compact': 'docs-react-pro-v3/web/components/(ai)/chat-list-view.mdx',
-  'pro-chat-tool-streaming': 'docs-react-pro-v3/web/components/(ai)/chat-tool.mdx',
-  'pro-chat-tool-default-error': 'docs-react-pro-v3/web/components/(ai)/chat-tool.mdx',
-  'pro-chat-tool-approval': 'docs-react-pro-v3/web/components/(ai)/chat-tool.mdx',
-  'pro-chat-tool-composable': 'docs-react-pro-v3/web/components/(ai)/chat-tool.mdx',
-  'pro-chat-tool-grouped': 'docs-react-pro-v3/web/components/(ai)/chat-tool.mdx',
-  'pro-reasoning-custom-loader': 'docs-react-pro-v3/web/components/(ai)/reasoning.mdx',
+  'pro-map-incident-monitor':
+    'docs-react-pro-v3/web/components/(data-display)/map.mdx',
+  'pro-drop-zone-custom-icon':
+    'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
+  'pro-drop-zone-image-only':
+    'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
+  'pro-drop-zone-disabled':
+    'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
+  'pro-drop-zone-max-size-limit':
+    'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
+  'pro-drop-zone-multiple-files':
+    'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
+  'pro-drop-zone-with-file-list':
+    'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
+  'pro-context-menu-disabled':
+    'docs-react-pro-v3/web/components/(navigation)/context-menu.mdx',
+  'pro-context-menu-long-press':
+    'docs-react-pro-v3/web/components/(navigation)/context-menu.mdx',
+  'pro-context-menu-with-sections':
+    'docs-react-pro-v3/web/components/(navigation)/context-menu.mdx',
+  'pro-context-menu-with-selection':
+    'docs-react-pro-v3/web/components/(navigation)/context-menu.mdx',
+  'pro-context-menu-with-submenus':
+    'docs-react-pro-v3/web/components/(navigation)/context-menu.mdx',
+  'pro-context-menu-controlled':
+    'docs-react-pro-v3/web/components/(navigation)/context-menu.mdx',
+  'pro-emoji-reaction-button-disabled':
+    'docs-react-pro-v3/web/components/(feedback)/emoji-reaction-button.mdx',
+  'pro-emoji-reaction-button-read-only':
+    'docs-react-pro-v3/web/components/(feedback)/emoji-reaction-button.mdx',
+  'pro-emoji-reaction-button-sizes':
+    'docs-react-pro-v3/web/components/(feedback)/emoji-reaction-button.mdx',
+  'pro-pie-chart-custom-tooltip':
+    'docs-react-pro-v3/web/components/(charts)/pie-chart.mdx',
+  'pro-pie-chart-donut':
+    'docs-react-pro-v3/web/components/(charts)/pie-chart.mdx',
+  'pro-pie-chart-donut-with-content':
+    'docs-react-pro-v3/web/components/(charts)/pie-chart.mdx',
+  'pro-pie-chart-donut-with-label':
+    'docs-react-pro-v3/web/components/(charts)/pie-chart.mdx',
+  'pro-pie-chart-nested-donut':
+    'docs-react-pro-v3/web/components/(charts)/pie-chart.mdx',
+  'pro-pie-chart-with-breakdown':
+    'docs-react-pro-v3/web/components/(charts)/pie-chart.mdx',
+  'pro-chart-tooltip-line-indicator':
+    'docs-react-pro-v3/web/components/(charts)/chart-tooltip.mdx',
+  'pro-chart-tooltip-no-header':
+    'docs-react-pro-v3/web/components/(charts)/chart-tooltip.mdx',
+  'pro-chart-tooltip-chart-colors':
+    'docs-react-pro-v3/web/components/(charts)/chart-tooltip.mdx',
+  'pro-chart-tooltip-inactive':
+    'docs-react-pro-v3/web/components/(charts)/chart-tooltip.mdx',
+  'pro-line-chart-traffic-source':
+    'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
+  'pro-line-chart-multi-line-chart-colors':
+    'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
+  'pro-line-chart-with-dots':
+    'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
+  'pro-line-chart-dashed-comparison':
+    'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
+  'pro-line-chart-custom-tooltip':
+    'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
+  'pro-line-chart-stats-with-chart':
+    'docs-react-pro-v3/web/components/(charts)/line-chart.mdx',
+  'pro-bar-chart-grouped':
+    'docs-react-pro-v3/web/components/(charts)/bar-chart.mdx',
+  'pro-bar-chart-stacked':
+    'docs-react-pro-v3/web/components/(charts)/bar-chart.mdx',
+  'pro-bar-chart-horizontal':
+    'docs-react-pro-v3/web/components/(charts)/bar-chart.mdx',
+  'pro-bar-chart-horizontal-stacked':
+    'docs-react-pro-v3/web/components/(charts)/bar-chart.mdx',
+  'pro-bar-chart-comparison':
+    'docs-react-pro-v3/web/components/(charts)/bar-chart.mdx',
+  'pro-bar-chart-kpiwith-bar-chart':
+    'docs-react-pro-v3/web/components/(charts)/bar-chart.mdx',
+  'pro-bar-chart-custom-tooltip':
+    'docs-react-pro-v3/web/components/(charts)/bar-chart.mdx',
+  'pro-area-chart-multi-area':
+    'docs-react-pro-v3/web/components/(charts)/area-chart.mdx',
+  'pro-area-chart-stacked':
+    'docs-react-pro-v3/web/components/(charts)/area-chart.mdx',
+  'pro-area-chart-custom-tooltip':
+    'docs-react-pro-v3/web/components/(charts)/area-chart.mdx',
+  'pro-area-chart-sparkline':
+    'docs-react-pro-v3/web/components/(charts)/area-chart.mdx',
+  'pro-hover-card-with-arrow':
+    'docs-react-pro-v3/web/components/(data-display)/hover-card.mdx',
+  'pro-hover-card-with-image':
+    'docs-react-pro-v3/web/components/(data-display)/hover-card.mdx',
+  'pro-hover-card-custom-delays':
+    'docs-react-pro-v3/web/components/(data-display)/hover-card.mdx',
+  'pro-hover-card-controlled':
+    'docs-react-pro-v3/web/components/(data-display)/hover-card.mdx',
+  'pro-kpi-with-progress':
+    'docs-react-pro-v3/web/components/(data-display)/kpi.mdx',
+  'pro-kpi-with-chart-inline':
+    'docs-react-pro-v3/web/components/(data-display)/kpi.mdx',
+  'pro-kpi-with-chart-tooltip':
+    'docs-react-pro-v3/web/components/(data-display)/kpi.mdx',
+  'pro-kpi-with-chart-connect-nulls':
+    'docs-react-pro-v3/web/components/(data-display)/kpi.mdx',
+  'pro-kpi-with-footer':
+    'docs-react-pro-v3/web/components/(data-display)/kpi.mdx',
+  'pro-kpi-with-actions':
+    'docs-react-pro-v3/web/components/(data-display)/kpi.mdx',
+  'pro-kpi-with-chart-bottom':
+    'docs-react-pro-v3/web/components/(data-display)/kpi.mdx',
+  'pro-kpi-with-icon':
+    'docs-react-pro-v3/web/components/(data-display)/kpi.mdx',
+  'pro-kpi-group-vertical':
+    'docs-react-pro-v3/web/components/(data-display)/kpi-group.mdx',
+  'pro-kpi-group-with-from-suffix':
+    'docs-react-pro-v3/web/components/(data-display)/kpi-group.mdx',
+  'pro-file-tree-guide-lines':
+    'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
+  'pro-file-tree-custom-indicator':
+    'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
+  'pro-file-tree-with-icons':
+    'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
+  'pro-file-tree-drag-and-drop':
+    'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
+  'pro-file-tree-reduced-motion':
+    'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
+  'pro-file-tree-prfile-review':
+    'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
+  'pro-file-tree-sizes':
+    'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
+  'pro-file-tree-dynamic-collection':
+    'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
+  'pro-file-tree-multiple-selection':
+    'docs-react-pro-v3/web/components/(data-display)/file-tree.mdx',
+  'pro-segment-disabled-item':
+    'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
+  'pro-segment-controlled':
+    'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
+  'pro-segment-with-icons':
+    'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
+  'pro-segment-ghost':
+    'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
+  'pro-segment-with-separators':
+    'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
+  'pro-segment-icon-expand':
+    'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
+  'pro-segment-two-items':
+    'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
+  'pro-segment-disabled':
+    'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
+  'pro-segment-sizes':
+    'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
+  'pro-navbar-dashboard':
+    'docs-react-pro-v3/web/components/(navigation)/navbar.mdx',
+  'pro-navbar-compact':
+    'docs-react-pro-v3/web/components/(navigation)/navbar.mdx',
+  'pro-navbar-docs-site':
+    'docs-react-pro-v3/web/components/(navigation)/navbar.mdx',
+  'pro-navbar-hide-on-scroll':
+    'docs-react-pro-v3/web/components/(navigation)/navbar.mdx',
+  'pro-navbar-with-menu':
+    'docs-react-pro-v3/web/components/(navigation)/navbar.mdx',
+  'pro-navbar-with-dropdowns':
+    'docs-react-pro-v3/web/components/(navigation)/navbar.mdx',
+  'pro-action-bar-with-data-grid':
+    'docs-react-pro-v3/web/components/(data-display)/action-bar.mdx',
+  'pro-stepper-package-tracking':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-stepper-controlled-vertical':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-stepper-dynamic-icon':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-stepper-bullet-steps':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-stepper-onboarding-timeline':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-stepper-controlled':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-stepper-vertical-with-icons':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-stepper-with-icons':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-stepper-custom-color':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-stepper-vertical':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-stepper-vertical-sizes':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-stepper-display-only':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-stepper-custom-completed-icon':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-stepper-render-function':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-stepper-with-descriptions':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-stepper-custom-color-vertical':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-stepper-sizes':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-stepper-free-trial-timeline':
+    'docs-react-pro-v3/web/components/(navigation)/stepper.mdx',
+  'pro-timeline-studio-review':
+    'docs-react-pro-v3/web/components/(data-display)/timeline.mdx',
+  'pro-timeline-split-content':
+    'docs-react-pro-v3/web/components/(data-display)/timeline.mdx',
+  'pro-timeline-centered-milestones':
+    'docs-react-pro-v3/web/components/(data-display)/timeline.mdx',
+  'pro-timeline-repository-activity':
+    'docs-react-pro-v3/web/components/(data-display)/timeline.mdx',
+  'pro-timeline-document-revisions':
+    'docs-react-pro-v3/web/components/(data-display)/timeline.mdx',
+  'pro-timeline-incident-response':
+    'docs-react-pro-v3/web/components/(data-display)/timeline.mdx',
+  'pro-timeline-compact-log':
+    'docs-react-pro-v3/web/components/(data-display)/timeline.mdx',
+  'pro-resizable-resizable-layout':
+    'docs-react-pro-v3/web/components/(layout)/resizable.mdx',
+  'pro-resizable-nested':
+    'docs-react-pro-v3/web/components/(layout)/resizable.mdx',
+  'pro-resizable-types':
+    'docs-react-pro-v3/web/components/(layout)/resizable.mdx',
+  'pro-resizable-variants':
+    'docs-react-pro-v3/web/components/(layout)/resizable.mdx',
+  'pro-resizable-vertical':
+    'docs-react-pro-v3/web/components/(layout)/resizable.mdx',
+  'pro-resizable-with-collapse':
+    'docs-react-pro-v3/web/components/(layout)/resizable.mdx',
+  'pro-resizable-with-indicator':
+    'docs-react-pro-v3/web/components/(layout)/resizable.mdx',
+  'pro-carousel-api-access':
+    'docs-react-pro-v3/web/components/(data-display)/carousel.mdx',
+  'pro-carousel-multiple-slides':
+    'docs-react-pro-v3/web/components/(data-display)/carousel.mdx',
+  'pro-carousel-modal-type':
+    'docs-react-pro-v3/web/components/(data-display)/carousel.mdx',
+  'pro-carousel-autoplay-demo':
+    'docs-react-pro-v3/web/components/(data-display)/carousel.mdx',
+  'pro-carousel-loop':
+    'docs-react-pro-v3/web/components/(data-display)/carousel.mdx',
+  'pro-holo-card-static':
+    'docs-react-pro-v3/web/components/(data-display)/holo-card.mdx',
+  'pro-holo-card-membership-card':
+    'docs-react-pro-v3/web/components/(data-display)/holo-card.mdx',
+  'pro-holo-card-with-pattern':
+    'docs-react-pro-v3/web/components/(data-display)/holo-card.mdx',
+  'pro-holo-card-custom-gradient':
+    'docs-react-pro-v3/web/components/(data-display)/holo-card.mdx',
+  'pro-holo-card-image-gallery':
+    'docs-react-pro-v3/web/components/(data-display)/holo-card.mdx',
+  'pro-holo-card-card-grid':
+    'docs-react-pro-v3/web/components/(data-display)/holo-card.mdx',
+  'pro-holo-card-credit-card':
+    'docs-react-pro-v3/web/components/(data-display)/holo-card.mdx',
+  'pro-widget-usage-summary':
+    'docs-react-pro-v3/web/components/(data-display)/widget.mdx',
+  'pro-widget-with-line-chart':
+    'docs-react-pro-v3/web/components/(data-display)/widget.mdx',
+  'pro-widget-with-table':
+    'docs-react-pro-v3/web/components/(data-display)/widget.mdx',
+  'pro-widget-with-kpis':
+    'docs-react-pro-v3/web/components/(data-display)/widget.mdx',
+  'pro-widget-dashboard-grid':
+    'docs-react-pro-v3/web/components/(data-display)/widget.mdx',
+  'pro-widget-with-bar-chart':
+    'docs-react-pro-v3/web/components/(data-display)/widget.mdx',
+  'pro-widget-with-pie-chart':
+    'docs-react-pro-v3/web/components/(data-display)/widget.mdx',
+  'pro-number-stepper-with-custom-buttons':
+    'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
+  'pro-number-stepper-guest-picker':
+    'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
+  'pro-number-stepper-with-format-options':
+    'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
+  'pro-number-stepper-controlled':
+    'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
+  'pro-number-stepper-with-step':
+    'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
+  'pro-number-stepper-reversed-layout':
+    'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
+  'pro-number-stepper-custom-icons':
+    'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
+  'pro-number-stepper-min-max-values':
+    'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
+  'pro-number-stepper-custom-value':
+    'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
+  'pro-number-stepper-disabled':
+    'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
+  'pro-number-stepper-sizes':
+    'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
+  'pro-number-stepper-with-label':
+    'docs-react-pro-v3/web/components/(forms)/number-stepper.mdx',
+  'pro-checkbox-button-group-grid-layout':
+    'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
+  'pro-checkbox-button-group-custom-indicator':
+    'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
+  'pro-checkbox-button-group-no-indicator':
+    'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
+  'pro-checkbox-button-group-controlled':
+    'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
+  'pro-checkbox-button-group-with-icons':
+    'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
+  'pro-checkbox-button-group-subscription-plans':
+    'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
+  'pro-checkbox-button-group-icon-cards':
+    'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
+  'pro-checkbox-button-group-render-prop-children':
+    'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
+  'pro-checkbox-button-group-with-ripple':
+    'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
+  'pro-checkbox-button-group-disabled-group':
+    'docs-react-pro-v3/web/components/(forms)/checkbox-button-group.mdx',
+  'pro-radio-button-group-grid-layout':
+    'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
+  'pro-radio-button-group-custom-indicator':
+    'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
+  'pro-radio-button-group-no-indicator':
+    'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
+  'pro-radio-button-group-controlled':
+    'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
+  'pro-radio-button-group-with-icons':
+    'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
+  'pro-radio-button-group-subscription-plans':
+    'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
+  'pro-radio-button-group-icon-cards':
+    'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
+  'pro-radio-button-group-render-prop-children':
+    'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
+  'pro-radio-button-group-with-ripple':
+    'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
+  'pro-radio-button-group-delivery-and-payment':
+    'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
+  'pro-radio-button-group-disabled-group':
+    'docs-react-pro-v3/web/components/(forms)/radio-button-group.mdx',
+  'pro-cell-slider-controlled':
+    'docs-react-pro-v3/web/components/(forms)/cell-slider.mdx',
+  'pro-cell-slider-integer-step':
+    'docs-react-pro-v3/web/components/(forms)/cell-slider.mdx',
+  'pro-cell-slider-disabled':
+    'docs-react-pro-v3/web/components/(forms)/cell-slider.mdx',
+  'pro-cell-slider-variants':
+    'docs-react-pro-v3/web/components/(forms)/cell-slider.mdx',
+  'pro-cell-slider-secondary-group':
+    'docs-react-pro-v3/web/components/(forms)/cell-slider.mdx',
+  'pro-cell-select-controlled':
+    'docs-react-pro-v3/web/components/(forms)/cell-select.mdx',
+  'pro-cell-select-custom-value':
+    'docs-react-pro-v3/web/components/(forms)/cell-select.mdx',
+  'pro-cell-select-disabled':
+    'docs-react-pro-v3/web/components/(forms)/cell-select.mdx',
+  'pro-cell-select-font-family':
+    'docs-react-pro-v3/web/components/(forms)/cell-select.mdx',
+  'pro-cell-select-variants':
+    'docs-react-pro-v3/web/components/(forms)/cell-select.mdx',
+  'pro-cell-color-picker-controlled':
+    'docs-react-pro-v3/web/components/(forms)/cell-color-picker.mdx',
+  'pro-cell-color-picker-with-presets':
+    'docs-react-pro-v3/web/components/(forms)/cell-color-picker.mdx',
+  'pro-cell-color-picker-disabled':
+    'docs-react-pro-v3/web/components/(forms)/cell-color-picker.mdx',
+  'pro-cell-color-picker-variants':
+    'docs-react-pro-v3/web/components/(forms)/cell-color-picker.mdx',
+  'pro-cell-switch-controlled':
+    'docs-react-pro-v3/web/components/(forms)/cell-switch.mdx',
+  'pro-cell-switch-disabled':
+    'docs-react-pro-v3/web/components/(forms)/cell-switch.mdx',
+  'pro-cell-switch-feature-announcement':
+    'docs-react-pro-v3/web/components/(forms)/cell-switch.mdx',
+  'pro-cell-switch-secondary-group':
+    'docs-react-pro-v3/web/components/(forms)/cell-switch.mdx',
+  'pro-cell-switch-variants':
+    'docs-react-pro-v3/web/components/(forms)/cell-switch.mdx',
+  'pro-inline-select-custom-indicator':
+    'docs-react-pro-v3/web/components/(forms)/inline-select.mdx',
+  'pro-inline-select-multi-select':
+    'docs-react-pro-v3/web/components/(forms)/inline-select.mdx',
+  'pro-inline-select-placements':
+    'docs-react-pro-v3/web/components/(forms)/inline-select.mdx',
+  'pro-inline-select-team-switcher':
+    'docs-react-pro-v3/web/components/(forms)/inline-select.mdx',
+  'pro-list-view-secondary':
+    'docs-react-pro-v3/web/components/(data-display)/list-view.mdx',
+  'pro-list-view-disabled-items':
+    'docs-react-pro-v3/web/components/(data-display)/list-view.mdx',
+  'pro-list-view-with-actions':
+    'docs-react-pro-v3/web/components/(data-display)/list-view.mdx',
+  'pro-list-view-selection-modes':
+    'docs-react-pro-v3/web/components/(data-display)/list-view.mdx',
+  'pro-markdown-streaming':
+    'docs-react-pro-v3/web/components/(ai)/markdown.mdx',
+  'pro-chat-message-card':
+    'docs-react-pro-v3/web/components/(ai)/chat-message.mdx',
+  'pro-chat-message-loading':
+    'docs-react-pro-v3/web/components/(ai)/chat-message.mdx',
+  'pro-chat-message-with-markdown':
+    'docs-react-pro-v3/web/components/(ai)/chat-message.mdx',
+  'pro-prompt-suggestion-cards':
+    'docs-react-pro-v3/web/components/(ai)/prompt-suggestion.mdx',
+  'pro-model-selector-effort-levels':
+    'docs-react-pro-v3/web/components/(ai)/model-selector.mdx',
+  'pro-model-selector-controlled':
+    'docs-react-pro-v3/web/components/(ai)/model-selector.mdx',
+  'pro-model-selector-composition':
+    'docs-react-pro-v3/web/components/(ai)/model-selector.mdx',
+  'pro-chat-list-view-compact':
+    'docs-react-pro-v3/web/components/(ai)/chat-list-view.mdx',
+  'pro-chat-tool-streaming':
+    'docs-react-pro-v3/web/components/(ai)/chat-tool.mdx',
+  'pro-chat-tool-default-error':
+    'docs-react-pro-v3/web/components/(ai)/chat-tool.mdx',
+  'pro-chat-tool-approval':
+    'docs-react-pro-v3/web/components/(ai)/chat-tool.mdx',
+  'pro-chat-tool-composable':
+    'docs-react-pro-v3/web/components/(ai)/chat-tool.mdx',
+  'pro-chat-tool-grouped':
+    'docs-react-pro-v3/web/components/(ai)/chat-tool.mdx',
+  'pro-reasoning-custom-loader':
+    'docs-react-pro-v3/web/components/(ai)/reasoning.mdx',
   'pro-reasoning-status': 'docs-react-pro-v3/web/components/(ai)/reasoning.mdx',
-  'pro-reasoning-with-ai-sdk': 'docs-react-pro-v3/web/components/(ai)/reasoning.mdx',
-  'pro-chat-conversation-full-chat': 'docs-react-pro-v3/web/components/(ai)/chat-conversation.mdx',
-  'pro-chat-conversation-scroll-button': 'docs-react-pro-v3/web/components/(ai)/chat-conversation.mdx',
-  'pro-chat-message-actions-minimal': 'docs-react-pro-v3/web/components/(ai)/chat-message-actions.mdx',
-  'pro-chat-message-actions-custom-icons': 'docs-react-pro-v3/web/components/(ai)/chat-message-actions.mdx',
-  'pro-chat-attachment-composer': 'docs-react-pro-v3/web/components/(ai)/chat-attachment.mdx',
-  'pro-chat-attachment-grouped': 'docs-react-pro-v3/web/components/(ai)/chat-attachment.mdx',
-  'pro-chat-source-grouped': 'docs-react-pro-v3/web/components/(ai)/chat-source.mdx',
-  'pro-chat-source-composable': 'docs-react-pro-v3/web/components/(ai)/chat-source.mdx',
-  'pro-chat-source-max-visible': 'docs-react-pro-v3/web/components/(ai)/chat-source.mdx',
-  'pro-native-select-with-groups': 'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
-  'pro-native-select-custom-indicator': 'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
-  'pro-native-select-full-width': 'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
-  'pro-native-select-controlled': 'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
-  'pro-native-select-disabled-select': 'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
-  'pro-native-select-with-disabled-options': 'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
-  'pro-native-select-with-description': 'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
-  'pro-native-select-form-example': 'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
-  'pro-native-select-variants': 'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
-  'pro-native-select-with-label': 'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
-  'pro-native-select-invalid-state': 'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
-  'pro-rating-read-only-fractional': 'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
-  'pro-rating-custom-icon-per-item': 'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
-  'pro-rating-controlled': 'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
-  'pro-rating-custom-color': 'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
-  'pro-rating-render-function': 'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
-  'pro-rating-product-review': 'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
-  'pro-rating-disabled': 'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
+  'pro-reasoning-with-ai-sdk':
+    'docs-react-pro-v3/web/components/(ai)/reasoning.mdx',
+  'pro-chat-conversation-full-chat':
+    'docs-react-pro-v3/web/components/(ai)/chat-conversation.mdx',
+  'pro-chat-conversation-scroll-button':
+    'docs-react-pro-v3/web/components/(ai)/chat-conversation.mdx',
+  'pro-chat-message-actions-minimal':
+    'docs-react-pro-v3/web/components/(ai)/chat-message-actions.mdx',
+  'pro-chat-message-actions-custom-icons':
+    'docs-react-pro-v3/web/components/(ai)/chat-message-actions.mdx',
+  'pro-chat-attachment-composer':
+    'docs-react-pro-v3/web/components/(ai)/chat-attachment.mdx',
+  'pro-chat-attachment-grouped':
+    'docs-react-pro-v3/web/components/(ai)/chat-attachment.mdx',
+  'pro-chat-source-grouped':
+    'docs-react-pro-v3/web/components/(ai)/chat-source.mdx',
+  'pro-chat-source-composable':
+    'docs-react-pro-v3/web/components/(ai)/chat-source.mdx',
+  'pro-chat-source-max-visible':
+    'docs-react-pro-v3/web/components/(ai)/chat-source.mdx',
+  'pro-native-select-with-groups':
+    'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
+  'pro-native-select-custom-indicator':
+    'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
+  'pro-native-select-full-width':
+    'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
+  'pro-native-select-controlled':
+    'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
+  'pro-native-select-disabled-select':
+    'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
+  'pro-native-select-with-disabled-options':
+    'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
+  'pro-native-select-with-description':
+    'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
+  'pro-native-select-form-example':
+    'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
+  'pro-native-select-variants':
+    'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
+  'pro-native-select-with-label':
+    'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
+  'pro-native-select-invalid-state':
+    'docs-react-pro-v3/web/components/(forms)/native-select.mdx',
+  'pro-rating-read-only-fractional':
+    'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
+  'pro-rating-custom-icon-per-item':
+    'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
+  'pro-rating-controlled':
+    'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
+  'pro-rating-custom-color':
+    'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
+  'pro-rating-render-function':
+    'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
+  'pro-rating-product-review':
+    'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
+  'pro-rating-disabled':
+    'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
   'pro-rating-sizes': 'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
-  'pro-rating-with-label': 'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
-  'pro-rating-read-only': 'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
-  'pro-rating-custom-icon-heart': 'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
-  'pro-empty-state-with-avatar': 'docs-react-pro-v3/web/components/(data-display)/empty-state.mdx',
-  'pro-empty-state-with-avatar-group': 'docs-react-pro-v3/web/components/(data-display)/empty-state.mdx',
-  'pro-empty-state-outline': 'docs-react-pro-v3/web/components/(data-display)/empty-state.mdx',
-  'pro-empty-state-minimal': 'docs-react-pro-v3/web/components/(data-display)/empty-state.mdx',
-  'pro-empty-state-full-height': 'docs-react-pro-v3/web/components/(data-display)/empty-state.mdx',
-  'pro-empty-state-sizes': 'docs-react-pro-v3/web/components/(data-display)/empty-state.mdx',
-  'pro-empty-state-with-background': 'docs-react-pro-v3/web/components/(data-display)/empty-state.mdx',
-  'pro-trend-chip-custom-indicator': 'docs-react-pro-v3/web/components/(feedback)/trend-chip.mdx',
-  'pro-trend-chip-tabular-nums': 'docs-react-pro-v3/web/components/(feedback)/trend-chip.mdx',
-  'pro-trend-chip-sizes': 'docs-react-pro-v3/web/components/(feedback)/trend-chip.mdx',
-  'pro-trend-chip-variants': 'docs-react-pro-v3/web/components/(feedback)/trend-chip.mdx',
-  'pro-trend-chip-prefix-and-suffix': 'docs-react-pro-v3/web/components/(feedback)/trend-chip.mdx',
-  'pro-number-value-compact': 'docs-react-pro-v3/web/components/(feedback)/number-value.mdx',
-  'pro-number-value-tabular-nums': 'docs-react-pro-v3/web/components/(feedback)/number-value.mdx',
-  'pro-number-value-currency': 'docs-react-pro-v3/web/components/(feedback)/number-value.mdx',
-  'pro-number-value-with-prefix-suffix': 'docs-react-pro-v3/web/components/(feedback)/number-value.mdx',
-  'pro-number-value-percent': 'docs-react-pro-v3/web/components/(feedback)/number-value.mdx',
-  'pro-number-value-sign-display': 'docs-react-pro-v3/web/components/(feedback)/number-value.mdx',
-  'pro-number-value-format-options': 'docs-react-pro-v3/web/components/(feedback)/number-value.mdx',
+  'pro-rating-with-label':
+    'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
+  'pro-rating-read-only':
+    'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
+  'pro-rating-custom-icon-heart':
+    'docs-react-pro-v3/web/components/(feedback)/rating.mdx',
+  'pro-empty-state-with-avatar':
+    'docs-react-pro-v3/web/components/(data-display)/empty-state.mdx',
+  'pro-empty-state-with-avatar-group':
+    'docs-react-pro-v3/web/components/(data-display)/empty-state.mdx',
+  'pro-empty-state-outline':
+    'docs-react-pro-v3/web/components/(data-display)/empty-state.mdx',
+  'pro-empty-state-minimal':
+    'docs-react-pro-v3/web/components/(data-display)/empty-state.mdx',
+  'pro-empty-state-full-height':
+    'docs-react-pro-v3/web/components/(data-display)/empty-state.mdx',
+  'pro-empty-state-sizes':
+    'docs-react-pro-v3/web/components/(data-display)/empty-state.mdx',
+  'pro-empty-state-with-background':
+    'docs-react-pro-v3/web/components/(data-display)/empty-state.mdx',
+  'pro-trend-chip-custom-indicator':
+    'docs-react-pro-v3/web/components/(feedback)/trend-chip.mdx',
+  'pro-trend-chip-tabular-nums':
+    'docs-react-pro-v3/web/components/(feedback)/trend-chip.mdx',
+  'pro-trend-chip-sizes':
+    'docs-react-pro-v3/web/components/(feedback)/trend-chip.mdx',
+  'pro-trend-chip-variants':
+    'docs-react-pro-v3/web/components/(feedback)/trend-chip.mdx',
+  'pro-trend-chip-prefix-and-suffix':
+    'docs-react-pro-v3/web/components/(feedback)/trend-chip.mdx',
+  'pro-number-value-compact':
+    'docs-react-pro-v3/web/components/(feedback)/number-value.mdx',
+  'pro-number-value-tabular-nums':
+    'docs-react-pro-v3/web/components/(feedback)/number-value.mdx',
+  'pro-number-value-currency':
+    'docs-react-pro-v3/web/components/(feedback)/number-value.mdx',
+  'pro-number-value-with-prefix-suffix':
+    'docs-react-pro-v3/web/components/(feedback)/number-value.mdx',
+  'pro-number-value-percent':
+    'docs-react-pro-v3/web/components/(feedback)/number-value.mdx',
+  'pro-number-value-sign-display':
+    'docs-react-pro-v3/web/components/(feedback)/number-value.mdx',
+  'pro-number-value-format-options':
+    'docs-react-pro-v3/web/components/(feedback)/number-value.mdx',
   'pro-loader-sizes': 'docs-react-pro-v3/web/components/(ai)/loader.mdx',
   'pro-loader-with-label': 'docs-react-pro-v3/web/components/(ai)/loader.mdx',
   'pro-loader-composition': 'docs-react-pro-v3/web/components/(ai)/loader.mdx',
   'form-custom-styles': 'docs-react-v3/web/components/(forms)/form.mdx',
   'form-render-function': 'docs-react-v3/web/components/(forms)/form.mdx',
-  'dropdown-with-keyboard-shortcuts': 'docs-react-v3/web/components/(collections)/dropdown.mdx',
-  'dropdown-with-disabled-items': 'docs-react-v3/web/components/(collections)/dropdown.mdx',
-  'dropdown-single-with-custom-indicator': 'docs-react-v3/web/components/(collections)/dropdown.mdx',
-  'dropdown-with-sections': 'docs-react-v3/web/components/(collections)/dropdown.mdx',
-  'dropdown-custom-trigger': 'docs-react-v3/web/components/(collections)/dropdown.mdx',
-  'dropdown-controlled': 'docs-react-v3/web/components/(collections)/dropdown.mdx',
-  'dropdown-with-icons': 'docs-react-v3/web/components/(collections)/dropdown.mdx',
-  'dropdown-long-press-trigger': 'docs-react-v3/web/components/(collections)/dropdown.mdx',
-  'dropdown-with-multiple-selection': 'docs-react-v3/web/components/(collections)/dropdown.mdx',
-  'dropdown-with-custom-submenu-indicator': 'docs-react-v3/web/components/(collections)/dropdown.mdx',
-  'dropdown-with-single-selection': 'docs-react-v3/web/components/(collections)/dropdown.mdx',
-  'dropdown-controlled-open-state': 'docs-react-v3/web/components/(collections)/dropdown.mdx',
-  'dropdown-with-submenus': 'docs-react-v3/web/components/(collections)/dropdown.mdx',
-  'dropdown-with-section-level-selection': 'docs-react-v3/web/components/(collections)/dropdown.mdx',
-  'dropdown-with-descriptions': 'docs-react-v3/web/components/(collections)/dropdown.mdx',
-  'dropdown-custom-styles': 'docs-react-v3/web/components/(collections)/dropdown.mdx',
+  'dropdown-with-keyboard-shortcuts':
+    'docs-react-v3/web/components/(collections)/dropdown.mdx',
+  'dropdown-with-disabled-items':
+    'docs-react-v3/web/components/(collections)/dropdown.mdx',
+  'dropdown-single-with-custom-indicator':
+    'docs-react-v3/web/components/(collections)/dropdown.mdx',
+  'dropdown-with-sections':
+    'docs-react-v3/web/components/(collections)/dropdown.mdx',
+  'dropdown-custom-trigger':
+    'docs-react-v3/web/components/(collections)/dropdown.mdx',
+  'dropdown-controlled':
+    'docs-react-v3/web/components/(collections)/dropdown.mdx',
+  'dropdown-with-icons':
+    'docs-react-v3/web/components/(collections)/dropdown.mdx',
+  'dropdown-long-press-trigger':
+    'docs-react-v3/web/components/(collections)/dropdown.mdx',
+  'dropdown-with-multiple-selection':
+    'docs-react-v3/web/components/(collections)/dropdown.mdx',
+  'dropdown-with-custom-submenu-indicator':
+    'docs-react-v3/web/components/(collections)/dropdown.mdx',
+  'dropdown-with-single-selection':
+    'docs-react-v3/web/components/(collections)/dropdown.mdx',
+  'dropdown-controlled-open-state':
+    'docs-react-v3/web/components/(collections)/dropdown.mdx',
+  'dropdown-with-submenus':
+    'docs-react-v3/web/components/(collections)/dropdown.mdx',
+  'dropdown-with-section-level-selection':
+    'docs-react-v3/web/components/(collections)/dropdown.mdx',
+  'dropdown-with-descriptions':
+    'docs-react-v3/web/components/(collections)/dropdown.mdx',
+  'dropdown-custom-styles':
+    'docs-react-v3/web/components/(collections)/dropdown.mdx',
   'slider-controlled': 'docs-react-v3/web/components/(controls)/slider.mdx',
   'slider-with-marks': 'docs-react-v3/web/components/(controls)/slider.mdx',
-  'slider-vertical-with-steps-and-marks': 'docs-react-v3/web/components/(controls)/slider.mdx',
-  'slider-with-steps-and-marks': 'docs-react-v3/web/components/(controls)/slider.mdx',
+  'slider-vertical-with-steps-and-marks':
+    'docs-react-v3/web/components/(controls)/slider.mdx',
+  'slider-with-steps-and-marks':
+    'docs-react-v3/web/components/(controls)/slider.mdx',
   'slider-vertical': 'docs-react-v3/web/components/(controls)/slider.mdx',
   'slider-custom-output': 'docs-react-v3/web/components/(controls)/slider.mdx',
   'slider-with-steps': 'docs-react-v3/web/components/(controls)/slider.mdx',
-  'slider-render-function': 'docs-react-v3/web/components/(controls)/slider.mdx',
-  'slider-custom-value-formatting': 'docs-react-v3/web/components/(controls)/slider.mdx',
+  'slider-render-function':
+    'docs-react-v3/web/components/(controls)/slider.mdx',
+  'slider-custom-value-formatting':
+    'docs-react-v3/web/components/(controls)/slider.mdx',
   'slider-disabled': 'docs-react-v3/web/components/(controls)/slider.mdx',
   'slider-custom-styles': 'docs-react-v3/web/components/(controls)/slider.mdx',
   'slider-range': 'docs-react-v3/web/components/(controls)/slider.mdx',
-  'slider-range-with-steps-and-marks': 'docs-react-v3/web/components/(controls)/slider.mdx',
-  'input-group-with-badge-suffix': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-full-width': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-with-prefix-icon': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-with-loading-suffix': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-with-text-suffix': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-with-copy-suffix': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-with-suffix-icon': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-with-prefix-and-suffix': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-with-keyboard-shortcut': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-with-textarea': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-with-icon-prefix-and-copy-suffix': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-with-icon-prefix-and-text-suffix': 'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'slider-range-with-steps-and-marks':
+    'docs-react-v3/web/components/(controls)/slider.mdx',
+  'input-group-with-badge-suffix':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'input-group-full-width':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'input-group-with-prefix-icon':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'input-group-with-loading-suffix':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'input-group-with-text-suffix':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'input-group-with-copy-suffix':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'input-group-with-suffix-icon':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'input-group-with-prefix-and-suffix':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'input-group-with-keyboard-shortcut':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'input-group-with-textarea':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'input-group-with-icon-prefix-and-copy-suffix':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'input-group-with-icon-prefix-and-text-suffix':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
   'input-group-invalid': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-password-with-toggle': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-disabled': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-on-surface': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-custom-styles': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-variants': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-with-text-prefix': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'input-group-required': 'docs-react-v3/web/components/(forms)/input-group.mdx',
-  'checkbox-group-features-and-addons': 'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
-  'checkbox-group-controlled': 'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
-  'checkbox-group-indeterminate': 'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
-  'checkbox-group-with-custom-indicator': 'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
-  'checkbox-group-render-function': 'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
-  'checkbox-group-disabled': 'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
-  'checkbox-group-on-surface': 'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
-  'checkbox-group-custom-styles': 'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
-  'checkbox-group-validation': 'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
-  'list-box-custom-check-icon': 'docs-react-v3/web/components/(collections)/list-box.mdx',
-  'list-box-with-disabled-items': 'docs-react-v3/web/components/(collections)/list-box.mdx',
-  'list-box-with-sections': 'docs-react-v3/web/components/(collections)/list-box.mdx',
-  'list-box-controlled': 'docs-react-v3/web/components/(collections)/list-box.mdx',
-  'list-box-render-function': 'docs-react-v3/web/components/(collections)/list-box.mdx',
-  'list-box-custom-styles': 'docs-react-v3/web/components/(collections)/list-box.mdx',
-  'list-box-virtualization': 'docs-react-v3/web/components/(collections)/list-box.mdx',
-  'list-box-multi-select': 'docs-react-v3/web/components/(collections)/list-box.mdx',
-  'release-list-box-scrollbar-modes': 'docs-react-v3/web/components/(collections)/list-box.mdx',
-  'tag-group-selection-modes': 'docs-react-v3/web/components/(collections)/tag-group.mdx',
-  'tag-group-with-list-data': 'docs-react-v3/web/components/(collections)/tag-group.mdx',
-  'tag-group-controlled': 'docs-react-v3/web/components/(collections)/tag-group.mdx',
-  'tag-group-with-remove-button': 'docs-react-v3/web/components/(collections)/tag-group.mdx',
-  'tag-group-render-function': 'docs-react-v3/web/components/(collections)/tag-group.mdx',
-  'tag-group-disabled': 'docs-react-v3/web/components/(collections)/tag-group.mdx',
-  'tag-group-custom-styles': 'docs-react-v3/web/components/(collections)/tag-group.mdx',
+  'input-group-password-with-toggle':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'input-group-disabled':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'input-group-on-surface':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'input-group-custom-styles':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'input-group-variants':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'input-group-with-text-prefix':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'input-group-required':
+    'docs-react-v3/web/components/(forms)/input-group.mdx',
+  'checkbox-group-features-and-addons':
+    'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
+  'checkbox-group-controlled':
+    'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
+  'checkbox-group-indeterminate':
+    'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
+  'checkbox-group-with-custom-indicator':
+    'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
+  'checkbox-group-render-function':
+    'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
+  'checkbox-group-disabled':
+    'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
+  'checkbox-group-on-surface':
+    'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
+  'checkbox-group-custom-styles':
+    'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
+  'checkbox-group-validation':
+    'docs-react-v3/web/components/(forms)/checkbox-group.mdx',
+  'list-box-custom-check-icon':
+    'docs-react-v3/web/components/(collections)/list-box.mdx',
+  'list-box-with-disabled-items':
+    'docs-react-v3/web/components/(collections)/list-box.mdx',
+  'list-box-with-sections':
+    'docs-react-v3/web/components/(collections)/list-box.mdx',
+  'list-box-controlled':
+    'docs-react-v3/web/components/(collections)/list-box.mdx',
+  'list-box-render-function':
+    'docs-react-v3/web/components/(collections)/list-box.mdx',
+  'list-box-custom-styles':
+    'docs-react-v3/web/components/(collections)/list-box.mdx',
+  'list-box-virtualization':
+    'docs-react-v3/web/components/(collections)/list-box.mdx',
+  'list-box-multi-select':
+    'docs-react-v3/web/components/(collections)/list-box.mdx',
+  'release-list-box-scrollbar-modes':
+    'docs-react-v3/web/components/(collections)/list-box.mdx',
+  'tag-group-selection-modes':
+    'docs-react-v3/web/components/(collections)/tag-group.mdx',
+  'tag-group-with-list-data':
+    'docs-react-v3/web/components/(collections)/tag-group.mdx',
+  'tag-group-controlled':
+    'docs-react-v3/web/components/(collections)/tag-group.mdx',
+  'tag-group-with-remove-button':
+    'docs-react-v3/web/components/(collections)/tag-group.mdx',
+  'tag-group-render-function':
+    'docs-react-v3/web/components/(collections)/tag-group.mdx',
+  'tag-group-disabled':
+    'docs-react-v3/web/components/(collections)/tag-group.mdx',
+  'tag-group-custom-styles':
+    'docs-react-v3/web/components/(collections)/tag-group.mdx',
   'tag-group-sizes': 'docs-react-v3/web/components/(collections)/tag-group.mdx',
-  'tag-group-with-prefix': 'docs-react-v3/web/components/(collections)/tag-group.mdx',
-  'tag-group-variants': 'docs-react-v3/web/components/(collections)/tag-group.mdx',
-  'tag-group-with-error-message': 'docs-react-v3/web/components/(collections)/tag-group.mdx',
+  'tag-group-with-prefix':
+    'docs-react-v3/web/components/(collections)/tag-group.mdx',
+  'tag-group-variants':
+    'docs-react-v3/web/components/(collections)/tag-group.mdx',
+  'tag-group-with-error-message':
+    'docs-react-v3/web/components/(collections)/tag-group.mdx',
   'table-selection': 'docs-react-v3/web/components/(data-display)/table.mdx',
   'table-pagination': 'docs-react-v3/web/components/(data-display)/table.mdx',
   'table-empty-state': 'docs-react-v3/web/components/(data-display)/table.mdx',
-  'table-async-loading': 'docs-react-v3/web/components/(data-display)/table.mdx',
+  'table-async-loading':
+    'docs-react-v3/web/components/(data-display)/table.mdx',
   'table-sorting': 'docs-react-v3/web/components/(data-display)/table.mdx',
-  'table-secondary-variant': 'docs-react-v3/web/components/(data-display)/table.mdx',
-  'table-custom-styles': 'docs-react-v3/web/components/(data-display)/table.mdx',
-  'table-tanstack-table': 'docs-react-v3/web/components/(data-display)/table.mdx',
-  'table-virtualization': 'docs-react-v3/web/components/(data-display)/table.mdx',
-  'table-expandable-rows': 'docs-react-v3/web/components/(data-display)/table.mdx',
-  'table-column-resizing': 'docs-react-v3/web/components/(data-display)/table.mdx',
+  'table-secondary-variant':
+    'docs-react-v3/web/components/(data-display)/table.mdx',
+  'table-custom-styles':
+    'docs-react-v3/web/components/(data-display)/table.mdx',
+  'table-tanstack-table':
+    'docs-react-v3/web/components/(data-display)/table.mdx',
+  'table-virtualization':
+    'docs-react-v3/web/components/(data-display)/table.mdx',
+  'table-expandable-rows':
+    'docs-react-v3/web/components/(data-display)/table.mdx',
+  'table-column-resizing':
+    'docs-react-v3/web/components/(data-display)/table.mdx',
   'table-custom-cells': 'docs-react-v3/web/components/(data-display)/table.mdx',
-  'popover-custom-styles': 'docs-react-v3/web/components/(overlays)/popover.mdx',
+  'popover-custom-styles':
+    'docs-react-v3/web/components/(overlays)/popover.mdx',
   'popover-interactive': 'docs-react-v3/web/components/(overlays)/popover.mdx',
   'popover-placement': 'docs-react-v3/web/components/(overlays)/popover.mdx',
-  'popover-render-function': 'docs-react-v3/web/components/(overlays)/popover.mdx',
+  'popover-render-function':
+    'docs-react-v3/web/components/(overlays)/popover.mdx',
   'popover-with-arrow': 'docs-react-v3/web/components/(overlays)/popover.mdx',
-  'tooltip-custom-styles': 'docs-react-v3/web/components/(overlays)/tooltip.mdx',
-  'tooltip-custom-trigger': 'docs-react-v3/web/components/(overlays)/tooltip.mdx',
+  'tooltip-custom-styles':
+    'docs-react-v3/web/components/(overlays)/tooltip.mdx',
+  'tooltip-custom-trigger':
+    'docs-react-v3/web/components/(overlays)/tooltip.mdx',
   'tooltip-placement': 'docs-react-v3/web/components/(overlays)/tooltip.mdx',
-  'tooltip-render-function': 'docs-react-v3/web/components/(overlays)/tooltip.mdx',
+  'tooltip-render-function':
+    'docs-react-v3/web/components/(overlays)/tooltip.mdx',
   'tooltip-with-arrow': 'docs-react-v3/web/components/(overlays)/tooltip.mdx',
   'tabs-custom-styles': 'docs-react-v3/web/components/(navigation)/tabs.mdx',
   'tabs-disabled': 'docs-react-v3/web/components/(navigation)/tabs.mdx',
   'tabs-overflow': 'docs-react-v3/web/components/(navigation)/tabs.mdx',
   'tabs-render-function': 'docs-react-v3/web/components/(navigation)/tabs.mdx',
-  'tabs-secondary-vertical': 'docs-react-v3/web/components/(navigation)/tabs.mdx',
+  'tabs-secondary-vertical':
+    'docs-react-v3/web/components/(navigation)/tabs.mdx',
   'tabs-secondary': 'docs-react-v3/web/components/(navigation)/tabs.mdx',
-  'tabs-vertical-alignment': 'docs-react-v3/web/components/(navigation)/tabs.mdx',
+  'tabs-vertical-alignment':
+    'docs-react-v3/web/components/(navigation)/tabs.mdx',
   'tabs-vertical': 'docs-react-v3/web/components/(navigation)/tabs.mdx',
   'tabs-with-separator': 'docs-react-v3/web/components/(navigation)/tabs.mdx',
-  'pagination-controlled': 'docs-react-v3/web/components/(navigation)/pagination.mdx',
-  'pagination-custom-icons': 'docs-react-v3/web/components/(navigation)/pagination.mdx',
-  'pagination-custom-styles': 'docs-react-v3/web/components/(navigation)/pagination.mdx',
-  'pagination-disabled': 'docs-react-v3/web/components/(navigation)/pagination.mdx',
-  'pagination-simple-prev-next': 'docs-react-v3/web/components/(navigation)/pagination.mdx',
-  'pagination-sizes': 'docs-react-v3/web/components/(navigation)/pagination.mdx',
-  'pagination-with-ellipsis': 'docs-react-v3/web/components/(navigation)/pagination.mdx',
-  'pagination-with-summary': 'docs-react-v3/web/components/(navigation)/pagination.mdx',
+  'pagination-controlled':
+    'docs-react-v3/web/components/(navigation)/pagination.mdx',
+  'pagination-custom-icons':
+    'docs-react-v3/web/components/(navigation)/pagination.mdx',
+  'pagination-custom-styles':
+    'docs-react-v3/web/components/(navigation)/pagination.mdx',
+  'pagination-disabled':
+    'docs-react-v3/web/components/(navigation)/pagination.mdx',
+  'pagination-simple-prev-next':
+    'docs-react-v3/web/components/(navigation)/pagination.mdx',
+  'pagination-sizes':
+    'docs-react-v3/web/components/(navigation)/pagination.mdx',
+  'pagination-with-ellipsis':
+    'docs-react-v3/web/components/(navigation)/pagination.mdx',
+  'pagination-with-summary':
+    'docs-react-v3/web/components/(navigation)/pagination.mdx',
   'input-otp-controlled': 'docs-react-v3/web/components/(forms)/input-otp.mdx',
-  'input-otp-custom-styles': 'docs-react-v3/web/components/(forms)/input-otp.mdx',
+  'input-otp-custom-styles':
+    'docs-react-v3/web/components/(forms)/input-otp.mdx',
   'input-otp-disabled': 'docs-react-v3/web/components/(forms)/input-otp.mdx',
-  'input-otp-form-example': 'docs-react-v3/web/components/(forms)/input-otp.mdx',
+  'input-otp-form-example':
+    'docs-react-v3/web/components/(forms)/input-otp.mdx',
   'input-otp-four-digits': 'docs-react-v3/web/components/(forms)/input-otp.mdx',
   'input-otp-on-complete': 'docs-react-v3/web/components/(forms)/input-otp.mdx',
   'input-otp-on-surface': 'docs-react-v3/web/components/(forms)/input-otp.mdx',
   'input-otp-variants': 'docs-react-v3/web/components/(forms)/input-otp.mdx',
-  'input-otp-with-pattern': 'docs-react-v3/web/components/(forms)/input-otp.mdx',
-  'input-otp-with-validation': 'docs-react-v3/web/components/(forms)/input-otp.mdx',
+  'input-otp-with-pattern':
+    'docs-react-v3/web/components/(forms)/input-otp.mdx',
+  'input-otp-with-validation':
+    'docs-react-v3/web/components/(forms)/input-otp.mdx',
   'fieldset-on-surface': 'docs-react-v3/web/components/(forms)/fieldset.mdx',
   'fieldset-custom-styles': 'docs-react-v3/web/components/(forms)/fieldset.mdx',
   'toolbar-attached': 'docs-react-v3/web/components/(layout)/toolbar.mdx',
   'toolbar-custom-styles': 'docs-react-v3/web/components/(layout)/toolbar.mdx',
   'toolbar-vertical': 'docs-react-v3/web/components/(layout)/toolbar.mdx',
-  'toolbar-with-button-group': 'docs-react-v3/web/components/(layout)/toolbar.mdx',
-  'skeleton-animation-types': 'docs-react-v3/web/components/(feedback)/skeleton.mdx',
-  'skeleton-custom-styles': 'docs-react-v3/web/components/(feedback)/skeleton.mdx',
+  'toolbar-with-button-group':
+    'docs-react-v3/web/components/(layout)/toolbar.mdx',
+  'skeleton-animation-types':
+    'docs-react-v3/web/components/(feedback)/skeleton.mdx',
+  'skeleton-custom-styles':
+    'docs-react-v3/web/components/(feedback)/skeleton.mdx',
   'skeleton-grid': 'docs-react-v3/web/components/(feedback)/skeleton.mdx',
   'skeleton-list': 'docs-react-v3/web/components/(feedback)/skeleton.mdx',
-  'skeleton-single-shimmer': 'docs-react-v3/web/components/(feedback)/skeleton.mdx',
-  'skeleton-text-content': 'docs-react-v3/web/components/(feedback)/skeleton.mdx',
-  'skeleton-user-profile': 'docs-react-v3/web/components/(feedback)/skeleton.mdx',
-  'disclosure-group-controlled': 'docs-react-v3/web/components/(navigation)/disclosure-group.mdx',
-  'disclosure-group-custom-styles': 'docs-react-v3/web/components/(navigation)/disclosure-group.mdx',
-  'scroll-shadow-custom-styles': 'docs-react-v3/web/components/(utilities)/scroll-shadow.mdx',
-  'scroll-shadow-hide-scroll-bar': 'docs-react-v3/web/components/(utilities)/scroll-shadow.mdx',
-  'scroll-shadow-orientation': 'docs-react-v3/web/components/(utilities)/scroll-shadow.mdx',
-  'scroll-shadow-size': 'docs-react-v3/web/components/(utilities)/scroll-shadow.mdx',
-  'scroll-shadow-visibility-change': 'docs-react-v3/web/components/(utilities)/scroll-shadow.mdx',
-  'scroll-shadow-with-card': 'docs-react-v3/web/components/(utilities)/scroll-shadow.mdx',
-  'disclosure-custom-styles': 'docs-react-v3/web/components/(navigation)/disclosure.mdx',
-  'disclosure-render-function': 'docs-react-v3/web/components/(navigation)/disclosure.mdx',
-  'accordion-controlled': 'docs-react-v3/web/components/(navigation)/accordion.mdx',
-  'accordion-custom-indicator': 'docs-react-v3/web/components/(navigation)/accordion.mdx',
-  'accordion-custom-styles': 'docs-react-v3/web/components/(navigation)/accordion.mdx',
-  'accordion-disabled': 'docs-react-v3/web/components/(navigation)/accordion.mdx',
+  'skeleton-single-shimmer':
+    'docs-react-v3/web/components/(feedback)/skeleton.mdx',
+  'skeleton-text-content':
+    'docs-react-v3/web/components/(feedback)/skeleton.mdx',
+  'skeleton-user-profile':
+    'docs-react-v3/web/components/(feedback)/skeleton.mdx',
+  'disclosure-group-controlled':
+    'docs-react-v3/web/components/(navigation)/disclosure-group.mdx',
+  'disclosure-group-custom-styles':
+    'docs-react-v3/web/components/(navigation)/disclosure-group.mdx',
+  'scroll-shadow-custom-styles':
+    'docs-react-v3/web/components/(utilities)/scroll-shadow.mdx',
+  'scroll-shadow-hide-scroll-bar':
+    'docs-react-v3/web/components/(utilities)/scroll-shadow.mdx',
+  'scroll-shadow-orientation':
+    'docs-react-v3/web/components/(utilities)/scroll-shadow.mdx',
+  'scroll-shadow-size':
+    'docs-react-v3/web/components/(utilities)/scroll-shadow.mdx',
+  'scroll-shadow-visibility-change':
+    'docs-react-v3/web/components/(utilities)/scroll-shadow.mdx',
+  'scroll-shadow-with-card':
+    'docs-react-v3/web/components/(utilities)/scroll-shadow.mdx',
+  'disclosure-custom-styles':
+    'docs-react-v3/web/components/(navigation)/disclosure.mdx',
+  'disclosure-render-function':
+    'docs-react-v3/web/components/(navigation)/disclosure.mdx',
+  'accordion-controlled':
+    'docs-react-v3/web/components/(navigation)/accordion.mdx',
+  'accordion-custom-indicator':
+    'docs-react-v3/web/components/(navigation)/accordion.mdx',
+  'accordion-custom-styles':
+    'docs-react-v3/web/components/(navigation)/accordion.mdx',
+  'accordion-disabled':
+    'docs-react-v3/web/components/(navigation)/accordion.mdx',
   'accordion-faq': 'docs-react-v3/web/components/(navigation)/accordion.mdx',
-  'accordion-multiple': 'docs-react-v3/web/components/(navigation)/accordion.mdx',
-  'accordion-render-function': 'docs-react-v3/web/components/(navigation)/accordion.mdx',
-  'accordion-surface': 'docs-react-v3/web/components/(navigation)/accordion.mdx',
-  'accordion-without-separator': 'docs-react-v3/web/components/(navigation)/accordion.mdx',
-  'separator-render-function': 'docs-react-v3/web/components/(layout)/separator.mdx',
+  'accordion-multiple':
+    'docs-react-v3/web/components/(navigation)/accordion.mdx',
+  'accordion-render-function':
+    'docs-react-v3/web/components/(navigation)/accordion.mdx',
+  'accordion-surface':
+    'docs-react-v3/web/components/(navigation)/accordion.mdx',
+  'accordion-without-separator':
+    'docs-react-v3/web/components/(navigation)/accordion.mdx',
+  'separator-render-function':
+    'docs-react-v3/web/components/(layout)/separator.mdx',
   'separator-variants': 'docs-react-v3/web/components/(layout)/separator.mdx',
   'separator-vertical': 'docs-react-v3/web/components/(layout)/separator.mdx',
-  'separator-with-content': 'docs-react-v3/web/components/(layout)/separator.mdx',
-  'separator-with-surface': 'docs-react-v3/web/components/(layout)/separator.mdx',
-  'separator-custom-styles': 'docs-react-v3/web/components/(layout)/separator.mdx',
+  'separator-with-content':
+    'docs-react-v3/web/components/(layout)/separator.mdx',
+  'separator-with-surface':
+    'docs-react-v3/web/components/(layout)/separator.mdx',
+  'separator-custom-styles':
+    'docs-react-v3/web/components/(layout)/separator.mdx',
   'card-with-form': 'docs-react-v3/web/components/(layout)/card.mdx',
   'card-custom-styles': 'docs-react-v3/web/components/(layout)/card.mdx',
   'card-with-images': 'docs-react-v3/web/components/(layout)/card.mdx',
@@ -993,26 +1828,40 @@ const pages = {
   'card-horizontal': 'docs-react-v3/web/components/(layout)/card.mdx',
   'card-with-avatar': 'docs-react-v3/web/components/(layout)/card.mdx',
   'surface-variants': 'docs-react-v3/web/components/(layout)/surface.mdx',
-  'surface-with-form-components': 'docs-react-v3/web/components/(layout)/surface.mdx',
+  'surface-with-form-components':
+    'docs-react-v3/web/components/(layout)/surface.mdx',
   'surface-custom-styles': 'docs-react-v3/web/components/(layout)/surface.mdx',
-  'close-button-interactive': 'docs-react-v3/web/components/(buttons)/close-button.mdx',
-  'close-button-with-custom-icon': 'docs-react-v3/web/components/(buttons)/close-button.mdx',
-  'close-button-custom-styles': 'docs-react-v3/web/components/(buttons)/close-button.mdx',
+  'close-button-interactive':
+    'docs-react-v3/web/components/(buttons)/close-button.mdx',
+  'close-button-with-custom-icon':
+    'docs-react-v3/web/components/(buttons)/close-button.mdx',
+  'close-button-custom-styles':
+    'docs-react-v3/web/components/(buttons)/close-button.mdx',
   'link-render-function': 'docs-react-v3/web/components/(navigation)/link.mdx',
   'link-icon-placement': 'docs-react-v3/web/components/(navigation)/link.mdx',
   'link-custom-icon': 'docs-react-v3/web/components/(navigation)/link.mdx',
   'link-custom-styles': 'docs-react-v3/web/components/(navigation)/link.mdx',
-  'link-underline-and-offset': 'docs-react-v3/web/components/(navigation)/link.mdx',
-  'description-custom-styles': 'docs-react-v3/web/components/(forms)/description.mdx',
-  'error-message-custom-styles': 'docs-react-v3/web/components/(forms)/error-message.mdx',
-  'field-error-custom-styles': 'docs-react-v3/web/components/(forms)/field-error.mdx',
+  'link-underline-and-offset':
+    'docs-react-v3/web/components/(navigation)/link.mdx',
+  'description-custom-styles':
+    'docs-react-v3/web/components/(forms)/description.mdx',
+  'error-message-custom-styles':
+    'docs-react-v3/web/components/(forms)/error-message.mdx',
+  'field-error-custom-styles':
+    'docs-react-v3/web/components/(forms)/field-error.mdx',
   'label-custom-styles': 'docs-react-v3/web/components/(forms)/label.mdx',
-  'breadcrumbs-render-function': 'docs-react-v3/web/components/(navigation)/breadcrumbs.mdx',
-  'breadcrumbs-level-2': 'docs-react-v3/web/components/(navigation)/breadcrumbs.mdx',
-  'breadcrumbs-level-3': 'docs-react-v3/web/components/(navigation)/breadcrumbs.mdx',
-  'breadcrumbs-custom-styles': 'docs-react-v3/web/components/(navigation)/breadcrumbs.mdx',
-  'breadcrumbs-custom-separator': 'docs-react-v3/web/components/(navigation)/breadcrumbs.mdx',
-  'breadcrumbs-disabled': 'docs-react-v3/web/components/(navigation)/breadcrumbs.mdx',
+  'breadcrumbs-render-function':
+    'docs-react-v3/web/components/(navigation)/breadcrumbs.mdx',
+  'breadcrumbs-level-2':
+    'docs-react-v3/web/components/(navigation)/breadcrumbs.mdx',
+  'breadcrumbs-level-3':
+    'docs-react-v3/web/components/(navigation)/breadcrumbs.mdx',
+  'breadcrumbs-custom-styles':
+    'docs-react-v3/web/components/(navigation)/breadcrumbs.mdx',
+  'breadcrumbs-custom-separator':
+    'docs-react-v3/web/components/(navigation)/breadcrumbs.mdx',
+  'breadcrumbs-disabled':
+    'docs-react-v3/web/components/(navigation)/breadcrumbs.mdx',
   'alert-custom-styles': 'docs-react-v3/web/components/(feedback)/alert.mdx',
   'chip-variants': 'docs-react-v3/web/components/(data-display)/chip.mdx',
   'kbd-variants': 'docs-react-v3/web/components/(typography)/kbd.mdx',
@@ -1023,7 +1872,8 @@ const pages = {
   'kbd-special-keys': 'docs-react-v3/web/components/(typography)/kbd.mdx',
   'badge-dot': 'docs-react-v3/web/components/(data-display)/badge.mdx',
   'badge-with-content': 'docs-react-v3/web/components/(data-display)/badge.mdx',
-  'badge-custom-styles': 'docs-react-v3/web/components/(data-display)/badge.mdx',
+  'badge-custom-styles':
+    'docs-react-v3/web/components/(data-display)/badge.mdx',
   'badge-colors': 'docs-react-v3/web/components/(data-display)/badge.mdx',
   'badge-sizes': 'docs-react-v3/web/components/(data-display)/badge.mdx',
   'badge-placements': 'docs-react-v3/web/components/(data-display)/badge.mdx',
@@ -1032,25 +1882,36 @@ const pages = {
   'chip-statuses': 'docs-react-v3/web/components/(data-display)/chip.mdx',
   'chip-with-icon': 'docs-react-v3/web/components/(data-display)/chip.mdx',
   'avatar-group-sizes': 'docs-react-v3/web/components/(media)/avatar-group.mdx',
-  'avatar-group-overlap': 'docs-react-v3/web/components/(media)/avatar-group.mdx',
+  'avatar-group-overlap':
+    'docs-react-v3/web/components/(media)/avatar-group.mdx',
   'avatar-group-max': 'docs-react-v3/web/components/(media)/avatar-group.mdx',
   'avatar-group-count': 'docs-react-v3/web/components/(media)/avatar-group.mdx',
   'avatar-group-grid': 'docs-react-v3/web/components/(media)/avatar-group.mdx',
-  'avatar-group-custom-styles': 'docs-react-v3/web/components/(media)/avatar-group.mdx',
-  'avatar-custom-image-component': 'docs-react-v3/web/components/(media)/avatar.mdx',
+  'avatar-group-custom-styles':
+    'docs-react-v3/web/components/(media)/avatar-group.mdx',
+  'avatar-custom-image-component':
+    'docs-react-v3/web/components/(media)/avatar.mdx',
   'avatar-custom-styles': 'docs-react-v3/web/components/(media)/avatar.mdx',
   'avatar-sizes': 'docs-react-v3/web/components/(media)/avatar.mdx',
   'avatar-colors': 'docs-react-v3/web/components/(media)/avatar.mdx',
   'avatar-variants': 'docs-react-v3/web/components/(media)/avatar.mdx',
   'avatar-fallback': 'docs-react-v3/web/components/(media)/avatar.mdx',
-  'button-group-variants': 'docs-react-v3/web/components/(buttons)/button-group.mdx',
-  'button-group-orientation': 'docs-react-v3/web/components/(buttons)/button-group.mdx',
-  'button-group-disabled': 'docs-react-v3/web/components/(buttons)/button-group.mdx',
-  'button-group-full-width': 'docs-react-v3/web/components/(buttons)/button-group.mdx',
-  'button-group-sizes': 'docs-react-v3/web/components/(buttons)/button-group.mdx',
-  'button-group-with-icons': 'docs-react-v3/web/components/(buttons)/button-group.mdx',
-  'button-group-without-separator': 'docs-react-v3/web/components/(buttons)/button-group.mdx',
-  'button-group-custom-styles': 'docs-react-v3/web/components/(buttons)/button-group.mdx',
+  'button-group-variants':
+    'docs-react-v3/web/components/(buttons)/button-group.mdx',
+  'button-group-orientation':
+    'docs-react-v3/web/components/(buttons)/button-group.mdx',
+  'button-group-disabled':
+    'docs-react-v3/web/components/(buttons)/button-group.mdx',
+  'button-group-full-width':
+    'docs-react-v3/web/components/(buttons)/button-group.mdx',
+  'button-group-sizes':
+    'docs-react-v3/web/components/(buttons)/button-group.mdx',
+  'button-group-with-icons':
+    'docs-react-v3/web/components/(buttons)/button-group.mdx',
+  'button-group-without-separator':
+    'docs-react-v3/web/components/(buttons)/button-group.mdx',
+  'button-group-custom-styles':
+    'docs-react-v3/web/components/(buttons)/button-group.mdx',
   'button-render-function': 'docs-react-v3/web/components/(buttons)/button.mdx',
   'button-custom-styles': 'docs-react-v3/web/components/(buttons)/button.mdx',
   'button-custom-variants': 'docs-react-v3/web/components/(buttons)/button.mdx',
@@ -1064,41 +1925,70 @@ const pages = {
   'button-icon-only': 'docs-react-v3/web/components/(buttons)/button.mdx',
   'button-variants': 'docs-react-v3/web/components/(buttons)/button.mdx',
   'button-sizes': 'docs-react-v3/web/components/(buttons)/button.mdx',
-  'react-sidebar-group-default': 'docs-react/web/components/(navigation)/sidebar-group.mdx',
+  'react-sidebar-group-default':
+    'docs-react/web/components/(navigation)/sidebar-group.mdx',
   'toast-default': 'docs-react-v3/web/components/(overlays)/toast.mdx',
   'pro-markdown-default': 'docs-react-pro-v3/web/components/(ai)/markdown.mdx',
-  'pro-kpi-group-horizontal': 'docs-react-pro-v3/web/components/(data-display)/kpi-group.mdx',
-  'pro-agenda-default': 'docs-react-pro-v3/web/components/(data-display)/agenda.mdx',
-  'pro-chat-message-actions-default': 'docs-react-pro-v3/web/components/(ai)/chat-message-actions.mdx',
+  'pro-kpi-group-horizontal':
+    'docs-react-pro-v3/web/components/(data-display)/kpi-group.mdx',
+  'pro-agenda-default':
+    'docs-react-pro-v3/web/components/(data-display)/agenda.mdx',
+  'pro-chat-message-actions-default':
+    'docs-react-pro-v3/web/components/(ai)/chat-message-actions.mdx',
   'pro-kpi-default': 'docs-react-pro-v3/web/components/(data-display)/kpi.mdx',
-  'pro-cell-switch-default': 'docs-react-pro-v3/web/components/(forms)/cell-switch.mdx',
-  'pro-cell-slider-default': 'docs-react-pro-v3/web/components/(forms)/cell-slider.mdx',
-  'pro-cell-select-default': 'docs-react-pro-v3/web/components/(forms)/cell-select.mdx',
-  'pro-cell-color-picker-default': 'docs-react-pro-v3/web/components/(forms)/cell-color-picker.mdx',
-  'pro-inline-select-default': 'docs-react-pro-v3/web/components/(forms)/inline-select.mdx',
-  'pro-pressable-feedback-default': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
-  'pro-drop-zone-default': 'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
+  'pro-cell-switch-default':
+    'docs-react-pro-v3/web/components/(forms)/cell-switch.mdx',
+  'pro-cell-slider-default':
+    'docs-react-pro-v3/web/components/(forms)/cell-slider.mdx',
+  'pro-cell-select-default':
+    'docs-react-pro-v3/web/components/(forms)/cell-select.mdx',
+  'pro-cell-color-picker-default':
+    'docs-react-pro-v3/web/components/(forms)/cell-color-picker.mdx',
+  'pro-inline-select-default':
+    'docs-react-pro-v3/web/components/(forms)/inline-select.mdx',
+  'pro-pressable-feedback-default':
+    'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-drop-zone-default':
+    'docs-react-pro-v3/web/components/(forms)/drop-zone.mdx',
   'pro-map-default': 'docs-react-pro-v3/web/components/(data-display)/map.mdx',
-  'pro-segment-default': 'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
-  'pro-data-grid-default': 'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
-  'pro-sidebar-default': 'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
+  'pro-segment-default':
+    'docs-react-pro-v3/web/components/(navigation)/segment.mdx',
+  'pro-data-grid-default':
+    'docs-react-pro-v3/web/components/(data-display)/data-grid.mdx',
+  'pro-sidebar-default':
+    'docs-react-pro-v3/web/components/(navigation)/sidebar.mdx',
   'react-bento-default': 'docs-react/web/layouts/(content)/bento.mdx',
-  'react-card-gallery-default': 'docs-react/web/layouts/(content)/card-gallery.mdx',
-  'pro-chat-message-default': 'docs-react-pro-v3/web/components/(ai)/chat-message.mdx',
-  'pro-chain-of-thought-default': 'docs-react-pro-v3/web/components/(ai)/chain-of-thought.mdx',
-  'pro-list-view-default': 'docs-react-pro-v3/web/components/(data-display)/list-view.mdx',
-  'pro-command-default': 'docs-react-pro-v3/web/components/(navigation)/command.mdx',
-  'pro-widget-default': 'docs-react-pro-v3/web/components/(data-display)/widget.mdx',
-  'pro-resizable-default': 'docs-react-pro-v3/web/components/(layout)/resizable.mdx',
-  'pro-carousel-default': 'docs-react-pro-v3/web/components/(data-display)/carousel.mdx',
-  'pro-code-block-default': 'docs-react-pro-v3/web/components/(ai)/code-block.mdx',
-  'pro-chat-list-view-default': 'docs-react-pro-v3/web/components/(ai)/chat-list-view.mdx',
-  'pro-reasoning-default': 'docs-react-pro-v3/web/components/(ai)/reasoning.mdx',
-  'pro-chart-tooltip-default': 'docs-react-pro-v3/web/components/(charts)/chart-tooltip.mdx',
-  'color-picker-basic': 'docs-react-v3/web/components/(colors)/color-picker.mdx',
+  'react-card-gallery-default':
+    'docs-react/web/layouts/(content)/card-gallery.mdx',
+  'pro-chat-message-default':
+    'docs-react-pro-v3/web/components/(ai)/chat-message.mdx',
+  'pro-chain-of-thought-default':
+    'docs-react-pro-v3/web/components/(ai)/chain-of-thought.mdx',
+  'pro-list-view-default':
+    'docs-react-pro-v3/web/components/(data-display)/list-view.mdx',
+  'pro-command-default':
+    'docs-react-pro-v3/web/components/(navigation)/command.mdx',
+  'pro-widget-default':
+    'docs-react-pro-v3/web/components/(data-display)/widget.mdx',
+  'pro-resizable-default':
+    'docs-react-pro-v3/web/components/(layout)/resizable.mdx',
+  'pro-carousel-default':
+    'docs-react-pro-v3/web/components/(data-display)/carousel.mdx',
+  'pro-code-block-default':
+    'docs-react-pro-v3/web/components/(ai)/code-block.mdx',
+  'pro-chat-list-view-default':
+    'docs-react-pro-v3/web/components/(ai)/chat-list-view.mdx',
+  'pro-reasoning-default':
+    'docs-react-pro-v3/web/components/(ai)/reasoning.mdx',
+  'pro-chart-tooltip-default':
+    'docs-react-pro-v3/web/components/(charts)/chart-tooltip.mdx',
+  'color-picker-basic':
+    'docs-react-v3/web/components/(colors)/color-picker.mdx',
   'pro-loader-default': 'docs-react-pro-v3/web/components/(ai)/loader.mdx',
-  'pro-chat-tool-default': 'docs-react-pro-v3/web/components/(ai)/chat-tool.mdx',
-  'pro-text-shimmer-default': 'docs-react-pro-v3/web/components/(ai)/text-shimmer.mdx',
+  'pro-chat-tool-default':
+    'docs-react-pro-v3/web/components/(ai)/chat-tool.mdx',
+  'pro-text-shimmer-default':
+    'docs-react-pro-v3/web/components/(ai)/text-shimmer.mdx',
   'description-basic': 'docs-react-v3/web/components/(forms)/description.mdx',
   'error-message-basic':
     'docs-react-v3/web/components/(forms)/error-message.mdx',
@@ -1291,7 +2181,13 @@ describe('preview controls', () => {
   it('prints function options and removes the demo props spread', () => {
     const code = renderDemoSource(
       'export function Default(props: Props) {\n  toast("Hi", {\n    ...props,\n  });\n}',
-      { variant: { type: 'enum', options: ['default', 'success'], default: 'default' } },
+      {
+        variant: {
+          type: 'enum',
+          options: ['default', 'success'],
+          default: 'default'
+        }
+      },
       { variant: 'success' }
     )
     expect(code).toContain('variant: "success",')
@@ -1345,19 +2241,36 @@ describe('preview controls', () => {
       }
       const source = await additionalControls[demo].source()
       expect(source.default).toMatch(/\{\.\.\.props\}|\.\.\.props,/)
-      const generated = renderDemoSource(source.default, additionalControls[demo].controls, {})
+      const generated = renderDemoSource(
+        source.default,
+        additionalControls[demo].controls,
+        {}
+      )
       expect(generated).not.toContain('{...props}')
       expect(generated).not.toMatch(/^\s*\.\.\.props,\s*$/m)
-      expect(generated).not.toMatch(/export\s+(?:default\s+)?function\s+\w+\(\s*props\s*:/)
+      expect(generated).not.toMatch(
+        /export\s+(?:default\s+)?function\s+\w+\(\s*props\s*:/
+      )
       expect(syntaxErrors(generated, demo)).toEqual([])
-      for (const [prop, control] of Object.entries(additionalControls[demo].controls)) {
-        const value = control.type === 'boolean'
-          ? !(control.default ?? false)
-          : control.type === 'enum'
-            ? (Array.isArray(control.options) ? control.options.find(option => option !== control.default) : undefined)
-            : control.type === 'number' ? (control.default ?? 0) + 1 : 'example'
+      for (const [prop, control] of Object.entries(
+        additionalControls[demo].controls
+      )) {
+        const value =
+          control.type === 'boolean'
+            ? !(control.default ?? false)
+            : control.type === 'enum'
+              ? Array.isArray(control.options)
+                ? control.options.find(option => option !== control.default)
+                : undefined
+              : control.type === 'number'
+                ? (control.default ?? 0) + 1
+                : 'example'
         if (value === undefined) continue
-        const changed = renderDemoSource(source.default, additionalControls[demo].controls, { [prop]: value })
+        const changed = renderDemoSource(
+          source.default,
+          additionalControls[demo].controls,
+          { [prop]: value }
+        )
         expect(syntaxErrors(changed, demo), `${demo}: ${prop}`).toEqual([])
       }
     }

@@ -4,7 +4,12 @@ import { Button } from '@vezham/react-v3'
 
 import type { DemoControlValues } from './demo-controls'
 
-type Props = { name: string; title: string; search?: string; values?: DemoControlValues }
+type Props = {
+  name: string
+  title: string
+  search?: string
+  values?: DemoControlValues
+}
 
 const viewports = [
   { label: 'Fit', width: undefined },

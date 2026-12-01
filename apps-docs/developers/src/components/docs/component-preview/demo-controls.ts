@@ -373,7 +373,11 @@ const insertProps = (code: string, props: string[]): string => {
   let tagStart = code.lastIndexOf('<', spreadIndex)
   while (tagStart !== -1) {
     const opening = /^<([\w.$]+)/.exec(code.slice(tagStart))
-    if (opening && findTagEnd(code, tagStart + opening[0].length) >= spreadIndex) break
+    if (
+      opening &&
+      findTagEnd(code, tagStart + opening[0].length) >= spreadIndex
+    )
+      break
     tagStart = code.lastIndexOf('<', tagStart - 1)
   }
   const tagName = /^<([\w.$]+)/.exec(code.slice(tagStart))?.[1]
@@ -390,13 +394,16 @@ const insertProps = (code: string, props: string[]): string => {
   // vx-bot/NOTE: value, matching JSX spread precedence and avoiding duplicate JSX props.
   const seen = new Set<string>()
   const merged = sortAttributes(
-    [...attributes].reverse().filter(attribute => {
-      if (attribute.startsWith('{...')) return true
-      const name = attributeName(attribute)
-      if (seen.has(name)) return false
-      seen.add(name)
-      return true
-    }).reverse()
+    [...attributes]
+      .reverse()
+      .filter(attribute => {
+        if (attribute.startsWith('{...')) return true
+        const name = attributeName(attribute)
+        if (seen.has(name)) return false
+        seen.add(name)
+        return true
+      })
+      .reverse()
   )
   const closing = code.startsWith('/>', tagEnd) ? '/>' : '>'
   const afterTag = tagEnd + closing.length

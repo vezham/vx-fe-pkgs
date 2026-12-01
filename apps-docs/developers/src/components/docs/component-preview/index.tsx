@@ -218,7 +218,9 @@ const ComponentPreviewContent = ({
                   name={name}
                   title={isolated.title}
                   search={isolated.search}
-                  values={controls ? getChangedProps(controls, values) : undefined}
+                  values={
+                    controls ? getChangedProps(controls, values) : undefined
+                  }
                 />
               ) : visible && Demo ? (
                 <PreviewBoundary key={`${name}:${attempt}`} onRetry={retry}>

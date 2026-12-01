@@ -65,11 +65,18 @@ afterEach(() => {
 
 describe('local component previews', () => {
   it('updates and resets the Pro file tree size comparison', async () => {
-    const { container } = render(<ComponentPreview name="pro-file-tree-sizes" />)
+    const { container } = render(
+      <ComponentPreview name="pro-file-tree-sizes" />
+    )
     await act(() => vi.dynamicImportSettled())
-    const sizes = () => ['sm', 'md', 'lg'].map(size => container.querySelectorAll(`.file-tree--${size}`).length)
+    const sizes = () =>
+      ['sm', 'md', 'lg'].map(
+        size => container.querySelectorAll(`.file-tree--${size}`).length
+      )
     expect(sizes()).toEqual([1, 1, 1])
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('button', { name: /size/ }))
     fireEvent.click(await screen.findByRole('option', { name: 'lg' }))
     expect(sizes()).toEqual([0, 0, 3])
@@ -82,7 +89,9 @@ describe('local component previews', () => {
     await act(() => vi.dynamicImportSettled())
     const item = await screen.findByRole('radio', { name: 'Dashboard' })
     expect(item).toBeDisabled()
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByLabelText('isDisabled'))
     expect(item).toBeEnabled()
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
@@ -96,7 +105,9 @@ describe('local component previews', () => {
     fireEvent.click(checkboxes[0])
     const toolbar = await screen.findByRole('toolbar', { name: 'Bulk actions' })
     expect(toolbar).toHaveAttribute('aria-orientation', 'horizontal')
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('radio', { name: 'vertical' }))
     expect(toolbar).toHaveAttribute('aria-orientation', 'vertical')
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
@@ -107,7 +118,9 @@ describe('local component previews', () => {
     const { container } = render(<ComponentPreview name="pro-navbar-compact" />)
     await act(() => vi.dynamicImportSettled())
     expect(container.querySelector('.navbar__header--sm')).not.toBeNull()
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('button', { name: /size/ }))
     fireEvent.click(await screen.findByRole('option', { name: 'lg' }))
     expect(container.querySelector('.navbar__header--lg')).not.toBeNull()
@@ -116,11 +129,18 @@ describe('local component previews', () => {
   }, 20_000)
 
   it('updates and resets the Pro stepper size comparison', async () => {
-    const { container } = render(<ComponentPreview name="pro-stepper-vertical-sizes" />)
+    const { container } = render(
+      <ComponentPreview name="pro-stepper-vertical-sizes" />
+    )
     await act(() => vi.dynamicImportSettled())
-    const sizes = () => ['sm', 'md', 'lg'].map(size => container.querySelectorAll(`.stepper--${size}`).length)
+    const sizes = () =>
+      ['sm', 'md', 'lg'].map(
+        size => container.querySelectorAll(`.stepper--${size}`).length
+      )
     expect(sizes()).toEqual([1, 1, 1])
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('button', { name: /size/ }))
     fireEvent.click(await screen.findByRole('option', { name: 'lg' }))
     expect(sizes()).toEqual([0, 0, 3])
@@ -129,10 +149,14 @@ describe('local component previews', () => {
   }, 20_000)
 
   it('updates and resets the Pro timeline size comparison', async () => {
-    const { container } = render(<ComponentPreview name="pro-timeline-centered-milestones" />)
+    const { container } = render(
+      <ComponentPreview name="pro-timeline-centered-milestones" />
+    )
     await act(() => vi.dynamicImportSettled())
     expect(container.querySelectorAll('.timeline--sm')).toHaveLength(2)
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('button', { name: /size/ }))
     fireEvent.click(await screen.findByRole('option', { name: 'lg' }))
     expect(container.querySelectorAll('.timeline--lg')).toHaveLength(2)
@@ -141,26 +165,38 @@ describe('local component previews', () => {
   }, 20_000)
 
   it('changes and resets the persisted Pro resizable layout orientation', async () => {
-    const { container } = render(<ComponentPreview name="pro-resizable-resizable-layout" />)
+    const { container } = render(
+      <ComponentPreview name="pro-resizable-resizable-layout" />
+    )
     await act(() => vi.dynamicImportSettled())
     const group = container.querySelector('[data-slot="resizable"]')
     expect(group).toHaveClass('resizable--horizontal')
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('radio', { name: 'vertical' }))
     expect(group).toHaveClass('resizable--vertical')
     fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
-    await waitFor(() => expect(screen.getByRole('region', { name: 'Example source code' })).toHaveTextContent('orientation="vertical"'))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('orientation="vertical"')
+    )
     fireEvent.click(screen.getByRole('tab', { name: 'Preview' }))
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(group).toHaveClass('resizable--horizontal')
   }, 20_000)
 
   it('changes and resets the Pro resizable orientation', async () => {
-    const { container } = render(<ComponentPreview name="pro-resizable-vertical" />)
+    const { container } = render(
+      <ComponentPreview name="pro-resizable-vertical" />
+    )
     await act(() => vi.dynamicImportSettled())
     const group = container.querySelector('[data-slot="resizable"]')
     expect(group).toHaveClass('resizable--vertical')
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('radio', { name: 'horizontal' }))
     expect(group).toHaveClass('resizable--horizontal')
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
@@ -168,11 +204,15 @@ describe('local component previews', () => {
   }, 20_000)
 
   it('changes and resets the Pro carousel layout', async () => {
-    const { container } = render(<ComponentPreview name="pro-carousel-modal-type" />)
+    const { container } = render(
+      <ComponentPreview name="pro-carousel-modal-type" />
+    )
     await act(() => vi.dynamicImportSettled())
     const carousel = container.querySelector('.carousel')
     expect(carousel).toHaveClass('carousel--modal')
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('button', { name: /type/ }))
     fireEvent.click(await screen.findByRole('option', { name: 'in-place' }))
     expect(carousel).toHaveClass('carousel--in-place')
@@ -181,23 +221,39 @@ describe('local component previews', () => {
   }, 20_000)
 
   it('disables and resets every Pro holo card in the grid', async () => {
-    const { container } = render(<ComponentPreview name="pro-holo-card-card-grid" />)
+    const { container } = render(
+      <ComponentPreview name="pro-holo-card-card-grid" />
+    )
     await act(() => vi.dynamicImportSettled())
-    expect(container.querySelectorAll('[data-slot="holo-card"]')).toHaveLength(16)
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    expect(container.querySelectorAll('[data-slot="holo-card"]')).toHaveLength(
+      16
+    )
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByLabelText('isDisabled'))
-    expect(container.querySelectorAll('[data-slot="holo-card"][data-disabled]')).toHaveLength(16)
+    expect(
+      container.querySelectorAll('[data-slot="holo-card"][data-disabled]')
+    ).toHaveLength(16)
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
-    expect(container.querySelectorAll('[data-slot="holo-card"][data-disabled]')).toHaveLength(0)
+    expect(
+      container.querySelectorAll('[data-slot="holo-card"][data-disabled]')
+    ).toHaveLength(0)
   }, 20_000)
 
   it('updates and resets the Pro usage widget classes', async () => {
-    const { container } = render(<ComponentPreview name="pro-widget-usage-summary" />)
+    const { container } = render(
+      <ComponentPreview name="pro-widget-usage-summary" />
+    )
     await act(() => vi.dynamicImportSettled())
     const widget = container.querySelector('.widget')
     expect(widget).toHaveClass('max-w-[520px]')
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
-    fireEvent.change(screen.getByLabelText('className'), { target: { value: 'w-64' } })
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
+    fireEvent.change(screen.getByLabelText('className'), {
+      target: { value: 'w-64' }
+    })
     expect(widget).toHaveClass('w-64')
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(widget).toHaveClass('max-w-[520px]')
@@ -207,19 +263,31 @@ describe('local component previews', () => {
     render(<ComponentPreview name="pro-widget-with-table" />)
     await act(() => vi.dynamicImportSettled())
     expect(await screen.findByText('Team Members')).toBeVisible()
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
-    fireEvent.change(screen.getByLabelText('children'), { target: { value: 'People' } })
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
+    fireEvent.change(screen.getByLabelText('children'), {
+      target: { value: 'People' }
+    })
     expect(screen.getByText('People')).toBeVisible()
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(screen.getByText('Team Members')).toBeVisible()
   }, 20_000)
 
   it('updates and resets the Pro number stepper size comparison', async () => {
-    const { container } = render(<ComponentPreview name="pro-number-stepper-sizes" />)
+    const { container } = render(
+      <ComponentPreview name="pro-number-stepper-sizes" />
+    )
     await act(() => vi.dynamicImportSettled())
-    const sizes = () => ['sm', 'md', 'lg'].map(size => container.querySelectorAll(`.number-stepper__group--${size}`).length)
+    const sizes = () =>
+      ['sm', 'md', 'lg'].map(
+        size =>
+          container.querySelectorAll(`.number-stepper__group--${size}`).length
+      )
     expect(sizes()).toEqual([1, 1, 1])
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('button', { name: /size/ }))
     fireEvent.click(await screen.findByRole('option', { name: 'lg' }))
     expect(sizes()).toEqual([0, 0, 3])
@@ -228,11 +296,15 @@ describe('local component previews', () => {
   }, 20_000)
 
   it('changes and resets the Pro checkbox button grid layout', async () => {
-    const { container } = render(<ComponentPreview name="pro-checkbox-button-group-grid-layout" />)
+    const { container } = render(
+      <ComponentPreview name="pro-checkbox-button-group-grid-layout" />
+    )
     await act(() => vi.dynamicImportSettled())
     const group = container.querySelector('.checkbox-button-group')
     expect(group).toHaveClass('checkbox-button-group--grid')
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('radio', { name: 'flex' }))
     expect(group).not.toHaveClass('checkbox-button-group--grid')
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
@@ -240,48 +312,81 @@ describe('local component previews', () => {
   }, 20_000)
 
   it('updates every Pro cell select in the settings group', async () => {
-    const { container } = render(<ComponentPreview name="pro-cell-select-settings-group" />)
+    const { container } = render(
+      <ComponentPreview name="pro-cell-select-settings-group" />
+    )
     await act(() => vi.dynamicImportSettled())
-    expect(container.querySelectorAll('.cell-select__trigger--secondary')).toHaveLength(0)
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    expect(
+      container.querySelectorAll('.cell-select__trigger--secondary')
+    ).toHaveLength(0)
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('radio', { name: 'secondary' }))
-    expect(container.querySelectorAll('.cell-select__trigger--secondary')).toHaveLength(3)
+    expect(
+      container.querySelectorAll('.cell-select__trigger--secondary')
+    ).toHaveLength(3)
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
-    expect(container.querySelectorAll('.cell-select__trigger--secondary')).toHaveLength(0)
+    expect(
+      container.querySelectorAll('.cell-select__trigger--secondary')
+    ).toHaveLength(0)
   }, 20_000)
 
   it('updates every Pro cell switch in the settings group', async () => {
-    const { container } = render(<ComponentPreview name="pro-cell-switch-settings-group" />)
+    const { container } = render(
+      <ComponentPreview name="pro-cell-switch-settings-group" />
+    )
     await act(() => vi.dynamicImportSettled())
-    expect(container.querySelectorAll('.cell-switch--secondary')).toHaveLength(0)
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    expect(container.querySelectorAll('.cell-switch--secondary')).toHaveLength(
+      0
+    )
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('radio', { name: 'secondary' }))
-    expect(container.querySelectorAll('.cell-switch--secondary')).toHaveLength(3)
+    expect(container.querySelectorAll('.cell-switch--secondary')).toHaveLength(
+      3
+    )
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
-    expect(container.querySelectorAll('.cell-switch--secondary')).toHaveLength(0)
+    expect(container.querySelectorAll('.cell-switch--secondary')).toHaveLength(
+      0
+    )
   }, 20_000)
 
   it('applies the Pro inline select placement control', async () => {
     render(<ComponentPreview name="pro-inline-select-custom-indicator" />)
     await act(() => vi.dynamicImportSettled())
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('button', { name: /placement/ }))
     fireEvent.click(await screen.findByRole('option', { name: 'top' }))
     fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
-    await waitFor(() => expect(screen.getByRole('region', { name: 'Example source code' })).toHaveTextContent('placement="top"'))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('placement="top"')
+    )
     fireEvent.click(screen.getByRole('tab', { name: 'Preview' }))
     const trigger = screen.getByRole('button', { name: /role/i })
     fireEvent.click(trigger)
     const listbox = await screen.findByRole('listbox')
     expect(listbox).toBeVisible()
-    expect(listbox.closest('[data-placement]')).toHaveAttribute('data-placement', 'top')
+    expect(listbox.closest('[data-placement]')).toHaveAttribute(
+      'data-placement',
+      'top'
+    )
   }, 20_000)
 
   it('changes and resets the Pro list view variant comparison', async () => {
-    const { container } = render(<ComponentPreview name="pro-list-view-selection-modes" />)
+    const { container } = render(
+      <ComponentPreview name="pro-list-view-selection-modes" />
+    )
     await act(() => vi.dynamicImportSettled())
     expect(container.querySelectorAll('.list-view--primary')).toHaveLength(3)
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('radio', { name: 'secondary' }))
     expect(container.querySelectorAll('.list-view--secondary')).toHaveLength(3)
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
@@ -289,11 +394,16 @@ describe('local component previews', () => {
   }, 20_000)
 
   it('changes and resets the Pro assistant message card', async () => {
-    const { container } = render(<ComponentPreview name="pro-chat-message-card" />)
+    const { container } = render(
+      <ComponentPreview name="pro-chat-message-card" />
+    )
     await act(() => vi.dynamicImportSettled())
-    const assistant = () => container.querySelector('[data-slot="chat-message-assistant"]')
+    const assistant = () =>
+      container.querySelector('[data-slot="chat-message-assistant"]')
     expect(assistant()).toHaveAttribute('data-variant', 'card')
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('radio', { name: 'default' }))
     expect(assistant()).toHaveAttribute('data-variant', 'default')
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
@@ -301,11 +411,15 @@ describe('local component previews', () => {
   }, 20_000)
 
   it('changes and resets Pro prompt suggestion cards', async () => {
-    const { container } = render(<ComponentPreview name="pro-prompt-suggestion-cards" />)
+    const { container } = render(
+      <ComponentPreview name="pro-prompt-suggestion-cards" />
+    )
     await act(() => vi.dynamicImportSettled())
     const suggestion = container.querySelector('.prompt-suggestion')
     expect(suggestion).toHaveClass('prompt-suggestion--card')
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('radio', { name: 'pill' }))
     expect(suggestion).toHaveClass('prompt-suggestion--pill')
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
@@ -317,7 +431,9 @@ describe('local component previews', () => {
     await act(() => vi.dynamicImportSettled())
     const trigger = await screen.findByRole('button', { name: /claude opus/i })
     expect(trigger).toBeEnabled()
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByLabelText('isDisabled'))
     expect(trigger).toBeDisabled()
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
@@ -325,11 +441,15 @@ describe('local component previews', () => {
   }, 20_000)
 
   it('changes and resets the compact Pro chat list density', async () => {
-    const { container } = render(<ComponentPreview name="pro-chat-list-view-compact" />)
+    const { container } = render(
+      <ComponentPreview name="pro-chat-list-view-compact" />
+    )
     await act(() => vi.dynamicImportSettled())
     const list = container.querySelector('.chat-list-view')
     expect(list).toHaveClass('chat-list-view--compact')
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('radio', { name: 'comfortable' }))
     expect(list).toHaveClass('chat-list-view--comfortable')
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
@@ -340,18 +460,26 @@ describe('local component previews', () => {
     render(<ComponentPreview name="pro-chat-tool-streaming" />)
     await act(() => vi.dynamicImportSettled())
     expect((await screen.findAllByText('searchDocs')).length).toBeGreaterThan(0)
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
-    fireEvent.change(screen.getByLabelText('toolName'), { target: { value: 'lookup' } })
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
+    fireEvent.change(screen.getByLabelText('toolName'), {
+      target: { value: 'lookup' }
+    })
     expect(screen.getAllByText('lookup').length).toBeGreaterThan(0)
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(screen.getAllByText('searchDocs').length).toBeGreaterThan(0)
   }, 20_000)
 
   it('updates and resets the Pro reasoning status comparison', async () => {
-    const { container } = render(<ComponentPreview name="pro-reasoning-status" />)
+    const { container } = render(
+      <ComponentPreview name="pro-reasoning-status" />
+    )
     await act(() => vi.dynamicImportSettled())
     expect(await screen.findByText("Couldn't finish thinking")).toBeVisible()
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('button', { name: /status/ }))
     fireEvent.click(await screen.findByRole('option', { name: 'streaming' }))
     const labels = container.querySelectorAll('[data-slot="reasoning-label"]')
@@ -362,22 +490,42 @@ describe('local component previews', () => {
   }, 20_000)
 
   it('updates and resets the copied indicator in the minimal chat actions demo', async () => {
-    const { container } = render(<ComponentPreview name="pro-chat-message-actions-minimal" />)
+    const { container } = render(
+      <ComponentPreview name="pro-chat-message-actions-minimal" />
+    )
     await act(() => vi.dynamicImportSettled())
-    expect(container.querySelector('[data-slot="chat-message-actions-copy-icon"]')).not.toBeNull()
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    expect(
+      container.querySelector('[data-slot="chat-message-actions-copy-icon"]')
+    ).not.toBeNull()
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByLabelText('isCopied'))
-    await waitFor(() => expect(container.querySelector('[data-slot="chat-message-actions-copied-icon"]')).not.toBeNull())
+    await waitFor(() =>
+      expect(
+        container.querySelector(
+          '[data-slot="chat-message-actions-copied-icon"]'
+        )
+      ).not.toBeNull()
+    )
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
-    await waitFor(() => expect(container.querySelector('[data-slot="chat-message-actions-copy-icon"]')).not.toBeNull())
+    await waitFor(() =>
+      expect(
+        container.querySelector('[data-slot="chat-message-actions-copy-icon"]')
+      ).not.toBeNull()
+    )
   }, 20_000)
 
   it('updates and resets grouped Pro attachment names', async () => {
     render(<ComponentPreview name="pro-chat-attachment-grouped" />)
     await act(() => vi.dynamicImportSettled())
     expect(await screen.findByText('project-brief.pdf')).toBeVisible()
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
-    fireEvent.change(screen.getByLabelText('name'), { target: { value: 'example.pdf' } })
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
+    fireEvent.change(screen.getByLabelText('name'), {
+      target: { value: 'example.pdf' }
+    })
     expect(screen.getAllByText('example.pdf')).toHaveLength(8)
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(screen.getByText('project-brief.pdf')).toBeVisible()
@@ -387,11 +535,19 @@ describe('local component previews', () => {
     render(<ComponentPreview name="pro-chat-source-max-visible" />)
     await act(() => vi.dynamicImportSettled())
     expect(await screen.findByText('+2 more')).toBeVisible()
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
-    fireEvent.change(screen.getByRole('slider', { name: 'maxVisible' }), { target: { value: '2' } })
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
+    fireEvent.change(screen.getByRole('slider', { name: 'maxVisible' }), {
+      target: { value: '2' }
+    })
     expect(screen.getByText('+3 more')).toBeVisible()
     fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
-    await waitFor(() => expect(screen.getByRole('region', { name: 'Example source code' })).toHaveTextContent('maxVisible={2}'))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('maxVisible={2}')
+    )
     fireEvent.click(screen.getByRole('tab', { name: 'Preview' }))
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(screen.getByText('+2 more')).toBeVisible()
@@ -401,7 +557,9 @@ describe('local component previews', () => {
     render(<ComponentPreview name="pro-native-select-invalid-state" />)
     await act(() => vi.dynamicImportSettled())
     expect(await screen.findByText('Please select a status')).toBeVisible()
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByLabelText('isInvalid'))
     expect(screen.queryByText('Please select a status')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
@@ -411,9 +569,14 @@ describe('local component previews', () => {
   it('updates and resets the Pro rating size comparison', async () => {
     const { container } = render(<ComponentPreview name="pro-rating-sizes" />)
     await act(() => vi.dynamicImportSettled())
-    const sizes = () => ['sm', 'md', 'lg'].map(size => container.querySelectorAll(`.rating--${size}`).length)
+    const sizes = () =>
+      ['sm', 'md', 'lg'].map(
+        size => container.querySelectorAll(`.rating--${size}`).length
+      )
     expect(sizes()).toEqual([1, 1, 1])
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('button', { name: /size/ }))
     fireEvent.click(await screen.findByRole('option', { name: 'lg' }))
     expect(sizes()).toEqual([0, 0, 3])
@@ -422,11 +585,18 @@ describe('local component previews', () => {
   }, 20_000)
 
   it('updates and resets the Pro empty state size comparison', async () => {
-    const { container } = render(<ComponentPreview name="pro-empty-state-sizes" />)
+    const { container } = render(
+      <ComponentPreview name="pro-empty-state-sizes" />
+    )
     await act(() => vi.dynamicImportSettled())
-    const sizes = () => ['sm', 'md', 'lg'].map(size => container.querySelectorAll(`.empty-state--${size}`).length)
+    const sizes = () =>
+      ['sm', 'md', 'lg'].map(
+        size => container.querySelectorAll(`.empty-state--${size}`).length
+      )
     expect(sizes()).toEqual([1, 1, 1])
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('button', { name: /size/ }))
     fireEvent.click(await screen.findByRole('option', { name: 'lg' }))
     expect(sizes()).toEqual([0, 0, 3])
@@ -435,33 +605,52 @@ describe('local component previews', () => {
   }, 20_000)
 
   it('updates and resets the Pro trend chip size comparison', async () => {
-    const { container } = render(<ComponentPreview name="pro-trend-chip-sizes" />)
+    const { container } = render(
+      <ComponentPreview name="pro-trend-chip-sizes" />
+    )
     await act(() => vi.dynamicImportSettled())
-    const sizes = () => ['sm', 'md', 'lg'].map(size => container.querySelectorAll(`.trend-chip--${size}`).length)
+    const sizes = () =>
+      ['sm', 'md', 'lg'].map(
+        size => container.querySelectorAll(`.trend-chip--${size}`).length
+      )
     expect(sizes()).toEqual([1, 1, 1])
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('button', { name: /size/ }))
     fireEvent.click(await screen.findByRole('option', { name: 'lg' }))
     expect(sizes()).toEqual([0, 0, 3])
     fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
-    await waitFor(() => expect(screen.getByRole('region', { name: 'Example source code' })).toHaveTextContent('size="lg"'))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('size="lg"')
+    )
     fireEvent.click(screen.getByRole('tab', { name: 'Preview' }))
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(sizes()).toEqual([1, 1, 1])
   }, 20_000)
 
   it('updates the locale in the Pro number format example and resets it', async () => {
-    const { container } = render(<ComponentPreview name="pro-number-value-format-options" />)
+    const { container } = render(
+      <ComponentPreview name="pro-number-value-format-options" />
+    )
     await act(() => vi.dynamicImportSettled())
     const value = container.querySelector('.text-2xl')
     expect(value).not.toBeNull()
     const original = value?.textContent
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('button', { name: /locale/ }))
     fireEvent.click(await screen.findByRole('option', { name: 'de-DE' }))
     expect(value?.textContent).not.toBe(original)
     fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
-    await waitFor(() => expect(screen.getByRole('region', { name: 'Example source code' })).toHaveTextContent('locale="de-DE"'))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('locale="de-DE"')
+    )
     fireEvent.click(screen.getByRole('tab', { name: 'Preview' }))
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(value?.textContent).toBe(original)
@@ -471,11 +660,19 @@ describe('local component previews', () => {
     render(<ComponentPreview name="pro-loader-with-label" />)
     await act(() => vi.dynamicImportSettled())
     expect(await screen.findByText('Fetching results')).toBeVisible()
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
-    fireEvent.change(screen.getByLabelText('label'), { target: { value: 'Loading data' } })
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
+    fireEvent.change(screen.getByLabelText('label'), {
+      target: { value: 'Loading data' }
+    })
     expect(screen.getAllByText('Loading data')).toHaveLength(10)
     fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
-    await waitFor(() => expect(screen.getByRole('region', { name: 'Example source code' })).toHaveTextContent('label="Loading data"'))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('label="Loading data"')
+    )
     fireEvent.click(screen.getByRole('tab', { name: 'Preview' }))
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(screen.getByText('Fetching results')).toBeVisible()
@@ -484,27 +681,46 @@ describe('local component previews', () => {
   it('changes the long-press dropdown to a press trigger and resets it', async () => {
     render(<ComponentPreview name="dropdown-long-press-trigger" />)
     await act(() => vi.dynamicImportSettled())
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('radio', { name: 'press' }))
     fireEvent.click(screen.getByRole('button', { name: 'Menu' }))
-    expect(await screen.findByRole('menuitem', { name: 'New file' })).toBeVisible()
+    expect(
+      await screen.findByRole('menuitem', { name: 'New file' })
+    ).toBeVisible()
     fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' })
     fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
-    await waitFor(() => expect(screen.getByRole('region', { name: 'Example source code' })).toHaveTextContent('trigger="press"'))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('trigger="press"')
+    )
     fireEvent.click(screen.getByRole('tab', { name: 'Preview' }))
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
-    expect(screen.getByRole('radio', { name: 'longPress' })).toHaveAttribute('aria-checked', 'true')
+    expect(screen.getByRole('radio', { name: 'longPress' })).toHaveAttribute(
+      'aria-checked',
+      'true'
+    )
   }, 20_000)
 
   it('updates the basic slider range and displayed code', async () => {
     render(<ComponentPreview name="slider-default" />)
     await act(() => vi.dynamicImportSettled())
     const slider = await screen.findByRole('slider', { name: 'Volume' })
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
-    fireEvent.change(screen.getByRole('slider', { name: 'maxValue' }), { target: { value: '150' } })
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
+    fireEvent.change(screen.getByRole('slider', { name: 'maxValue' }), {
+      target: { value: '150' }
+    })
     expect(slider).toHaveAttribute('max', '150')
     fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
-    await waitFor(() => expect(screen.getByRole('region', { name: 'Example source code' })).toHaveTextContent('maxValue={150}'))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('maxValue={150}')
+    )
     fireEvent.click(screen.getByRole('tab', { name: 'Preview' }))
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(slider).toHaveAttribute('max', '100')
@@ -515,7 +731,9 @@ describe('local component previews', () => {
     await act(() => vi.dynamicImportSettled())
     const slider = await screen.findByRole('slider')
     expect(slider).toBeDisabled()
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByLabelText('isDisabled'))
     expect(slider).toBeEnabled()
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
@@ -523,11 +741,16 @@ describe('local component previews', () => {
   }, 20_000)
 
   it('changes and resets both full-width input groups', async () => {
-    const { container } = render(<ComponentPreview name="input-group-full-width" />)
+    const { container } = render(
+      <ComponentPreview name="input-group-full-width" />
+    )
     await act(() => vi.dynamicImportSettled())
-    const count = () => container.querySelectorAll('.input-group--full-width').length
+    const count = () =>
+      container.querySelectorAll('.input-group--full-width').length
     expect(count()).toBe(2)
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByLabelText('fullWidth'))
     expect(count()).toBe(0)
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
@@ -539,7 +762,9 @@ describe('local component previews', () => {
     await act(() => vi.dynamicImportSettled())
     const checkbox = await screen.findByRole('checkbox', { name: /Feature 1/ })
     expect(checkbox).toBeDisabled()
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByLabelText('isDisabled'))
     expect(checkbox).toBeEnabled()
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
@@ -547,15 +772,23 @@ describe('local component previews', () => {
   }, 20_000)
 
   it('changes and resets the secondary table variant', async () => {
-    const { container } = render(<ComponentPreview name="table-secondary-variant" />)
+    const { container } = render(
+      <ComponentPreview name="table-secondary-variant" />
+    )
     await act(() => vi.dynamicImportSettled())
     const table = container.querySelector('[data-slot="table"]')
     expect(table).toHaveClass('table-root--secondary')
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('radio', { name: 'primary' }))
     expect(table).toHaveClass('table-root--primary')
     fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
-    await waitFor(() => expect(screen.getByRole('region', { name: 'Example source code' })).toHaveTextContent('variant="primary"'))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('variant="primary"')
+    )
     fireEvent.click(screen.getByRole('tab', { name: 'Preview' }))
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(table).toHaveClass('table-root--secondary')
@@ -564,19 +797,29 @@ describe('local component previews', () => {
   it('updates the popover placement comparison and restores its source', async () => {
     render(<ComponentPreview name="popover-placement" />)
     await act(() => vi.dynamicImportSettled())
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('button', { name: /placement/ }))
     fireEvent.click(await screen.findByRole('option', { name: 'left' }))
     fireEvent.click(screen.getByRole('button', { name: 'Top' }))
     expect(await screen.findByText('Top placement')).toBeVisible()
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' })
     fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
-    const source = await screen.findByRole('region', { name: 'Example source code' })
-    await waitFor(() => expect(source.textContent?.match(/placement="left"/g)).toHaveLength(4))
+    const source = await screen.findByRole('region', {
+      name: 'Example source code'
+    })
+    await waitFor(() =>
+      expect(source.textContent?.match(/placement="left"/g)).toHaveLength(4)
+    )
     fireEvent.click(screen.getByRole('tab', { name: 'Preview' }))
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
-    await waitFor(() => expect(screen.getByRole('region', { name: 'Example source code' })).toHaveTextContent('placement="top"'))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('placement="top"')
+    )
   }, 20_000)
 
   it('changes and resets the orientation of the vertical tabs example', async () => {
@@ -584,11 +827,17 @@ describe('local component previews', () => {
     await act(() => vi.dynamicImportSettled())
     const list = await screen.findByRole('tablist', { name: 'Vertical tabs' })
     expect(list).toHaveAttribute('aria-orientation', 'vertical')
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('radio', { name: 'horizontal' }))
     expect(list).toHaveAttribute('aria-orientation', 'horizontal')
     fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
-    await waitFor(() => expect(screen.getByRole('region', { name: 'Example source code' })).toHaveTextContent('orientation="horizontal"'))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('orientation="horizontal"')
+    )
     fireEvent.click(screen.getByRole('tab', { name: 'Preview' }))
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(list).toHaveAttribute('aria-orientation', 'vertical')
@@ -597,30 +846,47 @@ describe('local component previews', () => {
   it('changes all pagination sizes and restores the comparison on reset', async () => {
     const { container } = render(<ComponentPreview name="pagination-sizes" />)
     await act(() => vi.dynamicImportSettled())
-    const counts = () => ['sm', 'md', 'lg'].map(size => container.querySelectorAll(`.pagination--${size}`).length)
+    const counts = () =>
+      ['sm', 'md', 'lg'].map(
+        size => container.querySelectorAll(`.pagination--${size}`).length
+      )
     expect(counts()).toEqual([1, 1, 1])
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('button', { name: /size/ }))
     fireEvent.click(await screen.findByRole('option', { name: 'lg' }))
     expect(counts()).toEqual([0, 0, 3])
     fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
-    await waitFor(() => expect(screen.getByRole('region', { name: 'Example source code' })).toHaveTextContent('size="lg"'))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('size="lg"')
+    )
     fireEvent.click(screen.getByRole('tab', { name: 'Preview' }))
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(counts()).toEqual([1, 1, 1])
   }, 20_000)
 
   it('updates and resets a four-digit OTP preview and its source', async () => {
-    const { container } = render(<ComponentPreview name="input-otp-four-digits" />)
+    const { container } = render(
+      <ComponentPreview name="input-otp-four-digits" />
+    )
     await act(() => vi.dynamicImportSettled())
     const input = container.querySelector('input')
     expect(input).not.toBeNull()
     expect(input).toBeEnabled()
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByLabelText('isDisabled'))
     expect(input).toBeDisabled()
     fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
-    await waitFor(() => expect(screen.getByRole('region', { name: 'Example source code' })).toHaveTextContent('isDisabled'))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('isDisabled')
+    )
     fireEvent.click(screen.getByRole('tab', { name: 'Preview' }))
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(input).toBeEnabled()
@@ -903,10 +1169,16 @@ describe('local component previews', () => {
     render(<ComponentPreview name="react-notebook-default" />)
     const frame = await screen.findByTitle('Basic notebook layout')
     expect(frame).toHaveAttribute('src', '/examples/react-notebook-default')
-    fireEvent.click(await screen.findByRole('button', { name: 'Show controls' }))
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
     fireEvent.click(screen.getByRole('radio', { name: 'sidebar' }))
-    expect(new URL(frame.getAttribute('src') ?? '', 'http://localhost').searchParams.get('demoControls'))
-      .toBe('{"tabMode":"sidebar"}')
+    expect(
+      new URL(
+        frame.getAttribute('src') ?? '',
+        'http://localhost'
+      ).searchParams.get('demoControls')
+    ).toBe('{"tabMode":"sidebar"}')
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(frame).toHaveAttribute('src', '/examples/react-notebook-default')
   })
@@ -1000,7 +1272,9 @@ describe('local component previews', () => {
       )
     ).toBeVisible()
     fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
-    const source = await screen.findByRole('region', { name: 'Example source code' })
+    const source = await screen.findByRole('region', {
+      name: 'Example source code'
+    })
     expect(source).toHaveTextContent('export function Disabled')
     expect(source.closest('figure')).toHaveAttribute('data-line-numbers')
     expect(screen.getAllByRole('region')).toHaveLength(1)

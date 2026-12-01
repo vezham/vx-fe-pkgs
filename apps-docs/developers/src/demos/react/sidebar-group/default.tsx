@@ -34,26 +34,26 @@ const groups: Folder[] = [
 
 export const Default = (props: { name?: string }) => {
   return (
-  <nav aria-label="Example documentation" className="w-full max-w-64">
-    {groups.map(item => (
-      <SidebarGroup
-        key={String(item.name)}
-        item={{
-          ...item,
-          ...props,
-        }}>
-        {item.children.map(page =>
-          page.type === 'page' ? (
-            <a
-              key={page.url}
-              href={page.url}
-              className="text-muted hover:bg-default-hover hover:text-foreground rounded-md px-2 py-1.5 text-sm">
-              {page.name}
-            </a>
-          ) : null
-        )}
-      </SidebarGroup>
-    ))}
-  </nav>
+    <nav aria-label="Example documentation" className="w-full max-w-64">
+      {groups.map(item => (
+        <SidebarGroup
+          key={String(item.name)}
+          item={{
+            ...item,
+            ...props
+          }}>
+          {item.children.map(page =>
+            page.type === 'page' ? (
+              <a
+                key={page.url}
+                href={page.url}
+                className="text-muted hover:bg-default-hover hover:text-foreground rounded-md px-2 py-1.5 text-sm">
+                {page.name}
+              </a>
+            ) : null
+          )}
+        </SidebarGroup>
+      ))}
+    </nav>
   )
 }

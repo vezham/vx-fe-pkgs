@@ -38,11 +38,23 @@ const renderExample = async (name: string) => {
 
 describe('standalone notebook examples', () => {
   it('accepts only registered, valid controls from the example URL', () => {
-    const query = (value: unknown) => `?demoControls=${encodeURIComponent(JSON.stringify(value))}`
-    expect(readExampleControls('react-notebook-default', query({ tabMode: 'sidebar', unknown: true })))
-      .toEqual({ tabMode: 'sidebar' })
-    expect(readExampleControls('react-notebook-default', query({ tabMode: 'invalid' }))).toEqual({})
-    expect(readExampleControls('react-notebook-default', '?demoControls=%7B')).toEqual({})
+    const query = (value: unknown) =>
+      `?demoControls=${encodeURIComponent(JSON.stringify(value))}`
+    expect(
+      readExampleControls(
+        'react-notebook-default',
+        query({ tabMode: 'sidebar', unknown: true })
+      )
+    ).toEqual({ tabMode: 'sidebar' })
+    expect(
+      readExampleControls(
+        'react-notebook-default',
+        query({ tabMode: 'invalid' })
+      )
+    ).toEqual({})
+    expect(
+      readExampleControls('react-notebook-default', '?demoControls=%7B')
+    ).toEqual({})
   })
 
   it('navigates between pages and selects the containing section', async () => {
