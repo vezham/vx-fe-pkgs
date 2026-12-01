@@ -4,10 +4,11 @@
 import type {DateValue} from "@internationalized/date";
 
 import {DateField, Description, FieldError, Label} from "@vezham/react-v3";
+import type {DateFieldProps, DateValue} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 import {useState} from "react";
 
-export function WithValidation() {
+export function WithValidation(props: Partial<Pick<DateFieldProps<DateValue>, "granularity" | "isDisabled" | "isReadOnly" | "isRequired">>) {
   const [value, setValue] = useState<DateValue | null>(null);
   const todayDate = today(getLocalTimeZone());
   const isInvalid = value !== null && value.compare(todayDate) < 0;
@@ -15,6 +16,7 @@ export function WithValidation() {
   return (
     <div className="flex flex-col gap-4">
       <DateField
+        {...props}
         isRequired
         className="w-[256px]"
         isInvalid={isInvalid}

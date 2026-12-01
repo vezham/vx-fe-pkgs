@@ -5,10 +5,11 @@ import type {DateValue} from "@internationalized/date";
 
 import {Calendar} from "@gravity-ui/icons";
 import {Button, DateField, Description, FieldError, Form, Label} from "@vezham/react-v3";
+import type {DateFieldProps, DateValue} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 import {useState} from "react";
 
-export function FormExample() {
+export function FormExample(props: Partial<Pick<DateFieldProps<DateValue>, "granularity" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   const [value, setValue] = useState<DateValue | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const todayDate = today(getLocalTimeZone());
@@ -34,6 +35,7 @@ export function FormExample() {
   return (
     <Form className="flex w-[280px] flex-col gap-4" onSubmit={handleSubmit}>
       <DateField
+        {...props}
         isRequired
         className="w-full"
         isInvalid={isInvalid}

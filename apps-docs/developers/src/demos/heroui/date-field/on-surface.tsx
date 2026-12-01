@@ -3,18 +3,19 @@
 
 import {Calendar} from "@gravity-ui/icons";
 import {DateField, Description, Label, Surface} from "@vezham/react-v3";
+import type {DateFieldProps, DateValue} from "@vezham/react-v3";
 
-export function OnSurface() {
+export function OnSurface(props: Partial<Pick<DateFieldProps<DateValue>, "granularity" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   return (
     <Surface className="flex w-full max-w-sm flex-col gap-4 rounded-3xl p-6">
-      <DateField className="w-full" name="date">
+      <DateField className="w-full" name="date" {...props}>
         <Label>Date</Label>
         <DateField.Group variant="secondary">
           <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>
         </DateField.Group>
         <Description>Enter a date</Description>
       </DateField>
-      <DateField className="w-full" name="date-2">
+      <DateField className="w-full" name="date-2" {...props}>
         <Label>Appointment date</Label>
         <DateField.Group variant="secondary">
           <DateField.Prefix>

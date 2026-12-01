@@ -2,10 +2,12 @@
 "use client";
 
 import {DateField, Label} from "@vezham/react-v3";
+import type {DateFieldProps, DateValue} from "@vezham/react-v3";
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<Pick<DateFieldProps<DateValue>, "granularity" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   return (
     <DateField
+      {...props}
       className="w-[256px]"
       name="date"
       render={(props) => <div {...props} data-custom="date-field" />}

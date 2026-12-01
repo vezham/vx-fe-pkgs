@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react'
-import type { CalendarProps } from '@vezham/react-v3'
+import type { CalendarProps, DateFieldProps, DateValue } from '@vezham/react-v3'
 import type { RangeCalendarProps } from '@vezham/react-v3'
 
 import type {
@@ -117,7 +117,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls, calendarControls, rangeCalendarControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls, dateFieldControls, rangeCalendarControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1211,6 +1211,38 @@ const rangeCalendarReadOnlyControls = defineControls<RangeCalendarProps>()({
   isDisabled: rangeCalendarControls.isDisabled
 })
 
+const dateFieldDisabledControls = defineControls<DateFieldProps<DateValue>>()({
+  granularity: dateFieldControls.granularity,
+  isInvalid: dateFieldControls.isInvalid,
+  isReadOnly: dateFieldControls.isReadOnly,
+  isRequired: dateFieldControls.isRequired
+})
+
+const dateFieldInvalidControls = defineControls<DateFieldProps<DateValue>>()({
+  granularity: dateFieldControls.granularity,
+  isDisabled: dateFieldControls.isDisabled,
+  isReadOnly: dateFieldControls.isReadOnly
+})
+
+const dateFieldRequiredControls = defineControls<DateFieldProps<DateValue>>()({
+  ...dateFieldInvalidControls,
+  isInvalid: dateFieldControls.isInvalid
+})
+
+const dateFieldGranularityControls = defineControls<DateFieldProps<DateValue>>()({
+  isDisabled: dateFieldControls.isDisabled,
+  isInvalid: dateFieldControls.isInvalid,
+  isReadOnly: dateFieldControls.isReadOnly,
+  isRequired: dateFieldControls.isRequired
+})
+
+const dateFieldValidationControls = defineControls<DateFieldProps<DateValue>>()({
+  granularity: dateFieldControls.granularity,
+  isDisabled: dateFieldControls.isDisabled,
+  isReadOnly: dateFieldControls.isReadOnly,
+  isRequired: dateFieldControls.isRequired
+})
+
 const sheetSnapControls = defineControls<SheetProps>()({
   isDismissable: sheetExtraControls.isDismissable,
   isDetached: sheetExtraControls.isDetached
@@ -2268,6 +2300,22 @@ export const additionalControls: Record<
   'range-calendar-invalid': { controls: rangeCalendarControls, source: () => import('@src/demos/heroui/range-calendar/invalid.tsx?raw') },
   'range-calendar-disabled': { controls: rangeCalendarDisabledControls, source: () => import('@src/demos/heroui/range-calendar/disabled.tsx?raw') },
   'range-calendar-read-only': { controls: rangeCalendarReadOnlyControls, source: () => import('@src/demos/heroui/range-calendar/read-only.tsx?raw') },
+  'date-field-custom-styles': { controls: dateFieldControls, source: () => import('@src/demos/heroui/date-field/custom-styles.tsx?raw') },
+  'date-field-controlled': { controls: dateFieldControls, source: () => import('@src/demos/heroui/date-field/controlled.tsx?raw') },
+  'date-field-with-prefix-icon': { controls: dateFieldControls, source: () => import('@src/demos/heroui/date-field/with-prefix-icon.tsx?raw') },
+  'date-field-with-suffix-icon': { controls: dateFieldControls, source: () => import('@src/demos/heroui/date-field/with-suffix-icon.tsx?raw') },
+  'date-field-with-prefix-and-suffix': { controls: dateFieldControls, source: () => import('@src/demos/heroui/date-field/with-prefix-and-suffix.tsx?raw') },
+  'date-field-form-example': { controls: dateFieldControls, source: () => import('@src/demos/heroui/date-field/form-example.tsx?raw') },
+  'date-field-on-surface': { controls: dateFieldControls, source: () => import('@src/demos/heroui/date-field/on-surface.tsx?raw') },
+  'date-field-render-function': { controls: dateFieldControls, source: () => import('@src/demos/heroui/date-field/render-function.tsx?raw') },
+  'date-field-with-description': { controls: dateFieldControls, source: () => import('@src/demos/heroui/date-field/with-description.tsx?raw') },
+  'date-field-full-width': { controls: dateFieldControls, source: () => import('@src/demos/heroui/date-field/full-width.tsx?raw') },
+  'date-field-disabled': { controls: dateFieldDisabledControls, source: () => import('@src/demos/heroui/date-field/disabled.tsx?raw') },
+  'date-field-invalid': { controls: dateFieldInvalidControls, source: () => import('@src/demos/heroui/date-field/invalid.tsx?raw') },
+  'date-field-required': { controls: dateFieldRequiredControls, source: () => import('@src/demos/heroui/date-field/required.tsx?raw') },
+  'date-field-granularity': { controls: dateFieldGranularityControls, source: () => import('@src/demos/heroui/date-field/granularity.tsx?raw') },
+  'date-field-variants': { controls: dateFieldControls, source: () => import('@src/demos/heroui/date-field/variants.tsx?raw') },
+  'date-field-with-validation': { controls: dateFieldValidationControls, source: () => import('@src/demos/heroui/date-field/with-validation.tsx?raw') },
   'sheet-handle-only': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/handle-only.tsx?raw') },
   'sheet-scrollable-content': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/scrollable-content.tsx?raw') },
   'sheet-with-form': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/with-form.tsx?raw') },

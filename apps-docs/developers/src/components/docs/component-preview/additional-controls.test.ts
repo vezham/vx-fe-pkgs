@@ -12,6 +12,22 @@ const syntaxErrors = (source: string, name: string) => {
 }
 
 const pages = {
+  'date-field-granularity': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-variants': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-with-validation': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-disabled': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-invalid': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-required': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-form-example': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-on-surface': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-render-function': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-with-description': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-full-width': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-custom-styles': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-controlled': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-with-prefix-icon': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-with-suffix-icon': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
+  'date-field-with-prefix-and-suffix': 'docs-react-v3/web/components/(date-and-time)/date-field.mdx',
   'range-calendar-disabled': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
   'range-calendar-read-only': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',
   'range-calendar-custom-styles': 'docs-react-v3/web/components/(date-and-time)/range-calendar.mdx',

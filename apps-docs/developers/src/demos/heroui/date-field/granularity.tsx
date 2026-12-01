@@ -5,10 +5,11 @@ import type {DateValue} from "@internationalized/date";
 
 import {CircleQuestion} from "@gravity-ui/icons";
 import {DateField, Label, ListBox, Select, Tooltip} from "@vezham/react-v3";
+import type {DateFieldProps, DateValue} from "@vezham/react-v3";
 import {parseDate, parseZonedDateTime} from "@internationalized/date";
 import {useState} from "react";
 
-export function Granularity() {
+export function Granularity(props: Partial<Pick<DateFieldProps<DateValue>, "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   const granularityOptions = [
     {id: "day", label: "Day"},
     {id: "hour", label: "Hour"},
@@ -31,6 +32,7 @@ export function Granularity() {
   return (
     <div className="flex gap-4">
       <DateField
+        {...props}
         className="w-[256px]"
         defaultValue={defaultValue}
         granularity={granularity}
