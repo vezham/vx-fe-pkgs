@@ -4,14 +4,15 @@
 import type {Color} from "@vezham/react-v3";
 
 import {Button, ColorField, ColorSwatch, Description, Label, parseColor} from "@vezham/react-v3";
+import type {ColorFieldProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<ColorFieldProps, "colorSpace" | "channel" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   const [value, setValue] = useState<Color | null>(parseColor("#0485F7"));
 
   return (
     <div className="flex flex-col gap-4">
-      <ColorField className="w-[280px]" name="color" value={value} onChange={setValue}>
+      <ColorField {...props} className="w-[280px]" name="color" value={value} onChange={setValue}>
         <Label>Color</Label>
         <ColorField.Group>
           <ColorField.Prefix>

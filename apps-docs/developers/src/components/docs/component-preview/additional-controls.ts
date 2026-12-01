@@ -117,7 +117,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls, calendarControls, checkboxControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, radioGroupControls, rangeCalendarControls, searchFieldControls, switchControls, textFieldControls, timeFieldControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls, checkboxControls, colorFieldControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, radioGroupControls, rangeCalendarControls, searchFieldControls, switchControls, textFieldControls, timeFieldControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1262,6 +1262,11 @@ const datePickerValidationControls = defineControls<DatePickerProps<DateValue>>(
   isDisabled: datePickerControls.isDisabled,
   isReadOnly: datePickerControls.isReadOnly
 })
+
+const colorFieldChannelControls = { isDisabled: colorFieldControls.isDisabled, isInvalid: colorFieldControls.isInvalid, isReadOnly: colorFieldControls.isReadOnly, isRequired: colorFieldControls.isRequired }
+const colorFieldDisabledControls = { colorSpace: colorFieldControls.colorSpace, channel: colorFieldControls.channel, isInvalid: colorFieldControls.isInvalid, isReadOnly: colorFieldControls.isReadOnly, isRequired: colorFieldControls.isRequired }
+const colorFieldRequiredControls = { colorSpace: colorFieldControls.colorSpace, channel: colorFieldControls.channel, isDisabled: colorFieldControls.isDisabled, isInvalid: colorFieldControls.isInvalid, isReadOnly: colorFieldControls.isReadOnly }
+const colorFieldInvalidControls = { colorSpace: colorFieldControls.colorSpace, channel: colorFieldControls.channel, isDisabled: colorFieldControls.isDisabled, isReadOnly: colorFieldControls.isReadOnly }
 
 const textFieldDisabledControls = { variant: textFieldControls.variant, isInvalid: textFieldControls.isInvalid, isReadOnly: textFieldControls.isReadOnly, isRequired: textFieldControls.isRequired }
 const textFieldVariantControls = { isDisabled: textFieldControls.isDisabled, isInvalid: textFieldControls.isInvalid, isReadOnly: textFieldControls.isReadOnly, isRequired: textFieldControls.isRequired }
@@ -2439,6 +2444,18 @@ export const additionalControls: Record<
   'number-field-with-format-options': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-format-options.tsx?raw') },
   'number-field-with-step': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-step.tsx?raw') },
   'number-field-with-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/with-validation.tsx?raw') },
+  'color-field-channel-editing': { controls: colorFieldChannelControls, source: () => import('@src/demos/heroui/color-field/channel-editing.tsx?raw') },
+  'color-field-controlled': { controls: colorFieldControls, source: () => import('@src/demos/heroui/color-field/controlled.tsx?raw') },
+  'color-field-custom-styles': { controls: colorFieldControls, source: () => import('@src/demos/heroui/color-field/custom-styles.tsx?raw') },
+  'color-field-disabled': { controls: colorFieldDisabledControls, source: () => import('@src/demos/heroui/color-field/disabled.tsx?raw') },
+  'color-field-form-example': { controls: colorFieldRequiredControls, source: () => import('@src/demos/heroui/color-field/form-example.tsx?raw') },
+  'color-field-full-width': { controls: colorFieldControls, source: () => import('@src/demos/heroui/color-field/full-width.tsx?raw') },
+  'color-field-invalid': { controls: colorFieldInvalidControls, source: () => import('@src/demos/heroui/color-field/invalid.tsx?raw') },
+  'color-field-on-surface': { controls: colorFieldControls, source: () => import('@src/demos/heroui/color-field/on-surface.tsx?raw') },
+  'color-field-render-function': { controls: colorFieldControls, source: () => import('@src/demos/heroui/color-field/render-function.tsx?raw') },
+  'color-field-required': { controls: colorFieldRequiredControls, source: () => import('@src/demos/heroui/color-field/required.tsx?raw') },
+  'color-field-variants': { controls: colorFieldControls, source: () => import('@src/demos/heroui/color-field/variants.tsx?raw') },
+  'color-field-with-description': { controls: colorFieldControls, source: () => import('@src/demos/heroui/color-field/with-description.tsx?raw') },
   'textfield-controlled': { controls: textFieldControls, source: () => import('@src/demos/heroui/textfield/controlled.tsx?raw') },
   'textfield-custom-styles': { controls: textFieldControls, source: () => import('@src/demos/heroui/textfield/custom-styles.tsx?raw') },
   'textfield-disabled': { controls: textFieldDisabledControls, source: () => import('@src/demos/heroui/textfield/disabled.tsx?raw') },

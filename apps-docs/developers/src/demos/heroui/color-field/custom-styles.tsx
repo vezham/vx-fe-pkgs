@@ -4,13 +4,14 @@
 import type {Color} from "@vezham/react-v3";
 
 import {ColorField, ColorSwatch, Description, Label, parseColor} from "@vezham/react-v3";
+import type {ColorFieldProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<Pick<ColorFieldProps, "colorSpace" | "channel" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   const [color, setColor] = useState<Color | null>(parseColor("#6366F1"));
 
   return (
-    <ColorField
+    <ColorField {...props}
       className="w-full max-w-xs gap-1.5"
       name="accent-color"
       value={color}

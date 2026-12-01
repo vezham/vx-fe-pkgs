@@ -4,13 +4,14 @@
 import type {Color} from "@vezham/react-v3";
 
 import {ColorField, ColorSwatch, Label, parseColor} from "@vezham/react-v3";
+import type {ColorFieldProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<Pick<ColorFieldProps, "colorSpace" | "channel" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   const [color, setColor] = useState<Color | null>(parseColor("#0485F7"));
 
   return (
-    <ColorField
+    <ColorField {...props}
       className="w-[280px]"
       name="color"
       render={(props) => <div {...props} data-custom="foo" />}

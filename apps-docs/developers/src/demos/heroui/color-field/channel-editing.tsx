@@ -4,16 +4,17 @@
 import type {Color} from "@vezham/react-v3";
 
 import {ColorField, ColorSwatch, Label, parseColor} from "@vezham/react-v3";
+import type {ColorFieldProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function ChannelEditing() {
+export function ChannelEditing(props: Partial<Pick<ColorFieldProps, "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   const [color, setColor] = useState<Color | null>(parseColor("#7F007F"));
 
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted">Edit individual HSL channels:</p>
       <div className="flex gap-4">
-        <ColorField
+        <ColorField {...props}
           channel="hue"
           className="w-[100px]"
           colorSpace="hsl"
@@ -26,7 +27,7 @@ export function ChannelEditing() {
             <ColorField.Input />
           </ColorField.Group>
         </ColorField>
-        <ColorField
+        <ColorField {...props}
           channel="saturation"
           className="w-[100px]"
           colorSpace="hsl"
@@ -42,7 +43,7 @@ export function ChannelEditing() {
             </ColorField.Suffix>
           </ColorField.Group>
         </ColorField>
-        <ColorField
+        <ColorField {...props}
           channel="lightness"
           className="w-[100px]"
           colorSpace="hsl"

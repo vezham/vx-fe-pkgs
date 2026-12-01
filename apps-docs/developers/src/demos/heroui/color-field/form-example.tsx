@@ -4,9 +4,10 @@
 import type {Color} from "@vezham/react-v3";
 
 import {Button, ColorField, ColorSwatch, Description, Form, Label} from "@vezham/react-v3";
+import type {ColorFieldProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function FormExample() {
+export function FormExample(props: Partial<Pick<ColorFieldProps, "colorSpace" | "channel" | "isDisabled" | "isInvalid" | "isReadOnly">>) {
   const [value, setValue] = useState<Color | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -29,7 +30,7 @@ export function FormExample() {
 
   return (
     <Form className="flex w-[280px] flex-col gap-4" onSubmit={handleSubmit}>
-      <ColorField
+      <ColorField {...props}
         fullWidth
         isRequired
         className="w-full"
