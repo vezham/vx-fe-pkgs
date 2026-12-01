@@ -1,9 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Label, NumberField} from "@vezham/react-v3";
+import type {NumberFieldProps} from "@vezham/react-v3";
 
-export function WithChevrons() {
+export function WithChevrons(props: Partial<Pick<NumberFieldProps, "variant" | "isDisabled" | "isInvalid" | "isReadOnly">>) {
   return (
     <NumberField
+      {...props}
       className="w-full max-w-64"
       defaultValue={99}
       minValue={0}

@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Description, Label, NumberField} from "@vezham/react-v3";
+import type {NumberFieldProps} from "@vezham/react-v3";
 
-export function CustomIcons() {
+export function CustomIcons(props: Partial<Pick<NumberFieldProps, "variant" | "isDisabled" | "isInvalid" | "isReadOnly">>) {
   return (
     <div className="flex w-full max-w-64 flex-col gap-4">
-      <NumberField defaultValue={1024} minValue={0} name="width">
+      <NumberField defaultValue={1024} minValue={0} name="width" {...props}>
         <Label>Width (Custom Icons)</Label>
         <NumberField.Group>
           <NumberField.DecrementButton>

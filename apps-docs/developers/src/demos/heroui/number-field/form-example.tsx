@@ -2,9 +2,10 @@
 "use client";
 
 import {Button, Description, FieldError, Form, Label, NumberField, Spinner} from "@vezham/react-v3";
+import type {NumberFieldProps} from "@vezham/react-v3";
 import React from "react";
 
-export function FormExample() {
+export function FormExample(props: Partial<Pick<NumberFieldProps, "variant" | "isDisabled" | "isInvalid" | "isReadOnly">>) {
   const [value, setValue] = React.useState<number | undefined>(undefined);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const STOCK_AVAILABLE = 3;
@@ -30,6 +31,7 @@ export function FormExample() {
   return (
     <Form className="flex w-[280px] flex-col gap-4" onSubmit={handleSubmit}>
       <NumberField
+        {...props}
         isRequired
         isInvalid={isOutOfStock}
         maxValue={5}

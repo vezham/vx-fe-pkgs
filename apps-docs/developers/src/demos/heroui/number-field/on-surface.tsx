@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Description, Label, NumberField, Surface} from "@vezham/react-v3";
+import type {NumberFieldProps} from "@vezham/react-v3";
 
-export function OnSurface() {
+export function OnSurface(props: Partial<Pick<NumberFieldProps, "isDisabled" | "isInvalid" | "isReadOnly">>) {
   return (
     <Surface className="flex w-full max-w-[280px] flex-col gap-4 rounded-3xl p-6">
-      <NumberField defaultValue={1024} minValue={0} name="width" variant="secondary">
+      <NumberField {...props} defaultValue={1024} minValue={0} name="width" variant="secondary">
         <Label>Width</Label>
         <NumberField.Group>
           <NumberField.DecrementButton />
@@ -13,7 +14,7 @@ export function OnSurface() {
         </NumberField.Group>
         <Description>Enter the width in pixels</Description>
       </NumberField>
-      <NumberField
+      <NumberField {...props}
         defaultValue={0.5}
         formatOptions={{style: "percent"}}
         maxValue={1}

@@ -12,6 +12,22 @@ const syntaxErrors = (source: string, name: string) => {
 }
 
 const pages = {
+  'number-field-disabled': 'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-full-width': 'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-on-surface': 'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-required': 'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-validation': 'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-variants': 'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-with-description': 'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-with-format-options': 'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-with-step': 'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-with-validation': 'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-controlled': 'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-custom-icons': 'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-custom-styles': 'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-form-example': 'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-render-function': 'docs-react-v3/web/components/(forms)/number-field.mdx',
+  'number-field-with-chevrons': 'docs-react-v3/web/components/(forms)/number-field.mdx',
   'date-range-picker-disabled': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
   'date-range-picker-form-example': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',
   'date-range-picker-format-options': 'docs-react-v3/web/components/(date-and-time)/date-range-picker.mdx',

@@ -2,14 +2,15 @@
 "use client";
 
 import {Button, Description, Label, NumberField} from "@vezham/react-v3";
+import type {NumberFieldProps} from "@vezham/react-v3";
 import React from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<NumberFieldProps, "variant" | "isDisabled" | "isInvalid" | "isReadOnly">>) {
   const [value, setValue] = React.useState(1024);
 
   return (
     <div className="flex w-full max-w-64 flex-col gap-4">
-      <NumberField minValue={0} name="width" value={value} onChange={setValue}>
+      <NumberField minValue={0} name="width" value={value} onChange={setValue} {...props}>
         <Label>Width</Label>
         <NumberField.Group>
           <NumberField.DecrementButton />

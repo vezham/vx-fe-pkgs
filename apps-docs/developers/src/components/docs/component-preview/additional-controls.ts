@@ -117,7 +117,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls, calendarControls, dateFieldControls, datePickerControls, dateRangePickerControls, rangeCalendarControls, timeFieldControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, rangeCalendarControls, timeFieldControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1263,6 +1263,10 @@ const datePickerValidationControls = defineControls<DatePickerProps<DateValue>>(
   isReadOnly: datePickerControls.isReadOnly
 })
 
+const numberFieldDisabledControls = { variant: numberFieldControls.variant, isInvalid: numberFieldControls.isInvalid, isReadOnly: numberFieldControls.isReadOnly }
+const numberFieldVariantControls = { isDisabled: numberFieldControls.isDisabled, isInvalid: numberFieldControls.isInvalid, isReadOnly: numberFieldControls.isReadOnly }
+const numberFieldValidationControls = { variant: numberFieldControls.variant, isDisabled: numberFieldControls.isDisabled, isReadOnly: numberFieldControls.isReadOnly }
+
 const dateRangePickerDisabledControls = defineControls<DateRangePickerProps<DateValue>>()({
   isInvalid: dateRangePickerControls.isInvalid,
   isReadOnly: dateRangePickerControls.isReadOnly,
@@ -2403,6 +2407,22 @@ export const additionalControls: Record<
   'date-range-picker-format-options': { controls: dateRangePickerControls, source: () => import('@src/demos/heroui/date-range-picker/format-options.tsx?raw') },
   'date-range-picker-release-input-container': { controls: dateRangePickerControls, source: () => import('@src/demos/heroui/date-range-picker/release-input-container.tsx?raw') },
   'date-range-picker-with-validation': { controls: dateRangePickerValidationControls, source: () => import('@src/demos/heroui/date-range-picker/with-validation.tsx?raw') },
+  'number-field-disabled': { controls: numberFieldDisabledControls, source: () => import('@src/demos/heroui/number-field/disabled.tsx?raw') },
+  'number-field-full-width': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/full-width.tsx?raw') },
+  'number-field-on-surface': { controls: numberFieldVariantControls, source: () => import('@src/demos/heroui/number-field/on-surface.tsx?raw') },
+  'number-field-required': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/required.tsx?raw') },
+  'number-field-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/validation.tsx?raw') },
+  'number-field-variants': { controls: numberFieldVariantControls, source: () => import('@src/demos/heroui/number-field/variants.tsx?raw') },
+  'number-field-with-description': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-description.tsx?raw') },
+  'number-field-with-format-options': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-format-options.tsx?raw') },
+  'number-field-with-step': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-step.tsx?raw') },
+  'number-field-with-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/with-validation.tsx?raw') },
+  'number-field-controlled': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/controlled.tsx?raw') },
+  'number-field-custom-icons': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/custom-icons.tsx?raw') },
+  'number-field-custom-styles': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/custom-styles.tsx?raw') },
+  'number-field-form-example': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/form-example.tsx?raw') },
+  'number-field-render-function': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/render-function.tsx?raw') },
+  'number-field-with-chevrons': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-chevrons.tsx?raw') },
   'sheet-handle-only': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/handle-only.tsx?raw') },
   'sheet-scrollable-content': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/scrollable-content.tsx?raw') },
   'sheet-with-form': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/with-form.tsx?raw') },

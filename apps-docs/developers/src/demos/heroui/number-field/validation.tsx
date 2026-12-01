@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {FieldError, Label, NumberField} from "@vezham/react-v3";
+import type {NumberFieldProps} from "@vezham/react-v3";
 
-export function Validation() {
+export function Validation(props: Partial<Pick<NumberFieldProps, "variant" | "isDisabled" | "isReadOnly">>) {
   return (
     <div className="flex w-full max-w-64 flex-col gap-4">
-      <NumberField isInvalid isRequired minValue={0} name="quantity" value={-5}>
+      <NumberField {...props} isInvalid isRequired minValue={0} name="quantity" value={-5}>
         <Label>Quantity</Label>
         <NumberField.Group>
           <NumberField.DecrementButton />
@@ -13,7 +14,7 @@ export function Validation() {
         </NumberField.Group>
         <FieldError>Quantity must be greater than or equal to 0</FieldError>
       </NumberField>
-      <NumberField
+      <NumberField {...props}
         isInvalid
         formatOptions={{style: "percent"}}
         maxValue={1}

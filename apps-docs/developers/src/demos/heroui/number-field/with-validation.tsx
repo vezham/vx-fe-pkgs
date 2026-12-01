@@ -2,15 +2,16 @@
 "use client";
 
 import {Description, FieldError, Label, NumberField} from "@vezham/react-v3";
+import type {NumberFieldProps} from "@vezham/react-v3";
 import React from "react";
 
-export function WithValidation() {
+export function WithValidation(props: Partial<Pick<NumberFieldProps, "variant" | "isDisabled" | "isReadOnly">>) {
   const [value, setValue] = React.useState<number | undefined>(undefined);
   const isInvalid = value !== undefined && (value < 0 || value > 100);
 
   return (
     <div className="flex w-full max-w-64 flex-col gap-4">
-      <NumberField
+      <NumberField {...props}
         isRequired
         formatOptions={{style: "percent"}}
         isInvalid={isInvalid}

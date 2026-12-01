@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Description, Label, NumberField} from "@vezham/react-v3";
+import type {NumberFieldProps} from "@vezham/react-v3";
 
-export function WithFormatOptions() {
+export function WithFormatOptions(props: Partial<Pick<NumberFieldProps, "variant" | "isDisabled" | "isInvalid" | "isReadOnly">>) {
   return (
     <div className="flex w-full max-w-64 flex-col gap-4">
-      <NumberField
+      <NumberField {...props}
         defaultValue={99}
         minValue={0}
         name="currency-eur"
@@ -22,7 +23,7 @@ export function WithFormatOptions() {
         </NumberField.Group>
         <Description>Accounting format with EUR currency</Description>
       </NumberField>
-      <NumberField
+      <NumberField {...props}
         defaultValue={99.99}
         minValue={0}
         name="currency-usd"
@@ -39,7 +40,7 @@ export function WithFormatOptions() {
         </NumberField.Group>
         <Description>Standard USD currency format</Description>
       </NumberField>
-      <NumberField
+      <NumberField {...props}
         defaultValue={0.5}
         formatOptions={{style: "percent"}}
         maxValue={1}
@@ -55,7 +56,7 @@ export function WithFormatOptions() {
         </NumberField.Group>
         <Description>Percentage format (0-1, where 0.5 = 50%)</Description>
       </NumberField>
-      <NumberField
+      <NumberField {...props}
         defaultValue={1234.56}
         minValue={0}
         name="decimal"
@@ -73,7 +74,7 @@ export function WithFormatOptions() {
         </NumberField.Group>
         <Description>Decimal format with 2 decimal places</Description>
       </NumberField>
-      <NumberField
+      <NumberField {...props}
         defaultValue={1000}
         minValue={0}
         name="unit"

@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Description, Label, NumberField} from "@vezham/react-v3";
+import type {NumberFieldProps} from "@vezham/react-v3";
 
-export function WithDescription() {
+export function WithDescription(props: Partial<Pick<NumberFieldProps, "variant" | "isDisabled" | "isInvalid" | "isReadOnly">>) {
   return (
     <div className="flex w-full max-w-64 flex-col gap-4">
-      <NumberField defaultValue={1024} minValue={0} name="width">
+      <NumberField {...props} defaultValue={1024} minValue={0} name="width">
         <Label>Width</Label>
         <NumberField.Group>
           <NumberField.DecrementButton />
@@ -13,7 +14,7 @@ export function WithDescription() {
         </NumberField.Group>
         <Description>Enter the width in pixels</Description>
       </NumberField>
-      <NumberField
+      <NumberField {...props}
         defaultValue={0.5}
         formatOptions={{style: "percent"}}
         maxValue={1}
