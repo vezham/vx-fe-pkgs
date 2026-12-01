@@ -4,8 +4,9 @@
 import {useState} from "react";
 
 import {EmojiReactionButton} from "@vezham/react-pro-v3";
+import type {EmojiReactionButtonProps} from "@vezham/react-pro-v3";
 
-export function Default() {
+export function Default(props: Partial<Pick<EmojiReactionButtonProps, "size">>) {
   const [reactions, setReactions] = useState<Record<string, {count: number; selected: boolean}>>({
     "❤️": {count: 12, selected: true},
     "🎉": {count: 1, selected: false},
@@ -35,7 +36,7 @@ export function Default() {
   return (
     <div className="flex flex-wrap items-center gap-2">
       {Object.entries(reactions).map(([emoji, {count, selected}]) => (
-        <EmojiReactionButton key={emoji} isSelected={selected} onChange={() => toggle(emoji)}>
+        <EmojiReactionButton {...props} key={emoji} isSelected={selected} onChange={() => toggle(emoji)}>
           <EmojiReactionButton.Emoji>{emoji}</EmojiReactionButton.Emoji>
           {count > 0 && <EmojiReactionButton.Count>{count}</EmojiReactionButton.Count>}
         </EmojiReactionButton>

@@ -1,5 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Separator} from "@vezham/react-v3";
+import type {SeparatorProps} from "@vezham/react-v3";
 
 const items = [
   {
@@ -20,7 +21,7 @@ const items = [
   },
 ];
 
-export function WithContent() {
+export function WithContent(props: SeparatorProps) {
   return (
     <div className="max-w-md space-y-4">
       {items.map((item, index) => (
@@ -32,7 +33,7 @@ export function WithContent() {
               <p className="text-sm text-muted">{item.subtitle}</p>
             </div>
           </div>
-          {index < items.length - 1 && <Separator className="my-4" />}
+          {index < items.length - 1 && <Separator className="my-4" {...props} />}
         </div>
       ))}
     </div>

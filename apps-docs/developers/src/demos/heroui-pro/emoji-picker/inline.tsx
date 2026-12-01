@@ -7,6 +7,7 @@ import emojisList from "emojibase-data/en/compact.json";
 import {useMemo, useRef, useState} from "react";
 
 import {EMOJI_CATEGORIES, EMOJI_SKIN_TONES, EmojiPicker} from "@vezham/react-pro-v3";
+import type {EmojiPickerProps} from "@vezham/react-pro-v3";
 
 type Emoji = (typeof emojisList)[0];
 const emojis: Emoji[] = emojisList.filter(
@@ -135,9 +136,9 @@ function EmojiPickerContent() {
   );
 }
 
-export function Inline() {
+export function Inline(props: Partial<Pick<EmojiPickerProps, "size">>) {
   return (
-    <EmojiPicker aria-label="Inline Emoji" size="md">
+    <EmojiPicker aria-label="Inline Emoji" size="md" {...props}>
       <div className="emoji-picker__popover emoji-picker__popover--md relative">
         <EmojiPicker.Content>
           <EmojiPickerContent />

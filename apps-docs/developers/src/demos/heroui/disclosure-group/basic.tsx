@@ -3,17 +3,18 @@
 
 import {QrCode} from "@gravity-ui/icons";
 import {Button, Disclosure, DisclosureGroup, Separator} from "@vezham/react-v3";
+import type {DisclosureGroupProps} from "@vezham/react-v3";
 import {Icon} from "@iconify/react";
 import React from "react";
 import {cn} from "tailwind-variants";
 
-export function Basic() {
+export function Basic(props: Partial<DisclosureGroupProps>) {
   const [expandedKeys, setExpandedKeys] = React.useState(new Set<string | number>(["preview"]));
 
   return (
     <div className="w-full max-w-md">
       <div className="flex flex-col gap-4 bg-transparent p-4">
-        <DisclosureGroup expandedKeys={expandedKeys} onExpandedChange={setExpandedKeys}>
+        <DisclosureGroup {...props} expandedKeys={expandedKeys} onExpandedChange={setExpandedKeys}>
           <Disclosure aria-label="Preview HeroUI Native" id="preview">
             <Disclosure.Heading>
               <Button

@@ -4,6 +4,7 @@
 import {Card} from "@vezham/react-v3";
 
 import {RadarChart} from "@vezham/react-pro-v3/radar-chart";
+import type {RadarChartRootProps} from "@vezham/react-pro-v3/radar-chart";
 
 const skillsData = [
   {category: "Design", score: 86},
@@ -14,14 +15,14 @@ const skillsData = [
   {category: "Leadership", score: 70},
 ];
 
-export function DotsOnly() {
+export function DotsOnly(props: Partial<RadarChartRootProps>) {
   return (
     <Card className="w-[420px] rounded-2xl">
       <Card.Header>
         <Card.Title className="text-base">Performance Metrics</Card.Title>
       </Card.Header>
       <Card.Content className="flex flex-col items-center">
-        <RadarChart data={skillsData} height={280}>
+        <RadarChart data={skillsData} height={280} {...props}>
           <RadarChart.Grid />
           <RadarChart.AngleAxis dataKey="category" />
           <RadarChart.Radar

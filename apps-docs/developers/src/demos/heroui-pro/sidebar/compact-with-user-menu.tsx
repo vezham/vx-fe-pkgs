@@ -19,6 +19,7 @@ import {
 import {Avatar, Breadcrumbs, Dropdown, Kbd, Label} from "@vezham/react-v3";
 
 import {Sidebar} from "@vezham/react-pro-v3";
+import type {SidebarProviderProps} from "@vezham/react-pro-v3/sidebar";
 
 const SidebarStoryHeader = ({
   items,
@@ -217,9 +218,9 @@ const CompactWithUserMenuInner = ({idPrefix}: {idPrefix: string}) => (
   </>
 );
 
-export function CompactWithUserMenu() {
+export function CompactWithUserMenu(props: Partial<SidebarProviderProps>) {
   return (
-    <Sidebar.Provider>
+    <Sidebar.Provider {...props}>
       <Sidebar style={{"--spacing": "0.2rem"} as CSSProperties}>
         <CompactWithUserMenuInner idPrefix="compact-user-menu" />
         <Sidebar.Rail />

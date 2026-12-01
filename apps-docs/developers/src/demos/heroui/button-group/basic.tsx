@@ -18,13 +18,14 @@ import {
   Video,
 } from "@gravity-ui/icons";
 import {Button, ButtonGroup, Chip, Description, Dropdown, Label} from "@vezham/react-v3";
+import type {ButtonGroupProps} from "@vezham/react-v3";
 
-export function Basic() {
+export function Basic(props: Partial<ButtonGroupProps>) {
   return (
     <div className="flex flex-col items-start gap-6">
       {/* Single button with dropdown */}
       <div className="flex flex-col gap-2">
-        <ButtonGroup>
+        <ButtonGroup {...props}>
           <Button>Merge pull request</Button>
           <Dropdown>
             <Button isIconOnly aria-label="More options">

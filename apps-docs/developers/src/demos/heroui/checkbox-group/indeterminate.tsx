@@ -1,10 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {CheckboxGroupProps} from "@vezham/react-v3";
+
 import {Checkbox, CheckboxGroup} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function Indeterminate() {
+export function Indeterminate(props: CheckboxGroupProps) {
   const [selected, setSelected] = useState(["coding"]);
   const allOptions = ["coding", "design", "writing"];
 
@@ -26,7 +28,7 @@ export function Indeterminate() {
         </Checkbox.Content>
       </Checkbox>
       <div className="ms-6 flex flex-col gap-2">
-        <CheckboxGroup value={selected} onChange={setSelected}>
+        <CheckboxGroup {...props} value={selected} onChange={setSelected}>
           <Checkbox value="coding">
             <Checkbox.Content>
               <Checkbox.Control>

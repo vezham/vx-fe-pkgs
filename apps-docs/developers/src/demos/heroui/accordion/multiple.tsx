@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Accordion} from "@vezham/react-v3";
+import type {AccordionProps} from "@vezham/react-v3";
 
-export function Multiple() {
+export function Multiple(props: AccordionProps) {
   return (
-    <Accordion allowsMultipleExpanded className="w-full max-w-md">
+    <Accordion {...props} allowsMultipleExpanded className="w-full max-w-md">
       <Accordion.Item>
         <Accordion.Heading>
           <Accordion.Trigger>

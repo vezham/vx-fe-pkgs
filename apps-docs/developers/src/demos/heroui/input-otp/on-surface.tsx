@@ -1,14 +1,16 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {InputOTPProps} from "@vezham/react-v3";
+
 import {InputOTP, Label, Link, Surface} from "@vezham/react-v3";
 
-export function OnSurface() {
+export function OnSurface(props: Partial<InputOTPProps>) {
   return (
     <Surface className="flex w-full flex-col gap-2 rounded-3xl p-6">
       <div className="flex flex-col gap-1">
         <Label>Verify account</Label>
         <p className="text-sm text-muted">We&apos;ve sent a code to a****@gmail.com</p>
       </div>
-      <InputOTP maxLength={6} variant="secondary">
+      <InputOTP {...props} maxLength={6} variant="secondary">
         <InputOTP.Group>
           <InputOTP.Slot index={0} />
           <InputOTP.Slot index={1} />

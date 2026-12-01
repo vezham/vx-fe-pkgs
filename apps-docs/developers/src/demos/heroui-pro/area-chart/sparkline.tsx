@@ -2,6 +2,7 @@
 "use client";
 
 import {AreaChart} from "@vezham/react-pro-v3/area-chart";
+import type {AreaChartRootProps} from "@vezham/react-pro-v3/area-chart";
 
 const sparklineUp = [
   {value: 30},
@@ -33,13 +34,13 @@ const sparklineDown = [
   {value: 40},
 ];
 
-export function Sparkline() {
+export function Sparkline(props: Partial<AreaChartRootProps>) {
   return (
     <div className="flex w-full items-center gap-6">
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="text-muted text-xs">Revenue</span>
         <div>
-          <AreaChart data={sparklineUp} height={48} margin={{bottom: 0, left: 0, right: 0, top: 2}}>
+          <AreaChart data={sparklineUp} height={48} margin={{bottom: 0, left: 0, right: 0, top: 2}} {...props}>
             <defs>
               <linearGradient id="spark-up" x1="0" x2="0" y1="0" y2="1">
                 <stop offset="0%" stopColor="var(--color-success)" stopOpacity={0.2} />
@@ -64,6 +65,7 @@ export function Sparkline() {
             data={sparklineDown}
             height={48}
             margin={{bottom: 0, left: 0, right: 0, top: 2}}
+            {...props}
           >
             <defs>
               <linearGradient id="spark-down" x1="0" x2="0" y1="0" y2="1">
@@ -85,7 +87,7 @@ export function Sparkline() {
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="text-muted text-xs">Users</span>
         <div>
-          <AreaChart data={sparklineUp} height={48} margin={{bottom: 0, left: 0, right: 0, top: 2}}>
+          <AreaChart data={sparklineUp} height={48} margin={{bottom: 0, left: 0, right: 0, top: 2}} {...props}>
             <defs>
               <linearGradient id="spark-accent" x1="0" x2="0" y1="0" y2="1">
                 <stop offset="0%" stopColor="var(--chart-3)" stopOpacity={0.2} />

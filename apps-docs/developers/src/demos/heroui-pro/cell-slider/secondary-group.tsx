@@ -1,11 +1,13 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CellSliderProps} from "@vezham/react-pro-v3/cell-slider";
+
 import {useState} from "react";
 
 import {CellSlider} from "@vezham/react-pro-v3";
 
-export function SecondaryGroup() {
+export function SecondaryGroup(props: Partial<Pick<CellSliderProps, "variant">>) {
   const [spacing, setSpacing] = useState(0.5);
   const [fontSize, setFontSize] = useState(0.3);
 
@@ -18,9 +20,7 @@ export function SecondaryGroup() {
         minValue={0}
         step={0.01}
         value={spacing}
-        variant="secondary"
-        onChange={(v) => setSpacing(v as number)}
-      >
+        onChange={(v) => setSpacing(v as number)} {...props} >
         <CellSlider.Track>
           <CellSlider.Fill />
           <CellSlider.Thumb />
@@ -35,9 +35,7 @@ export function SecondaryGroup() {
         minValue={0}
         step={0.01}
         value={fontSize}
-        variant="secondary"
-        onChange={(v) => setFontSize(v as number)}
-      >
+        onChange={(v) => setFontSize(v as number)} {...props} >
         <CellSlider.Track>
           <CellSlider.Fill />
           <CellSlider.Thumb />

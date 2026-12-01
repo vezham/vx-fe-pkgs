@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {StepperProps} from "@vezham/react-pro-v3/stepper";
+
 import CircleCheckFill from "@gravity-ui/icons/CircleCheckFill";
 import CircleFill from "@gravity-ui/icons/CircleFill";
 import {useState} from "react";
@@ -24,12 +26,12 @@ function StatusIndicator() {
   );
 }
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<Pick<StepperProps, "orientation" | "size">>) {
   const [step, setStep] = useState(1);
 
   return (
     <div className="w-[280px]">
-      <Stepper currentStep={step} orientation="vertical" onStepChange={setStep}>
+      <Stepper currentStep={step} orientation="vertical" onStepChange={setStep} {...props} >
         {steps.map((s) => (
           <Stepper.Step key={s.title}>
             <StatusIndicator />

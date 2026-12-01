@@ -1,9 +1,11 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CellSliderProps} from "@vezham/react-pro-v3/cell-slider";
+
 import {CellSlider} from "@vezham/react-pro-v3";
 
-export function Variants() {
+export function Variants(props: Partial<Pick<CellSliderProps, "variant">>) {
   const variants = ["default", "secondary"] as const;
 
   return (
@@ -18,8 +20,7 @@ export function Variants() {
             maxValue={1}
             minValue={0}
             step={0.01}
-            variant={variant}
-          >
+            variant={variant} {...props} >
             <CellSlider.Track>
               <CellSlider.Fill />
               <CellSlider.Thumb />

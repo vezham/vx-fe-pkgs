@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NavbarProps} from "@vezham/react-pro-v3/navbar";
+
 import type {Key} from "@vezham/react-v3";
 
 import {ArrowRightFromSquare, Bell, CircleQuestion, Gear, Person} from "@gravity-ui/icons";
@@ -73,7 +75,7 @@ const timezones = [
   {id: "jst", label: "JST", offset: "UTC+09:00"},
 ];
 
-export function Dashboard() {
+export function Dashboard(props: Partial<Pick<NavbarProps, "size">>) {
   const [workspace, setWorkspace] = useState<Key | null>("samlee");
   const [project, setProject] = useState<Key | null>("content-hub");
   const [timezone, setTimezone] = useState<Key | null>("utc");
@@ -83,7 +85,7 @@ export function Dashboard() {
 
   return (
     <div className="border-border w-full overflow-hidden rounded-xl border">
-      <Navbar position="static" shouldBlockScroll={false}>
+      <Navbar {...props} position="static" shouldBlockScroll={false}>
         <Navbar.Header className="gap-2">
           <Navbar.Brand className="mr-1">
             <BrandMark />

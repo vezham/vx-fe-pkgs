@@ -7,6 +7,7 @@ import {Card} from "@vezham/react-v3";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
 import {RadialChart} from "@vezham/react-pro-v3/radial-chart";
+import type {RadialChartRootProps} from "@vezham/react-pro-v3/radial-chart";
 
 function RadialTooltip({
   payload,
@@ -38,7 +39,7 @@ function RadialTooltip({
   );
 }
 
-export function Gauge() {
+export function Gauge(props: Partial<RadialChartRootProps>) {
   const total = 1358;
   const current = 780;
   const gaugeData = [{fill: "var(--chart-3)", name: "Active Users", value: current}];
@@ -59,6 +60,7 @@ export function Gauge() {
             outerRadius="90%"
             startAngle={225}
             width={200}
+            {...props}
           >
             <RadialChart.AngleAxis angleAxisId={0} domain={[0, total]} tick={false} type="number" />
             <RadialChart.Bar background angleAxisId={0} cornerRadius={12} dataKey="value" />

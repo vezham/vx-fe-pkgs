@@ -19,6 +19,7 @@ import {
 import {Breadcrumbs, Chip, Dropdown, Label} from "@vezham/react-v3";
 
 import {Sidebar} from "@vezham/react-pro-v3";
+import type {SidebarProviderProps} from "@vezham/react-pro-v3/sidebar";
 
 const sidebarBrandName = "HeroUI";
 
@@ -96,9 +97,9 @@ const SidebarItemActions = ({label}: {label: string}) => (
   </Dropdown>
 );
 
-export function RightSide() {
+export function RightSide(props: Partial<SidebarProviderProps>) {
   return (
-    <Sidebar.Provider side="right">
+    <Sidebar.Provider side="right" {...props}>
       <Sidebar.Main>
         <SidebarStoryHeader items={[{icon: <House className="size-4" />, label: "Dashboard"}]} />
         <div className="p-6">

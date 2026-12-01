@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {HoloCardProps} from "@vezham/react-pro-v3";
+
 import type {CSSProperties} from "react";
 
 import {HoloCard} from "@vezham/react-pro-v3";
@@ -19,11 +21,11 @@ const CARDS = [
   {alt: "Backlit gaming headset", src: "https://img.heroui.chat/image/game?w=420&h=588&u=8"},
 ];
 
-export function ImageGallery() {
+export function ImageGallery(props: Partial<HoloCardProps>) {
   return (
     <div className="flex flex-wrap items-center justify-center">
       {CARDS.map(({alt, src}) => (
-        <HoloCard key={src} style={TRADING_CARD}>
+        <HoloCard {...props} key={src} style={TRADING_CARD}>
           <HoloCard.Rotator>
             <HoloCard.Frame>
               <HoloCard.Surface>

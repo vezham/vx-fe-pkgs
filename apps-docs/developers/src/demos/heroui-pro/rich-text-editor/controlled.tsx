@@ -2,7 +2,7 @@
 "use client";
 import type {} from "@tiptap/starter-kit";
 
-import type {RichTextEditorValueChangeDetails} from "@vezham/react-pro-v3/rich-text-editor";
+import type {RichTextEditorProps, RichTextEditorValueChangeDetails} from "@vezham/react-pro-v3/rich-text-editor";
 import type {JSONContent} from "@tiptap/core";
 
 import {Button} from "@vezham/react-v3";
@@ -13,7 +13,7 @@ import {RichTextEditor} from "@vezham/react-pro-v3/rich-text-editor";
 import {BubbleToolbar, DefaultToolbar} from "./default-toolbar";
 import {controlledDocument, releaseNotes} from "./documents";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<RichTextEditorProps, "variant" | "isDisabled" | "isReadOnly">>) {
   const [value, setValue] = useState<JSONContent>(controlledDocument);
   const [details, setDetails] = useState<Pick<
     RichTextEditorValueChangeDetails,
@@ -38,6 +38,7 @@ export function Controlled() {
       </div>
 
       <RichTextEditor
+        {...props}
         value={value}
         onValueChange={(nextValue, nextDetails) => {
           setValue(nextValue);

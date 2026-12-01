@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ListViewProps} from "@vezham/react-pro-v3/list-view";
+
 import {File, Folder, Lock} from "@gravity-ui/icons";
 
 import {ListView} from "@vezham/react-pro-v3";
@@ -14,10 +16,10 @@ const files = [
   {icon: "file", id: "6", name: "README.md"},
 ];
 
-export function DisabledItems() {
+export function DisabledItems(props: Pick<ListViewProps<object>, "variant">) {
   return (
     <div className="w-full max-w-md">
-      <ListView
+      <ListView {...props}
         aria-label="Files"
         disabledKeys={files.filter((f) => f.locked).map((f) => f.id)}
         items={files}

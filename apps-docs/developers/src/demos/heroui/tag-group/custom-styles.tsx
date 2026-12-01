@@ -1,6 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {TagGroupProps} from "@vezham/react-v3";
+
 import {PlanetEarth, Rocket, ShoppingBag, SquareArticle} from "@gravity-ui/icons";
 import {Tag, TagGroup} from "@vezham/react-v3";
 
@@ -10,9 +12,9 @@ const tagClass =
 const iconClass =
   "size-4 shrink-0 text-neutral-500 group-data-[selected=true]/tag:text-current dark:text-neutral-400";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<Pick<TagGroupProps, "size" | "variant">>) {
   return (
-    <TagGroup aria-label="Topics" selectionMode="single">
+    <TagGroup {...props} aria-label="Topics" selectionMode="single">
       <TagGroup.List className="gap-2">
         <Tag className={tagClass} id="news">
           <SquareArticle className={iconClass} />

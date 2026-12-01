@@ -1,12 +1,14 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NativeSelectProps} from "@vezham/react-pro-v3";
+
 import {Button, Description, Label} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {NativeSelect} from "@vezham/react-pro-v3";
 
-export function FormExample() {
+export function FormExample(props: Partial<NativeSelectProps>) {
   const [submitted, setSubmitted] = useState<Record<string, string> | null>(null);
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -22,7 +24,7 @@ export function FormExample() {
 
   return (
     <form className="flex w-[300px] flex-col gap-4" onSubmit={onSubmit}>
-      <NativeSelect fullWidth>
+      <NativeSelect {...props}>
         <Label>Country</Label>
         <NativeSelect.Trigger required name="country">
           <NativeSelect.Option value="">Select a country</NativeSelect.Option>
@@ -45,7 +47,7 @@ export function FormExample() {
         </NativeSelect.Trigger>
       </NativeSelect>
 
-      <NativeSelect fullWidth>
+      <NativeSelect {...props}>
         <Label>Role</Label>
         <NativeSelect.Trigger required name="role">
           <NativeSelect.Option value="">Select a role</NativeSelect.Option>

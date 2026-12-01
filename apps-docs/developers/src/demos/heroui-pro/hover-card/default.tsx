@@ -4,13 +4,14 @@
 import {Avatar, Link} from "@vezham/react-v3";
 
 import {HoverCard} from "@vezham/react-pro-v3";
+import type {HoverCardProps} from "@vezham/react-pro-v3";
 
-export function Default() {
+export function Default(props: Partial<Pick<HoverCardProps, "isDisabled" | "openDelay" | "closeDelay">>) {
   return (
     <div className="px-10 py-24">
       <p className="text-sm leading-8">
         Check out{" "}
-        <HoverCard>
+        <HoverCard {...props}>
           <HoverCard.Trigger>
             <Link className="underline" href="https://x.com/hero_ui" target="_blank">
               @hero_ui

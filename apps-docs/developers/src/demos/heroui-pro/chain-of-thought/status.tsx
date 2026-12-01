@@ -2,6 +2,7 @@
 "use client";
 
 import {ChainOfThought, Reasoning} from "@vezham/react-pro-v3";
+import type {ChainOfThoughtProps} from "@vezham/react-pro-v3/chain-of-thought";
 
 const steps = (
   <>
@@ -21,19 +22,19 @@ const steps = (
   </>
 );
 
-export function Status() {
+export function Status(props: Partial<ChainOfThoughtProps>) {
   return (
     <div className="flex w-full flex-col gap-6">
       <Reasoning defaultExpanded status="streaming">
         <Reasoning.Trigger />
         <Reasoning.Content>
-          <ChainOfThought>{steps}</ChainOfThought>
+          <ChainOfThought {...props}>{steps}</ChainOfThought>
         </Reasoning.Content>
       </Reasoning>
       <Reasoning defaultExpanded duration="5s" status="stopped">
         <Reasoning.Trigger />
         <Reasoning.Content>
-          <ChainOfThought>{steps}</ChainOfThought>
+          <ChainOfThought {...props}>{steps}</ChainOfThought>
         </Reasoning.Content>
       </Reasoning>
     </div>

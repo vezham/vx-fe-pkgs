@@ -1,12 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {TagGroupProps} from "@vezham/react-v3";
+
 import {Description, Label, Tag, TagGroup} from "@vezham/react-v3";
 
-export function TagGroupDisabled() {
+export function TagGroupDisabled(props: Partial<Pick<TagGroupProps, "size" | "variant">>) {
   return (
     <div className="flex flex-col gap-4">
-      <TagGroup selectionMode="single">
+      <TagGroup {...props} selectionMode="single">
         <Label>Disabled Tags</Label>
         <TagGroup.List>
           <Tag isDisabled>News</Tag>
@@ -16,7 +18,7 @@ export function TagGroupDisabled() {
         <Description>Some tags are disabled</Description>
       </TagGroup>
 
-      <TagGroup disabledKeys={["travel"]} selectionMode="single">
+      <TagGroup {...props} disabledKeys={["travel"]} selectionMode="single">
         <Label>Disabled Keys</Label>
         <TagGroup.List>
           <Tag id="news">News</Tag>

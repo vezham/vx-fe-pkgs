@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ChatConversationProps} from "@vezham/react-pro-v3/chat-conversation";
+
 import type {ChatStatus} from "@vezham/react-pro-v3";
 
 import {useCallback, useEffect, useRef, useState} from "react";
@@ -50,7 +52,7 @@ const INITIAL: Message[] = [
   },
 ];
 
-export function FullChat() {
+export function FullChat(props: Partial<Pick<ChatConversationProps, "resize">>) {
   const [messages, setMessages] = useState(INITIAL);
   const [value, setValue] = useState("");
   const [status, setStatus] = useState<ChatStatus>("ready");
@@ -104,7 +106,7 @@ export function FullChat() {
 
   return (
     <div className="flex h-[640px] w-full flex-col">
-      <ChatConversation aria-busy={status === "streaming"} aria-label="Conversation">
+      <ChatConversation {...props} aria-busy={status === "streaming"} aria-label="Conversation">
         <ChatConversation.Content className="max-w-[714px] gap-8 px-4 py-8">
           {messages.map((message) =>
             message.role === "user" ? (

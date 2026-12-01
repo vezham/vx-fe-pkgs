@@ -4,6 +4,7 @@
 import {SquareChartBar, Target} from "@gravity-ui/icons";
 
 import {TrendChip} from "@vezham/react-pro-v3";
+import type {TrendChipProps} from "@vezham/react-pro-v3";
 import {KPI} from "@vezham/react-pro-v3/kpi";
 
 const sparklineUp = [
@@ -36,7 +37,7 @@ const sparklineDown = [
   {value: 40},
 ];
 
-export function WithChartInline() {
+export function WithChartInline(props: Partial<TrendChipProps>) {
   return (
     <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2">
       <KPI>
@@ -48,7 +49,7 @@ export function WithChartInline() {
           <div className="flex flex-col gap-1">
             <KPI.Value className="text-3xl" maximumFractionDigits={0} value={2441} />
             <div className="flex items-center gap-1.5">
-              <TrendChip trend="up" variant="tertiary">
+              <TrendChip {...props} trend="up" variant="tertiary">
                 3.5%
                 <TrendChip.Suffix>last 30d</TrendChip.Suffix>
               </TrendChip>
@@ -72,7 +73,7 @@ export function WithChartInline() {
               value={0.423}
             />
             <div className="flex items-center gap-1.5">
-              <TrendChip trend="down" variant="tertiary">
+              <TrendChip {...props} trend="down" variant="tertiary">
                 5.9%
                 <TrendChip.Suffix>vs last 7d</TrendChip.Suffix>
               </TrendChip>

@@ -1,10 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {InputOTPProps} from "@vezham/react-v3";
+
 import {Button, Description, Form, InputOTP, Label, Link, Spinner} from "@vezham/react-v3";
 import React from "react";
 
-export function FormExample() {
+export function FormExample(props: Partial<InputOTPProps>) {
   const [value, setValue] = React.useState("");
   const [error, setError] = React.useState("");
   const [isSubmitting, setIsSubmitting] = React.useState(false);
@@ -38,7 +40,7 @@ export function FormExample() {
       <div className="flex flex-col gap-2">
         <Label>Two-factor authentication</Label>
         <Description>Enter the 6-digit code from your authenticator app</Description>
-        <InputOTP
+        <InputOTP {...props}
           isInvalid={!!error}
           maxLength={6}
           value={value}

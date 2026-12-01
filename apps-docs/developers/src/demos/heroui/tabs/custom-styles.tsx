@@ -1,4 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {TabsProps} from "@vezham/react-v3";
+
 import {Tabs} from "@vezham/react-v3";
 
 const listClassName = [
@@ -21,9 +23,9 @@ const listClassName = [
   "**:data-[slot=tabs-indicator]:shadow-none",
 ].join(" ");
 
-export function CustomStyles() {
+export function CustomStyles(props: TabsProps) {
   return (
-    <Tabs className="w-full max-w-sm">
+    <Tabs {...props} className="w-full max-w-sm">
       <Tabs.ListContainer className="rounded-none bg-transparent">
         <Tabs.List aria-label="Billing cycle" className={listClassName}>
           <Tabs.Tab id="monthly">

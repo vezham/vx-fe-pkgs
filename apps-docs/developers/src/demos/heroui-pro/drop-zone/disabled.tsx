@@ -2,8 +2,9 @@
 "use client";
 
 import {DropZone} from "@vezham/react-pro-v3";
+import type {DropZoneInputProps} from "@vezham/react-pro-v3/drop-zone";
 
-export function Disabled() {
+export function Disabled(props: Pick<DropZoneInputProps, "accept" | "multiple">) {
   return (
     <DropZone className="w-[420px]">
       <DropZone.Area isDisabled>
@@ -12,7 +13,7 @@ export function Disabled() {
         <DropZone.Description>Uploads are temporarily disabled.</DropZone.Description>
         <DropZone.Trigger isDisabled>Select File</DropZone.Trigger>
       </DropZone.Area>
-      <DropZone.Input />
+      <DropZone.Input {...props} />
     </DropZone>
   );
 }

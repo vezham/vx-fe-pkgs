@@ -11,6 +11,7 @@ import {
   ShoppingBag,
 } from "@gravity-ui/icons";
 import {Accordion} from "@vezham/react-v3";
+import type {AccordionProps} from "@vezham/react-v3";
 
 const items = [
   {
@@ -50,16 +51,16 @@ const items = [
   },
 ];
 
-export function RenderFunction() {
+export function RenderFunction(props: AccordionProps) {
   return (
-    <Accordion
+    <Accordion {...props}
       className="w-full max-w-md"
-      render={(props) => <div data-custom="accordion" {...props} />}
+      render={(renderProps) => <div data-custom="accordion" {...renderProps} />}
     >
       {items.map((item, index) => (
-        <Accordion.Item key={index} render={(props) => <div data-custom="item" {...props} />}>
-          <Accordion.Heading render={(props) => <div data-custom="heading" {...props} />}>
-            <Accordion.Trigger render={(props) => <button data-custom="trigger" {...props} />}>
+        <Accordion.Item key={index} render={(renderProps) => <div data-custom="item" {...renderProps} />}>
+          <Accordion.Heading render={(renderProps) => <div data-custom="heading" {...renderProps} />}>
+            <Accordion.Trigger render={(renderProps) => <button data-custom="trigger" {...renderProps} />}>
               {item.icon ? (
                 <span className="me-3 size-4 shrink-0 text-muted">{item.icon}</span>
               ) : null}
@@ -69,7 +70,7 @@ export function RenderFunction() {
               </Accordion.Indicator>
             </Accordion.Trigger>
           </Accordion.Heading>
-          <Accordion.Panel render={(props) => <div data-custom="panel" {...props} />}>
+          <Accordion.Panel render={(renderProps) => <div data-custom="panel" {...renderProps} />}>
             <Accordion.Body>{item.content}</Accordion.Body>
           </Accordion.Panel>
         </Accordion.Item>

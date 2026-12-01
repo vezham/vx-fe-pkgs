@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Button, Card, CloseButton} from "@vezham/react-v3";
+import type {CardProps} from "@vezham/react-v3";
 
-export function Horizontal() {
+export function Horizontal(props: CardProps) {
   return (
-    <Card className="w-full items-stretch md:flex-row">
+    <Card className="w-full items-stretch md:flex-row" {...props}>
       <div className="relative h-[140px] w-full shrink-0 overflow-hidden rounded-2xl sm:h-[120px] sm:w-[120px]">
         <img
           alt="Cherries"

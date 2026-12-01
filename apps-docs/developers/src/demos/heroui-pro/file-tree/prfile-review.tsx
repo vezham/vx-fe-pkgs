@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {FileTreeProps} from "@vezham/react-pro-v3";
+
 import type {Selection} from "@vezham/react-v3";
 
 import {BarsDescendingAlignCenter, FileCode, FileText, Folder, FolderOpen} from "@gravity-ui/icons";
@@ -119,7 +121,7 @@ const prFiles: PRFile[] = [
   },
 ];
 
-export function PRFileReview() {
+export function PRFileReview(props: Partial<Pick<FileTreeProps<object>, "size" | "reduceMotion">>) {
   const {expandableKeys, filterTree, leaves} = useFileTree({items: prFiles});
 
   const extCounts = useMemo(() => {
@@ -199,7 +201,7 @@ export function PRFileReview() {
         </Dropdown>
       </div>
 
-      <FileTree
+      <FileTree {...props}
         aria-label="PR changed files"
         defaultExpandedKeys={expandableKeys}
         items={filtered}

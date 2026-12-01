@@ -6,6 +6,7 @@ import {Button, Link} from "@vezham/react-v3";
 import {useCallback, useEffect, useRef, useState} from "react";
 
 import {DropZone, useDropZonePickerContext} from "@vezham/react-pro-v3";
+import type {DropZoneInputProps} from "@vezham/react-pro-v3/drop-zone";
 
 interface UploadFile {
   id: string;
@@ -96,7 +97,7 @@ function addFilesToState(
   setFiles((prev) => [...newFiles, ...prev]);
 }
 
-export function CustomTriggers() {
+export function CustomTriggers(props: Pick<DropZoneInputProps, "accept" | "multiple">) {
   const [files, setFiles] = useState<UploadFile[]>([]);
   const timersRef = useRef<Map<string, ReturnType<typeof setInterval>>>(new Map());
 
@@ -162,7 +163,7 @@ export function CustomTriggers() {
           <DropZone.Description>PDF, DOCX, or TXT up to 25 MB.</DropZone.Description>
           <PrimaryUploadButton />
         </DropZone.Area>
-        <DropZone.Input multiple onSelect={handleSelect} />
+        <DropZone.Input multiple onSelect={handleSelect} {...props} />
 
         {files.length > 0 && (
           <DropZone.FileList>
@@ -207,7 +208,7 @@ export function CustomTriggers() {
           <DropZone.Description>Any format, 10 MB limit.</DropZone.Description>
           <LinkTrigger />
         </DropZone.Area>
-        <DropZone.Input onSelect={handleSelect} />
+        <DropZone.Input onSelect={handleSelect} {...props} />
       </DropZone>
 
       <DropZone>
@@ -217,7 +218,7 @@ export function CustomTriggers() {
           <DropZone.Description>CSV or XLSX files only.</DropZone.Description>
           <SecondarySmallButton />
         </DropZone.Area>
-        <DropZone.Input accept=".csv,.xlsx" onSelect={handleSelect} />
+        <DropZone.Input accept=".csv,.xlsx" onSelect={handleSelect} {...props} />
       </DropZone>
     </div>
   );

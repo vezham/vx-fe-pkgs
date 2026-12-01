@@ -6,6 +6,7 @@ import {ListBox, ListBoxItem} from "react-aria-components/ListBox";
 import {ListLayout, Virtualizer} from "react-aria-components/Virtualizer";
 
 import {FloatingToc} from "@vezham/react-pro-v3";
+import type {FloatingTocProps} from "@vezham/react-pro-v3";
 
 const generateLargeItemList = () => {
   const topics = [
@@ -66,14 +67,14 @@ const itemToSectionMap = (() => {
   return map;
 })();
 
-export function Virtualized() {
+export function Virtualized(props: Partial<Pick<FloatingTocProps, "placement">>) {
   const [activeId, setActiveId] = useState(largeItems[0]!.id);
   const selectedKeys = useMemo(() => new Set([activeId]), [activeId]);
   const activeSectionId = itemToSectionMap.get(activeId) ?? activeId;
 
   return (
     <div className="px-10 py-10">
-      <FloatingToc triggerMode="press">
+      <FloatingToc triggerMode="press" {...props}>
         <FloatingToc.Trigger aria-label="Table of contents">
           {largeTopLevel.map((item) => (
             <FloatingToc.Bar key={item.id} active={item.id === activeSectionId} />

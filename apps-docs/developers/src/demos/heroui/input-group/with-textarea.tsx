@@ -1,11 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {InputGroupProps} from "@vezham/react-v3";
+
 import {ArrowUp, At, Microphone, PlugConnection, Plus} from "@gravity-ui/icons";
 import {Button, InputGroup, Kbd, Spinner, TextField, Tooltip} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function WithTextArea() {
+export function WithTextArea(props: Partial<InputGroupProps>) {
   const [value, setValue] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -27,7 +29,7 @@ export function WithTextArea() {
       className="flex w-sm flex-col sm:w-lg"
       name="prompt"
     >
-      <InputGroup fullWidth className="flex flex-col gap-2 rounded-3xl py-2">
+      <InputGroup {...props} className="flex flex-col gap-2 rounded-3xl py-2">
         <InputGroup.Prefix className="px-3 py-0">
           <Button aria-label="Add context" size="sm" variant="outline">
             <At />

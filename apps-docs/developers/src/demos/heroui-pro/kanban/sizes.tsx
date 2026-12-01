@@ -4,10 +4,11 @@
 import type {Ticket} from "./_shared";
 
 import {Kanban, useKanban} from "@vezham/react-pro-v3";
+import type {KanbanProps} from "@vezham/react-pro-v3";
 
 import {AddTaskModalProvider, TicketColumn, tickets} from "./_shared";
 
-function SizeBoard({size}: {size: "sm" | "md" | "lg"}) {
+function SizeBoard({exampleSize, size}: {exampleSize: "sm" | "md" | "lg"; size?: KanbanProps["size"]}) {
   const kanban = useKanban<Ticket>({
     getColumn: (item) => item.status,
     initialItems: tickets.slice(0, 5),
@@ -16,8 +17,8 @@ function SizeBoard({size}: {size: "sm" | "md" | "lg"}) {
 
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-muted text-xs font-medium">{size}</span>
-      <Kanban size={size}>
+      <span className="text-muted text-xs font-medium">{exampleSize}</span>
+      <Kanban size={size ?? exampleSize}>
         {["Open", "In Progress"].map((col) => (
           <AddTaskModalProvider key={col} column={col} kanban={kanban}>
             <TicketColumn
@@ -32,11 +33,11 @@ function SizeBoard({size}: {size: "sm" | "md" | "lg"}) {
   );
 }
 
-export function Sizes() {
+export function Sizes(props: Partial<Pick<KanbanProps, "size">>) {
   return (
     <div className="flex flex-col gap-10">
       {(["sm", "md", "lg"] as const).map((size) => (
-        <SizeBoard key={size} size={size} />
+        <SizeBoard key={size} exampleSize={size} {...props} />
       ))}
     </div>
   );

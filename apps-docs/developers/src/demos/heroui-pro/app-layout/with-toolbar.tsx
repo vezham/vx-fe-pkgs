@@ -5,10 +5,12 @@ import {Bell, ChartColumn, CircleQuestion, Gear, House, Magnifier} from "@gravit
 import {Avatar, Breadcrumbs, Button} from "@vezham/react-v3";
 
 import {AppLayout, Navbar, Segment, Sidebar} from "@vezham/react-pro-v3";
+import type {AppLayoutProps} from "@vezham/react-pro-v3";
 
-export function WithToolbar() {
+export function WithToolbar(props: Partial<Pick<AppLayoutProps, "reduceMotion" | "sidebarResizable" | "asideResizable">>) {
   return (
     <AppLayout
+      {...props}
       navbar={<DemoNavbar />}
       scrollMode="content"
       sidebar={<DemoSidebar />}

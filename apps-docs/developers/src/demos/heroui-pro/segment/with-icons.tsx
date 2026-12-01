@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {SegmentProps} from "@vezham/react-pro-v3/segment";
+
 import ChartColumn from "@gravity-ui/icons/ChartColumn";
 import Gear from "@gravity-ui/icons/Gear";
 import LayoutList from "@gravity-ui/icons/LayoutList";
@@ -15,9 +17,9 @@ const iconTabs = [
   {icon: <Gear />, id: "settings", label: "Settings"},
 ];
 
-export function WithIcons() {
+export function WithIcons(props: Partial<SegmentProps>) {
   return (
-    <Segment defaultSelectedKey="dashboard">
+    <Segment defaultSelectedKey="dashboard" {...props}>
       {iconTabs.map((tab) => (
         <Segment.Item key={tab.id} id={tab.id}>
           {tab.icon}

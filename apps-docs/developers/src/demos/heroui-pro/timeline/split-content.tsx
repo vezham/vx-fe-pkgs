@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {TimelineProps} from "@vezham/react-pro-v3/timeline";
+
 import {ChartLine, CircleCheckFill, Flag, Megaphone, ShieldCheck} from "@gravity-ui/icons";
 import {Card, Chip, Link} from "@vezham/react-v3";
 
@@ -91,7 +93,7 @@ const launchReviews = [
   },
 ] as const;
 
-export function SplitContent() {
+export function SplitContent(props: Partial<TimelineProps>) {
   return (
     <div className="w-full max-w-[680px] min-w-0 py-4">
       <div className="mx-auto mb-5 max-w-[360px] text-center">
@@ -99,7 +101,7 @@ export function SplitContent() {
         <h3 className="text-foreground m-0 text-base font-semibold">Billing rollout</h3>
       </div>
 
-      <Timeline axis="center" placement="end" size="sm">
+      <Timeline axis="center" placement="end" size="sm" {...props}>
         {launchReviews.map((review) => {
           const Icon = review.icon;
 

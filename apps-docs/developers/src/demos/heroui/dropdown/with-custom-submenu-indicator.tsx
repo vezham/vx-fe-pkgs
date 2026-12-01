@@ -1,12 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {DropdownProps} from "@vezham/react-v3";
+
 import {ArrowRight} from "@gravity-ui/icons";
 import {Button, Dropdown, Label} from "@vezham/react-v3";
 
-export function WithCustomSubmenuIndicator() {
+export function WithCustomSubmenuIndicator(props: Partial<DropdownProps>) {
   return (
-    <Dropdown>
+    <Dropdown {...props}>
       <Button aria-label="Menu" variant="secondary">
         Share
       </Button>

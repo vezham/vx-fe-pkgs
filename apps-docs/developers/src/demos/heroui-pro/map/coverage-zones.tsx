@@ -5,6 +5,7 @@ import {Card} from "@vezham/react-v3";
 import {useEffect} from "react";
 
 import {Map, useMap} from "@vezham/react-pro-v3/map";
+import type {MapRootProps} from "@vezham/react-pro-v3/map";
 
 import {mapStyles, mapWorkerUrl} from "./map-styles";
 
@@ -178,7 +179,7 @@ function CoverageZoneLayer() {
   return null;
 }
 
-export function CoverageZones() {
+export function CoverageZones(props: Partial<Pick<MapRootProps, "theme" | "isLoading">>) {
   return (
     <div className="relative h-[420px] w-full overflow-hidden rounded-lg border">
       <Map
@@ -187,6 +188,7 @@ export function CoverageZones() {
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
         zoom={10.9}
+        {...props}
       >
         <CoverageZoneLayer />
 

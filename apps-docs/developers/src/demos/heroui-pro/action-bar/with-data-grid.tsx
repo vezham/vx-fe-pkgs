@@ -2,6 +2,7 @@
 "use client";
 
 import type {DataGridColumn} from "@vezham/react-pro-v3";
+import type {ActionBarProps} from "@vezham/react-pro-v3/action-bar";
 import type {Selection} from "react-aria-components/GridList";
 
 import {Archive, ArrowDownToLine, CircleFill, Pencil, TrashBin, Xmark} from "@gravity-ui/icons";
@@ -74,7 +75,7 @@ function formatDate(dateStr: string) {
   });
 }
 
-export function WithDataGrid() {
+export function WithDataGrid(props: Partial<Pick<ActionBarProps, "orientation">>) {
   const [employees, setEmployees] = useState(initialEmployees);
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
 
@@ -175,7 +176,7 @@ export function WithDataGrid() {
         onSelectionChange={setSelectedKeys}
       />
 
-      <ActionBar aria-label="Bulk actions" isOpen={selectionCount > 0}>
+      <ActionBar {...props} aria-label="Bulk actions" isOpen={selectionCount > 0}>
         <ActionBar.Prefix>
           <Chip className="shrink-0 tabular-nums" size="sm">
             {selectionCount}

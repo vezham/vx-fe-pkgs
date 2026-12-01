@@ -2,8 +2,9 @@
 "use client";
 
 import {Button, Card, Form, Input, Label, Link, TextField} from "@vezham/react-v3";
+import type {CardProps} from "@vezham/react-v3";
 
-export function WithForm() {
+export function WithForm(props: CardProps) {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -18,7 +19,7 @@ export function WithForm() {
   };
 
   return (
-    <Card className="w-full max-w-md">
+    <Card className="w-full max-w-md" {...props}>
       <Card.Header>
         <Card.Title>Login</Card.Title>
         <Card.Description>Enter your credentials to access your account</Card.Description>

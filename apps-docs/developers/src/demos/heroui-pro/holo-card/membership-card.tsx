@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {HoloCardProps} from "@vezham/react-pro-v3";
+
 import {Gem} from "@gravity-ui/icons";
 
 import {HoloCard} from "@vezham/react-pro-v3";
@@ -20,9 +22,9 @@ function formatJoinedDate(timestamp: number) {
   });
 }
 
-export function MembershipCard() {
+export function MembershipCard(props: Partial<HoloCardProps>) {
   return (
-    <HoloCard gradient="linear-gradient(140deg, rgb(58, 55, 48) 0%, rgb(40, 40, 41) 38%, rgb(26, 27, 34) 78%, rgb(18, 19, 28) 100%)">
+    <HoloCard {...props} gradient="linear-gradient(140deg, rgb(58, 55, 48) 0%, rgb(40, 40, 41) 38%, rgb(26, 27, 34) 78%, rgb(18, 19, 28) 100%)">
       <HoloCard.Rotator>
         <HoloCard.Frame>
           <HoloCard.Surface>

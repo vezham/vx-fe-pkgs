@@ -4,6 +4,7 @@
 import {useState} from "react";
 
 import {FloatingToc} from "@vezham/react-pro-v3";
+import type {FloatingTocProps} from "@vezham/react-pro-v3";
 
 const hierarchicalItems = [
   {id: "s1", label: "Design principles", level: 1},
@@ -27,12 +28,12 @@ const hierarchicalItems = [
   {id: "s6", label: "Changelog", level: 1},
 ];
 
-export function PressMode() {
+export function PressMode(props: Partial<Pick<FloatingTocProps, "placement">>) {
   const [activeId, setActiveId] = useState("s1");
 
   return (
     <div className="px-10 py-10">
-      <FloatingToc placement="left" triggerMode="press">
+      <FloatingToc placement="left" triggerMode="press" {...props}>
         <FloatingToc.Trigger aria-label="Table of contents">
           {hierarchicalItems.map((item) => (
             <FloatingToc.Bar key={item.id} active={item.id === activeId} level={item.level} />

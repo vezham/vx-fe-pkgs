@@ -1,4 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {ToolbarProps} from "@vezham/react-v3";
+
 import {ArrowUturnCcwLeft, ArrowUturnCwRight, Bold, Italic, Underline} from "@gravity-ui/icons";
 import {
   Button,
@@ -9,9 +11,9 @@ import {
   Toolbar,
 } from "@vezham/react-v3";
 
-export function Vertical() {
+export function Vertical(props: ToolbarProps) {
   return (
-    <Toolbar aria-label="Tools" orientation="vertical">
+    <Toolbar {...props} aria-label="Tools" orientation="vertical">
       <ToggleButtonGroup aria-label="Text style" selectionMode="multiple">
         <ToggleButton isIconOnly aria-label="Bold" id="bold">
           <Bold />

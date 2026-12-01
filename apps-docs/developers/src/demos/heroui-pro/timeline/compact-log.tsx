@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {TimelineProps} from "@vezham/react-pro-v3/timeline";
+
 import {CircleCheck, CreditCard, Receipt, ShieldExclamation} from "@gravity-ui/icons";
 
 import {Timeline} from "@vezham/react-pro-v3";
@@ -34,10 +36,10 @@ const logEvents = [
   },
 ] as const;
 
-export function CompactLog() {
+export function CompactLog(props: Partial<TimelineProps>) {
   return (
     <div className="box-border w-full max-w-[520px] min-w-0 px-2 sm:px-0">
-      <Timeline density="compact" size="sm">
+      <Timeline density="compact" size="sm" {...props}>
         {logEvents.map((event) => {
           const Icon = event.icon;
           const hasDescription = "description" in event;

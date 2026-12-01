@@ -1,6 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {ListBoxProps} from "@vezham/react-v3";
+
 import {Description, Label, ListBox, ListLayout, Virtualizer} from "@vezham/react-v3";
 
 interface User {
@@ -9,7 +11,7 @@ interface User {
   email: string;
 }
 
-export function Virtualization() {
+export function Virtualization(props: Partial<Pick<ListBoxProps<object>, "variant">>) {
   const firstNames = [
     "Emma",
     "Liam",
@@ -78,7 +80,7 @@ export function Virtualization() {
 
   return (
     <Virtualizer layout={ListLayout} layoutOptions={{rowHeight: 50}}>
-      <ListBox
+      <ListBox {...props}
         aria-label="Virtualized list with 1000 items"
         className="h-[400px] w-[300px] overflow-y-auto"
         items={users}

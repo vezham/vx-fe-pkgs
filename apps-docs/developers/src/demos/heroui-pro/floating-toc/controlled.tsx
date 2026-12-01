@@ -5,6 +5,7 @@ import {Button} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {FloatingToc} from "@vezham/react-pro-v3";
+import type {FloatingTocProps} from "@vezham/react-pro-v3";
 
 const tocItems = [
   {id: "overview", label: "Overview"},
@@ -15,7 +16,7 @@ const tocItems = [
   {id: "troubleshooting", label: "Troubleshooting"},
 ];
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<FloatingTocProps, "placement">>) {
   const [isOpen, setOpen] = useState(false);
   const [activeId, setActiveId] = useState("overview");
 
@@ -29,7 +30,7 @@ export function Controlled() {
           State: <strong>{isOpen ? "open" : "closed"}</strong>
         </span>
       </div>
-      <FloatingToc open={isOpen} onOpenChange={setOpen}>
+      <FloatingToc open={isOpen} onOpenChange={setOpen} {...props}>
         <FloatingToc.Trigger aria-label="Table of contents">
           {tocItems.map((item) => (
             <FloatingToc.Bar key={item.id} active={item.id === activeId} />

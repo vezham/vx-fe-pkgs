@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {FileTreeProps} from "@vezham/react-pro-v3";
+
 import {Code, CurlyBrackets, FileCode, FileText, Folder, FolderOpen, Gear} from "@gravity-ui/icons";
 
 import {FileTree} from "@vezham/react-pro-v3";
@@ -8,9 +10,9 @@ import {FileTree} from "@vezham/react-pro-v3";
 const folderIcon = ({isExpanded}: {isExpanded: boolean}) =>
   isExpanded ? <FolderOpen /> : <Folder />;
 
-export function WithIcons() {
+export function WithIcons(props: Partial<Pick<FileTreeProps<object>, "size" | "reduceMotion">>) {
   return (
-    <FileTree
+    <FileTree {...props}
       aria-label="Project with icons"
       className="w-[300px]"
       defaultExpandedKeys={["src", "components", "utils"]}

@@ -6,15 +6,16 @@ import {ListBox} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {InlineSelect, ItemCard, ItemCardGroup} from "@vezham/react-pro-v3";
+import type {ItemCardGroupProps} from "@vezham/react-pro-v3";
 
-export function PermissionLevels() {
+export function PermissionLevels(props: Partial<Pick<ItemCardGroupProps, "layout">>) {
   const [docs, setDocs] = useState("edit");
   const [billing, setBilling] = useState("view");
   const [members, setMembers] = useState("manage");
 
   return (
     <div className="w-[500px] rounded-2xl p-6">
-      <ItemCardGroup variant="transparent">
+      <ItemCardGroup variant="transparent" {...props}>
         <ItemCardGroup.Header>
           <ItemCardGroup.Title>Permissions</ItemCardGroup.Title>
           <ItemCardGroup.Description>Control access levels for your team</ItemCardGroup.Description>

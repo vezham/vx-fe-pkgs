@@ -1,12 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Button, ButtonGroup} from "@vezham/react-v3";
+import type {ButtonGroupProps} from "@vezham/react-v3";
 
-export function Disabled() {
+export function Disabled(props: ButtonGroupProps) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col items-start gap-2">
         <p className="text-sm text-muted">All buttons disabled</p>
-        <ButtonGroup isDisabled>
+        <ButtonGroup isDisabled {...props}>
           <Button>First</Button>
           <Button>
             <ButtonGroup.Separator />
@@ -20,7 +21,7 @@ export function Disabled() {
       </div>
       <div className="flex flex-col items-start gap-2">
         <p className="text-sm text-muted">Group disabled, but one button overrides</p>
-        <ButtonGroup isDisabled>
+        <ButtonGroup isDisabled {...props}>
           <Button>First</Button>
           <Button>
             <ButtonGroup.Separator />

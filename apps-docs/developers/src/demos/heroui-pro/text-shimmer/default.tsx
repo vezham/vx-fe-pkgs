@@ -3,10 +3,10 @@
 
 import {TextShimmer} from "@vezham/react-pro-v3";
 
-export function Default() {
+export function Default(props: {children: string}) {
   return (
     <div className="flex flex-col gap-4 text-sm">
-      <TextShimmer>Thinking...</TextShimmer>
+      <TextShimmer {...props} />
       <TextShimmer>Generating response...</TextShimmer>
     </div>
   );

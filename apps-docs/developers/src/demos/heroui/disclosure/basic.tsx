@@ -3,15 +3,16 @@
 
 import {QrCode} from "@gravity-ui/icons";
 import {Button, Disclosure} from "@vezham/react-v3";
+import type {DisclosureProps} from "@vezham/react-v3";
 import {Icon} from "@iconify/react";
 import React from "react";
 
-export function Basic() {
+export function Basic(props: Partial<DisclosureProps>) {
   const [isExpanded, setIsExpanded] = React.useState(true);
 
   return (
     <div className="w-full max-w-md text-center">
-      <Disclosure isExpanded={isExpanded} onExpandedChange={setIsExpanded}>
+      <Disclosure {...props} isExpanded={isExpanded} onExpandedChange={setIsExpanded}>
         <Disclosure.Heading>
           <Button slot="trigger" variant="secondary">
             <QrCode />

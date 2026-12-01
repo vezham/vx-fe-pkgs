@@ -4,6 +4,7 @@
 import {Button} from "@vezham/react-v3";
 
 import {HoverCard} from "@vezham/react-pro-v3";
+import type {HoverCardProps} from "@vezham/react-pro-v3";
 
 function ImageCard() {
   return (
@@ -29,11 +30,11 @@ const delays = [
   {closeDelay: 500, label: "Slow (1s / 500)", openDelay: 1000},
 ];
 
-export function CustomDelays() {
+export function CustomDelays(props: Pick<HoverCardProps, "isDisabled">) {
   return (
     <div className="flex items-center gap-6 px-10 py-24">
       {delays.map(({closeDelay, label, openDelay}) => (
-        <HoverCard key={label} closeDelay={closeDelay} openDelay={openDelay}>
+        <HoverCard {...props} key={label} closeDelay={closeDelay} openDelay={openDelay}>
           <HoverCard.Trigger>
             <Button variant="outline">{label}</Button>
           </HoverCard.Trigger>

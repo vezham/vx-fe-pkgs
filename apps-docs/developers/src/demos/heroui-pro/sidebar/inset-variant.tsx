@@ -7,6 +7,7 @@ import {Book, Code, Gear, Globe, House, ListCheck, SquareDashed} from "@gravity-
 import {Breadcrumbs} from "@vezham/react-v3";
 
 import {Sidebar} from "@vezham/react-pro-v3";
+import type {SidebarProviderProps} from "@vezham/react-pro-v3/sidebar";
 
 const SidebarStoryHeader = ({
   items,
@@ -39,9 +40,9 @@ const SidebarStoryHeader = ({
   </div>
 );
 
-export function InsetVariant() {
+export function InsetVariant(props: Partial<SidebarProviderProps>) {
   return (
-    <Sidebar.Provider collapsible="offcanvas" variant="inset">
+    <Sidebar.Provider collapsible="offcanvas" variant="inset" {...props}>
       <Sidebar>
         <Sidebar.Header>
           <div className="flex items-center gap-3 px-1 py-2">

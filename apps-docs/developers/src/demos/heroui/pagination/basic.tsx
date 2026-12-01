@@ -2,14 +2,15 @@
 "use client";
 
 import {Pagination} from "@vezham/react-v3";
+import type {PaginationProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function PaginationBasic() {
+export function PaginationBasic(props: Partial<PaginationProps>) {
   const [page, setPage] = useState(1);
   const totalPages = 3;
 
   return (
-    <Pagination className="justify-center">
+    <Pagination {...props} className="justify-center">
       <Pagination.Content>
         <Pagination.Item>
           <Pagination.Previous isDisabled={page === 1} onPress={() => setPage((p) => p - 1)}>

@@ -1,6 +1,9 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {FieldsetProps} from "@vezham/react-v3";
+import type {ComponentProps} from "react";
+
 import {FloppyDisk} from "@gravity-ui/icons";
 import {
   Button,
@@ -16,7 +19,7 @@ import {
 } from "@vezham/react-v3";
 import React from "react";
 
-export function OnSurface() {
+export function OnSurface(props: Partial<FieldsetProps & ComponentProps<"fieldset">>) {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -34,7 +37,7 @@ export function OnSurface() {
     <div className="flex items-center justify-center rounded-3xl bg-surface p-6">
       <Surface className="w-full min-w-[380px]">
         <Form onSubmit={onSubmit}>
-          <Fieldset className="w-full">
+          <Fieldset {...props} className="w-full">
             <Fieldset.Legend>Profile Settings</Fieldset.Legend>
             <Description>Update your profile information.</Description>
             <Fieldset.Group>

@@ -1,14 +1,16 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NativeSelectProps} from "@vezham/react-pro-v3";
+
 import {Label} from "@vezham/react-v3";
 
 import {NativeSelect} from "@vezham/react-pro-v3";
 
-export function WithDisabledOptions() {
+export function WithDisabledOptions(props: Partial<NativeSelectProps>) {
   return (
     <div className="w-[220px]">
-      <NativeSelect fullWidth>
+      <NativeSelect {...props}>
         <Label>Animal</Label>
         <NativeSelect.Trigger name="animal">
           <NativeSelect.Option value="">Select an animal</NativeSelect.Option>

@@ -1,14 +1,16 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NumberStepperProps} from "@vezham/react-pro-v3/number-stepper";
+
 import {NumberStepper} from "@vezham/react-pro-v3/number-stepper";
 
-export function WithFormatOptions() {
+export function WithFormatOptions(props: Partial<Pick<NumberStepperProps, "size">>) {
   return (
     <div className="flex flex-col items-center gap-6">
       <div className="flex flex-col items-center gap-2">
         <span className="text-muted text-xs">Currency (USD)</span>
-        <NumberStepper
+        <NumberStepper {...props}
           aria-label="Price"
           defaultValue={10}
           formatOptions={{currency: "USD", style: "currency"}}
@@ -24,7 +26,7 @@ export function WithFormatOptions() {
       </div>
       <div className="flex flex-col items-center gap-2">
         <span className="text-muted text-xs">Percentage</span>
-        <NumberStepper
+        <NumberStepper {...props}
           aria-label="Opacity"
           defaultValue={50}
           formatOptions={{style: "unit", unit: "percent"}}

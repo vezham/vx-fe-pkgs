@@ -1,5 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Avatar, AvatarGroup} from "@vezham/react-v3";
+import type {AvatarGroupProps} from "@vezham/react-v3";
 
 const users = [
   {
@@ -29,12 +30,12 @@ const users = [
   },
 ];
 
-export function Sizes() {
+export function Sizes(props: AvatarGroupProps) {
   return (
     <div className="flex flex-col items-center gap-6">
       <div className="flex flex-col items-center gap-2">
         <p className="text-sm text-muted">Small</p>
-        <AvatarGroup size="sm">
+        <AvatarGroup size="sm" {...props}>
           {users.slice(0, 4).map((user) => (
             <Avatar key={user.id}>
               <Avatar.Image alt={user.name} src={user.image} />
@@ -50,7 +51,7 @@ export function Sizes() {
       </div>
       <div className="flex flex-col items-center gap-2">
         <p className="text-sm text-muted">Medium (default)</p>
-        <AvatarGroup size="md">
+        <AvatarGroup size="md" {...props}>
           {users.slice(0, 4).map((user) => (
             <Avatar key={user.id}>
               <Avatar.Image alt={user.name} src={user.image} />
@@ -66,7 +67,7 @@ export function Sizes() {
       </div>
       <div className="flex flex-col items-center gap-2">
         <p className="text-sm text-muted">Large</p>
-        <AvatarGroup size="lg">
+        <AvatarGroup size="lg" {...props}>
           {users.slice(0, 4).map((user) => (
             <Avatar key={user.id}>
               <Avatar.Image alt={user.name} src={user.image} />

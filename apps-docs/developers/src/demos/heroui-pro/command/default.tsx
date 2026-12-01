@@ -14,8 +14,9 @@ import {Button, Chip, Kbd} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {Command} from "@vezham/react-pro-v3";
+import type {CommandBackdropProps} from "@vezham/react-pro-v3/command";
 
-export function Default() {
+export function Default(props: Partial<CommandBackdropProps>) {
   const [isOpen, setOpen] = useState(false);
 
   return (
@@ -28,7 +29,7 @@ export function Default() {
         </Kbd>
       </Button>
       <Command>
-        <Command.Backdrop isOpen={isOpen} onOpenChange={setOpen}>
+        <Command.Backdrop isOpen={isOpen} onOpenChange={setOpen} {...props}>
           <Command.Container>
             <Command.Dialog>
               <Command.Header>

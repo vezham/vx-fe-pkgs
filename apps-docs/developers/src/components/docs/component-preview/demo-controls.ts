@@ -171,7 +171,7 @@ export const getChangedProps = (
     const fallback =
       control.type === 'boolean' ? (control.default ?? false) : control.default
 
-    if (value === undefined || value === '' || value === fallback) continue
+    if (value === undefined || value === fallback) continue
     if (control.type === 'number' && Number.isNaN(value)) continue
 
     changed[name] = value
@@ -208,8 +208,21 @@ export const renderDemoSource = (
 
   // vx-bot/NOTE: A demo can spread the props more than once (a row of swatches); each one is replaced.
   while (code.includes(PROPS_SPREAD)) {
-    code = insertProps(code, props)
+    const next = insertProps(code, props)
+    // A nested JSX element inside an attribute can confuse the tag formatter.
+    // Fall back to a direct replacement if it failed to consume this spread.
+    const before = code.split(PROPS_SPREAD).length
+    const after = next.split(PROPS_SPREAD).length
+    code = after < before ? next : code.replace(PROPS_SPREAD, props.join(' '))
   }
+
+  // Some APIs, such as toast(), receive options in an object rather than JSX.
+  const objectProps = Object.entries(getChangedProps(controls, values))
+    .filter(([, value]) => value !== undefined)
+    .map(([name, value]) => `${name}: ${JSON.stringify(value)},`)
+  code = code.replace(/^([ \t]*)\.\.\.props,[ \t]*$/gm, (_, indent: string) =>
+    objectProps.map(prop => `${indent}${prop}`).join('\n')
+  )
 
   for (const name of propsType?.match(/[A-Za-z_$][\w$]*/g) ?? []) {
     code = removeUnusedTypeImport(code, name)
@@ -224,7 +237,7 @@ const formatProp = (
 ): string => {
   if (value === true) return name
   if (typeof value === 'string') {
-    return value.includes('"')
+    return /["\\\n\r\t&<>]/.test(value)
       ? `${name}={${JSON.stringify(value)}}`
       : `${name}="${value}"`
   }
@@ -348,7 +361,12 @@ const insertProps = (code: string, props: string[]): string => {
     )
   }
 
-  const tagStart = code.lastIndexOf('<', spreadIndex)
+  let tagStart = code.lastIndexOf('<', spreadIndex)
+  while (tagStart !== -1) {
+    const opening = /^<([\w.$]+)/.exec(code.slice(tagStart))
+    if (opening && findTagEnd(code, tagStart + opening[0].length) >= spreadIndex) break
+    tagStart = code.lastIndexOf('<', tagStart - 1)
+  }
   const tagName = /^<([\w.$]+)/.exec(code.slice(tagStart))?.[1]
   const tagEnd = findTagEnd(code, spreadIndex + PROPS_SPREAD.length)
 
@@ -356,10 +374,20 @@ const insertProps = (code: string, props: string[]): string => {
     return code.replace(PROPS_SPREAD, props.join(' '))
   }
 
+  const attributes = splitAttributes(
+    code.slice(tagStart + tagName.length + 1, tagEnd)
+  ).flatMap(attribute => (attribute === PROPS_SPREAD ? props : [attribute]))
+  // A controlled prop can override an explicit demo attribute. Keep the last
+  // value, matching JSX spread precedence and avoiding duplicate JSX props.
+  const seen = new Set<string>()
   const merged = sortAttributes(
-    splitAttributes(code.slice(tagStart + tagName.length + 1, tagEnd)).flatMap(
-      attribute => (attribute === PROPS_SPREAD ? props : [attribute])
-    )
+    [...attributes].reverse().filter(attribute => {
+      if (attribute.startsWith('{...')) return true
+      const name = attributeName(attribute)
+      if (seen.has(name)) return false
+      seen.add(name)
+      return true
+    }).reverse()
   )
   const closing = code.startsWith('/>', tagEnd) ? '/>' : '>'
   const afterTag = tagEnd + closing.length

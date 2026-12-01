@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ModelSelectorProps} from "@vezham/react-pro-v3";
+
 import {useId} from "react";
 
 import {ModelSelector} from "@vezham/react-pro-v3";
@@ -20,12 +22,12 @@ const prices: Record<string, string> = {
   "kimi-k3-1-pro": "$1 / $4",
 };
 
-export function Composition() {
+export function Composition(props: Partial<ModelSelectorProps>) {
   const unitId = useId();
   const providers = [...new Set(moreModels.map((model) => model.provider))];
 
   return (
-    <ModelSelector defaultValue="claude-opus-5-5" models={moreModels}>
+    <ModelSelector {...props} defaultValue="claude-opus-5-5" models={moreModels}>
       <ModelSelector.Trigger />
       <ModelSelector.Popover className="[--model-selector-popover-width:288px]">
         <ModelSelector.Search />

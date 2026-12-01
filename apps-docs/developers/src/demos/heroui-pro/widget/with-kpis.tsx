@@ -34,11 +34,11 @@ const sparklineDown = [
   {value: 40},
 ];
 
-export function WithKPIs() {
+export function WithKPIs(props: {children: string}) {
   return (
     <Widget className="w-full max-w-[900px]">
       <Widget.Header>
-        <Widget.Title>Key Metrics</Widget.Title>
+        <Widget.Title {...props} />
         <Widget.Description>Last 30 days</Widget.Description>
       </Widget.Header>
       <Widget.Content>

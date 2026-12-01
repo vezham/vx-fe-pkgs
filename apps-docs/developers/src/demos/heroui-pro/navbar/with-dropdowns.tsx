@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NavbarProps} from "@vezham/react-pro-v3/navbar";
+
 import {
   ArrowRightFromSquare,
   Bell,
@@ -61,14 +63,14 @@ const navItems = [
   {href: "#billing", label: "Billing"},
 ];
 
-export function WithDropdowns() {
+export function WithDropdowns(props: Partial<Pick<NavbarProps, "size">>) {
   const [activeTeam, setActiveTeam] = useState("heroui");
 
   const team = teams.find((t) => t.id === activeTeam) ?? teams[0];
 
   return (
     <div className="border-border w-full overflow-hidden rounded-xl border">
-      <Navbar position="static" shouldBlockScroll={false}>
+      <Navbar {...props} position="static" shouldBlockScroll={false}>
         <Navbar.Header>
           <Navbar.MenuToggle className="md:hidden" />
 

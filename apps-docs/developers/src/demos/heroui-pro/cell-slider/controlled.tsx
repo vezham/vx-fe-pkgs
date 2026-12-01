@@ -1,11 +1,13 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CellSliderProps} from "@vezham/react-pro-v3/cell-slider";
+
 import {useState} from "react";
 
 import {CellSlider} from "@vezham/react-pro-v3";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<CellSliderProps, "variant">>) {
   const [spacing, setSpacing] = useState(0.5);
 
   return (
@@ -17,8 +19,7 @@ export function Controlled() {
         minValue={0}
         step={0.01}
         value={spacing}
-        onChange={(v) => setSpacing(v as number)}
-      >
+        onChange={(v) => setSpacing(v as number)} {...props} >
         <CellSlider.Track>
           <CellSlider.Fill />
           <CellSlider.Thumb />

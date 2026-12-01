@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ChatAttachmentProps} from "@vezham/react-pro-v3";
+
 import {ArrowUp, Paperclip} from "@gravity-ui/icons";
 import {useEffect, useRef, useState} from "react";
 
@@ -52,7 +54,7 @@ export function Default() {
   );
 }
 
-export function Composer() {
+export function Composer(props: Partial<ChatAttachmentProps>) {
   const [attachments, setAttachments] = useState<PendingAttachment[]>([]);
   const attachmentsRef = useRef<PendingAttachment[]>([]);
 
@@ -93,8 +95,7 @@ export function Composer() {
                           mimeType={file.mimeType}
                           name={file.name}
                           size={file.size}
-                          src={file.src}
-                        >
+                          src={file.src} {...props} >
                           <ChatAttachment.Preview />
                           <ChatAttachment.Info />
                           <ChatAttachment.Remove

@@ -21,6 +21,7 @@ import {
 import {Avatar, Breadcrumbs, Dropdown, Kbd, Label, Tooltip} from "@vezham/react-v3";
 
 import {Sidebar, useSidebar} from "@vezham/react-pro-v3";
+import type {SidebarProviderProps} from "@vezham/react-pro-v3/sidebar";
 
 const SidebarStoryHeader = ({
   items,
@@ -332,9 +333,9 @@ const AgentWorkspaceInner = ({idPrefix}: {idPrefix: string}) => {
   );
 };
 
-export function AgentWorkspace() {
+export function AgentWorkspace(props: Partial<SidebarProviderProps>) {
   return (
-    <Sidebar.Provider>
+    <Sidebar.Provider {...props}>
       <Sidebar style={{"--spacing": "0.2rem"} as CSSProperties}>
         <AgentWorkspaceInner idPrefix="aw" />
         <Sidebar.Rail />

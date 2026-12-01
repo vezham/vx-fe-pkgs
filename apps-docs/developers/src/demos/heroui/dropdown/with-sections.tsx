@@ -1,12 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {DropdownProps} from "@vezham/react-v3";
+
 import {EllipsisVertical, Pencil, SquarePlus, TrashBin} from "@gravity-ui/icons";
 import {Button, Description, Dropdown, Header, Kbd, Label, Separator} from "@vezham/react-v3";
 
-export function WithSections() {
+export function WithSections(props: Partial<DropdownProps>) {
   return (
-    <Dropdown>
+    <Dropdown {...props}>
       <Button isIconOnly aria-label="Menu" variant="secondary">
         <EllipsisVertical className="outline-none" />
       </Button>

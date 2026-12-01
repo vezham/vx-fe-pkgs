@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CarouselProps} from "@vezham/react-pro-v3/carousel";
+
 import {Carousel} from "@vezham/react-pro-v3/carousel";
 
 const images = [
@@ -30,10 +32,10 @@ const images = [
   },
 ];
 
-export function ModalType() {
+export function ModalType(props: Partial<CarouselProps>) {
   return (
     <div className="w-full max-w-sm px-16">
-      <Carousel opts={{loop: true}} type="modal">
+      <Carousel {...props} opts={{loop: true}}>
         <Carousel.Content>
           {images.map((image, i) => (
             <Carousel.Item key={i}>

@@ -4,6 +4,7 @@
 import {Card} from "@vezham/react-v3";
 
 import {ComposedChart} from "@vezham/react-pro-v3/composed-chart";
+import type {ComposedChartRootProps} from "@vezham/react-pro-v3/composed-chart";
 
 const data = [
   {bounceRate: 42, month: "Jan", pageViews: 8200, users: 3200},
@@ -20,7 +21,7 @@ const data = [
   {bounceRate: 26, month: "Dec", pageViews: 23000, users: 9100},
 ];
 
-export function MultiType() {
+export function MultiType(props: Partial<ComposedChartRootProps>) {
   return (
     <Card className="w-full max-w-[620px] rounded-2xl">
       <Card.Header className="flex-row items-center justify-between">
@@ -39,7 +40,7 @@ export function MultiType() {
         </div>
       </Card.Header>
       <Card.Content>
-        <ComposedChart data={data} height={280}>
+        <ComposedChart data={data} height={280} {...props}>
           <defs>
             <linearGradient id="pv-gradient" x1="0" x2="0" y1="0" y2="1">
               <stop offset="0%" stopColor="var(--chart-3)" stopOpacity={0.15} />

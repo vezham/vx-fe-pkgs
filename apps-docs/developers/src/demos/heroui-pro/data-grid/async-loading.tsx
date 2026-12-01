@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
-import type {DataGridColumn} from "@vezham/react-pro-v3";
+import type {DataGridColumn, DataGridProps} from "@vezham/react-pro-v3";
 
 import {CircleFill} from "@gravity-ui/icons";
 import {Chip, Spinner} from "@vezham/react-v3";
@@ -130,7 +130,7 @@ const columns: DataGridColumn<Invoice>[] = [
  * -----------------------------------------------------------------------------------------------*/
 const initialItems = generateInvoices(0, PAGE_SIZE);
 
-export function AsyncLoading() {
+export function AsyncLoading(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize">) {
   const [items, setItems] = useState<Invoice[]>(initialItems);
   const [isLoading, setIsLoading] = useState(false);
   const pageRef = useRef(0);
@@ -166,6 +166,7 @@ export function AsyncLoading() {
       </div>
 
       <DataGrid
+        {...props}
         aria-label="Invoices"
         columns={columns}
         data={items}

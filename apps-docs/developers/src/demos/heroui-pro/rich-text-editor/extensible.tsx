@@ -2,7 +2,7 @@
 "use client";
 import type {} from "@tiptap/starter-kit";
 
-import type {RichTextEditorSuggestionItem} from "@vezham/react-pro-v3/rich-text-editor";
+import type {RichTextEditorProps, RichTextEditorSuggestionItem} from "@vezham/react-pro-v3/rich-text-editor";
 
 import {
   Calendar,
@@ -149,9 +149,10 @@ function InsertDateButton() {
   );
 }
 
-export function Extensible() {
+export function Extensible(props: Partial<Pick<RichTextEditorProps, "variant" | "isDisabled" | "isReadOnly">>) {
   return (
     <RichTextEditor
+      {...props}
       className="w-[720px]"
       defaultValue={extensionPlayground}
       placeholder="Write notes..."

@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Label, ListBox, Select} from "@vezham/react-v3";
+import type {SelectProps} from "@vezham/react-v3";
 
-export function Default() {
+export function Default(props: Partial<Pick<SelectProps<object>, "isDisabled" | "isRequired" | "isInvalid" | "fullWidth" | "variant">>) {
   return (
-    <Select className="w-[256px]" placeholder="Select one">
+    <Select {...props} className="w-[256px]" placeholder="Select one">
       <Label>State</Label>
       <Select.Trigger>
         <Select.Value />

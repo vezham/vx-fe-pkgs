@@ -2,10 +2,11 @@
 "use client";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
+import type {ComponentProps} from "react";
 
-export function LineIndicator() {
+export function LineIndicator(props: Partial<ComponentProps<typeof ChartTooltip>>) {
   return (
-    <ChartTooltip indicator="line">
+    <ChartTooltip indicator="line" {...props}>
       <ChartTooltip.Header>March 2025</ChartTooltip.Header>
       <ChartTooltip.Item>
         <ChartTooltip.Indicator color="var(--chart-3)" />

@@ -1,20 +1,22 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NumberStepperProps} from "@vezham/react-pro-v3/number-stepper";
+
 import Minus from "@gravity-ui/icons/Minus";
 import Plus from "@gravity-ui/icons/Plus";
 import {Button} from "@vezham/react-v3";
 
 import {NumberStepper} from "@vezham/react-pro-v3/number-stepper";
 
-export function WithCustomButtons() {
+export function WithCustomButtons(props: Partial<Pick<NumberStepperProps, "size">>) {
   return (
     <div className="flex gap-10">
       <div className="flex flex-col items-center gap-5">
         {(["primary", "secondary", "tertiary", "outline"] as const).map((variant) => (
           <div key={variant} className="flex flex-col items-center gap-2">
             <span className="text-muted text-xs">{variant}</span>
-            <NumberStepper
+            <NumberStepper {...props}
               aria-label={`Quantity ${variant}`}
               defaultValue={1}
               maxValue={10}
@@ -37,7 +39,7 @@ export function WithCustomButtons() {
         {(["primary", "secondary", "tertiary", "outline"] as const).map((variant) => (
           <div key={variant} className="flex flex-col items-center gap-2">
             <span className="text-muted text-xs">{variant}</span>
-            <NumberStepper
+            <NumberStepper {...props}
               aria-label={`Quantity ${variant} no bg`}
               defaultValue={1}
               maxValue={10}

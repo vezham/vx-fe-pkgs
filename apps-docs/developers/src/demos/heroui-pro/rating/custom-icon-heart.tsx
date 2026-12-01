@@ -1,13 +1,15 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {RatingProps} from "@vezham/react-pro-v3";
+
 import HeartFill from "@gravity-ui/icons/HeartFill";
 
 import {Rating} from "@vezham/react-pro-v3";
 
-export function CustomIconHeart() {
+export function CustomIconHeart(props: Partial<RatingProps>) {
   return (
-    <Rating aria-label="Favorites" defaultValue={3} icon={<HeartFill />}>
+    <Rating {...props} aria-label="Favorites" defaultValue={3} icon={<HeartFill />}>
       <Rating.Item value={1} />
       <Rating.Item value={2} />
       <Rating.Item value={3} />

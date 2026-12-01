@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ChatConversationProps} from "@vezham/react-pro-v3/chat-conversation";
+
 import {useEffect, useRef} from "react";
 
 import {ChatConversation, ChatMessage} from "@vezham/react-pro-v3";
@@ -8,7 +10,7 @@ import {Markdown} from "@vezham/react-pro-v3/markdown";
 
 import {MESSAGES} from "./messages";
 
-export function ScrollButton() {
+export function ScrollButton(props: Partial<Pick<ChatConversationProps, "resize">>) {
   const conversationRef = useRef<HTMLDivElement>(null);
 
   // Starts the example scrolled up, so the button shows.
@@ -23,7 +25,7 @@ export function ScrollButton() {
   }, []);
 
   return (
-    <ChatConversation
+    <ChatConversation {...props}
       ref={conversationRef}
       aria-label="Conversation"
       className="h-[520px]"

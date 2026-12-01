@@ -1,9 +1,11 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NumberValueProps} from "@vezham/react-pro-v3";
+
 import {NumberValue} from "@vezham/react-pro-v3";
 
-export function Compact() {
+export function Compact(props: Partial<NumberValueProps>) {
   return (
     <div className="flex flex-col gap-3 rounded-2xl p-6">
       {(
@@ -19,8 +21,7 @@ export function Compact() {
           <NumberValue
             className="text-foreground text-2xl font-semibold"
             notation="compact"
-            value={item.value}
-          />
+            value={item.value} {...props} />
         </div>
       ))}
     </div>

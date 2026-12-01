@@ -1,17 +1,19 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {InputGroupProps} from "@vezham/react-v3";
+
 import {Eye, EyeSlash} from "@gravity-ui/icons";
 import {Button, InputGroup, Label, TextField} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function PasswordWithToggle() {
+export function PasswordWithToggle(props: Partial<InputGroupProps>) {
   const [isVisible, setIsVisible] = useState(false);
 
   return (
     <TextField className="w-full max-w-[280px]" name="password">
       <Label>Password</Label>
-      <InputGroup>
+      <InputGroup {...props}>
         <InputGroup.Input
           className="w-full max-w-[280px]"
           type={isVisible ? "text" : "password"}

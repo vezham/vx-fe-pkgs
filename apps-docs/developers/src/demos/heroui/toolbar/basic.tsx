@@ -8,10 +8,11 @@ import {
   ToggleButtonGroup,
   Toolbar,
 } from "@vezham/react-v3";
+import type {ToolbarProps} from "@vezham/react-v3";
 
-export function Basic() {
+export function Basic(props: ToolbarProps) {
   return (
-    <Toolbar aria-label="Text formatting">
+    <Toolbar {...props} aria-label="Text formatting">
       <ToggleButtonGroup aria-label="Text style" selectionMode="multiple">
         <ToggleButton isIconOnly aria-label="Bold" id="bold">
           <Bold />

@@ -23,11 +23,13 @@ import {
 import {Avatar, Breadcrumbs, Button, Dropdown, Label, Separator} from "@vezham/react-v3";
 
 import {AppLayout, Navbar, PressableFeedback, Sidebar} from "@vezham/react-pro-v3";
+import type {AppLayoutProps} from "@vezham/react-pro-v3";
 import {KPI} from "@vezham/react-pro-v3/kpi";
 
-export function InsetDashboard() {
+export function InsetDashboard(props: Partial<Pick<AppLayoutProps, "reduceMotion" | "sidebarResizable" | "asideResizable">>) {
   return (
     <AppLayout
+      {...props}
       navbar={<DashboardNavbar />}
       sidebar={<DashboardSidebar />}
       sidebarCollapsible="offcanvas"

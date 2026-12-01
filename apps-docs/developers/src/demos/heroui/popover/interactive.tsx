@@ -1,10 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {PopoverContentProps} from "@vezham/react-v3";
+
 import {Avatar, Button, Popover} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function PopoverInteractive() {
+export function PopoverInteractive(props: Partial<PopoverContentProps>) {
   const [isFollowing, setIsFollowing] = useState(false);
 
   return (
@@ -25,7 +27,7 @@ export function PopoverInteractive() {
             </div>
           </div>
         </Popover.Trigger>
-        <Popover.Content className="w-[320px]">
+        <Popover.Content {...props} className="w-[320px]">
           <Popover.Dialog>
             <Popover.Heading>
               <div className="flex items-center justify-between">

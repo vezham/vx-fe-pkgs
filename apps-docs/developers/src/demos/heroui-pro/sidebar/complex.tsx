@@ -42,6 +42,7 @@ import {
 import {Breadcrumbs, Button, Chip, Dropdown, Kbd, Label} from "@vezham/react-v3";
 
 import {Segment, Sidebar, useSidebar} from "@vezham/react-pro-v3";
+import type {SidebarProviderProps} from "@vezham/react-pro-v3/sidebar";
 
 const SidebarStoryHeader = ({
   items,
@@ -454,9 +455,9 @@ const ComplexSidebarInner = ({idPrefix}: {idPrefix: string}) => {
   );
 };
 
-export function Complex() {
+export function Complex(props: Partial<SidebarProviderProps>) {
   return (
-    <Sidebar.Provider>
+    <Sidebar.Provider {...props}>
       <Sidebar style={{"--spacing": "0.2rem"} as CSSProperties}>
         <ComplexSidebarInner idPrefix="complex" />
         <Sidebar.Rail />

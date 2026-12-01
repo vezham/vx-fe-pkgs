@@ -3,12 +3,13 @@
 
 import {Rocket} from "@gravity-ui/icons";
 import {Button, Modal} from "@vezham/react-v3";
+import type {ModalBackdropProps} from "@vezham/react-v3";
 
-export function Default() {
+export function Default(props: Partial<ModalBackdropProps>) {
   return (
     <Modal>
       <Button variant="secondary">Open Modal</Button>
-      <Modal.Backdrop>
+      <Modal.Backdrop {...props}>
         <Modal.Container>
           <Modal.Dialog className="sm:max-w-[360px]">
             <Modal.CloseTrigger />

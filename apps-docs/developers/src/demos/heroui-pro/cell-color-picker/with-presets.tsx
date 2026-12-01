@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CellColorPickerProps} from "@vezham/react-pro-v3/cell-color-picker";
+
 import {
   ColorArea,
   ColorField,
@@ -26,12 +28,12 @@ const colorPresets = [
   "#f43f5e",
 ];
 
-export function WithPresets() {
+export function WithPresets(props: Partial<Pick<CellColorPickerProps, "variant">>) {
   const [color, setColor] = useState(parseColor("#3B82F6"));
 
   return (
     <div className="w-[252px]">
-      <CellColorPicker aria-label="Brand Color" value={color} onChange={setColor}>
+      <CellColorPicker aria-label="Brand Color" value={color} onChange={setColor} {...props} >
         <CellColorPicker.Trigger>
           <CellColorPicker.Label>Brand Color</CellColorPicker.Label>
           <CellColorPicker.ValueDisplay />

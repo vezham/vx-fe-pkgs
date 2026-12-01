@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CellSelectProps} from "@vezham/react-pro-v3/cell-select";
+
 import type {Key} from "@vezham/react-v3";
 
 import {ListBox} from "@vezham/react-v3";
@@ -8,7 +10,7 @@ import {useState} from "react";
 
 import {CellSelect} from "@vezham/react-pro-v3";
 
-export function Disabled() {
+export function Disabled(props: Partial<Pick<CellSelectProps, "variant">>) {
   const [theme, setTheme] = useState<Key | null>("default");
 
   return (
@@ -17,8 +19,7 @@ export function Disabled() {
         isDisabled
         aria-label="Theme"
         value={theme}
-        onChange={(v) => setTheme(v as Key | null)}
-      >
+        onChange={(v) => setTheme(v as Key | null)} {...props} >
         <CellSelect.Trigger>
           <CellSelect.Label>Theme</CellSelect.Label>
           <CellSelect.Value />

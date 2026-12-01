@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CarouselProps} from "@vezham/react-pro-v3/carousel";
+
 import type {EmblaCarouselType} from "embla-carousel";
 
 import {Card} from "@vezham/react-v3";
@@ -8,7 +10,7 @@ import {useEffect, useState} from "react";
 
 import {Carousel} from "@vezham/react-pro-v3/carousel";
 
-export function ApiAccess() {
+export function ApiAccess(props: Partial<CarouselProps>) {
   const [api, setApi] = useState<EmblaCarouselType>();
   const [current, setCurrent] = useState(0);
   const [count, setCount] = useState(0);
@@ -35,7 +37,7 @@ export function ApiAccess() {
 
   return (
     <div className="flex w-full max-w-xs flex-col gap-2">
-      <Carousel setApi={setApi}>
+      <Carousel {...props} setApi={setApi}>
         <Carousel.Content>
           {Array.from({length: 5}, (_, i) => (
             <Carousel.Item key={i}>

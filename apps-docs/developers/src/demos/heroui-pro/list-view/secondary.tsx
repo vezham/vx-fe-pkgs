@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ListViewProps} from "@vezham/react-pro-v3/list-view";
+
 import type {Selection} from "react-aria-components/GridList";
 
 import {File, Folder} from "@gravity-ui/icons";
@@ -16,17 +18,16 @@ const files = [
   {icon: "folder", id: "5", name: "src", updated: "Just now"},
 ];
 
-export function Secondary() {
+export function Secondary(props: Pick<ListViewProps<object>, "variant">) {
   const [selected, setSelected] = useState<Selection>(new Set());
 
   return (
     <div className="w-full max-w-md">
-      <ListView
+      <ListView {...props}
         aria-label="Files"
         items={files}
         selectedKeys={selected}
         selectionMode="multiple"
-        variant="secondary"
         onSelectionChange={setSelected}
       >
         {(file) => (

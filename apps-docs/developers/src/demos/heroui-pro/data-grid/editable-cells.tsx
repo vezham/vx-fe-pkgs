@@ -2,7 +2,7 @@
 "use client";
 
 import type {Key} from "@vezham/react-v3";
-import type {DataGridColumn} from "@vezham/react-pro-v3";
+import type {DataGridColumn, DataGridProps} from "@vezham/react-pro-v3";
 
 import {Check, Pencil, Xmark} from "@gravity-ui/icons";
 import {Button, Chip, Input, ListBox, Switch, TextField} from "@vezham/react-v3";
@@ -102,7 +102,7 @@ function InlineEditTitle({onSave, value}: {value: string; onSave: (newValue: str
   );
 }
 
-export function EditableCells() {
+export function EditableCells(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize">) {
   const [features, setFeatures] = useState(initialFeatures);
 
   const updateFeature = useCallback((id: string, patch: Partial<Feature>) => {
@@ -213,6 +213,7 @@ export function EditableCells() {
       </div>
 
       <DataGrid
+        {...props}
         aria-label="Feature flags"
         columns={columns}
         data={features}

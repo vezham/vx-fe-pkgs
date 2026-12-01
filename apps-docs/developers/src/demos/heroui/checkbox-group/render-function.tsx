@@ -1,11 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {CheckboxGroupProps} from "@vezham/react-v3";
+
 import {Checkbox, CheckboxGroup, Description, Label} from "@vezham/react-v3";
 
-export function RenderFunction() {
+export function RenderFunction(props: CheckboxGroupProps) {
   return (
-    <CheckboxGroup name="interests" render={(props) => <div {...props} data-custom="foo" />}>
+    <CheckboxGroup {...props} name="interests" render={(renderProps) => <div {...renderProps} data-custom="foo" />}>
       <Label>Select your interests</Label>
       <Description>Choose all that apply</Description>
       <Checkbox value="coding">

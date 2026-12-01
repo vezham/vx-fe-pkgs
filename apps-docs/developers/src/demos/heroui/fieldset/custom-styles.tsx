@@ -1,6 +1,9 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {FieldsetProps} from "@vezham/react-v3";
+import type {ComponentProps} from "react";
+
 import {FloppyDisk} from "@gravity-ui/icons";
 import {
   Button,
@@ -21,7 +24,7 @@ const shell =
 const field =
   "rounded-xl border border-border/80 bg-surface shadow-sm ring-1 ring-black/5 transition-[box-shadow,border-color] focus-visible:ring-2 focus-visible:ring-neutral-400/25 dark:ring-white/10 dark:focus-visible:ring-neutral-500/30";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<FieldsetProps & ComponentProps<"fieldset">>) {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     alert("Form submitted successfully!");
@@ -29,7 +32,7 @@ export function CustomStyles() {
 
   return (
     <Form className="w-full max-w-96" onSubmit={onSubmit}>
-      <Fieldset className={shell}>
+      <Fieldset {...props} className={shell}>
         <Fieldset.Legend className="font-medium text-neutral-800 dark:text-neutral-100">
           Profile Settings
         </Fieldset.Legend>

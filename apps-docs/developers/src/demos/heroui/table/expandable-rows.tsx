@@ -1,13 +1,15 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {TableProps} from "@vezham/react-v3";
+
 import type {Selection} from "@vezham/react-v3";
 
 import {Button, Table, cn} from "@vezham/react-v3";
 import {Icon} from "@iconify/react";
 import {useState} from "react";
 
-export function ExpandableRows() {
+export function ExpandableRows(props: Partial<TableProps>) {
   type Row = {
     children: Row[];
     date: string;
@@ -86,7 +88,7 @@ export function ExpandableRows() {
   };
 
   return (
-    <Table>
+    <Table {...props}>
       <Table.ScrollContainer>
         <Table.Content
           aria-label="Files"

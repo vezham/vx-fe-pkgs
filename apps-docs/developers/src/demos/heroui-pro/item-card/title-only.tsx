@@ -4,11 +4,12 @@
 import {CircleChevronRight, Palette} from "@gravity-ui/icons";
 
 import {ItemCard} from "@vezham/react-pro-v3";
+import type {ItemCardProps} from "@vezham/react-pro-v3";
 
-export function TitleOnly() {
+export function TitleOnly(props: Partial<Pick<ItemCardProps, "variant">>) {
   return (
     <div className="w-[500px] rounded-2xl p-6">
-      <ItemCard>
+      <ItemCard {...props}>
         <ItemCard.Icon>
           <Palette />
         </ItemCard.Icon>

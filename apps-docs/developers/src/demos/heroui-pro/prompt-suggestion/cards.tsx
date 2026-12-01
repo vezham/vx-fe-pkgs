@@ -2,6 +2,7 @@
 "use client";
 
 import {PromptSuggestion} from "@vezham/react-pro-v3";
+import type {PromptSuggestionProps} from "@vezham/react-pro-v3/prompt-suggestion";
 
 const EXPLORE_CATEGORY = {
   description: "Planning, updates, and stakeholder communication.",
@@ -25,10 +26,10 @@ const EXPLORE_CATEGORY = {
   ],
 };
 
-export function Cards() {
+export function Cards(props: Partial<PromptSuggestionProps>) {
   return (
     <div className="mx-auto w-full max-w-[960px]">
-      <PromptSuggestion variant="card">
+      <PromptSuggestion {...props}>
         <PromptSuggestion.Header>
           <PromptSuggestion.Title>Starter prompts for everyday work</PromptSuggestion.Title>
           <PromptSuggestion.Description>

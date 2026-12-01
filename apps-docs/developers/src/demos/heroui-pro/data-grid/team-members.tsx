@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
-import type {DataGridColumn} from "@vezham/react-pro-v3";
+import type {DataGridColumn, DataGridProps} from "@vezham/react-pro-v3";
 import type {Selection, SortDescriptor} from "react-aria-components/Table";
 
 import {
@@ -340,7 +340,7 @@ function TeamsCell({teams}: {teams: TeamName[]}) {
 /* -------------------------------------------------------------------------------------------------
  * Demo
  * -----------------------------------------------------------------------------------------------*/
-export function TeamMembers() {
+export function TeamMembers(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize">) {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(DEFAULT_ROWS_PER_PAGE);
@@ -944,6 +944,7 @@ export function TeamMembers() {
 
       {/* Table */}
       <DataGrid
+        {...props}
         allowsColumnResize
         showSelectionCheckboxes
         aria-label="Team Members"

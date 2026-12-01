@@ -16,11 +16,12 @@ import {
 import {Button, Dropdown, Label, Separator} from "@vezham/react-v3";
 
 import {ItemCard} from "@vezham/react-pro-v3";
+import type {ItemCardProps} from "@vezham/react-pro-v3";
 
-export function WalletCard() {
+export function WalletCard(props: Partial<Pick<ItemCardProps, "variant">>) {
   return (
     <div className="w-[500px] rounded-2xl p-6">
-      <ItemCard>
+      <ItemCard {...props}>
         <ItemCard.Icon className="size-10 rounded-full bg-green-500 text-lg">
           <span>🏖️</span>
         </ItemCard.Icon>

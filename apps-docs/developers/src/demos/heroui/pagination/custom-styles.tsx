@@ -1,17 +1,19 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {PaginationProps} from "@vezham/react-v3";
+
 import {Pagination} from "@vezham/react-v3";
 import {useState} from "react";
 
 const linkClass = "text-muted hover:bg-surface hover:text-foreground";
 const activeClass = "bg-accent text-accent-foreground hover:bg-accent-hover";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<PaginationProps>) {
   const [page, setPage] = useState(2);
 
   return (
-    <Pagination className="justify-center">
+    <Pagination {...props} className="justify-center">
       <Pagination.Content className="gap-1 rounded-xl bg-default p-1">
         <Pagination.Item>
           <Pagination.Previous

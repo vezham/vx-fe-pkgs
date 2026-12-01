@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {FileTreeProps} from "@vezham/react-pro-v3";
+
 import {FileCode, Folder, FolderOpen} from "@gravity-ui/icons";
 import {Collection} from "react-aria-components/Collection";
 import {useTreeData} from "react-aria-components/useTreeData";
@@ -46,7 +48,7 @@ const dndInitialItems: DndFileNode[] = [
   {children: [], id: "readme", title: "README.md"},
 ];
 
-export function DragAndDrop() {
+export function DragAndDrop(props: Partial<Pick<FileTreeProps<object>, "size" | "reduceMotion">>) {
   const tree = useTreeData<DndFileNode>({
     getChildren: (item) => item.children ?? [],
     getKey: (item) => item.id,
@@ -56,7 +58,7 @@ export function DragAndDrop() {
   const {dragAndDropHooks} = useFileTreeDrag({tree});
 
   return (
-    <FileTree
+    <FileTree {...props}
       aria-label="Draggable file tree"
       className="w-[300px]"
       defaultExpandedKeys={["src", "components", "utils"]}

@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ChatToolProps} from "@vezham/react-pro-v3/chat-tool";
+
 import type {ToolPartState} from "@vezham/react-pro-v3/chat-tool";
 import type {ReactNode} from "react";
 
@@ -79,10 +81,10 @@ export function Approval() {
   );
 }
 
-export function Composable() {
+export function Composable(props: Partial<ChatToolProps>) {
   return (
     <AssistantMessage>
-      <ChatTool defaultExpanded={false} state="output-available" toolName="getWeather">
+      <ChatTool defaultExpanded={false} state="output-available" toolName="getWeather" {...props} >
         <ChatTool.Trigger>
           <ChatTool.StatusIcon />
           Used tool: <strong>getWeather</strong>

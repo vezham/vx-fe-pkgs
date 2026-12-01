@@ -1,13 +1,15 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {ListBoxProps} from "@vezham/react-v3";
+
 import {Pencil, SquarePlus, TrashBin} from "@gravity-ui/icons";
 import {Description, Header, Kbd, Label, ListBox, Separator, Surface} from "@vezham/react-v3";
 
-export function WithDisabledItems() {
+export function WithDisabledItems(props: Partial<Pick<ListBoxProps<object>, "variant">>) {
   return (
     <Surface className="w-[256px] rounded-3xl shadow-surface">
-      <ListBox
+      <ListBox {...props}
         aria-label="File actions"
         className="w-full p-2"
         disabledKeys={["delete-file"]}

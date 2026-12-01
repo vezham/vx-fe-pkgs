@@ -1,15 +1,17 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NativeSelectProps} from "@vezham/react-pro-v3";
+
 import {NativeSelect} from "@vezham/react-pro-v3";
 
-export function Variants() {
+export function Variants(props: Partial<NativeSelectProps>) {
   return (
     <div className="flex flex-wrap items-start gap-6">
       {(["primary", "secondary"] as const).map((variant) => (
         <div key={variant} className="flex w-[220px] flex-col gap-2">
           <span className="text-muted text-xs">{variant}</span>
-          <NativeSelect className="w-full" variant={variant}>
+          <NativeSelect className="w-full" variant={variant} {...props}>
             <NativeSelect.Trigger>
               <NativeSelect.Option value="">Select status</NativeSelect.Option>
               <NativeSelect.Option value="todo">Todo</NativeSelect.Option>

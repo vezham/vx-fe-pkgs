@@ -4,13 +4,14 @@
 import {Link} from "@vezham/react-v3";
 
 import {HoverCard} from "@vezham/react-pro-v3";
+import type {HoverCardProps} from "@vezham/react-pro-v3";
 
-export function WithImage() {
+export function WithImage(props: Partial<Pick<HoverCardProps, "isDisabled" | "openDelay" | "closeDelay">>) {
   return (
     <div className="px-10 py-24">
       <p className="text-sm leading-8">
         Learn more about the{" "}
-        <HoverCard openDelay={0}>
+        <HoverCard {...props} openDelay={0}>
           <HoverCard.Trigger>
             <Link className="underline" href="https://heroui.com" target="_blank">
               Neo Brutalism

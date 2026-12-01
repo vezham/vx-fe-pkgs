@@ -3,12 +3,14 @@
 import type {} from "@tiptap/starter-kit";
 
 import {RichTextEditor} from "@vezham/react-pro-v3/rich-text-editor";
+import type {RichTextEditorProps} from "@vezham/react-pro-v3/rich-text-editor";
 
 import {BubbleToolbar, DefaultToolbar} from "./default-toolbar";
 
-export function Placeholder() {
+export function Placeholder(props: Partial<Pick<RichTextEditorProps, "variant" | "isDisabled" | "isReadOnly">>) {
   return (
     <RichTextEditor
+      {...props}
       className="w-[680px]"
       placeholder="Start a component note: describe the editor, type **bold**, then select text for the bubble menu..."
     >

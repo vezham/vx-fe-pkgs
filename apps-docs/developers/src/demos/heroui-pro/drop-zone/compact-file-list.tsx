@@ -59,7 +59,7 @@ const initialFiles = [
   },
 ];
 
-export function CompactFileList() {
+export function CompactFileList(props: {status?: "uploading" | "complete" | "failed"}) {
   const [files, setFiles] = useState(initialFiles);
 
   useEffect(() => {
@@ -80,26 +80,26 @@ export function CompactFileList() {
           const ext = getExtension(file.name).toUpperCase();
 
           return (
-            <DropZone.FileItem key={file.id} status={file.status}>
+            <DropZone.FileItem key={file.id} status={file.status} {...props}>
               <DropZone.FileFormatIcon color={getFormatColor(ext.toLowerCase())} format={ext} />
               <DropZone.FileInfo>
                 <DropZone.FileName>{file.name}</DropZone.FileName>
                 <DropZone.FileMeta>
                   {formatFileSize(file.size)}
-                  {file.status === "uploading" && (
+                  {(props.status ?? file.status) === "uploading" && (
                     <>
                       {" | "}
                       <CloudArrowUpIn className="inline size-3 align-[-1px]" /> {file.progress}%
                     </>
                   )}
-                  {file.status === "complete" && (
+                  {(props.status ?? file.status) === "complete" && (
                     <>
                       {" | "}
                       <CircleCheckFill className="text-success inline size-3 align-[-1px]" /> 100%
                     </>
                   )}
                 </DropZone.FileMeta>
-                {file.status === "failed" && (
+                {(props.status ?? file.status) === "failed" && (
                   <>
                     <DropZone.FileMeta>Something went wrong, please retry</DropZone.FileMeta>
                     <Button className="mt-2 -ml-1" size="sm" variant="danger-soft">

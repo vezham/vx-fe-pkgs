@@ -1,6 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {TableProps} from "@vezham/react-v3";
+
 import {Pagination, Table} from "@vezham/react-v3";
 import {useMemo, useState} from "react";
 
@@ -42,7 +44,7 @@ const users = [
 
 const ROWS_PER_PAGE = 4;
 
-export function PaginationDemo() {
+export function PaginationDemo(props: Partial<TableProps>) {
   const [page, setPage] = useState(1);
   const totalPages = Math.ceil(users.length / ROWS_PER_PAGE);
   const pages = Array.from({length: totalPages}, (_, i) => i + 1);
@@ -57,7 +59,7 @@ export function PaginationDemo() {
   const end = Math.min(page * ROWS_PER_PAGE, users.length);
 
   return (
-    <Table>
+    <Table {...props}>
       <Table.ScrollContainer>
         <Table.Content aria-label="Table with pagination" className="min-w-[600px]">
           <Table.Header columns={columns}>

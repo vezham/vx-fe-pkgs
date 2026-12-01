@@ -2,10 +2,11 @@
 "use client";
 
 import {Link} from "@vezham/react-v3";
+import type {LinkProps} from "@vezham/react-v3";
 
-export function RenderFunction() {
+export function RenderFunction(props: LinkProps) {
   return (
-    <Link href="#" render={(props) => <span {...props} data-custom="foo" />}>
+    <Link href="#" {...props} render={(renderProps) => <span {...renderProps} data-custom="foo" />}>
       Call to action
       <Link.Icon />
     </Link>

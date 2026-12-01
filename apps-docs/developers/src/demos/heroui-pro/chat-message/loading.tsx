@@ -1,9 +1,11 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ChatMessageAssistantProps} from "@vezham/react-pro-v3/chat-message";
+
 import {ChatLoader, ChatMessage, Loader, TextShimmer} from "@vezham/react-pro-v3";
 
-export function Loading() {
+export function Loading(props: Partial<ChatMessageAssistantProps>) {
   return (
     <div className="mx-auto flex w-full max-w-[714px] flex-col gap-8">
       <ChatMessage.User>
@@ -12,7 +14,7 @@ export function Loading() {
         </ChatMessage.Bubble>
       </ChatMessage.User>
 
-      <ChatMessage.Assistant>
+      <ChatMessage.Assistant {...props}>
         <ChatMessage.Avatar alt="Assistant" fallback="AI" />
         <ChatMessage.Body>
           <TextShimmer>Checking the forecast</TextShimmer>

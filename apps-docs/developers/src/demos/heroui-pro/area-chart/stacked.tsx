@@ -4,6 +4,7 @@
 import {Card} from "@vezham/react-v3";
 
 import {AreaChart} from "@vezham/react-pro-v3/area-chart";
+import type {AreaChartRootProps} from "@vezham/react-pro-v3/area-chart";
 
 const stackedData = [
   {direct: 800, month: "Jan", organic: 2000, paidAds: 1000, referral: 500},
@@ -20,7 +21,7 @@ const stackedData = [
   {direct: 3700, month: "Dec", organic: 15000, paidAds: 9500, referral: 5100},
 ];
 
-export function Stacked() {
+export function Stacked(props: Partial<AreaChartRootProps>) {
   return (
     <Card className="w-full max-w-[600px] rounded-2xl">
       <Card.Header className="flex-row items-center justify-between">
@@ -40,7 +41,7 @@ export function Stacked() {
         </div>
       </Card.Header>
       <Card.Content>
-        <AreaChart data={stackedData} height={240}>
+        <AreaChart data={stackedData} height={240} {...props}>
           <defs>
             <linearGradient id="stacked-organic" x1="0" x2="0" y1="0" y2="1">
               <stop offset="0%" stopColor="var(--chart-4)" stopOpacity={0.4} />

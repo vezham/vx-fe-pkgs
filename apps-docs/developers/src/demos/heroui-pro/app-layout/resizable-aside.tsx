@@ -5,10 +5,11 @@ import {Bell, CircleQuestion, Envelope, House, Magnifier} from "@gravity-ui/icon
 import {Avatar, Breadcrumbs, Button, Chip} from "@vezham/react-v3";
 
 import {AppLayout, Navbar, Sidebar} from "@vezham/react-pro-v3";
+import type {AppLayoutProps} from "@vezham/react-pro-v3";
 
 const AUTO_SAVE_ID = "app-layout-demo:resizable-aside";
 
-export function ResizableAside() {
+export function ResizableAside(props: Partial<Pick<AppLayoutProps, "reduceMotion" | "sidebarResizable" | "asideResizable">>) {
   return (
     <AppLayout
       asideResizable
@@ -27,6 +28,7 @@ export function ResizableAside() {
       sidebarMaxSize="380px"
       sidebarMinSize="220px"
       sidebarResizeBehavior="preserve-pixel-size"
+      {...props}
     >
       <div className="flex flex-col gap-4 p-6">
         <h1 className="text-foreground text-xl font-semibold">Resizable aside</h1>

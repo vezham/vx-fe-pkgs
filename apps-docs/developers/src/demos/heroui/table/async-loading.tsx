@@ -1,6 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {TableProps} from "@vezham/react-v3";
+
 import {Chip, Spinner, Table} from "@vezham/react-v3";
 import {useCallback, useRef, useState} from "react";
 
@@ -102,7 +104,7 @@ const columns = [
   {id: "email", name: "Email"},
 ];
 
-export function AsyncLoading() {
+export function AsyncLoading(props: Partial<TableProps>) {
   const [items, setItems] = useState<User[]>(() => allUsers.slice(0, ITEMS_PER_PAGE));
   const [isLoading, setIsLoading] = useState(false);
   const isLoadingRef = useRef(false);
@@ -122,7 +124,7 @@ export function AsyncLoading() {
   }, [hasMore]);
 
   return (
-    <Table>
+    <Table {...props}>
       <Table.ScrollContainer className="h-[280px] overflow-y-auto">
         <Table.Content aria-label="Async loading table" className="min-w-[600px]">
           <Table.Header className="sticky top-0 z-10 bg-surface-secondary">

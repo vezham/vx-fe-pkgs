@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CheckboxButtonGroupProps} from "@vezham/react-pro-v3/checkbox-button-group";
+
 import Cloud from "@gravity-ui/icons/Cloud";
 import Database from "@gravity-ui/icons/Database";
 import Lock from "@gravity-ui/icons/Lock";
@@ -23,12 +25,11 @@ const iconMap: Record<string, React.ReactNode> = {
   users: <ShieldKeyhole />,
 };
 
-export function WithIcons() {
+export function WithIcons(props: Partial<Pick<CheckboxButtonGroupProps, "layout">>) {
   return (
-    <CheckboxButtonGroup
+    <CheckboxButtonGroup {...props}
       className="w-full max-w-2xl grid-cols-2"
       defaultValue={["content", "analytics"]}
-      layout="grid"
       name="permissions"
       variant="secondary"
     >

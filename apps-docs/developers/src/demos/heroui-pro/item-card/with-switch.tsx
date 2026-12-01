@@ -6,13 +6,14 @@ import {Switch} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {ItemCard} from "@vezham/react-pro-v3";
+import type {ItemCardProps} from "@vezham/react-pro-v3";
 
-export function WithSwitch() {
+export function WithSwitch(props: Partial<Pick<ItemCardProps, "variant">>) {
   const [darkMode, setDarkMode] = useState(false);
 
   return (
     <div className="w-[500px] rounded-2xl p-6">
-      <ItemCard>
+      <ItemCard {...props}>
         <ItemCard.Icon>
           <Moon />
         </ItemCard.Icon>

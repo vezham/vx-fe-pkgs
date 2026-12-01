@@ -6,6 +6,7 @@ import {Button, Kbd} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {Command} from "@vezham/react-pro-v3";
+import type {CommandBackdropProps} from "@vezham/react-pro-v3/command";
 
 function AppLogo({children, color}: {children: React.ReactNode; color: string}) {
   return (
@@ -27,7 +28,7 @@ function CommandIconWell({children, className}: {children: React.ReactNode; clas
   );
 }
 
-export function Launcher() {
+export function Launcher(props: Partial<Pick<CommandBackdropProps, "variant" | "isDismissable">>) {
   const [isOpen, setOpen] = useState(false);
 
   return (
@@ -40,7 +41,7 @@ export function Launcher() {
         </Kbd>
       </Button>
       <Command>
-        <Command.Backdrop isOpen={isOpen} onOpenChange={setOpen}>
+        <Command.Backdrop isOpen={isOpen} onOpenChange={setOpen} {...props}>
           <Command.Container size="lg">
             <Command.Dialog>
               <Command.InputGroup>

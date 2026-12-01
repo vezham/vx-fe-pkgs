@@ -5,11 +5,12 @@ import {Globe, Moon, Palette} from "@gravity-ui/icons";
 import {Button, Switch} from "@vezham/react-v3";
 
 import {ItemCard, ItemCardGroup} from "@vezham/react-pro-v3";
+import type {ItemCardGroupProps} from "@vezham/react-pro-v3";
 
-export function WithHeader() {
+export function WithHeader(props: Partial<Pick<ItemCardGroupProps, "layout">>) {
   return (
     <div className="w-[500px] rounded-2xl p-6">
-      <ItemCardGroup>
+      <ItemCardGroup {...props}>
         <ItemCardGroup.Header>
           <ItemCardGroup.Title>General</ItemCardGroup.Title>
           <ItemCardGroup.Description>Manage your basic account settings</ItemCardGroup.Description>

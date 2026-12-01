@@ -5,13 +5,14 @@ import type {Key} from "@vezham/react-v3";
 
 import {ChevronsDown, CircleChevronDown, Minus, Plus} from "@gravity-ui/icons";
 import {Accordion} from "@vezham/react-v3";
+import type {AccordionProps} from "@vezham/react-v3";
 import React from "react";
 
-export function CustomIndicator() {
+export function CustomIndicator(props: AccordionProps) {
   const [expandedKeys, setExpandedKeys] = React.useState<Set<Key>>(new Set([""]));
 
   return (
-    <Accordion
+    <Accordion {...props}
       className="w-full max-w-md"
       expandedKeys={expandedKeys}
       variant="surface"

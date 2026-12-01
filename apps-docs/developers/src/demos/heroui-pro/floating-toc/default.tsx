@@ -4,6 +4,7 @@
 import {useState} from "react";
 
 import {FloatingToc} from "@vezham/react-pro-v3";
+import type {FloatingTocProps} from "@vezham/react-pro-v3";
 
 const tocItems = [
   {id: "overview", label: "Overview"},
@@ -14,12 +15,12 @@ const tocItems = [
   {id: "troubleshooting", label: "Troubleshooting"},
 ];
 
-export function Default() {
+export function Default(props: Partial<Pick<FloatingTocProps, "placement">>) {
   const [activeId, setActiveId] = useState("overview");
 
   return (
     <div className="px-10 py-24">
-      <FloatingToc>
+      <FloatingToc {...props}>
         <FloatingToc.Trigger aria-label="Table of contents">
           {tocItems.map((item) => (
             <FloatingToc.Bar key={item.id} active={item.id === activeId} />

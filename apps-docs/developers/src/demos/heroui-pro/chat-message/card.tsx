@@ -1,11 +1,13 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ChatMessageAssistantProps} from "@vezham/react-pro-v3/chat-message";
+
 import {Separator} from "@vezham/react-v3";
 
 import {ChainOfThought, ChatMessage, ChatSource, ChatSources, Reasoning} from "@vezham/react-pro-v3";
 
-export function Card() {
+export function Card(props: Partial<ChatMessageAssistantProps>) {
   return (
     <div className="mx-auto flex w-full max-w-[714px] flex-col gap-8">
       <ChatMessage.User>
@@ -14,7 +16,7 @@ export function Card() {
         </ChatMessage.Bubble>
       </ChatMessage.User>
 
-      <ChatMessage.Assistant variant="card">
+      <ChatMessage.Assistant {...props}>
         <Reasoning duration="6s">
           <Reasoning.Trigger />
           <Reasoning.Content>

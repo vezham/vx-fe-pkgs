@@ -1,12 +1,14 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NativeSelectProps} from "@vezham/react-pro-v3";
+
 import {NativeSelect} from "@vezham/react-pro-v3";
 
-export function WithGroups() {
+export function WithGroups(props: Partial<NativeSelectProps>) {
   return (
     <div className="w-[220px]">
-      <NativeSelect>
+      <NativeSelect {...props}>
         <NativeSelect.Trigger>
           <NativeSelect.Option value="">Select department</NativeSelect.Option>
           <NativeSelect.OptGroup label="Engineering">

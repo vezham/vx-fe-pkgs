@@ -1,14 +1,16 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {EmptyStateProps} from "@vezham/react-pro-v3";
+
 import {Avatar, Badge, Button} from "@vezham/react-v3";
 
 import {EmptyState} from "@vezham/react-pro-v3";
 
-export function WithAvatar() {
+export function WithAvatar(props: Partial<EmptyStateProps>) {
   return (
     <div className="w-[420px]">
-      <EmptyState>
+      <EmptyState {...props}>
         <EmptyState.Header>
           <EmptyState.Media>
             <Badge.Anchor>

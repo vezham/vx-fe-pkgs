@@ -2,10 +2,11 @@
 "use client";
 
 import {HoloCard} from "@vezham/react-pro-v3";
+import type {HoloCardProps} from "@vezham/react-pro-v3";
 
-export function Default() {
+export function Default(props: Partial<HoloCardProps>) {
   return (
-    <HoloCard>
+    <HoloCard {...props}>
       <HoloCard.Rotator>
         <HoloCard.Frame>
           <HoloCard.Surface>

@@ -1,12 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Alert, Button, CloseButton} from "@vezham/react-v3";
+import type {AlertProps} from "@vezham/react-v3";
 
-export function CustomStyles() {
+export function CustomStyles(props: AlertProps) {
   return (
     <div className="w-full max-w-xl">
       <Alert
         className="relative overflow-hidden rounded-xl border border-warning/20 bg-linear-to-br from-warning/10 via-surface to-surface-secondary shadow-sm dark:border-warning/30 dark:from-warning/15 dark:via-surface dark:to-warning/5"
-        status="warning"
+        {...props}
       >
         <div
           aria-hidden="true"

@@ -1,14 +1,16 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {CheckboxGroupProps} from "@vezham/react-v3";
+
 import {Checkbox, CheckboxGroup, Label} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function Controlled() {
+export function Controlled(props: CheckboxGroupProps) {
   const [selected, setSelected] = useState(["coding", "design"]);
 
   return (
-    <CheckboxGroup className="min-w-[320px]" name="skills" value={selected} onChange={setSelected}>
+    <CheckboxGroup {...props} className="min-w-[320px]" name="skills" value={selected} onChange={setSelected}>
       <Label>Your skills</Label>
       <Checkbox value="coding">
         <Checkbox.Content>

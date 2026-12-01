@@ -7,6 +7,7 @@ import {Card} from "@vezham/react-v3";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
 import {RadialChart} from "@vezham/react-pro-v3/radial-chart";
+import type {RadialChartRootProps} from "@vezham/react-pro-v3/radial-chart";
 
 const energyData = [
   {fill: "var(--chart-4)", name: "Calories", value: 200, valueText: "1,623/2,000 kcal"},
@@ -47,7 +48,7 @@ function RadialTooltip({
   );
 }
 
-export function Default() {
+export function Default(props: Partial<RadialChartRootProps>) {
   return (
     <Card className="w-[380px] rounded-2xl">
       <Card.Header>
@@ -65,11 +66,10 @@ export function Default() {
         <div className="relative shrink-0">
           <RadialChart
             data={energyData}
-            height={200}
             innerRadius="40%"
             outerRadius="100%"
             width={200}
-          >
+            {...props}>
             <RadialChart.Bar background cornerRadius={12} dataKey="value" />
             <RadialChart.Tooltip content={<RadialTooltip />} />
           </RadialChart>

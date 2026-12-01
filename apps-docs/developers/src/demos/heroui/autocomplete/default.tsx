@@ -13,9 +13,10 @@ import {
   TagGroup,
   useFilter,
 } from "@vezham/react-v3";
+import type {AutocompleteProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export default function Default() {
+export default function Default(props: Partial<Pick<AutocompleteProps<object>, "isDisabled" | "isRequired" | "isInvalid" | "fullWidth" | "variant">>) {
   const {contains} = useFilter({sensitivity: "base"});
 
   const [selectedKeys, setSelectedKeys] = useState<Key[]>([]);
@@ -34,7 +35,7 @@ export default function Default() {
   };
 
   return (
-    <Autocomplete
+    <Autocomplete {...props}
       className="w-[256px]"
       placeholder="Select states"
       selectionMode="multiple"

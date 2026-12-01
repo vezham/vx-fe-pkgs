@@ -5,29 +5,30 @@ import {Ellipsis, Envelope, Gear, Globe, Plus, TrashBin} from "@gravity-ui/icons
 import {Button} from "@vezham/react-v3";
 
 import {PressableFeedback} from "@vezham/react-pro-v3";
+import type {PressableFeedbackRippleProps} from "@vezham/react-pro-v3/pressable-feedback";
 
-export function WithRipple() {
+export function WithRipple(props: Partial<PressableFeedbackRippleProps>) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap gap-3">
         <Button>
-          <PressableFeedback.Ripple />
+          <PressableFeedback.Ripple {...props} />
           Primary
         </Button>
         <Button variant="secondary">
-          <PressableFeedback.Ripple />
+          <PressableFeedback.Ripple {...props} />
           Secondary
         </Button>
         <Button variant="tertiary">
-          <PressableFeedback.Ripple />
+          <PressableFeedback.Ripple {...props} />
           Tertiary
         </Button>
         <Button variant="outline">
-          <PressableFeedback.Ripple />
+          <PressableFeedback.Ripple {...props} />
           Outline
         </Button>
         <Button variant="ghost">
-          <PressableFeedback.Ripple />
+          <PressableFeedback.Ripple {...props} />
           Ghost
         </Button>
         <Button variant="danger">

@@ -5,6 +5,7 @@ import {Card} from "@vezham/react-v3";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
 import {LineChart} from "@vezham/react-pro-v3/line-chart";
+import type {LineChartRootProps} from "@vezham/react-pro-v3/line-chart";
 
 const trafficData = [
   {month: "Jan", organic: 2000, paidAds: 1000},
@@ -21,7 +22,7 @@ const trafficData = [
   {month: "Dec", organic: 15000, paidAds: 9000},
 ];
 
-export function CustomTooltip() {
+export function CustomTooltip(props: Partial<LineChartRootProps>) {
   return (
     <Card className="w-[520px] rounded-2xl">
       <Card.Header className="flex-row items-center justify-between">
@@ -38,7 +39,7 @@ export function CustomTooltip() {
         </div>
       </Card.Header>
       <Card.Content>
-        <LineChart data={trafficData} height={200}>
+        <LineChart data={trafficData} height={200} {...props}>
           <LineChart.Grid vertical={false} />
           <LineChart.XAxis dataKey="month" tickMargin={8} />
           <LineChart.YAxis

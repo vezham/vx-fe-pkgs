@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ListViewProps} from "@vezham/react-pro-v3/list-view";
+
 import type {Selection} from "react-aria-components/GridList";
 
 import {File, Folder} from "@gravity-ui/icons";
@@ -19,8 +21,10 @@ const files = [
 function FileList({
   label,
   selectionMode,
+  variant,
 }: {
   label: string;
+  variant?: ListViewProps<object>["variant"];
   selectionMode: "none" | "single" | "multiple";
 }) {
   const [selected, setSelected] = useState<Selection>(new Set());
@@ -39,7 +43,7 @@ function FileList({
           </span>
         )}
       </div>
-      <ListView
+      <ListView variant={variant}
         aria-label={label}
         items={files}
         selectedKeys={selected}
@@ -62,17 +66,17 @@ function FileList({
   );
 }
 
-export function SelectionModes() {
+export function SelectionModes(props: Pick<ListViewProps<object>, "variant">) {
   return (
     <div className="flex w-full max-w-3xl flex-col gap-8 sm:flex-row">
       <div className="min-w-0 flex-1">
-        <FileList label="None" selectionMode="none" />
+        <FileList label="None" selectionMode="none" {...props} />
       </div>
       <div className="min-w-0 flex-1">
-        <FileList label="Single" selectionMode="single" />
+        <FileList label="Single" selectionMode="single" {...props} />
       </div>
       <div className="min-w-0 flex-1">
-        <FileList label="Multiple" selectionMode="multiple" />
+        <FileList label="Multiple" selectionMode="multiple" {...props} />
       </div>
     </div>
   );

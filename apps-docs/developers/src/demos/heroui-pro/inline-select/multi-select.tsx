@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {InlineSelectPopoverProps} from "@vezham/react-pro-v3/inline-select";
+
 import type {Key} from "@vezham/react-v3";
 
 import {ListBox} from "@vezham/react-v3";
@@ -8,7 +10,7 @@ import {useState} from "react";
 
 import {InlineSelect} from "@vezham/react-pro-v3";
 
-export function MultiSelect() {
+export function MultiSelect(props: Pick<InlineSelectPopoverProps, "placement">) {
   const [channels, setChannels] = useState<Key[]>(["email", "push"]);
 
   return (
@@ -22,7 +24,7 @@ export function MultiSelect() {
         <InlineSelect.Value />
         <InlineSelect.Indicator />
       </InlineSelect.Trigger>
-      <InlineSelect.Popover className="w-48 max-w-48 min-w-48">
+      <InlineSelect.Popover {...props} className="w-48 max-w-48 min-w-48">
         <ListBox selectionMode="multiple">
           <ListBox.Item id="email" textValue="Email">
             Email

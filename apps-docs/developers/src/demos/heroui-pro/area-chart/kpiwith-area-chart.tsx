@@ -3,6 +3,7 @@
 
 import {TrendChip} from "@vezham/react-pro-v3";
 import {AreaChart} from "@vezham/react-pro-v3/area-chart";
+import type {AreaChartRootProps} from "@vezham/react-pro-v3/area-chart";
 import {KPI} from "@vezham/react-pro-v3/kpi";
 
 const sparklineUp = [
@@ -35,7 +36,7 @@ const sparklineDown = [
   {value: 40},
 ];
 
-export function KPIWithAreaChart() {
+export function KPIWithAreaChart(props: Partial<AreaChartRootProps>) {
   return (
     <div className="grid w-full max-w-[900px] grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <KPI>
@@ -61,6 +62,7 @@ export function KPIWithAreaChart() {
               data={sparklineUp}
               height={70}
               margin={{bottom: 0, left: 0, right: 0, top: 4}}
+              {...props}
             >
               <defs>
                 <linearGradient id="kpi-revenue" x1="0" x2="0" y1="0" y2="1">
@@ -103,6 +105,7 @@ export function KPIWithAreaChart() {
               data={sparklineDown}
               height={70}
               margin={{bottom: 0, left: 0, right: 0, top: 4}}
+              {...props}
             >
               <defs>
                 <linearGradient id="kpi-bounce" x1="0" x2="0" y1="0" y2="1">
@@ -145,6 +148,7 @@ export function KPIWithAreaChart() {
               data={sparklineUp}
               height={70}
               margin={{bottom: 0, left: 0, right: 0, top: 4}}
+              {...props}
             >
               <defs>
                 <linearGradient id="kpi-users" x1="0" x2="0" y1="0" y2="1">

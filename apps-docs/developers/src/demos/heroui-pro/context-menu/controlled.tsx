@@ -5,14 +5,15 @@ import {Label} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {ContextMenu} from "@vezham/react-pro-v3";
+import type {ContextMenuProps} from "@vezham/react-pro-v3";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<ContextMenuProps, "isDisabled">>) {
   const [open, setOpen] = useState(false);
 
   return (
     <div className="flex flex-col items-center gap-4">
       <p className="text-muted text-sm">Menu is {open ? "open" : "closed"}</p>
-      <ContextMenu open={open} onOpenChange={setOpen}>
+      <ContextMenu {...props} open={open} onOpenChange={setOpen}>
         <ContextMenu.Trigger>
           <div className="border-border text-muted flex h-48 w-80 items-center justify-center rounded-xl border border-dashed text-sm select-none">
             Right-click here (controlled)

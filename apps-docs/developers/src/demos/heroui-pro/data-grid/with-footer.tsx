@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
-import type {DataGridColumn} from "@vezham/react-pro-v3";
+import type {DataGridColumn, DataGridProps} from "@vezham/react-pro-v3";
 
 import {Chip, Pagination} from "@vezham/react-v3";
 import {useMemo, useState} from "react";
@@ -83,7 +83,7 @@ const columns: DataGridColumn<Invoice>[] = [
 
 const ROWS_PER_PAGE = 4;
 
-export function WithFooter() {
+export function WithFooter(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize">) {
   const [page, setPage] = useState(1);
 
   const totalPages = Math.ceil(invoices.length / ROWS_PER_PAGE);
@@ -134,6 +134,7 @@ export function WithFooter() {
   return (
     <div className="w-full max-w-4xl">
       <DataGrid
+        {...props}
         aria-label="Invoices"
         columns={columns}
         data={paginatedInvoices}

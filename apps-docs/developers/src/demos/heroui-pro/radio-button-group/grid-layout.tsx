@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {RadioButtonGroupProps} from "@vezham/react-pro-v3/radio-button-group";
+
 import {Description, Label} from "@vezham/react-v3";
 
 import {NumberValue, RadioButtonGroup} from "@vezham/react-pro-v3";
@@ -11,12 +13,11 @@ const deliveryOptions = [
   {description: "1 business day", price: 25, title: "Super Fast", value: "super-fast"},
 ];
 
-export function GridLayout() {
+export function GridLayout(props: Partial<Pick<RadioButtonGroupProps, "layout">>) {
   return (
-    <RadioButtonGroup
+    <RadioButtonGroup {...props}
       className="w-full max-w-2xl grid-cols-1 sm:grid-cols-3"
       defaultValue="express"
-      layout="grid"
       name="delivery"
       variant="secondary"
     >

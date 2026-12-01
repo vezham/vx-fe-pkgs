@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ChatMessageActionsCopyProps} from "@vezham/react-pro-v3/chat-message-actions";
+
 import type {ReactNode} from "react";
 
 import {Copy, ThumbsUp} from "@gravity-ui/icons";
@@ -45,12 +47,12 @@ export function Minimal() {
   );
 }
 
-export function CustomIcons() {
+export function CustomIcons(props: Pick<ChatMessageActionsCopyProps, "isCopied">) {
   return (
     <AssistantMessage>
       <ChatMessage.Content>Swap preset icons via the Icon subcomponents.</ChatMessage.Content>
       <ChatMessageActions>
-        <ChatMessageActions.Copy aria-label="Copy" tooltip="Copy">
+        <ChatMessageActions.Copy {...props} aria-label="Copy" tooltip="Copy">
           <ChatMessageActions.CopyIcon>
             <Copy className="text-accent size-4" />
           </ChatMessageActions.CopyIcon>

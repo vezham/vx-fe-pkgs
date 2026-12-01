@@ -4,6 +4,7 @@
 import {CircleCheck, Clock} from "@gravity-ui/icons";
 
 import {TrendChip} from "@vezham/react-pro-v3";
+import type {TrendChipProps} from "@vezham/react-pro-v3";
 import {KPI} from "@vezham/react-pro-v3/kpi";
 
 // Median durations, in minutes. The support desk is closed on weekends, so those days have no
@@ -38,7 +39,7 @@ const timeToResolve = [
   {day: "Fri", value: 141},
 ];
 
-export function WithChartConnectNulls() {
+export function WithChartConnectNulls(props: Partial<TrendChipProps>) {
   return (
     <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2">
       <KPI>
@@ -50,7 +51,7 @@ export function WithChartConnectNulls() {
           <div className="flex flex-col gap-1">
             <KPI.Value className="text-3xl" style="unit" unit="minute" value={16} />
             <div className="flex items-center gap-1.5">
-              <TrendChip trend="down" variant="tertiary">
+              <TrendChip {...props} trend="down" variant="tertiary">
                 27%
                 <TrendChip.Suffix>vs last week</TrendChip.Suffix>
               </TrendChip>
@@ -75,7 +76,7 @@ export function WithChartConnectNulls() {
           <div className="flex flex-col gap-1">
             <KPI.Value className="text-3xl" style="unit" unit="minute" value={141} />
             <div className="flex items-center gap-1.5">
-              <TrendChip trend="down" variant="tertiary">
+              <TrendChip {...props} trend="down" variant="tertiary">
                 20%
                 <TrendChip.Suffix>vs last week</TrendChip.Suffix>
               </TrendChip>

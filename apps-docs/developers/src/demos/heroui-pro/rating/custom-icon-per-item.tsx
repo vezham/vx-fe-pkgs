@@ -1,13 +1,15 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {RatingProps} from "@vezham/react-pro-v3";
+
 import HeartFill from "@gravity-ui/icons/HeartFill";
 
 import {Rating} from "@vezham/react-pro-v3";
 
-export function CustomIconPerItem() {
+export function CustomIconPerItem(props: Partial<RatingProps>) {
   return (
-    <Rating
+    <Rating {...props}
       aria-label="Favorites"
       defaultValue={3}
       style={{"--rating-active-color": "var(--color-danger)"} as React.CSSProperties}

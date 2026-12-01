@@ -1,9 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {CheckboxGroupProps} from "@vezham/react-v3";
+
 import {Bell, Comment, Envelope} from "@gravity-ui/icons";
 import {Checkbox, CheckboxGroup, Description, Label} from "@vezham/react-v3";
 import clsx from "clsx";
 
-export function FeaturesAndAddOns() {
+export function FeaturesAndAddOns(props: CheckboxGroupProps) {
   const addOns = [
     {
       description: "Receive updates via email",
@@ -28,7 +30,7 @@ export function FeaturesAndAddOns() {
   return (
     <div className="flex w-full flex-col items-center gap-10 px-4 py-8">
       <section className="flex w-full min-w-[320px] flex-col gap-4">
-        <CheckboxGroup name="notification-preferences">
+        <CheckboxGroup {...props} name="notification-preferences">
           <Label>Notification preferences</Label>
           <Description>Choose how you want to receive updates</Description>
           <div className="flex flex-col gap-2">

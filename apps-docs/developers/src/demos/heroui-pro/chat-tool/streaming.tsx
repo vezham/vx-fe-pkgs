@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ChatToolProps} from "@vezham/react-pro-v3/chat-tool";
+
 import type {ToolPartState} from "@vezham/react-pro-v3/chat-tool";
 import type {ReactNode} from "react";
 
@@ -32,7 +34,7 @@ export function Default() {
   );
 }
 
-export function Streaming() {
+export function Streaming(props: Partial<ChatToolProps>) {
   return (
     <AssistantMessage>
       <ChatTool
@@ -40,8 +42,7 @@ export function Streaming() {
         argsText='{"query":"HeroUI Pro'
         state="input-streaming"
         toolName="searchDocs"
-        triggerPrefix="Running tool: "
-      />
+        triggerPrefix="Running tool: " {...props} />
     </AssistantMessage>
   );
 }

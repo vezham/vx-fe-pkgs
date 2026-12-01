@@ -1,15 +1,17 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {EmptyStateProps} from "@vezham/react-pro-v3";
+
 import {Bell} from "@gravity-ui/icons";
 import {Button} from "@vezham/react-v3";
 
 import {EmptyState} from "@vezham/react-pro-v3";
 
-export function WithBackground() {
+export function WithBackground(props: Partial<EmptyStateProps>) {
   return (
     <div className="w-[420px]">
-      <EmptyState className="bg-surface-secondary rounded-2xl">
+      <EmptyState {...props} className="bg-surface-secondary rounded-2xl">
         <EmptyState.Header>
           <EmptyState.Media className="bg-surface-tertiary border" variant="icon">
             <Bell />

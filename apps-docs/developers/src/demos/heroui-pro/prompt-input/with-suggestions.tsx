@@ -13,6 +13,7 @@ import {
 import {useState} from "react";
 
 import {PromptInput, PromptSuggestion, TextShimmer} from "@vezham/react-pro-v3";
+import type {PromptInputProps} from "@vezham/react-pro-v3";
 
 const SUGGESTIONS = [
   {Icon: LayoutHeaderCellsLargeThunderbolt, label: "Design a launch page"},
@@ -21,7 +22,7 @@ const SUGGESTIONS = [
   {Icon: Database, label: "Plan a data model"},
 ];
 
-export function WithSuggestions() {
+export function WithSuggestions(props: Partial<Pick<PromptInputProps, "isDisabled" | "size" | "variant" | "layout">>) {
   const [value, setValue] = useState("");
 
   return (
@@ -41,6 +42,7 @@ export function WithSuggestions() {
         value={value}
         onSubmit={() => setValue("")}
         onValueChange={setValue}
+        {...props}
       >
         <PromptInput.Shell className="shadow-overlay">
           <PromptInput.Content>

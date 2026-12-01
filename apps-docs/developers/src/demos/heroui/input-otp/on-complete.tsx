@@ -1,10 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {InputOTPProps} from "@vezham/react-v3";
+
 import {Button, Form, InputOTP, Label, Spinner} from "@vezham/react-v3";
 import React from "react";
 
-export function OnComplete() {
+export function OnComplete(props: Partial<InputOTPProps>) {
   const [value, setValue] = React.useState("");
   const [isComplete, setIsComplete] = React.useState(false);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
@@ -30,7 +32,7 @@ export function OnComplete() {
   return (
     <Form className="flex w-[280px] flex-col gap-2" onSubmit={handleSubmit}>
       <Label>Verify account</Label>
-      <InputOTP
+      <InputOTP {...props}
         maxLength={6}
         value={value}
         onComplete={handleComplete}

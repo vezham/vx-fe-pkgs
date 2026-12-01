@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {SegmentProps} from "@vezham/react-pro-v3/segment";
+
 import {Segment} from "@vezham/react-pro-v3";
 
 const tabs = [
@@ -13,9 +15,9 @@ const tabs = [
   {id: "all", label: "ALL"},
 ];
 
-export function Ghost() {
+export function Ghost(props: Partial<SegmentProps>) {
   return (
-    <Segment defaultSelectedKey="mtd" size="sm" variant="ghost">
+    <Segment defaultSelectedKey="mtd" size="sm" variant="ghost" {...props}>
       {tabs.map((tab) => (
         <Segment.Item key={tab.id} id={tab.id}>
           {tab.label}

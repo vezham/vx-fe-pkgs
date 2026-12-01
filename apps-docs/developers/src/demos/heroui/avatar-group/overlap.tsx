@@ -2,6 +2,7 @@
 import type {ReactNode} from "react";
 
 import {Avatar, AvatarGroup} from "@vezham/react-v3";
+import type {AvatarGroupProps} from "@vezham/react-v3";
 
 const STRIPE_STYLES = `
 @keyframes ag-stripes {
@@ -31,9 +32,9 @@ function StripeBackdrop({children}: {children: ReactNode}) {
   );
 }
 
-function DemoGroup({overlap}: {overlap: "clip" | "ring"}) {
+function DemoGroup({overlap, size = "lg"}: {overlap: "clip" | "ring"; size?: AvatarGroupProps["size"]}) {
   return (
-    <AvatarGroup overlap={overlap} size="lg">
+    <AvatarGroup overlap={overlap} size={size}>
       <Avatar>
         <Avatar.Image
           alt="John"
@@ -59,20 +60,20 @@ function DemoGroup({overlap}: {overlap: "clip" | "ring"}) {
   );
 }
 
-export function Overlap() {
+export function Overlap(props: Pick<AvatarGroupProps, "size">) {
   return (
     <div className="flex flex-col items-start gap-6">
       <style>{STRIPE_STYLES}</style>
       <div className="flex flex-col gap-2">
         <p className="text-sm text-muted">clip</p>
         <StripeBackdrop>
-          <DemoGroup overlap="clip" />
+          <DemoGroup overlap="clip" {...props} />
         </StripeBackdrop>
       </div>
       <div className="flex flex-col gap-2">
         <p className="text-sm text-muted">ring</p>
         <StripeBackdrop>
-          <DemoGroup overlap="ring" />
+          <DemoGroup overlap="ring" {...props} />
         </StripeBackdrop>
       </div>
     </div>

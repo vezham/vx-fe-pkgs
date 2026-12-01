@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {RadioButtonGroupProps} from "@vezham/react-pro-v3/radio-button-group";
+
 import {Description, Label} from "@vezham/react-v3";
 import {useState} from "react";
 
@@ -12,12 +14,12 @@ const plans = [
   {description: "For large organizations at scale", price: 45, value: "enterprise"},
 ];
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<RadioButtonGroupProps, "layout">>) {
   const [value, setValue] = useState("pro");
 
   return (
     <div className="flex w-[min(360px,calc(100vw-2rem))] flex-col gap-4">
-      <RadioButtonGroup
+      <RadioButtonGroup {...props}
         name="plan-controlled"
         value={value}
         variant="secondary"

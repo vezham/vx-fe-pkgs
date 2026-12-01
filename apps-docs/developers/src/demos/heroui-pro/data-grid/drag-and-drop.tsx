@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
-import type {DataGridColumn, DataGridReorderEvent} from "@vezham/react-pro-v3";
+import type {DataGridColumn, DataGridProps, DataGridReorderEvent} from "@vezham/react-pro-v3";
 
 import {Chip} from "@vezham/react-v3";
 import {useState} from "react";
@@ -87,7 +87,7 @@ const statusLabelMap: Record<Task["status"], string> = {
   todo: "To Do",
 };
 
-export function DragAndDrop() {
+export function DragAndDrop(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize">) {
   const [tasks, setTasks] = useState(initialTasks);
 
   const columns: DataGridColumn<Task>[] = [
@@ -134,6 +134,7 @@ export function DragAndDrop() {
         Drag rows to reorder. Use keyboard (Enter to grab, arrows to move, Enter to drop).
       </p>
       <DataGrid
+        {...props}
         aria-label="Task backlog"
         columns={columns}
         data={tasks}

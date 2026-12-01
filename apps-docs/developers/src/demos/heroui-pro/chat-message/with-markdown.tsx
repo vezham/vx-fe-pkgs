@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ChatMessageAssistantProps} from "@vezham/react-pro-v3/chat-message";
+
 import {ChatMessage} from "@vezham/react-pro-v3";
 import {Markdown} from "@vezham/react-pro-v3/markdown";
 
@@ -12,7 +14,7 @@ export type ChatStatus = "ready" | "streaming";
 
 The UI stays presentation-only. Your SDK owns the message array.`;
 
-export function WithMarkdown() {
+export function WithMarkdown(props: Partial<ChatMessageAssistantProps>) {
   return (
     <div className="mx-auto flex w-full max-w-[714px] flex-col gap-8">
       <ChatMessage.User>
@@ -21,7 +23,7 @@ export function WithMarkdown() {
         </ChatMessage.Bubble>
       </ChatMessage.User>
 
-      <ChatMessage.Assistant>
+      <ChatMessage.Assistant {...props}>
         <ChatMessage.Avatar alt="Assistant" fallback="AI" />
         <ChatMessage.Body>
           <ChatMessage.Content>

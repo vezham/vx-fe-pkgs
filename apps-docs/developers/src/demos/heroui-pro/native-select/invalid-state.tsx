@@ -1,14 +1,16 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NativeSelectProps} from "@vezham/react-pro-v3";
+
 import {FieldError, Label} from "@vezham/react-v3";
 
 import {NativeSelect} from "@vezham/react-pro-v3";
 
-export function InvalidState() {
+export function InvalidState(props: Partial<NativeSelectProps>) {
   return (
     <div className="w-[220px]">
-      <NativeSelect isInvalid className="w-full">
+      <NativeSelect {...props} className="w-full">
         <Label>Status</Label>
         <NativeSelect.Trigger name="status">
           <NativeSelect.Option value="">Select status</NativeSelect.Option>

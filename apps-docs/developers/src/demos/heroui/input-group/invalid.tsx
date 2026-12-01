@@ -1,15 +1,17 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {InputGroupProps} from "@vezham/react-v3";
+
 import {Envelope} from "@gravity-ui/icons";
 import {FieldError, InputGroup, Label, TextField} from "@vezham/react-v3";
 
-export function Invalid() {
+export function Invalid(props: Partial<InputGroupProps>) {
   return (
     <div className="flex flex-col gap-4">
       <TextField isInvalid isRequired className="w-full max-w-[280px]" name="email">
         <Label>Email address</Label>
-        <InputGroup>
+        <InputGroup {...props}>
           <InputGroup.Prefix>
             <Envelope className="size-4 text-muted" />
           </InputGroup.Prefix>
@@ -19,7 +21,7 @@ export function Invalid() {
       </TextField>
       <TextField isInvalid isRequired className="w-full max-w-[280px]" name="price">
         <Label>Set a price</Label>
-        <InputGroup>
+        <InputGroup {...props}>
           <InputGroup.Prefix>$</InputGroup.Prefix>
           <InputGroup.Input className="w-full max-w-[200px]" placeholder="0" type="number" />
           <InputGroup.Suffix>USD</InputGroup.Suffix>

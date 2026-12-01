@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {HoloCardProps} from "@vezham/react-pro-v3";
+
 import type {CSSProperties} from "react";
 
 import {HoloCard} from "@vezham/react-pro-v3";
@@ -31,11 +33,11 @@ const compact = {
   "--holo-card-width": "150px",
 } as CSSProperties;
 
-export function CustomGradient() {
+export function CustomGradient(props: Partial<HoloCardProps>) {
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
       {CARDS.map(({gradient, label}) => (
-        <HoloCard key={label} gradient={gradient} style={compact}>
+        <HoloCard {...props} key={label} gradient={gradient} style={compact}>
           <HoloCard.Rotator>
             <HoloCard.Frame>
               <HoloCard.Surface>

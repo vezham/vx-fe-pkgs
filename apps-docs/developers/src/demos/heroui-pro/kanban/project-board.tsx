@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
-import type {UseKanbanReturn} from "@vezham/react-pro-v3";
+import type {KanbanProps, UseKanbanReturn} from "@vezham/react-pro-v3";
 
 import {Ellipsis, Plus} from "@gravity-ui/icons";
 import {Avatar, Button, ProgressBar} from "@vezham/react-v3";
@@ -257,7 +257,7 @@ function ProjectColumn({column, kanban}: {column: string; kanban: UseKanbanRetur
   );
 }
 
-export function ProjectBoard() {
+export function ProjectBoard(props: Partial<Pick<KanbanProps, "size">>) {
   const kanban = useKanban<ProjectTask>({
     getColumn: (item) => item.status,
     initialItems: projectTasks,
@@ -265,7 +265,7 @@ export function ProjectBoard() {
   });
 
   return (
-    <Kanban>
+    <Kanban {...props}>
       {projectColumns.map((col) => (
         <ProjectColumn key={col} column={col} kanban={kanban} />
       ))}

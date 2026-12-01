@@ -1,11 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {FormProps} from "@vezham/react-v3";
+
 import {Button, Form, Input, Label, TextField} from "@vezham/react-v3";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<FormProps>) {
   return (
-    <Form
+    <Form {...props}
       className="flex w-80 flex-col gap-3 rounded-xl border border-border/80 bg-surface p-4 shadow-sm"
       onSubmit={(e) => e.preventDefault()}
     >

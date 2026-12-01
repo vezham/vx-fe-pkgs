@@ -2,10 +2,11 @@
 "use client";
 
 import {Breadcrumbs} from "@vezham/react-v3";
+import type {BreadcrumbsProps} from "@vezham/react-v3";
 
-export function CustomStyles() {
+export function CustomStyles(props: BreadcrumbsProps) {
   return (
-    <Breadcrumbs className="rounded-lg bg-default-soft px-3 py-2">
+    <Breadcrumbs className="rounded-lg bg-default-soft px-3 py-2" {...props}>
       <Breadcrumbs.Item className="text-muted hover:text-accent" href="#">
         Home
       </Breadcrumbs.Item>

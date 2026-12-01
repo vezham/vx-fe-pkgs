@@ -1,15 +1,17 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {PaginationProps} from "@vezham/react-v3";
+
 import {Pagination} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function PaginationDisabled() {
+export function PaginationDisabled(props: Partial<PaginationProps>) {
   const [page, setPage] = useState(1);
   const totalPages = 3;
 
   return (
-    <Pagination className="justify-center">
+    <Pagination {...props} className="justify-center">
       <Pagination.Content>
         <Pagination.Item>
           <Pagination.Previous isDisabled onPress={() => setPage((p) => p - 1)}>

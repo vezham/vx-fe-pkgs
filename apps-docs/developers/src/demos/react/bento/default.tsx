@@ -1,13 +1,16 @@
 import { Layers, Palette } from '@vezham/icons-react'
 import { Bento } from '@vezham/react/layouts/bento'
+import type { BentoCardProps } from '@vezham/react/layouts/bento'
 
-export const Default = () => (
+export function Default(props: Pick<BentoCardProps, 'headingAs'>) {
+  return (
   <Bento className="w-full">
     <Bento.Card
       className="md:col-span-2"
       eyebrow="Components"
       title="Build faster."
       headingAs="h3"
+      {...props}
       description="Reusable components for your next interface."
       icon={<Layers size={28} aria-hidden="true" />}
       action={<Bento.Action href="#" aria-label="Explore components" />}>
@@ -26,4 +29,5 @@ export const Default = () => (
       action={<Bento.Action href="#" aria-label="Explore design tokens" />}
     />
   </Bento>
-)
+  )
+}

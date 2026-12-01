@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
-import type {DataGridColumn} from "@vezham/react-pro-v3";
+import type {DataGridColumn, DataGridProps} from "@vezham/react-pro-v3";
 import type {Selection} from "react-aria-components/GridList";
 
 import {Archive, ArrowDownToLine, CircleFill, Pencil, TrashBin, Xmark} from "@gravity-ui/icons";
@@ -90,7 +90,7 @@ function formatDate(dateStr: string) {
   });
 }
 
-export function BulkActions() {
+export function BulkActions(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize">) {
   const [employees, setEmployees] = useState(initialEmployees);
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
 
@@ -180,6 +180,7 @@ export function BulkActions() {
   return (
     <div className="w-full max-w-4xl">
       <DataGrid
+        {...props}
         showSelectionCheckboxes
         aria-label="Employees"
         columns={columns}

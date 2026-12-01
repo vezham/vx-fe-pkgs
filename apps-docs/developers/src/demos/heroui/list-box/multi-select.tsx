@@ -1,10 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {ListBoxProps} from "@vezham/react-v3";
+
 import {Avatar, Description, Label, ListBox, Surface} from "@vezham/react-v3";
 
-export function MultiSelect() {
+export function MultiSelect(props: Partial<Pick<ListBoxProps<object>, "variant">>) {
   return (
     <Surface className="w-[256px] rounded-3xl shadow-surface">
-      <ListBox aria-label="Users" selectionMode="multiple">
+      <ListBox {...props} aria-label="Users" selectionMode="multiple">
         <ListBox.Item id="1" textValue="Bob">
           <Avatar size="sm">
             <Avatar.Image

@@ -1,15 +1,17 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ModelSelectorProps} from "@vezham/react-pro-v3";
+
 import {ModelSelector} from "@vezham/react-pro-v3";
 
 import models from "./models";
 
 const providers = [...new Set(models.map((model) => model.provider))];
 
-export function EffortLevels() {
+export function EffortLevels(props: Partial<ModelSelectorProps>) {
   return (
-    <ModelSelector defaultEffort="max" defaultValue="claude-sonnet-5-5" models={models}>
+    <ModelSelector {...props} defaultEffort="max" defaultValue="claude-sonnet-5-5" models={models}>
       <ModelSelector.Trigger />
       <ModelSelector.Popover>
         <ModelSelector.List>

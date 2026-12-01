@@ -1,6 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Check, Star} from "@gravity-ui/icons";
 import {Button, Card} from "@vezham/react-v3";
+import type {CardProps} from "@vezham/react-v3";
 
 const PRO_FEATURES = [
   "Unlimited projects and collaborators",
@@ -8,9 +9,9 @@ const PRO_FEATURES = [
   "Advanced analytics and exports",
 ] as const;
 
-export function CustomStyles() {
+export function CustomStyles(props: CardProps) {
   return (
-    <Card className="relative w-full max-w-md overflow-hidden border border-accent/20 bg-linear-to-br from-accent/12 via-surface to-surface-secondary shadow-lg shadow-accent/10 dark:border-accent/30 dark:from-accent/20 dark:via-surface dark:to-accent/8 dark:shadow-accent/5">
+    <Card className="relative w-full max-w-md overflow-hidden border border-accent/20 bg-linear-to-br from-accent/12 via-surface to-surface-secondary shadow-lg shadow-accent/10 dark:border-accent/30 dark:from-accent/20 dark:via-surface dark:to-accent/8 dark:shadow-accent/5" {...props}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-12 -right-12 size-40 rounded-full bg-accent/20 blur-3xl dark:bg-accent/30"

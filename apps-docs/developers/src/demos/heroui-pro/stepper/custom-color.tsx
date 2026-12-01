@@ -1,11 +1,13 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {StepperProps} from "@vezham/react-pro-v3/stepper";
+
 import {Stepper} from "@vezham/react-pro-v3";
 
 const steps = [{title: "Cart"}, {title: "Shipping"}, {title: "Payment"}, {title: "Confirmation"}];
 
-export function CustomColor() {
+export function CustomColor(props: Partial<Pick<StepperProps, "orientation" | "size">>) {
   return (
     <div className="flex flex-col gap-6">
       {(
@@ -50,7 +52,7 @@ export function CustomColor() {
         <div key={label} className="flex flex-col gap-1.5">
           <span className="text-muted text-xs font-medium">{label}</span>
           <div className="w-[500px]">
-            <Stepper currentStep={2} style={vars as React.CSSProperties}>
+            <Stepper currentStep={2} style={vars as React.CSSProperties} {...props} >
               {steps.map((s) => (
                 <Stepper.Step key={s.title}>
                   <Stepper.Indicator />

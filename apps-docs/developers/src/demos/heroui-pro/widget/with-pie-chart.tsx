@@ -13,11 +13,11 @@ const browserData = [
   {name: "Edge", value: 9},
 ];
 
-export function WithPieChart() {
+export function WithPieChart(props: {children: string}) {
   return (
     <Widget className="w-full max-w-[360px]">
       <Widget.Header>
-        <Widget.Title>Browser Usage</Widget.Title>
+        <Widget.Title {...props} />
       </Widget.Header>
       <Widget.Content className="flex flex-col items-center gap-4">
         <PieChart height={200}>

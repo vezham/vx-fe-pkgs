@@ -2,6 +2,7 @@
 "use client";
 
 import {Carousel} from "@vezham/react-pro-v3/carousel";
+import type {CarouselProps} from "@vezham/react-pro-v3/carousel";
 
 const images = [
   {
@@ -30,10 +31,10 @@ const images = [
   },
 ];
 
-export function Default() {
+export function Default(props: Partial<CarouselProps>) {
   return (
     <div className="w-full max-w-sm">
-      <Carousel opts={{loop: true}}>
+      <Carousel opts={{loop: true}} {...props}>
         <Carousel.Content>
           {images.map((image, i) => (
             <Carousel.Item key={i}>

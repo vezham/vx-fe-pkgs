@@ -38,6 +38,7 @@ import {
 import {Avatar, Breadcrumbs, Button, Chip, Dropdown, Kbd, Label} from "@vezham/react-v3";
 
 import {Sidebar, useSidebar} from "@vezham/react-pro-v3";
+import type {SidebarProviderProps} from "@vezham/react-pro-v3/sidebar";
 
 const SidebarStoryHeader = ({
   items,
@@ -465,9 +466,9 @@ const AgentHubInner = ({idPrefix}: {idPrefix: string}) => {
   );
 };
 
-export function AgentHub() {
+export function AgentHub(props: Partial<SidebarProviderProps>) {
   return (
-    <Sidebar.Provider>
+    <Sidebar.Provider {...props}>
       <Sidebar style={{"--spacing": "0.2rem"} as CSSProperties}>
         <AgentHubInner idPrefix="agent-hub" />
         <Sidebar.Rail />

@@ -4,6 +4,7 @@
 import {Card} from "@vezham/react-v3";
 
 import {LineChart} from "@vezham/react-pro-v3/line-chart";
+import type {LineChartRootProps} from "@vezham/react-pro-v3/line-chart";
 
 const monthlyRevenue = [
   {month: "Jan", revenue: 4200},
@@ -20,14 +21,14 @@ const monthlyRevenue = [
   {month: "Dec", revenue: 11500},
 ];
 
-export function WithDots() {
+export function WithDots(props: Partial<LineChartRootProps>) {
   return (
     <Card className="w-[520px] rounded-2xl">
       <Card.Header>
         <Card.Title className="text-base">Monthly Revenue</Card.Title>
       </Card.Header>
       <Card.Content>
-        <LineChart data={monthlyRevenue} height={200}>
+        <LineChart data={monthlyRevenue} height={200} {...props}>
           <LineChart.Grid vertical={false} />
           <LineChart.XAxis dataKey="month" tickMargin={8} />
           <LineChart.YAxis tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`} width={40} />

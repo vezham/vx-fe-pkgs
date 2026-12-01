@@ -35,10 +35,10 @@ type MyButtonVariants = VariantProps<typeof myButtonVariants>;
 export type MyButtonProps = Omit<ButtonProps, "className"> &
   MyButtonVariants & {className?: string};
 
-function CustomButton({className, radius, variant, ...props}: MyButtonProps) {
-  return <Button className={myButtonVariants({className, radius, variant})} {...props} />;
+function CustomButton({className, radius, variant, ...buttonProps}: MyButtonProps) {
+  return <Button className={myButtonVariants({className, radius, variant})} {...buttonProps} />;
 }
 
-export function CustomVariants() {
-  return <CustomButton>Custom Button</CustomButton>;
+export function CustomVariants(props: MyButtonProps) {
+  return <CustomButton {...props}>Custom Button</CustomButton>;
 }

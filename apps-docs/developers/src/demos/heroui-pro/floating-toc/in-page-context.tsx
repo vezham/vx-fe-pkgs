@@ -4,6 +4,7 @@
 import {useState} from "react";
 
 import {FloatingToc} from "@vezham/react-pro-v3";
+import type {FloatingTocProps} from "@vezham/react-pro-v3";
 
 const sections = [
   {
@@ -33,7 +34,7 @@ const sections = [
   },
 ];
 
-export function InPageContext() {
+export function InPageContext(props: Partial<Pick<FloatingTocProps, "placement">>) {
   const [activeId, setActiveId] = useState("intro");
 
   return (
@@ -52,7 +53,7 @@ export function InPageContext() {
       </div>
 
       <div className="absolute top-1/2 right-3 -translate-y-1/2">
-        <FloatingToc>
+        <FloatingToc {...props}>
           <FloatingToc.Trigger aria-label="Table of contents">
             {sections.map((section) => (
               <FloatingToc.Bar key={section.id} active={section.id === activeId} />

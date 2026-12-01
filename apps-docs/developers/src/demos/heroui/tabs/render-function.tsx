@@ -1,14 +1,16 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {TabsProps} from "@vezham/react-v3";
+
 import {Tabs} from "@vezham/react-v3";
 import type {ComponentProps} from "react";
 
-const Link = (props: ComponentProps<"a">) => <a {...props} />;
+const Link = (linkProps: ComponentProps<"a">) => <a {...linkProps} />;
 
-export function RenderFunction() {
+export function RenderFunction(props: TabsProps) {
   return (
-    <Tabs className="w-full max-w-md" render={(props) => <div {...props} data-custom="foo" />}>
+    <Tabs {...props} className="w-full max-w-md" render={(renderProps) => <div {...renderProps} data-custom="foo" />}>
       <Tabs.ListContainer>
         <Tabs.List aria-label="Options">
           <Tabs.Tab

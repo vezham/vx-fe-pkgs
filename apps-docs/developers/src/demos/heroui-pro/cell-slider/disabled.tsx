@@ -1,9 +1,11 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CellSliderProps} from "@vezham/react-pro-v3/cell-slider";
+
 import {CellSlider} from "@vezham/react-pro-v3";
 
-export function Disabled() {
+export function Disabled(props: Partial<Pick<CellSliderProps, "variant">>) {
   return (
     <div className="flex w-[252px] flex-col gap-2">
       <CellSlider
@@ -13,8 +15,7 @@ export function Disabled() {
         formatOptions={{maximumFractionDigits: 2, minimumFractionDigits: 2}}
         maxValue={1}
         minValue={0}
-        step={0.01}
-      >
+        step={0.01} {...props} >
         <CellSlider.Track>
           <CellSlider.Fill />
           <CellSlider.Thumb />
@@ -29,8 +30,7 @@ export function Disabled() {
         formatOptions={{maximumFractionDigits: 2, minimumFractionDigits: 2}}
         maxValue={1}
         minValue={0}
-        step={0.01}
-      >
+        step={0.01} {...props} >
         <CellSlider.Track>
           <CellSlider.Fill />
           <CellSlider.Thumb />

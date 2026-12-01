@@ -2,11 +2,12 @@
 "use client";
 
 import {NativeSelect} from "@vezham/react-pro-v3";
+import type {NativeSelectProps} from "@vezham/react-pro-v3";
 
-export function Default() {
+export function Default(props: Partial<NativeSelectProps>) {
   return (
     <div className="w-full max-w-[220px]">
-      <NativeSelect className="w-full">
+      <NativeSelect {...props} className="w-full">
         <NativeSelect.Trigger>
           <NativeSelect.Option value="">Select status</NativeSelect.Option>
           <NativeSelect.Option value="todo">Todo</NativeSelect.Option>

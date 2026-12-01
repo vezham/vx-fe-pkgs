@@ -15,10 +15,12 @@ import {
 import {Avatar, Breadcrumbs, Button, Chip, Dropdown, Label, Separator} from "@vezham/react-v3";
 
 import {AppLayout, Navbar, Sidebar} from "@vezham/react-pro-v3";
+import type {AppLayoutProps} from "@vezham/react-pro-v3";
 
-export function Offcanvas() {
+export function Offcanvas(props: Partial<Pick<AppLayoutProps, "reduceMotion" | "sidebarResizable" | "asideResizable">>) {
   return (
     <AppLayout
+      {...props}
       navbar={<OffcanvasNavbar />}
       sidebar={<OffcanvasSidebar />}
       sidebarCollapsible="offcanvas"

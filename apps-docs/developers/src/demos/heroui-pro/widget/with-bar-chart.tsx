@@ -37,11 +37,11 @@ const requestsData = [
   {date: "2025-09-30", requests: 380},
 ];
 
-export function WithBarChart() {
+export function WithBarChart(props: {children: string}) {
   return (
     <Widget className="w-full max-w-[520px]">
       <Widget.Header>
-        <Widget.Title>Requests Over Time</Widget.Title>
+        <Widget.Title {...props} />
         <Widget.Legend>
           <Widget.LegendItem color="var(--chart-3)">Requests</Widget.LegendItem>
         </Widget.Legend>

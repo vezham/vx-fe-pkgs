@@ -1,13 +1,15 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {ListBoxProps} from "@vezham/react-v3";
+
 import type {Selection} from "@vezham/react-v3";
 
 import {Check} from "@gravity-ui/icons";
 import {Avatar, Description, Label, ListBox, Surface} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<ListBoxProps<object>, "variant">>) {
   const [selected, setSelected] = useState<Selection>(new Set(["1"]));
 
   const selectedItems = Array.from(selected);
@@ -15,7 +17,7 @@ export function Controlled() {
   return (
     <div className="space-y-4">
       <Surface className="w-[256px] rounded-3xl shadow-surface">
-        <ListBox
+        <ListBox {...props}
           aria-label="Users"
           selectedKeys={selected}
           selectionMode="multiple"

@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {StepperProps} from "@vezham/react-pro-v3/stepper";
+
 import {Button} from "@vezham/react-v3";
 import {useState} from "react";
 
@@ -13,14 +15,14 @@ const steps = [
   {description: "Review and confirm", title: "Review"},
 ];
 
-export function ControlledVertical() {
+export function ControlledVertical(props: Partial<Pick<StepperProps, "orientation" | "size">>) {
   const [step, setStep] = useState(0);
   const totalSteps = steps.length;
 
   return (
     <div className="flex w-full gap-8">
       <div className="w-[200px]">
-        <Stepper currentStep={step} orientation="vertical" onStepChange={setStep}>
+        <Stepper currentStep={step} orientation="vertical" onStepChange={setStep} {...props} >
           {steps.map((s) => (
             <Stepper.Step key={s.title}>
               <Stepper.Indicator />

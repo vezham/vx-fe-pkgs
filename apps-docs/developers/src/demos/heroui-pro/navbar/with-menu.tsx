@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NavbarProps} from "@vezham/react-pro-v3/navbar";
+
 import {Bell, Gear, House, Magnifier, Persons} from "@gravity-ui/icons";
 import {Avatar} from "@vezham/react-v3";
 import {useState} from "react";
@@ -67,12 +69,12 @@ const sections = [
   },
 ];
 
-export function WithMenu() {
+export function WithMenu(props: Partial<Pick<NavbarProps, "size">>) {
   const [currentItem, setCurrentItem] = useState("#dashboard");
 
   return (
     <div className="bg-background w-full overflow-visible">
-      <Navbar defaultMenuOpen position="static" shouldBlockScroll={false}>
+      <Navbar {...props} defaultMenuOpen position="static" shouldBlockScroll={false}>
         <Navbar.Header>
           <Navbar.Brand>
             <BrandLogo />

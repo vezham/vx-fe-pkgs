@@ -6,6 +6,7 @@ import {Button, Chip, CloseButton, Kbd} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {Command, EmptyState} from "@vezham/react-pro-v3";
+import type {CommandBackdropProps} from "@vezham/react-pro-v3/command";
 
 function MultipleSearchTermsContent() {
   return (
@@ -126,7 +127,7 @@ function MultipleSearchTermsContent() {
   );
 }
 
-export function MultipleSearchTerms() {
+export function MultipleSearchTerms(props: Partial<Pick<CommandBackdropProps, "variant" | "isDismissable">>) {
   const [isOpen, setOpen] = useState(false);
 
   return (
@@ -139,7 +140,7 @@ export function MultipleSearchTerms() {
         </Kbd>
       </Button>
       <Command>
-        <Command.Backdrop isOpen={isOpen} onOpenChange={setOpen}>
+        <Command.Backdrop isOpen={isOpen} onOpenChange={setOpen} {...props}>
           <Command.Container size="lg">
             <Command.Dialog>
               <MultipleSearchTermsContent />

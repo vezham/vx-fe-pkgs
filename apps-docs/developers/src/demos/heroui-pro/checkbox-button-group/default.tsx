@@ -4,6 +4,7 @@
 import {Description, Label} from "@vezham/react-v3";
 
 import {CheckboxButtonGroup} from "@vezham/react-pro-v3";
+import type {CheckboxButtonGroupProps} from "@vezham/react-pro-v3";
 
 const features = [
   {description: "Real-time threat detection and prevention", value: "security"},
@@ -11,9 +12,9 @@ const features = [
   {description: "Usage reports and performance dashboards", value: "analytics"},
 ];
 
-export function Default() {
+export function Default(props: Partial<Pick<CheckboxButtonGroupProps, "layout">>) {
   return (
-    <CheckboxButtonGroup
+    <CheckboxButtonGroup {...props}
       className="w-[360px]"
       defaultValue={["security", "storage"]}
       name="features"

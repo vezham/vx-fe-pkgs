@@ -6,6 +6,7 @@ import {Button, Kbd} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {Command} from "@vezham/react-pro-v3";
+import type {CommandBackdropProps} from "@vezham/react-pro-v3/command";
 
 function ShortcutKbd({keys}: {keys: string[]}) {
   return (
@@ -22,7 +23,7 @@ function ShortcutKbd({keys}: {keys: string[]}) {
   );
 }
 
-export function Clean() {
+export function Clean(props: Partial<Pick<CommandBackdropProps, "variant" | "isDismissable">>) {
   const [isOpen, setOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [pages, setPages] = useState<string[]>(["home"]);
@@ -40,6 +41,7 @@ export function Clean() {
       </Button>
       <Command>
         <Command.Backdrop
+          {...props}
           isOpen={isOpen}
           onOpenChange={(open) => {
             setOpen(open);

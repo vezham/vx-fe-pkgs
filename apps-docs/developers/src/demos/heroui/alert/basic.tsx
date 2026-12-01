@@ -1,11 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Alert, Button, CloseButton, Spinner} from "@vezham/react-v3";
+import type {AlertProps} from "@vezham/react-v3";
 
-export function Basic() {
+export function Basic(props: Partial<AlertProps>) {
   return (
     <div className="grid w-full max-w-xl gap-4">
       {/* Default - General information */}
-      <Alert>
+      <Alert {...props}>
         <Alert.Indicator />
         <Alert.Content>
           <Alert.Title>New features available</Alert.Title>
@@ -17,7 +18,7 @@ export function Basic() {
       </Alert>
 
       {/* Accent - Important information with action */}
-      <Alert status="accent">
+      <Alert status="accent" {...props}>
         <Alert.Indicator />
         <Alert.Content>
           <Alert.Title>Update available</Alert.Title>
@@ -35,7 +36,7 @@ export function Basic() {
       </Alert>
 
       {/* Danger - Error with detailed steps */}
-      <Alert status="danger">
+      <Alert status="danger" {...props}>
         <Alert.Indicator />
         <Alert.Content>
           <Alert.Title>Unable to connect to server</Alert.Title>
@@ -57,7 +58,7 @@ export function Basic() {
       </Alert>
 
       {/* Without description */}
-      <Alert status="success">
+      <Alert status="success" {...props}>
         <Alert.Indicator />
         <Alert.Content>
           <Alert.Title>Profile updated successfully</Alert.Title>
@@ -66,7 +67,7 @@ export function Basic() {
       </Alert>
 
       {/* Custom indicator - Loading state */}
-      <Alert status="accent">
+      <Alert status="accent" {...props}>
         <Alert.Indicator>
           <Spinner size="sm" />
         </Alert.Indicator>
@@ -79,7 +80,7 @@ export function Basic() {
       </Alert>
 
       {/* Without close button */}
-      <Alert status="warning">
+      <Alert status="warning" {...props}>
         <Alert.Indicator />
         <Alert.Content>
           <Alert.Title>Scheduled maintenance</Alert.Title>

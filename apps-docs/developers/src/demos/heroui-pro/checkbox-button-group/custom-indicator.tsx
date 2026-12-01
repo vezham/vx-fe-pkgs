@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CheckboxButtonGroupProps} from "@vezham/react-pro-v3/checkbox-button-group";
+
 import CircleCheckFill from "@gravity-ui/icons/CircleCheckFill";
 import {Description, Label} from "@vezham/react-v3";
 
@@ -16,12 +18,11 @@ const notifications = [
   {description: "Promotions, deals, and special offers", subscribers: 2300, value: "marketing"},
 ];
 
-export function CustomIndicator() {
+export function CustomIndicator(props: Partial<Pick<CheckboxButtonGroupProps, "layout">>) {
   return (
-    <CheckboxButtonGroup
+    <CheckboxButtonGroup {...props}
       className="w-full max-w-3xl grid-cols-3"
       defaultValue={["product-updates", "security-alerts"]}
-      layout="grid"
       name="notifications"
       variant="secondary"
     >

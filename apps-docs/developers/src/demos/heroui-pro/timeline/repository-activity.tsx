@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {TimelineProps} from "@vezham/react-pro-v3/timeline";
+
 import {
   CirclePlus,
   CodeCommits,
@@ -64,7 +66,7 @@ const repositoryActivity = [
   },
 ] as const;
 
-export function RepositoryActivity() {
+export function RepositoryActivity(props: Partial<TimelineProps>) {
   return (
     <div className="w-full max-w-[620px] min-w-0">
       <div className="mb-4 flex items-center gap-4">
@@ -72,7 +74,7 @@ export function RepositoryActivity() {
         <div className="bg-separator h-px flex-1" />
       </div>
 
-      <Timeline size="sm">
+      <Timeline size="sm" {...props}>
         {repositoryActivity.map((event) => {
           const Icon = event.icon;
 

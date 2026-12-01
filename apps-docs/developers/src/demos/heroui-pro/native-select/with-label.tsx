@@ -1,14 +1,16 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NativeSelectProps} from "@vezham/react-pro-v3";
+
 import {Description, Label} from "@vezham/react-v3";
 
 import {NativeSelect} from "@vezham/react-pro-v3";
 
-export function WithLabel() {
+export function WithLabel(props: Partial<NativeSelectProps>) {
   return (
     <div className="w-[220px]">
-      <NativeSelect fullWidth>
+      <NativeSelect {...props}>
         <Label>Status</Label>
         <NativeSelect.Trigger name="status">
           <NativeSelect.Option value="">Select status</NativeSelect.Option>

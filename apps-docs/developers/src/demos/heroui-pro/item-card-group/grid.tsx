@@ -4,11 +4,12 @@
 import {Globe, Key as KeyIcon, Palette, Person} from "@gravity-ui/icons";
 
 import {ItemCard, ItemCardGroup} from "@vezham/react-pro-v3";
+import type {ItemCardGroupProps} from "@vezham/react-pro-v3";
 
-export function Grid() {
+export function Grid(props: Partial<Pick<ItemCardGroupProps, "layout">>) {
   return (
     <div className="w-[600px] rounded-2xl p-6">
-      <ItemCardGroup layout="grid">
+      <ItemCardGroup layout="grid" {...props}>
         <ItemCard>
           <ItemCard.Icon>
             <Person />

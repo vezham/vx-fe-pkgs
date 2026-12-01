@@ -7,6 +7,7 @@ import {Book, Copy, EllipsisVertical, FolderOpen, TrashBin} from "@gravity-ui/ic
 import {Breadcrumbs, Dropdown, Label} from "@vezham/react-v3";
 
 import {Sidebar} from "@vezham/react-pro-v3";
+import type {SidebarProviderProps} from "@vezham/react-pro-v3/sidebar";
 
 const docsSections = [
   {
@@ -82,9 +83,9 @@ const SidebarItemActions = ({label}: {label: string}) => (
   </Dropdown>
 );
 
-export function CollapsibleGroups() {
+export function CollapsibleGroups(props: Partial<SidebarProviderProps>) {
   return (
-    <Sidebar.Provider collapsible="offcanvas">
+    <Sidebar.Provider collapsible="offcanvas" {...props}>
       <Sidebar>
         <Sidebar.Header>
           <div className="flex items-center gap-3 px-1 py-2">

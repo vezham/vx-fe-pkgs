@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {FileTreeProps} from "@vezham/react-pro-v3";
+
 import {Code, CurlyBrackets, FileCode, FileText, Folder, FolderOpen, Gear} from "@gravity-ui/icons";
 
 import {FileTree} from "@vezham/react-pro-v3";
@@ -8,12 +10,12 @@ import {FileTree} from "@vezham/react-pro-v3";
 const folderIcon = ({isExpanded}: {isExpanded: boolean}) =>
   isExpanded ? <FolderOpen /> : <Folder />;
 
-function IconsTree(props: Omit<React.ComponentProps<typeof FileTree>, "aria-label" | "children">) {
+function IconsTree(treeProps: Omit<React.ComponentProps<typeof FileTree>, "aria-label" | "children">) {
   return (
     <FileTree
       aria-label="Project with icons"
       defaultExpandedKeys={["src", "components", "utils"]}
-      {...props}
+      {...treeProps}
     >
       <FileTree.Item icon={folderIcon} id="src" textValue="src" title="src">
         <FileTree.Item icon={folderIcon} id="components" textValue="components" title="components">
@@ -60,13 +62,13 @@ function IconsTree(props: Omit<React.ComponentProps<typeof FileTree>, "aria-labe
   );
 }
 
-export function Sizes() {
+export function Sizes(props: Partial<Pick<FileTreeProps<object>, "size" | "reduceMotion">>) {
   return (
     <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-3">
       {(["sm", "md", "lg"] as const).map((size) => (
         <div key={size} className="flex min-w-0 flex-col gap-2">
           <span className="text-muted text-xs">{size}</span>
-          <IconsTree className="w-full" size={size} />
+          <IconsTree className="w-full" size={size} {...props} />
         </div>
       ))}
     </div>

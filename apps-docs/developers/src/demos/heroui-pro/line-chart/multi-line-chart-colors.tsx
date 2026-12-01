@@ -4,6 +4,7 @@
 import {Card} from "@vezham/react-v3";
 
 import {LineChart} from "@vezham/react-pro-v3/line-chart";
+import type {LineChartRootProps} from "@vezham/react-pro-v3/line-chart";
 
 const data = [
   {directTraffic: 800, month: "Jan", organic: 2000, paidAds: 1000, referral: 500},
@@ -20,7 +21,7 @@ const data = [
   {directTraffic: 3700, month: "Dec", organic: 15000, paidAds: 9500, referral: 5100},
 ];
 
-export function MultiLineChartColors() {
+export function MultiLineChartColors(props: Partial<LineChartRootProps>) {
   return (
     <Card className="w-[600px] rounded-2xl">
       <Card.Header className="flex-row items-center justify-between">
@@ -40,7 +41,7 @@ export function MultiLineChartColors() {
         </div>
       </Card.Header>
       <Card.Content>
-        <LineChart data={data} height={240}>
+        <LineChart data={data} height={240} {...props}>
           <LineChart.Grid vertical={false} />
           <LineChart.XAxis dataKey="month" tickMargin={8} />
           <LineChart.YAxis

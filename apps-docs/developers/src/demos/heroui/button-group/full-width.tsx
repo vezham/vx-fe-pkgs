@@ -1,11 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {TextAlignCenter, TextAlignLeft, TextAlignRight} from "@gravity-ui/icons";
 import {Button, ButtonGroup} from "@vezham/react-v3";
+import type {ButtonGroupProps} from "@vezham/react-v3";
 
-export function FullWidth() {
+export function FullWidth(props: ButtonGroupProps) {
   return (
     <div className="w-[400px] space-y-3">
-      <ButtonGroup fullWidth>
+      <ButtonGroup fullWidth {...props}>
         <Button>First</Button>
         <Button>
           <ButtonGroup.Separator />
@@ -16,7 +17,7 @@ export function FullWidth() {
           Third
         </Button>
       </ButtonGroup>
-      <ButtonGroup fullWidth>
+      <ButtonGroup fullWidth {...props}>
         <Button isIconOnly aria-label="Align left">
           <TextAlignLeft />
         </Button>

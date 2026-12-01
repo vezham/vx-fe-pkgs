@@ -5,8 +5,9 @@ import {Gear, TrashBin} from "@gravity-ui/icons";
 import {Button} from "@vezham/react-v3";
 
 import {PressableFeedback} from "@vezham/react-pro-v3";
+import type {ComponentProps} from "react";
 
-export function ProgressFeedbackSweep() {
+export function ProgressFeedbackSweep(props: Pick<ComponentProps<typeof PressableFeedback.ProgressFeedback>, "isDisabled">) {
   return (
     <div className="flex flex-col gap-6">
       <p className="text-muted text-xs">
@@ -15,6 +16,7 @@ export function ProgressFeedbackSweep() {
       <div className="flex flex-wrap gap-3">
         <Button variant="secondary">
           <PressableFeedback.ProgressFeedback
+            {...props}
             className="bg-accent text-accent-foreground"
             sweep="right"
           >
@@ -26,6 +28,7 @@ export function ProgressFeedbackSweep() {
         </Button>
         <Button variant="secondary">
           <PressableFeedback.ProgressFeedback
+            {...props}
             className="bg-accent text-accent-foreground"
             sweep="left"
           >
@@ -37,6 +40,7 @@ export function ProgressFeedbackSweep() {
         </Button>
         <Button variant="secondary">
           <PressableFeedback.ProgressFeedback
+            {...props}
             className="bg-accent text-accent-foreground"
             sweep="down"
           >
@@ -48,6 +52,7 @@ export function ProgressFeedbackSweep() {
         </Button>
         <Button variant="secondary">
           <PressableFeedback.ProgressFeedback
+            {...props}
             className="bg-accent text-accent-foreground"
             sweep="up"
           >
@@ -62,6 +67,7 @@ export function ProgressFeedbackSweep() {
       <div className="flex gap-3">
         <Button isIconOnly variant="secondary">
           <PressableFeedback.ProgressFeedback
+            {...props}
             className="bg-accent text-accent-foreground"
             sweep="up"
           >
@@ -71,6 +77,7 @@ export function ProgressFeedbackSweep() {
         </Button>
         <Button isIconOnly variant="secondary">
           <PressableFeedback.ProgressFeedback
+            {...props}
             className="bg-accent text-accent-foreground"
             sweep="down"
           >
@@ -80,6 +87,7 @@ export function ProgressFeedbackSweep() {
         </Button>
         <Button isIconOnly variant="secondary">
           <PressableFeedback.ProgressFeedback
+            {...props}
             className="bg-accent text-accent-foreground"
             sweep="left"
           >

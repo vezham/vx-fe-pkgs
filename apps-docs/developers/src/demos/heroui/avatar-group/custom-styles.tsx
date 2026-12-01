@@ -1,6 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Person} from "@gravity-ui/icons";
 import {Avatar, AvatarGroup} from "@vezham/react-v3";
+import type {AvatarGroupProps} from "@vezham/react-v3";
 
 const assignees = [
   {
@@ -20,7 +21,7 @@ const assignees = [
   },
 ] as const;
 
-export function CustomStyles() {
+export function CustomStyles(props: AvatarGroupProps) {
   return (
     <div className="inline-flex items-center gap-2.5 rounded-full border border-border/70 bg-surface/95 py-1 pr-3 pl-1 shadow-sm ring-1 ring-black/[0.04] dark:border-border/80 dark:bg-surface/90 dark:ring-white/10">
       <AvatarGroup
@@ -29,6 +30,7 @@ export function CustomStyles() {
         overlap="clip"
         role="group"
         size="sm"
+        {...props}
       >
         {assignees.map((user) => (
           <Avatar key={user.id}>

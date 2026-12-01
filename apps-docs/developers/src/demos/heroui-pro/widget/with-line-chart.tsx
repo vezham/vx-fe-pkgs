@@ -19,11 +19,11 @@ const trafficData = [
   {month: "Dec", organic: 15000, paidAds: 9000},
 ];
 
-export function WithLineChart() {
+export function WithLineChart(props: {children: string}) {
   return (
     <Widget className="w-full max-w-[520px]">
       <Widget.Header>
-        <Widget.Title>Traffic Sources</Widget.Title>
+        <Widget.Title {...props} />
         <Widget.Legend>
           <Widget.LegendItem color="var(--chart-3)">Organic</Widget.LegendItem>
           <Widget.LegendItem color="var(--chart-1)">Paid Ads</Widget.LegendItem>

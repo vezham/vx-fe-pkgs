@@ -3,13 +3,14 @@
 import type {} from "@tiptap/starter-kit";
 
 import {RichTextEditor} from "@vezham/react-pro-v3/rich-text-editor";
+import type {RichTextEditorProps} from "@vezham/react-pro-v3/rich-text-editor";
 
 import {BubbleToolbar, DefaultToolbar} from "./default-toolbar";
 import {featureOverview} from "./documents";
 
-export function Default() {
+export function Default(props: Partial<Pick<RichTextEditorProps, "variant" | "isDisabled" | "isReadOnly">>) {
   return (
-    <RichTextEditor className="w-[760px]" defaultValue={featureOverview}>
+    <RichTextEditor {...props} className="w-[760px]" defaultValue={featureOverview}>
       <RichTextEditor.Shell>
         <DefaultToolbar />
         <RichTextEditor.Content />

@@ -3,10 +3,11 @@
 
 import {PlanetEarth, Rocket, ShoppingBag, SquareArticle} from "@gravity-ui/icons";
 import {Tag, TagGroup} from "@vezham/react-v3";
+import type {TagGroupProps} from "@vezham/react-v3";
 
-export function TagGroupBasic() {
+export function TagGroupBasic(props: Partial<Pick<TagGroupProps, "size" | "variant">>) {
   return (
-    <TagGroup aria-label="Tags" selectionMode="single">
+    <TagGroup {...props} aria-label="Tags" selectionMode="single">
       <TagGroup.List>
         <Tag id="default-news">
           <SquareArticle />

@@ -2,6 +2,7 @@
 "use client";
 
 import {Comment} from "@gravity-ui/icons";
+import type {ChatListViewProps} from "@vezham/react-pro-v3";
 
 import {ChatListView} from "@vezham/react-pro-v3";
 
@@ -26,6 +27,8 @@ const THREADS = [
   },
 ] as const;
 
+type Thread = (typeof THREADS)[number];
+
 export function Default() {
   return (
     <div className="w-[480px]">
@@ -49,10 +52,10 @@ export function Default() {
   );
 }
 
-export function Compact() {
+export function Compact(props: Partial<ChatListViewProps<Thread>>) {
   return (
     <div className="w-[280px]">
-      <ChatListView aria-label="Recent chats" density="compact" items={THREADS}>
+      <ChatListView {...props} aria-label="Recent chats" items={THREADS}>
         {(thread) => (
           <ChatListView.Item id={thread.id} textValue={thread.title}>
             <ChatListView.ItemContent>

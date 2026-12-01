@@ -4,6 +4,7 @@
 import {CircleDollar} from "@gravity-ui/icons";
 
 import {ChartTooltip, TrendChip} from "@vezham/react-pro-v3";
+import type {TrendChipProps} from "@vezham/react-pro-v3";
 import {AreaChart} from "@vezham/react-pro-v3/area-chart";
 import {KPI} from "@vezham/react-pro-v3/kpi";
 
@@ -22,7 +23,7 @@ const revenue = [
   {month: "December", value: 21300},
 ];
 
-export function WithChartTooltip() {
+export function WithChartTooltip(props: Partial<TrendChipProps>) {
   return (
     <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2">
       <KPI>
@@ -42,7 +43,7 @@ export function WithChartTooltip() {
               value={21300}
             />
             <div className="flex items-center gap-1.5">
-              <TrendChip trend="up" variant="tertiary">
+              <TrendChip {...props} trend="up" variant="tertiary">
                 11.5%
                 <TrendChip.Suffix>last 30d</TrendChip.Suffix>
               </TrendChip>

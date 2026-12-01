@@ -129,6 +129,13 @@ List that folder in the parent metadata. Parenthesized groups preserve page URLs
 | `item`     | `Folder`    | Folder metadata. Displays `name` and optional `icon`; `defaultOpen` defaults to `true`. |
 | `children` | `ReactNode` | Page links and nested groups supplied by the page-tree renderer.                        |
 
+The `item` folder metadata includes:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `name` | `ReactNode` | Label shown for the group. |
+| `defaultOpen` | `boolean` | Initial expanded state. |
+
 ### SidebarGroup.filterTree / SidebarGroup.createGroups
 
 Both accept `SidebarGroupTreeOptions` and return a new `Node[]`.

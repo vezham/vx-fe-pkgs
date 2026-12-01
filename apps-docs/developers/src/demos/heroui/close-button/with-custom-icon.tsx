@@ -1,18 +1,19 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {CircleXmark, Xmark} from "@gravity-ui/icons";
 import {CloseButton} from "@vezham/react-v3";
+import type {CloseButtonProps} from "@vezham/react-v3";
 
-export function WithCustomIcon() {
+export function WithCustomIcon(props: CloseButtonProps) {
   return (
     <div className="flex items-center gap-4">
       <div className="flex flex-col items-center gap-2">
-        <CloseButton>
+        <CloseButton {...props}>
           <CircleXmark />
         </CloseButton>
         <span className="text-xs text-muted">Custom Icon</span>
       </div>
       <div className="flex flex-col items-center gap-2">
-        <CloseButton>
+        <CloseButton {...props}>
           <Xmark />
         </CloseButton>
         <span className="text-xs text-muted">Alternative Icon</span>

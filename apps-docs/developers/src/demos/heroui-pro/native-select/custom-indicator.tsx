@@ -1,14 +1,16 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NativeSelectProps} from "@vezham/react-pro-v3";
+
 import {Label} from "@vezham/react-v3";
 
 import {NativeSelect} from "@vezham/react-pro-v3";
 
-export function CustomIndicator() {
+export function CustomIndicator(props: Partial<NativeSelectProps>) {
   return (
     <div className="w-[220px]">
-      <NativeSelect fullWidth>
+      <NativeSelect {...props}>
         <Label>Priority</Label>
         <NativeSelect.Trigger name="priority">
           <NativeSelect.Option value="">Select priority</NativeSelect.Option>

@@ -21,6 +21,7 @@ import { controlledSources } from '@src/demos/heroui/controlled-sources'
 import { reactDemos } from '@src/demos/react'
 import { isolatedDemos } from '@src/demos/react/isolated'
 
+import { additionalControls } from './additional-controls'
 import { PreviewControls } from './controls'
 import {
   getChangedProps,
@@ -102,13 +103,18 @@ const ComponentPreviewContent = ({
   const [controlsOpen, setControlsOpen] = useState(false)
   const [codeVisited, setCodeVisited] = useState(false)
   const controlsId = useId()
-  const controls = ossDemos[name]?.controls
+  const controls =
+    ossDemos[name]?.controls ?? additionalControls[name]?.controls
   const [values, setValues] = useState(() =>
     controls ? getInitialControlValues(controls) : {}
   )
   const [source, setSource] = useState<{ name: string; code: string }>()
   useEffect(() => {
-    const load = controlledSources[name]
+    const load =
+      controlledSources[name] ??
+      (additionalControls[name]
+        ? () => additionalControls[name].source().then(module => module.default)
+        : undefined)
     if (!controls || !load) return
     let active = true
     void load()
@@ -222,6 +228,11 @@ const ComponentPreviewContent = ({
                       </p>
                     }>
                     <Demo
+                      key={
+                        name === 'color-picker-basic'
+                          ? String(values.defaultValue ?? '')
+                          : undefined
+                      }
                       {...(controls ? getChangedProps(controls, values) : {})}
                     />
                   </Suspense>

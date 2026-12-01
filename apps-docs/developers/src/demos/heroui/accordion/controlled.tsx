@@ -3,6 +3,7 @@
 
 import {ChevronDown, ChevronUp} from "@gravity-ui/icons";
 import {Accordion, Button, useDisclosureGroupNavigation} from "@vezham/react-v3";
+import type {AccordionProps} from "@vezham/react-v3";
 import React from "react";
 
 const items = [
@@ -26,7 +27,7 @@ const items = [
   },
 ];
 
-export function Controlled() {
+export function Controlled(props: AccordionProps) {
   const [expandedKeys, setExpandedKeys] = React.useState(
     new Set<string | number>(["getting-started"]),
   );
@@ -65,7 +66,7 @@ export function Controlled() {
           </Button>
         </div>
       </div>
-      <Accordion expandedKeys={expandedKeys} onExpandedChange={setExpandedKeys}>
+      <Accordion {...props} expandedKeys={expandedKeys} onExpandedChange={setExpandedKeys}>
         {items.map((item) => (
           <Accordion.Item key={item.id} id={item.id}>
             <Accordion.Heading>

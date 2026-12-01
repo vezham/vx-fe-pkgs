@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {RadioButtonGroupProps} from "@vezham/react-pro-v3/radio-button-group";
+
 import {Description, Label} from "@vezham/react-v3";
 
 import {NumberValue, RadioButtonGroup} from "@vezham/react-pro-v3";
@@ -11,9 +13,9 @@ const plans = [
   {description: "For large organizations at scale", price: 45, value: "enterprise"},
 ];
 
-export function DisabledGroup() {
+export function DisabledGroup(props: Partial<Pick<RadioButtonGroupProps, "layout">>) {
   return (
-    <RadioButtonGroup
+    <RadioButtonGroup {...props}
       isDisabled
       className="w-[min(360px,calc(100vw-2rem))]"
       defaultValue="pro"

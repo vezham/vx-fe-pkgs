@@ -1,11 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {TooltipProps} from "@vezham/react-v3";
+
 import {Button, Tooltip} from "@vezham/react-v3";
 
-export function TooltipPlacement() {
+export function TooltipPlacement(props: TooltipProps) {
   return (
     <div className="grid grid-cols-3 gap-4">
       <div />
-      <Tooltip delay={0}>
+      <Tooltip {...props} delay={0}>
         <Button className="w-full" variant="tertiary">
           Top
         </Button>
@@ -16,7 +18,7 @@ export function TooltipPlacement() {
       </Tooltip>
       <div />
 
-      <Tooltip delay={0}>
+      <Tooltip {...props} delay={0}>
         <Button className="w-full" variant="tertiary">
           Left
         </Button>
@@ -30,7 +32,7 @@ export function TooltipPlacement() {
         <span className="text-sm text-muted">Hover buttons</span>
       </div>
 
-      <Tooltip delay={0}>
+      <Tooltip {...props} delay={0}>
         <Button className="w-full" variant="tertiary">
           Right
         </Button>
@@ -41,7 +43,7 @@ export function TooltipPlacement() {
       </Tooltip>
 
       <div />
-      <Tooltip delay={0}>
+      <Tooltip {...props} delay={0}>
         <Button className="w-full" variant="tertiary">
           Bottom
         </Button>

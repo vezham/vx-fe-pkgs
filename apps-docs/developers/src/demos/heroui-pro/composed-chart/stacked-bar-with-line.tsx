@@ -4,6 +4,7 @@
 import {Card} from "@vezham/react-v3";
 
 import {ComposedChart} from "@vezham/react-pro-v3/composed-chart";
+import type {ComposedChartRootProps} from "@vezham/react-pro-v3/composed-chart";
 
 const data = [
   {aiPct: 72, cli: 800, cloudAgent: 200, day: "Mar 13", ide: 2200, other: 100},
@@ -23,7 +24,7 @@ const data = [
   {aiPct: 85, cli: 1200, cloudAgent: 400, day: "Apr 9", ide: 18000, other: 250},
 ];
 
-export function StackedBarWithLine() {
+export function StackedBarWithLine(props: Partial<ComposedChartRootProps>) {
   return (
     <Card className="w-full max-w-[700px] rounded-2xl">
       <Card.Header className="flex-row items-center justify-between">
@@ -44,7 +45,7 @@ export function StackedBarWithLine() {
         </div>
       </Card.Header>
       <Card.Content>
-        <ComposedChart data={data} height={300}>
+        <ComposedChart data={data} height={300} {...props}>
           <ComposedChart.Grid vertical={false} />
           <ComposedChart.XAxis dataKey="day" tickMargin={8} />
           <ComposedChart.YAxis

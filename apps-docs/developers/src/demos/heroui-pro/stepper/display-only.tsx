@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {StepperProps} from "@vezham/react-pro-v3/stepper";
+
 import {Stepper} from "@vezham/react-pro-v3";
 
 const checkoutSteps = [
@@ -17,11 +19,11 @@ const accountSteps = [
   {description: "Review and confirm", title: "Review"},
 ];
 
-export function DisplayOnly() {
+export function DisplayOnly(props: Partial<Pick<StepperProps, "orientation" | "size">>) {
   return (
     <div className="flex flex-col gap-8">
       <div className="w-[500px]">
-        <Stepper currentStep={2}>
+        <Stepper currentStep={2} {...props} >
           {checkoutSteps.map((s) => (
             <Stepper.Step key={s.title}>
               <Stepper.Indicator />
@@ -34,7 +36,7 @@ export function DisplayOnly() {
         </Stepper>
       </div>
       <div className="w-[280px]">
-        <Stepper currentStep={2} orientation="vertical">
+        <Stepper currentStep={2} orientation="vertical" {...props} >
           {accountSteps.map((s) => (
             <Stepper.Step key={s.title}>
               <Stepper.Indicator />

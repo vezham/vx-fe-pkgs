@@ -5,10 +5,11 @@ import {Copy, FileText, Link as LinkIcon, Pencil, Scissors, TrashBin} from "@gra
 import {Header, Kbd, Label, Separator} from "@vezham/react-v3";
 
 import {ContextMenu} from "@vezham/react-pro-v3";
+import type {ContextMenuProps} from "@vezham/react-pro-v3";
 
-export function WithSections() {
+export function WithSections(props: Partial<Pick<ContextMenuProps, "isDisabled">>) {
   return (
-    <ContextMenu>
+    <ContextMenu {...props}>
       <ContextMenu.Trigger>
         <div className="border-border text-muted flex h-48 w-80 items-center justify-center rounded-xl border border-dashed text-sm select-none">
           Right-click here

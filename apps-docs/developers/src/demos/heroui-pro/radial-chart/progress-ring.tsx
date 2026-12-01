@@ -7,6 +7,7 @@ import {Card} from "@vezham/react-v3";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
 import {RadialChart} from "@vezham/react-pro-v3/radial-chart";
+import type {RadialChartRootProps} from "@vezham/react-pro-v3/radial-chart";
 
 function RadialTooltip({
   payload,
@@ -41,7 +42,7 @@ function RadialTooltip({
   );
 }
 
-export function ProgressRing() {
+export function ProgressRing(props: Partial<RadialChartRootProps>) {
   const goal = 10000;
   const current = 7452;
   const pct = ((current / goal) * 100).toFixed(0);
@@ -61,6 +62,7 @@ export function ProgressRing() {
             innerRadius="86%"
             outerRadius="100%"
             width={200}
+            {...props}
           >
             <RadialChart.AngleAxis angleAxisId={0} domain={[0, goal]} tick={false} type="number" />
             <RadialChart.Bar background angleAxisId={0} cornerRadius={12} dataKey="value" />

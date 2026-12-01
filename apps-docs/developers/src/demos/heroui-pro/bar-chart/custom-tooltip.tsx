@@ -5,6 +5,7 @@ import {Card} from "@vezham/react-v3";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
 import {BarChart} from "@vezham/react-pro-v3/bar-chart";
+import type {BarChartRootProps} from "@vezham/react-pro-v3/bar-chart";
 
 const revenueByChannel = [
   {direct: 3200, month: "Jan", online: 4200, retail: 2800},
@@ -15,14 +16,14 @@ const revenueByChannel = [
   {direct: 5800, month: "Jun", online: 8400, retail: 4500},
 ];
 
-export function CustomTooltip() {
+export function CustomTooltip(props: Partial<BarChartRootProps>) {
   return (
     <Card className="w-full max-w-[480px] rounded-2xl">
       <Card.Header>
         <Card.Title className="text-base">Revenue by Channel</Card.Title>
       </Card.Header>
       <Card.Content>
-        <BarChart data={revenueByChannel} height={220}>
+        <BarChart data={revenueByChannel} height={220} {...props}>
           <BarChart.Grid vertical={false} />
           <BarChart.XAxis dataKey="month" tickMargin={8} />
           <BarChart.YAxis tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`} width={40} />

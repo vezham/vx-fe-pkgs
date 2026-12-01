@@ -3,14 +3,15 @@
 import type {} from "@tiptap/starter-kit";
 
 import {RichTextEditor} from "@vezham/react-pro-v3/rich-text-editor";
+import type {RichTextEditorProps} from "@vezham/react-pro-v3/rich-text-editor";
 
 import {DefaultToolbar} from "./default-toolbar";
 import {disabledGuide, readOnlyGuide} from "./documents";
 
-export function Disabled() {
+export function Disabled(props: Partial<Pick<RichTextEditorProps, "variant">>) {
   return (
     <div className="grid w-full max-w-[860px] grid-cols-[repeat(auto-fit,minmax(min(100%,24rem),1fr))] gap-4">
-      <RichTextEditor isDisabled defaultValue={disabledGuide}>
+      <RichTextEditor isDisabled defaultValue={disabledGuide} {...props}>
         <RichTextEditor.Shell>
           <DefaultToolbar />
           <RichTextEditor.Content />
@@ -21,7 +22,7 @@ export function Disabled() {
         </RichTextEditor.Shell>
       </RichTextEditor>
 
-      <RichTextEditor isReadOnly defaultValue={readOnlyGuide}>
+      <RichTextEditor isReadOnly defaultValue={readOnlyGuide} {...props}>
         <RichTextEditor.Shell>
           <DefaultToolbar />
           <RichTextEditor.Content />

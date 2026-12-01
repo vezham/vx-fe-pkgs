@@ -1,10 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {InputOTPProps} from "@vezham/react-v3";
+
 import {Button, Description, Form, InputOTP, Label} from "@vezham/react-v3";
 import React from "react";
 
-export function WithValidation() {
+export function WithValidation(props: Partial<InputOTPProps>) {
   const [value, setValue] = React.useState("");
   const [isInvalid, setIsInvalid] = React.useState(false);
 
@@ -35,7 +37,7 @@ export function WithValidation() {
       <Form className="flex flex-col gap-2" onSubmit={onSubmit}>
         <Label>Verify account</Label>
         <Description>Hint: The code is 123456</Description>
-        <InputOTP
+        <InputOTP {...props}
           aria-describedby={isInvalid ? "code-error" : undefined}
           isInvalid={isInvalid}
           maxLength={6}

@@ -5,11 +5,12 @@ import {CircleChevronRight, Globe} from "@gravity-ui/icons";
 import {Button} from "@vezham/react-v3";
 
 import {ItemCard} from "@vezham/react-pro-v3";
+import type {ItemCardProps} from "@vezham/react-pro-v3";
 
-export function Default() {
+export function Default(props: Partial<Pick<ItemCardProps, "variant">>) {
   return (
     <div className="w-[500px] rounded-2xl p-6">
-      <ItemCard>
+      <ItemCard {...props}>
         <ItemCard.Icon>
           <Globe />
         </ItemCard.Icon>

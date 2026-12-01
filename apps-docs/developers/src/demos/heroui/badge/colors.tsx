@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Avatar, Badge} from "@vezham/react-v3";
+import type {BadgeProps} from "@vezham/react-v3";
 
 const AVATAR_URL = "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg";
 
-export function BadgeColors() {
+export function BadgeColors(props: BadgeProps) {
   const colors = ["default", "accent", "success", "warning", "danger"] as const;
 
   return (
@@ -14,7 +15,7 @@ export function BadgeColors() {
             <Avatar.Image src={AVATAR_URL} />
             <Avatar.Fallback>JD</Avatar.Fallback>
           </Avatar>
-          <Badge color={color} size="sm" />
+          <Badge color={color} size="sm" {...props} />
         </Badge.Anchor>
       ))}
     </div>

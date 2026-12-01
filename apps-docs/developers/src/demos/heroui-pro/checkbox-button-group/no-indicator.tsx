@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CheckboxButtonGroupProps} from "@vezham/react-pro-v3/checkbox-button-group";
+
 import {Description, Label} from "@vezham/react-v3";
 
 import {CheckboxButtonGroup} from "@vezham/react-pro-v3";
@@ -11,9 +13,9 @@ const features = [
   {description: "Usage reports and performance dashboards", value: "analytics"},
 ];
 
-export function NoIndicator() {
+export function NoIndicator(props: Partial<Pick<CheckboxButtonGroupProps, "layout">>) {
   return (
-    <CheckboxButtonGroup
+    <CheckboxButtonGroup {...props}
       className="w-[360px]"
       defaultValue={["security"]}
       name="features-no-indicator"

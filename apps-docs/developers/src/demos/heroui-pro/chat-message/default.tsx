@@ -2,8 +2,9 @@
 "use client";
 
 import {ChatMessage, ChatMessageActions} from "@vezham/react-pro-v3";
+import type {ChatMessageAssistantProps} from "@vezham/react-pro-v3/chat-message";
 
-export function Default() {
+export function Default(props: Partial<ChatMessageAssistantProps>) {
   return (
     <div className="mx-auto flex w-full max-w-[714px] flex-col gap-8">
       <ChatMessage.User>
@@ -14,7 +15,7 @@ export function Default() {
         </ChatMessage.Bubble>
       </ChatMessage.User>
 
-      <ChatMessage.Assistant>
+      <ChatMessage.Assistant {...props}>
         <ChatMessage.Avatar alt="Assistant" fallback="AI" />
         <ChatMessage.Body>
           <ChatMessage.Content>

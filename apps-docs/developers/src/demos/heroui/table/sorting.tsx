@@ -1,6 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {TableProps} from "@vezham/react-v3";
+
 import type {SortDescriptor} from "@vezham/react-v3";
 
 import {Table} from "@vezham/react-v3";
@@ -28,7 +30,7 @@ const users: User[] = [
   },
 ];
 
-export function Sorting() {
+export function Sorting(props: Partial<TableProps>) {
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
     column: "name",
     direction: "ascending",
@@ -50,7 +52,7 @@ export function Sorting() {
   }, [sortDescriptor]);
 
   return (
-    <Table>
+    <Table {...props}>
       <Table.ScrollContainer>
         <Table.Content
           aria-label="Sortable table"

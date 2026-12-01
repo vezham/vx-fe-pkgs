@@ -7,6 +7,7 @@ import {Card} from "@vezham/react-v3";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
 import {PieChart} from "@vezham/react-pro-v3/pie-chart";
+import type {PieChartRootProps} from "@vezham/react-pro-v3/pie-chart";
 
 const CHART_COLORS = ["var(--chart-4)", "var(--chart-3)", "var(--chart-2)", "var(--chart-1)"];
 
@@ -47,14 +48,14 @@ function PieTooltip({
   );
 }
 
-export function Donut() {
+export function Donut(props: Partial<PieChartRootProps>) {
   return (
     <Card className="w-[360px] rounded-2xl">
       <Card.Header>
         <Card.Title className="text-base">Traffic Sources</Card.Title>
       </Card.Header>
       <Card.Content className="flex flex-col items-center gap-4">
-        <PieChart height={220}>
+        <PieChart height={220} {...props}>
           <PieChart.Pie
             cornerRadius={12}
             cx="50%"

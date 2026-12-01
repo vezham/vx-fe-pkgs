@@ -6,6 +6,7 @@ import {Button} from "@vezham/react-v3";
 import {useCallback, useEffect, useRef, useState} from "react";
 
 import {DropZone} from "@vezham/react-pro-v3";
+import type {DropZoneInputProps} from "@vezham/react-pro-v3/drop-zone";
 
 interface UploadFile {
   id: string;
@@ -68,7 +69,7 @@ function addFilesToState(
   setFiles((prev) => [...newFiles, ...prev]);
 }
 
-export function WithFileList() {
+export function WithFileList(props: Pick<DropZoneInputProps, "accept" | "multiple">) {
   const [files, setFiles] = useState<UploadFile[]>([
     {id: "1", name: "Annual report 2025.pdf", progress: 100, size: 2306867, status: "complete"},
     {id: "2", name: "Hero banner.png", progress: 42, size: 491520, status: "uploading"},
@@ -160,7 +161,7 @@ export function WithFileList() {
         <DropZone.Description>Documents, images, or videos up to 10 MB each.</DropZone.Description>
         <DropZone.Trigger>Add Files</DropZone.Trigger>
       </DropZone.Area>
-      <DropZone.Input multiple onSelect={handleSelect} />
+      <DropZone.Input multiple onSelect={handleSelect} {...props} />
 
       {files.length > 0 && (
         <DropZone.FileList>

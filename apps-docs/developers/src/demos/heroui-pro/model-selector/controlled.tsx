@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ModelSelectorProps} from "@vezham/react-pro-v3";
+
 import {useState} from "react";
 
 import {ModelSelector} from "@vezham/react-pro-v3";
@@ -9,7 +11,7 @@ import models from "./models";
 
 const providers = [...new Set(models.map((model) => model.provider))];
 
-export function Controlled() {
+export function Controlled(props: Partial<ModelSelectorProps>) {
   const [model, setModel] = useState("claude-opus-5-5");
   const [effort, setEffort] = useState("high");
   const selected = models.find((item) => item.id === model);
@@ -17,7 +19,7 @@ export function Controlled() {
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <ModelSelector
+      <ModelSelector {...props}
         effort={effort}
         models={models}
         value={model}

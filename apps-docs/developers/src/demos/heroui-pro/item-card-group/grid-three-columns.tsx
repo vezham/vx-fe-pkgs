@@ -4,11 +4,12 @@
 import {Display, ShieldCheck, Smartphone} from "@gravity-ui/icons";
 
 import {ItemCard, ItemCardGroup} from "@vezham/react-pro-v3";
+import type {ItemCardGroupProps} from "@vezham/react-pro-v3";
 
-export function GridThreeColumns() {
+export function GridThreeColumns(props: Partial<Pick<ItemCardGroupProps, "layout">>) {
   return (
     <div className="w-[720px] rounded-2xl p-6">
-      <ItemCardGroup columns={3} layout="grid">
+      <ItemCardGroup columns={3} layout="grid" {...props}>
         <ItemCardGroup.Header>
           <ItemCardGroup.Title>Devices</ItemCardGroup.Title>
           <ItemCardGroup.Description>Manage your connected devices</ItemCardGroup.Description>

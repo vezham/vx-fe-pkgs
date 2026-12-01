@@ -4,11 +4,12 @@
 import {ColorArea, ColorSlider, Label} from "@vezham/react-v3";
 
 import {CellColorPicker} from "@vezham/react-pro-v3";
+import type {CellColorPickerProps} from "@vezham/react-pro-v3/cell-color-picker";
 
-export function Default() {
+export function Default(props: Partial<CellColorPickerProps>) {
   return (
     <div className="w-[252px]">
-      <CellColorPicker aria-label="Accent" defaultValue="#3B82F6">
+      <CellColorPicker aria-label="Accent" defaultValue="#3B82F6" {...props}>
         <CellColorPicker.Trigger>
           <CellColorPicker.Label>Accent</CellColorPicker.Label>
           <CellColorPicker.ValueDisplay />

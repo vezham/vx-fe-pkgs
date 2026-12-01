@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {StepperProps} from "@vezham/react-pro-v3/stepper";
+
 import Box from "@gravity-ui/icons/Box";
 import CircleFill from "@gravity-ui/icons/CircleFill";
 import Copy from "@gravity-ui/icons/Copy";
@@ -66,7 +68,7 @@ function TrackingTitle({children}: {children: React.ReactNode}) {
   );
 }
 
-export function PackageTracking() {
+export function PackageTracking(props: Partial<Pick<StepperProps, "orientation" | "size">>) {
   return (
     <div className="bg-surface shadow-surface w-[420px] rounded-2xl p-6">
       <div className="mb-4 flex items-center justify-between">
@@ -104,7 +106,7 @@ export function PackageTracking() {
         </Button>
       </div>
 
-      <Stepper className="px-1" currentStep={2.4} orientation="vertical" size="md">
+      <Stepper className="px-1" currentStep={2.4} orientation="vertical" size="md" {...props} >
         {trackingSteps.map((step) => (
           <Stepper.Step key={step.title}>
             <TrackingIndicator />

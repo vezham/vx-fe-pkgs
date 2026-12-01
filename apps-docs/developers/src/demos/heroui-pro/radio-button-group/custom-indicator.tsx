@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {RadioButtonGroupProps} from "@vezham/react-pro-v3/radio-button-group";
+
 import CircleCheckFill from "@gravity-ui/icons/CircleCheckFill";
 import {Description, Label} from "@vezham/react-v3";
 
@@ -12,12 +14,11 @@ const mailingLists = [
   {description: "Last message sent 4 days ago", subscribers: 2740, value: "trial-users"},
 ];
 
-export function CustomIndicator() {
+export function CustomIndicator(props: Partial<Pick<RadioButtonGroupProps, "layout">>) {
   return (
-    <RadioButtonGroup
+    <RadioButtonGroup {...props}
       className="w-full max-w-2xl grid-cols-1 sm:grid-cols-3"
       defaultValue="newsletter"
-      layout="grid"
       name="mailing-list"
       variant="secondary"
     >

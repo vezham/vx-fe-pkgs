@@ -5,6 +5,7 @@ import {Card} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {Map} from "@vezham/react-pro-v3/map";
+import type {MapRootProps} from "@vezham/react-pro-v3/map";
 
 import {mapStyles, mapWorkerUrl} from "./map-styles";
 
@@ -79,7 +80,7 @@ const properties = [
 
 const initialProperty = properties[1]!;
 
-export function PropertyListings() {
+export function PropertyListings(props: Partial<Pick<MapRootProps, "theme" | "isLoading">>) {
   const [selectedId, setSelectedId] = useState<string | null>(initialProperty.id);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
@@ -87,7 +88,7 @@ export function PropertyListings() {
 
   return (
     <div className="relative h-[420px] w-full overflow-hidden rounded-lg border">
-      <Map center={[-122.431, 37.773]} styles={mapStyles} workerUrl={mapWorkerUrl} zoom={12}>
+      <Map center={[-122.431, 37.773]} styles={mapStyles} workerUrl={mapWorkerUrl} zoom={12} {...props}>
         {properties.map((property) => {
           const isActive = property.id === selectedId || property.id === hoveredId;
 

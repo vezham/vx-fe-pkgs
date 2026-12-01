@@ -2,6 +2,7 @@
 "use client";
 
 import {LineChart} from "@vezham/react-pro-v3/line-chart";
+import type {LineChartRootProps} from "@vezham/react-pro-v3/line-chart";
 
 const sparklineUp = [
   {value: 30},
@@ -33,13 +34,13 @@ const sparklineDown = [
   {value: 40},
 ];
 
-export function Sparkline() {
+export function Sparkline(props: Partial<LineChartRootProps>) {
   return (
     <div className="flex items-center gap-6">
       <div className="flex flex-col gap-1">
         <span className="text-muted text-xs">Revenue</span>
         <div className="w-[120px]">
-          <LineChart data={sparklineUp} height={40} margin={{bottom: 0, left: 0, right: 0, top: 2}}>
+          <LineChart data={sparklineUp} height={40} margin={{bottom: 0, left: 0, right: 0, top: 2}} {...props}>
             <LineChart.Line
               dataKey="value"
               dot={false}
@@ -57,6 +58,7 @@ export function Sparkline() {
             data={sparklineDown}
             height={40}
             margin={{bottom: 0, left: 0, right: 0, top: 2}}
+            {...props}
           >
             <LineChart.Line
               dataKey="value"
@@ -71,7 +73,7 @@ export function Sparkline() {
       <div className="flex flex-col gap-1">
         <span className="text-muted text-xs">Users</span>
         <div className="w-[120px]">
-          <LineChart data={sparklineUp} height={40} margin={{bottom: 0, left: 0, right: 0, top: 2}}>
+          <LineChart data={sparklineUp} height={40} margin={{bottom: 0, left: 0, right: 0, top: 2}} {...props}>
             <LineChart.Line
               dataKey="value"
               dot={false}

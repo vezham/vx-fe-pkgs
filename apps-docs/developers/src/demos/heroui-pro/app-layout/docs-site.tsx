@@ -18,10 +18,11 @@ import {Chip, Kbd, SearchField} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {AppLayout, Navbar, Segment, Sidebar} from "@vezham/react-pro-v3";
+import type {AppLayoutProps} from "@vezham/react-pro-v3";
 
-export function DocsSite() {
+export function DocsSite(props: Partial<Pick<AppLayoutProps, "reduceMotion" | "sidebarResizable" | "asideResizable">>) {
   return (
-    <AppLayout navbar={<DocsNavbar />} sidebar={<DocsSidebar />} sidebarCollapsible="offcanvas">
+    <AppLayout navbar={<DocsNavbar />} sidebar={<DocsSidebar />} sidebarCollapsible="offcanvas" {...props}>
       <div className="p-6">
         <div className="flex items-center gap-2">
           <Rocket className="text-accent size-5" />

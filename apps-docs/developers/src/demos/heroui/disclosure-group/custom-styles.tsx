@@ -1,11 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {DisclosureGroupProps} from "@vezham/react-v3";
+
 import {Button, Disclosure, DisclosureGroup, Separator} from "@vezham/react-v3";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<DisclosureGroupProps>) {
   return (
-    <DisclosureGroup className="w-full max-w-sm rounded-xl bg-default-soft p-2">
+    <DisclosureGroup {...props} className="w-full max-w-sm rounded-xl bg-default-soft p-2">
       <Disclosure id="billing">
         <Disclosure.Heading>
           <Button className="w-full justify-between" slot="trigger" variant="ghost">

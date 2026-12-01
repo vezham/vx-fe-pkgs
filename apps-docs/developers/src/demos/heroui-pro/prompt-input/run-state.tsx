@@ -6,8 +6,9 @@ import type {ChatStatus} from "@vezham/react-pro-v3";
 import {useCallback, useEffect, useRef, useState} from "react";
 
 import {PromptInput} from "@vezham/react-pro-v3";
+import type {PromptInputProps} from "@vezham/react-pro-v3";
 
-export function RunState() {
+export function RunState(props: Partial<Pick<PromptInputProps, "isDisabled" | "size" | "variant" | "layout">>) {
   const [value, setValue] = useState("");
   const [status, setStatus] = useState<ChatStatus>("ready");
   const timersRef = useRef<number[]>([]);
@@ -49,6 +50,7 @@ export function RunState() {
         onStop={handleStop}
         onSubmit={handleSubmit}
         onValueChange={setValue}
+        {...props}
       >
         <PromptInput.Shell>
           <PromptInput.Content>

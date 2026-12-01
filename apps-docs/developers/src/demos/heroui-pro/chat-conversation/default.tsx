@@ -2,13 +2,14 @@
 "use client";
 
 import {ChatConversation, ChatMessage} from "@vezham/react-pro-v3";
+import type {ChatConversationProps} from "@vezham/react-pro-v3";
 import {Markdown} from "@vezham/react-pro-v3/markdown";
 
 import {MESSAGES} from "./messages";
 
-export function Default() {
+export function Default(props: Partial<Pick<ChatConversationProps, "resize">>) {
   return (
-    <ChatConversation aria-label="Conversation" className="h-[520px]">
+    <ChatConversation {...props} aria-label="Conversation" className="h-[520px]">
       <ChatConversation.Content className="max-w-[714px] gap-8 px-4 py-8">
         {MESSAGES.map((message) =>
           message.role === "user" ? (

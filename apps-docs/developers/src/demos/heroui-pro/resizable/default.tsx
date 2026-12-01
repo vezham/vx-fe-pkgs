@@ -2,11 +2,12 @@
 "use client";
 
 import {Resizable} from "@vezham/react-pro-v3/resizable";
+import type {ResizableProps} from "@vezham/react-pro-v3/resizable";
 
-export function Default() {
+export function Default(props: Partial<ResizableProps>) {
   return (
     <div className="bg-background border-border h-[400px] w-full overflow-hidden rounded-xl border">
-      <Resizable orientation="horizontal">
+      <Resizable orientation="horizontal" {...props}>
         <Resizable.Panel
           defaultSize="180px"
           groupResizeBehavior="preserve-pixel-size"

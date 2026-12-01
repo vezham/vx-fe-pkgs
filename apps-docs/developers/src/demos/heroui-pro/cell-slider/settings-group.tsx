@@ -4,8 +4,9 @@
 import {useState} from "react";
 
 import {CellSlider} from "@vezham/react-pro-v3";
+import type {CellSliderProps} from "@vezham/react-pro-v3";
 
-export function SettingsGroup() {
+export function SettingsGroup(props: Partial<Pick<CellSliderProps, "variant">>) {
   const [spacing, setSpacing] = useState(0.5);
   const [fontSize, setFontSize] = useState(0.3);
   const [radius, setRadius] = useState(0.5);
@@ -15,7 +16,7 @@ export function SettingsGroup() {
     <div className="flex w-[252px] flex-col gap-4">
       <div className="flex flex-col gap-2">
         <span className="text-muted text-sm">Density</span>
-        <CellSlider
+        <CellSlider {...props}
           aria-label="Spacing"
           formatOptions={{maximumFractionDigits: 2, minimumFractionDigits: 2}}
           maxValue={1}
@@ -31,7 +32,7 @@ export function SettingsGroup() {
             <CellSlider.Output />
           </CellSlider.Track>
         </CellSlider>
-        <CellSlider
+        <CellSlider {...props}
           aria-label="Font Size"
           formatOptions={{maximumFractionDigits: 2, minimumFractionDigits: 2}}
           maxValue={1}
@@ -51,7 +52,7 @@ export function SettingsGroup() {
 
       <div className="flex flex-col gap-2">
         <span className="text-muted text-sm">Corners</span>
-        <CellSlider
+        <CellSlider {...props}
           aria-label="General Radius"
           formatOptions={{maximumFractionDigits: 2, minimumFractionDigits: 2}}
           maxValue={1}
@@ -67,7 +68,7 @@ export function SettingsGroup() {
             <CellSlider.Output />
           </CellSlider.Track>
         </CellSlider>
-        <CellSlider
+        <CellSlider {...props}
           aria-label="Forms Radius"
           formatOptions={{maximumFractionDigits: 2, minimumFractionDigits: 2}}
           maxValue={1}

@@ -1,4 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {ListBoxProps} from "@vezham/react-v3";
+
 import {ListBox, Surface} from "@vezham/react-v3";
 
 type ScrollbarMode = {
@@ -47,7 +49,7 @@ const animals = [
   {id: "zebra", name: "Zebra"},
 ];
 
-function ScrollbarListBox({mode}: {mode: ScrollbarMode}) {
+function ScrollbarListBox({mode, variant}: {mode: ScrollbarMode; variant?: ListBoxProps<object>["variant"]}) {
   return (
     <div className="flex w-[260px] flex-col gap-2">
       <h3 className="px-1 text-sm font-semibold text-muted">{mode.label}</h3>
@@ -56,7 +58,7 @@ function ScrollbarListBox({mode}: {mode: ScrollbarMode}) {
         data-scrollbar={mode.scrollbar}
       >
         <div className="h-52 scrollbar overflow-y-auto p-1">
-          <ListBox aria-label={`${mode.label} animals`} selectionMode="single">
+          <ListBox variant={variant} aria-label={`${mode.label} animals`} selectionMode="single">
             {animals.map((animal) => (
               <ListBox.Item
                 key={`${mode.id}-${animal.id}`}
@@ -74,11 +76,11 @@ function ScrollbarListBox({mode}: {mode: ScrollbarMode}) {
   );
 }
 
-export function ScrollbarModes() {
+export function ScrollbarModes(props: Partial<Pick<ListBoxProps<object>, "variant">>) {
   return (
     <div className="flex w-full flex-wrap justify-center gap-4">
       {modes.map((mode) => (
-        <ScrollbarListBox key={mode.id} mode={mode} />
+        <ScrollbarListBox key={mode.id} mode={mode} {...props} />
       ))}
     </div>
   );

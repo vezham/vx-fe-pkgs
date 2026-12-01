@@ -6,14 +6,16 @@ import {Button} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {PressableFeedback} from "@vezham/react-pro-v3";
+import type {ComponentProps} from "react";
 
-export function ProgressFeedbackCallback() {
+export function ProgressFeedbackCallback(props: Partial<ComponentProps<typeof PressableFeedback.ProgressFeedback>>) {
   const [count, setCount] = useState(0);
 
   return (
     <div className="flex flex-col items-center justify-center gap-4">
       <Button variant="secondary">
         <PressableFeedback.ProgressFeedback
+          {...props}
           className="bg-accent text-accent-foreground"
           onComplete={() => setCount((c) => c + 1)}
         >

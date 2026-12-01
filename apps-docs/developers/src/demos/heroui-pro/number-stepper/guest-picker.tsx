@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NumberStepperProps} from "@vezham/react-pro-v3/number-stepper";
+
 import {NumberStepper} from "@vezham/react-pro-v3/number-stepper";
 
 const categories = [
@@ -10,7 +12,7 @@ const categories = [
   {defaultValue: 0, description: "Bringing a service animal?", label: "Pets", max: 5, min: 0},
 ];
 
-export function GuestPicker() {
+export function GuestPicker(props: Partial<Pick<NumberStepperProps, "size">>) {
   return (
     <div className="divide-separator flex w-[380px] flex-col divide-y">
       {categories.map((cat) => (
@@ -19,12 +21,11 @@ export function GuestPicker() {
             <span className="text-foreground text-sm font-semibold">{cat.label}</span>
             <span className="text-muted text-xs">{cat.description}</span>
           </div>
-          <NumberStepper
+          <NumberStepper {...props}
             aria-label={cat.label}
             defaultValue={cat.defaultValue}
             maxValue={cat.max}
             minValue={cat.min}
-            size="sm"
           >
             <NumberStepper.Group>
               <NumberStepper.DecrementButton />

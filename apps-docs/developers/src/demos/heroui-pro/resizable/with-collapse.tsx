@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ResizableProps} from "@vezham/react-pro-v3/resizable";
+
 import type {PanelImperativeHandle} from "react-resizable-panels";
 
 import {Button} from "@vezham/react-v3";
@@ -8,7 +10,7 @@ import {useRef, useState} from "react";
 
 import {Resizable} from "@vezham/react-pro-v3/resizable";
 
-export function WithCollapse() {
+export function WithCollapse(props: Partial<ResizableProps>) {
   const panelRef = useRef<PanelImperativeHandle>(null);
   const [isCollapsed, setCollapsed] = useState(false);
 
@@ -27,7 +29,7 @@ export function WithCollapse() {
         </Button>
       </div>
       <div className="bg-background border-border h-[400px] w-full overflow-hidden rounded-xl border">
-        <Resizable orientation="horizontal">
+        <Resizable {...props}>
           <Resizable.Panel
             collapsible
             collapsedSize={0}

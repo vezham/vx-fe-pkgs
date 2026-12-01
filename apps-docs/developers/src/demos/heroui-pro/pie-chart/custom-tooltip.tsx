@@ -7,6 +7,7 @@ import {Card} from "@vezham/react-v3";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
 import {PieChart} from "@vezham/react-pro-v3/pie-chart";
+import type {PieChartRootProps} from "@vezham/react-pro-v3/pie-chart";
 
 const CHART_COLORS = ["var(--chart-4)", "var(--chart-3)", "var(--chart-2)", "var(--chart-1)"];
 
@@ -45,7 +46,7 @@ function PieTooltip({active, payload, valueFormatter}: PieTooltipProps) {
   );
 }
 
-export function CustomTooltip() {
+export function CustomTooltip(props: Partial<PieChartRootProps>) {
   const total = browserData.reduce((sum, d) => sum + d.value, 0);
 
   return (
@@ -54,7 +55,7 @@ export function CustomTooltip() {
         <Card.Title className="text-base">Market Share</Card.Title>
       </Card.Header>
       <Card.Content className="flex flex-col items-center gap-4">
-        <PieChart height={220}>
+        <PieChart height={220} {...props}>
           <PieChart.Pie
             cx="50%"
             cy="50%"

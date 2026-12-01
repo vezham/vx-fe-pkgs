@@ -14,8 +14,10 @@ import {
   TextArea,
   TextField,
 } from "@vezham/react-v3";
+import type {FieldsetProps} from "@vezham/react-v3";
+import type {ComponentProps} from "react";
 
-export function Basic() {
+export function Basic(props: Partial<FieldsetProps & ComponentProps<"fieldset">>) {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -31,7 +33,7 @@ export function Basic() {
 
   return (
     <Form className="w-full max-w-96" onSubmit={onSubmit}>
-      <Fieldset>
+      <Fieldset {...props}>
         <Fieldset.Legend>Profile Settings</Fieldset.Legend>
         <Description>Update your profile information.</Description>
         <FieldGroup>

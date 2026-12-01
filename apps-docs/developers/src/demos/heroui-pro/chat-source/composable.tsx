@@ -1,13 +1,15 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ChatSourceProps} from "@vezham/react-pro-v3/chat-source";
+
 import {ChatSource} from "@vezham/react-pro-v3";
 
 const FAVICON_URL = "https://www.google.com/s2/favicons?domain_url=https://react.dev&sz=64";
 
-export function Composable() {
+export function Composable(props: Partial<ChatSourceProps>) {
   return (
-    <ChatSource enablePreview href="https://react.dev">
+    <ChatSource {...props} href="https://react.dev">
       <ChatSource.Trigger>
         <ChatSource.Icon faviconUrl={FAVICON_URL} />
         <ChatSource.Title>React docs</ChatSource.Title>

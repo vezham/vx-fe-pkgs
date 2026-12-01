@@ -4,6 +4,7 @@
 import {Card} from "@vezham/react-v3";
 
 import {Map} from "@vezham/react-pro-v3/map";
+import type {MapRootProps} from "@vezham/react-pro-v3/map";
 
 import {mapStyles, mapWorkerUrl} from "./map-styles";
 
@@ -56,7 +57,7 @@ const arcs = routes.map((route) => {
   };
 });
 
-export function FlightPaths() {
+export function FlightPaths(props: Partial<Pick<MapRootProps, "theme" | "isLoading">>) {
   return (
     <div className="relative h-[420px] w-full overflow-hidden rounded-lg border">
       <Map
@@ -65,6 +66,7 @@ export function FlightPaths() {
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
         zoom={1.9}
+        {...props}
       >
         <Map.Arc
           curvature={0.34}

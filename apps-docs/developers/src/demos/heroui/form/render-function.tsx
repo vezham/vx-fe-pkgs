@@ -1,10 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {FormProps} from "@vezham/react-v3";
+
 import {Check} from "@gravity-ui/icons";
 import {Button, Description, FieldError, Form, Input, Label, TextField} from "@vezham/react-v3";
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<FormProps>) {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -19,9 +21,9 @@ export function RenderFunction() {
   };
 
   return (
-    <Form
+    <Form {...props}
       className="flex w-96 flex-col gap-4"
-      render={(props) => <form {...props} data-custom="foo" />}
+      render={(renderProps) => <form {...renderProps} data-custom="foo" />}
       onSubmit={onSubmit}
     >
       <TextField

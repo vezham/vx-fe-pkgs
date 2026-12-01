@@ -5,6 +5,7 @@ import {FilePlus, FileText, PencilToSquare, Terminal} from "@gravity-ui/icons";
 import {useEffect, useRef, useState} from "react";
 
 import {ChainOfThought, Reasoning, TextShimmer, useReducedMotion} from "@vezham/react-pro-v3";
+import type {ChainOfThoughtProps} from "@vezham/react-pro-v3/chain-of-thought";
 
 const THOUGHT =
   "The user wants a login page. I will check the layout and the existing form components first, then build the page with them.".split(
@@ -77,7 +78,7 @@ const WORD_MS = 80;
 const STEP_MS = 900;
 
 // Plays once it is on screen, pausing while off screen.
-export function Default() {
+export function Default(props: Partial<ChainOfThoughtProps>) {
   const ref = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const [isVisible, setIsVisible] = useState(false);
@@ -137,7 +138,7 @@ export function Default() {
               <Reasoning.Indicator />
             </Reasoning.Trigger>
             <Reasoning.Content>
-              <ChainOfThought>
+              <ChainOfThought {...props}>
                 {group.steps.slice(0, current + 1).map((step, stepIndex) => {
                   const isActive = stepIndex === current;
 

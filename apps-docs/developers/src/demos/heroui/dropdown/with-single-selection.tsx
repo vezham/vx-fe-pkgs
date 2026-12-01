@@ -1,16 +1,18 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {DropdownProps} from "@vezham/react-v3";
+
 import type {Selection} from "@vezham/react-v3";
 
 import {Button, Dropdown, Header, Label} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function WithSingleSelection() {
+export function WithSingleSelection(props: Partial<DropdownProps>) {
   const [selected, setSelected] = useState<Selection>(new Set(["apple"]));
 
   return (
-    <Dropdown>
+    <Dropdown {...props}>
       <Button aria-label="Menu" variant="secondary">
         Fruit
       </Button>

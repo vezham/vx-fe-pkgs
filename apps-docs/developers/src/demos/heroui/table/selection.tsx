@@ -1,6 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {TableProps} from "@vezham/react-v3";
+
 import type {Selection} from "@vezham/react-v3";
 
 import {Checkbox, Table} from "@vezham/react-v3";
@@ -13,12 +15,12 @@ const users = [
   {email: "michael@acme.com", id: 4, name: "Michael Brown", role: "CFO", status: "Active"},
 ];
 
-export function SelectionDemo() {
+export function SelectionDemo(props: Partial<TableProps>) {
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
 
   return (
     <div className="flex flex-col gap-3">
-      <Table>
+      <Table {...props}>
         <Table.ScrollContainer>
           <Table.Content
             aria-label="Table with selection"

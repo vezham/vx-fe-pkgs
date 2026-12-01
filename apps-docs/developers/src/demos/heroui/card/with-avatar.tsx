@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Avatar, Card} from "@vezham/react-v3";
+import type {CardProps} from "@vezham/react-v3";
 
-export function WithAvatar() {
+export function WithAvatar(props: CardProps) {
   return (
     <div className="flex flex-wrap gap-4">
-      <Card className="w-[200px] gap-2">
+      <Card className="w-[200px] gap-2" {...props}>
         <img
           alt="Indie Hackers community"
           className="pointer-events-none aspect-square w-14 rounded-2xl object-cover select-none"
@@ -27,7 +28,7 @@ export function WithAvatar() {
         </Card.Footer>
       </Card>
 
-      <Card className="w-[200px] gap-2">
+      <Card className="w-[200px] gap-2" {...props}>
         <img
           alt="AI Builders community"
           className="pointer-events-none aspect-square w-14 rounded-2xl object-cover select-none"

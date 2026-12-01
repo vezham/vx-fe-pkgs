@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CheckboxButtonGroupProps} from "@vezham/react-pro-v3/checkbox-button-group";
+
 import CircleCheckFill from "@gravity-ui/icons/CircleCheckFill";
 import {Button, Description, Label, Link} from "@vezham/react-v3";
 
@@ -33,7 +35,7 @@ const subscriptions = [
   },
 ];
 
-export function SubscriptionPlans() {
+export function SubscriptionPlans(props: Partial<Pick<CheckboxButtonGroupProps, "layout">>) {
   return (
     <div className="flex w-[420px] flex-col items-center gap-6">
       <div className="flex flex-col items-center gap-1 text-center">
@@ -46,7 +48,7 @@ export function SubscriptionPlans() {
         </p>
       </div>
 
-      <CheckboxButtonGroup
+      <CheckboxButtonGroup {...props}
         className="w-full"
         defaultValue={["silver"]}
         name="subscription-plan"

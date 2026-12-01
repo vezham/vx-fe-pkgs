@@ -2,8 +2,9 @@
 "use client";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
+import type {ComponentProps} from "react";
 
-export function CustomFormatters() {
+export function CustomFormatters(props: Partial<ComponentProps<typeof ChartTooltip.Content>>) {
   return (
     <ChartTooltip.Content
       active
@@ -18,6 +19,7 @@ export function CustomFormatters() {
         {name: "Portfolio", stroke: "var(--chart-3)", value: 24801.32},
         {name: "Benchmark", stroke: "var(--chart-2)", value: 21500.0},
       ]}
+      {...props}
     />
   );
 }

@@ -4,6 +4,7 @@
 import {Card} from "@vezham/react-v3";
 
 import {BarChart} from "@vezham/react-pro-v3/bar-chart";
+import type {BarChartRootProps} from "@vezham/react-pro-v3/bar-chart";
 
 const energyData = [
   {day: "Mon", high: 180, low: 120, medium: 280},
@@ -15,7 +16,7 @@ const energyData = [
   {day: "Sun", high: 240, low: 170, medium: 300},
 ];
 
-export function HorizontalStacked() {
+export function HorizontalStacked(props: Partial<BarChartRootProps>) {
   return (
     <Card className="w-full max-w-[480px] rounded-2xl">
       <Card.Header className="flex-row items-center justify-between">
@@ -32,6 +33,7 @@ export function HorizontalStacked() {
           height={280}
           layout="vertical"
           margin={{bottom: 0, left: 0, right: 0, top: 0}}
+          {...props}
         >
           <BarChart.XAxis hide type="number" />
           <BarChart.YAxis dataKey="day" tickMargin={8} type="category" width={36} />

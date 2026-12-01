@@ -17,6 +17,7 @@ import {Button, Dropdown, Label, Separator} from "@vezham/react-v3";
 import React from "react";
 
 import {ItemCard, ItemCardGroup} from "@vezham/react-pro-v3";
+import type {ItemCardGroupProps} from "@vezham/react-pro-v3";
 
 const wallets = [
   {
@@ -53,9 +54,9 @@ const wallets = [
   },
 ];
 
-export function WalletList() {
+export function WalletList(props: Partial<Pick<ItemCardGroupProps, "layout">>) {
   return (
-    <ItemCardGroup className="w-[500px]">
+    <ItemCardGroup className="w-[500px]" {...props}>
       {wallets.map((w, i) => (
         <React.Fragment key={w.address}>
           {i > 0 && <Separator />}

@@ -4,11 +4,12 @@
 import {CircleChevronRight, Cloud, Key as KeyIcon, Person} from "@gravity-ui/icons";
 
 import {ItemCard} from "@vezham/react-pro-v3";
+import type {ItemCardProps} from "@vezham/react-pro-v3";
 
-export function VerticalStack() {
+export function VerticalStack(props: Partial<Pick<ItemCardProps, "variant">>) {
   return (
     <div className="w-[500px] space-y-2 rounded-2xl p-6">
-      <ItemCard>
+      <ItemCard {...props}>
         <ItemCard.Icon>
           <Person />
         </ItemCard.Icon>
@@ -21,7 +22,7 @@ export function VerticalStack() {
         </ItemCard.Action>
       </ItemCard>
 
-      <ItemCard>
+      <ItemCard {...props}>
         <ItemCard.Icon>
           <KeyIcon />
         </ItemCard.Icon>
@@ -34,7 +35,7 @@ export function VerticalStack() {
         </ItemCard.Action>
       </ItemCard>
 
-      <ItemCard>
+      <ItemCard {...props}>
         <ItemCard.Icon>
           <Cloud />
         </ItemCard.Icon>

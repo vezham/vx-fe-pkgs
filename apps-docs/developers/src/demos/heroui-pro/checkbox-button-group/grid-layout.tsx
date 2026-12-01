@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CheckboxButtonGroupProps} from "@vezham/react-pro-v3/checkbox-button-group";
+
 import {Description, Label} from "@vezham/react-v3";
 
 import {CheckboxButtonGroup, NumberValue} from "@vezham/react-pro-v3";
@@ -11,12 +13,11 @@ const addons = [
   {description: "Priority email and chat support", price: 8, title: "Support", value: "support"},
 ];
 
-export function GridLayout() {
+export function GridLayout(props: Partial<Pick<CheckboxButtonGroupProps, "layout">>) {
   return (
-    <CheckboxButtonGroup
+    <CheckboxButtonGroup {...props}
       className="w-full max-w-2xl grid-cols-3"
       defaultValue={["backups", "monitoring"]}
-      layout="grid"
       name="addons"
       variant="secondary"
     >

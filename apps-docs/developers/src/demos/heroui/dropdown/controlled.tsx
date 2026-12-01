@@ -1,12 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {DropdownProps} from "@vezham/react-v3";
+
 import type {Selection} from "@vezham/react-v3";
 
 import {Button, Dropdown, Label} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<DropdownProps>) {
   const [selected, setSelected] = useState<Selection>(new Set(["bold"]));
 
   const selectedItems = Array.from(selected);
@@ -16,7 +18,7 @@ export function Controlled() {
       <p className="text-sm text-muted">
         Selected: {selectedItems.length > 0 ? selectedItems.join(", ") : "None"}
       </p>
-      <Dropdown>
+      <Dropdown {...props}>
         <Button aria-label="Menu" variant="secondary">
           Actions
         </Button>

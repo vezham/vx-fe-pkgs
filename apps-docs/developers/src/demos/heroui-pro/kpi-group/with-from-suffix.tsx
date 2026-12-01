@@ -2,13 +2,14 @@
 "use client";
 
 import {KPIGroup} from "@vezham/react-pro-v3";
+import type {KPIGroupProps} from "@vezham/react-pro-v3/kpi-group";
 import {KPI} from "@vezham/react-pro-v3/kpi";
 
-export function WithFromSuffix() {
+export function WithFromSuffix(props: Partial<KPIGroupProps>) {
   return (
     <div className="w-full max-w-[900px] min-w-fit">
       {/* Stacks on narrow screens; the separators turn horizontal to match. */}
-      <KPIGroup className="max-sm:flex-col">
+      <KPIGroup {...props} className="max-sm:flex-col">
         <KPI>
           <KPI.Header>
             <KPI.Title>Total Subscribers</KPI.Title>

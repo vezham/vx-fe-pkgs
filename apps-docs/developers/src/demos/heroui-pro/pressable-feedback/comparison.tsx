@@ -4,23 +4,24 @@
 import {Button} from "@vezham/react-v3";
 
 import {PressableFeedback} from "@vezham/react-pro-v3";
+import type {PressableFeedbackRippleProps} from "@vezham/react-pro-v3/pressable-feedback";
 
-export function Comparison() {
+export function Comparison(props: Partial<PressableFeedbackRippleProps>) {
   return (
     <div className="flex flex-col gap-6">
       <div>
         <span className="text-muted mb-2 block text-xs font-medium">Ripple</span>
         <div className="flex flex-wrap gap-3">
           <Button>
-            <PressableFeedback.Ripple />
+            <PressableFeedback.Ripple {...props} />
             Primary
           </Button>
           <Button variant="secondary">
-            <PressableFeedback.Ripple />
+            <PressableFeedback.Ripple {...props} />
             Secondary
           </Button>
           <Button variant="outline">
-            <PressableFeedback.Ripple />
+            <PressableFeedback.Ripple {...props} />
             Outline
           </Button>
         </div>

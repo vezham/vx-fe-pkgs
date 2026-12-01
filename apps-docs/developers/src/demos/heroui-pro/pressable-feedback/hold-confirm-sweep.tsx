@@ -5,8 +5,9 @@ import {Gear, TrashBin} from "@gravity-ui/icons";
 import {Button} from "@vezham/react-v3";
 
 import {PressableFeedback} from "@vezham/react-pro-v3";
+import type {ComponentProps} from "react";
 
-export function HoldConfirmSweep() {
+export function HoldConfirmSweep(props: Pick<ComponentProps<typeof PressableFeedback.HoldConfirm>, "isDisabled">) {
   return (
     <div className="flex flex-col gap-6">
       <p className="text-muted text-xs">
@@ -14,7 +15,7 @@ export function HoldConfirmSweep() {
       </p>
       <div className="flex flex-wrap gap-3">
         <Button variant="danger-soft">
-          <PressableFeedback.HoldConfirm className="bg-danger text-danger-foreground" sweep="right">
+          <PressableFeedback.HoldConfirm className="bg-danger text-danger-foreground" sweep="right" {...props}>
             <TrashBin />
             Sweep Right
           </PressableFeedback.HoldConfirm>
@@ -22,7 +23,7 @@ export function HoldConfirmSweep() {
           Sweep Right
         </Button>
         <Button variant="danger-soft">
-          <PressableFeedback.HoldConfirm className="bg-danger text-danger-foreground" sweep="left">
+          <PressableFeedback.HoldConfirm className="bg-danger text-danger-foreground" sweep="left" {...props}>
             <TrashBin />
             Sweep Left
           </PressableFeedback.HoldConfirm>
@@ -30,7 +31,7 @@ export function HoldConfirmSweep() {
           Sweep Left
         </Button>
         <Button variant="danger-soft">
-          <PressableFeedback.HoldConfirm className="bg-danger text-danger-foreground" sweep="down">
+          <PressableFeedback.HoldConfirm className="bg-danger text-danger-foreground" sweep="down" {...props}>
             <TrashBin />
             Sweep Down
           </PressableFeedback.HoldConfirm>
@@ -38,7 +39,7 @@ export function HoldConfirmSweep() {
           Sweep Down
         </Button>
         <Button variant="danger-soft">
-          <PressableFeedback.HoldConfirm className="bg-danger text-danger-foreground" sweep="up">
+          <PressableFeedback.HoldConfirm className="bg-danger text-danger-foreground" sweep="up" {...props}>
             <TrashBin />
             Sweep Up
           </PressableFeedback.HoldConfirm>
@@ -49,19 +50,19 @@ export function HoldConfirmSweep() {
 
       <div className="flex gap-3">
         <Button isIconOnly variant="secondary">
-          <PressableFeedback.HoldConfirm className="bg-accent text-accent-foreground" sweep="up">
+          <PressableFeedback.HoldConfirm className="bg-accent text-accent-foreground" sweep="up" {...props}>
             <Gear />
           </PressableFeedback.HoldConfirm>
           <Gear />
         </Button>
         <Button isIconOnly variant="secondary">
-          <PressableFeedback.HoldConfirm className="bg-accent text-accent-foreground" sweep="down">
+          <PressableFeedback.HoldConfirm className="bg-accent text-accent-foreground" sweep="down" {...props}>
             <Gear />
           </PressableFeedback.HoldConfirm>
           <Gear />
         </Button>
         <Button isIconOnly variant="secondary">
-          <PressableFeedback.HoldConfirm className="bg-accent text-accent-foreground" sweep="left">
+          <PressableFeedback.HoldConfirm className="bg-accent text-accent-foreground" sweep="left" {...props}>
             <Gear />
           </PressableFeedback.HoldConfirm>
           <Gear />

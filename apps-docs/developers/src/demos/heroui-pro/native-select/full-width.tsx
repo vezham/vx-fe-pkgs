@@ -1,14 +1,16 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NativeSelectProps} from "@vezham/react-pro-v3";
+
 import {Label} from "@vezham/react-v3";
 
 import {NativeSelect} from "@vezham/react-pro-v3";
 
-export function FullWidth() {
+export function FullWidth(props: Partial<NativeSelectProps>) {
   return (
     <div className="w-[400px] space-y-4">
-      <NativeSelect fullWidth>
+      <NativeSelect {...props}>
         <Label>Status</Label>
         <NativeSelect.Trigger name="status">
           <NativeSelect.Option value="">Select status</NativeSelect.Option>

@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {RadioButtonGroupProps} from "@vezham/react-pro-v3/radio-button-group";
+
 import {
   CircleCheckFill,
   CrownDiamond,
@@ -52,9 +54,9 @@ const tiers = [
   },
 ];
 
-export function IconCards() {
+export function IconCards(props: Partial<Pick<RadioButtonGroupProps, "layout">>) {
   return (
-    <RadioButtonGroup
+    <RadioButtonGroup {...props}
       className="w-[min(520px,calc(100vw-2rem))]"
       defaultValue="starter"
       name="icon-card"

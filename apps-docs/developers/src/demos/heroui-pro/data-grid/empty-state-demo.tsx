@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
-import type {DataGridColumn} from "@vezham/react-pro-v3";
+import type {DataGridColumn, DataGridProps} from "@vezham/react-pro-v3";
 
 import {FolderOpen, Plus} from "@gravity-ui/icons";
 import {Button} from "@vezham/react-v3";
@@ -52,12 +52,13 @@ const columns: DataGridColumn<Project>[] = [
   },
 ];
 
-export function EmptyStateDemo() {
+export function EmptyStateDemo(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize">) {
   return (
     <div className="flex w-full max-w-4xl flex-col gap-4">
       <h2 className="text-xl font-bold">Projects</h2>
 
       <DataGrid
+        {...props}
         aria-label="Projects"
         columns={columns}
         data={[]}

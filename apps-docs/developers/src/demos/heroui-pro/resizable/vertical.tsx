@@ -1,12 +1,14 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ResizableProps} from "@vezham/react-pro-v3/resizable";
+
 import {Resizable} from "@vezham/react-pro-v3/resizable";
 
-export function Vertical() {
+export function Vertical(props: Partial<ResizableProps>) {
   return (
     <div className="bg-background border-border h-[400px] w-full overflow-hidden rounded-xl border">
-      <Resizable orientation="vertical">
+      <Resizable {...props}>
         <Resizable.Panel defaultSize={60} minSize={20}>
           <div className="flex h-full items-center justify-center p-6">
             <span className="text-foreground text-sm font-medium">Top</span>

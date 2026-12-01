@@ -1,15 +1,17 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {EmptyStateProps} from "@vezham/react-pro-v3";
+
 import {Plus} from "@gravity-ui/icons";
 import {Avatar, Button} from "@vezham/react-v3";
 
 import {EmptyState} from "@vezham/react-pro-v3";
 
-export function WithAvatarGroup() {
+export function WithAvatarGroup(props: Partial<EmptyStateProps>) {
   return (
     <div className="w-[420px]">
-      <EmptyState>
+      <EmptyState {...props}>
         <EmptyState.Header>
           <EmptyState.Media>
             <div className="flex -space-x-2">

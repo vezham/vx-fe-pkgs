@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {TimelineProps} from "@vezham/react-pro-v3/timeline";
+
 import {Avatar, Card, Chip, Link} from "@vezham/react-v3";
 
 import {Timeline} from "@vezham/react-pro-v3";
@@ -52,7 +54,7 @@ const reviewEvents = [
   },
 ] as const;
 
-export function StudioReview() {
+export function StudioReview(props: Partial<TimelineProps>) {
   return (
     <div className="w-full max-w-[620px] min-w-0">
       <div className="mb-4">
@@ -60,7 +62,7 @@ export function StudioReview() {
         <h3 className="text-foreground m-0 text-base font-semibold">Runner launch assets</h3>
       </div>
 
-      <Timeline density="compact" size="sm">
+      <Timeline density="compact" size="sm" {...props}>
         {reviewEvents.map((event) => (
           <Timeline.Item key={event.title} align="center" status={event.status}>
             <Timeline.Marker

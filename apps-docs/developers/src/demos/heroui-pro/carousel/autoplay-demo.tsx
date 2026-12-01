@@ -1,18 +1,20 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CarouselProps} from "@vezham/react-pro-v3/carousel";
+
 import {Card} from "@vezham/react-v3";
 import Autoplay from "embla-carousel-autoplay";
 import {useRef} from "react";
 
 import {Carousel} from "@vezham/react-pro-v3/carousel";
 
-export function AutoplayDemo() {
+export function AutoplayDemo(props: Partial<CarouselProps>) {
   const plugin = useRef(Autoplay({delay: 2000, stopOnInteraction: true}));
 
   return (
     <div className="w-full max-w-xs">
-      <Carousel opts={{loop: true}} plugins={[plugin.current]}>
+      <Carousel {...props} opts={{loop: true}} plugins={[plugin.current]}>
         <Carousel.Content>
           {Array.from({length: 5}, (_, i) => (
             <Carousel.Item key={i}>

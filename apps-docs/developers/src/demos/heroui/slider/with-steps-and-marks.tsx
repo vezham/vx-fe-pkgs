@@ -1,9 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {SliderProps} from "@vezham/react-v3";
+
 import {Label, Slider} from "@vezham/react-v3";
 
-export function WithStepsAndMarks() {
+export function WithStepsAndMarks(props: Partial<SliderProps>) {
   return (
-    <Slider className="w-full max-w-xs" defaultValue={0.4} maxValue={1} step={0.1}>
+    <Slider {...props} className="w-full max-w-xs" defaultValue={0.4} maxValue={1} step={0.1}>
       <Label>Volume</Label>
       <Slider.Output />
       <Slider.Track>

@@ -4,12 +4,13 @@
 import {Avatar, Button, Card} from "@vezham/react-v3";
 
 import {PressableFeedback} from "@vezham/react-pro-v3";
+import type {PressableFeedbackRippleProps} from "@vezham/react-pro-v3/pressable-feedback";
 
-export function PressableCards() {
+export function PressableCards(props: Partial<PressableFeedbackRippleProps>) {
   return (
     <div className="grid w-[500px] grid-cols-12 gap-4">
       <Card className="relative col-span-12 h-[220px] overflow-hidden">
-        <PressableFeedback.Ripple className="z-1" />
+        <PressableFeedback.Ripple className="z-1" {...props} />
         <img
           alt="NEO Home Robot"
           aria-hidden="true"
@@ -28,14 +29,14 @@ export function PressableCards() {
             <div className="text-xs text-black/60">Get notified</div>
           </div>
           <Button className="bg-white text-black" size="sm" variant="tertiary">
-            <PressableFeedback.Ripple />
+            <PressableFeedback.Ripple {...props} />
             Notify me
           </Button>
         </Card.Footer>
       </Card>
 
       <Card className="col-span-6 cursor-pointer gap-2 overflow-hidden">
-        <PressableFeedback.Ripple className="text-rose-200" />
+        <PressableFeedback.Ripple className="text-rose-200" {...props} />
         <Card.Header>
           <Avatar className="size-14 rounded-xl">
             <Avatar.Image
@@ -62,7 +63,7 @@ export function PressableCards() {
       </Card>
 
       <Card className="col-span-6 cursor-pointer gap-2 overflow-hidden">
-        <PressableFeedback.Ripple className="text-sky-300" />
+        <PressableFeedback.Ripple className="text-sky-300" {...props} />
         <Card.Header>
           <Avatar className="size-14 rounded-xl">
             <Avatar.Image

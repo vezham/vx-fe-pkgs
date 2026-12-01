@@ -6,14 +6,16 @@ import {Button} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {PressableFeedback} from "@vezham/react-pro-v3";
+import type {ComponentProps} from "react";
 
-export function HoldConfirmCallback() {
+export function HoldConfirmCallback(props: Partial<ComponentProps<typeof PressableFeedback.HoldConfirm>>) {
   const [count, setCount] = useState(0);
 
   return (
     <div className="flex flex-col items-center justify-center gap-4">
       <Button variant="danger-soft">
         <PressableFeedback.HoldConfirm
+          {...props}
           className="bg-danger text-danger-foreground"
           onComplete={() => setCount((c) => c + 1)}
         >

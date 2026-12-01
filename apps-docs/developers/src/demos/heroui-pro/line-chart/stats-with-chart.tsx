@@ -5,6 +5,7 @@ import {ArrowDown, ArrowUp} from "@gravity-ui/icons";
 import {Card, Chip} from "@vezham/react-v3";
 
 import {LineChart} from "@vezham/react-pro-v3/line-chart";
+import type {LineChartRootProps} from "@vezham/react-pro-v3/line-chart";
 
 const monthlyRevenue = [
   {month: "Jan", revenue: 4200},
@@ -21,7 +22,7 @@ const monthlyRevenue = [
   {month: "Dec", revenue: 11500},
 ];
 
-export function StatsWithChart() {
+export function StatsWithChart(props: Partial<LineChartRootProps>) {
   const stats = [
     {label: "Revenue", trend: "up" as const, trendValue: "3.3%", value: "$228,441"},
     {label: "Expenses", trend: "down" as const, trendValue: "3.3%", value: "$25,108"},
@@ -62,7 +63,7 @@ export function StatsWithChart() {
           </div>
         </Card.Header>
         <Card.Content>
-          <LineChart data={monthlyRevenue} height={200}>
+          <LineChart data={monthlyRevenue} height={200} {...props}>
             <LineChart.Grid vertical={false} />
             <LineChart.XAxis dataKey="month" tickMargin={8} />
             <LineChart.YAxis

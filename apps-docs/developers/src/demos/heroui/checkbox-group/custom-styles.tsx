@@ -1,4 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {CheckboxGroupProps} from "@vezham/react-v3";
+
 import {Checkbox, CheckboxGroup, Description, Label} from "@vezham/react-v3";
 
 const controlClassName = "bg-success-soft before:bg-success";
@@ -11,9 +13,9 @@ const channels = [
   {label: "Push", value: "push"},
 ] as const;
 
-export function CustomStyles() {
+export function CustomStyles(props: CheckboxGroupProps) {
   return (
-    <CheckboxGroup
+    <CheckboxGroup {...props}
       className="gap-3 **:data-[slot=checkbox]:mt-0"
       defaultValue={["email"]}
       name="notification-channels"

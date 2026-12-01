@@ -1,6 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {TableProps} from "@vezham/react-v3";
+
 import type {Selection, SortDescriptor} from "@vezham/react-v3";
 
 import {Avatar, Button, Checkbox, Chip, Table} from "@vezham/react-v3";
@@ -65,7 +67,7 @@ const users: User[] = [
   },
 ];
 
-export function CustomCells() {
+export function CustomCells(props: Partial<TableProps>) {
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
     column: "name",
@@ -88,7 +90,7 @@ export function CustomCells() {
   }, [sortDescriptor]);
 
   return (
-    <Table>
+    <Table {...props}>
       <Table.ScrollContainer>
         <Table.Content
           aria-label="Table with custom cells"

@@ -15,10 +15,11 @@ import {
 import {Avatar, Breadcrumbs, Button, Chip, Dropdown, Label, Separator} from "@vezham/react-v3";
 
 import {AppLayout, Navbar, Sidebar} from "@vezham/react-pro-v3";
+import type {AppLayoutProps} from "@vezham/react-pro-v3";
 
-export function Default() {
+export function Default(props: Partial<Pick<AppLayoutProps, "reduceMotion" | "sidebarResizable" | "asideResizable">>) {
   return (
-    <AppLayout navbar={<DemoNavbar />} sidebar={<DemoSidebar />}>
+    <AppLayout {...props} navbar={<DemoNavbar />} sidebar={<DemoSidebar />}>
       <div className="p-6">
         <h1 className="text-foreground text-xl font-semibold">Dashboard</h1>
         <p className="text-muted mt-2 text-sm">

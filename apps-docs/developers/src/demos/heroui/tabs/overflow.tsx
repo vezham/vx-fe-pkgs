@@ -1,4 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {TabsProps} from "@vezham/react-v3";
+
 import {Tabs} from "@vezham/react-v3";
 
 const items = [
@@ -13,10 +15,10 @@ const items = [
   {id: "settings", label: "Settings"},
 ];
 
-export function Overflow() {
+export function Overflow(props: TabsProps) {
   return (
     <div className="w-[400px]">
-      <Tabs>
+      <Tabs {...props}>
         <Tabs.ListContainer>
           <Tabs.List aria-label="Overflow options">
             {items.map((item) => (

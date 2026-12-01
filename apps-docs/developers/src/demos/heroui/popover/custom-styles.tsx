@@ -1,11 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {PopoverContentProps} from "@vezham/react-v3";
+
 import {Button, Popover} from "@vezham/react-v3";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<PopoverContentProps>) {
   return (
     <Popover>
       <Button variant="secondary">Details</Button>
-      <Popover.Content className="max-w-56 overflow-hidden rounded-xl border border-border/80 bg-surface/90 p-0 shadow-xl ring-1 ring-black/5 backdrop-blur-xl dark:border-border/90 dark:bg-surface/85 dark:ring-white/10">
+      <Popover.Content {...props} className="max-w-56 overflow-hidden rounded-xl border border-border/80 bg-surface/90 p-0 shadow-xl ring-1 ring-black/5 backdrop-blur-xl dark:border-border/90 dark:bg-surface/85 dark:ring-white/10">
         <Popover.Dialog className="relative p-4">
           <div
             aria-hidden="true"

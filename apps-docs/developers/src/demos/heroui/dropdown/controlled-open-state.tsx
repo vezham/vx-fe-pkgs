@@ -1,10 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {DropdownProps} from "@vezham/react-v3";
+
 import {Button, Dropdown, Label} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function ControlledOpenState() {
+export function ControlledOpenState(props: Partial<DropdownProps>) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -12,7 +14,7 @@ export function ControlledOpenState() {
       <p className="text-sm text-muted">
         Dropdown is: <strong>{open ? "open" : "closed"}</strong>
       </p>
-      <Dropdown isOpen={open} onOpenChange={setOpen}>
+      <Dropdown {...props} isOpen={open} onOpenChange={setOpen}>
         <Button aria-label="Menu" variant="secondary">
           Actions
         </Button>

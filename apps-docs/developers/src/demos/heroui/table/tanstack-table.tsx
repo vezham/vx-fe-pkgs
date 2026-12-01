@@ -1,6 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {TableProps} from "@vezham/react-v3";
+
 import type {SortDescriptor} from "@vezham/react-v3";
 import type {SortingState} from "@tanstack/react-table";
 
@@ -110,7 +112,7 @@ function toSortingState(descriptor: SortDescriptor): SortingState {
 // --- Component ------------------------------------------------------------
 const PAGE_SIZE = 4;
 
-export function TanstackTable() {
+export function TanstackTable(props: Partial<TableProps>) {
   const [sorting, setSorting] = useState<SortingState>([]);
 
   const table = useTable({
@@ -131,7 +133,7 @@ export function TanstackTable() {
   const end = Math.min((pageIndex + 1) * PAGE_SIZE, users.length);
 
   return (
-    <Table>
+    <Table {...props}>
       <Table.ScrollContainer>
         <Table.Content
           aria-label="TanStack Table example"

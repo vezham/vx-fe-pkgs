@@ -7,6 +7,7 @@ import {Card} from "@vezham/react-v3";
 import {useMemo, useState} from "react";
 
 import {Map} from "@vezham/react-pro-v3/map";
+import type {MapRootProps} from "@vezham/react-pro-v3/map";
 
 import {mapStyles, mapWorkerUrl} from "./map-styles";
 
@@ -174,7 +175,7 @@ function createIncidentCollection(): GeoJSON.FeatureCollection<GeoJSON.Point, In
   };
 }
 
-export function IncidentMonitor() {
+export function IncidentMonitor(props: Partial<Pick<MapRootProps, "theme" | "isLoading">>) {
   const [selectedIncident, setSelectedIncident] = useState<{
     coordinates: [number, number];
     properties: IncidentProperties;
@@ -191,6 +192,7 @@ export function IncidentMonitor() {
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
         zoom={10.7}
+        {...props}
       >
         <Map.ClusterLayer<IncidentProperties>
           clusterColors={["#4285f4", "#f97316", "#ef4444"]}

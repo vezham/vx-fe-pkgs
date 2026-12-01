@@ -4,6 +4,7 @@
 import {Card} from "@vezham/react-v3";
 
 import {RadarChart} from "@vezham/react-pro-v3/radar-chart";
+import type {RadarChartRootProps} from "@vezham/react-pro-v3/radar-chart";
 
 const comparisonData = [
   {category: "Speed", teamA: 85, teamB: 70},
@@ -14,7 +15,7 @@ const comparisonData = [
   {category: "Scalability", teamA: 65, teamB: 80},
 ];
 
-export function Comparison() {
+export function Comparison(props: Partial<RadarChartRootProps>) {
   return (
     <Card className="w-[460px] rounded-2xl">
       <Card.Header className="flex-row items-center justify-between">
@@ -31,7 +32,7 @@ export function Comparison() {
         </div>
       </Card.Header>
       <Card.Content className="flex flex-col items-center">
-        <RadarChart data={comparisonData} height={300}>
+        <RadarChart data={comparisonData} height={300} {...props}>
           <RadarChart.Grid />
           <RadarChart.AngleAxis dataKey="category" />
           <RadarChart.Radar

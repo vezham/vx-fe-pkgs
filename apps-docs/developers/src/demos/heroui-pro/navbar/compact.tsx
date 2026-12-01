@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NavbarProps} from "@vezham/react-pro-v3/navbar";
+
 import type {CSSProperties} from "react";
 
 import {
@@ -55,7 +57,7 @@ const navItems = [
   {href: "#community", icon: Persons, label: "Community"},
 ];
 
-export function Compact() {
+export function Compact(props: Partial<Pick<NavbarProps, "size">>) {
   return (
     <div
       className="border-border w-full overflow-hidden rounded-xl border"
@@ -65,7 +67,7 @@ export function Compact() {
         } as CSSProperties
       }
     >
-      <Navbar height="2.75rem" position="static" shouldBlockScroll={false} size="sm">
+      <Navbar {...props} height="2.75rem" position="static" shouldBlockScroll={false}>
         <Navbar.Header className="text-xs">
           <Navbar.Brand>
             <BrandLogo />

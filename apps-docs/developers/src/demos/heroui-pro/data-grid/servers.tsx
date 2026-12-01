@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
-import type {DataGridColumn} from "@vezham/react-pro-v3";
+import type {DataGridColumn, DataGridProps} from "@vezham/react-pro-v3";
 import type {Selection, SortDescriptor} from "react-aria-components/Table";
 
 import {CircleFill, Copy, Funnel, LayoutColumns3, Sliders} from "@gravity-ui/icons";
@@ -100,7 +100,7 @@ const ALL_COLUMNS: ColumnId[] = [
   "requests",
 ];
 
-export function Servers() {
+export function Servers(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize">) {
   const [search, setSearch] = useState("");
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
@@ -373,6 +373,7 @@ export function Servers() {
 
       {/* Table */}
       <DataGrid
+        {...props}
         showSelectionCheckboxes
         aria-label="Servers"
         columns={columns}

@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {SegmentProps} from "@vezham/react-pro-v3/segment";
+
 import type {Key} from "react-aria-components/Breadcrumbs";
 
 import {useState} from "react";
@@ -14,12 +16,12 @@ const tabs = [
   {id: "settings", label: "Settings"},
 ];
 
-export function Controlled() {
+export function Controlled(props: Partial<SegmentProps>) {
   const [selected, setSelected] = useState<Key>("analytics");
 
   return (
     <div className="flex flex-col items-start gap-4">
-      <Segment selectedKey={selected} onSelectionChange={setSelected}>
+      <Segment selectedKey={selected} onSelectionChange={setSelected} {...props}>
         {tabs.map((tab) => (
           <Segment.Item key={tab.id} id={tab.id}>
             {tab.label}

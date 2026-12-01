@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ComponentProps} from "react";
+
 import type {UIMessage} from "./mock-chat";
 import type {ReasoningStatus} from "@vezham/react-pro-v3";
 
@@ -13,7 +15,7 @@ import {useChat} from "./mock-chat";
 
 type Message = UIMessage<{duration?: string}>;
 
-export function WithAiSdk() {
+export function WithAiSdk(props: Partial<ComponentProps<typeof Reasoning>>) {
   const [endedEarly, setEndedEarly] = useState<Record<string, "error" | "stopped">>({});
   const {messages, ref, status, stop} = useChat<Message>({
     // Also runs after a stop or an error.
@@ -60,8 +62,7 @@ export function WithAiSdk() {
             {reasoning.length > 0 ? (
               <Reasoning
                 duration={message.metadata?.duration}
-                status={toStatus(message, reasoning[reasoning.length - 1]?.state)}
-              >
+                status={toStatus(message, reasoning[reasoning.length - 1]?.state)} {...props}>
                 <Reasoning.Trigger />
                 <Reasoning.Content>
                   <Reasoning.Text>{reasoning.map((part) => part.text).join("\n\n")}</Reasoning.Text>

@@ -4,6 +4,7 @@
 import {Card} from "@vezham/react-v3";
 
 import {LineChart} from "@vezham/react-pro-v3/line-chart";
+import type {LineChartRootProps} from "@vezham/react-pro-v3/line-chart";
 
 const data = [
   {actual: 4200, month: "Jan", target: 5000},
@@ -20,7 +21,7 @@ const data = [
   {actual: 11500, month: "Dec", target: 10500},
 ];
 
-export function DashedComparison() {
+export function DashedComparison(props: Partial<LineChartRootProps>) {
   return (
     <Card className="w-[520px] rounded-2xl">
       <Card.Header className="flex-row items-center justify-between">
@@ -40,7 +41,7 @@ export function DashedComparison() {
         </div>
       </Card.Header>
       <Card.Content>
-        <LineChart data={data} height={200}>
+        <LineChart data={data} height={200} {...props}>
           <LineChart.Grid vertical={false} />
           <LineChart.XAxis dataKey="month" tickMargin={8} />
           <LineChart.YAxis tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`} width={40} />

@@ -5,12 +5,13 @@ import {Microphone, Plus} from "@gravity-ui/icons";
 import {useState} from "react";
 
 import {ModelSelector, PromptInput} from "@vezham/react-pro-v3";
+import type {ModelSelectorProps} from "@vezham/react-pro-v3";
 
 import models from "./models";
 
 const providers = [...new Set(models.map((model) => model.provider))];
 
-export function Default() {
+export function Default(props: Partial<ModelSelectorProps>) {
   const [value, setValue] = useState("");
 
   return (
@@ -27,7 +28,7 @@ export function Default() {
               </PromptInput.Action>
             </PromptInput.ToolbarStart>
             <PromptInput.ToolbarEnd>
-              <ModelSelector defaultEffort="ultra" defaultValue="claude-opus-5-5" models={models}>
+              <ModelSelector {...props} defaultEffort="ultra" defaultValue="claude-opus-5-5" models={models}>
                 <ModelSelector.Trigger />
                 <ModelSelector.Popover>
                   <ModelSelector.List>

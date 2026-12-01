@@ -7,6 +7,7 @@ import {Card} from "@vezham/react-v3";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
 import {PieChart} from "@vezham/react-pro-v3/pie-chart";
+import type {PieChartRootProps} from "@vezham/react-pro-v3/pie-chart";
 
 const CHART_COLORS = ["var(--chart-4)", "var(--chart-3)", "var(--chart-2)", "var(--chart-1)"];
 
@@ -44,7 +45,7 @@ function PieTooltip({active, payload, valueFormatter}: PieTooltipProps) {
   );
 }
 
-export function DonutWithContent() {
+export function DonutWithContent(props: Partial<PieChartRootProps>) {
   const total = deviceData.reduce((sum, d) => sum + d.value, 0);
   const formatted = total >= 1000 ? `${(total / 1000).toFixed(1)}K` : total.toString();
 
@@ -55,7 +56,7 @@ export function DonutWithContent() {
       </Card.Header>
       <Card.Content className="flex flex-col items-center gap-4">
         <div className="relative">
-          <PieChart height={240} width={240}>
+          <PieChart height={240} width={240} {...props}>
             <PieChart.Pie
               cornerRadius={12}
               cx="50%"

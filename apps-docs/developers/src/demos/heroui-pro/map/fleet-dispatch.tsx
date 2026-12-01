@@ -5,6 +5,7 @@ import {Card} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {Map} from "@vezham/react-pro-v3/map";
+import type {MapRootProps} from "@vezham/react-pro-v3/map";
 
 import {mapStyles, mapWorkerUrl} from "./map-styles";
 
@@ -111,7 +112,7 @@ const vehicles = [
 
 const initialVehicle = vehicles[0]!;
 
-export function FleetDispatch() {
+export function FleetDispatch(props: Partial<Pick<MapRootProps, "theme" | "isLoading">>) {
   const [selectedVehicle, setSelectedVehicle] = useState<(typeof vehicles)[number] | null>(
     initialVehicle,
   );
@@ -124,6 +125,7 @@ export function FleetDispatch() {
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
         zoom={13}
+        {...props}
       >
         <Map.Route color="#4285f4" coordinates={priorityRoute} opacity={0.78} width={4} />
 

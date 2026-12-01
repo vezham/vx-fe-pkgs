@@ -2,10 +2,11 @@
 "use client";
 
 import {Rating} from "@vezham/react-pro-v3";
+import type {RatingProps} from "@vezham/react-pro-v3";
 
-export function Default() {
+export function Default(props: Partial<RatingProps>) {
   return (
-    <Rating aria-label="Rating" defaultValue={3}>
+    <Rating {...props} aria-label="Rating" defaultValue={3}>
       <Rating.Item value={1} />
       <Rating.Item value={2} />
       <Rating.Item value={3} />

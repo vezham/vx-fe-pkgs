@@ -2,8 +2,9 @@
 "use client";
 
 import {CellSlider} from "@vezham/react-pro-v3";
+import type {CellSliderProps} from "@vezham/react-pro-v3/cell-slider";
 
-export function Default() {
+export function Default(props: Partial<CellSliderProps>) {
   return (
     <div className="w-[252px]">
       <CellSlider
@@ -13,6 +14,7 @@ export function Default() {
         maxValue={1}
         minValue={0}
         step={0.01}
+        {...props}
       >
         <CellSlider.Track>
           <CellSlider.Fill />

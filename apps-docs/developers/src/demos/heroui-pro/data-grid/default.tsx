@@ -176,15 +176,10 @@ function RowActionsMenu({paymentId}: {paymentId: string}) {
   );
 }
 
-export function Default({
-  allowsColumnResize = true,
-  scrollContainerClassName,
-  stickyHeader = false,
-  variant = "primary",
-}: Pick<
+export function Default(props: Pick<
   DataGridProps<Payment>,
   "allowsColumnResize" | "scrollContainerClassName" | "stickyHeader" | "variant"
-> = {}) {
+>) {
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
 
   const columns: DataGridColumn<Payment>[] = [
@@ -308,7 +303,7 @@ export function Default({
     <div className="flex w-full max-w-5xl flex-col gap-3">
       <DataGrid
         showSelectionCheckboxes
-        allowsColumnResize={allowsColumnResize}
+        allowsColumnResize
         aria-label="Payments"
         columns={columns}
         contentClassName="min-w-[1400px]"
@@ -316,12 +311,12 @@ export function Default({
         defaultSortDescriptor={{column: "customer", direction: "ascending"}}
         getRowId={(item) => item.id}
         renderEmptyState={() => "No payments found."}
-        scrollContainerClassName={scrollContainerClassName}
         selectedKeys={selectedKeys}
         selectionMode="multiple"
-        stickyHeader={stickyHeader}
-        variant={variant}
+        stickyHeader={false}
+        variant="primary"
         onSelectionChange={setSelectedKeys}
+        {...props}
       />
       {selectionCount > 0 && (
         <div className="text-muted text-sm">

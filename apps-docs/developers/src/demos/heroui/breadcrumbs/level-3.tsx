@@ -2,10 +2,11 @@
 "use client";
 
 import {Breadcrumbs} from "@vezham/react-v3";
+import type {BreadcrumbsProps} from "@vezham/react-v3";
 
-export default function BreadcrumbsLevel3() {
+export default function BreadcrumbsLevel3(props: BreadcrumbsProps) {
   return (
-    <Breadcrumbs>
+    <Breadcrumbs {...props}>
       <Breadcrumbs.Item href="#">Home</Breadcrumbs.Item>
       <Breadcrumbs.Item href="#">Category</Breadcrumbs.Item>
       <Breadcrumbs.Item>Current Page</Breadcrumbs.Item>

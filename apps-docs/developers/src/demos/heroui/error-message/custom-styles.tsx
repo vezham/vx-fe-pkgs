@@ -6,7 +6,7 @@ import type {Key} from "@vezham/react-v3";
 import {Description, ErrorMessage, Label, Tag, TagGroup} from "@vezham/react-v3";
 import {useMemo, useState} from "react";
 
-export function CustomStyles() {
+export function CustomStyles(props: {children?: string}) {
   const [selected, setSelected] = useState<Iterable<Key>>(new Set());
   const isInvalid = useMemo(() => Array.from(selected).length === 0, [selected]);
 
@@ -24,9 +24,7 @@ export function CustomStyles() {
         <Tag id="docs">Docs</Tag>
       </TagGroup.List>
       <Description>Pick at least one topic</Description>
-      <ErrorMessage className="font-medium text-danger">
-        {!!isInvalid && <>Choose at least one topic</>}
-      </ErrorMessage>
+      {isInvalid && <ErrorMessage className="font-medium text-danger" {...props} />}
     </TagGroup>
   );
 }

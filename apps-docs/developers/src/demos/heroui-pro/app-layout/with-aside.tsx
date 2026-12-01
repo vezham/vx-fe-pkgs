@@ -26,14 +26,16 @@ import {
 import {useState} from "react";
 
 import {AppLayout, Navbar, Sidebar} from "@vezham/react-pro-v3";
+import type {AppLayoutProps} from "@vezham/react-pro-v3";
 
-export function WithAside({asideMobile = "hidden"}: {asideMobile?: "hidden" | "sheet"} = {}) {
+export function WithAside(props: Partial<Pick<AppLayoutProps, "reduceMotion" | "sidebarResizable" | "asideResizable">>) {
   return (
     <AppLayout
       aside={<ConversationDetailsAside />}
-      asideMobile={asideMobile}
+      asideMobile="hidden"
       navbar={<AsideNavbar />}
       sidebar={<AsideSidebar />}
+      {...props}
     >
       <div className="flex flex-col gap-6 px-6 py-8">
         <header className="flex items-center gap-3">

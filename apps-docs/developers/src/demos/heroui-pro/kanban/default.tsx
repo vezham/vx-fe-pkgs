@@ -6,10 +6,11 @@ import type {Ticket} from "./_shared";
 import {CircleCheck, CircleDashed, CirclePlay} from "@gravity-ui/icons";
 
 import {Kanban, useKanban} from "@vezham/react-pro-v3";
+import type {KanbanProps} from "@vezham/react-pro-v3";
 
 import {AddTaskModalProvider, TicketColumn, ticketColumns, tickets} from "./_shared";
 
-export function Default() {
+export function Default(props: Partial<Pick<KanbanProps, "size">>) {
   const kanban = useKanban<Ticket>({
     getColumn: (item) => item.status,
     initialItems: tickets,
@@ -23,7 +24,7 @@ export function Default() {
   };
 
   return (
-    <Kanban>
+    <Kanban {...props}>
       {ticketColumns.map((col) => (
         <AddTaskModalProvider key={col} column={col} kanban={kanban}>
           <TicketColumn

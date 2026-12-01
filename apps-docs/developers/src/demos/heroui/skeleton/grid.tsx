@@ -1,12 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Skeleton} from "@vezham/react-v3";
+import type {SkeletonProps} from "@vezham/react-v3";
 
-export function Grid() {
+export function Grid(props: SkeletonProps) {
   return (
     <div className="grid w-full max-w-xl grid-cols-3 gap-4">
-      <Skeleton className="h-24 rounded-xl" />
-      <Skeleton className="h-24 rounded-xl" />
-      <Skeleton className="h-24 rounded-xl" />
+      <Skeleton {...props} className="h-24 rounded-xl" />
+      <Skeleton {...props} className="h-24 rounded-xl" />
+      <Skeleton {...props} className="h-24 rounded-xl" />
     </div>
   );
 }

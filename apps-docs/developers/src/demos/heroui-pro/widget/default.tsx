@@ -37,11 +37,11 @@ const tokensData = [
   {date: "2025-09-30", input: 28000, output: 8000},
 ];
 
-export function Default() {
+export function Default(props: {children: string}) {
   return (
     <Widget className="w-full max-w-[520px]">
       <Widget.Header>
-        <Widget.Title>Tokens Over Time</Widget.Title>
+        <Widget.Title {...props} />
         <Widget.Legend>
           <Widget.LegendItem color="var(--chart-4)">Input</Widget.LegendItem>
           <Widget.LegendItem color="var(--chart-1)">Output</Widget.LegendItem>

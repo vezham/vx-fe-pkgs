@@ -1,4 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {ToolbarProps} from "@vezham/react-v3";
+
 import {
   ArrowUturnCcwLeft,
   ArrowUturnCwRight,
@@ -18,9 +20,9 @@ import {
   Toolbar,
 } from "@vezham/react-v3";
 
-export function WithButtonGroup() {
+export function WithButtonGroup(props: ToolbarProps) {
   return (
-    <Toolbar aria-label="Editor toolbar">
+    <Toolbar {...props} aria-label="Editor toolbar">
       <ButtonGroup variant="tertiary">
         <Button>
           <ArrowUturnCcwLeft />

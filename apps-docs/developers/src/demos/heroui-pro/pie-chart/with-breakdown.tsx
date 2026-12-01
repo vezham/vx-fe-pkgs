@@ -7,6 +7,7 @@ import {Card} from "@vezham/react-v3";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
 import {PieChart} from "@vezham/react-pro-v3/pie-chart";
+import type {PieChartRootProps} from "@vezham/react-pro-v3/pie-chart";
 
 const CHART_COLORS = ["var(--chart-4)", "var(--chart-3)", "var(--chart-2)", "var(--chart-1)"];
 
@@ -44,7 +45,7 @@ function PieTooltip({active, payload, valueFormatter}: PieTooltipProps) {
   );
 }
 
-export function WithBreakdown() {
+export function WithBreakdown(props: Partial<PieChartRootProps>) {
   const total = planData.reduce((sum, d) => sum + d.value, 0);
 
   return (
@@ -54,7 +55,7 @@ export function WithBreakdown() {
       </Card.Header>
       <Card.Content className="flex flex-row items-center gap-6">
         <div className="relative shrink-0">
-          <PieChart height={180} width={180}>
+          <PieChart height={180} width={180} {...props}>
             <PieChart.Pie
               cornerRadius={12}
               cx="50%"

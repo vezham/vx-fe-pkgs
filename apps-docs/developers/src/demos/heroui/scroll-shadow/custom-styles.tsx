@@ -1,4 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {ScrollShadowProps} from "@vezham/react-v3";
+
 import {ScrollShadow} from "@vezham/react-v3";
 
 const entries = [
@@ -10,10 +12,10 @@ const entries = [
   "Added scroll shadow demos to the docs site.",
 ];
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<ScrollShadowProps>) {
   return (
     <div className="w-full sm:max-w-sm">
-      <ScrollShadow
+      <ScrollShadow {...props}
         hideScrollBar
         className="max-h-48 rounded-xl border border-border/80 bg-linear-to-b from-neutral-50/90 to-white p-4 ring-1 ring-black/5 dark:from-neutral-900/80 dark:to-neutral-900 dark:ring-white/10"
         size={48}

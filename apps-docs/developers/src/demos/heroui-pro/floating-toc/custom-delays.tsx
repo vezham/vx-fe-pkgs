@@ -4,6 +4,7 @@
 import {useState} from "react";
 
 import {FloatingToc} from "@vezham/react-pro-v3";
+import type {FloatingTocProps} from "@vezham/react-pro-v3";
 
 const tocItems = [
   {id: "overview", label: "Overview"},
@@ -20,7 +21,7 @@ const delays = [
   {closeDelay: 500, label: "Slow (600/500)", openDelay: 600},
 ];
 
-export function CustomDelays() {
+export function CustomDelays(props: Partial<Pick<FloatingTocProps, "placement">>) {
   const [activeId, setActiveId] = useState("overview");
 
   return (
@@ -28,7 +29,7 @@ export function CustomDelays() {
       {delays.map(({closeDelay, label, openDelay}) => (
         <div key={label} className="flex flex-col items-center gap-3">
           <span className="text-muted text-xs">{label}</span>
-          <FloatingToc closeDelay={closeDelay} openDelay={openDelay}>
+          <FloatingToc closeDelay={closeDelay} openDelay={openDelay} {...props}>
             <FloatingToc.Trigger aria-label="Table of contents">
               {tocItems.map((item) => (
                 <FloatingToc.Bar key={item.id} active={item.id === activeId} />

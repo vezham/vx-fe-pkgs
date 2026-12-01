@@ -4,6 +4,7 @@
 import {useEffect, useState} from "react";
 
 import {Markdown} from "@vezham/react-pro-v3/markdown";
+import type {MarkdownProps} from "@vezham/react-pro-v3/markdown";
 
 const FULL_TEXT = `# Streaming demo
 
@@ -18,7 +19,7 @@ console.log("streaming markdown");
 \`\`\`
 `;
 
-export function Streaming() {
+export function Streaming(props: Pick<MarkdownProps, "id">) {
   const [text, setText] = useState("");
 
   useEffect(() => {
@@ -34,7 +35,7 @@ export function Streaming() {
 
   return (
     <div className="w-[640px]">
-      <Markdown>{text}</Markdown>
+      <Markdown {...props}>{text}</Markdown>
     </div>
   );
 }

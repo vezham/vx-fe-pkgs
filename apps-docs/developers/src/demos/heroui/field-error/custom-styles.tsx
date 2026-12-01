@@ -4,7 +4,7 @@
 import {FieldError, Input, Label, TextField} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function CustomStyles() {
+export function CustomStyles(props: {children?: string}) {
   const [value, setValue] = useState("jr");
   const isInvalid = value.length > 0 && value.length < 3;
 
@@ -18,7 +18,7 @@ export function CustomStyles() {
         value={value}
         onChange={(e) => setValue(e.target.value)}
       />
-      <FieldError className="font-medium">Handle must be at least 3 characters</FieldError>
+      <FieldError className="font-medium" {...props} />
     </TextField>
   );
 }

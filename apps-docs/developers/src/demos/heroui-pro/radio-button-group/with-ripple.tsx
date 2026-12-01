@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {RadioButtonGroupProps} from "@vezham/react-pro-v3/radio-button-group";
+
 import {Description, Label} from "@vezham/react-v3";
 
 import {PressableFeedback, RadioButtonGroup} from "@vezham/react-pro-v3";
@@ -15,12 +17,11 @@ const regions = [
   },
 ];
 
-export function WithRipple() {
+export function WithRipple(props: Partial<Pick<RadioButtonGroupProps, "layout">>) {
   return (
-    <RadioButtonGroup
+    <RadioButtonGroup {...props}
       className="w-full max-w-2xl grid-cols-1 sm:grid-cols-3"
       defaultValue="us-east-1"
-      layout="grid"
       name="region"
       variant="secondary"
     >

@@ -45,13 +45,13 @@ const salesData = [
   {month: "Dec", sales: 58},
 ];
 
-export function DashboardGrid() {
+export function DashboardGrid(props: {children: string}) {
   return (
     <div className="grid w-full max-w-[960px] grid-cols-1 gap-3 sm:grid-cols-2">
       {/* KPI row spanning full width */}
       <Widget className="sm:col-span-2">
         <Widget.Header>
-          <Widget.Title>Overview</Widget.Title>
+          <Widget.Title {...props} />
         </Widget.Header>
         <Widget.Content className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {[

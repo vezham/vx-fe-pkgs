@@ -3,6 +3,7 @@
 
 import {TrendChip} from "@vezham/react-pro-v3";
 import {BarChart} from "@vezham/react-pro-v3/bar-chart";
+import type {BarChartRootProps} from "@vezham/react-pro-v3/bar-chart";
 import {KPI} from "@vezham/react-pro-v3/kpi";
 
 const salesData = [
@@ -20,7 +21,7 @@ const salesData = [
   {month: "Dec", sales: 58},
 ];
 
-export function KPIWithBarChart() {
+export function KPIWithBarChart(props: Partial<BarChartRootProps>) {
   return (
     <KPI className="w-full max-w-[400px]">
       <KPI.Header>
@@ -34,7 +35,7 @@ export function KPIWithBarChart() {
             <TrendChip.Suffix>last 30d</TrendChip.Suffix>
           </TrendChip>
         </div>
-        <BarChart data={salesData} height={160}>
+        <BarChart data={salesData} height={160} {...props}>
           <BarChart.Grid vertical={false} />
           <BarChart.XAxis dataKey="month" tickMargin={8} />
           <BarChart.Bar

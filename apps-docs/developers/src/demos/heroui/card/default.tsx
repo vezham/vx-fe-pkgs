@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {CircleDollar} from "@gravity-ui/icons";
 import {Card, Link} from "@vezham/react-v3";
+import type {CardProps} from "@vezham/react-v3";
 
-export function Default() {
+export function Default(props: Partial<CardProps>) {
   return (
-    <Card className="w-[400px]">
+    <Card {...props} className="w-[400px]">
       <CircleDollar aria-label="Dollar sign icon" className="text-primary size-6" role="img" />
       <Card.Header>
         <Card.Title>Become an Acme Creator!</Card.Title>

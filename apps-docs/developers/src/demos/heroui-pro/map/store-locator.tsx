@@ -5,6 +5,7 @@ import {Card} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {Map} from "@vezham/react-pro-v3/map";
+import type {MapRootProps} from "@vezham/react-pro-v3/map";
 
 import {mapStyles, mapWorkerUrl} from "./map-styles";
 
@@ -53,7 +54,7 @@ const stores = [
 
 const initialStore = stores[0]!;
 
-export function StoreLocator() {
+export function StoreLocator(props: Partial<Pick<MapRootProps, "theme" | "isLoading">>) {
   const [selectedStore, setSelectedStore] = useState<(typeof stores)[number] | null>(initialStore);
 
   return (
@@ -64,6 +65,7 @@ export function StoreLocator() {
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
         zoom={12.25}
+        {...props}
       >
         {stores.map((store) => (
           <Map.Marker

@@ -1,12 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Accordion} from "@vezham/react-v3";
+import type {AccordionProps} from "@vezham/react-v3";
 
-export function Disabled() {
+export function Disabled(props: AccordionProps) {
   return (
     <div className="flex w-full flex-col items-center gap-8">
       <div className="w-full max-w-md space-y-2">
         <h3 className="text-sm font-medium text-muted">Entire accordion disabled</h3>
-        <Accordion isDisabled className="w-full max-w-md">
+        <Accordion {...props} isDisabled className="w-full max-w-md">
           <Accordion.Item>
             <Accordion.Heading>
               <Accordion.Trigger>

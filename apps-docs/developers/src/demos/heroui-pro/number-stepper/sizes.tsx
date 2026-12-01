@@ -1,9 +1,11 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NumberStepperProps} from "@vezham/react-pro-v3/number-stepper";
+
 import {NumberStepper} from "@vezham/react-pro-v3/number-stepper";
 
-export function Sizes() {
+export function Sizes(props: Partial<Pick<NumberStepperProps, "size">>) {
   return (
     <div className="flex items-center gap-6">
       {(["sm", "md", "lg"] as const).map((size) => (
@@ -14,7 +16,7 @@ export function Sizes() {
             defaultValue={1}
             maxValue={99}
             minValue={0}
-            size={size}
+            size={size} {...props}
           >
             <NumberStepper.Group>
               <NumberStepper.DecrementButton />

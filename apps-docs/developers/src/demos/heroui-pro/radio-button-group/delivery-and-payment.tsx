@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {RadioButtonGroupProps} from "@vezham/react-pro-v3/radio-button-group";
+
 import {Description, Label} from "@vezham/react-v3";
 
 import {NumberValue, RadioButtonGroup} from "@vezham/react-pro-v3";
@@ -62,15 +64,14 @@ const paymentOptions = [
   {description: "Pay with PayPal", icon: <PayPalIcon />, title: "PayPal", value: "paypal"},
 ];
 
-export function DeliveryAndPayment() {
+export function DeliveryAndPayment(props: Partial<Pick<RadioButtonGroupProps, "layout">>) {
   return (
     <div className="flex w-full max-w-lg flex-col items-center gap-10">
       <section className="flex w-full flex-col gap-4">
-        <RadioButtonGroup
+        <RadioButtonGroup {...props}
           className="grid-cols-1 sm:grid-cols-3"
           defaultValue="express"
-          layout="grid"
-          name="delivery-full"
+              name="delivery-full"
           variant="secondary"
         >
           <Label className="col-span-full">Delivery method</Label>
@@ -94,11 +95,10 @@ export function DeliveryAndPayment() {
         </RadioButtonGroup>
       </section>
       <section className="flex w-full flex-col gap-4">
-        <RadioButtonGroup
+        <RadioButtonGroup {...props}
           className="grid-cols-1 sm:grid-cols-2"
           defaultValue="visa"
-          layout="grid"
-          name="payment-full"
+              name="payment-full"
           variant="secondary"
         >
           <Label className="col-span-full">Payment method</Label>

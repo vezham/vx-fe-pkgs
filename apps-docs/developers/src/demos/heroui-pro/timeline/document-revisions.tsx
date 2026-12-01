@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {TimelineProps} from "@vezham/react-pro-v3/timeline";
+
 import {Avatar, Card, Chip, CloseButton} from "@vezham/react-v3";
 
 import {Timeline} from "@vezham/react-pro-v3";
@@ -69,7 +71,7 @@ const revisions = [
   },
 ] as const;
 
-export function DocumentRevisions() {
+export function DocumentRevisions(props: Partial<TimelineProps>) {
   return (
     <Card className="w-full max-w-[420px] gap-0 overflow-hidden p-0">
       <Card.Header className="border-border flex-row items-center justify-between border-b px-5 py-4">
@@ -78,7 +80,7 @@ export function DocumentRevisions() {
       </Card.Header>
 
       <Card.Content className="px-5 py-4">
-        <Timeline density="compact" size="sm">
+        <Timeline density="compact" size="sm" {...props}>
           {revisions.map((revision) => (
             <Timeline.Item key={revision.title} status={revision.status}>
               <Timeline.Marker />

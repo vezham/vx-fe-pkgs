@@ -1,14 +1,16 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CarouselProps} from "@vezham/react-pro-v3/carousel";
+
 import {Card} from "@vezham/react-v3";
 
 import {Carousel} from "@vezham/react-pro-v3/carousel";
 
-export function MultipleSlides() {
+export function MultipleSlides(props: Partial<CarouselProps>) {
   return (
     <div className="w-full max-w-sm">
-      <Carousel opts={{align: "start"}}>
+      <Carousel {...props} opts={{align: "start"}}>
         <Carousel.Content>
           {Array.from({length: 8}, (_, i) => (
             <Carousel.Item key={i} className="basis-1/3">

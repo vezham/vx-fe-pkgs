@@ -14,6 +14,7 @@ import {
 } from "@gravity-ui/icons";
 
 import {Sidebar, useSidebarPages} from "@vezham/react-pro-v3";
+import type {SidebarProviderProps} from "@vezham/react-pro-v3/sidebar";
 
 const sidebarBrandName = "HeroUI";
 
@@ -182,9 +183,9 @@ function Brand() {
   );
 }
 
-export function Pages() {
+export function Pages(props: Partial<SidebarProviderProps>) {
   return (
-    <Sidebar.Provider>
+    <Sidebar.Provider {...props}>
       <Sidebar>
         <Sidebar.Header>
           <Brand />

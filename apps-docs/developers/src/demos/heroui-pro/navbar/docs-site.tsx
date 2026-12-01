@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NavbarProps} from "@vezham/react-pro-v3/navbar";
+
 import {Display, Moon, Sun} from "@gravity-ui/icons";
 import {Kbd, SearchField} from "@vezham/react-v3";
 import {useState} from "react";
@@ -37,12 +39,12 @@ const navItems = [
   {href: "#blog", label: "Blog"},
 ];
 
-export function DocsSite() {
+export function DocsSite(props: Partial<Pick<NavbarProps, "size">>) {
   const [currentItem, setCurrentItem] = useState("#docs");
 
   return (
     <div className="border-border w-full overflow-hidden rounded-xl border">
-      <Navbar position="static" shouldBlockScroll={false}>
+      <Navbar {...props} position="static" shouldBlockScroll={false}>
         <Navbar.Header>
           <Navbar.MenuToggle className="md:hidden" />
 

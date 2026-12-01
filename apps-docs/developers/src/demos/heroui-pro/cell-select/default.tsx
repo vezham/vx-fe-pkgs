@@ -7,13 +7,14 @@ import {ListBox} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {CellSelect} from "@vezham/react-pro-v3";
+import type {CellSelectProps} from "@vezham/react-pro-v3/cell-select";
 
-export function Default() {
+export function Default(props: Partial<CellSelectProps>) {
   const [theme, setTheme] = useState<Key | null>("default");
 
   return (
     <div className="w-[252px]">
-      <CellSelect aria-label="Theme" value={theme} onChange={(v) => setTheme(v as Key | null)}>
+      <CellSelect aria-label="Theme" value={theme} onChange={(v) => setTheme(v as Key | null)} {...props}>
         <CellSelect.Trigger>
           <CellSelect.Label>Theme</CellSelect.Label>
           <CellSelect.Value />

@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CheckboxButtonGroupProps} from "@vezham/react-pro-v3/checkbox-button-group";
+
 import {Description, Label} from "@vezham/react-v3";
 
 import {CheckboxButtonGroup, NumberValue} from "@vezham/react-pro-v3";
@@ -11,9 +13,9 @@ const addons = [
   {description: "Priority email and chat support", price: 8, title: "Support", value: "support"},
 ];
 
-export function RenderPropChildren() {
+export function RenderPropChildren(props: Partial<Pick<CheckboxButtonGroupProps, "layout">>) {
   return (
-    <CheckboxButtonGroup
+    <CheckboxButtonGroup {...props}
       className="w-[360px]"
       defaultValue={["storage"]}
       name="features-render"

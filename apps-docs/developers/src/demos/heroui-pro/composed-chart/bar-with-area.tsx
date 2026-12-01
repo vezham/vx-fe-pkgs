@@ -4,6 +4,7 @@
 import {Card} from "@vezham/react-v3";
 
 import {ComposedChart} from "@vezham/react-pro-v3/composed-chart";
+import type {ComposedChartRootProps} from "@vezham/react-pro-v3/composed-chart";
 
 const data = [
   {ctr: 3.2, impressions: 45000, month: "Jan"},
@@ -20,7 +21,7 @@ const data = [
   {ctr: 5.8, impressions: 92000, month: "Dec"},
 ];
 
-export function BarWithArea() {
+export function BarWithArea(props: Partial<ComposedChartRootProps>) {
   return (
     <Card className="w-full max-w-[560px] rounded-2xl">
       <Card.Header className="flex-row items-center justify-between">
@@ -37,7 +38,7 @@ export function BarWithArea() {
         </div>
       </Card.Header>
       <Card.Content>
-        <ComposedChart data={data} height={260}>
+        <ComposedChart data={data} height={260} {...props}>
           <defs>
             <linearGradient id="ctr-gradient" x1="0" x2="0" y1="0" y2="1">
               <stop offset="0%" stopColor="var(--chart-4)" stopOpacity={0.15} />

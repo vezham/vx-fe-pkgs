@@ -1,12 +1,13 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {FileTreeProps} from "@vezham/react-pro-v3";
+
 import {FileTree} from "@vezham/react-pro-v3";
 
-export function ReducedMotion() {
+export function ReducedMotion(props: Partial<Pick<FileTreeProps<object>, "size" | "reduceMotion">>) {
   return (
-    <FileTree
-      reduceMotion
+    <FileTree {...props}
       aria-label="Project structure"
       className="max-h-[420px] w-80"
       defaultExpandedKeys={["apps", "frontend", "api", "packages", "packages-react", "claude"]}

@@ -1,11 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {CheckboxGroupProps} from "@vezham/react-v3";
+
 import {Checkbox, CheckboxGroup, Description, Label} from "@vezham/react-v3";
 
-export function WithCustomIndicator() {
+export function WithCustomIndicator(props: CheckboxGroupProps) {
   return (
-    <CheckboxGroup name="features">
+    <CheckboxGroup {...props} name="features">
       <Label>Features</Label>
       <Description>Select the features you want</Description>
       <Checkbox value="notifications">

@@ -6,13 +6,14 @@ import {ListBox} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {InlineSelect, ItemCard} from "@vezham/react-pro-v3";
+import type {ItemCardProps} from "@vezham/react-pro-v3";
 
-export function WithMultiSelect() {
+export function WithMultiSelect(props: Partial<Pick<ItemCardProps, "variant">>) {
   const [channels, setChannels] = useState<string[]>(["email", "push"]);
 
   return (
     <div className="w-[500px] rounded-2xl p-6">
-      <ItemCard>
+      <ItemCard {...props}>
         <ItemCard.Icon>
           <Bell />
         </ItemCard.Icon>

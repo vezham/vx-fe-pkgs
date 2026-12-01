@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CheckboxButtonGroupProps} from "@vezham/react-pro-v3/checkbox-button-group";
+
 import {Description, Label} from "@vezham/react-v3";
 
 import {CheckboxButtonGroup, PressableFeedback} from "@vezham/react-pro-v3";
@@ -11,12 +13,11 @@ const integrations = [
   {description: "Sync tasks with Linear projects", title: "Linear", value: "linear"},
 ];
 
-export function WithRipple() {
+export function WithRipple(props: Partial<Pick<CheckboxButtonGroupProps, "layout">>) {
   return (
-    <CheckboxButtonGroup
+    <CheckboxButtonGroup {...props}
       className="w-full max-w-2xl grid-cols-3"
       defaultValue={["github"]}
-      layout="grid"
       name="integrations"
       variant="secondary"
     >

@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {LoaderProps} from "@vezham/react-pro-v3";
+
 import type {LoaderVariant} from "@vezham/react-pro-v3";
 
 import {Loader} from "@vezham/react-pro-v3";
@@ -18,11 +20,11 @@ const rows: {label: string; variant: LoaderVariant}[] = [
   {label: "Solving the equation", variant: "twist"},
 ];
 
-export function WithLabel() {
+export function WithLabel(props: LoaderProps) {
   return (
     <div className="flex flex-col gap-3">
       {rows.map(({label, variant}) => (
-        <Loader key={variant} label={label} size="sm" variant={variant} />
+        <Loader key={variant} label={label} variant={variant} {...props} />
       ))}
     </div>
   );

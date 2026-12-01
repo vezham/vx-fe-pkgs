@@ -1,7 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Kbd} from "@vezham/react-v3";
+import type {KbdProps} from "@vezham/react-v3";
 
-export function InstructionalText() {
+export function InstructionalText(props: KbdProps) {
   return (
     <div className="space-y-3">
       <div className="rounded-lg bg-surface p-4">
@@ -9,28 +10,28 @@ export function InstructionalText() {
         <ul className="space-y-2 text-sm">
           <li>
             • Open search:{" "}
-            <Kbd>
+            <Kbd {...props}>
               <Kbd.Abbr keyValue="command" />
               <Kbd.Content>K</Kbd.Content>
             </Kbd>
           </li>
           <li>
             • Toggle sidebar:{" "}
-            <Kbd>
+            <Kbd {...props}>
               <Kbd.Abbr keyValue="command" />
               <Kbd.Content>B</Kbd.Content>
             </Kbd>
           </li>
           <li>
             • New file:{" "}
-            <Kbd>
+            <Kbd {...props}>
               <Kbd.Abbr keyValue="command" />
               <Kbd.Content>N</Kbd.Content>
             </Kbd>
           </li>
           <li>
             • Quick save:{" "}
-            <Kbd>
+            <Kbd {...props}>
               <Kbd.Abbr keyValue="command" />
               <Kbd.Content>S</Kbd.Content>
             </Kbd>

@@ -1,17 +1,19 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {StepperProps} from "@vezham/react-pro-v3/stepper";
+
 import Gear from "@gravity-ui/icons/Gear";
 import PersonFill from "@gravity-ui/icons/PersonFill";
 import ShieldCheck from "@gravity-ui/icons/ShieldCheck";
 
 import {Stepper} from "@vezham/react-pro-v3";
 
-export function OnboardingTimeline() {
+export function OnboardingTimeline(props: Partial<Pick<StepperProps, "orientation" | "size">>) {
   return (
     <div className="w-[340px]">
       <h3 className="text-foreground mb-5 text-lg font-bold">Getting started</h3>
-      <Stepper currentStep={1} orientation="vertical" size="lg">
+      <Stepper currentStep={1} orientation="vertical" size="lg" {...props} >
         <Stepper.Step>
           <Stepper.Indicator>
             <Stepper.Icon>

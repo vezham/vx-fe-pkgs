@@ -3,8 +3,9 @@
 
 import {Check} from "@gravity-ui/icons";
 import {Button, Description, FieldError, Form, Input, Label, TextField} from "@vezham/react-v3";
+import type {FormProps} from "@vezham/react-v3";
 
-export function Basic() {
+export function Basic(props: Partial<FormProps>) {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -19,7 +20,7 @@ export function Basic() {
   };
 
   return (
-    <Form className="flex w-96 flex-col gap-4" onSubmit={onSubmit}>
+    <Form {...props} className="flex w-96 flex-col gap-4" onSubmit={onSubmit}>
       <TextField
         isRequired
         name="email"

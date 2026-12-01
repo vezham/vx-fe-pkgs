@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {FileTreeProps} from "@vezham/react-pro-v3";
+
 import {CaretRight, CurlyBrackets, FileCode, FileText, Folder, FolderOpen} from "@gravity-ui/icons";
 
 import {FileTree} from "@vezham/react-pro-v3";
@@ -8,9 +10,9 @@ import {FileTree} from "@vezham/react-pro-v3";
 const folderIcon = ({isExpanded}: {isExpanded: boolean}) =>
   isExpanded ? <FolderOpen /> : <Folder />;
 
-export function CustomIndicator() {
+export function CustomIndicator(props: Partial<Pick<FileTreeProps<object>, "size" | "reduceMotion">>) {
   return (
-    <FileTree
+    <FileTree {...props}
       aria-label="Custom indicator"
       className="w-[300px]"
       defaultExpandedKeys={["src", "components"]}

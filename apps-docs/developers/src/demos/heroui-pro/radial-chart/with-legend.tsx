@@ -7,6 +7,7 @@ import {Card} from "@vezham/react-v3";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
 import {RadialChart} from "@vezham/react-pro-v3/radial-chart";
+import type {RadialChartRootProps} from "@vezham/react-pro-v3/radial-chart";
 
 const CHART_COLORS = ["var(--chart-4)", "var(--chart-3)", "var(--chart-2)", "var(--chart-1)"];
 
@@ -48,7 +49,7 @@ function RadialTooltip({payload, valueFormatter}: RadialTooltipProps) {
   );
 }
 
-export function WithLegend() {
+export function WithLegend(props: Partial<RadialChartRootProps>) {
   return (
     <Card className="w-[400px] rounded-2xl">
       <Card.Header>
@@ -63,6 +64,7 @@ export function WithLegend() {
             innerRadius="40%"
             outerRadius="100%"
             width={180}
+            {...props}
           >
             <RadialChart.Bar background cornerRadius={12} dataKey="value" />
             <RadialChart.Tooltip content={<RadialTooltip valueFormatter={(v) => `${v} GB`} />} />

@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
-import type {DataGridColumn} from "@vezham/react-pro-v3";
+import type {DataGridColumn, DataGridProps} from "@vezham/react-pro-v3";
 import type {Key} from "react-aria-components/Breadcrumbs";
 import type {Selection} from "react-aria-components/GridList";
 
@@ -160,7 +160,7 @@ function formatCurrency(amount: number) {
 /* -------------------------------------------------------------------------------------------------
  * Demo
  * -----------------------------------------------------------------------------------------------*/
-export function Virtualized() {
+export function Virtualized(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize">) {
   const [search, setSearch] = useState("");
   const [tab, setTab] = useState<Key>("all");
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
@@ -332,6 +332,7 @@ export function Virtualized() {
 
       {/* Table */}
       <DataGrid
+        {...props}
         showSelectionCheckboxes
         virtualized
         aria-label="Product inventory"

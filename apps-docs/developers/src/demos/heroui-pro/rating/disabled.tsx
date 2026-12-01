@@ -1,11 +1,13 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {RatingProps} from "@vezham/react-pro-v3";
+
 import {Rating} from "@vezham/react-pro-v3";
 
-export function Disabled() {
+export function Disabled(props: Partial<RatingProps>) {
   return (
-    <Rating isDisabled aria-label="Rating" defaultValue={3}>
+    <Rating {...props} isDisabled aria-label="Rating" defaultValue={3}>
       <Rating.Item value={1} />
       <Rating.Item value={2} />
       <Rating.Item value={3} />

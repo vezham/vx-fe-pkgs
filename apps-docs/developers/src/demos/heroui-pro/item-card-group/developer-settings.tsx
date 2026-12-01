@@ -13,11 +13,12 @@ import {
 import {Button, Dropdown, Label, Separator} from "@vezham/react-v3";
 
 import {ItemCard, ItemCardGroup, PressableFeedback} from "@vezham/react-pro-v3";
+import type {ItemCardGroupProps} from "@vezham/react-pro-v3";
 
-export function DeveloperSettings() {
+export function DeveloperSettings(props: Partial<Pick<ItemCardGroupProps, "layout">>) {
   return (
     <div className="flex w-[600px] flex-col gap-6 p-6">
-      <ItemCardGroup variant="transparent">
+      <ItemCardGroup {...props} variant="transparent">
         <ItemCardGroup.Header className="mb-1 flex items-center justify-between px-1.5">
           <ItemCardGroup.Title>Source Control</ItemCardGroup.Title>
           <Dropdown>
@@ -79,7 +80,7 @@ export function DeveloperSettings() {
           <Separator />
           <ItemCard<"button">
             className="hover:bg-default/20 active:bg-default-hover/50 relative w-full cursor-pointer overflow-hidden transition-colors"
-            render={(props) => <button type="button" {...props} />}
+            render={(renderProps) => <button type="button" {...renderProps} />}
           >
             <PressableFeedback.Ripple />
             <ItemCard.Icon>
@@ -98,7 +99,7 @@ export function DeveloperSettings() {
           <Separator />
           <ItemCard<"button">
             className="hover:bg-default/20 active:bg-default-hover/50 relative w-full cursor-pointer overflow-hidden transition-colors"
-            render={(props) => <button type="button" {...props} />}
+            render={(renderProps) => <button type="button" {...renderProps} />}
           >
             <PressableFeedback.Ripple />
             <ItemCard.Icon>

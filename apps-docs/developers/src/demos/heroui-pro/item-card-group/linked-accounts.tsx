@@ -7,6 +7,7 @@ import {Check, Plus} from "@gravity-ui/icons";
 import {Button, Tooltip} from "@vezham/react-v3";
 
 import {ItemCard, ItemCardGroup} from "@vezham/react-pro-v3";
+import type {ItemCardGroupProps} from "@vezham/react-pro-v3";
 
 const GoogleIcon = (props: ComponentProps<"svg">) => (
   <svg height="48" viewBox="0 0 48 48" width="48" xmlns="http://www.w3.org/2000/svg" {...props}>
@@ -73,9 +74,9 @@ const accounts = [
   {connected: false, description: "Not Linked", icon: <NotionIcon />, name: "Notion"},
 ];
 
-export function LinkedAccounts() {
+export function LinkedAccounts(props: Partial<Pick<ItemCardGroupProps, "layout">>) {
   return (
-    <ItemCardGroup columns={3} layout="grid">
+    <ItemCardGroup columns={3} layout="grid" {...props}>
       {accounts.map((account) => (
         <ItemCard key={account.name}>
           <ItemCard.Icon className="bg-default text-foreground">

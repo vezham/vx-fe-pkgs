@@ -1,4 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {ScrollShadowProps} from "@vezham/react-v3";
+
 import {Card, ScrollShadow} from "@vezham/react-v3";
 
 const images = [
@@ -7,7 +9,7 @@ const images = [
   "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/oranges.jpeg",
 ];
 
-export default function Orientation() {
+export default function Orientation(props: Partial<ScrollShadowProps>) {
   const getRandomImage = (idx: number) => {
     return images[idx % images.length];
   };
@@ -17,7 +19,7 @@ export default function Orientation() {
       <div className="mb-8 w-full">
         <h4 className="mb-2 text-sm font-semibold">Vertical</h4>
         <Card className="w-full p-0">
-          <ScrollShadow className="max-h-[240px] p-4" orientation="vertical">
+          <ScrollShadow {...props} className="max-h-[240px] p-4" orientation="vertical">
             <div className="space-y-4">
               {Array.from({length: 10}).map((_, idx) => (
                 <p key={`scroll-shadow-lorem-content-${idx}`}>
@@ -34,7 +36,7 @@ export default function Orientation() {
       <div className="w-full">
         <h4 className="mb-2 text-sm font-semibold">Horizontal</h4>
         <Card className="w-full p-0">
-          <ScrollShadow className="p-4" orientation="horizontal">
+          <ScrollShadow {...props} className="p-4" orientation="horizontal">
             <div className="flex flex-row gap-4">
               {Array.from({length: 10}).map((_, idx) => (
                 <Card

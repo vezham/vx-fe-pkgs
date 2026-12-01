@@ -5,21 +5,22 @@ import {Gear, Plus, ShoppingCart, TrashBin} from "@gravity-ui/icons";
 import {Button} from "@vezham/react-v3";
 
 import {PressableFeedback} from "@vezham/react-pro-v3";
+import type {ComponentProps} from "react";
 
-export function WithProgressFeedback() {
+export function WithProgressFeedback(props: Pick<ComponentProps<typeof PressableFeedback.ProgressFeedback>, "isDisabled">) {
   return (
     <div className="flex flex-col gap-6">
       <p className="text-muted text-xs">Click once — the overlay sweeps in automatically.</p>
       <div className="flex flex-wrap gap-3">
         <Button variant="secondary">
-          <PressableFeedback.ProgressFeedback className="bg-accent text-accent-foreground">
+          <PressableFeedback.ProgressFeedback className="bg-accent text-accent-foreground" {...props}>
             Buying!
           </PressableFeedback.ProgressFeedback>
           <ShoppingCart />
           Buy Now
         </Button>
         <Button variant="secondary">
-          <PressableFeedback.ProgressFeedback className="bg-accent text-accent-foreground">
+          <PressableFeedback.ProgressFeedback className="bg-accent text-accent-foreground" {...props}>
             <Gear />
             Applied!
           </PressableFeedback.ProgressFeedback>
@@ -27,7 +28,7 @@ export function WithProgressFeedback() {
           Apply Settings
         </Button>
         <Button variant="tertiary">
-          <PressableFeedback.ProgressFeedback className="bg-accent text-accent-foreground">
+          <PressableFeedback.ProgressFeedback className="bg-accent text-accent-foreground" {...props}>
             <Plus />
             Added!
           </PressableFeedback.ProgressFeedback>
@@ -39,6 +40,7 @@ export function WithProgressFeedback() {
       <div className="flex gap-3">
         <Button isIconOnly variant="danger-soft">
           <PressableFeedback.ProgressFeedback
+            {...props}
             className="bg-danger text-danger-foreground"
             sweep="up"
           >
@@ -47,7 +49,7 @@ export function WithProgressFeedback() {
           <TrashBin />
         </Button>
         <Button isIconOnly variant="secondary">
-          <PressableFeedback.ProgressFeedback className="bg-accent text-accent-foreground">
+          <PressableFeedback.ProgressFeedback className="bg-accent text-accent-foreground" {...props}>
             <Gear />
           </PressableFeedback.ProgressFeedback>
           <Gear />

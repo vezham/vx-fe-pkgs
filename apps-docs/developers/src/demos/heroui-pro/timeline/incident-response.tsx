@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {TimelineProps} from "@vezham/react-pro-v3/timeline";
+
 import {
   CircleCheckFill,
   Clock,
@@ -60,7 +62,7 @@ const activityEvents = [
   },
 ] as const;
 
-export function IncidentResponse() {
+export function IncidentResponse(props: Partial<TimelineProps>) {
   return (
     <div className="mx-auto w-[calc(100%-2rem)] max-w-[720px] min-w-0 sm:w-full">
       <div className="mb-5">
@@ -68,7 +70,7 @@ export function IncidentResponse() {
         <h3 className="text-foreground m-0 text-base font-semibold">Export queue degradation</h3>
       </div>
 
-      <Timeline density="compact" size="sm">
+      <Timeline density="compact" size="sm" {...props}>
         <Timeline.Item align="center">
           <Timeline.Rail className="items-center">
             <Timeline.Marker

@@ -5,6 +5,7 @@ import {Bell, ChartColumn, House, Magnifier, Person} from "@gravity-ui/icons";
 import {Avatar, Button} from "@vezham/react-v3";
 
 import {AppLayout, Navbar, Sidebar} from "@vezham/react-pro-v3";
+import type {AppLayoutProps} from "@vezham/react-pro-v3";
 
 const sections = [
   {id: "overview", title: "Overview"},
@@ -20,7 +21,7 @@ const navItems = [
   {icon: Bell, label: "Alerts"},
 ];
 
-export function ContentScroll() {
+export function ContentScroll(props: Partial<Pick<AppLayoutProps, "reduceMotion" | "sidebarResizable" | "asideResizable">>) {
   const jumpToSection = (sectionId: string) => {
     const target = document.getElementById(sectionId);
 
@@ -31,6 +32,7 @@ export function ContentScroll() {
 
   return (
     <AppLayout
+      {...props}
       navbar={<DemoNavbar />}
       scrollMode="content"
       sidebar={<DemoSidebar />}

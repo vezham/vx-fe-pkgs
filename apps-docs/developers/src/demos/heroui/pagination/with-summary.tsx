@@ -1,10 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {PaginationProps} from "@vezham/react-v3";
+
 import {Pagination} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function PaginationWithSummary() {
+export function PaginationWithSummary(props: Partial<PaginationProps>) {
   const [page, setPage] = useState(1);
   const totalPages = 12;
   const itemsPerPage = 10;
@@ -39,7 +41,7 @@ export function PaginationWithSummary() {
   const endItem = Math.min(page * itemsPerPage, totalItems);
 
   return (
-    <Pagination className="w-full">
+    <Pagination {...props} className="w-full">
       <Pagination.Summary>
         Showing {startItem}-{endItem} of {totalItems} results
       </Pagination.Summary>

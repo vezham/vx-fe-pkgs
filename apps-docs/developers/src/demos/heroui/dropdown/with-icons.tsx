@@ -1,12 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {DropdownProps} from "@vezham/react-v3";
+
 import {FloppyDisk, FolderOpen, SquarePlus, TrashBin} from "@gravity-ui/icons";
 import {Button, Dropdown, Kbd, Label} from "@vezham/react-v3";
 
-export function WithIcons() {
+export function WithIcons(props: Partial<DropdownProps>) {
   return (
-    <Dropdown>
+    <Dropdown {...props}>
       <Button aria-label="Menu" variant="secondary">
         Actions
       </Button>

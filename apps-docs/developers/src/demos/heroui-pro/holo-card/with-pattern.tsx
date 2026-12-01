@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {HoloCardProps} from "@vezham/react-pro-v3";
+
 import type {CSSProperties} from "react";
 
 import {HoloCard} from "@vezham/react-pro-v3";
@@ -36,11 +38,11 @@ const compact = {
   "--holo-card-width": "215px",
 };
 
-export function WithPattern() {
+export function WithPattern(props: Partial<HoloCardProps>) {
   return (
     <div className="flex flex-wrap items-center justify-center gap-4">
       {PATTERNS.map(({label, style}) => (
-        <HoloCard key={label} style={{...compact, ...style} as CSSProperties}>
+        <HoloCard {...props} key={label} style={{...compact, ...style} as CSSProperties}>
           <HoloCard.Rotator>
             <HoloCard.Frame>
               <HoloCard.Surface>

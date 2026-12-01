@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {HoloCardProps} from "@vezham/react-pro-v3";
+
 import type {CSSProperties, SVGProps} from "react";
 
 import {HoloCard} from "@vezham/react-pro-v3";
@@ -22,7 +24,7 @@ const CARD = {
 };
 
 /** The EMV contactless mark, as four concentric arcs. */
-function ContactlessMark(props: SVGProps<SVGSVGElement>) {
+function ContactlessMark(svgProps: SVGProps<SVGSVGElement>) {
   return (
     <svg
       aria-hidden="true"
@@ -31,7 +33,7 @@ function ContactlessMark(props: SVGProps<SVGSVGElement>) {
       strokeLinecap="round"
       strokeWidth="1.6"
       viewBox="0 0 24 24"
-      {...props}
+      {...svgProps}
     >
       <path d="M5.18 8.82a4.5 4.5 0 0 1 0 6.36" />
       <path d="M7.66 6.34a8 8 0 0 1 0 11.32" />
@@ -55,9 +57,9 @@ function Chip() {
   );
 }
 
-export function CreditCard() {
+export function CreditCard(props: Partial<HoloCardProps>) {
   return (
-    <HoloCard
+    <HoloCard {...props}
       gradient="linear-gradient(135deg, rgb(48, 50, 60) 0%, rgb(34, 36, 46) 45%, rgb(21, 22, 31) 100%)"
       style={PAYMENT_CARD}
     >

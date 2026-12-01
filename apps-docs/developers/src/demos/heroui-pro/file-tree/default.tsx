@@ -2,10 +2,12 @@
 "use client";
 
 import {FileTree} from "@vezham/react-pro-v3";
+import type {FileTreeProps} from "@vezham/react-pro-v3";
 
-export function Default() {
+export function Default(props: Partial<FileTreeProps<object>>) {
   return (
     <FileTree
+      {...props}
       aria-label="Project structure"
       className="max-h-[420px] w-80"
       defaultExpandedKeys={["apps", "frontend", "api", "packages", "packages-react", "claude"]}

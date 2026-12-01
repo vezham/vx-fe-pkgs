@@ -1,11 +1,13 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CellColorPickerProps} from "@vezham/react-pro-v3/cell-color-picker";
+
 import {ColorArea, ColorSlider, Label} from "@vezham/react-v3";
 
 import {CellColorPicker} from "@vezham/react-pro-v3";
 
-export function Variants() {
+export function Variants(props: Partial<Pick<CellColorPickerProps, "variant">>) {
   const variants = ["default", "secondary"] as const;
 
   return (
@@ -13,7 +15,7 @@ export function Variants() {
       {variants.map((variant) => (
         <div key={variant} className="flex flex-col gap-1">
           <span className="text-muted text-xs">{variant}</span>
-          <CellColorPicker aria-label="Accent" defaultValue="#3B82F6" variant={variant}>
+          <CellColorPicker aria-label="Accent" defaultValue="#3B82F6" variant={variant} {...props} >
             <CellColorPicker.Trigger>
               <CellColorPicker.Label>Accent</CellColorPicker.Label>
               <CellColorPicker.ValueDisplay />

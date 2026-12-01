@@ -1,9 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {TableProps} from "@vezham/react-v3";
+
 import {Chip, Table} from "@vezham/react-v3";
 
-export function ColumnResizing() {
+export function ColumnResizing(props: Partial<TableProps>) {
   return (
-    <Table>
+    <Table {...props}>
       <Table.ResizableContainer>
         <Table.Content aria-label="Table with resizable columns" className="min-w-[700px]">
           <Table.Header>

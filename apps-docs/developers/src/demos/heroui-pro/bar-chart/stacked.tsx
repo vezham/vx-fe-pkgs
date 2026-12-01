@@ -4,6 +4,7 @@
 import {Card} from "@vezham/react-v3";
 
 import {BarChart} from "@vezham/react-pro-v3/bar-chart";
+import type {BarChartRootProps} from "@vezham/react-pro-v3/bar-chart";
 
 const stackedQuarterly = [
   {enterprise: 12000, pro: 8000, quarter: "Q1", starter: 4000},
@@ -12,7 +13,7 @@ const stackedQuarterly = [
   {enterprise: 22000, pro: 14000, quarter: "Q4", starter: 7000},
 ];
 
-export function Stacked() {
+export function Stacked(props: Partial<BarChartRootProps>) {
   return (
     <Card className="w-full max-w-[480px] rounded-2xl">
       <Card.Header className="flex-row items-center justify-between">
@@ -31,7 +32,7 @@ export function Stacked() {
         </div>
       </Card.Header>
       <Card.Content>
-        <BarChart data={stackedQuarterly} height={220}>
+        <BarChart data={stackedQuarterly} height={220} {...props}>
           <BarChart.Grid vertical={false} />
           <BarChart.XAxis dataKey="quarter" tickMargin={8} />
           <BarChart.YAxis tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`} width={40} />

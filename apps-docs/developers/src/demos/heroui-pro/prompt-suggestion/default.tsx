@@ -2,6 +2,7 @@
 "use client";
 
 import {PromptSuggestion} from "@vezham/react-pro-v3";
+import type {PromptSuggestionProps} from "@vezham/react-pro-v3";
 
 const SUGGESTED_PROMPTS = [
   "Draft a weekly project update email for my team",
@@ -12,10 +13,10 @@ const SUGGESTED_PROMPTS = [
   "Explain this error message in plain language",
 ];
 
-export function Default() {
+export function Default(props: Partial<Pick<PromptSuggestionProps, "variant">>) {
   return (
     <div className="mx-auto w-full max-w-[714px]">
-      <PromptSuggestion>
+      <PromptSuggestion {...props}>
         <PromptSuggestion.Header>
           <PromptSuggestion.Title>What do you want to work on?</PromptSuggestion.Title>
           <PromptSuggestion.Description>

@@ -1,16 +1,18 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {InputOTPProps} from "@vezham/react-v3";
+
 import {Description, InputOTP, Label} from "@vezham/react-v3";
 import React from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<InputOTPProps>) {
   const [value, setValue] = React.useState("");
 
   return (
     <div className="flex w-[280px] flex-col gap-2">
       <Label>Verify account</Label>
-      <InputOTP maxLength={6} value={value} onChange={setValue}>
+      <InputOTP {...props} maxLength={6} value={value} onChange={setValue}>
         <InputOTP.Group>
           <InputOTP.Slot index={0} />
           <InputOTP.Slot index={1} />

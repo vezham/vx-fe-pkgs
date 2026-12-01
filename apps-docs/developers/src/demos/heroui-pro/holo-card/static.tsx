@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {HoloCardProps} from "@vezham/react-pro-v3";
+
 import type {CSSProperties} from "react";
 
 import {HoloCard} from "@vezham/react-pro-v3";
@@ -12,14 +14,14 @@ const compact = {
   "--holo-card-width": "200px",
 } as CSSProperties;
 
-export function Static() {
+export function Static(props: Partial<HoloCardProps>) {
   return (
     <div className="flex flex-wrap items-center justify-center gap-4">
       {[
         {isInteractive: true, label: "Interactive"},
         {isInteractive: false, label: "Static"},
       ].map(({isInteractive, label}) => (
-        <HoloCard key={label} isInteractive={isInteractive} style={compact}>
+        <HoloCard {...props} key={label} isInteractive={isInteractive} style={compact}>
           <HoloCard.Rotator>
             <HoloCard.Frame>
               <HoloCard.Surface>

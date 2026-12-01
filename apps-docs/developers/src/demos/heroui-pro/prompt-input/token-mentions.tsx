@@ -6,6 +6,7 @@ import {Avatar, Menu} from "@vezham/react-v3";
 import {useMemo} from "react";
 
 import {PromptInput, TokenFieldValue, usePromptInputTokens} from "@vezham/react-pro-v3";
+import type {PromptInputProps} from "@vezham/react-pro-v3";
 
 type MentionSuggestion = {avatar: string; id: string; kind: "user"; name: string; username: string};
 type CommandSuggestion = {description: string; id: string; kind: "command"; name: string};
@@ -73,7 +74,7 @@ const initialValue = new TokenFieldValue<Suggestion>([
 const tokenTextFor = (item: Suggestion) =>
   item.kind === "user" ? `@${item.username}` : `/${item.name}`;
 
-export function TokenMentions() {
+export function TokenMentions(props: Partial<Pick<PromptInputProps, "isDisabled" | "size" | "variant" | "layout">>) {
   const tokens = usePromptInputTokens<Suggestion>({defaultValue: initialValue});
   const {insertToken, query, setValue, trigger} = tokens;
 
@@ -99,7 +100,7 @@ export function TokenMentions() {
 
   return (
     <div className="flex min-h-[340px] w-full max-w-[640px] flex-col justify-end">
-      <PromptInput onSubmit={handleSubmit}>
+      <PromptInput onSubmit={handleSubmit} {...props}>
         <PromptInput.Shell>
           {/* Tokens wraps only the field and its menu — a menu in the toolbar would otherwise
               join the suggestion collection. */}

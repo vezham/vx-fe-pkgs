@@ -4,7 +4,7 @@
 import {FieldError, Input, Label, TextField} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function Basic() {
+export function Basic(props: {children?: string}) {
   const [value, setValue] = useState("jr");
   const isInvalid = value.length > 0 && value.length < 3;
 
@@ -17,7 +17,7 @@ export function Basic() {
         value={value}
         onChange={(e) => setValue(e.target.value)}
       />
-      <FieldError>Username must be at least 3 characters</FieldError>
+      <FieldError {...props} />
     </TextField>
   );
 }

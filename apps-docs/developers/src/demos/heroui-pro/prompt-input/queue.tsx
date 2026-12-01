@@ -8,6 +8,7 @@ import {Dropdown, Label} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {PromptInput} from "@vezham/react-pro-v3";
+import type {PromptInputProps} from "@vezham/react-pro-v3";
 
 import {DemoAttachmentPreviews} from "./attachments";
 import {useDemoAttachments} from "./attachments.utils";
@@ -112,7 +113,7 @@ function QueueItemMoreMenu({
   );
 }
 
-export function Queue() {
+export function Queue(props: Partial<Pick<PromptInputProps, "isDisabled" | "size" | "variant" | "layout">>) {
   const [value, setValue] = useState("");
   const [items, setItems] = useState<QueueDemoItem[]>(() =>
     SAMPLE_QUEUE.map((item) => ({
@@ -175,7 +176,7 @@ export function Queue() {
 
   return (
     <div className="w-full max-w-[640px]">
-      <PromptInput value={value} onSubmit={handleSubmit} onValueChange={setValue}>
+      <PromptInput value={value} onSubmit={handleSubmit} onValueChange={setValue} {...props}>
         {items.length ? (
           <PromptInput.Queue>
             <PromptInput.Queue.List values={items} onReorder={setItems}>

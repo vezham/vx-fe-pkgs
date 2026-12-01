@@ -1,14 +1,16 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {InputOTPProps} from "@vezham/react-v3";
+
 import {InputOTP, Label, Link} from "@vezham/react-v3";
 
 const slotClass =
   "rounded-lg border-border/80 bg-default data-[active=true]:border-accent/40 data-[active=true]:bg-accent-soft";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<InputOTPProps>) {
   return (
     <div className="flex w-72 flex-col gap-2">
       <Label>Verify account</Label>
-      <InputOTP maxLength={6}>
+      <InputOTP {...props} maxLength={6}>
         <InputOTP.Group>
           <InputOTP.Slot className={slotClass} index={0} />
           <InputOTP.Slot className={slotClass} index={1} />

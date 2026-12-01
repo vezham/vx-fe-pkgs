@@ -1,9 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {TabsProps} from "@vezham/react-v3";
+
 import {Tabs} from "@vezham/react-v3";
 
-export function VerticalAlignment() {
+export function VerticalAlignment(props: TabsProps) {
   return (
-    <Tabs align="start" className="w-full max-w-lg" orientation="vertical" variant="secondary">
+    <Tabs {...props} className="w-full max-w-lg">
       <Tabs.ListContainer>
         <Tabs.List aria-label="Settings">
           <Tabs.Tab id="general">

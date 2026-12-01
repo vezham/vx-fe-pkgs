@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ChatSourceProps} from "@vezham/react-pro-v3/chat-source";
+
 import {ChatSource, ChatSources} from "@vezham/react-pro-v3";
 
 const SOURCES = [
@@ -12,7 +14,7 @@ const SOURCES = [
 const getFaviconUrl = (href: string) =>
   `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(href)}&sz=64`;
 
-export function Grouped() {
+export function Grouped(props: Partial<ChatSourceProps>) {
   return (
     <ChatSources>
       <ChatSources.Trigger>
@@ -31,7 +33,7 @@ export function Grouped() {
       <ChatSources.Content>
         <ChatSources.List>
           {SOURCES.map((source) => (
-            <ChatSource
+            <ChatSource {...props}
               key={source.href}
               faviconUrl={getFaviconUrl(source.href)}
               href={source.href}

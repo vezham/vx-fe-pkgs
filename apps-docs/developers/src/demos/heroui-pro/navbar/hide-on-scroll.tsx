@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NavbarProps} from "@vezham/react-pro-v3/navbar";
+
 import {Bell, Magnifier} from "@gravity-ui/icons";
 import {Avatar} from "@vezham/react-v3";
 import {useRef, useState} from "react";
@@ -39,7 +41,7 @@ const navItems = [
   {href: "#pricing", label: "Pricing"},
 ];
 
-export function HideOnScroll() {
+export function HideOnScroll(props: Partial<Pick<NavbarProps, "size">>) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [currentItem, setCurrentItem] = useState("#features");
 
@@ -48,7 +50,7 @@ export function HideOnScroll() {
       ref={scrollRef}
       className="border-border relative h-[400px] w-full overflow-y-auto rounded-xl border"
     >
-      <Navbar
+      <Navbar {...props}
         hideOnScroll
         className="border-border border-b"
         parentRef={scrollRef}

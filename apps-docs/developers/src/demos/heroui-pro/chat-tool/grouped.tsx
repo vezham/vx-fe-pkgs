@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ChatToolProps} from "@vezham/react-pro-v3/chat-tool";
+
 import type {ToolPartState} from "@vezham/react-pro-v3/chat-tool";
 import type {ReactNode} from "react";
 
@@ -96,7 +98,7 @@ export function Composable() {
   );
 }
 
-export function Grouped() {
+export function Grouped(props: Partial<ChatToolProps>) {
   const tools: Array<{state: ToolPartState; toolName: string}> = [
     {state: "output-available", toolName: "searchDocs"},
     {state: "output-available", toolName: "fetchPage"},
@@ -113,8 +115,7 @@ export function Grouped() {
               defaultExpanded={false}
               state={tool.state}
               toolName={tool.toolName}
-              triggerPrefix="Used tool: "
-            />
+              triggerPrefix="Used tool: " {...props} />
           ))}
         </ChatToolGroup.Content>
       </ChatToolGroup>

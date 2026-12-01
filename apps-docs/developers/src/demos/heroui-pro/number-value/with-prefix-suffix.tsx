@@ -1,16 +1,17 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NumberValueProps} from "@vezham/react-pro-v3";
+
 import {NumberValue} from "@vezham/react-pro-v3";
 
-export function WithPrefixSuffix() {
+export function WithPrefixSuffix(props: Partial<NumberValueProps>) {
   return (
     <div className="flex flex-col gap-4 rounded-2xl p-6">
       <NumberValue
         className="text-foreground text-2xl font-semibold"
         maximumFractionDigits={0}
-        value={228441}
-      >
+        value={228441} {...props} >
         <NumberValue.Suffix>
           <span className="text-muted ml-1 text-sm font-normal">revenue</span>
         </NumberValue.Suffix>
@@ -19,8 +20,7 @@ export function WithPrefixSuffix() {
       <NumberValue
         className="text-foreground text-2xl font-semibold"
         notation="compact"
-        value={1234567}
-      >
+        value={1234567} {...props} >
         <NumberValue.Suffix>
           <span className="text-muted ml-1 text-sm font-normal">users</span>
         </NumberValue.Suffix>
@@ -30,8 +30,7 @@ export function WithPrefixSuffix() {
         className="text-foreground text-2xl font-semibold"
         currency="USD"
         style="currency"
-        value={99.99}
-      >
+        value={99.99} {...props} >
         <NumberValue.Suffix>
           <span className="text-muted ml-1 text-sm font-normal">/month</span>
         </NumberValue.Suffix>

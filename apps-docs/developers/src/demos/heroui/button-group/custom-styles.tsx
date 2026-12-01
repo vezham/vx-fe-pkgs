@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {ChevronDown} from "@gravity-ui/icons";
 import {Button, ButtonGroup, Description, Dropdown, Label} from "@vezham/react-v3";
+import type {ButtonGroupProps} from "@vezham/react-v3";
 
-export function CustomStyles() {
+export function CustomStyles(props: ButtonGroupProps) {
   return (
-    <ButtonGroup>
+    <ButtonGroup {...props}>
       <Button className="rounded-none bg-[#08872B] data-hovered:bg-[#0FBF3E]">
         Merge pull request
       </Button>

@@ -5,14 +5,15 @@ import {Gear, Plus, TrashBin} from "@gravity-ui/icons";
 import {Button} from "@vezham/react-v3";
 
 import {PressableFeedback} from "@vezham/react-pro-v3";
+import type {ComponentProps} from "react";
 
-export function WithHoldConfirm() {
+export function WithHoldConfirm(props: Pick<ComponentProps<typeof PressableFeedback.HoldConfirm>, "isDisabled">) {
   return (
     <div className="flex flex-col gap-6">
       <p className="text-muted text-xs">Press and hold buttons to see the clip-path reveal.</p>
       <div className="flex flex-wrap gap-3">
         <Button variant="danger-soft">
-          <PressableFeedback.HoldConfirm className="bg-danger text-danger-foreground">
+          <PressableFeedback.HoldConfirm className="bg-danger text-danger-foreground" {...props}>
             <TrashBin />
             Hold to Delete
           </PressableFeedback.HoldConfirm>
@@ -20,7 +21,7 @@ export function WithHoldConfirm() {
           Hold to Delete
         </Button>
         <Button variant="secondary">
-          <PressableFeedback.HoldConfirm className="bg-accent-soft text-accent-soft-foreground">
+          <PressableFeedback.HoldConfirm className="bg-accent-soft text-accent-soft-foreground" {...props}>
             <Gear />
             Hold to Apply
           </PressableFeedback.HoldConfirm>
@@ -28,7 +29,7 @@ export function WithHoldConfirm() {
           Hold to Apply
         </Button>
         <Button variant="tertiary">
-          <PressableFeedback.HoldConfirm className="bg-accent text-accent-foreground">
+          <PressableFeedback.HoldConfirm className="bg-accent text-accent-foreground" {...props}>
             <Plus />
             Added!
           </PressableFeedback.HoldConfirm>
@@ -39,13 +40,13 @@ export function WithHoldConfirm() {
 
       <div className="flex gap-3">
         <Button isIconOnly variant="danger-soft">
-          <PressableFeedback.HoldConfirm className="bg-danger text-danger-foreground" sweep="up">
+          <PressableFeedback.HoldConfirm className="bg-danger text-danger-foreground" sweep="up" {...props}>
             <TrashBin />
           </PressableFeedback.HoldConfirm>
           <TrashBin />
         </Button>
         <Button isIconOnly variant="secondary">
-          <PressableFeedback.HoldConfirm className="bg-accent text-accent-foreground">
+          <PressableFeedback.HoldConfirm className="bg-accent text-accent-foreground" {...props}>
             <Gear />
           </PressableFeedback.HoldConfirm>
           <Gear />

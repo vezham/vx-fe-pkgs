@@ -5,8 +5,9 @@ import {TrashBin} from "@gravity-ui/icons";
 import {Button} from "@vezham/react-v3";
 
 import {PressableFeedback} from "@vezham/react-pro-v3";
+import type {ComponentProps} from "react";
 
-export function ProgressFeedbackDurations() {
+export function ProgressFeedbackDurations(props: Pick<ComponentProps<typeof PressableFeedback.ProgressFeedback>, "isDisabled">) {
   return (
     <div className="flex flex-col gap-6">
       <p className="text-muted text-xs">
@@ -15,6 +16,7 @@ export function ProgressFeedbackDurations() {
       <div className="flex flex-wrap gap-3">
         <Button variant="secondary">
           <PressableFeedback.ProgressFeedback
+            {...props}
             className="bg-accent text-accent-foreground"
             duration={800}
           >
@@ -25,7 +27,7 @@ export function ProgressFeedbackDurations() {
           Fast (800ms)
         </Button>
         <Button variant="secondary">
-          <PressableFeedback.ProgressFeedback className="bg-accent text-accent-foreground">
+          <PressableFeedback.ProgressFeedback className="bg-accent text-accent-foreground" {...props}>
             <TrashBin />
             Default (2s)
           </PressableFeedback.ProgressFeedback>
@@ -34,6 +36,7 @@ export function ProgressFeedbackDurations() {
         </Button>
         <Button variant="secondary">
           <PressableFeedback.ProgressFeedback
+            {...props}
             className="bg-accent text-accent-foreground"
             duration={4000}
           >

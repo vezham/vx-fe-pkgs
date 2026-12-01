@@ -2,9 +2,10 @@
 "use client";
 
 import {CloseButton} from "@vezham/react-v3";
+import type {CloseButtonProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function Interactive() {
+export function Interactive(props: CloseButtonProps) {
   const [count, setCount] = useState(0);
 
   return (
@@ -12,6 +13,7 @@ export function Interactive() {
       <CloseButton
         aria-label={`Close (clicked ${count} times)`}
         onPress={() => setCount(count + 1)}
+        {...props}
       />
       <span className="text-sm text-muted">Clicked: {count} times</span>
     </div>

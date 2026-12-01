@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {FileTreeProps} from "@vezham/react-pro-v3";
+
 import {Collection} from "react-aria-components/Collection";
 
 import {FileTree} from "@vezham/react-pro-v3";
@@ -54,9 +56,9 @@ const fileStructure: FileNode[] = [
   {id: "root-package", name: "package.json"},
 ];
 
-export function DynamicCollection() {
+export function DynamicCollection(props: Partial<Pick<FileTreeProps<object>, "size" | "reduceMotion">>) {
   return (
-    <FileTree
+    <FileTree {...props}
       aria-label="Dynamic file tree"
       className="max-h-[380px] w-[300px]"
       defaultExpandedKeys={["apps", "frontend", "packages", "react-pkg"]}

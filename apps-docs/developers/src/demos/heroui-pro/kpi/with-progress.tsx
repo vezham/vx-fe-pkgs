@@ -5,7 +5,9 @@ import {SquareChartBar, SquareDashedCircle} from "@gravity-ui/icons";
 
 import {KPI} from "@vezham/react-pro-v3/kpi";
 
-export function WithProgress() {
+type ProgressProps = {status?: "success" | "warning" | "danger"};
+
+export function WithProgress(props: ProgressProps) {
   return (
     <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2 lg:grid-cols-3">
       <KPI>
@@ -17,7 +19,7 @@ export function WithProgress() {
         </KPI.Header>
         <KPI.Content>
           <KPI.Value maximumFractionDigits={0} style="percent" value={0.38} />
-          <KPI.Progress status="success" value={38} />
+          <KPI.Progress {...props} status="success" value={38} />
         </KPI.Content>
       </KPI>
 
@@ -30,7 +32,7 @@ export function WithProgress() {
         </KPI.Header>
         <KPI.Content>
           <KPI.Value maximumFractionDigits={0} style="percent" value={0.98} />
-          <KPI.Progress status="danger" value={98} />
+          <KPI.Progress {...props} status="danger" value={98} />
         </KPI.Content>
       </KPI>
 
@@ -43,7 +45,7 @@ export function WithProgress() {
         </KPI.Header>
         <KPI.Content>
           <KPI.Value maximumFractionDigits={0} style="percent" value={0.64} />
-          <KPI.Progress status="warning" value={64} />
+          <KPI.Progress {...props} status="warning" value={64} />
         </KPI.Content>
       </KPI>
     </div>

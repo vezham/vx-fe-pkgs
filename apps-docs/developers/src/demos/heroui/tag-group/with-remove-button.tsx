@@ -1,13 +1,15 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {TagGroupProps} from "@vezham/react-v3";
+
 import type {Key} from "@vezham/react-v3";
 
 import {CircleXmarkFill} from "@gravity-ui/icons";
 import {Description, EmptyState, Label, Tag, TagGroup} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function TagGroupWithRemoveButton() {
+export function TagGroupWithRemoveButton(props: Partial<Pick<TagGroupProps, "size" | "variant">>) {
   type TagItem = {id: string; name: string};
 
   const [tags, setTags] = useState<TagItem[]>([
@@ -35,7 +37,7 @@ export function TagGroupWithRemoveButton() {
   return (
     <div className="flex flex-col gap-8">
       <div className="w-sm">
-        <TagGroup selectionMode="single" onRemove={onRemoveTags}>
+        <TagGroup {...props} selectionMode="single" onRemove={onRemoveTags}>
           <Label>Default Remove Button</Label>
           <TagGroup.List
             items={tags}
@@ -52,7 +54,7 @@ export function TagGroupWithRemoveButton() {
       </div>
 
       <div className="w-md">
-        <TagGroup selectionMode="single" onRemove={onRemoveFrameworks}>
+        <TagGroup {...props} selectionMode="single" onRemove={onRemoveFrameworks}>
           <Label>Custom Remove Button</Label>
           <TagGroup.List
             items={frameworks}

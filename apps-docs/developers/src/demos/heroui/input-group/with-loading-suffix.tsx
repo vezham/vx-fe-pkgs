@@ -1,12 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {InputGroupProps} from "@vezham/react-v3";
+
 import {InputGroup, Spinner, TextField} from "@vezham/react-v3";
 
-export function WithLoadingSuffix() {
+export function WithLoadingSuffix(props: Partial<InputGroupProps>) {
   return (
     <TextField className="w-full max-w-[280px]" defaultValue="Sending..." name="status">
-      <InputGroup>
+      <InputGroup {...props}>
         <InputGroup.Input className="w-full max-w-[280px]" />
         <InputGroup.Suffix>
           <Spinner className="size-4" />

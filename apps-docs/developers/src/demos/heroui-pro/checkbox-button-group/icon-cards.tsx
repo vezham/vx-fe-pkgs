@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CheckboxButtonGroupProps} from "@vezham/react-pro-v3/checkbox-button-group";
+
 import {CircleCheckFill, Cloud, Lock, Megaphone, ShieldKeyhole} from "@gravity-ui/icons";
 import {Chip, Description, Label} from "@vezham/react-v3";
 
@@ -34,9 +36,9 @@ const securityFeatures = [
   },
 ];
 
-export function IconCards() {
+export function IconCards(props: Partial<Pick<CheckboxButtonGroupProps, "layout">>) {
   return (
-    <CheckboxButtonGroup
+    <CheckboxButtonGroup {...props}
       className="w-[520px]"
       defaultValue={["2fa", "encryption"]}
       name="security-features"

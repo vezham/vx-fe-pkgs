@@ -2,6 +2,7 @@
 "use client";
 
 import type {AgendaEventType} from "@vezham/react-pro-v3";
+import type {AgendaViewSelectorProps} from "@vezham/react-pro-v3/agenda";
 
 import {CalendarDateTime} from "@internationalized/date";
 import {useCallback, useEffect, useMemo, useState} from "react";
@@ -178,7 +179,7 @@ let nextId = 100;
 
 const EVENT_COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#d946ef", "#8b5cf6", "#ef4444", "#06b6d4"];
 
-export function Default() {
+export function Default(props: Partial<AgendaViewSelectorProps>) {
   const initialEvents = useMemo(() => generateEvents(), []);
   const [events, setEvents] = useState<AgendaEventType[]>(initialEvents);
   const isMobile = useMediaQuery("(max-width: 639px)");
@@ -225,7 +226,7 @@ export function Default() {
       <Agenda {...agenda}>
         <Agenda.Header>
           <Agenda.Heading />
-          <Agenda.ViewSelector />
+          <Agenda.ViewSelector {...props} />
           <Agenda.Navigation>
             <Agenda.NavButton slot="previous" />
             <Agenda.TodayButton />

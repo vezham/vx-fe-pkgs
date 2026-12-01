@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {HoloCardProps} from "@vezham/react-pro-v3";
+
 import type {CSSProperties} from "react";
 
 import {HoloCard} from "@vezham/react-pro-v3";
@@ -18,18 +20,14 @@ const CARDS = Array.from({length: 16}, (_, index) => ({
   src: `https://img.heroui.chat/image/game?w=300&h=420&u=${index + 1}`,
 }));
 
-export function CardGrid() {
+export function CardGrid(props: Partial<HoloCardProps>) {
   return (
     <div className="flex flex-wrap justify-center">
       {CARDS.map(({alt, src}) => (
         // `activateOnHover` keeps a grid this size off the GPU until a card is hovered,
         // and the effect is loud on a card this small, so the tilt and glare are dialed back.
-        <HoloCard
+        <HoloCard {...props}
           key={src}
-          activateOnHover
-          hoverScale={1.04}
-          maxTilt={8}
-          shineOpacity={0.55}
           style={TRADING_CARD}
         >
           <HoloCard.Rotator>

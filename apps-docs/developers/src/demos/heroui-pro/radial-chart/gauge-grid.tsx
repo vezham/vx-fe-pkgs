@@ -5,6 +5,7 @@ import {Card} from "@vezham/react-v3";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
 import {RadialChart} from "@vezham/react-pro-v3/radial-chart";
+import type {RadialChartRootProps} from "@vezham/react-pro-v3/radial-chart";
 
 interface RadialTooltipProps {
   payload?: Array<{
@@ -34,7 +35,7 @@ function RadialTooltip({payload}: RadialTooltipProps) {
   );
 }
 
-export function GaugeGrid() {
+export function GaugeGrid(props: Partial<RadialChartRootProps>) {
   const metrics = [
     {color: "var(--chart-4)", label: "Conversion", max: 1000, value: 750},
     {color: "var(--chart-3)", label: "Engagement", max: 4200, value: 3150},
@@ -64,6 +65,7 @@ export function GaugeGrid() {
                   outerRadius="90%"
                   startAngle={225}
                   width={120}
+                  {...props}
                 >
                   <RadialChart.AngleAxis
                     angleAxisId={0}

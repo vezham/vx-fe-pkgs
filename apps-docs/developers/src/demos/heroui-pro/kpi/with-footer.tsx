@@ -1,12 +1,14 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {KPITrendProps} from "@vezham/react-pro-v3/kpi";
+
 import {CircleDollar, Persons} from "@gravity-ui/icons";
 import {Link} from "@vezham/react-v3";
 
 import {KPI} from "@vezham/react-pro-v3/kpi";
 
-export function WithFooter() {
+export function WithFooter(props: Partial<KPITrendProps>) {
   return (
     <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2">
       <KPI>
@@ -15,7 +17,7 @@ export function WithFooter() {
             <Persons />
           </KPI.Icon>
           <KPI.Title>Total Subscribers</KPI.Title>
-          <KPI.Trend className="ml-auto" trend="up">
+          <KPI.Trend {...props} className="ml-auto" trend="up">
             +122
           </KPI.Trend>
         </KPI.Header>
@@ -35,7 +37,7 @@ export function WithFooter() {
             <CircleDollar />
           </KPI.Icon>
           <KPI.Title>Monthly Revenue</KPI.Title>
-          <KPI.Trend className="ml-auto" trend="up">
+          <KPI.Trend {...props} className="ml-auto" trend="up">
             +20.1%
           </KPI.Trend>
         </KPI.Header>

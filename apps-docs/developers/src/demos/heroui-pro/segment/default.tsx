@@ -2,6 +2,7 @@
 "use client";
 
 import {Segment} from "@vezham/react-pro-v3";
+import type {SegmentProps} from "@vezham/react-pro-v3/segment";
 
 const tabs = [
   {id: "dashboard", label: "Dashboard"},
@@ -10,9 +11,9 @@ const tabs = [
   {id: "settings", label: "Settings"},
 ];
 
-export function Default() {
+export function Default(props: Partial<SegmentProps>) {
   return (
-    <Segment defaultSelectedKey="dashboard">
+    <Segment defaultSelectedKey="dashboard" {...props}>
       {tabs.map((tab) => (
         <Segment.Item key={tab.id} id={tab.id}>
           {tab.label}

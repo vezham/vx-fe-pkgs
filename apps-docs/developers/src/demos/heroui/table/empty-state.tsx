@@ -1,12 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {TableProps} from "@vezham/react-v3";
+
 import {EmptyState, Table} from "@vezham/react-v3";
 import {Icon} from "@iconify/react";
 
-export function EmptyStateDemo() {
+export function EmptyStateDemo(props: Partial<TableProps>) {
   return (
-    <Table className="min-h-[200px]">
+    <Table {...props} className="min-h-[200px]">
       <Table.ScrollContainer>
         <Table.Content aria-label="Empty table" className="h-full min-w-[600px]">
           <Table.Header>

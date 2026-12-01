@@ -2,7 +2,7 @@
 "use client";
 
 import type {AskUserInput} from "./mock-chat";
-import type {ApprovalCardQuestion, ApprovalCardSubmitResult} from "@vezham/react-pro-v3";
+import type {ApprovalCardProps, ApprovalCardQuestion, ApprovalCardSubmitResult} from "@vezham/react-pro-v3";
 
 import {ApprovalCard} from "@vezham/react-pro-v3";
 
@@ -24,7 +24,7 @@ const toSummary = ({input, output}: {input: AskUserInput; output: ApprovalCardSu
   return `Answered ${Object.keys(output.answers).length} of ${total} ${total === 1 ? "question" : "questions"}`;
 };
 
-export function WithAiSdk() {
+export function WithAiSdk(props: Partial<Pick<ApprovalCardProps, "variant">>) {
   const {addToolOutput, messages, ref} = useChat();
 
   return (
@@ -59,6 +59,7 @@ export function WithAiSdk() {
 
             return (
               <ApprovalCard
+                {...props}
                 key={toolCallId}
                 questions={questions}
                 onSubmit={(output) => addToolOutput({output, tool: "ask_user", toolCallId})}

@@ -5,8 +5,9 @@ import {TrashBin} from "@gravity-ui/icons";
 import {Button} from "@vezham/react-v3";
 
 import {PressableFeedback} from "@vezham/react-pro-v3";
+import type {ComponentProps} from "react";
 
-export function HoldConfirmDurations() {
+export function HoldConfirmDurations(props: Pick<ComponentProps<typeof PressableFeedback.HoldConfirm>, "isDisabled">) {
   return (
     <div className="flex flex-col gap-6">
       <p className="text-muted text-xs">
@@ -15,6 +16,7 @@ export function HoldConfirmDurations() {
       <div className="flex flex-wrap gap-3">
         <Button variant="danger-soft">
           <PressableFeedback.HoldConfirm
+            {...props}
             className="bg-danger text-danger-foreground"
             duration={800}
           >
@@ -25,7 +27,7 @@ export function HoldConfirmDurations() {
           Fast (800ms)
         </Button>
         <Button variant="danger-soft">
-          <PressableFeedback.HoldConfirm className="bg-danger text-danger-foreground">
+          <PressableFeedback.HoldConfirm className="bg-danger text-danger-foreground" {...props}>
             <TrashBin />
             Default (2s)
           </PressableFeedback.HoldConfirm>
@@ -34,6 +36,7 @@ export function HoldConfirmDurations() {
         </Button>
         <Button variant="danger-soft">
           <PressableFeedback.HoldConfirm
+            {...props}
             className="bg-danger text-danger-foreground"
             duration={4000}
           >

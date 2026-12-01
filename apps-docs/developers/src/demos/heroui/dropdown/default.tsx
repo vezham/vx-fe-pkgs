@@ -2,10 +2,11 @@
 "use client";
 
 import {Button, Dropdown, Label} from "@vezham/react-v3";
+import type {DropdownProps} from "@vezham/react-v3";
 
-export function Default() {
+export function Default(props: Partial<DropdownProps>) {
   return (
-    <Dropdown>
+    <Dropdown {...props}>
       <Button aria-label="Menu" variant="secondary">
         Actions
       </Button>

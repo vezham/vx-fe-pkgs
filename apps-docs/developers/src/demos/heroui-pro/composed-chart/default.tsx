@@ -5,6 +5,7 @@ import {Card} from "@vezham/react-v3";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
 import {ComposedChart} from "@vezham/react-pro-v3/composed-chart";
+import type {ComposedChartRootProps} from "@vezham/react-pro-v3/composed-chart";
 
 const data = [
   {month: "Jan", orders: 320, revenue: 4200},
@@ -21,7 +22,7 @@ const data = [
   {month: "Dec", orders: 820, revenue: 11500},
 ];
 
-export function Default() {
+export function Default(props: Partial<ComposedChartRootProps>) {
   return (
     <Card className="w-full rounded-2xl">
       <Card.Header>
@@ -38,7 +39,7 @@ export function Default() {
         </div>
       </Card.Header>
       <Card.Content>
-        <ComposedChart data={data} height={260}>
+        <ComposedChart data={data} {...props}>
           <ComposedChart.Grid vertical={false} />
           <ComposedChart.XAxis dataKey="month" tickMargin={8} />
           <ComposedChart.YAxis

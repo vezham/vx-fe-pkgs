@@ -2,12 +2,13 @@
 "use client";
 
 import {AlertDialog, Button} from "@vezham/react-v3";
+import type {AlertDialogBackdropProps} from "@vezham/react-v3";
 
-export function Default() {
+export function Default(props: Partial<AlertDialogBackdropProps>) {
   return (
     <AlertDialog>
       <Button variant="danger">Delete Project</Button>
-      <AlertDialog.Backdrop>
+      <AlertDialog.Backdrop {...props}>
         <AlertDialog.Container>
           <AlertDialog.Dialog className="sm:max-w-[400px]">
             <AlertDialog.CloseTrigger />

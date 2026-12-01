@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
-import type {UseKanbanReturn} from "@vezham/react-pro-v3";
+import type {KanbanProps, UseKanbanReturn} from "@vezham/react-pro-v3";
 
 import {Calendar, Ellipsis, Plus, ThunderboltFill} from "@gravity-ui/icons";
 import {Avatar, Button, Chip, Tooltip} from "@vezham/react-v3";
@@ -434,7 +434,7 @@ function NotionColumn({column, kanban}: {column: string; kanban: UseKanbanReturn
   );
 }
 
-export function NotionBoard() {
+export function NotionBoard(props: Partial<Pick<KanbanProps, "size">>) {
   const kanban = useKanban<NotionTask>({
     getColumn: (item) => item.status,
     initialItems: tasks,
@@ -443,7 +443,7 @@ export function NotionBoard() {
 
   return (
     <div className="w-full pr-3">
-      <Kanban hideScrollBar className="items-start overflow-visible" isEnabled={false}>
+      <Kanban {...props} hideScrollBar className="items-start overflow-visible" isEnabled={false}>
         {notionColumns.map((col) => (
           <NotionColumn key={col} column={col} kanban={kanban} />
         ))}

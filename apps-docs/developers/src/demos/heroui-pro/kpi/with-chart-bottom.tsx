@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {KPITrendProps} from "@vezham/react-pro-v3/kpi";
+
 import {Persons} from "@gravity-ui/icons";
 
 import {KPI} from "@vezham/react-pro-v3/kpi";
@@ -35,7 +37,7 @@ const sparklineDown = [
   {value: 40},
 ];
 
-export function WithChartBottom() {
+export function WithChartBottom(props: Partial<KPITrendProps>) {
   return (
     <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2 lg:grid-cols-3">
       <KPI>
@@ -44,7 +46,7 @@ export function WithChartBottom() {
         </KPI.Header>
         <KPI.Content>
           <KPI.Value currency="USD" maximumFractionDigits={0} style="currency" value={228451} />
-          <KPI.Trend trend="up">+3.3%</KPI.Trend>
+          <KPI.Trend {...props} trend="up">+3.3%</KPI.Trend>
         </KPI.Content>
         <KPI.Chart color="var(--color-success)" data={sparklineUp} />
       </KPI>
@@ -55,7 +57,7 @@ export function WithChartBottom() {
         </KPI.Header>
         <KPI.Content>
           <KPI.Value currency="USD" style="currency" value={49.33} />
-          <KPI.Trend trend="down">-1.9%</KPI.Trend>
+          <KPI.Trend {...props} trend="down">-1.9%</KPI.Trend>
         </KPI.Content>
         <KPI.Chart color="var(--color-danger)" data={sparklineDown} />
       </KPI>
@@ -70,7 +72,7 @@ export function WithChartBottom() {
         <KPI.Actions />
         <KPI.Content>
           <KPI.Value maximumFractionDigits={0} notation="compact" value={97859} />
-          <KPI.Trend trend="neutral">10.9%</KPI.Trend>
+          <KPI.Trend {...props} trend="neutral">10.9%</KPI.Trend>
         </KPI.Content>
         <KPI.Chart color="var(--color-accent)" data={sparklineUp} height={60} />
       </KPI>

@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Tabs} from "@vezham/react-v3";
+import type {TabsProps} from "@vezham/react-v3";
 
-export function Basic() {
+export function Basic(props: TabsProps) {
   return (
-    <Tabs className="w-full max-w-md">
+    <Tabs {...props} className="w-full max-w-md">
       <Tabs.ListContainer>
         <Tabs.List aria-label="Options">
           <Tabs.Tab id="overview">

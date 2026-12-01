@@ -2,7 +2,7 @@
 "use client";
 
 import type {Selection} from "@vezham/react-v3";
-import type {DataGridColumn} from "@vezham/react-pro-v3";
+import type {DataGridColumn, DataGridProps} from "@vezham/react-pro-v3";
 import type {CSSProperties} from "react";
 
 import {ChevronDown, CircleFill, Funnel, Link as LinkIcon, Sliders} from "@gravity-ui/icons";
@@ -273,7 +273,7 @@ function ConnectionStrengthCell({strength}: {strength: ConnectionStrength}) {
 
 type ViewId = "all" | "us" | "europe";
 
-export function PinnedColumns() {
+export function PinnedColumns(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize">) {
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
   const [view, setView] = useState<ViewId>("all");
   const [search, setSearch] = useState("");
@@ -495,6 +495,7 @@ export function PinnedColumns() {
 
       {/* Table */}
       <DataGrid
+        {...props}
         showSelectionCheckboxes
         aria-label="Companies"
         className="[&_.table__cell]:py-1.5 [&_.table__cell]:text-xs [&_.table__column]:py-1.5 [&_.table__column]:text-[11px]"

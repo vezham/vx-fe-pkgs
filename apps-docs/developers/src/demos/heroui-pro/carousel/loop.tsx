@@ -1,14 +1,16 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CarouselProps} from "@vezham/react-pro-v3/carousel";
+
 import {Card} from "@vezham/react-v3";
 
 import {Carousel} from "@vezham/react-pro-v3/carousel";
 
-export function Loop() {
+export function Loop(props: Partial<CarouselProps>) {
   return (
     <div className="w-full max-w-xs">
-      <Carousel opts={{loop: true}}>
+      <Carousel {...props} opts={{loop: true}}>
         <Carousel.Content>
           {Array.from({length: 5}, (_, i) => (
             <Carousel.Item key={i}>

@@ -5,11 +5,12 @@ import {ChevronRight, Globe, Key as KeyIcon, Moon, Person} from "@gravity-ui/ico
 import {Button, Separator, Switch} from "@vezham/react-v3";
 
 import {ItemCard, ItemCardGroup} from "@vezham/react-pro-v3";
+import type {ItemCardGroupProps} from "@vezham/react-pro-v3";
 
-export function MultipleSections() {
+export function MultipleSections(props: Partial<Pick<ItemCardGroupProps, "layout">>) {
   return (
     <div className="flex w-[500px] flex-col gap-6 rounded-2xl p-6">
-      <ItemCardGroup>
+      <ItemCardGroup {...props}>
         <ItemCardGroup.Header>
           <ItemCardGroup.Title>Account</ItemCardGroup.Title>
         </ItemCardGroup.Header>
@@ -41,7 +42,7 @@ export function MultipleSections() {
         </ItemCard>
       </ItemCardGroup>
 
-      <ItemCardGroup>
+      <ItemCardGroup {...props}>
         <ItemCardGroup.Header>
           <ItemCardGroup.Title>Preferences</ItemCardGroup.Title>
         </ItemCardGroup.Header>

@@ -5,8 +5,9 @@ import {Gear, TrashBin} from "@gravity-ui/icons";
 import {Button} from "@vezham/react-v3";
 
 import {PressableFeedback} from "@vezham/react-pro-v3";
+import type {ComponentProps} from "react";
 
-export function ProgressFeedbackNoReset() {
+export function ProgressFeedbackNoReset(props: Partial<Pick<ComponentProps<typeof PressableFeedback.ProgressFeedback>, "duration" | "sweep" | "isDisabled">>) {
   return (
     <div className="flex flex-col gap-6">
       <p className="text-muted text-xs">
@@ -15,6 +16,7 @@ export function ProgressFeedbackNoReset() {
       <div className="flex flex-wrap gap-3">
         <Button variant="danger-soft">
           <PressableFeedback.ProgressFeedback
+            {...props}
             autoReset={false}
             className="bg-danger text-danger-foreground"
           >
@@ -26,6 +28,7 @@ export function ProgressFeedbackNoReset() {
         </Button>
         <Button variant="secondary">
           <PressableFeedback.ProgressFeedback
+            {...props}
             autoReset={false}
             className="bg-accent text-accent-foreground"
           >

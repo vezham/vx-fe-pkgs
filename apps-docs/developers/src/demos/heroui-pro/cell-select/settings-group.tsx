@@ -7,15 +7,16 @@ import {ListBox} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {CellSelect} from "@vezham/react-pro-v3";
+import type {CellSelectProps} from "@vezham/react-pro-v3";
 
-export function SettingsGroup() {
+export function SettingsGroup(props: Partial<Pick<CellSelectProps, "variant">>) {
   const [theme, setTheme] = useState<Key | null>("default");
   const [language, setLanguage] = useState<Key | null>("en");
   const [fontSize, setFontSize] = useState<Key | null>("md");
 
   return (
     <div className="flex w-[252px] flex-col gap-2">
-      <CellSelect aria-label="Theme" value={theme} onChange={(v) => setTheme(v)}>
+      <CellSelect {...props} aria-label="Theme" value={theme} onChange={(v) => setTheme(v)}>
         <CellSelect.Trigger>
           <CellSelect.Label>Theme</CellSelect.Label>
           <CellSelect.Value />
@@ -39,7 +40,7 @@ export function SettingsGroup() {
         </CellSelect.Popover>
       </CellSelect>
 
-      <CellSelect aria-label="Language" value={language} onChange={(v) => setLanguage(v)}>
+      <CellSelect {...props} aria-label="Language" value={language} onChange={(v) => setLanguage(v)}>
         <CellSelect.Trigger>
           <CellSelect.Label>Language</CellSelect.Label>
           <CellSelect.Value />
@@ -63,7 +64,7 @@ export function SettingsGroup() {
         </CellSelect.Popover>
       </CellSelect>
 
-      <CellSelect aria-label="Font size" value={fontSize} onChange={(v) => setFontSize(v)}>
+      <CellSelect {...props} aria-label="Font size" value={fontSize} onChange={(v) => setFontSize(v)}>
         <CellSelect.Trigger>
           <CellSelect.Label>Font size</CellSelect.Label>
           <CellSelect.Value />

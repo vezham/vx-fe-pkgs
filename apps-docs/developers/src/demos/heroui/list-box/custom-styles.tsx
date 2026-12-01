@@ -1,9 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {ListBoxProps} from "@vezham/react-v3";
+
 import {Avatar, Description, Label, ListBox} from "@vezham/react-v3";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<Pick<ListBoxProps<object>, "variant">>) {
   return (
-    <ListBox
+    <ListBox {...props}
       aria-label="Assignee"
       className="w-56 rounded-xl border border-border/80 bg-surface p-1 shadow-sm"
       selectionMode="single"

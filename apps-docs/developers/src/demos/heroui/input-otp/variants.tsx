@@ -1,12 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {InputOTPProps} from "@vezham/react-v3";
+
 import {InputOTP, Label} from "@vezham/react-v3";
 
-export function Variants() {
+export function Variants(props: Partial<InputOTPProps>) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <Label>Primary variant</Label>
-        <InputOTP maxLength={6} variant="primary">
+        <InputOTP {...props} maxLength={6} variant="primary">
           <InputOTP.Group>
             <InputOTP.Slot index={0} />
             <InputOTP.Slot index={1} />
@@ -22,7 +24,7 @@ export function Variants() {
       </div>
       <div className="flex flex-col gap-2">
         <Label>Secondary variant</Label>
-        <InputOTP maxLength={6} variant="secondary">
+        <InputOTP {...props} maxLength={6} variant="secondary">
           <InputOTP.Group>
             <InputOTP.Slot index={0} />
             <InputOTP.Slot index={1} />

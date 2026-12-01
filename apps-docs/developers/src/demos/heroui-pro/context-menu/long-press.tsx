@@ -4,10 +4,11 @@
 import {Label} from "@vezham/react-v3";
 
 import {ContextMenu} from "@vezham/react-pro-v3";
+import type {ContextMenuProps} from "@vezham/react-pro-v3";
 
-export function LongPress() {
+export function LongPress(props: Partial<Pick<ContextMenuProps, "isDisabled">>) {
   return (
-    <ContextMenu>
+    <ContextMenu {...props}>
       <ContextMenu.Trigger>
         <div className="border-border text-muted flex h-48 w-80 items-center justify-center rounded-xl border border-dashed text-sm select-none">
           Long-press here (touch devices)

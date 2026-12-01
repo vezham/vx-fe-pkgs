@@ -9,6 +9,7 @@ import {
   ShoppingBag,
 } from "@gravity-ui/icons";
 import {Accordion} from "@vezham/react-v3";
+import type {AccordionProps} from "@vezham/react-v3";
 
 const items = [
   {
@@ -48,9 +49,9 @@ const items = [
   },
 ];
 
-export function Surface() {
+export function Surface(props: AccordionProps) {
   return (
-    <Accordion className="w-full max-w-md" variant="surface">
+    <Accordion {...props} className="w-full max-w-md" variant="surface">
       {items.map((item, index) => (
         <Accordion.Item key={index}>
           <Accordion.Heading>

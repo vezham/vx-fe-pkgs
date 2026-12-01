@@ -4,11 +4,12 @@
 import {Bell, ChevronRight, Globe, Key as KeyIcon, Moon, Palette} from "@gravity-ui/icons";
 
 import {ItemCard} from "@vezham/react-pro-v3";
+import type {ItemCardProps} from "@vezham/react-pro-v3";
 
-export function Variants() {
+export function Variants(props: Partial<Pick<ItemCardProps, "variant">>) {
   return (
     <div className="w-[500px] space-y-3 p-6">
-      <ItemCard variant="default">
+      <ItemCard variant="default" {...props}>
         <ItemCard.Icon>
           <Globe />
         </ItemCard.Icon>
@@ -21,7 +22,7 @@ export function Variants() {
         </ItemCard.Action>
       </ItemCard>
 
-      <ItemCard variant="secondary">
+      <ItemCard variant="secondary" {...props}>
         <ItemCard.Icon>
           <Palette />
         </ItemCard.Icon>
@@ -34,7 +35,7 @@ export function Variants() {
         </ItemCard.Action>
       </ItemCard>
 
-      <ItemCard variant="tertiary">
+      <ItemCard variant="tertiary" {...props}>
         <ItemCard.Icon>
           <Moon />
         </ItemCard.Icon>
@@ -47,7 +48,7 @@ export function Variants() {
         </ItemCard.Action>
       </ItemCard>
 
-      <ItemCard variant="outline">
+      <ItemCard variant="outline" {...props}>
         <ItemCard.Icon>
           <KeyIcon />
         </ItemCard.Icon>
@@ -60,7 +61,7 @@ export function Variants() {
         </ItemCard.Action>
       </ItemCard>
 
-      <ItemCard variant="transparent">
+      <ItemCard variant="transparent" {...props}>
         <ItemCard.Icon>
           <Bell />
         </ItemCard.Icon>

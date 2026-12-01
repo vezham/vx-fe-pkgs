@@ -6,6 +6,7 @@ import type {ApprovalCardQuestion} from "@vezham/react-pro-v3";
 import {useState} from "react";
 
 import {ApprovalCard} from "@vezham/react-pro-v3";
+import type {ApprovalCardProps} from "@vezham/react-pro-v3";
 
 const QUESTIONS: ApprovalCardQuestion[] = [
   {
@@ -39,13 +40,13 @@ const QUESTIONS: ApprovalCardQuestion[] = [
   },
 ];
 
-export function Default() {
+export function Default(props: Partial<Pick<ApprovalCardProps, "variant">>) {
   const [outcome, setOutcome] = useState<string | null>(null);
 
   if (outcome) return <p className="text-muted text-sm">{outcome}</p>;
 
   return (
-    <ApprovalCard
+    <ApprovalCard {...props}
       className="w-full max-w-100"
       questions={QUESTIONS}
       onDismiss={() => setOutcome("Dismissed. The agent stops here.")}

@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Label, Slider} from "@vezham/react-v3";
+import type {SliderProps} from "@vezham/react-v3";
 
-export function Default() {
+export function Default(props: Partial<SliderProps>) {
   return (
-    <Slider className="w-full max-w-xs" defaultValue={30}>
+    <Slider {...props} className="w-full max-w-xs" defaultValue={30}>
       <Label>Volume</Label>
       <Slider.Output />
       <Slider.Track>

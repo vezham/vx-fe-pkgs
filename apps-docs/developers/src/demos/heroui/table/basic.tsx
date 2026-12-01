@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Table} from "@vezham/react-v3";
+import type {TableProps} from "@vezham/react-v3";
 
-export function Basic() {
+export function Basic(props: Partial<TableProps>) {
   return (
-    <Table>
+    <Table {...props}>
       <Table.ScrollContainer>
         <Table.Content aria-label="Team members" className="min-w-[600px]">
           <Table.Header>

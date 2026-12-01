@@ -7,6 +7,7 @@ import {ChartColumn, Gear, House, ListCheck, Persons, Receipt} from "@gravity-ui
 import {Breadcrumbs, Chip} from "@vezham/react-v3";
 
 import {Sidebar} from "@vezham/react-pro-v3";
+import type {SidebarProviderProps} from "@vezham/react-pro-v3/sidebar";
 
 const sidebarBrandName = "HeroUI";
 
@@ -50,9 +51,9 @@ const SidebarStoryHeader = ({
   </div>
 );
 
-export function Collapsible() {
+export function Collapsible(props: Partial<SidebarProviderProps>) {
   return (
-    <Sidebar.Provider collapsible="icon">
+    <Sidebar.Provider collapsible="icon" {...props}>
       <Sidebar>
         <Sidebar.Header>
           <div className="flex items-center gap-3 px-1 py-2">

@@ -1,9 +1,11 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NumberValueProps} from "@vezham/react-pro-v3";
+
 import {NumberValue} from "@vezham/react-pro-v3";
 
-export function FormatOptions() {
+export function FormatOptions(props: Partial<NumberValueProps>) {
   return (
     <div className="flex flex-col gap-3 rounded-2xl p-6">
       <div className="flex items-baseline gap-4">
@@ -16,8 +18,7 @@ export function FormatOptions() {
             maximumFractionDigits: 1,
             notation: "compact",
             style: "currency",
-          }}
-        />
+          }} {...props} />
       </div>
       <div className="flex items-baseline gap-4">
         <span className="text-muted w-32 text-xs">Accounting</span>
@@ -28,8 +29,7 @@ export function FormatOptions() {
             currency: "USD",
             currencySign: "accounting",
             style: "currency",
-          }}
-        />
+          }} {...props} />
       </div>
     </div>
   );

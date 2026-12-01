@@ -1,15 +1,17 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {SliderProps} from "@vezham/react-v3";
+
 import {Label, Slider} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<SliderProps>) {
   const [value, setValue] = useState(25);
 
   return (
     <div className="flex w-full max-w-xs flex-col gap-4">
-      <Slider
+      <Slider {...props}
         value={value}
         onChange={(nextValue) => {
           if (typeof nextValue === "number") {

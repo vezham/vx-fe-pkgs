@@ -2,6 +2,7 @@
 "use client";
 
 import type {Selection} from "react-aria-components/GridList";
+import type {ListViewProps} from "@vezham/react-pro-v3/list-view";
 
 import {File, Folder} from "@gravity-ui/icons";
 import {useState} from "react";
@@ -17,7 +18,7 @@ const files = [
   {icon: "file", id: "6", name: ".gitignore", updated: "2 weeks ago"},
 ];
 
-export function Default() {
+export function Default(props: Pick<ListViewProps<object>, "variant" | "selectionMode">) {
   const [selected, setSelected] = useState<Selection>(new Set());
 
   return (
@@ -29,6 +30,7 @@ export function Default() {
         selectionMode="multiple"
         variant="primary"
         onSelectionChange={setSelected}
+        {...props}
       >
         {(file) => (
           <ListView.Item id={file.id} textValue={file.name}>

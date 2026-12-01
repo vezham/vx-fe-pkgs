@@ -1,10 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {DropdownProps} from "@vezham/react-v3";
+
 import {ArrowRightFromSquare, Gear, Persons} from "@gravity-ui/icons";
 import {Avatar, Dropdown, Label} from "@vezham/react-v3";
 
-export function CustomTrigger() {
+export function CustomTrigger(props: Partial<DropdownProps>) {
   return (
-    <Dropdown>
+    <Dropdown {...props}>
       <Dropdown.Trigger className="rounded-full">
         <Avatar>
           <Avatar.Image

@@ -4,6 +4,7 @@
 import {TrendChip} from "@vezham/react-pro-v3";
 import {KPI} from "@vezham/react-pro-v3/kpi";
 import {LineChart} from "@vezham/react-pro-v3/line-chart";
+import type {LineChartRootProps} from "@vezham/react-pro-v3/line-chart";
 
 const sparklineUp = [
   {value: 30},
@@ -35,7 +36,7 @@ const sparklineDown = [
   {value: 40},
 ];
 
-export function KPIWithChart() {
+export function KPIWithChart(props: Partial<LineChartRootProps>) {
   return (
     <div className="grid w-[900px] grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <KPI>
@@ -56,7 +57,7 @@ export function KPIWithChart() {
               <TrendChip.Suffix>last 30d</TrendChip.Suffix>
             </TrendChip>
           </div>
-          <LineChart data={sparklineUp} height={70} margin={{bottom: 0, left: 0, right: 0, top: 4}}>
+          <LineChart data={sparklineUp} height={70} margin={{bottom: 0, left: 0, right: 0, top: 4}} {...props}>
             <LineChart.Line
               dataKey="value"
               dot={false}
@@ -89,6 +90,7 @@ export function KPIWithChart() {
             data={sparklineDown}
             height={70}
             margin={{bottom: 0, left: 0, right: 0, top: 4}}
+            {...props}
           >
             <LineChart.Line
               dataKey="value"
@@ -113,7 +115,7 @@ export function KPIWithChart() {
               <TrendChip.Suffix>this week</TrendChip.Suffix>
             </TrendChip>
           </div>
-          <LineChart data={sparklineUp} height={70} margin={{bottom: 0, left: 0, right: 0, top: 4}}>
+          <LineChart data={sparklineUp} height={70} margin={{bottom: 0, left: 0, right: 0, top: 4}} {...props}>
             <LineChart.Line
               dataKey="value"
               dot={false}

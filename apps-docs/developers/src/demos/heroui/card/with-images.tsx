@@ -1,13 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {CircleDollar} from "@gravity-ui/icons";
 import {Avatar, Button, Card, CloseButton, Link} from "@vezham/react-v3";
+import type {CardProps} from "@vezham/react-v3";
 
-export function WithImages() {
+export function WithImages(props: CardProps) {
   return (
     <div className="flex w-full items-center justify-center">
       <div className="grid w-full max-w-2xl grid-cols-12 gap-4 p-4">
         {/* Row 1: Large Product Card - Available Soon */}
-        <Card className="col-span-12 flex h-auto min-h-[152px] flex-col sm:flex-row">
+        <Card className="col-span-12 flex h-auto min-h-[152px] flex-col sm:flex-row" {...props}>
           <div className="relative h-[140px] w-full shrink-0 overflow-hidden rounded-2xl sm:h-[120px] sm:w-[120px]">
             <img
               alt="Cherries"
@@ -40,7 +41,7 @@ export function WithImages() {
           {/* Left Column */}
           <div className="col-span-12 grid grid-cols-12 gap-4 lg:col-span-6">
             {/* Top Card */}
-            <Card className="col-span-12">
+            <Card className="col-span-12" {...props}>
               <div className="absolute end-3 top-3 z-10">
                 <CloseButton aria-label="Close notification" />
               </div>
@@ -75,7 +76,7 @@ export function WithImages() {
             {/* Bottom cards */}
             <div className="col-span-12 grid grid-cols-12 gap-4">
               {/* Left Card */}
-              <Card className="col-span-12 gap-2 sm:col-span-6">
+              <Card className="col-span-12 gap-2 sm:col-span-6" {...props}>
                 <Card.Header>
                   <Avatar className="size-[56px] rounded-xl">
                     <Avatar.Image
@@ -101,7 +102,7 @@ export function WithImages() {
                 </Card.Footer>
               </Card>
               {/* Right Card */}
-              <Card className="col-span-12 gap-2 sm:col-span-6">
+              <Card className="col-span-12 gap-2 sm:col-span-6" {...props}>
                 <Card.Header>
                   <Avatar className="size-[56px] rounded-xl">
                     <Avatar.Image
@@ -129,7 +130,7 @@ export function WithImages() {
             </div>
           </div>
           {/* Right Column */}
-          <Card className="col-span-12 min-h-[200px] overflow-hidden rounded-3xl lg:col-span-6">
+          <Card className="col-span-12 min-h-[200px] overflow-hidden rounded-3xl lg:col-span-6" {...props}>
             {/* Background image */}
             <img
               alt="NEO Home Robot"
@@ -164,7 +165,7 @@ export function WithImages() {
         {/* Row 3 */}
         <div className="col-span-12 grid grid-cols-12 gap-4">
           {/* Left Column: Card */}
-          <Card className="relative col-span-12 h-[250px] overflow-hidden sm:h-[300px] md:col-span-8 md:h-[350px]">
+          <Card className="relative col-span-12 h-[250px] overflow-hidden sm:h-[300px] md:col-span-8 md:h-[350px]" {...props}>
             <img
               alt="NEO Home Robot"
               aria-hidden="true"
@@ -186,7 +187,7 @@ export function WithImages() {
           {/* Right Column: Cards Stack */}
           <div className="col-span-12 flex flex-col gap-2 md:col-span-4 md:justify-between md:gap-0 md:py-2">
             {/* 1 */}
-            <Card className="flex flex-row gap-3 p-1" variant="transparent">
+            <Card className="flex flex-row gap-3 p-1" variant="transparent" {...props}>
               <img
                 alt="Futuristic Robot"
                 className="aspect-square h-16 w-16 shrink-0 rounded-xl object-cover select-none sm:h-20 sm:w-20"
@@ -199,7 +200,7 @@ export function WithImages() {
               </div>
             </Card>
             {/* 2 */}
-            <Card className="flex flex-row gap-3 p-1" variant="transparent">
+            <Card className="flex flex-row gap-3 p-1" variant="transparent" {...props}>
               <img
                 alt="Avocado"
                 className="aspect-square h-16 w-16 shrink-0 rounded-xl object-cover select-none sm:h-20 sm:w-20"
@@ -212,7 +213,7 @@ export function WithImages() {
               </div>
             </Card>
             {/* 3 */}
-            <Card className="flex flex-row gap-3 p-1" variant="transparent">
+            <Card className="flex flex-row gap-3 p-1" variant="transparent" {...props}>
               <img
                 alt="Sound Electro event"
                 className="aspect-square h-16 w-16 shrink-0 rounded-xl object-cover select-none sm:h-20 sm:w-20"

@@ -1,5 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Avatar, AvatarGroup} from "@vezham/react-v3";
+import type {AvatarGroupProps} from "@vezham/react-v3";
 
 const users = [
   {
@@ -29,11 +30,11 @@ const users = [
   },
 ];
 
-export function Count() {
+export function Count(props: AvatarGroupProps) {
   const total = 12;
 
   return (
-    <AvatarGroup size="sm">
+    <AvatarGroup size="sm" {...props}>
       {users.slice(0, 3).map((user) => (
         <Avatar key={user.id}>
           <Avatar.Image alt={user.name} src={user.image} />

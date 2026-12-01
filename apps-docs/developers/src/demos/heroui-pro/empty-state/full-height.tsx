@@ -1,15 +1,17 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {EmptyStateProps} from "@vezham/react-pro-v3";
+
 import {Person} from "@gravity-ui/icons";
 import {Button} from "@vezham/react-v3";
 
 import {EmptyState} from "@vezham/react-pro-v3";
 
-export function FullHeight() {
+export function FullHeight(props: Partial<EmptyStateProps>) {
   return (
     <div className="border-border flex h-[400px] w-[500px] items-center justify-center rounded-2xl border border-dashed">
-      <EmptyState>
+      <EmptyState {...props}>
         <EmptyState.Header>
           <EmptyState.Media variant="icon">
             <Person />

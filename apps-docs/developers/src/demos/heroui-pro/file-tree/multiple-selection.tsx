@@ -1,18 +1,20 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {FileTreeProps} from "@vezham/react-pro-v3";
+
 import type {Selection} from "@vezham/react-v3";
 
 import {useState} from "react";
 
 import {FileTree} from "@vezham/react-pro-v3";
 
-export function MultipleSelection() {
+export function MultipleSelection(props: Partial<Pick<FileTreeProps<object>, "size" | "reduceMotion">>) {
   const [selected, setSelected] = useState<Selection>(new Set());
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <FileTree
+      <FileTree {...props}
         aria-label="Selectable file tree"
         className="w-[280px]"
         defaultExpandedKeys={["src", "components"]}

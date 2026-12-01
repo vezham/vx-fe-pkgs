@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {CircleDashed} from "@gravity-ui/icons";
 import {Chip, Separator} from "@vezham/react-v3";
+import type {ChipProps} from "@vezham/react-v3";
 import React from "react";
 
-export function ChipVariants() {
+export function ChipVariants(props: ChipProps) {
   const sizes = ["lg", "md", "sm"] as const;
   const variants = ["primary", "secondary", "tertiary", "soft"] as const;
   const colors = ["accent", "default", "success", "warning", "danger"] as const;
@@ -37,7 +38,7 @@ export function ChipVariants() {
                       className="flex shrink-0 items-center justify-center"
                       style={{width: "130px"}}
                     >
-                      <Chip color={color} size={size} variant={variant}>
+                      <Chip color={color} size={size} variant={variant} {...props}>
                         <CircleDashed />
                         <Chip.Label>Label</Chip.Label>
                         <CircleDashed />

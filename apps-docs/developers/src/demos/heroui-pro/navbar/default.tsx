@@ -5,6 +5,7 @@ import {Bell, Magnifier} from "@gravity-ui/icons";
 import {Avatar} from "@vezham/react-v3";
 
 import {Navbar} from "@vezham/react-pro-v3";
+import type {NavbarProps} from "@vezham/react-pro-v3";
 
 const BrandLogo = () => (
   <svg fill="none" height="22" viewBox="0 0 83 26" xmlns="http://www.w3.org/2000/svg">
@@ -38,10 +39,10 @@ const navItems = [
   {href: "#pricing", label: "Pricing"},
 ];
 
-export function Default() {
+export function Default(props: Partial<Pick<NavbarProps, "size">>) {
   return (
     <div className="border-border w-full overflow-hidden rounded-xl border">
-      <Navbar position="static">
+      <Navbar {...props} position="static">
         <Navbar.Header>
           <Navbar.Brand>
             <BrandLogo />

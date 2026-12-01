@@ -3,9 +3,10 @@
 
 import {Paperclip} from "@gravity-ui/icons";
 import {Button, Spinner} from "@vezham/react-v3";
+import type {ButtonProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function LoadingState() {
+export function LoadingState(props: ButtonProps) {
   const [isLoading, setLoading] = useState(false);
 
   const handlePress = () => {
@@ -14,7 +15,7 @@ export function LoadingState() {
   };
 
   return (
-    <Button isPending={isLoading} onPress={handlePress}>
+    <Button isPending={isLoading} onPress={handlePress} {...props}>
       {({isPending}) => (
         <>
           {isPending ? <Spinner color="current" size="sm" /> : <Paperclip />}

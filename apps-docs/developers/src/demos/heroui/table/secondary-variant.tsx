@@ -1,9 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {TableProps} from "@vezham/react-v3";
+
 import {Table} from "@vezham/react-v3";
 
-export function SecondaryVariant() {
+export function SecondaryVariant(props: Partial<TableProps>) {
   return (
-    <Table variant="secondary">
+    <Table {...props}>
       <Table.ScrollContainer>
         <Table.Content aria-label="Team members" className="min-w-[600px]">
           <Table.Header>

@@ -15,6 +15,7 @@ import {Avatar, Button, Chip, Input, Kbd, Radio, RadioGroup, Slider, Switch} fro
 import {useState} from "react";
 
 import {Command} from "@vezham/react-pro-v3";
+import type {CommandBackdropProps} from "@vezham/react-pro-v3/command";
 
 const splitItemClass = [
   "group rounded-xl",
@@ -106,7 +107,7 @@ const components = [
   {icon: <ToggleOn />, id: "Switch", subtitle: "Toggle a setting"},
 ];
 
-export function SplitView() {
+export function SplitView(props: Partial<Pick<CommandBackdropProps, "variant" | "isDismissable">>) {
   const [isOpen, setOpen] = useState(false);
   const [selected, setSelected] = useState("Button");
 
@@ -121,6 +122,7 @@ export function SplitView() {
       </Button>
       <Command>
         <Command.Backdrop
+          {...props}
           isOpen={isOpen}
           onOpenChange={(open) => {
             setOpen(open);

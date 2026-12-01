@@ -1,27 +1,28 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Kbd} from "@vezham/react-v3";
+import type {KbdProps} from "@vezham/react-v3";
 
-export function SpecialKeys() {
+export function SpecialKeys(props: KbdProps) {
   return (
     <div className="space-y-3">
       <p className="text-sm">
         Press{" "}
-        <Kbd>
+        <Kbd {...props}>
           <Kbd.Abbr keyValue="enter" />
         </Kbd>{" "}
         to confirm or{" "}
-        <Kbd>
+        <Kbd {...props}>
           <Kbd.Abbr keyValue="escape" />
         </Kbd>{" "}
         to cancel.
       </p>
       <p className="text-sm">
         Use{" "}
-        <Kbd>
+        <Kbd {...props}>
           <Kbd.Abbr keyValue="tab" />
         </Kbd>{" "}
         to navigate between form fields and{" "}
-        <Kbd>
+        <Kbd {...props}>
           <Kbd.Abbr keyValue="shift" />
           <Kbd.Abbr keyValue="tab" />
         </Kbd>{" "}
@@ -29,7 +30,7 @@ export function SpecialKeys() {
       </p>
       <p className="text-sm">
         Hold{" "}
-        <Kbd>
+        <Kbd {...props}>
           <Kbd.Abbr keyValue="space" />
         </Kbd>{" "}
         to temporarily enable panning mode.

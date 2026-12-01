@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CellSelectProps} from "@vezham/react-pro-v3/cell-select";
+
 import type {Key} from "@vezham/react-v3";
 
 import {ListBox} from "@vezham/react-v3";
@@ -15,14 +17,14 @@ const fonts = [
   {id: "georgia", name: "Georgia"},
 ];
 
-export function FontFamily() {
+export function FontFamily(props: Partial<Pick<CellSelectProps, "variant">>) {
   const [heading, setHeading] = useState<Key | null>("inter");
   const [body, setBody] = useState<Key | null>("inter");
 
   return (
     <div className="flex w-[252px] flex-col gap-2">
       <span className="text-muted text-sm">Font Family</span>
-      <CellSelect aria-label="Heading font" value={heading} onChange={(v) => setHeading(v)}>
+      <CellSelect aria-label="Heading font" value={heading} onChange={(v) => setHeading(v)} {...props} >
         <CellSelect.Trigger>
           <CellSelect.Label>Heading</CellSelect.Label>
           <CellSelect.Value>
@@ -58,8 +60,7 @@ export function FontFamily() {
         aria-label="Body font"
         value={body}
         variant="secondary"
-        onChange={(v) => setBody(v)}
-      >
+        onChange={(v) => setBody(v)} {...props} >
         <CellSelect.Trigger>
           <CellSelect.Label>Body</CellSelect.Label>
           <CellSelect.Value>

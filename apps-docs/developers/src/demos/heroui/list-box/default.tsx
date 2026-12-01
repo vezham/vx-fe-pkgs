@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Avatar, Description, Label, ListBox} from "@vezham/react-v3";
+import type {ListBoxProps} from "@vezham/react-v3";
 
-export function Default() {
+export function Default(props: Partial<ListBoxProps<object>>) {
   return (
-    <ListBox aria-label="Users" className="w-[220px]" selectionMode="single">
+    <ListBox {...props} aria-label="Users" className="w-[220px]" selectionMode="single">
       <ListBox.Item id="1" textValue="Bob">
         <Avatar size="sm">
           <Avatar.Image

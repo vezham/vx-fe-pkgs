@@ -1,6 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {ScrollShadowProps} from "@vezham/react-v3";
+
 import type {ScrollShadowVisibility} from "@vezham/react-v3";
 
 import {Card, ScrollShadow} from "@vezham/react-v3";
@@ -12,7 +14,7 @@ const images = [
   "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/oranges.jpeg",
 ];
 
-export default function VisibilityChange() {
+export default function VisibilityChange(props: Partial<ScrollShadowProps>) {
   const [verticalState, setVerticalState] = useState<ScrollShadowVisibility>("none");
   const [horizontalState, setHorizontalState] = useState<ScrollShadowVisibility>("none");
 
@@ -27,7 +29,7 @@ export default function VisibilityChange() {
           <p className="text-sm font-semibold">Vertical Shadow State: {verticalState}</p>
         </div>
         <div className="w-full">
-          <ScrollShadow
+          <ScrollShadow {...props}
             className="max-h-[240px] p-4"
             orientation="vertical"
             onVisibilityChange={(visibility) => setVerticalState(visibility)}
@@ -50,7 +52,7 @@ export default function VisibilityChange() {
           <p className="text-sm font-semibold">Horizontal Shadow State: {horizontalState}</p>
         </div>
         <div className="w-full">
-          <ScrollShadow
+          <ScrollShadow {...props}
             className="p-4"
             orientation="horizontal"
             onVisibilityChange={(visibility) => setHorizontalState(visibility)}

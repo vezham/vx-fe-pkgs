@@ -5,6 +5,7 @@ import {Card} from "@vezham/react-v3";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
 import {AreaChart} from "@vezham/react-pro-v3/area-chart";
+import type {AreaChartRootProps} from "@vezham/react-pro-v3/area-chart";
 
 const trafficData = [
   {month: "Jan", organic: 2000, paidAds: 1000},
@@ -21,7 +22,7 @@ const trafficData = [
   {month: "Dec", organic: 15000, paidAds: 9500},
 ];
 
-export function CustomTooltip() {
+export function CustomTooltip(props: Partial<AreaChartRootProps>) {
   return (
     <Card className="w-full max-w-[520px] rounded-2xl">
       <Card.Header className="flex-row items-center justify-between">
@@ -38,7 +39,7 @@ export function CustomTooltip() {
         </div>
       </Card.Header>
       <Card.Content>
-        <AreaChart data={trafficData} height={200}>
+        <AreaChart data={trafficData} height={200} {...props}>
           <defs>
             <linearGradient id="custom-organic" x1="0" x2="0" y1="0" y2="1">
               <stop offset="0%" stopColor="var(--chart-3)" stopOpacity={0.2} />

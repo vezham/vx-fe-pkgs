@@ -1,6 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {DisclosureGroupProps} from "@vezham/react-v3";
+
 import {ChevronDown, ChevronUp, QrCode} from "@gravity-ui/icons";
 import {
   Button,
@@ -13,7 +15,7 @@ import {Icon} from "@iconify/react";
 import React from "react";
 import {cn} from "tailwind-variants";
 
-export function Controlled() {
+export function Controlled(props: Partial<DisclosureGroupProps>) {
   const [expandedKeys, setExpandedKeys] = React.useState(new Set<string | number>(["preview"]));
   const itemIds = ["preview", "download"]; // Track our disclosure items
 
@@ -49,7 +51,7 @@ export function Controlled() {
             </Button>
           </div>
         </div>
-        <DisclosureGroup expandedKeys={expandedKeys} onExpandedChange={setExpandedKeys}>
+        <DisclosureGroup {...props} expandedKeys={expandedKeys} onExpandedChange={setExpandedKeys}>
           <Disclosure aria-label="Preview HeroUI Native" id="preview">
             <Disclosure.Heading>
               <Button

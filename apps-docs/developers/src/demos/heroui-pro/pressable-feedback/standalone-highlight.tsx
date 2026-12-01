@@ -5,14 +5,14 @@ import {ChevronRight, Person} from "@gravity-ui/icons";
 
 import {ItemCard, PressableFeedback} from "@vezham/react-pro-v3";
 
-export function StandaloneHighlight() {
+export function StandaloneHighlight(props: {className?: string}) {
   return (
     <div className="w-[500px]">
       <ItemCard<"button">
         className="relative w-full cursor-pointer overflow-hidden"
         render={(props) => <button type="button" {...props} />}
       >
-        <PressableFeedback.Highlight />
+        <PressableFeedback.Highlight {...props} />
         <ItemCard.Icon>
           <Person />
         </ItemCard.Icon>

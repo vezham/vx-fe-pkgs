@@ -1,11 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {TagGroupProps} from "@vezham/react-v3";
+
 import type {Key} from "@vezham/react-v3";
 
 import {Avatar, Description, EmptyState, Label, Tag, TagGroup, useListData} from "@vezham/react-v3";
 
-export function TagGroupWithListData() {
+export function TagGroupWithListData(props: Partial<Pick<TagGroupProps, "size" | "variant">>) {
   type User = {
     id: string;
     name: string;
@@ -62,7 +64,7 @@ export function TagGroupWithListData() {
 
   return (
     <div className="w-sm">
-      <TagGroup
+      <TagGroup {...props}
         selectedKeys={list.selectedKeys}
         selectionMode="multiple"
         onRemove={onRemove}

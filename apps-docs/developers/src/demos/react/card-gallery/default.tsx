@@ -1,6 +1,8 @@
 import { CardGallery } from '@vezham/react/layouts/card-gallery'
+import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
-export const Default = () => (
+export function Default(props: Pick<CardGalleryCardProps, 'headingAs'>) {
+  return (
   <CardGallery
     aria-label="Example card gallery"
     scrollLabel="Scrollable example cards"
@@ -10,6 +12,7 @@ export const Default = () => (
         eyebrow="Components"
         title="Your next interface starts here."
         headingAs="h3"
+        {...props}
         description="Browse components and patterns for your application."
         action={<CardGallery.Action href="#" aria-label="Browse components" />}>
         <div
@@ -38,4 +41,5 @@ export const Default = () => (
       />
     </CardGallery.Group>
   </CardGallery>
-)
+  )
+}

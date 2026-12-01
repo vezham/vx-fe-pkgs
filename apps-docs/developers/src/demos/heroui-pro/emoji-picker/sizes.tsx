@@ -7,6 +7,7 @@ import emojisList from "emojibase-data/en/compact.json";
 import {useMemo, useRef, useState} from "react";
 
 import {EMOJI_CATEGORIES, EMOJI_SKIN_TONES, EmojiPicker} from "@vezham/react-pro-v3";
+import type {EmojiPickerProps} from "@vezham/react-pro-v3";
 
 type Emoji = (typeof emojisList)[0];
 const emojis: Emoji[] = emojisList.filter(
@@ -135,13 +136,13 @@ function EmojiPickerContent() {
   );
 }
 
-export function Sizes() {
+export function Sizes(props: Partial<Pick<EmojiPickerProps, "size">>) {
   return (
     <div className="flex items-end gap-4">
       {(["sm", "md", "lg"] as const).map((size) => (
         <div key={size} className="flex flex-col items-center gap-2">
           <span className="text-muted text-xs font-medium">{size}</span>
-          <EmojiPicker aria-label={`Emoji ${size}`} defaultValue="😎" size={size}>
+          <EmojiPicker aria-label={`Emoji ${size}`} defaultValue="😎" size={size} {...props}>
             <EmojiPicker.Trigger className="text-xl">
               <EmojiPicker.Value />
             </EmojiPicker.Trigger>

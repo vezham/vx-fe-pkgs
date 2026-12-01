@@ -2,13 +2,15 @@
 "use client";
 
 import {Button} from "@vezham/react-v3";
+import type {ButtonProps} from "@vezham/react-v3";
 
-export function RenderFunction() {
+export function RenderFunction(props: ButtonProps) {
   return (
     <Button
-      render={(props, {isPressed}) => (
-        <button {...props} data-custom={isPressed ? "pressed" : "bar"} />
+      render={(renderProps, {isPressed}) => (
+        <button {...renderProps} data-custom={isPressed ? "pressed" : "bar"} />
       )}
+      {...props}
     >
       Press me
     </Button>

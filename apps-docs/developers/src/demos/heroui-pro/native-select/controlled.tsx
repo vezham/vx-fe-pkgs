@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NativeSelectProps} from "@vezham/react-pro-v3";
+
 import {Label} from "@vezham/react-v3";
 import {useState} from "react";
 
@@ -14,12 +16,12 @@ const states = [
   {id: "illinois", name: "Illinois"},
 ];
 
-export function Controlled() {
+export function Controlled(props: Partial<NativeSelectProps>) {
   const [value, setValue] = useState("california");
 
   return (
     <div className="w-[220px] space-y-2">
-      <NativeSelect fullWidth>
+      <NativeSelect {...props}>
         <Label>State (controlled)</Label>
         <NativeSelect.Trigger name="state" value={value} onChange={(e) => setValue(e.target.value)}>
           <NativeSelect.Option value="">Select a state</NativeSelect.Option>

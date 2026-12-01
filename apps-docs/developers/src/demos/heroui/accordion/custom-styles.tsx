@@ -1,6 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {ChevronDown} from "@gravity-ui/icons";
 import {Accordion} from "@vezham/react-v3";
+import type {AccordionProps} from "@vezham/react-v3";
 
 const items = [
   {
@@ -25,9 +26,9 @@ const items = [
   },
 ];
 
-export function CustomStyles() {
+export function CustomStyles(props: AccordionProps) {
   return (
-    <Accordion className="bg-surface-1/10 w-full max-w-md rounded-2xl" variant="surface">
+    <Accordion {...props} className="bg-surface-1/10 w-full max-w-md rounded-2xl" variant="surface">
       {items.map((item, index) => (
         <Accordion.Item
           key={index}

@@ -4,6 +4,7 @@
 import {Description, Label} from "@vezham/react-v3";
 
 import {NumberValue, RadioButtonGroup} from "@vezham/react-pro-v3";
+import type {RadioButtonGroupProps} from "@vezham/react-pro-v3";
 
 const plans = [
   {description: "For individuals and small projects", price: 5, value: "starter"},
@@ -11,9 +12,9 @@ const plans = [
   {description: "For large organizations at scale", price: 45, value: "enterprise"},
 ];
 
-export function Default() {
+export function Default(props: Partial<Pick<RadioButtonGroupProps, "layout">>) {
   return (
-    <RadioButtonGroup
+    <RadioButtonGroup {...props}
       className="w-[min(360px,calc(100vw-2rem))]"
       defaultValue="pro"
       name="plan"

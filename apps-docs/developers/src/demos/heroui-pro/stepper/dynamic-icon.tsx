@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {StepperProps} from "@vezham/react-pro-v3/stepper";
+
 import Folder from "@gravity-ui/icons/Folder";
 import FolderFill from "@gravity-ui/icons/FolderFill";
 import {useState} from "react";
@@ -17,12 +19,12 @@ function FolderStepIndicator() {
   );
 }
 
-export function DynamicIcon() {
+export function DynamicIcon(props: Partial<Pick<StepperProps, "orientation" | "size">>) {
   const [step, setStep] = useState(1);
 
   return (
     <div className="w-[500px]">
-      <Stepper currentStep={step} onStepChange={setStep}>
+      <Stepper currentStep={step} onStepChange={setStep} {...props} >
         {["Upload", "Process", "Complete"].map((title) => (
           <Stepper.Step key={title}>
             <FolderStepIndicator />

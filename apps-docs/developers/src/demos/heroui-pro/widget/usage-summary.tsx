@@ -4,6 +4,7 @@
 import {ProgressCircle, Table} from "@vezham/react-v3";
 
 import {Widget} from "@vezham/react-pro-v3";
+import type {WidgetProps} from "@vezham/react-pro-v3/widget";
 
 const usageData = [
   {amount: "33.1K", color: "default" as const, label: "Total API Requests", progress: 33},
@@ -12,9 +13,9 @@ const usageData = [
   {amount: "$149.61", color: "accent" as const, label: "Total Spend", progress: 75},
 ];
 
-export function UsageSummary() {
+export function UsageSummary(props: Pick<WidgetProps, "className">) {
   return (
-    <Widget className="w-full max-w-[520px]">
+    <Widget {...props}>
       <div className="grid grid-cols-[5fr_2fr] items-center px-5 py-2">
         <span className="text-muted text-xs font-medium">Usage Type</span>
         <span className="text-muted text-xs font-medium">Amount</span>

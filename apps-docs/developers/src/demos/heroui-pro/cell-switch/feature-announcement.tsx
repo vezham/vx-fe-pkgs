@@ -1,17 +1,19 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CellSwitchProps} from "@vezham/react-pro-v3/cell-switch";
+
 import {Chip} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {CellSwitch} from "@vezham/react-pro-v3";
 
-export function FeatureAnnouncement() {
+export function FeatureAnnouncement(props: Partial<Pick<CellSwitchProps, "variant">>) {
   const [isSelected, setIsSelected] = useState(false);
 
   return (
     <div className="w-[320px]">
-      <CellSwitch
+      <CellSwitch {...props}
         aria-label="Try the new sidebar"
         className="border-border relative h-auto rounded-xl border"
         isSelected={isSelected}

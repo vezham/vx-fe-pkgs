@@ -1,4 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {ToolbarProps} from "@vezham/react-v3";
+
 import {Bold, Copy, Italic, Scissors, Underline} from "@gravity-ui/icons";
 import {
   Button,
@@ -9,9 +11,9 @@ import {
   Toolbar,
 } from "@vezham/react-v3";
 
-export function Attached() {
+export function Attached(props: ToolbarProps) {
   return (
-    <Toolbar isAttached aria-label="Text formatting">
+    <Toolbar {...props} isAttached aria-label="Text formatting">
       <ToggleButtonGroup aria-label="Text style" selectionMode="multiple">
         <ToggleButton isIconOnly aria-label="Bold" id="bold">
           <Bold />

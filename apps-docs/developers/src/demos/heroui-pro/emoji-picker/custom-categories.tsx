@@ -7,6 +7,7 @@ import emojisList from "emojibase-data/en/compact.json";
 import {useMemo, useRef, useState} from "react";
 
 import {EMOJI_SKIN_TONES, EmojiPicker} from "@vezham/react-pro-v3";
+import type {EmojiPickerProps} from "@vezham/react-pro-v3";
 
 type Emoji = (typeof emojisList)[0];
 const emojis: Emoji[] = emojisList.filter(
@@ -297,9 +298,9 @@ function CustomCategoriesContent() {
   );
 }
 
-export function CustomCategories() {
+export function CustomCategories(props: Partial<Pick<EmojiPickerProps, "size">>) {
   return (
-    <EmojiPicker aria-label="Emoji" defaultValue="😀">
+    <EmojiPicker aria-label="Emoji" defaultValue="😀" {...props}>
       <EmojiPicker.Trigger className="text-xl">
         <EmojiPicker.Value />
       </EmojiPicker.Trigger>

@@ -2,6 +2,7 @@
 "use client";
 
 import {KPI} from "@vezham/react-pro-v3/kpi";
+import type {KPITrendProps} from "@vezham/react-pro-v3/kpi";
 
 const revenueCards = [
   {change: "+33%", title: "Total Revenue", trend: "up" as const, value: 228451},
@@ -10,7 +11,7 @@ const revenueCards = [
   {change: "+1.0%", title: "New Customers", trend: "up" as const, value: 1234},
 ];
 
-export function Default() {
+export function Default(props: Partial<KPITrendProps>) {
   return (
     <div className="grid w-[900px] grid-cols-1 gap-3 rounded-2xl p-6 sm:grid-cols-2 lg:grid-cols-4">
       {revenueCards.map((card) => (
@@ -25,7 +26,7 @@ export function Default() {
               style={card.title.includes("Customer") ? "decimal" : "currency"}
               value={card.value}
             />
-            <KPI.Trend trend={card.trend}>{card.change}</KPI.Trend>
+            <KPI.Trend trend={card.trend} {...props}>{card.change}</KPI.Trend>
           </KPI.Content>
         </KPI>
       ))}

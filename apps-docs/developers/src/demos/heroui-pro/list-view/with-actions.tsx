@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ListViewProps} from "@vezham/react-pro-v3/list-view";
+
 import type {Selection} from "react-aria-components/GridList";
 
 import {Archive, ArrowDownToLine, File, Folder, Pencil, TrashBin, Xmark} from "@gravity-ui/icons";
@@ -20,14 +22,14 @@ const files = [
   {icon: "folder", id: "8", name: "node_modules", updated: "1 day ago"},
 ];
 
-export function WithActions() {
+export function WithActions(props: Pick<ListViewProps<object>, "variant">) {
   const [selected, setSelected] = useState<Selection>(new Set());
 
   const selectionCount = selected === "all" ? files.length : (selected as Set<string>).size;
 
   return (
     <div className="w-full max-w-md">
-      <ListView
+      <ListView {...props}
         aria-label="Project files"
         items={files}
         selectedKeys={selected}

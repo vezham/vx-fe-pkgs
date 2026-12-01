@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Avatar, Badge} from "@vezham/react-v3";
+import type {BadgeProps} from "@vezham/react-v3";
 
 const AVATAR_URL = "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg";
 
-export function BadgePlacements() {
+export function BadgePlacements(props: BadgeProps) {
   const placements = ["top-right", "top-left", "bottom-right", "bottom-left"] as const;
 
   return (
@@ -15,7 +16,7 @@ export function BadgePlacements() {
               <Avatar.Image src={AVATAR_URL} />
               <Avatar.Fallback>JD</Avatar.Fallback>
             </Avatar>
-            <Badge color="accent" placement={placement} size="sm" />
+            <Badge color="accent" placement={placement} size="sm" {...props} />
           </Badge.Anchor>
           <span className="text-xs text-muted">{placement}</span>
         </div>

@@ -1,8 +1,9 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Person} from "@gravity-ui/icons";
 import {Avatar, Separator} from "@vezham/react-v3";
+import type {AvatarProps} from "@vezham/react-v3";
 
-export function Variants() {
+export function Variants(props: AvatarProps) {
   const colors = ["accent", "default", "success", "warning", "danger"] as const;
   const variants = [
     {content: "AG", label: "letter", type: "letter"},
@@ -42,7 +43,7 @@ export function Variants() {
           <div className="w-24 shrink-0 text-sm text-muted">{variant.label}</div>
           {colors.map((color, colorIndex) => (
             <div key={color} className="flex w-20 shrink-0 items-center justify-center">
-              <Avatar color={color} variant={variant.type.includes("soft") ? "soft" : undefined}>
+              <Avatar color={color} variant={variant.type.includes("soft") ? "soft" : undefined} {...props}>
                 {variant.type === "img" ? (
                   <>
                     <Avatar.Image

@@ -1,6 +1,7 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {ChevronDown, CreditCard, Receipt, ShoppingBag} from "@gravity-ui/icons";
 import {Accordion} from "@vezham/react-v3";
+import type {AccordionProps} from "@vezham/react-v3";
 
 const items = [
   {
@@ -22,9 +23,9 @@ const items = [
   },
 ];
 
-export function WithoutSeparator() {
+export function WithoutSeparator(props: AccordionProps) {
   return (
-    <Accordion hideSeparator className="w-full max-w-md">
+    <Accordion {...props} hideSeparator className="w-full max-w-md">
       {items.map((item, index) => (
         <Accordion.Item key={index}>
           <Accordion.Heading>

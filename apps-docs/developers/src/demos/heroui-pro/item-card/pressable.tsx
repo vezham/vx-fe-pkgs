@@ -4,11 +4,13 @@
 import {ChevronRight, Key as KeyIcon, Person} from "@gravity-ui/icons";
 
 import {ItemCard, PressableFeedback} from "@vezham/react-pro-v3";
+import type {ItemCardProps} from "@vezham/react-pro-v3";
 
-export function Pressable() {
+export function Pressable(props: Partial<Pick<ItemCardProps, "variant">>) {
   return (
     <div className="w-[500px] space-y-4 rounded-2xl p-6">
       <ItemCard<"button">
+        {...props}
         className="relative w-full cursor-pointer overflow-hidden"
         render={(props) => <button type="button" {...props} />}
       >
@@ -26,6 +28,7 @@ export function Pressable() {
       </ItemCard>
 
       <ItemCard<"button">
+        {...props}
         className="relative w-full cursor-pointer overflow-hidden"
         render={(props) => <button type="button" {...props} />}
       >

@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {SegmentProps} from "@vezham/react-pro-v3/segment";
+
 import Archive from "@gravity-ui/icons/Archive";
 import Comment from "@gravity-ui/icons/Comment";
 import House from "@gravity-ui/icons/House";
@@ -15,9 +17,9 @@ const tabs = [
   {icon: <Archive />, id: "inbox", label: "Inbox"},
 ];
 
-export function IconExpand() {
+export function IconExpand(props: Partial<SegmentProps>) {
   return (
-    <Segment defaultSelectedKey="meetings" variant="ghost">
+    <Segment defaultSelectedKey="meetings" variant="ghost" {...props}>
       {tabs.map((tab) => (
         <Segment.Item key={tab.id} className="w-auto" id={tab.id} style={{gap: 0}}>
           {({isSelected}) => (

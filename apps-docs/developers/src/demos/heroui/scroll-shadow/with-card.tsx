@@ -1,7 +1,9 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {ScrollShadowProps} from "@vezham/react-v3";
+
 import {Button, Card, ScrollShadow} from "@vezham/react-v3";
 
-export default function WithCard() {
+export default function WithCard(props: Partial<ScrollShadowProps>) {
   return (
     <Card className="max-w-[400px]">
       <Card.Header>
@@ -9,7 +11,7 @@ export default function WithCard() {
         <Card.Description>Please review before proceeding</Card.Description>
       </Card.Header>
       <Card.Content className="p-0">
-        <ScrollShadow className="h-[300px] px-4" size={80}>
+        <ScrollShadow {...props} className="h-[300px] px-4" size={80}>
           <div className="space-y-4">
             {Array.from({length: 10}).map((_, idx) => (
               <p key={`scroll-shadow-lorem-content-${idx}`}>

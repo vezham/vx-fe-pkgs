@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
-import type {DataGridColumn} from "@vezham/react-pro-v3";
+import type {DataGridColumn, DataGridProps} from "@vezham/react-pro-v3";
 import type {Key} from "react-aria-components/GridList";
 
 import {File, FileText, Folder, FolderOpen, Picture} from "@gravity-ui/icons";
@@ -95,7 +95,7 @@ const kindChipColor: Record<FileKind, "accent" | "success" | "warning" | "defaul
   text: "default",
 };
 
-export function ExpandableRows() {
+export function ExpandableRows(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize">) {
   const [expandedKeys, setExpandedKeys] = useState<Set<Key>>(() => new Set(["1"]));
 
   const isExpanded = (id: string) => expandedKeys.has(id);
@@ -164,6 +164,7 @@ export function ExpandableRows() {
   return (
     <div className="flex w-full max-w-3xl flex-col gap-3">
       <DataGrid
+        {...props}
         aria-label="Files"
         columns={columns}
         contentClassName="min-w-[660px]"

@@ -3,8 +3,9 @@
 
 import {Persons} from "@gravity-ui/icons";
 import {Button, toast} from "@vezham/react-v3";
+import type {HeroUIToastOptions} from "@vezham/react-v3";
 
-export function Default() {
+export function Default(props: Pick<HeroUIToastOptions, "variant">) {
   return (
     <div className="flex h-full max-w-xl flex-col items-center justify-center">
       <Button
@@ -19,7 +20,7 @@ export function Default() {
             },
             description: "Bob sent you an invitation to join HeroUI team",
             indicator: <Persons />,
-            variant: "default",
+            ...props,
           });
         }}
       >

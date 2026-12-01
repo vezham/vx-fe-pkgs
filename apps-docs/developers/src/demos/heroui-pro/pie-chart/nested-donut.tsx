@@ -7,6 +7,7 @@ import {Card} from "@vezham/react-v3";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
 import {PieChart} from "@vezham/react-pro-v3/pie-chart";
+import type {PieChartRootProps} from "@vezham/react-pro-v3/pie-chart";
 
 const CHART_COLORS = ["var(--chart-4)", "var(--chart-3)", "var(--chart-2)", "var(--chart-1)"];
 
@@ -52,14 +53,14 @@ function PieTooltip({active, payload, valueFormatter}: PieTooltipProps) {
   );
 }
 
-export function NestedDonut() {
+export function NestedDonut(props: Partial<PieChartRootProps>) {
   return (
     <Card className="w-[400px] rounded-2xl">
       <Card.Header className="flex-row items-center justify-between">
         <Card.Title className="text-base">Revenue: This Year vs Last</Card.Title>
       </Card.Header>
       <Card.Content className="flex flex-col items-center gap-4">
-        <PieChart height={240}>
+        <PieChart height={240} {...props}>
           <PieChart.Pie
             cornerRadius={12}
             cx="50%"

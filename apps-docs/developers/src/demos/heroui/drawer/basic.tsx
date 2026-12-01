@@ -1,11 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Button, Drawer} from "@vezham/react-v3";
+import type {DrawerBackdropProps} from "@vezham/react-v3";
 
-export function Basic() {
+export function Basic(props: Partial<DrawerBackdropProps>) {
   return (
     <Drawer>
       <Button variant="secondary">Open Drawer</Button>
-      <Drawer.Backdrop>
+      <Drawer.Backdrop {...props}>
         <Drawer.Content placement="right">
           <Drawer.Dialog>
             <Drawer.Header>

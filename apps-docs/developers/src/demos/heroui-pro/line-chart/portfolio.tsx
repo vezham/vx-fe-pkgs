@@ -8,6 +8,7 @@ import {useState} from "react";
 
 import {Segment} from "@vezham/react-pro-v3";
 import {LineChart} from "@vezham/react-pro-v3/line-chart";
+import type {LineChartRootProps} from "@vezham/react-pro-v3/line-chart";
 
 const portfolioDataByRange: Record<
   string,
@@ -136,7 +137,7 @@ const portfolioDataByRange: Record<
   },
 };
 
-export function Portfolio() {
+export function Portfolio(props: Partial<LineChartRootProps>) {
   const [range, setRange] = useState<Key>("1M");
   const fallback = portfolioDataByRange["1M"]!;
   const active = portfolioDataByRange[range as string] ?? fallback;
@@ -162,7 +163,7 @@ export function Portfolio() {
         </Segment>
       </Card.Header>
       <Card.Content>
-        <LineChart data={active.data} height={182} margin={{bottom: 0, left: 0, right: 0, top: 4}}>
+        <LineChart data={active.data} height={182} margin={{bottom: 0, left: 0, right: 0, top: 4}} {...props}>
           <LineChart.YAxis hide domain={["dataMin - 1000", "dataMax + 1000"]} />
           <LineChart.Line
             dataKey="value"

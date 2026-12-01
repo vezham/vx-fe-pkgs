@@ -7,6 +7,7 @@ import {ChartColumn, Gear, House, ListCheck} from "@gravity-ui/icons";
 import {Breadcrumbs, Chip} from "@vezham/react-v3";
 
 import {Sidebar} from "@vezham/react-pro-v3";
+import type {SidebarProviderProps} from "@vezham/react-pro-v3/sidebar";
 
 const sidebarBrandName = "HeroUI";
 
@@ -124,9 +125,9 @@ function NavigationMenu({idPrefix = ""}: {idPrefix?: string}) {
   );
 }
 
-export function ReducedMotion() {
+export function ReducedMotion(props: Partial<SidebarProviderProps>) {
   return (
-    <Sidebar.Provider reduceMotion collapsible="icon">
+    <Sidebar.Provider reduceMotion collapsible="icon" {...props}>
       <Sidebar>
         <Sidebar.Header>
           <SidebarBrand />

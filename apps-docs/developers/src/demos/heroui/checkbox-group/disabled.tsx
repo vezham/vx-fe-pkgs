@@ -1,9 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {CheckboxGroupProps} from "@vezham/react-v3";
+
 import {Checkbox, CheckboxGroup, Description, Label} from "@vezham/react-v3";
 
-export function Disabled() {
+export function Disabled(props: CheckboxGroupProps) {
   return (
-    <CheckboxGroup isDisabled name="disabled-features">
+    <CheckboxGroup {...props} name="disabled-features">
       <Label>Features</Label>
       <Description>Feature selection is temporarily disabled</Description>
       <Checkbox value="feature1">

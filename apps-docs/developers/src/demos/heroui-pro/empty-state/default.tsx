@@ -5,11 +5,12 @@ import {FolderOpen} from "@gravity-ui/icons";
 import {Button} from "@vezham/react-v3";
 
 import {EmptyState} from "@vezham/react-pro-v3";
+import type {EmptyStateProps} from "@vezham/react-pro-v3";
 
-export function Default() {
+export function Default(props: Partial<EmptyStateProps>) {
   return (
     <div className="w-[420px]">
-      <EmptyState>
+      <EmptyState {...props}>
         <EmptyState.Header>
           <EmptyState.Media variant="icon">
             <FolderOpen />

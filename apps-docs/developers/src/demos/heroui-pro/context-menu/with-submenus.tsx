@@ -7,13 +7,14 @@ import {Header, Kbd, Label, Separator} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {ContextMenu} from "@vezham/react-pro-v3";
+import type {ContextMenuProps} from "@vezham/react-pro-v3";
 
-export function WithSubmenus() {
+export function WithSubmenus(props: Partial<Pick<ContextMenuProps, "isDisabled">>) {
   const [bookmarksChecked, setBookmarksChecked] = useState<Selection>(new Set(["bookmarks"]));
   const [person, setPerson] = useState<Selection>(new Set(["junior"]));
 
   return (
-    <ContextMenu>
+    <ContextMenu {...props}>
       <ContextMenu.Trigger>
         <div className="border-border text-muted flex h-48 w-80 items-center justify-center rounded-xl border border-dashed text-sm select-none">
           Right-click here

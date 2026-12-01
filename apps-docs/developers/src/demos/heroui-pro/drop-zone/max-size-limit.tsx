@@ -4,6 +4,7 @@
 import {useCallback, useState} from "react";
 
 import {DropZone} from "@vezham/react-pro-v3";
+import type {DropZoneInputProps} from "@vezham/react-pro-v3/drop-zone";
 
 interface UploadFile {
   id: string;
@@ -51,7 +52,7 @@ function getFormatColor(ext: string): FileFormatColor {
 
 const MAX_SIZE = 5 * 1024 * 1024;
 
-export function MaxSizeLimit() {
+export function MaxSizeLimit(props: Pick<DropZoneInputProps, "accept" | "multiple">) {
   const [files, setFiles] = useState<UploadFile[]>([]);
   const [error, setError] = useState<string | null>(null);
 
@@ -115,7 +116,7 @@ export function MaxSizeLimit() {
         </DropZone.Description>
         <DropZone.Trigger>Select Files</DropZone.Trigger>
       </DropZone.Area>
-      <DropZone.Input multiple onSelect={handleSelect} />
+      <DropZone.Input multiple onSelect={handleSelect} {...props} />
 
       {!!error && <p className="text-danger m-0 text-[13px]">{error}</p>}
 

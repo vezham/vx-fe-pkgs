@@ -1,13 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Globe, Plus, TrashBin} from "@gravity-ui/icons";
 import {Button, ButtonGroup} from "@vezham/react-v3";
+import type {ButtonGroupProps} from "@vezham/react-v3";
 
-export function WithIcons() {
+export function WithIcons(props: ButtonGroupProps) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col items-start gap-2">
         <p className="text-sm text-muted">With icons</p>
-        <ButtonGroup variant="secondary">
+        <ButtonGroup variant="secondary" {...props}>
           <Button>
             <Globe />
             Search
@@ -26,7 +27,7 @@ export function WithIcons() {
       </div>
       <div className="flex flex-col items-start gap-2">
         <p className="text-sm text-muted">Icon only buttons</p>
-        <ButtonGroup variant="tertiary">
+        <ButtonGroup variant="tertiary" {...props}>
           <Button isIconOnly aria-label="Search">
             <Globe />
           </Button>

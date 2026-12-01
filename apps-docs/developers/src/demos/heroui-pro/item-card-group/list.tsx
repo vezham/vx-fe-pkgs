@@ -5,10 +5,11 @@ import {Cloud, Key as KeyIcon, Person} from "@gravity-ui/icons";
 import {Button, Separator} from "@vezham/react-v3";
 
 import {ItemCard, ItemCardGroup} from "@vezham/react-pro-v3";
+import type {ItemCardGroupProps} from "@vezham/react-pro-v3";
 
-export function List() {
+export function List(props: Partial<Pick<ItemCardGroupProps, "layout">>) {
   return (
-    <ItemCardGroup className="w-[500px]">
+      <ItemCardGroup className="w-[500px]" {...props}>
       <ItemCard>
         <ItemCard.Icon>
           <Person />

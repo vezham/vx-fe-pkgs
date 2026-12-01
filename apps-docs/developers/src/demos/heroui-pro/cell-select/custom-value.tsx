@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CellSelectProps} from "@vezham/react-pro-v3/cell-select";
+
 import type {Key} from "@vezham/react-v3";
 
 import {FaceSmile, Globe, Palette} from "@gravity-ui/icons";
@@ -15,12 +17,12 @@ const iconSets = [
   {icon: <Globe />, id: "lucide", name: "Lucide"},
 ];
 
-export function CustomValue() {
+export function CustomValue(props: Partial<Pick<CellSelectProps, "variant">>) {
   const [iconSet, setIconSet] = useState<Key | null>("gravity");
 
   return (
     <div className="w-[252px]">
-      <CellSelect aria-label="Icon set" value={iconSet} onChange={(v) => setIconSet(v)}>
+      <CellSelect aria-label="Icon set" value={iconSet} onChange={(v) => setIconSet(v)} {...props} >
         <CellSelect.Trigger>
           <CellSelect.Label>Icons</CellSelect.Label>
           <CellSelect.Value>

@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {RadioButtonGroupProps} from "@vezham/react-pro-v3/radio-button-group";
+
 import CircleCheckFill from "@gravity-ui/icons/CircleCheckFill";
 import {Chip, Description, Label, cn} from "@vezham/react-v3";
 
@@ -20,9 +22,9 @@ const subscriptions = [
   },
 ];
 
-export function SubscriptionPlans() {
+export function SubscriptionPlans(props: Partial<Pick<RadioButtonGroupProps, "layout">>) {
   return (
-    <RadioButtonGroup
+    <RadioButtonGroup {...props}
       className="w-[min(400px,calc(100vw-2rem))]"
       defaultValue="annual"
       name="subscription"

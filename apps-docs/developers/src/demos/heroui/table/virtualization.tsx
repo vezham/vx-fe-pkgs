@@ -1,6 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {TableProps} from "@vezham/react-v3";
+
 import {Table, TableLayout, Virtualizer} from "@vezham/react-v3";
 
 interface User {
@@ -10,7 +12,7 @@ interface User {
   email: string;
 }
 
-export function Virtualization() {
+export function Virtualization(props: Partial<TableProps>) {
   const roles = [
     "Software Engineer",
     "Senior Engineer",
@@ -99,7 +101,7 @@ export function Virtualization() {
         rowHeight: 42,
       }}
     >
-      <Table>
+      <Table {...props}>
         <Table.ScrollContainer>
           <Table.Content
             aria-label="Virtualized table with 1000 rows"

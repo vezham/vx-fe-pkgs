@@ -32,10 +32,16 @@ const groups: Folder[] = [
   }
 ]
 
-export const Default = () => (
+export function Default(props: { name?: string }) {
+  return (
   <nav aria-label="Example documentation" className="w-full max-w-64">
     {groups.map(item => (
-      <SidebarGroup key={String(item.name)} item={item}>
+      <SidebarGroup
+        key={String(item.name)}
+        item={{
+          ...item,
+          ...props,
+        }}>
         {item.children.map(page =>
           page.type === 'page' ? (
             <a
@@ -49,4 +55,5 @@ export const Default = () => (
       </SidebarGroup>
     ))}
   </nav>
-)
+  )
+}

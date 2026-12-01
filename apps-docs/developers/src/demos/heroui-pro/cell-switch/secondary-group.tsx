@@ -1,20 +1,21 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CellSwitchProps} from "@vezham/react-pro-v3/cell-switch";
+
 import {useState} from "react";
 
 import {CellSwitch} from "@vezham/react-pro-v3";
 
-export function SecondaryGroup() {
+export function SecondaryGroup(props: Partial<Pick<CellSwitchProps, "variant">>) {
   const [notifications, setNotifications] = useState(true);
   const [marketing, setMarketing] = useState(false);
 
   return (
     <div className="flex w-[252px] flex-col gap-2">
-      <CellSwitch
+      <CellSwitch {...props}
         aria-label="Notifications"
         isSelected={notifications}
-        variant="secondary"
         onChange={setNotifications}
       >
         <CellSwitch.Trigger>
@@ -23,10 +24,9 @@ export function SecondaryGroup() {
         </CellSwitch.Trigger>
       </CellSwitch>
 
-      <CellSwitch
+      <CellSwitch {...props}
         aria-label="Marketing emails"
         isSelected={marketing}
-        variant="secondary"
         onChange={setMarketing}
       >
         <CellSwitch.Trigger>

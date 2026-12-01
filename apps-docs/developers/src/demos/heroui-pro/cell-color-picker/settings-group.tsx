@@ -7,8 +7,9 @@ import {ColorArea, ColorSlider, Label, parseColor} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {CellColorPicker} from "@vezham/react-pro-v3";
+import type {CellColorPickerProps} from "@vezham/react-pro-v3";
 
-export function SettingsGroup() {
+export function SettingsGroup(props: Partial<Pick<CellColorPickerProps, "variant">>) {
   const [accent, setAccent] = useState<Color>(parseColor("#3B82F6"));
   const [success, setSuccess] = useState<Color>(parseColor("#22C55E"));
   const [danger, setDanger] = useState<Color>(parseColor("#EF4444"));
@@ -22,7 +23,7 @@ export function SettingsGroup() {
   return (
     <div className="flex w-[252px] flex-col gap-2">
       {colors.map(({color, label, setColor}) => (
-        <CellColorPicker key={label} aria-label={label} value={color} onChange={setColor}>
+        <CellColorPicker {...props} key={label} aria-label={label} value={color} onChange={setColor}>
           <CellColorPicker.Trigger>
             <CellColorPicker.Label>{label}</CellColorPicker.Label>
             <CellColorPicker.ValueDisplay />

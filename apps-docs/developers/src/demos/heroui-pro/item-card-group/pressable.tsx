@@ -5,11 +5,12 @@ import {ChevronRight, Cloud, Key as KeyIcon, Person} from "@gravity-ui/icons";
 import {Separator} from "@vezham/react-v3";
 
 import {ItemCard, ItemCardGroup, PressableFeedback} from "@vezham/react-pro-v3";
+import type {ItemCardGroupProps} from "@vezham/react-pro-v3";
 
-export function Pressable() {
+export function Pressable(props: Partial<Pick<ItemCardGroupProps, "layout">>) {
   return (
     <div className="w-[500px] rounded-2xl p-6">
-      <ItemCardGroup className="overflow-hidden">
+      <ItemCardGroup className="overflow-hidden" {...props}>
         <ItemCardGroup.Header>
           <ItemCardGroup.Title>Account</ItemCardGroup.Title>
           <ItemCardGroup.Description>

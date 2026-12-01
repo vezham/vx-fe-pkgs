@@ -1,8 +1,9 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {ChevronDown} from "@gravity-ui/icons";
 import {Accordion} from "@vezham/react-v3";
+import type {AccordionProps} from "@vezham/react-v3";
 
-export function FAQ() {
+export function FAQ(props: AccordionProps) {
   const categories = [
     {
       items: [
@@ -57,7 +58,7 @@ export function FAQ() {
       {categories.map((category) => (
         <div key={category.title}>
           <p className="text-md mb-2 font-medium text-muted">{category.title}</p>
-          <Accordion className="w-full" variant="surface">
+          <Accordion {...props} className="w-full" variant="surface">
             {category.items.map((item, index) => (
               <Accordion.Item key={index}>
                 <Accordion.Heading>

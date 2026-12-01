@@ -29,10 +29,11 @@ import {
 import {Avatar, Breadcrumbs, Button, Chip, Dropdown, Kbd, Label, Separator} from "@vezham/react-v3";
 
 import {AppLayout, Navbar, Sidebar, useSidebar} from "@vezham/react-pro-v3";
+import type {AppLayoutProps} from "@vezham/react-pro-v3";
 
-export function Complex() {
+export function Complex(props: Partial<Pick<AppLayoutProps, "reduceMotion" | "sidebarResizable" | "asideResizable">>) {
   return (
-    <AppLayout navbar={<ComplexNavbar />} sidebar={<ComplexSidebar />}>
+    <AppLayout navbar={<ComplexNavbar />} sidebar={<ComplexSidebar />} {...props}>
       <div className="p-6">
         <h1 className="text-foreground text-xl font-semibold">Roadmap</h1>
         <p className="text-muted mt-2 text-sm">

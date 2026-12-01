@@ -4,6 +4,7 @@
 import {Card} from "@vezham/react-v3";
 
 import {ComposedChart} from "@vezham/react-pro-v3/composed-chart";
+import type {ComposedChartRootProps} from "@vezham/react-pro-v3/composed-chart";
 
 const data = [
   {month: "Jan", sessions: 12000, target: 15000},
@@ -20,7 +21,7 @@ const data = [
   {month: "Dec", sessions: 34000, target: 26000},
 ];
 
-export function AreaWithLine() {
+export function AreaWithLine(props: Partial<ComposedChartRootProps>) {
   return (
     <Card className="w-full max-w-[560px] rounded-2xl">
       <Card.Header className="flex-row items-center justify-between">
@@ -37,7 +38,7 @@ export function AreaWithLine() {
         </div>
       </Card.Header>
       <Card.Content>
-        <ComposedChart data={data} height={260}>
+        <ComposedChart data={data} height={260} {...props}>
           <defs>
             <linearGradient id="sessions-gradient" x1="0" x2="0" y1="0" y2="1">
               <stop offset="0%" stopColor="var(--chart-3)" stopOpacity={0.2} />

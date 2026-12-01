@@ -2,12 +2,13 @@
 "use client";
 
 import {KPIGroup} from "@vezham/react-pro-v3";
+import type {KPIGroupProps} from "@vezham/react-pro-v3/kpi-group";
 import {KPI} from "@vezham/react-pro-v3/kpi";
 
-export function Horizontal() {
+export function Horizontal(props: Partial<KPIGroupProps>) {
   return (
     <div className="w-[900px] rounded-2xl p-6">
-      <KPIGroup>
+      <KPIGroup {...props}>
         <KPI>
           <KPI.Header>
             <KPI.Title>Total Subscribers</KPI.Title>

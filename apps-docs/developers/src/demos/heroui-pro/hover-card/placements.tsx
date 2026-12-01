@@ -4,6 +4,7 @@
 import {Avatar, Button} from "@vezham/react-v3";
 
 import {HoverCard} from "@vezham/react-pro-v3";
+import type {HoverCardProps} from "@vezham/react-pro-v3";
 
 function UserProfileCard() {
   return (
@@ -44,12 +45,12 @@ function UserProfileCard() {
   );
 }
 
-export function Placements() {
+export function Placements(props: Partial<Pick<HoverCardProps, "isDisabled" | "openDelay" | "closeDelay">>) {
   return (
     <div className="grid gap-4">
       <div className="text-muted my-2 text-sm">Hover buttons</div>
 
-      <HoverCard>
+      <HoverCard {...props}>
         <HoverCard.Trigger>
           <Button className="w-full" variant="outline">
             Top
@@ -61,7 +62,7 @@ export function Placements() {
         </HoverCard.Content>
       </HoverCard>
 
-      <HoverCard>
+      <HoverCard {...props}>
         <HoverCard.Trigger>
           <Button className="w-full" variant="outline">
             Left
@@ -73,7 +74,7 @@ export function Placements() {
         </HoverCard.Content>
       </HoverCard>
 
-      <HoverCard>
+      <HoverCard {...props}>
         <HoverCard.Trigger>
           <Button className="w-full" variant="outline">
             Right
@@ -85,7 +86,7 @@ export function Placements() {
         </HoverCard.Content>
       </HoverCard>
 
-      <HoverCard>
+      <HoverCard {...props}>
         <HoverCard.Trigger>
           <Button className="w-full" variant="outline">
             Bottom

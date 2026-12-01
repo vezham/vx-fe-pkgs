@@ -30,6 +30,7 @@ import {
 import {useCallback, useEffect, useRef, useState} from "react";
 
 import {HoverCard, PromptInput} from "@vezham/react-pro-v3";
+import type {PromptInputProps} from "@vezham/react-pro-v3";
 
 const REVIEW_MODELS = [
   {
@@ -397,7 +398,7 @@ function ActionsToPinPopover() {
   );
 }
 
-export function ReviewComposer() {
+export function ReviewComposer(props: Partial<Pick<PromptInputProps, "isDisabled" | "size" | "variant" | "layout">>) {
   const [value, setValue] = useState("");
   const [modelId, setModelId] = useState<ReviewModelId>("composer-2.5");
   const hasValue = value.trim().length > 0;
@@ -432,6 +433,7 @@ export function ReviewComposer() {
         value={value}
         onSubmit={handleSubmit}
         onValueChange={setValue}
+        {...props}
       >
         <PromptInput.Shell>
           <PromptInput.Content>

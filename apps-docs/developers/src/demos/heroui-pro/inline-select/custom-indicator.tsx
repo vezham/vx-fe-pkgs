@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {InlineSelectPopoverProps} from "@vezham/react-pro-v3/inline-select";
+
 import type {Key} from "@vezham/react-v3";
 
 import {ChevronRight} from "@gravity-ui/icons";
@@ -9,7 +11,7 @@ import {useState} from "react";
 
 import {InlineSelect} from "@vezham/react-pro-v3";
 
-export function CustomIndicator() {
+export function CustomIndicator(props: Pick<InlineSelectPopoverProps, "placement">) {
   const [role, setRole] = useState<Key | null>("editor");
 
   return (
@@ -20,7 +22,7 @@ export function CustomIndicator() {
           <ChevronRight className="rtl:-scale-x-100" />
         </InlineSelect.Indicator>
       </InlineSelect.Trigger>
-      <InlineSelect.Popover className="w-[124px]">
+      <InlineSelect.Popover {...props} className="w-[124px]">
         <ListBox>
           <ListBox.Item id="viewer" textValue="Viewer">
             Viewer

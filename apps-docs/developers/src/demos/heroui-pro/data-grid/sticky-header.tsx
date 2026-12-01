@@ -3,21 +3,18 @@
 
 import {Default} from "./default";
 
-export function StickyHeader({
-  allowsColumnResize = true,
-  stickyHeader = true,
-  variant = "primary",
-}: {
+export function StickyHeader(props: {
   allowsColumnResize?: boolean;
   stickyHeader?: boolean;
   variant?: "primary" | "secondary";
 }) {
   return (
     <Default
-      allowsColumnResize={allowsColumnResize}
+      allowsColumnResize
       scrollContainerClassName="max-h-[320px]"
-      stickyHeader={stickyHeader}
-      variant={variant}
+      stickyHeader
+      variant="primary"
+      {...props}
     />
   );
 }

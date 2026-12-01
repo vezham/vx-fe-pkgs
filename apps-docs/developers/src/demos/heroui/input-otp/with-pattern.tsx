@@ -1,12 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {InputOTPProps} from "@vezham/react-v3";
+
 import {Description, InputOTP, Label, REGEXP_ONLY_CHARS} from "@vezham/react-v3";
 
-export function WithPattern() {
+export function WithPattern(props: Partial<InputOTPProps>) {
   return (
     <div className="flex w-[280px] flex-col gap-2">
       <Label>Enter code (letters only)</Label>
       <Description>Only alphabetic characters are allowed</Description>
-      <InputOTP maxLength={6} pattern={REGEXP_ONLY_CHARS}>
+      <InputOTP {...props} maxLength={6} pattern={REGEXP_ONLY_CHARS}>
         <InputOTP.Group>
           <InputOTP.Slot index={0} />
           <InputOTP.Slot index={1} />

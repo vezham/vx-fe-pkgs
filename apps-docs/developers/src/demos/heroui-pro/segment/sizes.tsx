@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {SegmentProps} from "@vezham/react-pro-v3/segment";
+
 import {Segment} from "@vezham/react-pro-v3";
 
 const tabs = [
@@ -10,13 +12,13 @@ const tabs = [
   {id: "settings", label: "Settings"},
 ];
 
-export function Sizes() {
+export function Sizes(props: Partial<SegmentProps>) {
   return (
     <div className="flex flex-col items-start gap-6">
       {(["sm", "md", "lg"] as const).map((size) => (
         <div key={size} className="flex flex-col gap-2">
           <span className="text-muted text-xs">{size}</span>
-          <Segment defaultSelectedKey="dashboard" size={size}>
+          <Segment defaultSelectedKey="dashboard" size={size} {...props}>
             {tabs.map((tab) => (
               <Segment.Item key={tab.id} id={tab.id}>
                 {tab.label}

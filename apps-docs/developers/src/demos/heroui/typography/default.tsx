@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Typography} from "@vezham/react-v3";
+import type {TypographyProps} from "@vezham/react-v3";
 
-export const Default = () => {
+export function Default(props: Partial<TypographyProps>) {
   return (
     <div className="flex max-w-xl flex-col gap-4">
-      <Typography type="h1">Build better interfaces</Typography>
+      <Typography {...props} type="h1">Build better interfaces</Typography>
       <Typography type="h2">Typography that stays semantic</Typography>
       <Typography type="h3">Composable by default</Typography>
       <Typography type="h4">Small heading</Typography>
@@ -18,4 +19,4 @@ export const Default = () => {
       <Typography type="code">pnpm add @vezham/react-v3</Typography>
     </div>
   );
-};
+}

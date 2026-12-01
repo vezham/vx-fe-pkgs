@@ -5,6 +5,7 @@ import {Card} from "@vezham/react-v3";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
 import {AreaChart} from "@vezham/react-pro-v3/area-chart";
+import type {AreaChartRootProps} from "@vezham/react-pro-v3/area-chart";
 
 const revenueData = [
   {month: "Jan", revenue: 4200},
@@ -21,14 +22,14 @@ const revenueData = [
   {month: "Dec", revenue: 11500},
 ];
 
-export function Default() {
+export function Default(props: Partial<AreaChartRootProps>) {
   return (
     <Card className="w-full max-w-[520px] rounded-2xl">
       <Card.Header>
         <Card.Title className="text-base">Monthly Revenue</Card.Title>
       </Card.Header>
       <Card.Content>
-        <AreaChart data={revenueData} height={200}>
+        <AreaChart data={revenueData} {...props}>
           <defs>
             <linearGradient id="revenue-fill" x1="0" x2="0" y1="0" y2="1">
               <stop offset="0%" stopColor="var(--chart-3)" stopOpacity={0.2} />

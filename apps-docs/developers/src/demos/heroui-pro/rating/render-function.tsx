@@ -1,17 +1,19 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {RatingProps} from "@vezham/react-pro-v3";
+
 import {useState} from "react";
 
 import {Rating, RatingStarIcon} from "@vezham/react-pro-v3";
 
-const StarOutlineIcon = (props: React.SVGProps<SVGSVGElement>) => (
+const StarOutlineIcon = (svgProps: React.SVGProps<SVGSVGElement>) => (
   <svg
     aria-hidden="true"
     fill="currentColor"
     viewBox="0 0 16 16"
     xmlns="http://www.w3.org/2000/svg"
-    {...props}
+    {...svgProps}
   >
     <path
       clipRule="evenodd"
@@ -21,12 +23,12 @@ const StarOutlineIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<RatingProps>) {
   const [value, setValue] = useState(0);
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <Rating aria-label="Rating" value={value} onValueChange={setValue}>
+      <Rating {...props} aria-label="Rating" value={value} onValueChange={setValue}>
         {[1, 2, 3, 4, 5].map((v) => (
           <Rating.Item key={v} value={v}>
             {({isActive}) => (

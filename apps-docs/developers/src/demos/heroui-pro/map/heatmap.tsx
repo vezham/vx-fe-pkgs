@@ -5,6 +5,7 @@ import {Card} from "@vezham/react-v3";
 import {useEffect} from "react";
 
 import {Map, useMap} from "@vezham/react-pro-v3/map";
+import type {MapRootProps} from "@vezham/react-pro-v3/map";
 
 import {mapStyles, mapWorkerUrl} from "./map-styles";
 
@@ -116,10 +117,10 @@ function PickupHeatmapLayer() {
   return null;
 }
 
-export function Heatmap() {
+export function Heatmap(props: Partial<Pick<MapRootProps, "theme" | "isLoading">>) {
   return (
     <div className="relative h-[420px] w-full overflow-hidden rounded-lg border">
-      <Map center={[-73.975, 40.752]} styles={mapStyles} workerUrl={mapWorkerUrl} zoom={11.4}>
+      <Map center={[-73.975, 40.752]} styles={mapStyles} workerUrl={mapWorkerUrl} zoom={11.4} {...props}>
         <PickupHeatmapLayer />
 
         <Map.Controls>

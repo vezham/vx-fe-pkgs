@@ -1,11 +1,13 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NumberStepperProps} from "@vezham/react-pro-v3/number-stepper";
+
 import {NumberStepper} from "@vezham/react-pro-v3/number-stepper";
 
-export function CustomIcons() {
+export function CustomIcons(props: Partial<Pick<NumberStepperProps, "size">>) {
   return (
-    <NumberStepper
+    <NumberStepper {...props}
       aria-label="Zoom level"
       defaultValue={100}
       maxValue={200}

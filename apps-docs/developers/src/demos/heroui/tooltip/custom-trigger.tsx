@@ -1,11 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {TooltipProps} from "@vezham/react-v3";
+
 import {CircleCheckFill, CircleQuestion} from "@gravity-ui/icons";
 import {Avatar, Chip, Tooltip} from "@vezham/react-v3";
 
-export function TooltipCustomTrigger() {
+export function TooltipCustomTrigger(props: TooltipProps) {
   return (
     <div className="flex items-center gap-6">
-      <Tooltip delay={0}>
+      <Tooltip {...props} delay={0}>
         <Tooltip.Trigger aria-label="User avatar">
           <Avatar size="sm">
             <Avatar.Image
@@ -24,7 +26,7 @@ export function TooltipCustomTrigger() {
         </Tooltip.Content>
       </Tooltip>
 
-      <Tooltip delay={0}>
+      <Tooltip {...props} delay={0}>
         <Tooltip.Trigger aria-label="Status chip">
           <Chip color="success">
             <CircleCheckFill width={12} />
@@ -40,7 +42,7 @@ export function TooltipCustomTrigger() {
         </Tooltip.Content>
       </Tooltip>
 
-      <Tooltip delay={0}>
+      <Tooltip {...props} delay={0}>
         <Tooltip.Trigger aria-label="Info icon">
           <div className="rounded-full bg-accent-soft p-2">
             <CircleQuestion className="text-accent-soft-foreground" />

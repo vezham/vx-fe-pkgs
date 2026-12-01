@@ -1,12 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Button, ButtonGroup} from "@vezham/react-v3";
+import type {ButtonGroupProps} from "@vezham/react-v3";
 
-export function Variants() {
+export function Variants(props: ButtonGroupProps) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <p className="text-sm text-muted">Primary</p>
-        <ButtonGroup variant="primary">
+        <ButtonGroup variant="primary" {...props}>
           <Button>First</Button>
           <Button>
             <ButtonGroup.Separator />
@@ -20,7 +21,7 @@ export function Variants() {
       </div>
       <div className="flex flex-col gap-2">
         <p className="text-sm text-muted">Secondary</p>
-        <ButtonGroup variant="secondary">
+        <ButtonGroup variant="secondary" {...props}>
           <Button>First</Button>
           <Button>
             <ButtonGroup.Separator />
@@ -34,7 +35,7 @@ export function Variants() {
       </div>
       <div className="flex flex-col gap-2">
         <p className="text-sm text-muted">Tertiary</p>
-        <ButtonGroup variant="tertiary">
+        <ButtonGroup variant="tertiary" {...props}>
           <Button>First</Button>
           <Button>
             <ButtonGroup.Separator />
@@ -48,7 +49,7 @@ export function Variants() {
       </div>
       <div className="flex flex-col gap-2">
         <p className="text-sm text-muted">Outline</p>
-        <ButtonGroup variant="outline">
+        <ButtonGroup variant="outline" {...props}>
           <Button>First</Button>
           <Button>
             <ButtonGroup.Separator />
@@ -62,7 +63,7 @@ export function Variants() {
       </div>
       <div className="flex flex-col gap-2">
         <p className="text-sm text-muted">Ghost</p>
-        <ButtonGroup variant="ghost">
+        <ButtonGroup variant="ghost" {...props}>
           <Button>First</Button>
           <Button>
             <ButtonGroup.Separator />
@@ -76,7 +77,7 @@ export function Variants() {
       </div>
       <div className="flex flex-col gap-2">
         <p className="text-sm text-muted">Danger</p>
-        <ButtonGroup variant="danger">
+        <ButtonGroup variant="danger" {...props}>
           <Button>First</Button>
           <Button>
             <ButtonGroup.Separator />

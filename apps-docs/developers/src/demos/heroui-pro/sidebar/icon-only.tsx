@@ -13,6 +13,7 @@ import {
 import {Avatar} from "@vezham/react-v3";
 
 import {Sidebar} from "@vezham/react-pro-v3";
+import type {SidebarProviderProps} from "@vezham/react-pro-v3/sidebar";
 
 const navItems = [
   {icon: House, label: "Dashboard"},
@@ -23,9 +24,9 @@ const navItems = [
   {icon: Gear, label: "Settings"},
 ];
 
-export function IconOnly() {
+export function IconOnly(props: Partial<SidebarProviderProps>) {
   return (
-    <Sidebar.Provider collapsible="none">
+    <Sidebar.Provider collapsible="none" {...props}>
       <Sidebar className="[--sidebar-width:56px]">
         <Sidebar.Header className="items-center justify-center p-0 py-4">
           <Avatar className="size-8 shrink-0">

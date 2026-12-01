@@ -4,8 +4,9 @@
 import {Picture} from "@gravity-ui/icons";
 
 import {DropZone} from "@vezham/react-pro-v3";
+import type {DropZoneInputProps} from "@vezham/react-pro-v3/drop-zone";
 
-export function ImageOnly() {
+export function ImageOnly(props: Pick<DropZoneInputProps, "accept" | "multiple">) {
   return (
     <DropZone className="w-[420px]">
       <DropZone.Area
@@ -24,7 +25,7 @@ export function ImageOnly() {
         <DropZone.Description>Accepts PNG, JPG, GIF, WebP, and SVG.</DropZone.Description>
         <DropZone.Trigger>Select Images</DropZone.Trigger>
       </DropZone.Area>
-      <DropZone.Input accept="image/*" />
+      <DropZone.Input accept="image/*" {...props} />
     </DropZone>
   );
 }

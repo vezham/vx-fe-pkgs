@@ -1,9 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {CheckboxGroupProps} from "@vezham/react-v3";
+
 import {Button, Checkbox, CheckboxGroup, FieldError, Form, Label} from "@vezham/react-v3";
 
-export function Validation() {
+export function Validation(props: CheckboxGroupProps) {
   return (
     <Form
       className="flex flex-col gap-4 px-4"
@@ -16,7 +18,7 @@ export function Validation() {
         alert(`Selected preferences: ${values.join(", ")}`);
       }}
     >
-      <CheckboxGroup isRequired name="preferences">
+      <CheckboxGroup {...props} name="preferences">
         <Label>Preferences</Label>
         <Checkbox value="email">
           <Checkbox.Content>

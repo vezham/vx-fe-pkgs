@@ -1,13 +1,15 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {TagGroupProps} from "@vezham/react-v3";
+
 import {PlanetEarth, Rocket, ShoppingBag, SquareArticle} from "@gravity-ui/icons";
 import {Avatar, Description, Label, Tag, TagGroup} from "@vezham/react-v3";
 
-export function TagGroupWithPrefix() {
+export function TagGroupWithPrefix(props: Partial<Pick<TagGroupProps, "size" | "variant">>) {
   return (
     <div className="flex flex-col gap-8">
-      <TagGroup selectionMode="single">
+      <TagGroup {...props} selectionMode="single">
         <Label>With Icons</Label>
         <TagGroup.List>
           <Tag>
@@ -30,7 +32,7 @@ export function TagGroupWithPrefix() {
         <Description>Tags with icons</Description>
       </TagGroup>
 
-      <TagGroup selectionMode="single">
+      <TagGroup {...props} selectionMode="single">
         <Label>With Avatars</Label>
         <TagGroup.List>
           <Tag>

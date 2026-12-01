@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {StepperProps} from "@vezham/react-pro-v3/stepper";
+
 import BellFill from "@gravity-ui/icons/BellFill";
 import LockFill from "@gravity-ui/icons/LockFill";
 import PersonFill from "@gravity-ui/icons/PersonFill";
@@ -28,12 +30,12 @@ const steps = [
   },
 ];
 
-export function VerticalWithIcons() {
+export function VerticalWithIcons(props: Partial<Pick<StepperProps, "orientation" | "size">>) {
   const [step, setStep] = useState(2);
 
   return (
     <div className="w-[320px]">
-      <Stepper currentStep={step} orientation="vertical" onStepChange={setStep}>
+      <Stepper currentStep={step} orientation="vertical" onStepChange={setStep} {...props} >
         {steps.map((s) => (
           <Stepper.Step key={s.title}>
             <Stepper.Indicator>

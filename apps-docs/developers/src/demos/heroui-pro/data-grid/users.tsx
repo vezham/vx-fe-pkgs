@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
-import type {DataGridColumn} from "@vezham/react-pro-v3";
+import type {DataGridColumn, DataGridProps} from "@vezham/react-pro-v3";
 
 import {Button, Link} from "@vezham/react-v3";
 
@@ -91,7 +91,7 @@ const columns: DataGridColumn<User>[] = [
   },
 ];
 
-export function Users() {
+export function Users(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize">) {
   return (
     <div className="flex w-full max-w-4xl flex-col gap-4">
       <div className="flex items-center justify-between">
@@ -106,6 +106,7 @@ export function Users() {
         </Button>
       </div>
       <DataGrid
+        {...props}
         aria-label="Users"
         columns={columns}
         data={users}

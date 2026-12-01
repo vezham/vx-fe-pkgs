@@ -2,12 +2,13 @@
 "use client";
 
 import {KPIGroup} from "@vezham/react-pro-v3";
+import type {KPIGroupProps} from "@vezham/react-pro-v3/kpi-group";
 import {KPI} from "@vezham/react-pro-v3/kpi";
 
-export function Vertical() {
+export function Vertical(props: Partial<KPIGroupProps>) {
   return (
     <div className="flex w-[400px] items-center justify-center rounded-2xl p-6">
-      <KPIGroup orientation="vertical">
+      <KPIGroup {...props}>
         <KPI>
           <KPI.Header>
             <KPI.Title>Revenue</KPI.Title>

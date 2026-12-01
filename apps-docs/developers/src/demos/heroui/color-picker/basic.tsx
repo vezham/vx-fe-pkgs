@@ -1,9 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {ColorPickerProps} from "@vezham/react-v3";
+
 import {ColorArea, ColorPicker, ColorSlider, ColorSwatch, Label} from "@vezham/react-v3";
 
-export function Basic() {
+export function Basic(props: ColorPickerProps) {
   return (
-    <ColorPicker defaultValue="#0485F7">
+    <ColorPicker {...props}>
       <ColorPicker.Trigger>
         <ColorSwatch size="lg" />
         <Label>Pick a color</Label>

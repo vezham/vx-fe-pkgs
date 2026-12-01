@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {ScrollShadow} from "@vezham/react-v3";
+import type {ScrollShadowProps} from "@vezham/react-v3";
 
-export default function Default() {
+export default function Default(props: Partial<ScrollShadowProps>) {
   return (
     <div className="w-full p-0 sm:max-w-sm">
-      <ScrollShadow className="max-h-[240px] p-4">
+      <ScrollShadow {...props} className="max-h-[240px] p-4">
         <div className="space-y-4">
           {Array.from({length: 10}).map((_, idx) => (
             <p key={`scroll-shadow-lorem-content-${idx}`}>

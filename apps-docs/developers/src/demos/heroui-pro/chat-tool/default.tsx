@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
-import type {ToolPartState} from "@vezham/react-pro-v3/chat-tool";
+import type {ChatToolProps, ToolPartState} from "@vezham/react-pro-v3/chat-tool";
 import type {ReactNode} from "react";
 
 import {ChatMessage} from "@vezham/react-pro-v3";
@@ -16,7 +16,7 @@ function AssistantMessage({children}: {children: ReactNode}) {
   );
 }
 
-export function Default() {
+export function Default(props: Partial<ChatToolProps>) {
   return (
     <AssistantMessage>
       <ChatMessage.Content>Completed tool call with JSON args and result.</ChatMessage.Content>
@@ -27,6 +27,7 @@ export function Default() {
         state="output-available"
         toolName="getWeather"
         triggerPrefix="Used tool: "
+        {...props}
       />
     </AssistantMessage>
   );

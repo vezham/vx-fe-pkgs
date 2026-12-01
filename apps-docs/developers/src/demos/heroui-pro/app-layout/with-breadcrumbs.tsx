@@ -17,10 +17,11 @@ import {
 import {Avatar, Breadcrumbs, Button, Dropdown, Label, Separator} from "@vezham/react-v3";
 
 import {AppLayout, Navbar, Sidebar} from "@vezham/react-pro-v3";
+import type {AppLayoutProps} from "@vezham/react-pro-v3";
 
-export function WithBreadcrumbs() {
+export function WithBreadcrumbs(props: Partial<Pick<AppLayoutProps, "reduceMotion" | "sidebarResizable" | "asideResizable">>) {
   return (
-    <AppLayout navbar={<BreadcrumbsNavbar />} sidebar={<BreadcrumbsSidebar />}>
+    <AppLayout navbar={<BreadcrumbsNavbar />} sidebar={<BreadcrumbsSidebar />} {...props}>
       <div className="p-6">
         <h1 className="text-foreground text-xl font-semibold">Components</h1>
         <p className="text-muted mt-2 text-sm">

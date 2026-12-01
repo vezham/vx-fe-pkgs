@@ -2,15 +2,16 @@
 "use client";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
+import type {ComponentProps} from "react";
 
-export function Inactive() {
+export function Inactive(props: Partial<ComponentProps<typeof ChartTooltip>>) {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-muted text-sm">
         The tooltip below is inactive (active=false) — nothing should render:
       </p>
       <div className="bg-default flex h-16 items-center justify-center rounded-lg">
-        <ChartTooltip active={false}>
+        <ChartTooltip active={false} {...props}>
           <ChartTooltip.Header>This should not be visible</ChartTooltip.Header>
         </ChartTooltip>
         <span className="text-muted text-xs">(empty — tooltip hidden)</span>

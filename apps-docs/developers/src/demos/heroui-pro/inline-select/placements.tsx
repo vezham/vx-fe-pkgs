@@ -1,14 +1,14 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
-import type {InlineSelectPopoverProps} from "@vezham/react-pro-v3";
+import type {InlineSelectPopoverProps} from "@vezham/react-pro-v3/inline-select";
 
 import {ListBox} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {InlineSelect} from "@vezham/react-pro-v3";
 
-export function Placements() {
+export function Placements(props: Pick<InlineSelectPopoverProps, "placement">) {
   const [placement, setPlacement] = useState<InlineSelectPopoverProps["placement"]>("bottom end");
 
   return (
@@ -22,7 +22,7 @@ export function Placements() {
           <InlineSelect.Value />
           <InlineSelect.Indicator />
         </InlineSelect.Trigger>
-        <InlineSelect.Popover placement={placement}>
+        <InlineSelect.Popover placement={placement} {...props}>
           <ListBox>
             <ListBox.Item id="bottom" textValue="bottom">
               bottom

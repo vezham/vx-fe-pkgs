@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CheckboxButtonGroupProps} from "@vezham/react-pro-v3/checkbox-button-group";
+
 import {Description, Label} from "@vezham/react-v3";
 import {useState} from "react";
 
@@ -12,12 +14,12 @@ const addons = [
   {description: "Priority email and chat support", price: 8, title: "Support", value: "support"},
 ];
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<CheckboxButtonGroupProps, "layout">>) {
   const [selected, setSelected] = useState(["backups"]);
 
   return (
     <div className="flex w-[360px] flex-col gap-4">
-      <CheckboxButtonGroup
+      <CheckboxButtonGroup {...props}
         name="addons-controlled"
         value={selected}
         variant="secondary"

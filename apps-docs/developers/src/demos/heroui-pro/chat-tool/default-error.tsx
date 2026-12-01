@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ChatToolProps} from "@vezham/react-pro-v3/chat-tool";
+
 import type {ToolPartState} from "@vezham/react-pro-v3/chat-tool";
 import type {ReactNode} from "react";
 
@@ -46,7 +48,7 @@ export function Streaming() {
   );
 }
 
-export function ErrorState() {
+export function ErrorState(props: Partial<ChatToolProps>) {
   return (
     <AssistantMessage>
       <ChatTool
@@ -55,8 +57,7 @@ export function ErrorState() {
         errorText="Request timed out after 30s"
         state="output-error"
         toolName="fetchPage"
-        triggerPrefix="Failed tool: "
-      />
+        triggerPrefix="Failed tool: " {...props} />
     </AssistantMessage>
   );
 }

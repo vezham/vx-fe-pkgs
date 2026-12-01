@@ -5,8 +5,9 @@ import {Avatar, Button, Link} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {HoverCard} from "@vezham/react-pro-v3";
+import type {HoverCardProps} from "@vezham/react-pro-v3";
 
-export function Controlled() {
+export function Controlled(props: Pick<HoverCardProps, "isDisabled">) {
   const [isOpen, setOpen] = useState(false);
 
   return (
@@ -21,7 +22,7 @@ export function Controlled() {
       </div>
       <p className="text-sm leading-8">
         This card is controlled:{" "}
-        <HoverCard open={isOpen} onOpenChange={setOpen}>
+        <HoverCard {...props} open={isOpen} onOpenChange={setOpen}>
           <HoverCard.Trigger>
             <Link className="underline" href="https://x.com/hero_ui" target="_blank">
               @hero_ui

@@ -16,6 +16,7 @@ import {
 import {Avatar, Breadcrumbs, Chip} from "@vezham/react-v3";
 
 import {Sidebar} from "@vezham/react-pro-v3";
+import type {SidebarProviderProps} from "@vezham/react-pro-v3/sidebar";
 
 const navItems = [
   {icon: House, label: "Dashboard"},
@@ -57,9 +58,9 @@ const SidebarStoryHeader = ({
   </div>
 );
 
-export function WithAvatar() {
+export function WithAvatar(props: Partial<SidebarProviderProps>) {
   return (
-    <Sidebar.Provider collapsible="icon">
+    <Sidebar.Provider collapsible="icon" {...props}>
       <Sidebar className="group">
         <Sidebar.Header>
           <div className="flex items-center gap-3 px-1 py-2">

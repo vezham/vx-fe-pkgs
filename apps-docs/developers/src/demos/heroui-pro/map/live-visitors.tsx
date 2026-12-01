@@ -4,6 +4,7 @@
 import {Avatar} from "@vezham/react-v3";
 
 import {Map} from "@vezham/react-pro-v3/map";
+import type {MapRootProps} from "@vezham/react-pro-v3/map";
 
 import {mapStyles, mapWorkerUrl} from "./map-styles";
 
@@ -146,7 +147,7 @@ const groupedVisitors = [
   {count: 4, latitude: 43.6532, longitude: -79.3832},
 ];
 
-export function LiveVisitors() {
+export function LiveVisitors(props: Partial<Pick<MapRootProps, "theme" | "isLoading">>) {
   return (
     <div className="relative h-[500px] w-full overflow-hidden rounded-lg border">
       <Map
@@ -155,6 +156,7 @@ export function LiveVisitors() {
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
         zoom={2.5}
+        {...props}
       >
         {visitors.map((visitor) => (
           <Map.Marker key={visitor.city} latitude={visitor.latitude} longitude={visitor.longitude}>

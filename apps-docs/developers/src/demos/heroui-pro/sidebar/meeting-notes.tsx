@@ -26,6 +26,7 @@ import {Breadcrumbs, Button, Dropdown, Kbd, Label, Separator} from "@vezham/reac
 import {useCallback, useEffect, useState} from "react";
 
 import {Command, Sidebar, useSidebar} from "@vezham/react-pro-v3";
+import type {SidebarProviderProps} from "@vezham/react-pro-v3/sidebar";
 
 const SidebarStoryHeader = ({
   items,
@@ -321,7 +322,7 @@ const MeetingNotesInner = ({
   );
 };
 
-export function MeetingNotes() {
+export function MeetingNotes(props: Partial<SidebarProviderProps>) {
   const [isCommandOpen, setCommandOpen] = useState(false);
 
   const openSearch = useCallback(() => setCommandOpen(true), []);
@@ -340,7 +341,7 @@ export function MeetingNotes() {
   }, []);
 
   return (
-    <Sidebar.Provider collapsible="offcanvas">
+    <Sidebar.Provider collapsible="offcanvas" {...props}>
       <Sidebar
         style={
           {

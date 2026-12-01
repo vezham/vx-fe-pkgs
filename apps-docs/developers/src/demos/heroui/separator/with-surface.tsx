@@ -1,13 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Separator, Surface} from "@vezham/react-v3";
+import type {SeparatorProps} from "@vezham/react-v3";
 
-export function WithSurface() {
+export function WithSurface(props: SeparatorProps) {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
         <Surface className="flex min-w-[320px] flex-col gap-3 rounded-3xl p-6" variant="default">
           <h3 className="text-base font-semibold text-foreground">Default Surface</h3>
-          <Separator />
+          <Separator {...props} />
           <p className="text-sm text-muted">Surface Content</p>
         </Surface>
       </div>
@@ -15,7 +16,7 @@ export function WithSurface() {
       <div className="flex flex-col gap-2">
         <Surface className="flex min-w-[320px] flex-col gap-3 rounded-3xl p-6" variant="secondary">
           <h3 className="text-base font-semibold text-foreground">Secondary Surface</h3>
-          <Separator variant="secondary" />
+          <Separator variant="secondary" {...props} />
           <p className="text-sm text-muted">Surface Content</p>
         </Surface>
       </div>
@@ -23,7 +24,7 @@ export function WithSurface() {
       <div className="flex flex-col gap-2">
         <Surface className="flex min-w-[320px] flex-col gap-3 rounded-3xl p-6" variant="tertiary">
           <h3 className="text-base font-semibold text-foreground">Tertiary Surface</h3>
-          <Separator variant="tertiary" />
+          <Separator variant="tertiary" {...props} />
           <p className="text-sm text-muted">Surface Content</p>
         </Surface>
       </div>
@@ -34,7 +35,7 @@ export function WithSurface() {
           variant="transparent"
         >
           <h3 className="text-base font-semibold text-foreground">Transparent Surface</h3>
-          <Separator />
+          <Separator {...props} />
           <p className="text-sm text-muted">Surface Content</p>
         </Surface>
       </div>

@@ -6,6 +6,7 @@ import {Button, Kbd} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {Command} from "@vezham/react-pro-v3";
+import type {CommandBackdropProps} from "@vezham/react-pro-v3/command";
 
 const minimalItemClass = [
   "!rounded-none !gap-3",
@@ -24,7 +25,7 @@ const items = [
   {icon: <Clock />, keys: ["⇧", "D"], label: "Set due date..."},
 ];
 
-export function Minimal() {
+export function Minimal(props: Partial<Pick<CommandBackdropProps, "variant" | "isDismissable">>) {
   const [isOpen, setOpen] = useState(false);
 
   return (
@@ -37,7 +38,7 @@ export function Minimal() {
         </Kbd>
       </Button>
       <Command>
-        <Command.Backdrop isOpen={isOpen} onOpenChange={setOpen}>
+        <Command.Backdrop isOpen={isOpen} onOpenChange={setOpen} {...props}>
           <Command.Container size="lg">
             <Command.Dialog>
               <Command.Header className="px-4 pt-4 pb-0">

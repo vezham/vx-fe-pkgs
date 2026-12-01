@@ -4,6 +4,7 @@
 import {Card} from "@vezham/react-v3";
 
 import {RadarChart} from "@vezham/react-pro-v3/radar-chart";
+import type {RadarChartRootProps} from "@vezham/react-pro-v3/radar-chart";
 
 const metricsData = [
   {category: "Jan", desktop: 65, mobile: 50, tablet: 40},
@@ -14,7 +15,7 @@ const metricsData = [
   {category: "Jun", desktop: 90, mobile: 75, tablet: 60},
 ];
 
-export function MultiSeries() {
+export function MultiSeries(props: Partial<RadarChartRootProps>) {
   return (
     <Card className="w-[480px] rounded-2xl">
       <Card.Header className="flex-row items-center justify-between">
@@ -33,7 +34,7 @@ export function MultiSeries() {
         </div>
       </Card.Header>
       <Card.Content className="flex flex-col items-center">
-        <RadarChart data={metricsData} height={300}>
+        <RadarChart data={metricsData} height={300} {...props}>
           <RadarChart.Grid />
           <RadarChart.AngleAxis dataKey="category" />
           <RadarChart.Radar

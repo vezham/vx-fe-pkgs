@@ -7,6 +7,7 @@ import {Bell, ChartColumn, Gear, House, Persons, Receipt} from "@gravity-ui/icon
 import {Breadcrumbs} from "@vezham/react-v3";
 
 import {Sidebar} from "@vezham/react-pro-v3";
+import type {SidebarProviderProps} from "@vezham/react-pro-v3/sidebar";
 
 const sidebarBrandName = "HeroUI";
 
@@ -41,9 +42,9 @@ const SidebarStoryHeader = ({
   </div>
 );
 
-export function WithGroups() {
+export function WithGroups(props: Partial<SidebarProviderProps>) {
   return (
-    <Sidebar.Provider>
+    <Sidebar.Provider {...props}>
       <Sidebar>
         <Sidebar.Header>
           <div className="flex items-center gap-3 px-1 py-2">

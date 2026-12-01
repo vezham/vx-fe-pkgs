@@ -5,11 +5,12 @@ import {Ellipsis, Pencil, Star, TrashBin} from "@gravity-ui/icons";
 import {Button, Chip, Dropdown, Label, Separator, Tooltip} from "@vezham/react-v3";
 
 import {ItemCard} from "@vezham/react-pro-v3";
+import type {ItemCardProps} from "@vezham/react-pro-v3";
 
-export function EmailSetting() {
+export function EmailSetting(props: Partial<Pick<ItemCardProps, "variant">>) {
   return (
     <div className="w-[600px] rounded-2xl p-6">
-      <ItemCard>
+      <ItemCard {...props}>
         <ItemCard.Content>
           <ItemCard.Title>
             junior@heroui.com

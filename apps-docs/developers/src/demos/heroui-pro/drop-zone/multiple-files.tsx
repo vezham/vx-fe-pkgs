@@ -4,6 +4,7 @@
 import {useCallback, useEffect, useRef, useState} from "react";
 
 import {DropZone} from "@vezham/react-pro-v3";
+import type {DropZoneInputProps} from "@vezham/react-pro-v3/drop-zone";
 
 interface UploadFile {
   id: string;
@@ -49,7 +50,7 @@ function getFormatColor(ext: string): FileFormatColor {
   return map[ext.toLowerCase()] ?? "gray";
 }
 
-export function MultipleFiles() {
+export function MultipleFiles(props: Pick<DropZoneInputProps, "accept" | "multiple">) {
   const [files, setFiles] = useState<UploadFile[]>([]);
   const timersRef = useRef<Map<string, ReturnType<typeof setInterval>>>(new Map());
 
@@ -121,7 +122,7 @@ export function MultipleFiles() {
         <DropZone.Description>All formats welcome, 50 MB max per file.</DropZone.Description>
         <DropZone.Trigger>Choose Files</DropZone.Trigger>
       </DropZone.Area>
-      <DropZone.Input multiple onSelect={handleSelect} />
+      <DropZone.Input multiple onSelect={handleSelect} {...props} />
 
       {files.length > 0 && (
         <DropZone.FileList>

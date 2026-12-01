@@ -1,18 +1,20 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {RatingProps} from "@vezham/react-pro-v3";
+
 import {Label} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {Rating} from "@vezham/react-pro-v3";
 
-export function WithLabel() {
+export function WithLabel(props: Partial<RatingProps>) {
   const [value, setValue] = useState(0);
 
   return (
     <div className="flex flex-col gap-1.5">
       <Label>How would you rate this product?</Label>
-      <Rating aria-label="Product rating" value={value} onValueChange={setValue}>
+      <Rating {...props} aria-label="Product rating" value={value} onValueChange={setValue}>
         <Rating.Item value={1} />
         <Rating.Item value={2} />
         <Rating.Item value={3} />

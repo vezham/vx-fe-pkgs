@@ -1,12 +1,14 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {RadioButtonGroupProps} from "@vezham/react-pro-v3/radio-button-group";
+
 import {Description, Label} from "@vezham/react-v3";
 
 import {RadioButtonGroup} from "@vezham/react-pro-v3";
 
-const VisaIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg fill="none" height={24} viewBox="0 0 512 512" width={24} {...props}>
+const VisaIcon = (svgProps: React.SVGProps<SVGSVGElement>) => (
+  <svg fill="none" height={24} viewBox="0 0 512 512" width={24} {...svgProps}>
     <path
       d="M253.509 175.921L219.303 335.84H177.929L212.138 175.921H253.509ZM427.568 279.182L449.343 219.13L461.874 279.182H427.568ZM473.744 335.84H512L478.578 175.921H443.29C435.337 175.921 428.632 180.532 425.665 187.643L363.587 335.84H407.037L415.662 311.957H468.734L473.744 335.84ZM365.742 283.632C365.921 241.426 307.397 239.088 307.789 220.23C307.915 214.5 313.382 208.397 325.331 206.836C331.255 206.073 347.603 205.454 366.134 213.993L373.381 180.068C363.429 176.467 350.62 173 334.683 173C293.783 173 265.012 194.725 264.782 225.859C264.519 248.883 285.334 261.72 300.984 269.388C317.119 277.226 322.525 282.251 322.446 289.254C322.335 299.983 309.58 304.734 297.704 304.914C276.892 305.238 264.828 299.289 255.214 294.807L247.704 329.866C257.387 334.297 275.227 338.153 293.7 338.351C337.183 338.351 365.612 316.881 365.742 283.632ZM194.391 175.921L127.357 335.84H83.6302L50.64 208.213C48.6401 200.365 46.8957 197.48 40.8134 194.164C30.8645 188.761 14.4413 183.708 0 180.564L0.978353 175.921H71.3758C80.3427 175.921 88.4104 181.888 90.4642 192.218L107.891 284.765L150.927 175.921H194.391Z"
       fill="#1434CB"
@@ -14,8 +16,8 @@ const VisaIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const MasterCardIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg fill="none" height={24} viewBox="0 0 512 512" width={24} {...props}>
+const MasterCardIcon = (svgProps: React.SVGProps<SVGSVGElement>) => (
+  <svg fill="none" height={24} viewBox="0 0 512 512" width={24} {...svgProps}>
     <path d="M325.228 131.82H186.781V380.612H325.228V131.82Z" fill="#FF5F00" />
     <path
       d="M195.571 256.225C195.549 232.264 200.978 208.613 211.448 187.061C221.919 165.509 237.155 146.622 256.003 131.829C232.662 113.482 204.629 102.072 175.11 98.9037C145.591 95.7353 115.776 100.936 89.0725 113.912C62.3692 126.887 39.8553 147.114 24.1041 172.28C8.35298 197.446 0 226.536 0 256.225C0 285.914 8.35298 315.004 24.1041 340.17C39.8553 365.336 62.3692 385.562 89.0725 398.538C115.776 411.513 145.591 416.714 175.11 413.546C204.629 410.378 232.662 398.968 256.003 380.621C237.155 365.828 221.919 346.941 211.449 325.389C200.979 303.837 195.549 280.185 195.571 256.225Z"
@@ -28,8 +30,8 @@ const MasterCardIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const PayPalIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg fill="none" height={24} viewBox="0 0 512 512" width={24} {...props}>
+const PayPalIcon = (svgProps: React.SVGProps<SVGSVGElement>) => (
+  <svg fill="none" height={24} viewBox="0 0 512 512" width={24} {...svgProps}>
     <path
       d="M345.495 188.005H305.665C302.946 188.005 300.628 189.985 300.203 192.675L284.097 294.794C283.776 296.809 285.337 298.626 287.369 298.626H307.808C309.706 298.626 311.331 297.24 311.628 295.353L316.199 266.407C316.618 263.711 318.942 261.731 321.661 261.731H334.262C360.501 261.731 375.635 249.037 379.595 223.881C381.382 212.876 379.664 204.228 374.511 198.172C368.857 191.522 358.824 188.005 345.495 188.005ZM350.089 225.302C347.917 239.592 336.999 239.592 326.436 239.592H320.433L324.654 212.905C324.905 211.292 326.29 210.104 327.927 210.104H330.681C337.867 210.104 344.656 210.104 348.162 214.203C350.252 216.649 350.887 220.282 350.089 225.302Z"
       fill="#179BD7"
@@ -68,12 +70,11 @@ const paymentOptions = [
   {description: "Pay with PayPal", icon: <PayPalIcon />, title: "PayPal", value: "paypal"},
 ];
 
-export function WithIcons() {
+export function WithIcons(props: Partial<Pick<RadioButtonGroupProps, "layout">>) {
   return (
-    <RadioButtonGroup
+    <RadioButtonGroup {...props}
       className="w-full max-w-2xl grid-cols-1 sm:grid-cols-2"
       defaultValue="visa"
-      layout="grid"
       name="payment"
       variant="secondary"
     >

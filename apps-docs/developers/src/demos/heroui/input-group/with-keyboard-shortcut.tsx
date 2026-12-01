@@ -1,12 +1,14 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {InputGroupProps} from "@vezham/react-v3";
+
 import {InputGroup, Kbd, TextField} from "@vezham/react-v3";
 
-export function WithKeyboardShortcut() {
+export function WithKeyboardShortcut(props: Partial<InputGroupProps>) {
   return (
     <TextField aria-label="Command" className="w-full max-w-[280px]" name="command">
-      <InputGroup>
+      <InputGroup {...props}>
         <InputGroup.Input className="w-full max-w-[280px]" placeholder="Command" />
         <InputGroup.Suffix className="pe-2">
           <Kbd>

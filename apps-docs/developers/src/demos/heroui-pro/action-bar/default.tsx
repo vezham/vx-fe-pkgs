@@ -8,6 +8,7 @@ import {Button, Chip, Separator, Tooltip} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {ActionBar, ListView} from "@vezham/react-pro-v3";
+import type {ActionBarProps} from "@vezham/react-pro-v3";
 
 const items = [
   {id: 1, label: "Project proposal.pdf"},
@@ -18,7 +19,7 @@ const items = [
   {id: 6, label: "API documentation.pdf"},
 ];
 
-export function Default() {
+export function Default(props: Partial<Pick<ActionBarProps, "orientation">>) {
   const [selected, setSelected] = useState<Selection>(new Set());
 
   const selectionCount = selected === "all" ? items.length : (selected as Set<number>).size;
@@ -42,7 +43,7 @@ export function Default() {
         )}
       </ListView>
 
-      <ActionBar isOpen={selectionCount > 0}>
+      <ActionBar {...props} isOpen={selectionCount > 0}>
         <ActionBar.Prefix>
           <Chip className="shrink-0 tabular-nums" size="sm">
             {selectionCount}

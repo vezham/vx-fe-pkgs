@@ -1,13 +1,15 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {ToolbarProps} from "@vezham/react-v3";
+
 import {Bold, Italic, Underline} from "@gravity-ui/icons";
 import {ToggleButton, ToggleButtonGroup, Toolbar} from "@vezham/react-v3";
 
 const toggleClass =
   "rounded-lg data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground";
 
-export function CustomStyles() {
+export function CustomStyles(props: ToolbarProps) {
   return (
-    <Toolbar
+    <Toolbar {...props}
       aria-label="Formatting toolbar"
       className="gap-1 rounded-xl border border-border/80 bg-surface-secondary p-1.5"
     >

@@ -2,10 +2,11 @@
 "use client";
 
 import {Button, Sheet} from "@vezham/react-v3";
+import type {SheetProps} from "@vezham/react-v3";
 
-export function Basic() {
+export function Basic(props: Partial<SheetProps>) {
   return (
-    <Sheet>
+    <Sheet {...props}>
       <Sheet.Trigger>
         <Button variant="secondary">Open Sheet</Button>
       </Sheet.Trigger>

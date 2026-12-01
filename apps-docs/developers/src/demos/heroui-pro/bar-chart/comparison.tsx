@@ -4,6 +4,7 @@
 import {Card} from "@vezham/react-v3";
 
 import {BarChart} from "@vezham/react-pro-v3/bar-chart";
+import type {BarChartRootProps} from "@vezham/react-pro-v3/bar-chart";
 
 const weeklyData = [
   {current: 120, day: "Mon", previous: 90},
@@ -15,7 +16,7 @@ const weeklyData = [
   {current: 60, day: "Sun", previous: 70},
 ];
 
-export function Comparison() {
+export function Comparison(props: Partial<BarChartRootProps>) {
   return (
     <Card className="w-full max-w-[480px] rounded-2xl">
       <Card.Header className="flex-row items-center justify-between">
@@ -35,7 +36,7 @@ export function Comparison() {
         </div>
       </Card.Header>
       <Card.Content>
-        <BarChart data={weeklyData} height={200}>
+        <BarChart data={weeklyData} height={200} {...props}>
           <BarChart.Grid vertical={false} />
           <BarChart.XAxis dataKey="day" tickMargin={8} />
           <BarChart.YAxis width={30} />

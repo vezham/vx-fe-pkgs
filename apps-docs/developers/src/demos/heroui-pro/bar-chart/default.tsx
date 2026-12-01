@@ -5,6 +5,7 @@ import {Card, Chip} from "@vezham/react-v3";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
 import {BarChart} from "@vezham/react-pro-v3/bar-chart";
+import type {BarChartRootProps} from "@vezham/react-pro-v3/bar-chart";
 
 const salesData = [
   {month: "Jan", sales: 18},
@@ -27,7 +28,7 @@ const ArrowUp = ({className}: {className?: string}) => (
   </svg>
 );
 
-export function Default() {
+export function Default(props: Partial<BarChartRootProps>) {
   return (
     <Card className="w-full max-w-[480px] rounded-2xl">
       <Card.Header className="flex-row items-center justify-between">
@@ -41,7 +42,7 @@ export function Default() {
         </Chip>
       </Card.Header>
       <Card.Content>
-        <BarChart data={salesData} height={200}>
+        <BarChart data={salesData} {...props}>
           <BarChart.Grid vertical={false} />
           <BarChart.XAxis dataKey="month" tickMargin={8} />
           <BarChart.YAxis width={30} />

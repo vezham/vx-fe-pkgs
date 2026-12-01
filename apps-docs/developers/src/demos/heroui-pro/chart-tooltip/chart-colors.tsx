@@ -2,11 +2,12 @@
 "use client";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
+import type {ComponentProps} from "react";
 
-export function ChartColors() {
+export function ChartColors(props: Partial<ComponentProps<typeof ChartTooltip>>) {
   return (
     <div className="flex gap-6">
-      <ChartTooltip>
+      <ChartTooltip {...props}>
         <ChartTooltip.Header>All Chart Colors</ChartTooltip.Header>
         <ChartTooltip.Item>
           <ChartTooltip.Indicator color="var(--chart-1)" />
@@ -30,7 +31,7 @@ export function ChartColors() {
         </ChartTooltip.Item>
       </ChartTooltip>
 
-      <ChartTooltip indicator="line">
+      <ChartTooltip indicator="line" {...props}>
         <ChartTooltip.Header>Line Indicators</ChartTooltip.Header>
         <ChartTooltip.Item>
           <ChartTooltip.Indicator color="var(--chart-1)" />

@@ -1,9 +1,11 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {RatingProps} from "@vezham/react-pro-v3";
+
 import {Rating} from "@vezham/react-pro-v3";
 
-export function ProductReview() {
+export function ProductReview(props: Partial<RatingProps>) {
   return (
     <div className="flex w-[300px] flex-col gap-4">
       {[
@@ -15,10 +17,9 @@ export function ProductReview() {
         <div key={item.name} className="flex items-center justify-between">
           <span className="text-foreground text-sm">{item.name}</span>
           <div className="flex items-center gap-2">
-            <Rating
+            <Rating {...props}
               isReadOnly
               aria-label={`${item.name}: ${item.rating} stars`}
-              size="sm"
               value={item.rating}
             >
               <Rating.Item value={1} />

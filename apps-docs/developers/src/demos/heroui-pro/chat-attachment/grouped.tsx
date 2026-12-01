@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ChatAttachmentProps} from "@vezham/react-pro-v3";
+
 import {ArrowUp, Paperclip} from "@gravity-ui/icons";
 import {useEffect, useRef, useState} from "react";
 
@@ -144,31 +146,28 @@ export function Composer() {
   );
 }
 
-export function Grouped() {
+export function Grouped(props: Partial<ChatAttachmentProps>) {
   return (
     <ChatAttachmentGroup>
-      <ChatAttachment mimeType="application/pdf" name="project-brief.pdf" size={824_120} />
-      <ChatAttachment mimeType="application/zip" name="design-assets.zip" size={15_204_352} />
-      <ChatAttachment name="quarterly-report.xlsx" size={98_400} />
-      <ChatAttachment name="notes.docx" size={42_100} />
-      <ChatAttachment name="index.tsx" size={3_820} />
+      <ChatAttachment mimeType="application/pdf" name="project-brief.pdf" size={824_120} {...props} />
+      <ChatAttachment mimeType="application/zip" name="design-assets.zip" size={15_204_352} {...props} />
+      <ChatAttachment name="quarterly-report.xlsx" size={98_400} {...props} />
+      <ChatAttachment name="notes.docx" size={42_100} {...props} />
+      <ChatAttachment name="index.tsx" size={3_820} {...props} />
       <ChatAttachment
         mimeType="application/pdf"
         name="final-v2-annual-financial-summary-report.pdf"
-        size={2_411_008}
-      />
+        size={2_411_008} {...props} />
       <ChatAttachment
         mediaType="image"
         name="wireframe.png"
         size={512_000}
-        src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/images/egg.webp"
-      />
+        src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/images/egg.webp" {...props} />
       <ChatAttachment
         mediaType="image"
         name="screenshot.png"
         size={248_320}
-        src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/images/egg.webp"
-      />
+        src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/images/egg.webp" {...props} />
     </ChatAttachmentGroup>
   );
 }

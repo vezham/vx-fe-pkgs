@@ -12,11 +12,11 @@ const teamMembers = [
   {email: "michael@acme.com", name: "Michael Brown", role: "CFO", status: "Active"},
 ];
 
-export function WithTable() {
+export function WithTable(props: {children: string}) {
   return (
     <Widget className="w-full max-w-[640px]">
       <Widget.Header>
-        <Widget.Title>Team Members</Widget.Title>
+        <Widget.Title {...props} />
         <Widget.Description>4 members</Widget.Description>
       </Widget.Header>
       <Widget.Content className="p-0">

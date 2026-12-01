@@ -1,19 +1,21 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {ListBoxProps} from "@vezham/react-v3";
+
 import {Avatar, Description, Label, ListBox} from "@vezham/react-v3";
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<Pick<ListBoxProps<object>, "variant">>) {
   return (
-    <ListBox
+    <ListBox {...props}
       aria-label="Users"
       className="w-[220px]"
-      render={(props) => <div {...props} data-custom="true" />}
+      render={(renderProps) => <div {...renderProps} data-custom="true" />}
       selectionMode="single"
     >
       <ListBox.Item
         id="1"
-        render={(props) => <span {...props} data-custom="foo" />}
+        render={(renderProps) => <span {...renderProps} data-custom="foo" />}
         textValue="Bob"
       >
         <Avatar size="sm">
@@ -31,7 +33,7 @@ export function RenderFunction() {
       </ListBox.Item>
       <ListBox.Item
         id="2"
-        render={(props) => <span {...props} data-custom="bar" />}
+        render={(renderProps) => <span {...renderProps} data-custom="bar" />}
         textValue="Fred"
       >
         <Avatar size="sm">
@@ -49,7 +51,7 @@ export function RenderFunction() {
       </ListBox.Item>
       <ListBox.Item
         id="3"
-        render={(props) => <span {...props} data-custom="baz" />}
+        render={(renderProps) => <span {...renderProps} data-custom="baz" />}
         textValue="Martha"
       >
         <Avatar size="sm">

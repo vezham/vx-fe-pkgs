@@ -5,6 +5,7 @@ import {Avatar, Card} from "@vezham/react-v3";
 import {useEffect, useState} from "react";
 
 import {Map} from "@vezham/react-pro-v3/map";
+import type {MapRootProps} from "@vezham/react-pro-v3/map";
 
 import {mapStyles, mapWorkerUrl} from "./map-styles";
 
@@ -57,7 +58,7 @@ function locateAlongRoute(progress: number): {index: number; point: [number, num
   return {index: route.length - 2, point: destination};
 }
 
-export function LiveTracking() {
+export function LiveTracking(props: Partial<Pick<MapRootProps, "theme" | "isLoading">>) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -87,6 +88,7 @@ export function LiveTracking() {
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
         zoom={13.1}
+        {...props}
       >
         <Map.Route
           color="#94a3b8"

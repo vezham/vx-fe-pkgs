@@ -19,6 +19,7 @@ import {
 import {Breadcrumbs, Chip, Dropdown, Label} from "@vezham/react-v3";
 
 import {Sidebar} from "@vezham/react-pro-v3";
+import type {SidebarProviderProps} from "@vezham/react-pro-v3/sidebar";
 
 const sidebarBrandName = "HeroUI";
 
@@ -96,9 +97,9 @@ const SidebarItemActions = ({label}: {label: string}) => (
   </Dropdown>
 );
 
-export function Default() {
+export function Default(props: Partial<SidebarProviderProps>) {
   return (
-    <Sidebar.Provider>
+    <Sidebar.Provider {...props}>
       <Sidebar>
         <Sidebar.Header>
           <div className="flex items-center gap-3 px-1 py-2">

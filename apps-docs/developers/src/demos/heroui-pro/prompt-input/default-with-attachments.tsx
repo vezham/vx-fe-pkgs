@@ -11,6 +11,7 @@ import {
   ChatMessage,
   PromptInput,
 } from "@vezham/react-pro-v3";
+import type {PromptInputProps} from "@vezham/react-pro-v3";
 
 type PendingAttachment = {
   id: string;
@@ -52,7 +53,7 @@ export function Default() {
   );
 }
 
-export function Composer() {
+export function Composer(props: Partial<Pick<PromptInputProps, "isDisabled" | "size" | "variant" | "layout">>) {
   const [attachments, setAttachments] = useState<PendingAttachment[]>([]);
   const attachmentsRef = useRef<PendingAttachment[]>([]);
 
@@ -78,7 +79,7 @@ export function Composer() {
   };
 
   return (
-    <PromptInput className="max-w-xl">
+    <PromptInput className="max-w-xl" {...props}>
       <ChatAttachmentInput onFilesSelected={handleFilesSelected}>
         <ChatAttachmentInput.Dropzone
           render={(dropzoneProps) => (

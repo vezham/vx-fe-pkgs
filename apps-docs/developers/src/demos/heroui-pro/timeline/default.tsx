@@ -12,6 +12,7 @@ import {
 import {Chip, Link} from "@vezham/react-v3";
 
 import {Timeline} from "@vezham/react-pro-v3";
+import type {TimelineProps} from "@vezham/react-pro-v3";
 
 const rolloutEvents = [
   {
@@ -90,7 +91,7 @@ const rolloutEvents = [
   },
 ] as const;
 
-export function Default() {
+export function Default(props: Partial<TimelineProps>) {
   return (
     <div className="w-full max-w-[560px] min-w-0">
       <div className="mb-4">
@@ -98,7 +99,7 @@ export function Default() {
         <h3 className="text-foreground m-0 text-base font-semibold">Checkout redesign</h3>
       </div>
 
-      <Timeline density="compact" size="sm">
+      <Timeline density="compact" size="sm" {...props}>
         {rolloutEvents.map((event) => {
           const Icon = event.icon;
 

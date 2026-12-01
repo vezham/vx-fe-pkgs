@@ -4,15 +4,16 @@
 import {ChevronRight, Person} from "@gravity-ui/icons";
 
 import {ItemCard, PressableFeedback} from "@vezham/react-pro-v3";
+import type {PressableFeedbackRippleProps} from "@vezham/react-pro-v3/pressable-feedback";
 
-export function StandaloneRipple() {
+export function StandaloneRipple(props: Partial<PressableFeedbackRippleProps>) {
   return (
     <div className="w-[500px]">
       <ItemCard<"button">
         className="relative w-full cursor-pointer overflow-hidden"
         render={(props) => <button type="button" {...props} />}
       >
-        <PressableFeedback.Ripple />
+        <PressableFeedback.Ripple {...props} />
         <ItemCard.Icon>
           <Person />
         </ItemCard.Icon>

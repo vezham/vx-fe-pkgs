@@ -169,11 +169,11 @@ export const PreviewControls = ({
             onChange={event =>
               onChange(
                 name,
-                event.currentTarget.value === ''
-                  ? undefined
-                  : control.type === 'number'
-                    ? event.currentTarget.valueAsNumber
-                    : event.currentTarget.value
+                control.type === 'number'
+                  ? event.currentTarget.value === ''
+                    ? undefined
+                    : event.currentTarget.valueAsNumber
+                  : event.currentTarget.value
               )
             }
           />

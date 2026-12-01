@@ -1,9 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
+import type {DropdownProps} from "@vezham/react-v3";
+
 import {Button, Dropdown, Label} from "@vezham/react-v3";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<DropdownProps>) {
   return (
-    <Dropdown>
+    <Dropdown {...props}>
       <Button variant="secondary">Actions</Button>
       <Dropdown.Popover className="rounded-xl border border-border/80 bg-surface p-1 shadow-sm">
         <Dropdown.Menu>

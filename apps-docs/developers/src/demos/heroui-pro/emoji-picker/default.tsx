@@ -7,6 +7,7 @@ import emojisList from "emojibase-data/en/compact.json";
 import {useMemo, useRef, useState} from "react";
 
 import {EMOJI_CATEGORIES, EMOJI_SKIN_TONES, EmojiPicker} from "@vezham/react-pro-v3";
+import type {EmojiPickerProps} from "@vezham/react-pro-v3";
 
 type Emoji = (typeof emojisList)[0];
 const emojis: Emoji[] = emojisList.filter(
@@ -25,7 +26,7 @@ const CATEGORY_GROUP_MAP: Record<string, number> = {
   "travel-places": 5,
 };
 
-export function Default() {
+export function Default(props: Partial<Pick<EmojiPickerProps, "size">>) {
   const [skinTone, setSkinTone] = useState("default");
   const gridRef = useRef<HTMLDivElement>(null);
 
@@ -70,7 +71,7 @@ export function Default() {
   };
 
   return (
-    <EmojiPicker aria-label="Emoji" defaultValue="😀">
+    <EmojiPicker {...props} aria-label="Emoji" defaultValue="😀">
       <EmojiPicker.Trigger className="text-xl">
         <EmojiPicker.Value />
       </EmojiPicker.Trigger>

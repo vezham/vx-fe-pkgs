@@ -1,14 +1,16 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {NumberStepperProps} from "@vezham/react-pro-v3/number-stepper";
+
 import {NumberStepper} from "@vezham/react-pro-v3/number-stepper";
 
-export function WithStep() {
+export function WithStep(props: Partial<Pick<NumberStepperProps, "size">>) {
   return (
     <div className="flex flex-col items-center gap-4">
       <div className="flex flex-col items-center gap-2">
         <span className="text-muted text-xs">Step: 5</span>
-        <NumberStepper
+        <NumberStepper {...props}
           aria-label="Quantity step 5"
           defaultValue={0}
           maxValue={100}
@@ -24,7 +26,7 @@ export function WithStep() {
       </div>
       <div className="flex flex-col items-center gap-2">
         <span className="text-muted text-xs">Step: 10</span>
-        <NumberStepper
+        <NumberStepper {...props}
           aria-label="Quantity step 10"
           defaultValue={0}
           maxValue={100}

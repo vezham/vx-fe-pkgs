@@ -15,6 +15,7 @@ import {Button, Kbd} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {Command, EmptyState} from "@vezham/react-pro-v3";
+import type {CommandBackdropProps} from "@vezham/react-pro-v3/command";
 
 function DevToolbarContent() {
   return (
@@ -111,7 +112,7 @@ function DevToolbarContent() {
   );
 }
 
-export function DevToolbar() {
+export function DevToolbar(props: Partial<Pick<CommandBackdropProps, "variant" | "isDismissable">>) {
   const [isOpen, setOpen] = useState(false);
 
   return (
@@ -124,7 +125,7 @@ export function DevToolbar() {
         </Kbd>
       </Button>
       <Command>
-        <Command.Backdrop isOpen={isOpen} onOpenChange={setOpen}>
+        <Command.Backdrop isOpen={isOpen} onOpenChange={setOpen} {...props}>
           <Command.Container>
             <Command.Dialog>
               <DevToolbarContent />

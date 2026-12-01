@@ -1,14 +1,15 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {InputOTP, Label, Link} from "@vezham/react-v3";
+import type {InputOTPProps} from "@vezham/react-v3";
 
-export function Basic() {
+export function Basic(props: InputOTPProps) {
   return (
     <div className="flex w-[280px] flex-col gap-2">
       <div className="flex flex-col gap-1">
         <Label>Verify account</Label>
         <p className="text-sm text-muted">We&apos;ve sent a code to a****@gmail.com</p>
       </div>
-      <InputOTP maxLength={6}>
+      <InputOTP {...props} maxLength={6}>
         <InputOTP.Group>
           <InputOTP.Slot index={0} />
           <InputOTP.Slot index={1} />

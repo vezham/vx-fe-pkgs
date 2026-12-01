@@ -5,13 +5,14 @@ import {ArrowUp, Paperclip} from "@gravity-ui/icons";
 import {useState} from "react";
 
 import {ChatAttachmentInput, ModelSelector, PromptInput} from "@vezham/react-pro-v3";
+import type {PromptInputProps} from "@vezham/react-pro-v3";
 
 import models from "../model-selector/models";
 
 import {DemoAttachmentPreviews} from "./attachments";
 import {useDemoAttachments} from "./attachments.utils";
 
-export function Secondary() {
+export function Secondary(props: Partial<Pick<PromptInputProps, "isDisabled" | "size" | "variant" | "layout">>) {
   const {attachments, clearAttachments, handleFilesSelected, removeAttachment} =
     useDemoAttachments();
   const [value, setValue] = useState("");
@@ -28,6 +29,7 @@ export function Secondary() {
         variant="secondary"
         onSubmit={handleSubmit}
         onValueChange={setValue}
+        {...props}
       >
         <ChatAttachmentInput onFilesSelected={handleFilesSelected}>
           <ChatAttachmentInput.Dropzone

@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {TimelineProps} from "@vezham/react-pro-v3/timeline";
+
 import {ChartLine, Flag, Globe, Megaphone, Persons, ShieldCheck} from "@gravity-ui/icons";
 import {Chip, Link} from "@vezham/react-v3";
 
@@ -111,7 +113,7 @@ function MilestoneBody({
   );
 }
 
-export function CenteredMilestones() {
+export function CenteredMilestones(props: Partial<TimelineProps>) {
   return (
     <div className="w-full max-w-[700px] min-w-0 py-4">
       <div className="mb-5 flex items-center justify-center gap-3">
@@ -123,7 +125,7 @@ export function CenteredMilestones() {
       </div>
 
       <div className="sm:hidden">
-        <Timeline density="compact" size="sm">
+        <Timeline density="compact" size="sm" {...props}>
           {milestones.map((milestone) => {
             const Icon = milestone.icon;
 
@@ -142,7 +144,7 @@ export function CenteredMilestones() {
       </div>
 
       <div className="hidden sm:block">
-        <Timeline axis="center" itemAlign="center" placement="alternate" size="sm">
+        <Timeline axis="center" itemAlign="center" placement="alternate" size="sm" {...props}>
           {milestones.map((milestone, index) => {
             const Icon = milestone.icon;
             const isStartSide = index % 2 === 1;

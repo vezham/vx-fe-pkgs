@@ -1,12 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Surface} from "@vezham/react-v3";
+import type {SurfaceProps} from "@vezham/react-v3";
 
-export function Variants() {
+export function Variants(props: SurfaceProps) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium text-muted">Default</p>
-        <Surface className="flex min-w-[320px] flex-col gap-3 rounded-3xl p-6" variant="default">
+        <Surface className="flex min-w-[320px] flex-col gap-3 rounded-3xl p-6" variant="default" {...props}>
           <h3 className="text-base font-semibold text-foreground">Surface Content</h3>
           <p className="text-sm text-muted">
             This is a default surface variant. It uses bg-surface styling.
@@ -16,7 +17,7 @@ export function Variants() {
 
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium text-muted">Secondary</p>
-        <Surface className="flex min-w-[320px] flex-col gap-3 rounded-3xl p-6" variant="secondary">
+        <Surface className="flex min-w-[320px] flex-col gap-3 rounded-3xl p-6" variant="secondary" {...props}>
           <h3 className="text-base font-semibold text-foreground">Surface Content</h3>
           <p className="text-sm text-muted">
             This is a secondary surface variant. It uses bg-surface-secondary styling.
@@ -26,7 +27,7 @@ export function Variants() {
 
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium text-muted">Tertiary</p>
-        <Surface className="flex min-w-[320px] flex-col gap-3 rounded-3xl p-6" variant="tertiary">
+        <Surface className="flex min-w-[320px] flex-col gap-3 rounded-3xl p-6" variant="tertiary" {...props}>
           <h3 className="text-base font-semibold text-foreground">Surface Content</h3>
           <p className="text-sm text-muted">
             This is a tertiary surface variant. It uses bg-surface-tertiary styling.
@@ -39,6 +40,7 @@ export function Variants() {
         <Surface
           className="flex min-w-[320px] flex-col gap-3 rounded-3xl border p-6"
           variant="transparent"
+          {...props}
         >
           <h3 className="text-base font-semibold text-foreground">Surface Content</h3>
           <p className="text-sm text-muted">

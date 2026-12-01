@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {StepperProps} from "@vezham/react-pro-v3/stepper";
+
 import {Stepper} from "@vezham/react-pro-v3";
 
 const steps = [
@@ -10,7 +12,7 @@ const steps = [
   {description: "Review and confirm", title: "Review"},
 ];
 
-export function CustomColorVertical() {
+export function CustomColorVertical(props: Partial<Pick<StepperProps, "orientation" | "size">>) {
   return (
     <div className="flex gap-10">
       {(
@@ -46,7 +48,7 @@ export function CustomColorVertical() {
       ).map(({label, vars}) => (
         <div key={label} className="flex flex-col gap-1.5">
           <span className="text-muted text-xs font-medium">{label}</span>
-          <Stepper currentStep={2} orientation="vertical" style={vars as React.CSSProperties}>
+          <Stepper currentStep={2} orientation="vertical" style={vars as React.CSSProperties} {...props} >
             {steps.map((s) => (
               <Stepper.Step key={s.title}>
                 <Stepper.Indicator />

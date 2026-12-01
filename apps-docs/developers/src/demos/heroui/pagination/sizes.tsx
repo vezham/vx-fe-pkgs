@@ -1,6 +1,8 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 "use client";
 
+import type {PaginationProps} from "@vezham/react-v3";
+
 import {Pagination} from "@vezham/react-v3";
 import {useState} from "react";
 
@@ -38,11 +40,11 @@ function SizePagination({size}: {size: "sm" | "md" | "lg"}) {
   );
 }
 
-export function PaginationSizes() {
+export function PaginationSizes(props: Partial<PaginationProps>) {
   return (
     <div className="flex flex-col gap-6">
       {(["sm", "md", "lg"] as const).map((size) => (
-        <SizePagination key={size} size={size} />
+        <SizePagination key={size} size={size} {...props} />
       ))}
     </div>
   );

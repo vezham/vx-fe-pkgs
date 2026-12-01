@@ -11,6 +11,7 @@ import {
   ChatMessage,
   PromptInput,
 } from "@vezham/react-pro-v3";
+import type {ChatAttachmentProps} from "@vezham/react-pro-v3";
 
 type PendingAttachment = {
   id: string;
@@ -34,14 +35,13 @@ function revokeAttachmentUrls(attachments: readonly PendingAttachment[]) {
   attachments.forEach(revokeAttachmentUrl);
 }
 
-export function Default() {
+export function Default(props: Partial<ChatAttachmentProps>) {
   return (
     <ChatMessage.User>
       <ChatAttachmentGroup className="mb-2">
         <ChatAttachment
+          {...props}
           mediaType="image"
-          name="screenshot.png"
-          size={248_320}
           src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/images/egg.webp"
         />
       </ChatAttachmentGroup>

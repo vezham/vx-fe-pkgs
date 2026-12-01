@@ -2,8 +2,9 @@
 "use client";
 
 import {ChatLoader} from "@vezham/react-pro-v3";
+import type {ChatLoaderSkeletonProps} from "@vezham/react-pro-v3";
 
-export function Default() {
+export function Default(props: ChatLoaderSkeletonProps) {
   return (
     <div className="flex w-[420px] flex-col gap-8">
       <div className="flex items-center gap-3">
@@ -18,7 +19,7 @@ export function Default() {
         <span className="text-muted text-sm">Spinner</span>
         <ChatLoader.Spinner />
       </div>
-      <ChatLoader.Skeleton />
+      <ChatLoader.Skeleton {...props} />
     </div>
   );
 }

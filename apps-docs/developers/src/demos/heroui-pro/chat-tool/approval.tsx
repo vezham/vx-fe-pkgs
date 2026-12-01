@@ -1,6 +1,8 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {ChatToolProps} from "@vezham/react-pro-v3/chat-tool";
+
 import type {ToolPartState} from "@vezham/react-pro-v3/chat-tool";
 import type {ReactNode} from "react";
 
@@ -61,7 +63,7 @@ export function ErrorState() {
   );
 }
 
-export function Approval() {
+export function Approval(props: Partial<ChatToolProps>) {
   return (
     <AssistantMessage>
       <ChatTool
@@ -73,8 +75,7 @@ export function Approval() {
         toolName="sendEmail"
         triggerPrefix="Approval needed: "
         onApprove={() => undefined}
-        onReject={() => undefined}
-      />
+        onReject={() => undefined} {...props} />
     </AssistantMessage>
   );
 }

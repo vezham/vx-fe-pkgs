@@ -1,17 +1,19 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CellColorPickerProps} from "@vezham/react-pro-v3/cell-color-picker";
+
 import {ColorArea, ColorSlider, Label, parseColor} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {CellColorPicker} from "@vezham/react-pro-v3";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<CellColorPickerProps, "variant">>) {
   const [color, setColor] = useState(parseColor("#3B82F6"));
 
   return (
     <div className="flex w-[252px] flex-col gap-2">
-      <CellColorPicker aria-label="Accent" value={color} onChange={setColor}>
+      <CellColorPicker aria-label="Accent" value={color} onChange={setColor} {...props} >
         <CellColorPicker.Trigger>
           <CellColorPicker.Label>Accent</CellColorPicker.Label>
           <CellColorPicker.ValueDisplay />

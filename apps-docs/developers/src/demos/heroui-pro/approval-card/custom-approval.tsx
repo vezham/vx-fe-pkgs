@@ -1,7 +1,7 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
-import type {ApprovalCardQuestion} from "@vezham/react-pro-v3";
+import type {ApprovalCardProps, ApprovalCardQuestion} from "@vezham/react-pro-v3";
 
 import {StarFill} from "@gravity-ui/icons";
 import {Avatar, Checkbox, Chip, Kbd, Label} from "@vezham/react-v3";
@@ -23,7 +23,7 @@ const PRICES = [
   {label: "Taxes and fees", value: "$112.71"},
 ];
 
-export function CustomApproval() {
+export function CustomApproval(props: Partial<Pick<ApprovalCardProps, "variant">>) {
   const metaId = useId();
   const totalId = useId();
   const [alwaysAllow, setAlwaysAllow] = useState(false);
@@ -33,6 +33,7 @@ export function CustomApproval() {
 
   return (
     <ApprovalCard
+      {...props}
       aria-describedby={`${metaId} ${totalId}`}
       className="@container w-full max-w-120"
       questions={QUESTIONS}

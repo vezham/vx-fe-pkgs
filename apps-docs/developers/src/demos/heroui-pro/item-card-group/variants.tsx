@@ -16,11 +16,12 @@ import {
 import {Separator} from "@vezham/react-v3";
 
 import {ItemCard, ItemCardGroup, PressableFeedback} from "@vezham/react-pro-v3";
+import type {ItemCardGroupProps} from "@vezham/react-pro-v3";
 
-export function Variants() {
+export function Variants(props: Partial<Pick<ItemCardGroupProps, "layout">>) {
   return (
     <div className="flex w-full max-w-[500px] flex-col gap-6 p-6">
-      <ItemCardGroup className="overflow-hidden" variant="default">
+      <ItemCardGroup className="overflow-hidden" variant="default" {...props}>
         <ItemCardGroup.Header>
           <ItemCardGroup.Title>Default</ItemCardGroup.Title>
           <ItemCardGroup.Description>Surface background with shadow</ItemCardGroup.Description>
@@ -60,7 +61,7 @@ export function Variants() {
         </ItemCard>
       </ItemCardGroup>
 
-      <ItemCardGroup className="overflow-hidden" variant="secondary">
+      <ItemCardGroup className="overflow-hidden" variant="secondary" {...props}>
         <ItemCardGroup.Header>
           <ItemCardGroup.Title>Secondary</ItemCardGroup.Title>
           <ItemCardGroup.Description>Secondary surface, no shadow</ItemCardGroup.Description>
@@ -100,7 +101,7 @@ export function Variants() {
         </ItemCard>
       </ItemCardGroup>
 
-      <ItemCardGroup className="overflow-hidden" variant="tertiary">
+      <ItemCardGroup className="overflow-hidden" variant="tertiary" {...props}>
         <ItemCardGroup.Header>
           <ItemCardGroup.Title>Tertiary</ItemCardGroup.Title>
           <ItemCardGroup.Description>Tertiary surface, no shadow</ItemCardGroup.Description>
@@ -140,7 +141,7 @@ export function Variants() {
         </ItemCard>
       </ItemCardGroup>
 
-      <ItemCardGroup className="overflow-hidden" variant="outline">
+      <ItemCardGroup className="overflow-hidden" variant="outline" {...props}>
         <ItemCardGroup.Header>
           <ItemCardGroup.Title>Outline</ItemCardGroup.Title>
           <ItemCardGroup.Description>Transparent with border, no shadow</ItemCardGroup.Description>
@@ -180,7 +181,7 @@ export function Variants() {
         </ItemCard>
       </ItemCardGroup>
 
-      <ItemCardGroup className="overflow-hidden" variant="transparent">
+      <ItemCardGroup className="overflow-hidden" variant="transparent" {...props}>
         <ItemCardGroup.Header>
           <ItemCardGroup.Title>Transparent</ItemCardGroup.Title>
           <ItemCardGroup.Description>No background, no border, no shadow</ItemCardGroup.Description>

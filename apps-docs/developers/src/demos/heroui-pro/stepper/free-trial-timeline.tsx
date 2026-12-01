@@ -1,13 +1,15 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {StepperProps} from "@vezham/react-pro-v3/stepper";
+
 import BellFill from "@gravity-ui/icons/BellFill";
 import Calendar from "@gravity-ui/icons/Calendar";
 import LockOpenFill from "@gravity-ui/icons/LockOpenFill";
 
 import {Stepper} from "@vezham/react-pro-v3";
 
-export function FreeTrialTimeline() {
+export function FreeTrialTimeline(props: Partial<Pick<StepperProps, "orientation" | "size">>) {
   return (
     <div className="w-[340px]">
       <h3 className="text-foreground mb-5 text-lg font-bold">Start your 14-day free trial</h3>
@@ -20,8 +22,7 @@ export function FreeTrialTimeline() {
             "--stepper-active-color": "var(--color-foreground)",
             "--stepper-inactive-border": "var(--color-border)",
           } as React.CSSProperties
-        }
-      >
+        } {...props} >
         <Stepper.Step>
           <Stepper.Indicator>
             <Stepper.Icon>

@@ -5,12 +5,13 @@ import type {} from "@tiptap/starter-kit";
 import {Bold, Italic, Link as LinkIcon, ListUl} from "@gravity-ui/icons";
 
 import {RichTextEditor} from "@vezham/react-pro-v3/rich-text-editor";
+import type {RichTextEditorProps} from "@vezham/react-pro-v3/rich-text-editor";
 
 import {compositionGuide} from "./documents";
 
-export function CustomComposition() {
+export function CustomComposition(props: Partial<Pick<RichTextEditorProps, "variant" | "isDisabled" | "isReadOnly">>) {
   return (
-    <RichTextEditor className="w-[600px]" defaultValue={compositionGuide}>
+    <RichTextEditor className="w-[600px]" defaultValue={compositionGuide} {...props}>
       <RichTextEditor.Shell>
         <RichTextEditor.Content />
         <RichTextEditor.Footer>

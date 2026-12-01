@@ -1,9 +1,11 @@
 // Adapted documented HeroUI Pro example; see ../README.md.
 "use client";
 
+import type {CellSwitchProps} from "@vezham/react-pro-v3/cell-switch";
+
 import {CellSwitch} from "@vezham/react-pro-v3";
 
-export function Variants() {
+export function Variants(props: Partial<Pick<CellSwitchProps, "variant">>) {
   const variants = ["default", "secondary"] as const;
 
   return (
@@ -11,7 +13,7 @@ export function Variants() {
       {variants.map((variant) => (
         <div key={variant} className="flex flex-col gap-1">
           <span className="text-muted text-xs">{variant}</span>
-          <CellSwitch defaultSelected aria-label="Animations" variant={variant}>
+          <CellSwitch defaultSelected aria-label="Animations" variant={variant} {...props}>
             <CellSwitch.Trigger>
               <CellSwitch.Label>Animations</CellSwitch.Label>
               <CellSwitch.Control />

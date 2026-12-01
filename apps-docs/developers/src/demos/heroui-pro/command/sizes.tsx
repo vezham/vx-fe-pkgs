@@ -14,6 +14,7 @@ import {Button, Chip, Kbd} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {Command, EmptyState} from "@vezham/react-pro-v3";
+import type {CommandBackdropProps} from "@vezham/react-pro-v3/command";
 
 function CommandDialogContent() {
   return (
@@ -100,7 +101,7 @@ function CommandDialogContent() {
   );
 }
 
-export function Sizes() {
+export function Sizes(props: Partial<Pick<CommandBackdropProps, "variant" | "isDismissable">>) {
   const [size, setSize] = useState<"sm" | "md" | "lg">("md");
   const [isOpen, setOpen] = useState(false);
 
@@ -121,7 +122,7 @@ export function Sizes() {
         ))}
       </div>
       <Command>
-        <Command.Backdrop isOpen={isOpen} onOpenChange={setOpen}>
+        <Command.Backdrop isOpen={isOpen} onOpenChange={setOpen} {...props}>
           <Command.Container size={size}>
             <Command.Dialog>
               <CommandDialogContent />

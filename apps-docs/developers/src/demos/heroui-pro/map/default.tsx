@@ -5,6 +5,7 @@ import {Card} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {Map} from "@vezham/react-pro-v3/map";
+import type {MapRootProps} from "@vezham/react-pro-v3/map";
 
 import {mapStyles, mapWorkerUrl} from "./map-styles";
 
@@ -111,7 +112,7 @@ const stops = [
 
 const initialStop = stops[1]!;
 
-export function Default() {
+export function Default(props: Partial<MapRootProps>) {
   const [selectedStop, setSelectedStop] = useState<(typeof stops)[number] | null>(initialStop);
 
   return (
@@ -122,6 +123,7 @@ export function Default() {
         styles={mapStyles}
         workerUrl={mapWorkerUrl}
         zoom={13.25}
+        {...props}
       >
         <Map.Route coordinates={dispatchRoute} />
 

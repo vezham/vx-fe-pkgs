@@ -6,15 +6,16 @@ import {ListBox, Separator} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {InlineSelect, ItemCard, ItemCardGroup} from "@vezham/react-pro-v3";
+import type {ItemCardGroupProps} from "@vezham/react-pro-v3";
 
-export function NotificationPreferences() {
+export function NotificationPreferences(props: Partial<Pick<ItemCardGroupProps, "layout">>) {
   const [invites, setInvites] = useState(["email", "push"]);
   const [reminders, setReminders] = useState(["email"]);
   const [blasts, setBlasts] = useState(["email", "push"]);
 
   return (
     <div className="w-[550px] rounded-2xl p-6">
-      <ItemCardGroup>
+      <ItemCardGroup {...props}>
         <ItemCardGroup.Header>
           <ItemCardGroup.Title>Notification Preferences</ItemCardGroup.Title>
           <ItemCardGroup.Description>

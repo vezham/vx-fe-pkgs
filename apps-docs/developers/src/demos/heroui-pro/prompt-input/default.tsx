@@ -5,13 +5,14 @@ import {ArrowUp, Paperclip} from "@gravity-ui/icons";
 import {useState} from "react";
 
 import {ChatAttachmentInput, ModelSelector, PromptInput} from "@vezham/react-pro-v3";
+import type {PromptInputProps} from "@vezham/react-pro-v3";
 
 import models from "../model-selector/models";
 
 import {DemoAttachmentPreviews} from "./attachments";
 import {useDemoAttachments} from "./attachments.utils";
 
-export function Default() {
+export function Default(props: Partial<PromptInputProps>) {
   const {attachments, clearAttachments, handleFilesSelected, removeAttachment} =
     useDemoAttachments();
   const [value, setValue] = useState("");
@@ -23,7 +24,7 @@ export function Default() {
 
   return (
     <div className="w-full max-w-[640px]">
-      <PromptInput value={value} onSubmit={handleSubmit} onValueChange={setValue}>
+      <PromptInput {...props} value={value} onSubmit={handleSubmit} onValueChange={setValue}>
         <ChatAttachmentInput onFilesSelected={handleFilesSelected}>
           <ChatAttachmentInput.Dropzone
             render={(dropzoneProps) => (

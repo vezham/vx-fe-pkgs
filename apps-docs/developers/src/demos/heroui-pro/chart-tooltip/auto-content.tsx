@@ -2,8 +2,9 @@
 "use client";
 
 import {ChartTooltip} from "@vezham/react-pro-v3";
+import type {ComponentProps} from "react";
 
-export function AutoContent() {
+export function AutoContent(props: Partial<ComponentProps<typeof ChartTooltip.Content>>) {
   return (
     <div className="flex gap-6">
       <ChartTooltip.Content
@@ -14,6 +15,7 @@ export function AutoContent() {
           {color: "var(--chart-3)", name: "Revenue", value: 18200},
           {color: "var(--chart-1)", name: "Expenses", value: 9800},
         ]}
+        {...props}
       />
       <ChartTooltip.Content
         active
@@ -24,6 +26,7 @@ export function AutoContent() {
           {name: "Paid Ads", stroke: "var(--chart-2)", value: 14500},
           {name: "Referral", stroke: "var(--chart-1)", value: 5200},
         ]}
+        {...props}
       />
     </div>
   );

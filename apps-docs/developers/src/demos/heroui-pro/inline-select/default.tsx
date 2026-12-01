@@ -7,8 +7,9 @@ import {ListBox} from "@vezham/react-v3";
 import {useState} from "react";
 
 import {InlineSelect} from "@vezham/react-pro-v3";
+import type {InlineSelectPopoverProps} from "@vezham/react-pro-v3/inline-select";
 
-export function Default() {
+export function Default(props: Pick<InlineSelectPopoverProps, "placement">) {
   const [value, setValue] = useState<Key | null>("en");
 
   return (
@@ -17,7 +18,7 @@ export function Default() {
         <InlineSelect.Value />
         <InlineSelect.Indicator />
       </InlineSelect.Trigger>
-      <InlineSelect.Popover className="w-[140px]">
+      <InlineSelect.Popover className="w-[140px]" {...props}>
         <ListBox>
           <ListBox.Item id="en" textValue="English">
             English
