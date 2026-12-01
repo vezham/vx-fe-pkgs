@@ -2,10 +2,11 @@
 "use client";
 
 import {Button, Sheet} from "@vezham/react-v3";
+import type {SheetProps} from "@vezham/react-v3";
 
-export function NonDismissable() {
+export function NonDismissable(props: Partial<Pick<SheetProps, "placement" | "isDetached">>) {
   return (
-    <Sheet isDismissable={false}>
+    <Sheet isDismissable={false} {...props}>
       <Sheet.Trigger>
         <Button variant="secondary">Important Action</Button>
       </Sheet.Trigger>

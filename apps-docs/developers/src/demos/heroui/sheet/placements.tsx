@@ -2,14 +2,15 @@
 "use client";
 
 import {Button, Sheet} from "@vezham/react-v3";
+import type {SheetProps} from "@vezham/react-v3";
 
-export function Placements() {
+export function Placements(props: Partial<Pick<SheetProps, "isDismissable" | "isDetached">>) {
   const placements = ["bottom", "top", "left", "right"] as const;
 
   return (
     <div className="flex flex-wrap gap-4">
       {placements.map((p) => (
-        <Sheet key={p} placement={p}>
+        <Sheet key={p} placement={p} {...props}>
           <Sheet.Trigger>
             <Button variant="secondary">{p.charAt(0).toUpperCase() + p.slice(1)}</Button>
           </Sheet.Trigger>

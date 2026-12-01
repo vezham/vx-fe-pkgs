@@ -2,12 +2,13 @@
 "use client";
 
 import {Button, Sheet} from "@vezham/react-v3";
+import type {SheetProps} from "@vezham/react-v3";
 
 const NESTED_DIALOG_HEIGHT = "h-[320px]";
 
-export function Nested() {
+export function Nested(props: Partial<Pick<SheetProps, "isDismissable" | "isDetached">>) {
   return (
-    <Sheet>
+    <Sheet {...props}>
       <Sheet.Trigger>
         <Button variant="secondary">Open Parent Sheet</Button>
       </Sheet.Trigger>

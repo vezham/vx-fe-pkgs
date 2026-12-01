@@ -2,12 +2,13 @@
 "use client";
 
 import {Button, Sheet} from "@vezham/react-v3";
+import type {SheetProps} from "@vezham/react-v3";
 
 const snapPointValues = ["148px", "355px"];
 
-export function SnapPoints() {
+export function SnapPoints(props: Partial<Pick<SheetProps, "isDismissable" | "isDetached">>) {
   return (
-    <Sheet snapPoints={snapPointValues}>
+    <Sheet snapPoints={snapPointValues} {...props}>
       <Sheet.Trigger>
         <Button variant="secondary">Snap Points</Button>
       </Sheet.Trigger>

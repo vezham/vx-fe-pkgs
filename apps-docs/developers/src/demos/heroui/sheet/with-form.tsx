@@ -2,10 +2,11 @@
 "use client";
 
 import {Button, Input, Label, Sheet, TextField} from "@vezham/react-v3";
+import type {SheetProps} from "@vezham/react-v3";
 
-export function WithForm() {
+export function WithForm(props: Partial<SheetProps>) {
   return (
-    <Sheet placement="right">
+    <Sheet placement="right" {...props}>
       <Sheet.Trigger>
         <Button variant="secondary">Edit Profile</Button>
       </Sheet.Trigger>

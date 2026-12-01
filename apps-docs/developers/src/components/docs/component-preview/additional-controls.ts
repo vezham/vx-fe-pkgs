@@ -1112,6 +1112,20 @@ const sheetExtraControls = defineControls<SheetProps>()({
   isDetached: { type: 'boolean' }
 })
 
+const sheetSnapControls = defineControls<SheetProps>()({
+  isDismissable: sheetExtraControls.isDismissable,
+  isDetached: sheetExtraControls.isDetached
+})
+
+const sheetDismissControls = defineControls<SheetProps>()({
+  isDismissable: sheetExtraControls.isDismissable
+})
+
+const sheetNonDismissControls = defineControls<SheetProps>()({
+  placement: sheetExtraControls.placement,
+  isDetached: sheetExtraControls.isDetached
+})
+
 const badgeExtraControls = defineControls<BadgeProps>()({
   variant: {
     type: 'enum',
@@ -2054,6 +2068,19 @@ export const additionalControls: Record<
     controls: sheetExtraControls,
     source: () => import('@src/demos/heroui/sheet/basic.tsx?raw')
   },
+  'sheet-handle-only': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/handle-only.tsx?raw') },
+  'sheet-scrollable-content': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/scrollable-content.tsx?raw') },
+  'sheet-with-form': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/with-form.tsx?raw') },
+  'sheet-controlled': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/controlled.tsx?raw') },
+  'sheet-snap-points': { controls: sheetSnapControls, source: () => import('@src/demos/heroui/sheet/snap-points.tsx?raw') },
+  'sheet-snap-points-sequential': { controls: sheetSnapControls, source: () => import('@src/demos/heroui/sheet/snap-points-sequential.tsx?raw') },
+  'sheet-snap-points-custom-fade': { controls: sheetSnapControls, source: () => import('@src/demos/heroui/sheet/snap-points-custom-fade.tsx?raw') },
+  'sheet-backdrop-variants': { controls: sheetExtraControls, source: () => import('@src/demos/heroui/sheet/backdrop-variants.tsx?raw') },
+  'sheet-placements': { controls: sheetSnapControls, source: () => import('@src/demos/heroui/sheet/placements.tsx?raw') },
+  'sheet-detached': { controls: sheetDismissControls, source: () => import('@src/demos/heroui/sheet/detached.tsx?raw') },
+  'sheet-non-dismissable': { controls: sheetNonDismissControls, source: () => import('@src/demos/heroui/sheet/non-dismissable.tsx?raw') },
+  'sheet-nested': { controls: sheetSnapControls, source: () => import('@src/demos/heroui/sheet/nested.tsx?raw') },
+  'sheet-professions-picker': { controls: sheetSnapControls, source: () => import('@src/demos/heroui/sheet/professions-picker.tsx?raw') },
   'dropdown-with-keyboard-shortcuts': {
     controls: dropdownExtraControls,
     source: () => import('@src/demos/heroui/dropdown/with-keyboard-shortcuts.tsx?raw')

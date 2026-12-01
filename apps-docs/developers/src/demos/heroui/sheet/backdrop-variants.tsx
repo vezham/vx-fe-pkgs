@@ -2,14 +2,15 @@
 "use client";
 
 import {Button, Sheet} from "@vezham/react-v3";
+import type {SheetProps} from "@vezham/react-v3";
 
-export function BackdropVariants() {
+export function BackdropVariants(props: Partial<Pick<SheetProps, "placement" | "isDismissable" | "isDetached">>) {
   const variants = ["opaque", "blur", "transparent"] as const;
 
   return (
     <div className="flex flex-wrap gap-4">
       {variants.map((v) => (
-        <Sheet key={v}>
+        <Sheet key={v} {...props}>
           <Sheet.Trigger>
             <Button variant="secondary">{v.charAt(0).toUpperCase() + v.slice(1)}</Button>
           </Sheet.Trigger>

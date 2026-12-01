@@ -12,6 +12,19 @@ const syntaxErrors = (source: string, name: string) => {
 }
 
 const pages = {
+  'sheet-nested': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
+  'sheet-professions-picker': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
+  'sheet-backdrop-variants': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
+  'sheet-placements': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
+  'sheet-detached': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
+  'sheet-non-dismissable': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
+  'sheet-snap-points': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
+  'sheet-snap-points-sequential': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
+  'sheet-snap-points-custom-fade': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
+  'sheet-handle-only': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
+  'sheet-scrollable-content': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
+  'sheet-with-form': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
+  'sheet-controlled': 'docs-react-v3/web/components/(overlays)/sheet.mdx',
   'react-install-tabs-development': 'docs-react/web/components/(utilities)/install-tabs.mdx',
   'react-video-player-themed': 'docs-react/web/components/(media)/video-player.mdx',
   'react-brand-channels': 'docs-react/web/components/(navigation)/brand.mdx',

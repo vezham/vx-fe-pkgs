@@ -2,12 +2,13 @@
 "use client";
 
 import {Button, Sheet} from "@vezham/react-v3";
+import type {SheetProps} from "@vezham/react-v3";
 
 const fadeSnapPoints = ["150px", "300px", "450px"];
 
-export function SnapPointsCustomFade() {
+export function SnapPointsCustomFade(props: Partial<Pick<SheetProps, "isDismissable" | "isDetached">>) {
   return (
-    <Sheet snapPoints={fadeSnapPoints}>
+    <Sheet snapPoints={fadeSnapPoints} {...props}>
       <Sheet.Trigger>
         <Button variant="secondary">Custom Fade Index</Button>
       </Sheet.Trigger>

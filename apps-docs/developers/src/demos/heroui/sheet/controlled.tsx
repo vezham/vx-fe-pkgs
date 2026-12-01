@@ -2,9 +2,10 @@
 "use client";
 
 import {Button, Sheet} from "@vezham/react-v3";
+import type {SheetProps} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<SheetProps, "placement" | "isDismissable" | "isDetached">>) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -24,7 +25,7 @@ export function Controlled() {
         </p>
       </div>
 
-      <Sheet isOpen={isOpen} onOpenChange={setIsOpen}>
+      <Sheet isOpen={isOpen} onOpenChange={setIsOpen} {...props}>
         <Sheet.Backdrop>
           <Sheet.Content className="mx-auto max-w-[420px]">
             <Sheet.Dialog>

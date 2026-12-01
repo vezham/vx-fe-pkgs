@@ -2,10 +2,11 @@
 "use client";
 
 import {Button, Sheet} from "@vezham/react-v3";
+import type {SheetProps} from "@vezham/react-v3";
 
-export function ScrollableContent() {
+export function ScrollableContent(props: Partial<SheetProps>) {
   return (
-    <Sheet>
+    <Sheet {...props}>
       <Sheet.Trigger>
         <Button variant="secondary">Terms &amp; Conditions</Button>
       </Sheet.Trigger>

@@ -11,6 +11,7 @@ import {
   Sheet,
   Virtualizer,
 } from "@vezham/react-v3";
+import type {SheetProps} from "@vezham/react-v3";
 import {Icon} from "@iconify/react";
 import {useMemo, useState} from "react";
 
@@ -286,7 +287,7 @@ const PROFESSIONS = [
 
 const professionSheetSnaps = ["355px"];
 
-export function ProfessionsPicker() {
+export function ProfessionsPicker(props: Partial<Pick<SheetProps, "isDismissable" | "isDetached">>) {
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
@@ -301,6 +302,7 @@ export function ProfessionsPicker() {
   return (
     <div className="flex flex-col items-center gap-3">
       <Sheet
+        {...props}
         isOpen={isOpen}
         snapPoints={professionSheetSnaps}
         onOpenChange={(open) => {
