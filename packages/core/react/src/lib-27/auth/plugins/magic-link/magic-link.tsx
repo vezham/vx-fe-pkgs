@@ -10,18 +10,9 @@ import { magicLinkPlugin } from '@vezham/auth-ui-core/plugins/magic-link'
 import { getSsoFallbackEmail } from '@vezham/auth-ui-core/plugins/sso'
 import { useAuth, useAuthPlugin } from '@vezham/auth-ui-react'
 import { useSignInMagicLink } from '@vezham/auth-ui-react/plugins/magic-link'
-import {
-  Card,
-  type CardProps,
-  Description,
-  Input,
-  Label,
-  Link,
-  TextField,
-  cn
-} from '@vezham/react-v3'
+import { Card, type CardProps, Description, Link, cn } from '@vezham/react-v3'
 
-import { isAuthFormFieldInvalid, useAuthForm } from '../../auth-form'
+import { useAuthForm } from '../../auth-form'
 import { FieldSeparator } from '../../field-separator'
 import { ProviderButtons, type SocialLayout } from '../../provider-buttons'
 import { ReauthenticationNotice } from '../../reauthentication'
@@ -130,30 +121,17 @@ export const MagicLink = ({
                   })
               }}>
               {field => (
-                <TextField
-                  name={field.name}
+                <field.AuthFormTextField
                   type="email"
                   autoComplete="email"
                   isDisabled={isPending}
-                  value={field.state.value}
-                  onBlur={field.handleBlur}
-                  onChange={field.handleChange}
-                  isInvalid={
-                    isAuthFormFieldInvalid(field.state.meta) || undefined
-                  }
-                  validationBehavior="aria">
-                  <Label>{localization.auth.email}</Label>
-
-                  <Input
-                    placeholder={localization.auth.emailPlaceholder}
-                    required
-                    variant={
-                      variant === 'transparent' ? 'primary' : 'secondary'
-                    }
-                  />
-
-                  <field.AuthFormFieldError />
-                </TextField>
+                  label={localization.auth.email}
+                  inputProps={{
+                    placeholder: localization.auth.emailPlaceholder,
+                    required: true,
+                    variant: variant === 'transparent' ? 'primary' : 'secondary'
+                  }}
+                />
               )}
             </form.AppField>
 

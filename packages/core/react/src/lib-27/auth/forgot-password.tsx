@@ -4,18 +4,9 @@ import {
   useFetchOptions,
   useRequestPasswordReset
 } from '@vezham/auth-ui-react'
-import {
-  Card,
-  type CardProps,
-  Description,
-  Input,
-  Label,
-  Link,
-  TextField,
-  cn
-} from '@vezham/react-v3'
+import { Card, type CardProps, Description, Link, cn } from '@vezham/react-v3'
 
-import { isAuthFormFieldInvalid, useAuthForm } from './auth-form'
+import { useAuthForm } from './auth-form'
 import { RESET_LINK_SENT_STORAGE_KEY } from './reset-link-sent'
 
 export type ForgotPasswordProps = {
@@ -102,27 +93,17 @@ export const ForgotPassword = ({ className, variant }: ForgotPasswordProps) => {
                   })
               }}>
               {field => (
-                <TextField
-                  name={field.name}
+                <field.AuthFormTextField
                   type="email"
                   autoComplete="email"
                   isDisabled={isPending}
-                  value={field.state.value}
-                  onBlur={field.handleBlur}
-                  onChange={field.handleChange}
-                  isInvalid={isAuthFormFieldInvalid(field.state.meta)}>
-                  <Label>{localization.auth.email}</Label>
-
-                  <Input
-                    placeholder={localization.auth.emailPlaceholder}
-                    required
-                    variant={
-                      variant === 'transparent' ? 'primary' : 'secondary'
-                    }
-                  />
-
-                  <field.AuthFormFieldError />
-                </TextField>
+                  label={localization.auth.email}
+                  inputProps={{
+                    placeholder: localization.auth.emailPlaceholder,
+                    required: true,
+                    variant: variant === 'transparent' ? 'primary' : 'secondary'
+                  }}
+                />
               )}
             </form.AppField>
 
