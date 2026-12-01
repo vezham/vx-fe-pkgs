@@ -1,27 +1,12 @@
 import type { ReactNode } from 'react'
-import {
-  Body,
-  Container,
-  Head,
-  Heading,
-  Hr,
-  Html,
-  Img,
-  Link,
-  Preview,
-  Section,
-  Tailwind,
-  Text,
-  pixelBasedPreset
-} from 'react-email'
+import { Heading, Hr, Link, Section, Text } from 'react-email'
 
 import { cn } from '@vezham/styles-v3'
 
-import {
-  type EmailClassNames,
-  type EmailColors,
-  EmailStyles
-} from './email-styles'
+import { EmailLogo } from './email-logo'
+import { EmailPoweredBy } from './email-powered-by'
+import { EmailShell } from './email-shell'
+import { type EmailClassNames, type EmailColors } from './email-styles'
 
 const otpEmailLocalization = {
   YOUR_VERIFICATION_CODE_IS_CODE:
@@ -122,181 +107,105 @@ export const OtpEmail = ({
   )
 
   return (
-    <Html>
-      <Head>
-        <meta content="light dark" name="color-scheme" />
-        <meta content="light dark" name="supported-color-schemes" />
+    <EmailShell
+      classNames={classNames}
+      colors={colors}
+      darkMode={darkMode}
+      head={head}
+      previewText={previewText}>
+      <EmailLogo
+        logoURL={logoURL}
+        alt={appName || localization.LOGO}
+        className={classNames?.logo}
+      />
 
-        <EmailStyles colors={colors} darkMode={darkMode} />
+      <Heading className={cn('mb-5 text-2xl font-semibold', classNames?.title)}>
+        {localization.VERIFY_YOUR_EMAIL}
+      </Heading>
 
-        {head}
-      </Head>
+      <Text className={cn('text-sm font-normal', classNames?.content)}>
+        {(() => {
+          const textWithAppName =
+            localization.WE_NEED_TO_VERIFY_YOUR_EMAIL_ADDRESS.replace(
+              '{appName}',
+              appName || ''
+            )
+              .replaceAll(/\s{2}/g, ' ')
+              .replace(' .', '.')
 
-      <Preview>{previewText}</Preview>
+          const [beforeEmail, afterEmail] = textWithAppName.split('{email}')
 
-      <Tailwind config={{ presets: [pixelBasedPreset] }}>
-        <Body className={cn('bg-background font-sans', classNames?.body)}>
-          <Container
-            className={cn('m-auto max-w-xl px-2 py-10', classNames?.container)}>
-            <Section
-              className={cn(
-                'bg-card text-card-foreground border-border rounded-none border p-8',
-                classNames?.card
-              )}>
-              {logoURL &&
-                (typeof logoURL === 'string' ? (
-                  <Img
-                    src={logoURL}
-                    width={48}
-                    height={48}
-                    alt={appName || localization.LOGO}
-                    className={cn('mx-auto mb-8', classNames?.logo)}
-                  />
-                ) : (
-                  <>
-                    <Img
-                      src={logoURL.light}
-                      width={48}
-                      height={48}
-                      alt={appName || localization.LOGO}
-                      className={cn(
-                        'logo-light mx-auto mb-8',
-                        classNames?.logo
-                      )}
-                    />
-                    <Img
-                      src={logoURL.dark}
-                      width={48}
-                      height={48}
-                      alt={appName || localization.LOGO}
-                      className={cn(
-                        'logo-dark mx-auto mb-8 hidden',
-                        classNames?.logo
-                      )}
-                    />
-                  </>
-                ))}
+          return email ? (
+            <>
+              {beforeEmail}
 
-              <Heading
-                className={cn(
-                  'mb-5 text-2xl font-semibold',
-                  classNames?.title
-                )}>
-                {localization.VERIFY_YOUR_EMAIL}
-              </Heading>
+              <Link
+                href={`mailto:${email}`}
+                className="text-primary font-medium">
+                {email}
+              </Link>
 
-              <Text className={cn('text-sm font-normal', classNames?.content)}>
-                {(() => {
-                  const textWithAppName =
-                    localization.WE_NEED_TO_VERIFY_YOUR_EMAIL_ADDRESS.replace(
-                      '{appName}',
-                      appName || ''
-                    )
-                      .replaceAll(/\s{2}/g, ' ')
-                      .replace(' .', '.')
+              {afterEmail}
+            </>
+          ) : (
+            textWithAppName
+              .replace('{email}', '')
+              .replaceAll(/\s{2}/g, ' ')
+              .replace(' .', '.')
+          )
+        })()}
+      </Text>
 
-                  const [beforeEmail, afterEmail] =
-                    textWithAppName.split('{email}')
+      <Section
+        className={cn(
+          'border-border bg-muted my-6 border p-6',
+          classNames?.codeBlock
+        )}>
+        <Text
+          className={cn(
+            'm-0 text-center text-4xl font-semibold tracking-widest',
+            classNames?.title
+          )}>
+          {verificationCode}
+        </Text>
+      </Section>
 
-                  return email ? (
-                    <>
-                      {beforeEmail}
+      <Hr
+        className={cn(
+          'border-border my-6 w-full border border-solid',
+          classNames?.separator
+        )}
+      />
 
-                      <Link
-                        href={`mailto:${email}`}
-                        className="text-primary font-medium">
-                        {email}
-                      </Link>
+      <Text
+        className={cn(
+          'text-muted-foreground mb-3 text-xs',
+          classNames?.description
+        )}>
+        {localization.THIS_CODE_EXPIRES_IN_MINUTES.replace(
+          '{expirationMinutes}',
+          expirationMinutes.toString()
+        )}
+        {appName && (
+          <> {localization.EMAIL_SENT_BY.replace('{appName}', appName)}</>
+        )}
+      </Text>
 
-                      {afterEmail}
-                    </>
-                  ) : (
-                    textWithAppName
-                      .replace('{email}', '')
-                      .replaceAll(/\s{2}/g, ' ')
-                      .replace(' .', '.')
-                  )
-                })()}
-              </Text>
+      <Text
+        className={cn(
+          'text-muted-foreground mt-3 text-xs',
+          classNames?.description
+        )}>
+        {localization.IF_YOU_DIDNT_REQUEST_THIS_EMAIL}
+      </Text>
 
-              <Section
-                className={cn(
-                  'border-border bg-muted my-6 border p-6',
-                  classNames?.codeBlock
-                )}>
-                <Text
-                  className={cn(
-                    'm-0 text-center text-4xl font-semibold tracking-widest',
-                    classNames?.title
-                  )}>
-                  {verificationCode}
-                </Text>
-              </Section>
-
-              <Hr
-                className={cn(
-                  'border-border my-6 w-full border border-solid',
-                  classNames?.separator
-                )}
-              />
-
-              <Text
-                className={cn(
-                  'text-muted-foreground mb-3 text-xs',
-                  classNames?.description
-                )}>
-                {localization.THIS_CODE_EXPIRES_IN_MINUTES.replace(
-                  '{expirationMinutes}',
-                  expirationMinutes.toString()
-                )}
-                {appName && (
-                  <>
-                    {' '}
-                    {localization.EMAIL_SENT_BY.replace('{appName}', appName)}
-                  </>
-                )}
-              </Text>
-
-              <Text
-                className={cn(
-                  'text-muted-foreground mt-3 text-xs',
-                  classNames?.description
-                )}>
-                {localization.IF_YOU_DIDNT_REQUEST_THIS_EMAIL}
-              </Text>
-
-              {poweredBy && (
-                <Text
-                  className={cn(
-                    'text-muted-foreground mt-4 mb-0 text-center text-[11px]',
-                    classNames?.poweredBy
-                  )}>
-                  {(() => {
-                    const [beforeBetterAuth, afterBetterAuth] =
-                      localization.POWERED_BY_BETTER_AUTH.split('{betterAuth}')
-
-                    return (
-                      <>
-                        {beforeBetterAuth}
-                        <Link
-                          href="https://better-auth.com"
-                          className={cn(
-                            'text-primary underline',
-                            classNames?.link
-                          )}>
-                          better-auth
-                        </Link>
-                        {afterBetterAuth}
-                      </>
-                    )
-                  })()}
-                </Text>
-              )}
-            </Section>
-          </Container>
-        </Body>
-      </Tailwind>
-    </Html>
+      {poweredBy && (
+        <EmailPoweredBy
+          text={localization.POWERED_BY_BETTER_AUTH}
+          classNames={classNames}
+        />
+      )}
+    </EmailShell>
   )
 }
 

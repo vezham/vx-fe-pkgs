@@ -64,7 +64,6 @@ export const InlineIcon = ({
   <Icon icon={`gravity-ui:${icon}`} className={className} aria-hidden="true" />
 )
 export { ComponentPreview } from '@components/docs/component-preview'
-export { InstallTabs } from '@vezham/react/components/install-tabs'
 export { DocsVideoPlayer as VideoPlayer } from './docs-video-player'
 
 export {
@@ -75,9 +74,7 @@ export {
 } from './docs-media'
 
 export {
-  ComponentsCategory,
   ComponentsIndex,
-  NativeComponentsCategory,
   NativeProComponentsCategory,
   ProComponentsCategory
 } from './component-gallery'
@@ -157,7 +154,7 @@ export const PRContributors = () => {
   )
 }
 
-export { RelatedComponents, RelatedShowcases } from './related-content'
+export { RelatedComponents } from './related-content'
 
 export const HandPointUp = (props: ComponentProps<'span'>) => (
   <span {...props} aria-hidden="true">

@@ -3,7 +3,6 @@ import {
   Body,
   Button,
   Container,
-  Head,
   Heading,
   Hr,
   Html,
@@ -18,11 +17,9 @@ import {
 
 import { cn } from '@vezham/styles-v3'
 
-import {
-  type EmailClassNames,
-  type EmailColors,
-  EmailStyles
-} from './email-styles'
+import { EmailHead } from './email-head'
+import { EmailPoweredBy } from './email-powered-by'
+import { type EmailClassNames, type EmailColors } from './email-styles'
 
 const magicLinkEmailLocalization = {
   SIGN_IN_TO_APP_NAME: 'Sign in to {appName}',
@@ -192,14 +189,9 @@ export const MagicLinkEmail = ({
 
   return (
     <Html>
-      <Head>
-        <meta content="light dark" name="color-scheme" />
-        <meta content="light dark" name="supported-color-schemes" />
-
-        <EmailStyles colors={colors} darkMode={darkMode} />
-
+      <EmailHead colors={colors} darkMode={darkMode}>
         {head}
-      </Head>
+      </EmailHead>
 
       <Preview>{previewText}</Preview>
 
@@ -309,31 +301,10 @@ export const MagicLinkEmail = ({
               </Text>
 
               {poweredBy && (
-                <Text
-                  className={cn(
-                    'text-muted-foreground m-0 mt-4 text-center text-[11px]',
-                    classNames?.poweredBy
-                  )}>
-                  {(() => {
-                    const [beforeBetterAuth, afterBetterAuth] =
-                      localization.POWERED_BY_BETTER_AUTH.split('{betterAuth}')
-
-                    return (
-                      <>
-                        {beforeBetterAuth}
-                        <Link
-                          href="https://better-auth.com"
-                          className={cn(
-                            'text-primary underline',
-                            classNames?.link
-                          )}>
-                          better-auth
-                        </Link>
-                        {afterBetterAuth}
-                      </>
-                    )
-                  })()}
-                </Text>
+                <EmailPoweredBy
+                  text={localization.POWERED_BY_BETTER_AUTH}
+                  classNames={classNames}
+                />
               )}
             </Section>
           </Container>

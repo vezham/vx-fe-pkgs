@@ -3,11 +3,9 @@ import {
   Body,
   Button,
   Container,
-  Head,
   Heading,
   Hr,
   Html,
-  Img,
   Link,
   Preview,
   Section,
@@ -18,11 +16,10 @@ import {
 
 import { cn } from '@vezham/styles-v3'
 
-import {
-  type EmailClassNames,
-  type EmailColors,
-  EmailStyles
-} from './email-styles'
+import { EmailHead } from './email-head'
+import { EmailLogo } from './email-logo'
+import { EmailPoweredBy } from './email-powered-by'
+import { type EmailClassNames, type EmailColors } from './email-styles'
 
 const deleteAccountVerificationEmailLocalization = {
   ACCOUNT_DELETION_REQUESTED: 'Account deletion requested',
@@ -122,14 +119,9 @@ export const DeleteAccountVerificationEmail = ({
 
   return (
     <Html>
-      <Head>
-        <meta content="light dark" name="color-scheme" />
-        <meta content="light dark" name="supported-color-schemes" />
-
-        <EmailStyles colors={colors} darkMode={darkMode} />
-
+      <EmailHead colors={colors} darkMode={darkMode}>
         {head}
-      </Head>
+      </EmailHead>
 
       <Preview>{localization.ACCOUNT_DELETION_REQUESTED}</Preview>
 
@@ -142,39 +134,11 @@ export const DeleteAccountVerificationEmail = ({
                 'border-border bg-card text-card-foreground rounded-none border p-8',
                 classNames?.card
               )}>
-              {logoURL &&
-                (typeof logoURL === 'string' ? (
-                  <Img
-                    alt={appName || localization.LOGO}
-                    className={cn('mx-auto mb-8', classNames?.logo)}
-                    height={48}
-                    src={logoURL}
-                    width={48}
-                  />
-                ) : (
-                  <>
-                    <Img
-                      alt={appName || localization.LOGO}
-                      className={cn(
-                        'logo-light mx-auto mb-8',
-                        classNames?.logo
-                      )}
-                      height={48}
-                      src={logoURL.light}
-                      width={48}
-                    />
-                    <Img
-                      alt={appName || localization.LOGO}
-                      className={cn(
-                        'logo-dark mx-auto mb-8 hidden',
-                        classNames?.logo
-                      )}
-                      height={48}
-                      src={logoURL.dark}
-                      width={48}
-                    />
-                  </>
-                ))}
+              <EmailLogo
+                logoURL={logoURL}
+                alt={appName || localization.LOGO}
+                className={classNames?.logo}
+              />
 
               <Heading
                 className={cn(
@@ -273,31 +237,10 @@ export const DeleteAccountVerificationEmail = ({
               </Text>
 
               {poweredBy && (
-                <Text
-                  className={cn(
-                    'text-muted-foreground m-0 mt-4 text-center text-[11px]',
-                    classNames?.poweredBy
-                  )}>
-                  {(() => {
-                    const [beforeBetterAuth, afterBetterAuth] =
-                      localization.POWERED_BY_BETTER_AUTH.split('{betterAuth}')
-
-                    return (
-                      <>
-                        {beforeBetterAuth}
-                        <Link
-                          className={cn(
-                            'text-primary underline',
-                            classNames?.link
-                          )}
-                          href="https://better-auth.com">
-                          better-auth
-                        </Link>
-                        {afterBetterAuth}
-                      </>
-                    )
-                  })()}
-                </Text>
+                <EmailPoweredBy
+                  text={localization.POWERED_BY_BETTER_AUTH}
+                  classNames={classNames}
+                />
               )}
             </Section>
           </Container>

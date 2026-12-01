@@ -1,28 +1,12 @@
 import type { ReactNode } from 'react'
-import {
-  Body,
-  Button,
-  Container,
-  Head,
-  Heading,
-  Hr,
-  Html,
-  Img,
-  Link,
-  Preview,
-  Section,
-  Tailwind,
-  Text,
-  pixelBasedPreset
-} from 'react-email'
+import { Button, Heading, Hr, Link, Section, Text } from 'react-email'
 
 import { cn } from '@vezham/styles-v3'
 
-import {
-  type EmailClassNames,
-  type EmailColors,
-  EmailStyles
-} from './email-styles'
+import { EmailLogo } from './email-logo'
+import { EmailPoweredBy } from './email-powered-by'
+import { EmailShell } from './email-shell'
+import { type EmailClassNames, type EmailColors } from './email-styles'
 
 const emailChangedEmailLocalization = {
   YOUR_EMAIL_ADDRESS_HAS_BEEN_CHANGED: 'Your email address has been changed',
@@ -126,227 +110,153 @@ export const EmailChangedEmail = ({
   const previewText = localization.YOUR_EMAIL_ADDRESS_HAS_BEEN_CHANGED
 
   return (
-    <Html>
-      <Head>
-        <meta content="light dark" name="color-scheme" />
-        <meta content="light dark" name="supported-color-schemes" />
+    <EmailShell
+      classNames={classNames}
+      colors={colors}
+      darkMode={darkMode}
+      head={head}
+      previewText={previewText}>
+      <EmailLogo
+        logoURL={logoURL}
+        alt={appName || localization.LOGO}
+        className={classNames?.logo}
+      />
 
-        <EmailStyles colors={colors} darkMode={darkMode} />
+      <Heading
+        className={cn('m-0 mb-5 text-2xl font-semibold', classNames?.title)}>
+        {localization.EMAIL_ADDRESS_CHANGED}
+      </Heading>
 
-        {head}
-      </Head>
+      <Text className={cn('text-sm font-normal', classNames?.content)}>
+        {localization.EMAIL_ADDRESS_FOR_YOUR_ACCOUNT_CHANGED.replace(
+          '{appName}',
+          appName || ''
+        )
+          .replaceAll(/\s{2}/g, ' ')
+          .replace(' .', '.')}
+      </Text>
 
-      <Preview>{previewText}</Preview>
-
-      <Tailwind config={{ presets: [pixelBasedPreset] }}>
-        <Body className={cn('bg-background font-sans', classNames?.body)}>
-          <Container
-            className={cn('m-auto max-w-xl px-2 py-10', classNames?.container)}>
-            <Section
-              className={cn(
-                'bg-card text-card-foreground border-border rounded-none border p-8',
-                classNames?.card
-              )}>
-              {logoURL &&
-                (typeof logoURL === 'string' ? (
-                  <Img
-                    src={logoURL}
-                    width={48}
-                    height={48}
-                    alt={appName || localization.LOGO}
-                    className={cn('mx-auto mb-8', classNames?.logo)}
-                  />
-                ) : (
-                  <>
-                    <Img
-                      src={logoURL.light}
-                      width={48}
-                      height={48}
-                      alt={appName || localization.LOGO}
-                      className={cn(
-                        'logo-light mx-auto mb-8',
-                        classNames?.logo
-                      )}
-                    />
-                    <Img
-                      src={logoURL.dark}
-                      width={48}
-                      height={48}
-                      alt={appName || localization.LOGO}
-                      className={cn(
-                        'logo-dark mx-auto mb-8 hidden',
-                        classNames?.logo
-                      )}
-                    />
-                  </>
-                ))}
-
-              <Heading
+      {(oldEmail || newEmail) && (
+        <Section
+          className={cn(
+            'border-border bg-muted my-6 border p-4',
+            classNames?.codeBlock
+          )}>
+          {oldEmail && (
+            <>
+              <Text
                 className={cn(
-                  'm-0 mb-5 text-2xl font-semibold',
-                  classNames?.title
+                  'text-muted-foreground m-0 mb-2 text-xs',
+                  classNames?.description
                 )}>
-                {localization.EMAIL_ADDRESS_CHANGED}
-              </Heading>
-
-              <Text className={cn('text-sm font-normal', classNames?.content)}>
-                {localization.EMAIL_ADDRESS_FOR_YOUR_ACCOUNT_CHANGED.replace(
-                  '{appName}',
-                  appName || ''
-                )
-                  .replaceAll(/\s{2}/g, ' ')
-                  .replace(' .', '.')}
+                {localization.PREVIOUS_EMAIL}
               </Text>
-
-              {(oldEmail || newEmail) && (
-                <Section
-                  className={cn(
-                    'border-border bg-muted my-6 border p-4',
-                    classNames?.codeBlock
-                  )}>
-                  {oldEmail && (
-                    <>
-                      <Text
-                        className={cn(
-                          'text-muted-foreground m-0 mb-2 text-xs',
-                          classNames?.description
-                        )}>
-                        {localization.PREVIOUS_EMAIL}
-                      </Text>
-
-                      <Text
-                        className={cn(
-                          'm-0 mb-4 text-sm font-semibold',
-                          classNames?.content
-                        )}>
-                        {oldEmail}
-                      </Text>
-                    </>
-                  )}
-
-                  {newEmail && (
-                    <>
-                      <Text
-                        className={cn(
-                          'text-muted-foreground m-0 mb-2 text-xs',
-                          classNames?.description
-                        )}>
-                        {localization.NEW_EMAIL}
-                      </Text>
-
-                      <Text
-                        className={cn(
-                          'text-primary m-0 text-sm font-semibold',
-                          classNames?.content
-                        )}>
-                        {newEmail}
-                      </Text>
-                    </>
-                  )}
-                </Section>
-              )}
-
-              <Text className={cn('text-sm font-normal', classNames?.content)}>
-                {localization.IF_YOU_MADE_THIS_CHANGE}
-              </Text>
-
-              {revertURL && (
-                <Section className="my-6">
-                  <Button
-                    href={revertURL}
-                    className={cn(
-                      'bg-primary text-primary-foreground inline-block rounded-none px-6 py-2.5 text-sm font-medium whitespace-nowrap no-underline',
-                      classNames?.button
-                    )}>
-                    {localization.I_DIDNT_MAKE_THIS_CHANGE}
-                  </Button>
-                </Section>
-              )}
-
-              <Hr
-                className={cn(
-                  'border-border my-6 w-full border border-solid',
-                  classNames?.separator
-                )}
-              />
-
-              {appName && (
-                <Text
-                  className={cn(
-                    'text-muted-foreground mb-3 text-xs',
-                    classNames?.description
-                  )}>
-                  {localization.EMAIL_SENT_BY.replace('{appName}', appName)}
-                </Text>
-              )}
 
               <Text
                 className={cn(
-                  'text-muted-foreground mt-3 text-xs',
+                  'm-0 mb-4 text-sm font-semibold',
+                  classNames?.content
+                )}>
+                {oldEmail}
+              </Text>
+            </>
+          )}
+
+          {newEmail && (
+            <>
+              <Text
+                className={cn(
+                  'text-muted-foreground m-0 mb-2 text-xs',
                   classNames?.description
                 )}>
-                {(() => {
-                  const [beforeSupportEmail, afterSupportEmail] =
-                    localization.IF_YOU_DIDNT_AUTHORIZE_THIS_CHANGE.split(
-                      '{supportEmail}'
-                    )
-
-                  return supportEmail ? (
-                    <>
-                      {beforeSupportEmail}
-                      <Link
-                        href={`mailto:${supportEmail}`}
-                        className={cn(
-                          'text-primary underline',
-                          classNames?.link
-                        )}>
-                        {supportEmail}
-                      </Link>
-                      {afterSupportEmail}
-                    </>
-                  ) : (
-                    localization.IF_YOU_DIDNT_AUTHORIZE_THIS_CHANGE.replace(
-                      '{supportEmail}',
-                      ''
-                    )
-                      .replaceAll(/\s{2}/g, ' ')
-                      .replace(' .', '.')
-                  )
-                })()}
+                {localization.NEW_EMAIL}
               </Text>
 
-              {poweredBy && (
-                <Text
-                  className={cn(
-                    'text-muted-foreground mt-4 mb-0 text-center text-[11px]',
-                    classNames?.poweredBy
-                  )}>
-                  {(() => {
-                    const [beforeBetterAuth, afterBetterAuth] =
-                      localization.POWERED_BY_BETTER_AUTH.split('{betterAuth}')
+              <Text
+                className={cn(
+                  'text-primary m-0 text-sm font-semibold',
+                  classNames?.content
+                )}>
+                {newEmail}
+              </Text>
+            </>
+          )}
+        </Section>
+      )}
 
-                    return (
-                      <>
-                        {beforeBetterAuth}
-                        <Link
-                          href="https://better-auth.com"
-                          className={cn(
-                            'text-primary underline',
-                            classNames?.link
-                          )}>
-                          better-auth
-                        </Link>
-                        {afterBetterAuth}
-                      </>
-                    )
-                  })()}
-                </Text>
-              )}
-            </Section>
-          </Container>
-        </Body>
-      </Tailwind>
-    </Html>
+      <Text className={cn('text-sm font-normal', classNames?.content)}>
+        {localization.IF_YOU_MADE_THIS_CHANGE}
+      </Text>
+
+      {revertURL && (
+        <Section className="my-6">
+          <Button
+            href={revertURL}
+            className={cn(
+              'bg-primary text-primary-foreground inline-block rounded-none px-6 py-2.5 text-sm font-medium whitespace-nowrap no-underline',
+              classNames?.button
+            )}>
+            {localization.I_DIDNT_MAKE_THIS_CHANGE}
+          </Button>
+        </Section>
+      )}
+
+      <Hr
+        className={cn(
+          'border-border my-6 w-full border border-solid',
+          classNames?.separator
+        )}
+      />
+
+      {appName && (
+        <Text
+          className={cn(
+            'text-muted-foreground mb-3 text-xs',
+            classNames?.description
+          )}>
+          {localization.EMAIL_SENT_BY.replace('{appName}', appName)}
+        </Text>
+      )}
+
+      <Text
+        className={cn(
+          'text-muted-foreground mt-3 text-xs',
+          classNames?.description
+        )}>
+        {(() => {
+          const [beforeSupportEmail, afterSupportEmail] =
+            localization.IF_YOU_DIDNT_AUTHORIZE_THIS_CHANGE.split(
+              '{supportEmail}'
+            )
+
+          return supportEmail ? (
+            <>
+              {beforeSupportEmail}
+              <Link
+                href={`mailto:${supportEmail}`}
+                className={cn('text-primary underline', classNames?.link)}>
+                {supportEmail}
+              </Link>
+              {afterSupportEmail}
+            </>
+          ) : (
+            localization.IF_YOU_DIDNT_AUTHORIZE_THIS_CHANGE.replace(
+              '{supportEmail}',
+              ''
+            )
+              .replaceAll(/\s{2}/g, ' ')
+              .replace(' .', '.')
+          )
+        })()}
+      </Text>
+
+      {poweredBy && (
+        <EmailPoweredBy
+          text={localization.POWERED_BY_BETTER_AUTH}
+          classNames={classNames}
+        />
+      )}
+    </EmailShell>
   )
 }
 

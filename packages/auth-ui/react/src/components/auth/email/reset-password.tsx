@@ -1,28 +1,12 @@
 import type { ReactNode } from 'react'
-import {
-  Body,
-  Button,
-  Container,
-  Head,
-  Heading,
-  Hr,
-  Html,
-  Img,
-  Link,
-  Preview,
-  Section,
-  Tailwind,
-  Text,
-  pixelBasedPreset
-} from 'react-email'
+import { Button, Heading, Hr, Link, Section, Text } from 'react-email'
 
 import { cn } from '@vezham/styles-v3'
 
-import {
-  type EmailClassNames,
-  type EmailColors,
-  EmailStyles
-} from './email-styles'
+import { EmailLogo } from './email-logo'
+import { EmailPoweredBy } from './email-powered-by'
+import { EmailShell } from './email-shell'
+import { type EmailClassNames, type EmailColors } from './email-styles'
 
 const resetPasswordEmailLocalization = {
   RESET_YOUR_PASSWORD: 'Reset your password',
@@ -121,200 +105,125 @@ export const ResetPasswordEmail = ({
   const previewText = localization.RESET_YOUR_PASSWORD
 
   return (
-    <Html>
-      <Head>
-        <meta content="light dark" name="color-scheme" />
-        <meta content="light dark" name="supported-color-schemes" />
+    <EmailShell
+      classNames={classNames}
+      colors={colors}
+      darkMode={darkMode}
+      head={head}
+      previewText={previewText}>
+      <EmailLogo
+        logoURL={logoURL}
+        alt={appName || localization.LOGO}
+        className={classNames?.logo}
+      />
 
-        <EmailStyles colors={colors} darkMode={darkMode} />
+      <Heading
+        className={cn('m-0 mb-5 text-2xl font-semibold', classNames?.title)}>
+        {localization.RESET_YOUR_PASSWORD}
+      </Heading>
 
-        {head}
-      </Head>
+      <Text className={cn('text-sm', classNames?.content)}>
+        {(() => {
+          const textWithAppName =
+            localization.WE_RECEIVED_REQUEST_TO_RESET_PASSWORD.replace(
+              '{appName}',
+              appName || ''
+            )
+              .replaceAll(/\s{2}/g, ' ')
+              .replace(' .', '.')
 
-      <Preview>{previewText}</Preview>
+          const [beforeEmail, afterEmail] = textWithAppName.split('{email}')
 
-      <Tailwind config={{ presets: [pixelBasedPreset] }}>
-        <Body className={cn('bg-background font-sans', classNames?.body)}>
-          <Container
-            className={cn('m-auto max-w-xl px-2 py-10', classNames?.container)}>
-            <Section
-              className={cn(
-                'bg-card text-card-foreground border-border rounded-none border p-8',
-                classNames?.card
-              )}>
-              {logoURL &&
-                (typeof logoURL === 'string' ? (
-                  <Img
-                    src={logoURL}
-                    width={48}
-                    height={48}
-                    alt={appName || localization.LOGO}
-                    className={cn('mx-auto mb-8', classNames?.logo)}
-                  />
-                ) : (
-                  <>
-                    <Img
-                      src={logoURL.light}
-                      width={48}
-                      height={48}
-                      alt={appName || localization.LOGO}
-                      className={cn(
-                        'logo-light mx-auto mb-8',
-                        classNames?.logo
-                      )}
-                    />
-                    <Img
-                      src={logoURL.dark}
-                      width={48}
-                      height={48}
-                      alt={appName || localization.LOGO}
-                      className={cn(
-                        'logo-dark mx-auto mb-8 hidden',
-                        classNames?.logo
-                      )}
-                    />
-                  </>
-                ))}
-
-              <Heading
-                className={cn(
-                  'm-0 mb-5 text-2xl font-semibold',
-                  classNames?.title
-                )}>
-                {localization.RESET_YOUR_PASSWORD}
-              </Heading>
-
-              <Text className={cn('text-sm', classNames?.content)}>
-                {(() => {
-                  const textWithAppName =
-                    localization.WE_RECEIVED_REQUEST_TO_RESET_PASSWORD.replace(
-                      '{appName}',
-                      appName || ''
-                    )
-                      .replaceAll(/\s{2}/g, ' ')
-                      .replace(' .', '.')
-
-                  const [beforeEmail, afterEmail] =
-                    textWithAppName.split('{email}')
-
-                  return email ? (
-                    <>
-                      {beforeEmail}
-
-                      <Link
-                        href={`mailto:${email}`}
-                        className="text-primary font-medium">
-                        {email}
-                      </Link>
-
-                      {afterEmail}
-                    </>
-                  ) : (
-                    textWithAppName
-                      .replace('{email}', '')
-                      .replaceAll(/\s{2}/g, ' ')
-                      .replace(' .', '.')
-                  )
-                })()}
-              </Text>
-
-              <Section className="my-6">
-                <Button
-                  href={url}
-                  className={cn(
-                    'bg-primary text-primary-foreground inline-block rounded-none px-6 py-2.5 text-sm font-medium whitespace-nowrap no-underline',
-                    classNames?.button
-                  )}>
-                  {localization.RESET_PASSWORD}
-                </Button>
-              </Section>
-
-              <Text
-                className={cn(
-                  'text-muted-foreground m-0 mb-3 text-xs',
-                  classNames?.description
-                )}>
-                {localization.OR_COPY_AND_PASTE_URL}
-              </Text>
+          return email ? (
+            <>
+              {beforeEmail}
 
               <Link
-                className={cn(
-                  'text-primary text-xs break-all',
-                  classNames?.link
-                )}
-                href={url}>
-                {url}
+                href={`mailto:${email}`}
+                className="text-primary font-medium">
+                {email}
               </Link>
 
-              <Hr
-                className={cn(
-                  'border-border my-6 w-full border border-solid',
-                  classNames?.separator
-                )}
-              />
+              {afterEmail}
+            </>
+          ) : (
+            textWithAppName
+              .replace('{email}', '')
+              .replaceAll(/\s{2}/g, ' ')
+              .replace(' .', '.')
+          )
+        })()}
+      </Text>
 
-              {expirationMinutes || appName ? (
-                <Text
-                  className={cn(
-                    'text-muted-foreground m-0 mb-3 text-xs',
-                    classNames?.description
-                  )}>
-                  {expirationMinutes
-                    ? localization.THIS_LINK_EXPIRES_IN_MINUTES.replace(
-                        '{expirationMinutes}',
-                        expirationMinutes.toString()
-                      )
-                    : null}
+      <Section className="my-6">
+        <Button
+          href={url}
+          className={cn(
+            'bg-primary text-primary-foreground inline-block rounded-none px-6 py-2.5 text-sm font-medium whitespace-nowrap no-underline',
+            classNames?.button
+          )}>
+          {localization.RESET_PASSWORD}
+        </Button>
+      </Section>
 
-                  {appName && (
-                    <>
-                      {expirationMinutes ? ' ' : ''}
-                      {localization.EMAIL_SENT_BY.replace('{appName}', appName)}
-                    </>
-                  )}
-                </Text>
-              ) : null}
+      <Text
+        className={cn(
+          'text-muted-foreground m-0 mb-3 text-xs',
+          classNames?.description
+        )}>
+        {localization.OR_COPY_AND_PASTE_URL}
+      </Text>
 
-              <Text
-                className={cn(
-                  'text-muted-foreground m-0 text-xs',
-                  classNames?.description
-                )}>
-                {localization.IF_YOU_DIDNT_REQUEST_PASSWORD_RESET}
-              </Text>
+      <Link
+        className={cn('text-primary text-xs break-all', classNames?.link)}
+        href={url}>
+        {url}
+      </Link>
 
-              {poweredBy && (
-                <Text
-                  className={cn(
-                    'text-muted-foreground m-0 mt-4 text-center text-[11px]',
-                    classNames?.poweredBy
-                  )}>
-                  {(() => {
-                    const [beforeBetterAuth, afterBetterAuth] =
-                      localization.POWERED_BY_BETTER_AUTH.split('{betterAuth}')
+      <Hr
+        className={cn(
+          'border-border my-6 w-full border border-solid',
+          classNames?.separator
+        )}
+      />
 
-                    return (
-                      <>
-                        {beforeBetterAuth}
-                        <Link
-                          href="https://better-auth.com"
-                          className={cn(
-                            'text-primary underline',
-                            classNames?.link
-                          )}>
-                          better-auth
-                        </Link>
-                        {afterBetterAuth}
-                      </>
-                    )
-                  })()}
-                </Text>
-              )}
-            </Section>
-          </Container>
-        </Body>
-      </Tailwind>
-    </Html>
+      {expirationMinutes || appName ? (
+        <Text
+          className={cn(
+            'text-muted-foreground m-0 mb-3 text-xs',
+            classNames?.description
+          )}>
+          {expirationMinutes
+            ? localization.THIS_LINK_EXPIRES_IN_MINUTES.replace(
+                '{expirationMinutes}',
+                expirationMinutes.toString()
+              )
+            : null}
+
+          {appName && (
+            <>
+              {expirationMinutes ? ' ' : ''}
+              {localization.EMAIL_SENT_BY.replace('{appName}', appName)}
+            </>
+          )}
+        </Text>
+      ) : null}
+
+      <Text
+        className={cn(
+          'text-muted-foreground m-0 text-xs',
+          classNames?.description
+        )}>
+        {localization.IF_YOU_DIDNT_REQUEST_PASSWORD_RESET}
+      </Text>
+
+      {poweredBy && (
+        <EmailPoweredBy
+          text={localization.POWERED_BY_BETTER_AUTH}
+          classNames={classNames}
+        />
+      )}
+    </EmailShell>
   )
 }
 

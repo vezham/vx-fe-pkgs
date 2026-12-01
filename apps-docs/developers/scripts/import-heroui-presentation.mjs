@@ -99,27 +99,13 @@ const output = path.resolve(
   import.meta.dirname,
   '../src/lib/docs/heroui-presentation.ts'
 )
-const previous = await readFile(output, 'utf8')
-const previousAst = ts.createSourceFile(
-  output,
-  previous,
-  ts.ScriptTarget.Latest,
-  true
-)
-const showcaseDeclaration = previousAst.statements
-  .filter(ts.isVariableStatement)
-  .flatMap(statement => [...statement.declarationList.declarations])
-  .find(item => item.name.getText(previousAst) === 'relatedShowcases')
-if (!showcaseDeclaration?.initializer)
-  throw new Error('Missing local showcase data')
-const cards = showcaseDeclaration.initializer.getText(previousAst)
 await writeFile(
   output,
   await prettier.format(
-    `// vx-bot/INFO: Generated from HeroUI docs (Apache-2.0); see content/docs-react-v3/LICENSE-HeroUI.\nexport const relatedComponents: Record<string, string[]> = ${JSON.stringify(related, null, 2)}\n\nexport const relatedShowcases = ${cards}\n\nexport const componentGalleryGroups = ${JSON.stringify(galleryGroups, null, 2)}\n\nexport const componentGalleryMedia: { imageBaseUrl: string; nativeVideoBaseUrl: string; nativeVideoNames: Record<string, string> } = ${JSON.stringify(galleryMedia, null, 2)}\n`,
+    `// vx-bot/INFO: Generated from HeroUI docs (Apache-2.0); see content/docs-react-v3/LICENSE-HeroUI.\nexport const relatedComponents: Record<string, string[]> = ${JSON.stringify(related, null, 2)}\n\nexport const componentGalleryGroups = ${JSON.stringify(galleryGroups, null, 2)}\n\nexport const componentGalleryMedia: { imageBaseUrl: string; nativeVideoBaseUrl: string; nativeVideoNames: Record<string, string> } = ${JSON.stringify(galleryMedia, null, 2)}\n`,
     { ...(await prettier.resolveConfig(output)), filepath: output }
   )
 )
 console.log(
-  `Imported related-component data for ${Object.keys(related).length} components and retained local showcases`
+  `Imported related-component data for ${Object.keys(related).length} components`
 )

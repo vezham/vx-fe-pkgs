@@ -163,10 +163,6 @@ const ComponentCategory = ({
   )
 }
 
-export const ComponentsCategory = ({ category }: { category: string }) => (
-  <ComponentCategory category={category} platform="web" />
-)
-
 export const ComponentsIndex = ({
   platform
 }: {
@@ -236,9 +232,3 @@ export const NativeProComponentsCategory = ({
 }: {
   category: string
 }) => <ProComponentCategory category={category} platform="native" />
-
-export const NativeComponentsCategory = ({
-  category
-}: {
-  category: string
-}) => <ComponentCategory category={category} platform="native" />

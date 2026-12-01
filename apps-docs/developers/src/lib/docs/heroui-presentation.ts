@@ -76,27 +76,6 @@ export const relatedComponents: Record<string, string[]> = {
   typography: []
 }
 
-export const relatedShowcases = [
-  {
-    name: 'apple-iphone-disclosure',
-    title: 'Apple iPhone 17 Pro Disclosure',
-    description:
-      'Product feature showcase with disclosure groups inspired by Apple',
-    posterUrl:
-      'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/showcases/1.jpg',
-    components: ['DisclosureGroup', 'Disclosure', 'Button']
-  },
-  {
-    name: 'apple-iphone-camera-zoom',
-    title: 'Apple iPhone 17 Pro Camera Zoom',
-    description:
-      "Interactive camera zoom showcase inspired by Apple's iPhone 17 Pro",
-    posterUrl:
-      'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/showcases/2.jpg',
-    components: ['Tabs']
-  }
-]
-
 export const componentGalleryGroups = {
   web: [
     {
