@@ -8,7 +8,7 @@ import {
   Label,
 } from "@vezham/react-v3";
 
-export function WithSwatches() {
+export function WithSwatches(props: {placement?: "top" | "bottom" | "left" | "right"}) {
   const presets = [
     "#ef4444",
     "#f97316",
@@ -27,7 +27,7 @@ export function WithSwatches() {
         <ColorSwatch size="lg" />
         <Label>Brand Color</Label>
       </ColorPicker.Trigger>
-      <ColorPicker.Popover>
+      <ColorPicker.Popover {...props}>
         <ColorArea
           aria-label="Color area"
           className="max-w-full"

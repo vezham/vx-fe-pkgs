@@ -15,7 +15,7 @@ import {
 } from "@vezham/react-v3";
 import {useState} from "react";
 
-export function WithFields() {
+export function WithFields(props: {placement?: "top" | "bottom" | "left" | "right"}) {
   const [colorSpace, setColorSpace] = useState<ColorSpace>("hsl");
 
   const colorChannelsByColorSpace: Record<ColorSpace, ColorChannel[]> = {
@@ -30,7 +30,7 @@ export function WithFields() {
         <ColorSwatch size="lg" />
         <Label>Pick a color</Label>
       </ColorPicker.Trigger>
-      <ColorPicker.Popover className="max-w-62 gap-2">
+      <ColorPicker.Popover {...props} className="max-w-62 gap-2">
         <ColorArea
           className="max-w-full"
           colorSpace="hsb"

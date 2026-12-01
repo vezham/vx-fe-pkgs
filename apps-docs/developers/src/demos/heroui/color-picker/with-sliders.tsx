@@ -6,7 +6,7 @@ import type {ColorChannel, ColorSpace} from "@vezham/react-v3";
 import {ColorPicker, ColorSlider, ColorSwatch, Label, ListBox, Select} from "@vezham/react-v3";
 import {useState} from "react";
 
-export function WithSliders() {
+export function WithSliders(props: {placement?: "top" | "bottom" | "left" | "right"}) {
   const [colorSpace, setColorSpace] = useState<ColorSpace>("hsl");
 
   const colorChannelsByColorSpace: Record<ColorSpace, ColorChannel[]> = {
@@ -21,7 +21,7 @@ export function WithSliders() {
         <ColorSwatch size="lg" />
         <Label>Pick a color</Label>
       </ColorPicker.Trigger>
-      <ColorPicker.Popover className="max-w-62 gap-2 px-2 py-3">
+      <ColorPicker.Popover {...props} className="max-w-62 gap-2 px-2 py-3">
         <Select
           aria-label="Color space"
           value={colorSpace}

@@ -15,7 +15,7 @@ import {
 import {Icon} from "@iconify/react";
 import {useState} from "react";
 
-export function Controlled() {
+export function Controlled(props: {placement?: "top" | "bottom" | "left" | "right"}) {
   const [color, setColor] = useState(parseColor("#325578"));
 
   const colorPresets = [
@@ -45,7 +45,7 @@ export function Controlled() {
           <ColorSwatch size="lg" />
           <Label>Pick a color</Label>
         </ColorPicker.Trigger>
-        <ColorPicker.Popover className="gap-2">
+        <ColorPicker.Popover {...props} className="gap-2">
           <ColorSwatchPicker className="justify-center pt-2" size="xs">
             {colorPresets.map((preset) => (
               <ColorSwatchPicker.Item key={preset} color={preset}>

@@ -936,6 +936,10 @@ const videoPlayerControls = defineControls<VideoPlayerProps>()({
 
 // React Aria accepts a string here, while its exported root type preserves the
 // richer Color union. Keep the documentation-facing string contract explicit.
+const colorPickerPlacementControls = defineControls<{ placement?: 'top' | 'bottom' | 'left' | 'right' }>()({
+  placement: { type: 'enum', options: ['top', 'bottom', 'left', 'right'], default: 'bottom' }
+})
+
 const colorPickerControls = defineControls<{ defaultValue?: string }>()({
   defaultValue: { type: 'string', initial: '#0485F7' }
 })
@@ -2512,6 +2516,11 @@ export const additionalControls: Record<
   'number-field-with-format-options': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-format-options.tsx?raw') },
   'number-field-with-step': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-step.tsx?raw') },
   'number-field-with-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/with-validation.tsx?raw') },
+  'color-picker-controlled': { controls: colorPickerPlacementControls, source: () => import('@src/demos/heroui/color-picker/controlled.tsx?raw') },
+  'color-picker-custom-styles': { controls: colorPickerPlacementControls, source: () => import('@src/demos/heroui/color-picker/custom-styles.tsx?raw') },
+  'color-picker-with-fields': { controls: colorPickerPlacementControls, source: () => import('@src/demos/heroui/color-picker/with-fields.tsx?raw') },
+  'color-picker-with-sliders': { controls: colorPickerPlacementControls, source: () => import('@src/demos/heroui/color-picker/with-sliders.tsx?raw') },
+  'color-picker-with-swatches': { controls: colorPickerPlacementControls, source: () => import('@src/demos/heroui/color-picker/with-swatches.tsx?raw') },
   'input-controlled': { controls: inputControls, source: () => import('@src/demos/heroui/input/controlled.tsx?raw') },
   'input-custom-styles': { controls: inputControls, source: () => import('@src/demos/heroui/input/custom-styles.tsx?raw') },
   'input-full-width': { controls: inputControls, source: () => import('@src/demos/heroui/input/full-width.tsx?raw') },
