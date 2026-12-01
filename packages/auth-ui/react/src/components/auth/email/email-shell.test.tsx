@@ -1,0 +1,62 @@
+import { renderToReadableStream } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+
+import { EmailChangedEmail } from './email-changed'
+import { EmailVerificationEmail } from './email-verification'
+import { NewDeviceEmail } from './new-device'
+import { OtpEmail } from './otp-email'
+import { PasswordChangedEmail } from './password-changed'
+import { ResetPasswordEmail } from './reset-password'
+
+describe('email template shell', () => {
+  it.each([
+    [
+      'email changed',
+      <EmailChangedEmail {...EmailChangedEmail.PreviewProps} />
+    ],
+    [
+      'email verification',
+      <EmailVerificationEmail {...EmailVerificationEmail.PreviewProps} />
+    ],
+    ['new device', <NewDeviceEmail {...NewDeviceEmail.PreviewProps} />],
+    ['OTP', <OtpEmail {...OtpEmail.PreviewProps} />],
+    [
+      'password changed',
+      <PasswordChangedEmail {...PasswordChangedEmail.PreviewProps} />
+    ],
+    [
+      'reset password',
+      <ResetPasswordEmail {...ResetPasswordEmail.PreviewProps} />
+    ]
+  ])(
+    'renders the %s template with shared metadata and content',
+    async (_, template) => {
+      const html = await new Response(
+        await renderToReadableStream(template)
+      ).text()
+      expect(html).toContain('name="color-scheme"')
+      expect(html).toContain('name="supported-color-schemes"')
+      expect(html).toContain('bg-card')
+      expect(html).toContain('Better Auth')
+    }
+  )
+
+  it('preserves customized powered-by text and link styling', async () => {
+    const template = (
+      <EmailChangedEmail
+        poweredBy
+        localization={{
+          POWERED_BY_BETTER_AUTH: 'Made with {betterAuth} today'
+        }}
+        classNames={{ link: 'custom-link' }}
+      />
+    )
+    const html = await new Response(
+      await renderToReadableStream(template)
+    ).text()
+    expect(html).toContain('Made with')
+    expect(html).toContain('https://better-auth.com')
+    expect(html).toContain('custom-link')
+    expect(html).toContain('today')
+  })
+})
