@@ -117,7 +117,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls, calendarControls, checkboxControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, rangeCalendarControls, searchFieldControls, timeFieldControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls, checkboxControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, rangeCalendarControls, searchFieldControls, switchControls, timeFieldControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1262,6 +1262,9 @@ const datePickerValidationControls = defineControls<DatePickerProps<DateValue>>(
   isDisabled: datePickerControls.isDisabled,
   isReadOnly: datePickerControls.isReadOnly
 })
+
+const switchDisabledControls = { size: switchControls.size, isReadOnly: switchControls.isReadOnly }
+const switchSizeControls = { isDisabled: switchControls.isDisabled, isReadOnly: switchControls.isReadOnly }
 
 const searchFieldDisabledControls = { variant: searchFieldControls.variant, isInvalid: searchFieldControls.isInvalid }
 const searchFieldVariantControls = { isDisabled: searchFieldControls.isDisabled, isInvalid: searchFieldControls.isInvalid }
@@ -2426,6 +2429,20 @@ export const additionalControls: Record<
   'number-field-with-format-options': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-format-options.tsx?raw') },
   'number-field-with-step': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-step.tsx?raw') },
   'number-field-with-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/with-validation.tsx?raw') },
+  'switch-controlled': { controls: switchControls, source: () => import('@src/demos/heroui/switch/controlled.tsx?raw') },
+  'switch-custom-styles': { controls: switchControls, source: () => import('@src/demos/heroui/switch/custom-styles.tsx?raw') },
+  'switch-default-selected': { controls: switchControls, source: () => import('@src/demos/heroui/switch/default-selected.tsx?raw') },
+  'switch-disabled': { controls: switchDisabledControls, source: () => import('@src/demos/heroui/switch/disabled.tsx?raw') },
+  'switch-form': { controls: switchControls, source: () => import('@src/demos/heroui/switch/form.tsx?raw') },
+  'switch-group-horizontal': { controls: switchControls, source: () => import('@src/demos/heroui/switch/group-horizontal.tsx?raw') },
+  'switch-group': { controls: switchControls, source: () => import('@src/demos/heroui/switch/group.tsx?raw') },
+  'switch-label-position': { controls: switchControls, source: () => import('@src/demos/heroui/switch/label-position.tsx?raw') },
+  'switch-render-function': { controls: switchControls, source: () => import('@src/demos/heroui/switch/render-function.tsx?raw') },
+  'switch-render-props': { controls: switchControls, source: () => import('@src/demos/heroui/switch/render-props.tsx?raw') },
+  'switch-sizes': { controls: switchSizeControls, source: () => import('@src/demos/heroui/switch/sizes.tsx?raw') },
+  'switch-with-description': { controls: switchControls, source: () => import('@src/demos/heroui/switch/with-description.tsx?raw') },
+  'switch-with-icons': { controls: switchSizeControls, source: () => import('@src/demos/heroui/switch/with-icons.tsx?raw') },
+  'switch-without-label': { controls: switchControls, source: () => import('@src/demos/heroui/switch/without-label.tsx?raw') },
   'search-field-controlled': { controls: searchFieldControls, source: () => import('@src/demos/heroui/search-field/controlled.tsx?raw') },
   'search-field-custom-icons': { controls: searchFieldControls, source: () => import('@src/demos/heroui/search-field/custom-icons.tsx?raw') },
   'search-field-custom-styles': { controls: searchFieldVariantControls, source: () => import('@src/demos/heroui/search-field/custom-styles.tsx?raw') },

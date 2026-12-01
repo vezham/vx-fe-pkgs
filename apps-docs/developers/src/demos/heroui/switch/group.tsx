@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Switch, SwitchGroup} from "@vezham/react-v3";
+import type {SwitchProps} from "@vezham/react-v3";
 
-export function Group() {
+export function Group(props: Partial<Pick<SwitchProps, "size" | "isDisabled" | "isReadOnly">>) {
   return (
     <SwitchGroup>
-      <Switch name="notifications">
+      <Switch {...props} name="notifications">
         <Switch.Content>
           <Switch.Control>
             <Switch.Thumb />
@@ -12,7 +13,7 @@ export function Group() {
           Allow Notifications
         </Switch.Content>
       </Switch>
-      <Switch name="marketing">
+      <Switch {...props} name="marketing">
         <Switch.Content>
           <Switch.Control>
             <Switch.Thumb />
@@ -20,7 +21,7 @@ export function Group() {
           Marketing emails
         </Switch.Content>
       </Switch>
-      <Switch name="social">
+      <Switch {...props} name="social">
         <Switch.Content>
           <Switch.Control>
             <Switch.Thumb />

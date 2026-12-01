@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Switch} from "@vezham/react-v3";
+import type {SwitchProps} from "@vezham/react-v3";
 
-export function Sizes() {
+export function Sizes(props: Partial<Pick<SwitchProps, "isDisabled" | "isReadOnly">>) {
   return (
     <div className="flex gap-6">
-      <Switch size="sm">
+      <Switch {...props} size="sm">
         <Switch.Content>
           <Switch.Control>
             <Switch.Thumb />
@@ -12,7 +13,7 @@ export function Sizes() {
           Small
         </Switch.Content>
       </Switch>
-      <Switch size="md">
+      <Switch {...props} size="md">
         <Switch.Content>
           <Switch.Control>
             <Switch.Thumb />
@@ -20,7 +21,7 @@ export function Sizes() {
           Medium
         </Switch.Content>
       </Switch>
-      <Switch size="lg">
+      <Switch {...props} size="lg">
         <Switch.Content>
           <Switch.Control>
             <Switch.Thumb />

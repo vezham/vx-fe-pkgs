@@ -2,10 +2,11 @@
 "use client";
 
 import {Description, Label, Switch} from "@vezham/react-v3";
+import type {SwitchProps} from "@vezham/react-v3";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<Pick<SwitchProps, "size" | "isDisabled" | "isReadOnly">>) {
   return (
-    <Switch id="autosave">
+    <Switch {...props} id="autosave">
       <Switch.Content>
         <Switch.Control className="[--switch-control-bg-checked-hover:var(--success)] [--switch-control-bg-checked:var(--success)]">
           <Switch.Thumb />

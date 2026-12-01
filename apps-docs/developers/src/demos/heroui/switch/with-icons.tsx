@@ -14,8 +14,9 @@ import {
   VolumeSlashFill,
 } from "@gravity-ui/icons";
 import {Switch} from "@vezham/react-v3";
+import type {SwitchProps} from "@vezham/react-v3";
 
-export function WithIcons() {
+export function WithIcons(props: Partial<Pick<SwitchProps, "isDisabled" | "isReadOnly">>) {
   const icons = {
     check: {
       off: Power,
@@ -47,7 +48,7 @@ export function WithIcons() {
   return (
     <div className="flex gap-3">
       {Object.entries(icons).map(([key, value]) => (
-        <Switch key={key} defaultSelected aria-label={key} size="lg">
+        <Switch {...props} key={key} defaultSelected aria-label={key} size="lg">
           {({isSelected}) => (
             <Switch.Content>
               <Switch.Control className={isSelected ? value.selectedControlClass : ""}>

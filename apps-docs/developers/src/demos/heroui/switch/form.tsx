@@ -2,9 +2,10 @@
 "use client";
 
 import {Button, Switch, SwitchGroup} from "@vezham/react-v3";
+import type {SwitchProps} from "@vezham/react-v3";
 import React from "react";
 
-export function Form() {
+export function Form(props: Partial<Pick<SwitchProps, "size" | "isDisabled" | "isReadOnly">>) {
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.target as HTMLFormElement);
@@ -19,7 +20,7 @@ export function Form() {
   return (
     <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
       <SwitchGroup>
-        <Switch name="notifications" value="on">
+        <Switch {...props} name="notifications" value="on">
           <Switch.Content>
             <Switch.Control>
               <Switch.Thumb />
@@ -27,7 +28,7 @@ export function Form() {
             Enable notifications
           </Switch.Content>
         </Switch>
-        <Switch defaultSelected name="newsletter" value="on">
+        <Switch {...props} defaultSelected name="newsletter" value="on">
           <Switch.Content>
             <Switch.Control>
               <Switch.Thumb />
@@ -35,7 +36,7 @@ export function Form() {
             Subscribe to newsletter
           </Switch.Content>
         </Switch>
-        <Switch name="marketing" value="on">
+        <Switch {...props} name="marketing" value="on">
           <Switch.Content>
             <Switch.Control>
               <Switch.Thumb />

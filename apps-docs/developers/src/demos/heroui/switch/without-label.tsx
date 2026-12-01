@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Switch} from "@vezham/react-v3";
+import type {SwitchProps} from "@vezham/react-v3";
 
-export function WithoutLabel() {
+export function WithoutLabel(props: Partial<Pick<SwitchProps, "size" | "isDisabled" | "isReadOnly">>) {
   return (
-    <Switch aria-label="Enable notifications">
+    <Switch {...props} aria-label="Enable notifications">
       <Switch.Content>
         <Switch.Control>
           <Switch.Thumb />

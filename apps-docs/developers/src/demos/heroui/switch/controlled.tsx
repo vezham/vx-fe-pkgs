@@ -2,14 +2,15 @@
 "use client";
 
 import {Switch} from "@vezham/react-v3";
+import type {SwitchProps} from "@vezham/react-v3";
 import React from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<SwitchProps, "size" | "isDisabled" | "isReadOnly">>) {
   const [isSelected, setIsSelected] = React.useState(false);
 
   return (
     <div className="flex flex-col gap-4">
-      <Switch isSelected={isSelected} onChange={setIsSelected}>
+      <Switch {...props} isSelected={isSelected} onChange={setIsSelected}>
         <Switch.Content>
           <Switch.Control>
             <Switch.Thumb />
