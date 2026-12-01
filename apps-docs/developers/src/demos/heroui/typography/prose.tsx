@@ -1,9 +1,9 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Typography} from "@vezham/react-v3";
 
-export const Prose = () => {
+export function Prose(props: {dir?: "ltr" | "rtl" | "auto"}) {
   return (
-    <Typography.Prose className="flex max-w-xl flex-col gap-3">
+    <Typography.Prose {...props} className="flex max-w-xl flex-col gap-3">
       <h1>Prose title</h1>
       <p>
         Prose is for authored content where the markup is already semantic and HeroUI applies the
@@ -16,4 +16,4 @@ export const Prose = () => {
       </p>
     </Typography.Prose>
   );
-};
+}

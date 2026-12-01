@@ -537,6 +537,10 @@ const typographyControls = defineControls<TypographyProps>()({
   truncate: { type: 'boolean' }
 })
 
+const typographyProseControls = defineControls<{ dir?: 'ltr' | 'rtl' | 'auto' }>()({
+  dir: { type: 'enum', options: ['ltr', 'rtl', 'auto'], default: 'ltr' }
+})
+
 const nativeSelectControls = defineControls<NativeSelectProps>()({
   variant: {
     type: 'enum',
@@ -2540,6 +2544,8 @@ export const additionalControls: Record<
   'toast-expanded': { controls: toastExpandedDemoControls, source: () => import('@src/demos/heroui/toast/expanded.tsx?raw') },
   'toast-placements': { controls: toastProviderDemoControls, source: () => import('@src/demos/heroui/toast/placements.tsx?raw') },
   'typography-custom-styles': { controls: typographyControls, source: () => import('@src/demos/heroui/typography/custom-styles.tsx?raw') },
+  'typography-primitives': { controls: typographyControls, source: () => import('@src/demos/heroui/typography/primitives.tsx?raw') },
+  'typography-prose': { controls: typographyProseControls, source: () => import('@src/demos/heroui/typography/prose.tsx?raw') },
   'typography-render-props': { controls: typographyControls, source: () => import('@src/demos/heroui/typography/render-props.tsx?raw') },
   'typography-typography-scale': { controls: typographyControls, source: () => import('@src/demos/heroui/typography/typography-scale.tsx?raw') },
   'color-picker-controlled': { controls: colorPickerPlacementControls, source: () => import('@src/demos/heroui/color-picker/controlled.tsx?raw') },
