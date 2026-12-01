@@ -2,14 +2,15 @@
 "use client";
 
 import {Description, Label, Radio, RadioGroup} from "@vezham/react-v3";
+import type {RadioGroupProps} from "@vezham/react-v3";
 import React from "react";
 
-export function Uncontrolled() {
+export function Uncontrolled(props: Partial<Pick<RadioGroupProps, "variant" | "orientation" | "isDisabled" | "isInvalid">>) {
   const [selection, setSelection] = React.useState("pro");
 
   return (
     <div className="flex flex-col gap-4">
-      <RadioGroup
+      <RadioGroup {...props}
         defaultValue="pro"
         name="plan-uncontrolled"
         onChange={(nextValue) => setSelection(nextValue)}

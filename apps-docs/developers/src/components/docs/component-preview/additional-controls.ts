@@ -117,7 +117,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls, calendarControls, checkboxControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, rangeCalendarControls, searchFieldControls, switchControls, timeFieldControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls, checkboxControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, radioGroupControls, rangeCalendarControls, searchFieldControls, switchControls, timeFieldControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1262,6 +1262,10 @@ const datePickerValidationControls = defineControls<DatePickerProps<DateValue>>(
   isDisabled: datePickerControls.isDisabled,
   isReadOnly: datePickerControls.isReadOnly
 })
+
+const radioGroupDisabledControls = { variant: radioGroupControls.variant, orientation: radioGroupControls.orientation, isInvalid: radioGroupControls.isInvalid }
+const radioGroupVariantControls = { orientation: radioGroupControls.orientation, isDisabled: radioGroupControls.isDisabled, isInvalid: radioGroupControls.isInvalid }
+const radioGroupHorizontalControls = { variant: radioGroupControls.variant, isDisabled: radioGroupControls.isDisabled, isInvalid: radioGroupControls.isInvalid }
 
 const switchDisabledControls = { size: switchControls.size, isReadOnly: switchControls.isReadOnly }
 const switchSizeControls = { isDisabled: switchControls.isDisabled, isReadOnly: switchControls.isReadOnly }
@@ -2429,6 +2433,17 @@ export const additionalControls: Record<
   'number-field-with-format-options': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-format-options.tsx?raw') },
   'number-field-with-step': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-step.tsx?raw') },
   'number-field-with-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/with-validation.tsx?raw') },
+  'radio-group-controlled': { controls: radioGroupControls, source: () => import('@src/demos/heroui/radio-group/controlled.tsx?raw') },
+  'radio-group-custom-indicator': { controls: radioGroupControls, source: () => import('@src/demos/heroui/radio-group/custom-indicator.tsx?raw') },
+  'radio-group-custom-styles': { controls: radioGroupVariantControls, source: () => import('@src/demos/heroui/radio-group/custom-styles.tsx?raw') },
+  'radio-group-delivery-and-payment': { controls: radioGroupVariantControls, source: () => import('@src/demos/heroui/radio-group/delivery-and-payment.tsx?raw') },
+  'radio-group-disabled': { controls: radioGroupDisabledControls, source: () => import('@src/demos/heroui/radio-group/disabled.tsx?raw') },
+  'radio-group-horizontal': { controls: radioGroupHorizontalControls, source: () => import('@src/demos/heroui/radio-group/horizontal.tsx?raw') },
+  'radio-group-on-surface': { controls: radioGroupVariantControls, source: () => import('@src/demos/heroui/radio-group/on-surface.tsx?raw') },
+  'radio-group-render-function': { controls: radioGroupControls, source: () => import('@src/demos/heroui/radio-group/render-function.tsx?raw') },
+  'radio-group-uncontrolled': { controls: radioGroupControls, source: () => import('@src/demos/heroui/radio-group/uncontrolled.tsx?raw') },
+  'radio-group-validation': { controls: radioGroupControls, source: () => import('@src/demos/heroui/radio-group/validation.tsx?raw') },
+  'radio-group-variants': { controls: radioGroupVariantControls, source: () => import('@src/demos/heroui/radio-group/variants.tsx?raw') },
   'switch-controlled': { controls: switchControls, source: () => import('@src/demos/heroui/switch/controlled.tsx?raw') },
   'switch-custom-styles': { controls: switchControls, source: () => import('@src/demos/heroui/switch/custom-styles.tsx?raw') },
   'switch-default-selected': { controls: switchControls, source: () => import('@src/demos/heroui/switch/default-selected.tsx?raw') },

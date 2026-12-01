@@ -2,14 +2,15 @@
 "use client";
 
 import {Description, Label, Radio, RadioGroup} from "@vezham/react-v3";
+import type {RadioGroupProps} from "@vezham/react-v3";
 import React from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<RadioGroupProps, "variant" | "orientation" | "isDisabled" | "isInvalid">>) {
   const [value, setValue] = React.useState("pro");
 
   return (
     <div className="flex flex-col gap-4">
-      <RadioGroup name="plan-controlled" value={value} onChange={setValue}>
+      <RadioGroup {...props} name="plan-controlled" value={value} onChange={setValue}>
         <Label>Subscription plan</Label>
         <Radio value="starter">
           <Radio.Content>

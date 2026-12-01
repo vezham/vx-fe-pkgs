@@ -1,11 +1,12 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Description, Label, Radio, RadioGroup} from "@vezham/react-v3";
+import type {RadioGroupProps} from "@vezham/react-v3";
 
-export function Horizontal() {
+export function Horizontal(props: Partial<Pick<RadioGroupProps, "variant" | "isDisabled" | "isInvalid">>) {
   return (
     <div className="flex flex-col gap-4">
       <Label>Subscription plan</Label>
-      <RadioGroup defaultValue="pro" name="plan-orientation" orientation="horizontal">
+      <RadioGroup {...props} defaultValue="pro" name="plan-orientation" orientation="horizontal">
         <Radio value="starter">
           <Radio.Content>
             <Radio.Control>

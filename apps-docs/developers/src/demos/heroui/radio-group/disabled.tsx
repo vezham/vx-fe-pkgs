@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Description, Label, Radio, RadioGroup} from "@vezham/react-v3";
+import type {RadioGroupProps} from "@vezham/react-v3";
 
-export function Disabled() {
+export function Disabled(props: Partial<Pick<RadioGroupProps, "variant" | "orientation" | "isInvalid">>) {
   return (
-    <RadioGroup isDisabled defaultValue="pro" name="plan-disabled">
+    <RadioGroup {...props} isDisabled defaultValue="pro" name="plan-disabled">
       <Label>Subscription plan</Label>
       <Description>Plan changes are temporarily paused while we roll out updates.</Description>
       <Radio value="starter">

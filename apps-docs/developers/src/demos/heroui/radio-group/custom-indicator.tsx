@@ -2,10 +2,11 @@
 "use client";
 
 import {Description, Label, Radio, RadioGroup} from "@vezham/react-v3";
+import type {RadioGroupProps} from "@vezham/react-v3";
 
-export function CustomIndicator() {
+export function CustomIndicator(props: Partial<Pick<RadioGroupProps, "variant" | "orientation" | "isDisabled" | "isInvalid">>) {
   return (
-    <RadioGroup defaultValue="premium" name="plan-custom-indicator">
+    <RadioGroup {...props} defaultValue="premium" name="plan-custom-indicator">
       <Label>Plan selection</Label>
       <Description>Choose the plan that suits you best</Description>
       <Radio value="basic">

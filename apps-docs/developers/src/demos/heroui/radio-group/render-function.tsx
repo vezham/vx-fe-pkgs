@@ -2,10 +2,11 @@
 "use client";
 
 import {Description, Label, Radio, RadioGroup} from "@vezham/react-v3";
+import type {RadioGroupProps} from "@vezham/react-v3";
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<Pick<RadioGroupProps, "variant" | "orientation" | "isDisabled" | "isInvalid">>) {
   return (
-    <RadioGroup
+    <RadioGroup {...props}
       defaultValue="premium"
       name="plan-custom-render"
       render={(props) => <div {...props} data-custom="foo" />}

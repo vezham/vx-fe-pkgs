@@ -2,9 +2,10 @@
 "use client";
 
 import {Button, Description, FieldError, Form, Label, Radio, RadioGroup} from "@vezham/react-v3";
+import type {RadioGroupProps} from "@vezham/react-v3";
 import React from "react";
 
-export function Validation() {
+export function Validation(props: Partial<Pick<RadioGroupProps, "variant" | "orientation" | "isDisabled" | "isInvalid">>) {
   const [message, setMessage] = React.useState<string | null>(null);
 
   return (
@@ -19,7 +20,7 @@ export function Validation() {
         setMessage(`Your chosen plan is: ${value}`);
       }}
     >
-      <RadioGroup isRequired name="plan-validation">
+      <RadioGroup {...props} isRequired name="plan-validation">
         <Label>Subscription plan</Label>
         <Radio value="starter">
           <Radio.Content>

@@ -1,12 +1,13 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Description, Radio, RadioGroup} from "@vezham/react-v3";
+import type {RadioGroupProps} from "@vezham/react-v3";
 
-export function Variants() {
+export function Variants(props: Partial<Pick<RadioGroupProps, "orientation" | "isDisabled" | "isInvalid">>) {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium text-muted">Primary variant</p>
-        <RadioGroup defaultValue="option1" name="primary-plan" variant="primary">
+        <RadioGroup {...props} defaultValue="option1" name="primary-plan" variant="primary">
           <Radio value="option1">
             <Radio.Content>
               <Radio.Control>
@@ -29,7 +30,7 @@ export function Variants() {
       </div>
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium text-muted">Secondary variant</p>
-        <RadioGroup defaultValue="option1" name="secondary-plan" variant="secondary">
+        <RadioGroup {...props} defaultValue="option1" name="secondary-plan" variant="secondary">
           <Radio value="option1">
             <Radio.Content>
               <Radio.Control>

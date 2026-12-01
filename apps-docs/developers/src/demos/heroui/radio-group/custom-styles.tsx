@@ -1,5 +1,6 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Description, Label, Radio, RadioGroup} from "@vezham/react-v3";
+import type {RadioGroupProps} from "@vezham/react-v3";
 
 const options = [
   {description: "$12 billed every month", label: "Monthly", value: "monthly"},
@@ -15,9 +16,9 @@ const controlClassName =
 const indicatorClassName =
   "before:rounded-full before:bg-default group-data-[selected=true]:before:scale-50 group-data-[selected=true]:before:bg-success-foreground group-data-[selected=true]:group-data-[pressed=true]:before:scale-[0.57]";
 
-export function CustomStyles() {
+export function CustomStyles(props: Partial<Pick<RadioGroupProps, "orientation" | "isDisabled" | "isInvalid">>) {
   return (
-    <RadioGroup
+    <RadioGroup {...props}
       className="w-full max-w-sm gap-3 **:data-[slot=radio]:mt-0"
       defaultValue="yearly"
       name="billing"

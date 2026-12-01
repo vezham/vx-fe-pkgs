@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Description, Label, Radio, RadioGroup} from "@vezham/react-v3";
+import type {RadioGroupProps} from "@vezham/react-v3";
 import {Icon} from "@iconify/react";
 import clsx from "clsx";
 
-export function DeliveryAndPayment() {
+export function DeliveryAndPayment(props: Partial<Pick<RadioGroupProps, "orientation" | "isDisabled" | "isInvalid">>) {
   const deliveryOptions = [
     {
       description: "4-10 business days",
@@ -60,7 +61,7 @@ export function DeliveryAndPayment() {
       }}
     >
       <section className="flex w-full max-w-lg flex-col gap-4">
-        <RadioGroup defaultValue="express" name="delivery" variant="secondary">
+        <RadioGroup {...props} defaultValue="express" name="delivery" variant="secondary">
           <Label>Delivery method</Label>
           <div className="grid gap-x-4 md:grid-cols-3">
             {deliveryOptions.map((option) => (
@@ -86,7 +87,7 @@ export function DeliveryAndPayment() {
         </RadioGroup>
       </section>
       <section className="flex w-full max-w-lg flex-col gap-4">
-        <RadioGroup defaultValue="visa" name="payment" variant="secondary">
+        <RadioGroup {...props} defaultValue="visa" name="payment" variant="secondary">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Label>Payment method</Label>
           </div>

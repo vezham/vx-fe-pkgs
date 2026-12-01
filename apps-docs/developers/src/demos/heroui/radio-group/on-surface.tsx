@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Description, Label, Radio, RadioGroup, Surface} from "@vezham/react-v3";
+import type {RadioGroupProps} from "@vezham/react-v3";
 
-export function OnSurface() {
+export function OnSurface(props: Partial<Pick<RadioGroupProps, "orientation" | "isDisabled" | "isInvalid">>) {
   return (
     <Surface className="w-full rounded-3xl p-6">
-      <RadioGroup defaultValue="premium" name="plan-on-surface" variant="secondary">
+      <RadioGroup {...props} defaultValue="premium" name="plan-on-surface" variant="secondary">
         <Label>Plan selection</Label>
         <Description>Choose the plan that suits you best</Description>
         <Radio value="basic">
