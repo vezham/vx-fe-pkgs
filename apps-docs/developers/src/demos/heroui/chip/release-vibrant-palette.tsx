@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Chip, Separator} from "@vezham/react-v3";
+import type {ChipProps} from "@vezham/react-v3";
 
 const variants = ["primary", "secondary", "tertiary", "soft"] as const;
 const colors = ["accent", "default", "success", "warning", "danger"] as const;
 
-function ChipMatrix({isVibrant, title}: {isVibrant?: boolean; title: string}) {
+function ChipMatrix({isVibrant, title, size}: {isVibrant?: boolean; title: string; size?: ChipProps["size"]}) {
   return (
     <div className="flex flex-col gap-4" data-vibrant-palette={isVibrant ? "true" : undefined}>
       <h3 className="text-sm font-semibold text-muted">{title}</h3>
@@ -30,7 +31,7 @@ function ChipMatrix({isVibrant, title}: {isVibrant?: boolean; title: string}) {
                 className="flex shrink-0 items-center justify-center"
                 style={{width: "130px"}}
               >
-                <Chip color={color} size="md" variant={variant}>
+                <Chip color={color} size={size ?? "md"} variant={variant}>
                   <Chip.Label className="capitalize">{color}</Chip.Label>
                 </Chip>
               </div>
@@ -42,12 +43,12 @@ function ChipMatrix({isVibrant, title}: {isVibrant?: boolean; title: string}) {
   );
 }
 
-export function ChipVibrantPalette() {
+export function ChipVibrantPalette(props: Pick<ChipProps, "size">) {
   return (
     <div className="flex w-full flex-col gap-8 overflow-x-auto">
-      <ChipMatrix title="Default palette" />
+      <ChipMatrix {...props} title="Default palette" />
       <Separator />
-      <ChipMatrix isVibrant title="Vibrant palette" />
+      <ChipMatrix {...props} isVibrant title="Vibrant palette" />
     </div>
   );
 }
