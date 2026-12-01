@@ -117,7 +117,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls, calendarControls, checkboxControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, radioGroupControls, rangeCalendarControls, searchFieldControls, switchControls, timeFieldControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls, checkboxControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, radioGroupControls, rangeCalendarControls, searchFieldControls, switchControls, textFieldControls, timeFieldControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1262,6 +1262,12 @@ const datePickerValidationControls = defineControls<DatePickerProps<DateValue>>(
   isDisabled: datePickerControls.isDisabled,
   isReadOnly: datePickerControls.isReadOnly
 })
+
+const textFieldDisabledControls = { variant: textFieldControls.variant, isInvalid: textFieldControls.isInvalid, isReadOnly: textFieldControls.isReadOnly, isRequired: textFieldControls.isRequired }
+const textFieldVariantControls = { isDisabled: textFieldControls.isDisabled, isInvalid: textFieldControls.isInvalid, isReadOnly: textFieldControls.isReadOnly, isRequired: textFieldControls.isRequired }
+const textFieldRequiredControls = { variant: textFieldControls.variant, isDisabled: textFieldControls.isDisabled, isInvalid: textFieldControls.isInvalid, isReadOnly: textFieldControls.isReadOnly }
+const textFieldInvalidControls = { variant: textFieldControls.variant, isDisabled: textFieldControls.isDisabled, isReadOnly: textFieldControls.isReadOnly, isRequired: textFieldControls.isRequired }
+const textFieldValidationControls = { variant: textFieldControls.variant, isDisabled: textFieldControls.isDisabled, isReadOnly: textFieldControls.isReadOnly }
 
 const radioGroupDisabledControls = { variant: radioGroupControls.variant, orientation: radioGroupControls.orientation, isInvalid: radioGroupControls.isInvalid }
 const radioGroupVariantControls = { orientation: radioGroupControls.orientation, isDisabled: radioGroupControls.isDisabled, isInvalid: radioGroupControls.isInvalid }
@@ -2433,6 +2439,18 @@ export const additionalControls: Record<
   'number-field-with-format-options': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-format-options.tsx?raw') },
   'number-field-with-step': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-step.tsx?raw') },
   'number-field-with-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/with-validation.tsx?raw') },
+  'textfield-controlled': { controls: textFieldControls, source: () => import('@src/demos/heroui/textfield/controlled.tsx?raw') },
+  'textfield-custom-styles': { controls: textFieldControls, source: () => import('@src/demos/heroui/textfield/custom-styles.tsx?raw') },
+  'textfield-disabled': { controls: textFieldDisabledControls, source: () => import('@src/demos/heroui/textfield/disabled.tsx?raw') },
+  'textfield-full-width': { controls: textFieldValidationControls, source: () => import('@src/demos/heroui/textfield/full-width.tsx?raw') },
+  'textfield-input-types': { controls: textFieldControls, source: () => import('@src/demos/heroui/textfield/input-types.tsx?raw') },
+  'textfield-on-surface': { controls: textFieldVariantControls, source: () => import('@src/demos/heroui/textfield/on-surface.tsx?raw') },
+  'textfield-render-function': { controls: textFieldControls, source: () => import('@src/demos/heroui/textfield/render-function.tsx?raw') },
+  'textfield-required': { controls: textFieldRequiredControls, source: () => import('@src/demos/heroui/textfield/required.tsx?raw') },
+  'textfield-textarea': { controls: textFieldControls, source: () => import('@src/demos/heroui/textfield/textarea.tsx?raw') },
+  'textfield-validation': { controls: textFieldValidationControls, source: () => import('@src/demos/heroui/textfield/validation.tsx?raw') },
+  'textfield-with-description': { controls: textFieldControls, source: () => import('@src/demos/heroui/textfield/with-description.tsx?raw') },
+  'textfield-with-error': { controls: textFieldInvalidControls, source: () => import('@src/demos/heroui/textfield/with-error.tsx?raw') },
   'radio-group-controlled': { controls: radioGroupControls, source: () => import('@src/demos/heroui/radio-group/controlled.tsx?raw') },
   'radio-group-custom-indicator': { controls: radioGroupControls, source: () => import('@src/demos/heroui/radio-group/custom-indicator.tsx?raw') },
   'radio-group-custom-styles': { controls: radioGroupVariantControls, source: () => import('@src/demos/heroui/radio-group/custom-styles.tsx?raw') },

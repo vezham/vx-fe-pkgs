@@ -2,20 +2,21 @@
 "use client";
 
 import {Description, Input, Label, TextArea, TextField} from "@vezham/react-v3";
+import type {TextFieldProps} from "@vezham/react-v3";
 import React from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<TextFieldProps, "variant" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   const [name, setName] = React.useState("");
   const [bio, setBio] = React.useState("");
 
   return (
     <div className="flex w-full max-w-64 flex-col gap-4">
-      <TextField name="name" value={name} onChange={setName}>
+      <TextField {...props} name="name" value={name} onChange={setName}>
         <Label>Display name</Label>
         <Input placeholder="Jane" />
         <Description>Characters: {name.length}</Description>
       </TextField>
-      <TextField name="bio" value={bio} onChange={setBio}>
+      <TextField {...props} name="bio" value={bio} onChange={setBio}>
         <Label>Bio</Label>
         <TextArea placeholder="Tell us about yourself..." />
         <Description>Characters: {bio.length} / 200</Description>

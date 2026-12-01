@@ -1,30 +1,31 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Input, Label, TextField} from "@vezham/react-v3";
+import type {TextFieldProps} from "@vezham/react-v3";
 
-export function InputTypes() {
+export function InputTypes(props: Partial<Pick<TextFieldProps, "variant" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   return (
     <div className="flex w-full max-w-64 flex-col gap-4">
-      <TextField name="password" type="password">
+      <TextField {...props} name="password" type="password">
         <Label>Password</Label>
         <Input placeholder="••••••••" />
       </TextField>
 
-      <TextField name="age" type="number">
+      <TextField {...props} name="age" type="number">
         <Label>Age</Label>
         <Input max="150" min="0" placeholder="21" />
       </TextField>
 
-      <TextField name="email" type="email">
+      <TextField {...props} name="email" type="email">
         <Label>Email</Label>
         <Input placeholder="user@example.com" />
       </TextField>
 
-      <TextField name="website" type="url">
+      <TextField {...props} name="website" type="url">
         <Label>Website</Label>
         <Input placeholder="https://example.com" />
       </TextField>
 
-      <TextField name="phone" type="tel">
+      <TextField {...props} name="phone" type="tel">
         <Label>Phone</Label>
         <Input placeholder="+1 (555) 000-0000" />
       </TextField>

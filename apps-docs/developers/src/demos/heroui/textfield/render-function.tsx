@@ -2,10 +2,11 @@
 "use client";
 
 import {Input, Label, TextField} from "@vezham/react-v3";
+import type {TextFieldProps} from "@vezham/react-v3";
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<Pick<TextFieldProps, "variant" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
   return (
-    <TextField
+    <TextField {...props}
       className="w-full max-w-64"
       name="email"
       render={(props) => <div {...props} data-custom="foo" />}

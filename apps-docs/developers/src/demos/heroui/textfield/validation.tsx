@@ -2,9 +2,10 @@
 "use client";
 
 import {Description, FieldError, Input, Label, TextArea, TextField} from "@vezham/react-v3";
+import type {TextFieldProps} from "@vezham/react-v3";
 import React from "react";
 
-export function Validation() {
+export function Validation(props: Partial<Pick<TextFieldProps, "variant" | "isDisabled" | "isReadOnly">>) {
   const [username, setUsername] = React.useState("");
   const [bio, setBio] = React.useState("");
 
@@ -13,7 +14,7 @@ export function Validation() {
 
   return (
     <div className="flex w-full max-w-64 flex-col gap-4">
-      <TextField
+      <TextField {...props}
         isRequired
         isInvalid={isUsernameInvalid}
         name="username"
@@ -29,7 +30,7 @@ export function Validation() {
         )}
       </TextField>
 
-      <TextField isRequired isInvalid={isBioInvalid} name="bio" value={bio} onChange={setBio}>
+      <TextField {...props} isRequired isInvalid={isBioInvalid} name="bio" value={bio} onChange={setBio}>
         <Label>Bio</Label>
         <TextArea placeholder="Tell us about yourself..." />
         {isBioInvalid ? (
