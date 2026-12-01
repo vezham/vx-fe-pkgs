@@ -4,7 +4,7 @@
 import type {DateValue} from "@internationalized/date";
 
 import {DateField, Description, FieldError, Label} from "@vezham/react-v3";
-import type {DateFieldProps, DateValue} from "@vezham/react-v3";
+import type {DateFieldProps} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 import {useState} from "react";
 

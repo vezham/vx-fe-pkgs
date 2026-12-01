@@ -4,7 +4,7 @@
 import type {DateValue} from "@internationalized/date";
 
 import {Button, Calendar, DateField, DatePicker, Description, Label} from "@vezham/react-v3";
-import type {DatePickerProps, DateValue} from "@vezham/react-v3";
+import type {DatePickerProps} from "@vezham/react-v3";
 import {getLocalTimeZone, today} from "@internationalized/date";
 import {useState} from "react";
 

@@ -5,7 +5,7 @@ import type {DateValue} from "@internationalized/date";
 
 import {CircleQuestion} from "@gravity-ui/icons";
 import {DateField, Label, ListBox, Select, Tooltip} from "@vezham/react-v3";
-import type {DateFieldProps, DateValue} from "@vezham/react-v3";
+import type {DateFieldProps} from "@vezham/react-v3";
 import {parseDate, parseZonedDateTime} from "@internationalized/date";
 import {useState} from "react";
 

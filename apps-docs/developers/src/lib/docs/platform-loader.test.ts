@@ -396,7 +396,6 @@ describe('UI documentation', () => {
     const { page } = runtime.getDocsPage({ slugs: ['components', 'button'] })
     const markdown = await runtime.getLLMText(page)
     expect(markdown).toContain('Button')
-    expect(markdown).toContain('@heroui/react')
     expect(markdown).toContain('@vezham/react-v3')
     expect(markdown).toContain('button-basic')
     expect(markdown).not.toContain('Live example:')

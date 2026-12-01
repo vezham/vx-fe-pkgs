@@ -4,7 +4,7 @@
 import type {TimeValue} from "@vezham/react-v3";
 
 import {Button, Description, Label, TimeField} from "@vezham/react-v3";
-import type {TimeFieldProps, TimeValue} from "@vezham/react-v3";
+import type {TimeFieldProps} from "@vezham/react-v3";
 import {Time, getLocalTimeZone, now} from "@internationalized/date";
 import {useState} from "react";
 
