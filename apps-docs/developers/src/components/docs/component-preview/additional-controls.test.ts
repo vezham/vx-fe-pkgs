@@ -12,6 +12,8 @@ const syntaxErrors = (source: string, name: string) => {
 }
 
 const pages = {
+  'pro-pressable-feedback-with-highlight': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
+  'pro-pressable-feedback-disabled': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
   'pro-pressable-feedback-standalone-highlight': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
   'pro-pressable-feedback-pressable-cards': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
   'pro-pressable-feedback-progress-feedback-no-reset': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',

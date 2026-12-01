@@ -760,6 +760,10 @@ const feedbackDisabledControls = defineControls<{ isDisabled?: boolean }>()({
   isDisabled: { type: 'boolean' }
 })
 
+const feedbackInitiallyDisabledControls = defineControls<{ isDisabled?: boolean }>()({
+  isDisabled: { type: 'boolean', initial: true }
+})
+
 const highlightControls = defineControls<{ className?: string }>()({
   className: { type: 'string', placeholder: 'CSS classes' }
 })
@@ -3164,6 +3168,8 @@ export const additionalControls: Record<
   'pro-pressable-feedback-with-ripple': { controls: rippleControls, source: () => import('@src/demos/heroui-pro/pressable-feedback/with-ripple.tsx?raw') },
   'pro-pressable-feedback-pressable-cards': { controls: rippleControls, source: () => import('@src/demos/heroui-pro/pressable-feedback/pressable-cards.tsx?raw') },
   'pro-pressable-feedback-standalone-highlight': { controls: highlightControls, source: () => import('@src/demos/heroui-pro/pressable-feedback/standalone-highlight.tsx?raw') },
+  'pro-pressable-feedback-disabled': { controls: feedbackInitiallyDisabledControls, source: () => import('@src/demos/heroui-pro/pressable-feedback/disabled.tsx?raw') },
+  'pro-pressable-feedback-with-highlight': { controls: highlightControls, source: () => import('@src/demos/heroui-pro/pressable-feedback/with-highlight.tsx?raw') },
   'pro-pressable-feedback-hold-confirm-callback': { controls: holdFeedbackControls, source: () => import('@src/demos/heroui-pro/pressable-feedback/hold-confirm-callback.tsx?raw') },
   'pro-pressable-feedback-progress-feedback-callback': { controls: progressFeedbackControls, source: () => import('@src/demos/heroui-pro/pressable-feedback/progress-feedback-callback.tsx?raw') },
   'pro-pressable-feedback-hold-confirm-durations': { controls: feedbackDisabledControls, source: () => import('@src/demos/heroui-pro/pressable-feedback/hold-confirm-durations.tsx?raw') },
