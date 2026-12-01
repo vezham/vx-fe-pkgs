@@ -2,15 +2,16 @@
 "use client";
 
 import {Description, FieldError, Label, SearchField} from "@vezham/react-v3";
+import type {SearchFieldProps} from "@vezham/react-v3";
 import React from "react";
 
-export function WithValidation() {
+export function WithValidation(props: Partial<Pick<SearchFieldProps, "variant" | "isDisabled">>) {
   const [value, setValue] = React.useState("");
   const isInvalid = value.length > 0 && value.length < 3;
 
   return (
     <div className="flex flex-col gap-4">
-      <SearchField isRequired isInvalid={isInvalid} name="search" value={value} onChange={setValue}>
+      <SearchField {...props} isRequired isInvalid={isInvalid} name="search" value={value} onChange={setValue}>
         <Label>Search</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />

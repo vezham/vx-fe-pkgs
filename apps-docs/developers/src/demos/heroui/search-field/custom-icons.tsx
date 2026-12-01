@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Description, Label, SearchField} from "@vezham/react-v3";
+import type {SearchFieldProps} from "@vezham/react-v3";
 
-export function CustomIcons() {
+export function CustomIcons(props: Partial<Pick<SearchFieldProps, "variant" | "isDisabled" | "isInvalid">>) {
   return (
     <div className="flex flex-col gap-4">
-      <SearchField name="search-custom">
+      <SearchField {...props} name="search-custom">
         <Label>Search (Custom Icons)</Label>
         <SearchField.Group>
           <SearchField.SearchIcon>

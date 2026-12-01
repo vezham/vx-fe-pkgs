@@ -2,9 +2,10 @@
 "use client";
 
 import {Button, Description, FieldError, Form, Label, SearchField, Spinner} from "@vezham/react-v3";
+import type {SearchFieldProps} from "@vezham/react-v3";
 import React from "react";
 
-export function FormExample() {
+export function FormExample(props: Partial<Pick<SearchFieldProps, "variant" | "isDisabled">>) {
   const [value, setValue] = React.useState("");
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const MIN_LENGTH = 3;
@@ -29,7 +30,7 @@ export function FormExample() {
 
   return (
     <Form className="flex w-[280px] flex-col gap-4" onSubmit={handleSubmit}>
-      <SearchField isRequired isInvalid={isInvalid} name="search" value={value} onChange={setValue}>
+      <SearchField {...props} isRequired isInvalid={isInvalid} name="search" value={value} onChange={setValue}>
         <Label>Search products</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />

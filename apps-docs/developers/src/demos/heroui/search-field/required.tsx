@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Description, Label, SearchField} from "@vezham/react-v3";
+import type {SearchFieldProps} from "@vezham/react-v3";
 
-export function Required() {
+export function Required(props: Partial<Pick<SearchFieldProps, "variant" | "isDisabled" | "isInvalid">>) {
   return (
     <div className="flex flex-col gap-4">
-      <SearchField isRequired name="search">
+      <SearchField {...props} isRequired name="search">
         <Label>Search</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
@@ -12,7 +13,7 @@ export function Required() {
           <SearchField.ClearButton />
         </SearchField.Group>
       </SearchField>
-      <SearchField isRequired name="search-query">
+      <SearchField {...props} isRequired name="search-query">
         <Label>Search query</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />

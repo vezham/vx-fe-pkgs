@@ -2,10 +2,11 @@
 "use client";
 
 import {Label, SearchField} from "@vezham/react-v3";
+import type {SearchFieldProps} from "@vezham/react-v3";
 
-export function RenderFunction() {
+export function RenderFunction(props: Partial<Pick<SearchFieldProps, "variant" | "isDisabled" | "isInvalid">>) {
   return (
-    <SearchField name="search" render={(props) => <div {...props} data-custom="foo" />}>
+    <SearchField {...props} name="search" render={(props) => <div {...props} data-custom="foo" />}>
       <Label>Search</Label>
       <SearchField.Group>
         <SearchField.SearchIcon />

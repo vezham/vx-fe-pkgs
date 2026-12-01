@@ -2,9 +2,10 @@
 "use client";
 
 import {Description, Kbd, Label, SearchField} from "@vezham/react-v3";
+import type {SearchFieldProps} from "@vezham/react-v3";
 import React from "react";
 
-export function WithKeyboardShortcut() {
+export function WithKeyboardShortcut(props: Partial<Pick<SearchFieldProps, "variant" | "isDisabled" | "isInvalid">>) {
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [value, setValue] = React.useState("");
 
@@ -33,7 +34,7 @@ export function WithKeyboardShortcut() {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <SearchField name="search" value={value} onChange={setValue}>
+        <SearchField {...props} name="search" value={value} onChange={setValue}>
           <Label>Search</Label>
           <SearchField.Group>
             <SearchField.SearchIcon />

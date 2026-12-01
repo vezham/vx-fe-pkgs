@@ -2,14 +2,15 @@
 "use client";
 
 import {Button, Description, Label, SearchField} from "@vezham/react-v3";
+import type {SearchFieldProps} from "@vezham/react-v3";
 import React from "react";
 
-export function Controlled() {
+export function Controlled(props: Partial<Pick<SearchFieldProps, "variant" | "isDisabled" | "isInvalid">>) {
   const [value, setValue] = React.useState("");
 
   return (
     <div className="flex flex-col gap-4">
-      <SearchField name="search" value={value} onChange={setValue}>
+      <SearchField {...props} name="search" value={value} onChange={setValue}>
         <Label>Search</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />

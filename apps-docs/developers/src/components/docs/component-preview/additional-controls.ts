@@ -117,7 +117,7 @@ import type { BentoCardProps } from '@vezham/react/layouts/bento'
 import type { CardGalleryCardProps } from '@vezham/react/layouts/card-gallery'
 
 import { type DemoControls, defineControls } from './demo-controls'
-import { buttonControls, calendarControls, checkboxControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, rangeCalendarControls, timeFieldControls } from '@src/demos/heroui/controls'
+import { buttonControls, calendarControls, checkboxControls, dateFieldControls, datePickerControls, dateRangePickerControls, numberFieldControls, rangeCalendarControls, searchFieldControls, timeFieldControls } from '@src/demos/heroui/controls'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -1262,6 +1262,10 @@ const datePickerValidationControls = defineControls<DatePickerProps<DateValue>>(
   isDisabled: datePickerControls.isDisabled,
   isReadOnly: datePickerControls.isReadOnly
 })
+
+const searchFieldDisabledControls = { variant: searchFieldControls.variant, isInvalid: searchFieldControls.isInvalid }
+const searchFieldVariantControls = { isDisabled: searchFieldControls.isDisabled, isInvalid: searchFieldControls.isInvalid }
+const searchFieldValidationControls = { variant: searchFieldControls.variant, isDisabled: searchFieldControls.isDisabled }
 
 const checkboxDisabledControls = { variant: checkboxControls.variant, isIndeterminate: checkboxControls.isIndeterminate, isInvalid: checkboxControls.isInvalid }
 const checkboxInvalidControls = { variant: checkboxControls.variant, isDisabled: checkboxControls.isDisabled, isIndeterminate: checkboxControls.isIndeterminate }
@@ -2422,6 +2426,20 @@ export const additionalControls: Record<
   'number-field-with-format-options': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-format-options.tsx?raw') },
   'number-field-with-step': { controls: numberFieldControls, source: () => import('@src/demos/heroui/number-field/with-step.tsx?raw') },
   'number-field-with-validation': { controls: numberFieldValidationControls, source: () => import('@src/demos/heroui/number-field/with-validation.tsx?raw') },
+  'search-field-controlled': { controls: searchFieldControls, source: () => import('@src/demos/heroui/search-field/controlled.tsx?raw') },
+  'search-field-custom-icons': { controls: searchFieldControls, source: () => import('@src/demos/heroui/search-field/custom-icons.tsx?raw') },
+  'search-field-custom-styles': { controls: searchFieldVariantControls, source: () => import('@src/demos/heroui/search-field/custom-styles.tsx?raw') },
+  'search-field-disabled': { controls: searchFieldDisabledControls, source: () => import('@src/demos/heroui/search-field/disabled.tsx?raw') },
+  'search-field-form-example': { controls: searchFieldValidationControls, source: () => import('@src/demos/heroui/search-field/form-example.tsx?raw') },
+  'search-field-full-width': { controls: searchFieldControls, source: () => import('@src/demos/heroui/search-field/full-width.tsx?raw') },
+  'search-field-on-surface': { controls: searchFieldVariantControls, source: () => import('@src/demos/heroui/search-field/on-surface.tsx?raw') },
+  'search-field-render-function': { controls: searchFieldControls, source: () => import('@src/demos/heroui/search-field/render-function.tsx?raw') },
+  'search-field-required': { controls: searchFieldControls, source: () => import('@src/demos/heroui/search-field/required.tsx?raw') },
+  'search-field-validation': { controls: searchFieldValidationControls, source: () => import('@src/demos/heroui/search-field/validation.tsx?raw') },
+  'search-field-variants': { controls: searchFieldVariantControls, source: () => import('@src/demos/heroui/search-field/variants.tsx?raw') },
+  'search-field-with-description': { controls: searchFieldControls, source: () => import('@src/demos/heroui/search-field/with-description.tsx?raw') },
+  'search-field-with-keyboard-shortcut': { controls: searchFieldControls, source: () => import('@src/demos/heroui/search-field/with-keyboard-shortcut.tsx?raw') },
+  'search-field-with-validation': { controls: searchFieldValidationControls, source: () => import('@src/demos/heroui/search-field/with-validation.tsx?raw') },
   'checkbox-controlled': { controls: checkboxControls, source: () => import('@src/demos/heroui/checkbox/controlled.tsx?raw') },
   'checkbox-custom-indicator': { controls: checkboxIndeterminateControls, source: () => import('@src/demos/heroui/checkbox/custom-indicator.tsx?raw') },
   'checkbox-custom-styles': { controls: checkboxControls, source: () => import('@src/demos/heroui/checkbox/custom-styles.tsx?raw') },

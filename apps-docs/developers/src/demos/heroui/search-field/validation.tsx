@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {FieldError, Label, SearchField} from "@vezham/react-v3";
+import type {SearchFieldProps} from "@vezham/react-v3";
 
-export function Validation() {
+export function Validation(props: Partial<Pick<SearchFieldProps, "variant" | "isDisabled">>) {
   return (
     <div className="flex flex-col gap-4">
-      <SearchField isInvalid isRequired name="search" value="ab">
+      <SearchField {...props} isInvalid isRequired name="search" value="ab">
         <Label>Search</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
@@ -13,7 +14,7 @@ export function Validation() {
         </SearchField.Group>
         <FieldError>Search query must be at least 3 characters</FieldError>
       </SearchField>
-      <SearchField isInvalid name="search-invalid">
+      <SearchField {...props} isInvalid name="search-invalid">
         <Label>Search</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />

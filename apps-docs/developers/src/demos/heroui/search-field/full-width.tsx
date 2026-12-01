@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Label, SearchField} from "@vezham/react-v3";
+import type {SearchFieldProps} from "@vezham/react-v3";
 
-export function FullWidth() {
+export function FullWidth(props: Partial<Pick<SearchFieldProps, "variant" | "isDisabled" | "isInvalid">>) {
   return (
     <div className="w-[400px] space-y-4">
-      <SearchField fullWidth name="search">
+      <SearchField {...props} fullWidth name="search">
         <Label>Search</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />

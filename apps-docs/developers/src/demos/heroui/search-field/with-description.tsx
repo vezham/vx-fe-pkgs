@@ -1,10 +1,11 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
 import {Description, Label, SearchField} from "@vezham/react-v3";
+import type {SearchFieldProps} from "@vezham/react-v3";
 
-export function WithDescription() {
+export function WithDescription(props: Partial<Pick<SearchFieldProps, "variant" | "isDisabled" | "isInvalid">>) {
   return (
     <div className="flex flex-col gap-4">
-      <SearchField name="search">
+      <SearchField {...props} name="search">
         <Label>Search products</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
@@ -13,7 +14,7 @@ export function WithDescription() {
         </SearchField.Group>
         <Description>Enter keywords to search for products</Description>
       </SearchField>
-      <SearchField name="search-users">
+      <SearchField {...props} name="search-users">
         <Label>Search users</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
