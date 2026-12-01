@@ -12,6 +12,11 @@ const syntaxErrors = (source: string, name: string) => {
 }
 
 const pages = {
+  'react-install-tabs-development': 'docs-react/web/components/(utilities)/install-tabs.mdx',
+  'react-video-player-themed': 'docs-react/web/components/(media)/video-player.mdx',
+  'react-brand-channels': 'docs-react/web/components/(navigation)/brand.mdx',
+  'react-brand-link': 'docs-react/web/components/(navigation)/brand.mdx',
+  'react-brand-logo-sizes': 'docs-react/web/components/(navigation)/brand.mdx',
   'pro-pressable-feedback-with-highlight': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
   'pro-pressable-feedback-disabled': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',
   'pro-pressable-feedback-standalone-highlight': 'docs-react-pro-v3/web/components/(feedback)/pressable-feedback.mdx',

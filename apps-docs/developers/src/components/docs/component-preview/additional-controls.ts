@@ -194,6 +194,9 @@ const brandControls = defineControls<BrandProps>()({
   logoSize: { type: 'number', default: 20, min: 12, max: 48, step: 1 }
 })
 
+const brandLogoControls = defineControls<BrandProps>()({ logoSize: brandControls.logoSize })
+const brandChannelControls = defineControls<BrandProps>()({ channel: brandControls.channel })
+
 const chartControls = (initial: number) =>
   defineControls<{ height?: number }>()({
     height: {
@@ -838,6 +841,11 @@ const pendingButtonControls = {
 const installTabsControls = defineControls<InstallTabsProps>()({
   dev: { type: 'boolean' },
   showIcons: { type: 'boolean', default: true }
+})
+
+const developmentInstallTabsControls = defineControls<InstallTabsProps>()({
+  dev: { type: 'boolean', initial: true },
+  showIcons: { type: 'boolean', default: true, initial: false }
 })
 
 const videoPlayerControls = defineControls<VideoPlayerProps>()({
@@ -2746,14 +2754,19 @@ export const additionalControls: Record<
     controls: brandControls,
     source: () => import('@src/demos/react/brand/default.tsx?raw')
   },
+  'react-brand-channels': { controls: brandLogoControls, source: () => import('@src/demos/react/brand/channels.tsx?raw') },
+  'react-brand-link': { controls: brandControls, source: () => import('@src/demos/react/brand/link.tsx?raw') },
+  'react-brand-logo-sizes': { controls: brandChannelControls, source: () => import('@src/demos/react/brand/logo-sizes.tsx?raw') },
   'react-install-tabs-default': {
     controls: installTabsControls,
     source: () => import('@src/demos/react/install-tabs/default.tsx?raw')
   },
+  'react-install-tabs-development': { controls: developmentInstallTabsControls, source: () => import('@src/demos/react/install-tabs/development.tsx?raw') },
   'react-video-player-default': {
     controls: videoPlayerControls,
     source: () => import('@src/demos/react/video-player/default.tsx?raw')
   },
+  'react-video-player-themed': { controls: videoPlayerControls, source: () => import('@src/demos/react/video-player/themed.tsx?raw') },
   'color-picker-basic': {
     controls: colorPickerControls,
     source: () => import('@src/demos/heroui/color-picker/basic.tsx?raw')

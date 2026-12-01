@@ -2,8 +2,9 @@ import { useState } from 'react'
 
 import { Button } from '@vezham/react-v3'
 import { VideoPlayer } from '@vezham/react/components/video-player'
+import type { VideoPlayerProps } from '@vezham/react/components/video-player'
 
-export const Themed = () => {
+export const Themed = (props: Partial<Pick<VideoPlayerProps, 'autoPlay' | 'controls' | 'muted' | 'loop'>>) => {
   const [theme, setTheme] = useState<'light' | 'dark'>('light')
 
   return (
@@ -21,6 +22,7 @@ export const Themed = () => {
         theme={theme}
         autoPlay={false}
         muted
+        {...props}
       />
     </div>
   )
