@@ -4,7 +4,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { createRouter } from '@vezham/start/router/tanstack'
 
 import { routeTree } from '../../routeTree.gen'
-import { assertIsolatedExample } from './isolated-example'
+import { assertIsolatedExample, readExampleControls } from './isolated-example'
 
 const animations = Object.getOwnPropertyDescriptor(
   Element.prototype,
@@ -37,6 +37,14 @@ const renderExample = async (name: string) => {
 }
 
 describe('standalone notebook examples', () => {
+  it('accepts only registered, valid controls from the example URL', () => {
+    const query = (value: unknown) => `?demoControls=${encodeURIComponent(JSON.stringify(value))}`
+    expect(readExampleControls('react-notebook-default', query({ tabMode: 'sidebar', unknown: true })))
+      .toEqual({ tabMode: 'sidebar' })
+    expect(readExampleControls('react-notebook-default', query({ tabMode: 'invalid' }))).toEqual({})
+    expect(readExampleControls('react-notebook-default', '?demoControls=%7B')).toEqual({})
+  })
+
   it('navigates between pages and selects the containing section', async () => {
     const router = await renderExample('react-notebook-default')
     fireEvent.click(screen.getByRole('link', { name: 'Installation' }))
