@@ -116,7 +116,7 @@ export function DeveloperSettings(props: Partial<Pick<ItemCardGroupProps, "layou
         </ItemCardGroup>
       </ItemCardGroup>
 
-      <ItemCardGroup variant="transparent">
+      <ItemCardGroup {...props} variant="transparent">
         <ItemCardGroup.Header className="mb-1 px-1.5">
           <ItemCardGroup.Title>Integrations</ItemCardGroup.Title>
         </ItemCardGroup.Header>
