@@ -1,7 +1,7 @@
 import type { AuthMutationOptions } from '../../lib/auth-mutation-options'
 import type { OrganizationAuthClient } from './organization-auth-client'
+import { organizationMemberMutationMeta } from './organization-member-mutation-meta'
 import { organizationMutationKeys } from './organization-mutation-keys'
-import { organizationQueryKeys } from './organization-query-keys'
 
 export type RemoveMemberParams<
   TAuthClient extends OrganizationAuthClient = OrganizationAuthClient
@@ -35,12 +35,6 @@ export function removeMemberOptions<TAuthClient extends OrganizationAuthClient>(
   return {
     mutationKey,
     mutationFn,
-    meta: {
-      awaits: [
-        organizationQueryKeys.members.all(userId),
-        organizationQueryKeys.fullDetails(userId)
-      ],
-      invalidates: [organizationQueryKeys.lists(userId)]
-    }
+    meta: organizationMemberMutationMeta(userId, false)
   } as AuthMutationOptions<typeof mutationFn>
 }

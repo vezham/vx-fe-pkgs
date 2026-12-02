@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 import {
   getAuthLinkURL,
@@ -72,27 +72,24 @@ export const ResetPassword = ({ className, variant }: ResetPasswordProps) => {
   const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] =
     useState(false)
 
-  useEffect(() => {
-    const searchParams = new URLSearchParams(window.location.search)
-    const token = searchParams.get('token')
-
+  const getResetToken = useCallback(() => {
+    const token = new URLSearchParams(window.location.search).get('token')
     if (!token) {
       toast.danger(localization.auth.invalidResetPasswordToken)
       navigate({ to: signInURL })
     }
+    return token
   }, [localization.auth.invalidResetPasswordToken, navigate, signInURL])
+
+  useEffect(() => {
+    getResetToken()
+  }, [getResetToken])
 
   const form = useAuthForm({
     defaultValues: { confirmPassword: '', password: '' },
     onSubmit: async ({ value }) => {
-      const searchParams = new URLSearchParams(window.location.search)
-      const token = searchParams.get('token')
-
-      if (!token) {
-        toast.danger(localization.auth.invalidResetPasswordToken)
-        navigate({ to: signInURL })
-        return
-      }
+      const token = getResetToken()
+      if (!token) return
 
       try {
         await resetPassword({ token, newPassword: value.password })

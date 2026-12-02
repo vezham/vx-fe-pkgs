@@ -6,14 +6,8 @@ import { apiKeyPlugin } from '@vezham/auth-ui-core/plugins/api-key'
 import { useAuth, useAuthPlugin } from '@vezham/auth-ui-react'
 import { useDeleteApiKey } from '@vezham/auth-ui-react/plugins/api-key'
 import { Key } from '@vezham/icons-react'
-import {
-  AlertDialog,
-  Button,
-  Input,
-  Label,
-  Spinner,
-  TextField
-} from '@vezham/react-v3'
+
+import { DeleteCredentialDialog } from '../../delete-credential-dialog'
 
 export type DeleteApiKeyDialogProps = {
   isOpen: boolean
@@ -40,57 +34,23 @@ export const DeleteApiKeyDialog = ({
   )
 
   return (
-    <AlertDialog.Backdrop isOpen={isOpen} onOpenChange={onOpenChange}>
-      <AlertDialog.Container>
-        <AlertDialog.Dialog>
-          <AlertDialog.CloseTrigger />
-
-          <AlertDialog.Header>
-            <AlertDialog.Icon status="danger">
-              <Key size={16} />
-            </AlertDialog.Icon>
-
-            <AlertDialog.Heading>
-              {apiKeyLocalization.deleteApiKey}
-            </AlertDialog.Heading>
-          </AlertDialog.Header>
-
-          <AlertDialog.Body className="flex flex-col gap-4 overflow-visible">
-            <p className="text-muted text-sm">
-              {apiKeyLocalization.deleteApiKeyWarning}
-            </p>
-
-            <TextField
-              value={preview}
-              className="font-mono text-xs"
-              variant="secondary">
-              <Label>{apiKey.name || apiKeyLocalization.apiKey}</Label>
-
-              <Input readOnly className="font-mono text-xs" />
-            </TextField>
-          </AlertDialog.Body>
-
-          <AlertDialog.Footer>
-            <Button slot="close" variant="tertiary" isDisabled={isDeleting}>
-              {localization.settings.cancel}
-            </Button>
-
-            <Button
-              variant="danger"
-              onPress={() =>
-                deleteApiKey({
-                  keyId: apiKey.id,
-                  ...(organizationId ? { configId: 'organization' } : {})
-                })
-              }
-              isPending={isDeleting}>
-              {isDeleting && <Spinner color="current" size="sm" />}
-
-              {apiKeyLocalization.deleteApiKey}
-            </Button>
-          </AlertDialog.Footer>
-        </AlertDialog.Dialog>
-      </AlertDialog.Container>
-    </AlertDialog.Backdrop>
+    <DeleteCredentialDialog
+      cancelLabel={localization.settings.cancel}
+      credentialLabel={apiKey.name || apiKeyLocalization.apiKey}
+      credentialValue={preview}
+      icon={<Key size={16} />}
+      monospace
+      onDelete={() =>
+        deleteApiKey({
+          keyId: apiKey.id,
+          ...(organizationId ? { configId: 'organization' } : {})
+        })
+      }
+      title={apiKeyLocalization.deleteApiKey}
+      warning={apiKeyLocalization.deleteApiKeyWarning}
+      isOpen={isOpen}
+      isPending={isDeleting}
+      onOpenChange={onOpenChange}
+    />
   )
 }

@@ -1,7 +1,7 @@
 import type { AuthMutationOptions } from '../../lib/auth-mutation-options'
 import type { OrganizationAuthClient } from './organization-auth-client'
+import { organizationMemberMutationMeta } from './organization-member-mutation-meta'
 import { organizationMutationKeys } from './organization-mutation-keys'
-import { organizationQueryKeys } from './organization-query-keys'
 
 export type LeaveOrganizationParams<
   TAuthClient extends OrganizationAuthClient = OrganizationAuthClient
@@ -34,15 +34,6 @@ export function leaveOrganizationOptions<
   return {
     mutationKey,
     mutationFn,
-    meta: {
-      awaits: [
-        organizationQueryKeys.members.all(userId),
-        organizationQueryKeys.fullDetails(userId)
-      ],
-      invalidates: [
-        organizationQueryKeys.lists(userId),
-        organizationQueryKeys.activeOrganizations(userId)
-      ]
-    }
+    meta: organizationMemberMutationMeta(userId, true)
   } as AuthMutationOptions<typeof mutationFn>
 }
