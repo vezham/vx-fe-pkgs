@@ -1,3 +1,136 @@
+## 27.1.0 (2026-12-02)
+
+### 🚀 Features
+
+- **developers:** add docs app ([dbf6c969](https://github.com/vezham/vx-fe-pkgs/commit/dbf6c969))
+- **developers:** add React component docs ([27c90176](https://github.com/vezham/vx-fe-pkgs/commit/27c90176))
+- **developers:** group auth docs navigation ([83c087a5](https://github.com/vezham/vx-fe-pkgs/commit/83c087a5))
+- **developers:** add interactive demo controls ([4d6e04c8](https://github.com/vezham/vx-fe-pkgs/commit/4d6e04c8))
+- **developers:** refine preview controls ([9b294c10](https://github.com/vezham/vx-fe-pkgs/commit/9b294c10))
+- **developers:** use published icon assets ([a814b251](https://github.com/vezham/vx-fe-pkgs/commit/a814b251))
+- **developers:** add interactive demo controls ([d8a133f3](https://github.com/vezham/vx-fe-pkgs/commit/d8a133f3))
+- **developers:** add feedback demo controls ([027c2fa1](https://github.com/vezham/vx-fe-pkgs/commit/027c2fa1))
+- **developers:** add react demo controls ([f689fae7](https://github.com/vezham/vx-fe-pkgs/commit/f689fae7))
+- **developers:** add sheet demo controls ([cdfb1f55](https://github.com/vezham/vx-fe-pkgs/commit/cdfb1f55))
+- **developers:** add autocomplete demo controls ([d21ead9d](https://github.com/vezham/vx-fe-pkgs/commit/d21ead9d))
+- **developers:** add combobox demo controls ([4acacaa7](https://github.com/vezham/vx-fe-pkgs/commit/4acacaa7))
+- **developers:** add select demo controls ([4a5703c6](https://github.com/vezham/vx-fe-pkgs/commit/4a5703c6))
+- **developers:** add calendar demo controls ([51da72f7](https://github.com/vezham/vx-fe-pkgs/commit/51da72f7))
+- **developers:** add range calendar demo controls ([c93b01f9](https://github.com/vezham/vx-fe-pkgs/commit/c93b01f9))
+- **developers:** add date field demo controls ([3d94d651](https://github.com/vezham/vx-fe-pkgs/commit/3d94d651))
+- **developers:** add time field demo controls ([7b5e9624](https://github.com/vezham/vx-fe-pkgs/commit/7b5e9624))
+- **developers:** add date picker demo controls ([df5a9042](https://github.com/vezham/vx-fe-pkgs/commit/df5a9042))
+- **developers:** add date range picker controls ([a4252832](https://github.com/vezham/vx-fe-pkgs/commit/a4252832))
+- **developers:** add number field demo controls ([45432430](https://github.com/vezham/vx-fe-pkgs/commit/45432430))
+- **developers:** add checkbox demo controls ([e0c5254a](https://github.com/vezham/vx-fe-pkgs/commit/e0c5254a))
+- **developers:** add search field demo controls ([07058b13](https://github.com/vezham/vx-fe-pkgs/commit/07058b13))
+- **developers:** add switch demo controls ([97217b5b](https://github.com/vezham/vx-fe-pkgs/commit/97217b5b))
+- **developers:** add radio group demo controls ([3d43c7eb](https://github.com/vezham/vx-fe-pkgs/commit/3d43c7eb))
+- **developers:** add text field demo controls ([1c8ef473](https://github.com/vezham/vx-fe-pkgs/commit/1c8ef473))
+- **developers:** add color field demo controls ([37d57cf5](https://github.com/vezham/vx-fe-pkgs/commit/37d57cf5))
+- **developers:** add toggle group demo controls ([0dfdbc1b](https://github.com/vezham/vx-fe-pkgs/commit/0dfdbc1b))
+- **developers:** add swatch picker demo controls ([ebf6e448](https://github.com/vezham/vx-fe-pkgs/commit/ebf6e448))
+- **developers:** add color area and swatch demo controls ([564088a4](https://github.com/vezham/vx-fe-pkgs/commit/564088a4))
+- **developers:** add color slider demo controls ([17be54c3](https://github.com/vezham/vx-fe-pkgs/commit/17be54c3))
+- **developers:** add progress and meter demo controls ([6a7bd26d](https://github.com/vezham/vx-fe-pkgs/commit/6a7bd26d))
+- **developers:** add overlay demo controls ([bf15bf95](https://github.com/vezham/vx-fe-pkgs/commit/bf15bf95))
+- **developers:** add input and control demo panels ([ce852208](https://github.com/vezham/vx-fe-pkgs/commit/ce852208))
+- **developers:** add color picker popover controls ([05951915](https://github.com/vezham/vx-fe-pkgs/commit/05951915))
+- **developers:** add typography demo controls ([e41ca068](https://github.com/vezham/vx-fe-pkgs/commit/e41ca068))
+- **developers:** add toast provider demo controls ([8138be7f](https://github.com/vezham/vx-fe-pkgs/commit/8138be7f))
+- **developers:** add toast timing controls ([ef7f18f3](https://github.com/vezham/vx-fe-pkgs/commit/ef7f18f3))
+- **developers:** complete release demo control registrations ([db3c6ae4](https://github.com/vezham/vx-fe-pkgs/commit/db3c6ae4))
+- **developers:** add typography primitive controls ([a4a819b3](https://github.com/vezham/vx-fe-pkgs/commit/a4a819b3))
+- **developers:** add streamdown demo controls ([ab37a4e4](https://github.com/vezham/vx-fe-pkgs/commit/ab37a4e4))
+- **developers:** add isolated notebook demo controls ([bc686606](https://github.com/vezham/vx-fe-pkgs/commit/bc686606))
+- **react:** add configurable brand component ([d550e5fe](https://github.com/vezham/vx-fe-pkgs/commit/d550e5fe))
+- **react:** add shared docs components ([7a412159](https://github.com/vezham/vx-fe-pkgs/commit/7a412159))
+- **react:** add shared install and card layouts ([e1553c8f](https://github.com/vezham/vx-fe-pkgs/commit/e1553c8f))
+- **start:** set default notebook sidebar ([9efd4180](https://github.com/vezham/vx-fe-pkgs/commit/9efd4180))
+
+### 🩹 Fixes
+
+- **auth-ui:** stabilize SSR and locale UI ([0bbe5115](https://github.com/vezham/vx-fe-pkgs/commit/0bbe5115))
+- **auth-ui/core:** stabilize recovery and auth flows ([38d6bd60](https://github.com/vezham/vx-fe-pkgs/commit/38d6bd60))
+- **core/react,developers:** fix auth and tabs ([9a7ef804](https://github.com/vezham/vx-fe-pkgs/commit/9a7ef804))
+- **developers:** infer component link types ([0263ec92](https://github.com/vezham/vx-fe-pkgs/commit/0263ec92))
+- **developers:** preserve control defaults and example source ([d365015d](https://github.com/vezham/vx-fe-pkgs/commit/d365015d))
+- **developers:** align control documentation and types ([f1d027a7](https://github.com/vezham/vx-fe-pkgs/commit/f1d027a7))
+- **developers:** read isolated controls from router state ([23ec73e5](https://github.com/vezham/vx-fe-pkgs/commit/23ec73e5))
+- **developers:** satisfy lint and render arrow demos ([05a438f2](https://github.com/vezham/vx-fe-pkgs/commit/05a438f2))
+- **developers:** stabilize preview and app tests ([ef10f183](https://github.com/vezham/vx-fe-pkgs/commit/ef10f183))
+- **developers:** resolve preview audit findings ([09d6a065](https://github.com/vezham/vx-fe-pkgs/commit/09d6a065))
+- **developers,react:** clean up unused exports ([3d1aed7e](https://github.com/vezham/vx-fe-pkgs/commit/3d1aed7e))
+- **start:** group docs sidebar sections ([a39e154a](https://github.com/vezham/vx-fe-pkgs/commit/a39e154a))
+- **start:** preserve docs router location types ([1fa7f9a7](https://github.com/vezham/vx-fe-pkgs/commit/1fa7f9a7))
+
+### 🔥 Performance
+
+- **developers:** defer code highlighting ([4371b2ca](https://github.com/vezham/vx-fe-pkgs/commit/4371b2ca))
+
+### 💅 Refactors
+
+- **auth:** extract auth UI components ([a0eb261a](https://github.com/vezham/vx-fe-pkgs/commit/a0eb261a))
+- **auth-ui/core:** share auth mutation and email helpers ([c409f702](https://github.com/vezham/vx-fe-pkgs/commit/c409f702))
+- **auth-ui/react:** reuse email logos and theme preview shapes ([d6e70bb8](https://github.com/vezham/vx-fe-pkgs/commit/d6e70bb8))
+- **developers:** remove unused docs exports ([4f512693](https://github.com/vezham/vx-fe-pkgs/commit/4f512693))
+- **react:** share email layout components ([33db3c88](https://github.com/vezham/vx-fe-pkgs/commit/33db3c88))
+- **react:** share auth form and security notice ([76191c37](https://github.com/vezham/vx-fe-pkgs/commit/76191c37))
+- **react:** reuse auth email field ([2cc6dff8](https://github.com/vezham/vx-fe-pkgs/commit/2cc6dff8))
+- **react:** share auth password validation ([182873ea](https://github.com/vezham/vx-fe-pkgs/commit/182873ea))
+- **react:** reuse auth email and query utilities ([afe086ab](https://github.com/vezham/vx-fe-pkgs/commit/afe086ab))
+- **react:** share auth email actions and pagination ([9e10f4df](https://github.com/vezham/vx-fe-pkgs/commit/9e10f4df))
+- **react:** share forgot password form ([0a59e955](https://github.com/vezham/vx-fe-pkgs/commit/0a59e955))
+- **react:** share sign in password field ([20c9217c](https://github.com/vezham/vx-fe-pkgs/commit/20c9217c))
+- **react:** share notebook navigation and tree filtering ([f147b2a2](https://github.com/vezham/vx-fe-pkgs/commit/f147b2a2))
+- **react:** share auth form fields and role selector ([5e0dc1b3](https://github.com/vezham/vx-fe-pkgs/commit/5e0dc1b3))
+- **react:** share auth recovery fields and email text ([80a3758b](https://github.com/vezham/vx-fe-pkgs/commit/80a3758b))
+- **react:** share password controls and docs settings ([108da9d1](https://github.com/vezham/vx-fe-pkgs/commit/108da9d1))
+- **react:** share auth email and confirmation fields ([4cab9687](https://github.com/vezham/vx-fe-pkgs/commit/4cab9687))
+- **react:** share image preparation and demo parsing ([8292f898](https://github.com/vezham/vx-fe-pkgs/commit/8292f898))
+- **react:** share profile and selection fields ([5ca71bbd](https://github.com/vezham/vx-fe-pkgs/commit/5ca71bbd))
+- **react:** share auth social options ([dab3f964](https://github.com/vezham/vx-fe-pkgs/commit/dab3f964))
+- **react:** share credential deletion and reset handling ([f08120f8](https://github.com/vezham/vx-fe-pkgs/commit/f08120f8))
+- **react:** share organization filters and sso inputs ([24fda38a](https://github.com/vezham/vx-fe-pkgs/commit/24fda38a))
+- **react:** share auth card shell ([e7b1577b](https://github.com/vezham/vx-fe-pkgs/commit/e7b1577b))
+- **react:** share calendar and auth utilities ([c196363d](https://github.com/vezham/vx-fe-pkgs/commit/c196363d))
+- **react:** share auth email and navigation prompts ([185a1662](https://github.com/vezham/vx-fe-pkgs/commit/185a1662))
+- **react:** share auth activity and verification handling ([40607cd3](https://github.com/vezham/vx-fe-pkgs/commit/40607cd3))
+- **react:** share password recovery form ([98fe8dc4](https://github.com/vezham/vx-fe-pkgs/commit/98fe8dc4))
+- **react:** share email and password controls ([27854dfd](https://github.com/vezham/vx-fe-pkgs/commit/27854dfd))
+- **react:** share auth select and dialog controls ([5d05141c](https://github.com/vezham/vx-fe-pkgs/commit/5d05141c))
+- **react:** share sign in form fields ([f003b547](https://github.com/vezham/vx-fe-pkgs/commit/f003b547))
+- **react:** organize admin dialog state ([b67bb68a](https://github.com/vezham/vx-fe-pkgs/commit/b67bb68a))
+- **react:** share additional input and role column ([18c3cff1](https://github.com/vezham/vx-fe-pkgs/commit/18c3cff1))
+- **react:** share auth email fields and validation ([26758130](https://github.com/vezham/vx-fe-pkgs/commit/26758130))
+- **react:** share remaining auth and notebook components ([863cb09a](https://github.com/vezham/vx-fe-pkgs/commit/863cb09a))
+- **start:** share locale and markdown route handlers ([4e455605](https://github.com/vezham/vx-fe-pkgs/commit/4e455605))
+- **start:** share docs section and table utilities ([7ca2d1f0](https://github.com/vezham/vx-fe-pkgs/commit/7ca2d1f0))
+
+### 📖 Documentation
+
+- **developers:** split auth docs section ([d49d6aa8](https://github.com/vezham/vx-fe-pkgs/commit/d49d6aa8))
+- **developers:** import HeroUI documentation ([35e9c80a](https://github.com/vezham/vx-fe-pkgs/commit/35e9c80a))
+
+### 🏡 Chore
+
+- **developers:** update docs project files ([1231cba8](https://github.com/vezham/vx-fe-pkgs/commit/1231cba8))
+- **developers:** sync docs pro ([fd062987](https://github.com/vezham/vx-fe-pkgs/commit/fd062987))
+- **developers:** sync docs v3 ([b4ff29d5](https://github.com/vezham/vx-fe-pkgs/commit/b4ff29d5))
+
+### ✅ Tests
+
+- **developers:** cover isolated notebook controls ([c2b3a9d5](https://github.com/vezham/vx-fe-pkgs/commit/c2b3a9d5))
+- **playground-docs:** check localized language label ([b4e0c59a](https://github.com/vezham/vx-fe-pkgs/commit/b4e0c59a))
+
+### 🎨 Styles
+
+- **developers:** format docs and demo code ([1fdb56a5](https://github.com/vezham/vx-fe-pkgs/commit/1fdb56a5))
+
+### ❤️ Thank You
+
+- vx-vigneshwaran
+
 ## 27.0.1 (2026-11-18)
 
 ### 🏡 Chore
