@@ -34,6 +34,8 @@ import {
   Input,
   InputGroup,
   Label,
+  ListBox,
+  Select,
   Skeleton,
   Spinner,
   TextField
@@ -274,6 +276,36 @@ const AuthFormValidatedInput = ({
       />
       <AuthFormFieldError />
     </TextField>
+  )
+}
+
+const AuthFormStringSelect = ({
+  children,
+  isDisabled,
+  label
+}: {
+  children: ReactNode
+  isDisabled: boolean
+  label: string
+}) => {
+  const field = useFieldContext<string>()
+  return (
+    <Select
+      value={field.state.value}
+      onChange={value => field.handleChange(value == null ? '' : String(value))}
+      fullWidth
+      isDisabled={isDisabled}
+      name={field.name}
+      variant="secondary">
+      <Label>{label}</Label>
+      <Select.Trigger>
+        <Select.Value />
+        <Select.Indicator />
+      </Select.Trigger>
+      <Select.Popover>
+        <ListBox>{children}</ListBox>
+      </Select.Popover>
+    </Select>
   )
 }
 
@@ -535,6 +567,7 @@ export const { useAppForm: useAuthForm } = createFormHook({
     AuthFormPasswordField,
     AuthFormProfileName,
     AuthFormRememberMe,
+    AuthFormStringSelect,
     AuthFormValidatedInput,
     AuthFormTextField
   },

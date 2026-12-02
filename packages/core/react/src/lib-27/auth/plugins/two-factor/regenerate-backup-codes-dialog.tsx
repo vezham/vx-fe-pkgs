@@ -7,6 +7,7 @@ import { useGenerateBackupCodes } from '@vezham/auth-ui-react/plugins/two-factor
 import { Key } from '@vezham/icons-react'
 import { AlertDialog, Button, toast } from '@vezham/react-v3'
 
+import { AuthDialogHeader } from '../../auth-dialog-header'
 import { useAuthForm } from '../../auth-form'
 import { useTwoFactorPasswordRequirement } from '../../lib/use-two-factor-password'
 import { BackupCodes } from './backup-codes'
@@ -81,15 +82,10 @@ export const RegenerateBackupCodesDialog = ({
             <form.AuthFormRoot>
               <AlertDialog.CloseTrigger />
 
-              <AlertDialog.Header>
-                <AlertDialog.Icon status="default">
-                  <Key size={16} />
-                </AlertDialog.Icon>
-
-                <AlertDialog.Heading>
-                  {twoFactorLocalization.backupCodes}
-                </AlertDialog.Heading>
-              </AlertDialog.Header>
+              <AuthDialogHeader
+                icon={<Key size={16} />}
+                title={twoFactorLocalization.backupCodes}
+              />
 
               <AlertDialog.Body className="overflow-visible">
                 {codes.length ? (

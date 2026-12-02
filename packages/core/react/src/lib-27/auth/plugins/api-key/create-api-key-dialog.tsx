@@ -15,10 +15,10 @@ import {
   Input,
   Label,
   ListBox,
-  Select,
   TextField
 } from '@vezham/react-v3'
 
+import { AuthDialogHeader } from '../../auth-dialog-header'
 import { useAuthForm } from '../../auth-form'
 import { NewApiKeyDialog } from './new-api-key-dialog'
 
@@ -120,15 +120,10 @@ export const CreateApiKeyDialog = ({
               <form.AuthFormRoot>
                 <AlertDialog.CloseTrigger />
 
-                <AlertDialog.Header>
-                  <AlertDialog.Icon status="default">
-                    <Key size={16} />
-                  </AlertDialog.Icon>
-
-                  <AlertDialog.Heading>
-                    {apiKeyLocalization.createApiKey}
-                  </AlertDialog.Heading>
-                </AlertDialog.Header>
+                <AuthDialogHeader
+                  icon={<Key size={16} />}
+                  title={apiKeyLocalization.createApiKey}
+                />
 
                 <AlertDialog.Body className="overflow-visible">
                   <p className="text-muted text-sm">
@@ -160,36 +155,19 @@ export const CreateApiKeyDialog = ({
                     {availableConfigurations.length > 0 && (
                       <form.AppField name="configId">
                         {field => (
-                          <Select
-                            value={field.state.value}
-                            onChange={value =>
-                              field.handleChange(
-                                value == null ? '' : String(value)
-                              )
-                            }
-                            fullWidth
+                          <field.AuthFormStringSelect
                             isDisabled={isCreating}
-                            name={field.name}
-                            variant="secondary">
-                            <Label>{apiKeyLocalization.configuration}</Label>
-                            <Select.Trigger>
-                              <Select.Value />
-                              <Select.Indicator />
-                            </Select.Trigger>
-                            <Select.Popover>
-                              <ListBox>
-                                {availableConfigurations.map(configuration => (
-                                  <ListBox.Item
-                                    id={configuration.id}
-                                    key={configuration.id}
-                                    textValue={configuration.label}>
-                                    {configuration.label}
-                                    <ListBox.ItemIndicator />
-                                  </ListBox.Item>
-                                ))}
-                              </ListBox>
-                            </Select.Popover>
-                          </Select>
+                            label={apiKeyLocalization.configuration}>
+                            {availableConfigurations.map(configuration => (
+                              <ListBox.Item
+                                id={configuration.id}
+                                key={configuration.id}
+                                textValue={configuration.label}>
+                                {configuration.label}
+                                <ListBox.ItemIndicator />
+                              </ListBox.Item>
+                            ))}
+                          </field.AuthFormStringSelect>
                         )}
                       </form.AppField>
                     )}
@@ -197,54 +175,35 @@ export const CreateApiKeyDialog = ({
                     {keyExpiration ? (
                       <form.AppField name="expiration">
                         {field => (
-                          <Select
-                            value={field.state.value}
-                            onChange={value =>
-                              field.handleChange(
-                                value == null ? '' : String(value)
-                              )
-                            }
-                            fullWidth
+                          <field.AuthFormStringSelect
                             isDisabled={isCreating}
-                            name={field.name}
-                            variant="secondary">
-                            <Label>{apiKeyLocalization.expiration}</Label>
+                            label={apiKeyLocalization.expiration}>
+                            {keyExpiration.intervals.map(days => (
+                              <ListBox.Item
+                                id={String(days)}
+                                key={days}
+                                textValue={`${days.toLocaleString(locale.languageTag)} ${
+                                  days === 1
+                                    ? apiKeyLocalization.day
+                                    : apiKeyLocalization.days
+                                }`}>
+                                {days.toLocaleString(locale.languageTag)}{' '}
+                                {days === 1
+                                  ? apiKeyLocalization.day
+                                  : apiKeyLocalization.days}
+                                <ListBox.ItemIndicator />
+                              </ListBox.Item>
+                            ))}
 
-                            <Select.Trigger>
-                              <Select.Value />
-                              <Select.Indicator />
-                            </Select.Trigger>
-
-                            <Select.Popover>
-                              <ListBox>
-                                {keyExpiration.intervals.map(days => (
-                                  <ListBox.Item
-                                    id={String(days)}
-                                    key={days}
-                                    textValue={`${days.toLocaleString(locale.languageTag)} ${
-                                      days === 1
-                                        ? apiKeyLocalization.day
-                                        : apiKeyLocalization.days
-                                    }`}>
-                                    {days.toLocaleString(locale.languageTag)}{' '}
-                                    {days === 1
-                                      ? apiKeyLocalization.day
-                                      : apiKeyLocalization.days}
-                                    <ListBox.ItemIndicator />
-                                  </ListBox.Item>
-                                ))}
-
-                                {keyExpiration.allowNever ? (
-                                  <ListBox.Item
-                                    id="never"
-                                    textValue={apiKeyLocalization.never}>
-                                    {apiKeyLocalization.never}
-                                    <ListBox.ItemIndicator />
-                                  </ListBox.Item>
-                                ) : null}
-                              </ListBox>
-                            </Select.Popover>
-                          </Select>
+                            {keyExpiration.allowNever ? (
+                              <ListBox.Item
+                                id="never"
+                                textValue={apiKeyLocalization.never}>
+                                {apiKeyLocalization.never}
+                                <ListBox.ItemIndicator />
+                              </ListBox.Item>
+                            ) : null}
+                          </field.AuthFormStringSelect>
                         )}
                       </form.AppField>
                     ) : null}
