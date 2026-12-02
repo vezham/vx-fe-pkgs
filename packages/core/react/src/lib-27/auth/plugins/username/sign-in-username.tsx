@@ -38,10 +38,10 @@ import {
 } from '@vezham/react-v3'
 
 import { isAuthFormFieldInvalid, useAuthForm } from '../../auth-form'
-import { FieldSeparator } from '../../field-separator'
+import { AuthSocialOptions } from '../../auth-social-options'
 import { useSignInContinuation } from '../../lib/use-sign-in-continuation'
 import { getAuthPasswordValidators } from '../../password-validation'
-import { ProviderButtons, type SocialLayout } from '../../provider-buttons'
+import type { SocialLayout } from '../../provider-buttons'
 import { ReauthenticationNotice } from '../../reauthentication'
 import { LastUsedBadge } from '../last-login-method/last-used-badge'
 
@@ -120,17 +120,15 @@ const renderSignInUsernameCard = ({
     </Card.Header>
 
     <Card.Content className="gap-4">
-      {socialPosition === 'top' && (
-        <>
-          {hasSocialProviders && (
-            <ProviderButtons socialLayout={socialLayout} view="signIn" />
-          )}
-
-          {showSeparator && (
-            <FieldSeparator>{localization.auth.or}</FieldSeparator>
-          )}
-        </>
-      )}
+      <AuthSocialOptions
+        isVisible={socialPosition === 'top'}
+        position="top"
+        separatorLabel={localization.auth.or}
+        showProviders={hasSocialProviders}
+        showSeparator={Boolean(showSeparator)}
+        socialLayout={socialLayout}
+        view="signIn"
+      />
 
       {emailAndPassword?.enabled && (
         <form.AppForm>
@@ -239,17 +237,15 @@ const renderSignInUsernameCard = ({
         </form.AppForm>
       )}
 
-      {socialPosition === 'bottom' && (
-        <>
-          {showSeparator && (
-            <FieldSeparator>{localization.auth.or}</FieldSeparator>
-          )}
-
-          {hasSocialProviders && (
-            <ProviderButtons socialLayout={socialLayout} view="signIn" />
-          )}
-        </>
-      )}
+      <AuthSocialOptions
+        isVisible={socialPosition === 'bottom'}
+        position="bottom"
+        separatorLabel={localization.auth.or}
+        showProviders={hasSocialProviders}
+        showSeparator={Boolean(showSeparator)}
+        socialLayout={socialLayout}
+        view="signIn"
+      />
     </Card.Content>
 
     <Card.Footer className="flex-col gap-3">

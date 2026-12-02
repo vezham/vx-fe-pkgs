@@ -37,14 +37,14 @@ import {
   isAuthFormFieldInvalid,
   useAuthForm
 } from './auth-form'
-import { FieldSeparator } from './field-separator'
+import { AuthSocialOptions } from './auth-social-options'
 import { PasswordStrengthMeter } from './password-strength-meter'
 import {
   getAuthConfirmPasswordValidators,
   getAuthPasswordValidators
 } from './password-validation'
 import { PasswordVisibilityToggle } from './password-visibility-toggle'
-import { ProviderButtons, type SocialLayout } from './provider-buttons'
+import type { SocialLayout } from './provider-buttons'
 
 export type SignUpProps = {
   className?: string
@@ -333,45 +333,6 @@ const SignUpConfirmPasswordField = ({
   </TextField>
 )
 
-const SignUpSocialOptions = ({
-  isVisible,
-  position,
-  separatorLabel,
-  showProviders,
-  showSeparator,
-  socialLayout
-}: {
-  isVisible: boolean
-  position: 'top' | 'bottom'
-  separatorLabel: string
-  showProviders: boolean
-  showSeparator: boolean
-  socialLayout?: SocialLayout
-}) =>
-  isVisible ? (
-    <>
-      {position === 'top' ? (
-        <>
-          {showProviders && (
-            <ProviderButtons socialLayout={socialLayout} view="signUp" />
-          )}
-          {showSeparator ? (
-            <FieldSeparator>{separatorLabel}</FieldSeparator>
-          ) : null}
-        </>
-      ) : (
-        <>
-          {showSeparator ? (
-            <FieldSeparator>{separatorLabel}</FieldSeparator>
-          ) : null}
-          {showProviders && (
-            <ProviderButtons socialLayout={socialLayout} view="signUp" />
-          )}
-        </>
-      )}
-    </>
-  ) : null
-
 const SignUpFooter = ({
   href,
   labels
@@ -512,7 +473,8 @@ export const SignUp = ({
       </Card.Header>
 
       <Card.Content className="gap-4">
-        <SignUpSocialOptions
+        <AuthSocialOptions
+          view="signUp"
           isVisible={socialPosition === 'top'}
           position="top"
           separatorLabel={localization.auth.or}
@@ -636,7 +598,8 @@ export const SignUp = ({
           </form.AppForm>
         )}
 
-        <SignUpSocialOptions
+        <AuthSocialOptions
+          view="signUp"
           isVisible={socialPosition === 'bottom'}
           position="bottom"
           separatorLabel={localization.auth.or}

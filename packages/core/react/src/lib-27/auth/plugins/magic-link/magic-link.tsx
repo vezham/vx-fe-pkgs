@@ -9,8 +9,8 @@ import { useSignInMagicLink } from '@vezham/auth-ui-react/plugins/magic-link'
 import { Card, type CardProps, Description, Link, cn } from '@vezham/react-v3'
 
 import { getAuthEmailValidators, useAuthForm } from '../../auth-form'
-import { FieldSeparator } from '../../field-separator'
-import { ProviderButtons, type SocialLayout } from '../../provider-buttons'
+import { AuthSocialOptions } from '../../auth-social-options'
+import type { SocialLayout } from '../../provider-buttons'
 import { ReauthenticationNotice } from '../../reauthentication'
 import { MAGIC_LINK_SENT_STORAGE_KEY } from './magic-link-sent'
 
@@ -91,17 +91,15 @@ export const MagicLink = ({
       </Card.Header>
 
       <Card.Content className="gap-4">
-        {socialPosition === 'top' && (
-          <>
-            {!!socialProviders?.length && (
-              <ProviderButtons socialLayout={socialLayout} view="magicLink" />
-            )}
-
-            {showSeparator && (
-              <FieldSeparator>{localization.auth.or}</FieldSeparator>
-            )}
-          </>
-        )}
+        <AuthSocialOptions
+          isVisible={socialPosition === 'top'}
+          position="top"
+          separatorLabel={localization.auth.or}
+          showProviders={Boolean(socialProviders?.length)}
+          showSeparator={Boolean(showSeparator)}
+          socialLayout={socialLayout}
+          view="magicLink"
+        />
 
         <form.AppForm>
           <form.AuthFormRoot
@@ -141,17 +139,15 @@ export const MagicLink = ({
           </form.AuthFormRoot>
         </form.AppForm>
 
-        {socialPosition === 'bottom' && (
-          <>
-            {showSeparator && (
-              <FieldSeparator>{localization.auth.or}</FieldSeparator>
-            )}
-
-            {!!socialProviders?.length && (
-              <ProviderButtons socialLayout={socialLayout} view="magicLink" />
-            )}
-          </>
-        )}
+        <AuthSocialOptions
+          isVisible={socialPosition === 'bottom'}
+          position="bottom"
+          separatorLabel={localization.auth.or}
+          showProviders={Boolean(socialProviders?.length)}
+          showSeparator={Boolean(showSeparator)}
+          socialLayout={socialLayout}
+          view="magicLink"
+        />
       </Card.Content>
 
       {emailAndPassword?.enabled && (

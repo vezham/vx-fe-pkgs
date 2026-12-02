@@ -29,11 +29,11 @@ import {
 } from '@vezham/react-v3'
 
 import { isAuthFormFieldInvalid, useAuthForm } from './auth-form'
-import { FieldSeparator } from './field-separator'
+import { AuthSocialOptions } from './auth-social-options'
 import { useSignInContinuation } from './lib/use-sign-in-continuation'
 import { getAuthPasswordValidators } from './password-validation'
 import { LastUsedBadge } from './plugins/last-login-method/last-used-badge'
-import { ProviderButtons, type SocialLayout } from './provider-buttons'
+import type { SocialLayout } from './provider-buttons'
 import { ReauthenticationNotice } from './reauthentication'
 
 export interface SignInProps {
@@ -168,17 +168,15 @@ export const SignIn = ({
       </Card.Header>
 
       <Card.Content className="gap-4">
-        {socialPosition === 'top' && (
-          <>
-            {!!socialProviders?.length && (
-              <ProviderButtons socialLayout={socialLayout} view="signIn" />
-            )}
-
-            {showSeparator && (
-              <FieldSeparator>{localization.auth.or}</FieldSeparator>
-            )}
-          </>
-        )}
+        <AuthSocialOptions
+          isVisible={socialPosition === 'top'}
+          position="top"
+          separatorLabel={localization.auth.or}
+          showProviders={Boolean(socialProviders?.length)}
+          showSeparator={Boolean(showSeparator)}
+          socialLayout={socialLayout}
+          view="signIn"
+        />
 
         {emailAndPassword?.enabled && (
           <form.AppForm>
@@ -286,17 +284,15 @@ export const SignIn = ({
           </form.AppForm>
         )}
 
-        {socialPosition === 'bottom' && (
-          <>
-            {showSeparator && (
-              <FieldSeparator>{localization.auth.or}</FieldSeparator>
-            )}
-
-            {!!socialProviders?.length && (
-              <ProviderButtons socialLayout={socialLayout} view="signIn" />
-            )}
-          </>
-        )}
+        <AuthSocialOptions
+          isVisible={socialPosition === 'bottom'}
+          position="bottom"
+          separatorLabel={localization.auth.or}
+          showProviders={Boolean(socialProviders?.length)}
+          showSeparator={Boolean(showSeparator)}
+          socialLayout={socialLayout}
+          view="signIn"
+        />
       </Card.Content>
 
       <SignInFooter
