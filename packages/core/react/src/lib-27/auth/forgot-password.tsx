@@ -1,12 +1,12 @@
-import { getViewURL, validateEmailAddress } from '@vezham/auth-ui-core'
+import { getViewURL } from '@vezham/auth-ui-core'
 import {
   useAuth,
   useFetchOptions,
   useRequestPasswordReset
 } from '@vezham/auth-ui-react'
-import { Card, type CardProps, Description, Link, cn } from '@vezham/react-v3'
+import type { CardProps } from '@vezham/react-v3'
 
-import { useAuthForm } from './auth-form'
+import { ForgotPasswordForm } from './forgot-password-form'
 import { RESET_LINK_SENT_STORAGE_KEY } from './reset-link-sent'
 
 export type ForgotPasswordProps = {
@@ -50,88 +50,30 @@ export const ForgotPassword = ({ className, variant }: ForgotPasswordProps) => {
       }
     })
 
-  const form = useAuthForm({
-    defaultValues: { email: '' },
-    onSubmit: async ({ value }) =>
-      requestPasswordReset({
-        email: value.email,
-        redirectTo: getViewURL(
-          baseURL,
-          basePaths.auth,
-          viewPaths.auth.resetPassword
-        ),
-        fetchOptions
-      })
-  })
-
   const Captcha = plugins.find(plugin =>
     Boolean(plugin.captchaComponent)
   )?.captchaComponent
 
   return (
-    <Card
-      className={cn('w-full max-w-sm gap-4 md:p-6', className)}
-      variant={variant}>
-      <Card.Header>
-        <Card.Title className="mb-1 text-xl font-semibold">
-          {localization.auth.forgotPassword}
-        </Card.Title>
-      </Card.Header>
-
-      <Card.Content className="gap-4">
-        <form.AppForm>
-          <form.AuthFormRoot
-            className="flex flex-col gap-4"
-            serverErrorMessage={localization.errors.generic}>
-            <form.AppField
-              name="email"
-              validators={{
-                onChange: ({ value }) =>
-                  validateEmailAddress(value, {
-                    invalidMessage: localization.auth.invalidEmail,
-                    requiredMessage: localization.auth.fieldRequired
-                  })
-              }}>
-              {field => (
-                <field.AuthFormTextField
-                  type="email"
-                  autoComplete="email"
-                  isDisabled={isPending}
-                  label={localization.auth.email}
-                  inputProps={{
-                    placeholder: localization.auth.emailPlaceholder,
-                    required: true,
-                    variant: variant === 'transparent' ? 'primary' : 'secondary'
-                  }}
-                />
-              )}
-            </form.AppField>
-
-            {Captcha && <div className="flex justify-center">{Captcha}</div>}
-
-            <div className="flex flex-col gap-3">
-              <form.AuthFormSubmitButton
-                isPending={isPending}
-                className="w-full"
-                isDisabled={isPending}>
-                {localization.auth.sendResetLink}
-              </form.AuthFormSubmitButton>
-            </div>
-            <form.AuthFormServerError />
-          </form.AuthFormRoot>
-        </form.AppForm>
-      </Card.Content>
-
-      <Card.Footer className="flex-col gap-3">
-        <Description className="text-sm">
-          {localization.auth.rememberYourPassword}{' '}
-          <Link
-            href={`${basePaths.auth}/${viewPaths.auth.signIn}`}
-            className="text-accent decoration-accent-hover no-underline hover:underline">
-            {localization.auth.signIn}
-          </Link>
-        </Description>
-      </Card.Footer>
-    </Card>
+    <ForgotPasswordForm
+      captcha={Captcha}
+      className={className}
+      isPending={isPending}
+      localization={localization}
+      onSubmit={email =>
+        requestPasswordReset({
+          email,
+          redirectTo: getViewURL(
+            baseURL,
+            basePaths.auth,
+            viewPaths.auth.resetPassword
+          ),
+          fetchOptions
+        })
+      }
+      signInHref={`${basePaths.auth}/${viewPaths.auth.signIn}`}
+      submitLabel={localization.auth.sendResetLink}
+      variant={variant}
+    />
   )
 }
