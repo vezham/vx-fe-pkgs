@@ -2,11 +2,14 @@
 title: "WheelTimePicker"
 description: "A standalone wheel time selector built on `WheelPickerGroup` that exchanges an `@internationalized/date` `Time` value."
 sourceUrl: https://heroui.pro/docs/native/components/wheel-time-picker
+status: updated
 ---
 
 import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 <NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-time-picker-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-time-picker-docs-dark.mp4" href="https://heroui.pro/docs/native/components/wheel-time-picker" linkLabel="Preview on HeroUI Pro" aria-label="WheelTimePicker preview" />
+
+> Built on `WheelPicker`, which renders its rows with [`@legendapp/list`](https://legendapp.com/open-source/list/v3/overview/), a required peer dependency: install it alongside `heroui-native-pro`.
 
 ## Import
 
@@ -241,18 +244,19 @@ Decomposed wheel selection used to bridge between a `Time` value and the group v
 
 Hour column. The root owns `name` and `items`; the value and `onValueChange` are managed by the root via the group. Use the props below to customize row content and appearance. Extends `WheelPicker` props (minus `name` / `items`).
 
-| prop           | type                                                         | default                 | description                                                                                                 |
-| -------------- | ------------------------------------------------------------ | ----------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `children`     | `React.ReactNode`                                            | -                       | Compound parts (e.g. a custom `WheelPicker.Mask`). The shared indicator is rendered by the root             |
-| `isDisabled`   | `boolean`                                                    | `false`                 | Disables interaction for this column independently of the root                                              |
-| `className`    | `string`                                                     | -                       | Additional CSS classes for the column container                                                             |
-| `classNames`   | `ElementSlots<WheelPickerRootSlots>`                         | -                       | Additional CSS classes for individual column slots. The `itemLabel` slot keeps numerals tabular by default  |
-| `styles`       | `WheelPickerRootStyles`                                      | -                       | Inline styles for individual column slots                                                                   |
-| `renderItem`   | `WheelPickerRenderItem<number>`                              | -                       | Custom row renderer. When omitted, the default renderer shows `item.label` inside a `WheelPicker.ItemLabel` |
-| `keyExtractor` | `(item: WheelPickerOption<number>, index: number) => string` | Primitive-aware default | Key extractor for the underlying `FlatList`                                                                 |
-| `animation`    | `WheelPickerRootAnimation`                                   | -                       | Animation configuration for the per-item opacity / scale interpolation                                      |
-| `ref`          | `WheelTimePickerHourRef`                                     | -                       | Imperative ref exposing `scrollToIndex` and `scrollToValue` in addition to the underlying view              |
-| `...ViewProps` | `Omit<ViewProps, 'children'>`                                | -                       | All standard React Native View props are supported                                                          |
+| prop           | type                                                         | default                 | description                                                                                                          |
+| -------------- | ------------------------------------------------------------ | ----------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `children`     | `React.ReactNode`                                            | -                       | Compound parts (e.g. a custom `WheelPicker.Mask`). The shared indicator is rendered by the root                      |
+| `isDisabled`   | `boolean`                                                    | `false`                 | Disables interaction for this column independently of the root                                                       |
+| `className`    | `string`                                                     | -                       | Additional CSS classes for the column container                                                                      |
+| `classNames`   | `ElementSlots<WheelPickerRootSlots>`                         | -                       | Additional CSS classes for individual column slots. The `itemLabel` slot keeps numerals tabular by default           |
+| `styles`       | `WheelPickerRootStyles`                                      | -                       | Inline styles for individual column slots                                                                            |
+| `renderItem`   | `WheelPickerRenderItem<number>`                              | -                       | Custom row renderer. When omitted, the default renderer shows `item.label` inside a `WheelPicker.ItemLabel`          |
+| `keyExtractor` | `(item: WheelPickerOption<number>, index: number) => string` | Primitive-aware default | Key extractor for the underlying `LegendList`                                                                        |
+| `recycleItems` | `boolean`                                                    | `true`                  | Reuse row components for other items while scrolling. Set `false` when a custom `renderItem` keeps its own row state |
+| `animation`    | `WheelPickerRootAnimation`                                   | -                       | Animation configuration for the per-item opacity / scale interpolation                                               |
+| `ref`          | `WheelTimePickerHourRef`                                     | -                       | Imperative ref exposing `scrollToIndex` and `scrollToValue` in addition to the underlying view                       |
+| `...ViewProps` | `Omit<ViewProps, 'children'>`                                | -                       | All standard React Native View props are supported                                                                   |
 
 #### ElementSlots\<WheelPickerRootSlots>
 

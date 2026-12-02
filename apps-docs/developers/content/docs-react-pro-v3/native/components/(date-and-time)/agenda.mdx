@@ -2,6 +2,7 @@
 title: "Agenda"
 description: "A full calendar surface for mobile: a collapsible month calendar on top of a horizontally paged day / week / month body with draggable, resizable events."
 sourceUrl: https://heroui.pro/docs/native/components/agenda
+status: updated
 ---
 
 import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
@@ -456,10 +457,11 @@ Day cells are `Calendar.Cell` parts, so they expose the Calendar cell data attri
 
 ### Agenda.TodayButton
 
-| prop        | type              | default | description                                        |
-| ----------- | ----------------- | ------- | -------------------------------------------------- |
-| `children`  | `React.ReactNode` | -       | Custom button content; defaults to a "Today" label |
-| `className` | `string`          | -       | Additional CSS classes for the button              |
+| prop         | type              | default         | description                                        |
+| ------------ | ----------------- | --------------- | -------------------------------------------------- |
+| `children`   | `React.ReactNode` | -               | Custom button content; defaults to a "Today" label |
+| `todayLabel` | `string`          | `"Go to today"` | Accessibility label of the button                  |
+| `className`  | `string`          | -               | Additional CSS classes for the button              |
 
 ### Agenda.NavButton
 
@@ -501,13 +503,14 @@ Passthrough of `SplitView.DragHandle`.
 
 Renders only on multi-day (week) pages.
 
-| prop           | type                                  | default | description                                                                     |
-| -------------- | ------------------------------------- | ------- | ------------------------------------------------------------------------------- |
-| `showDates`    | `boolean`                             | `false` | Renders full weekday names with tappable date pills instead of slim day letters |
-| `className`    | `string`                              | -       | Additional CSS classes for the week header container                            |
-| `classNames`   | `ElementSlots<AgendaWeekHeaderSlots>` | -       | Additional CSS classes for individual slots                                     |
-| `styles`       | `object`                              | -       | Additional native styles for individual slots                                   |
-| `...ViewProps` | `ViewProps`                           | -       | All standard React Native View props are supported                              |
+| prop           | type                                  | default                                  | description                                                                          |
+| -------------- | ------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------ |
+| `showDates`    | `boolean`                             | `false`                                  | Renders full weekday names with tappable date pills instead of slim day letters      |
+| `dayLabel`     | `(date: CalendarDate) => string`      | The date in full, in the agenda's locale | Accessibility label of a day pill (with `showDates`), e.g. "Wednesday, May 12, 2027" |
+| `className`    | `string`                              | -                                        | Additional CSS classes for the week header container                                 |
+| `classNames`   | `ElementSlots<AgendaWeekHeaderSlots>` | -                                        | Additional CSS classes for individual slots                                          |
+| `styles`       | `object`                              | -                                        | Additional native styles for individual slots                                        |
+| `...ViewProps` | `ViewProps`                           | -                                        | All standard React Native View props are supported                                   |
 
 #### ElementSlots\<AgendaWeekHeaderSlots>
 
@@ -641,16 +644,16 @@ Renders only on day/week pages. The top fade is customized via the `showTopFade`
 
 #### ElementSlots\<AgendaEventSlots>
 
-| slot            | description                                                                                                       |
-| --------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `container`     | Positioned card container                                                                                         |
-| `content`       | Inner content wrapper                                                                                             |
-| `tint`          | Color tint overlay derived from `event.color`                                                                     |
-| `accentBar`     | Left accent bar                                                                                                   |
-| `title`         | Title text of the default content                                                                                 |
-| `time`          | Time text of the default content                                                                                  |
-| `resizeHandle`  | Invisible resize hit area at the bottom of the card                                                               |
-| `resizeGrabber` | Visible resize grabber pill. `transform` (scale) is animated while the resize gesture is active and cannot be set |
+| slot            | description                                                                                                                                  |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `container`     | Positioned card container                                                                                                                    |
+| `content`       | Inner content wrapper                                                                                                                        |
+| `tint`          | Color tint overlay derived from `event.color`                                                                                                |
+| `accentBar`     | Left accent bar                                                                                                                              |
+| `title`         | Title text of the default content                                                                                                            |
+| `time`          | Time text of the default content                                                                                                             |
+| `resizeHandle`  | Invisible resize hit area. It covers the bottom of the card and extends 12px below it. `bottom`, `height` and `paddingBottom` are set inline |
+| `resizeGrabber` | Visible resize grabber pill. `transform` (scale) is animated while the resize gesture is active and cannot be set                            |
 
 #### styles
 
@@ -739,15 +742,17 @@ Renders only on day/week pages containing today.
 
 Renders only on month pages.
 
-| prop               | type                                 | default                      | description                                                                              |
-| ------------------ | ------------------------------------ | ---------------------------- | ---------------------------------------------------------------------------------------- |
-| `children`         | `React.ReactNode`                    | -                            | Per-event chip content template (event via `useAgendaEvent()`); defaults to tint + title |
-| `maxEventsPerCell` | `number`                             | `2`                          | Maximum event chips per cell before the overflow label                                   |
-| `moreLabel`        | `(count: number) => string`          | `` (count) => `+${count}` `` | Custom overflow label; pressing it opens the day view for that date                      |
-| `className`        | `string`                             | -                            | Additional CSS classes for the month grid container                                      |
-| `classNames`       | `ElementSlots<AgendaMonthGridSlots>` | -                            | Additional CSS classes for individual slots                                              |
-| `styles`           | `object`                             | -                            | Additional native styles for individual slots                                            |
-| `...ViewProps`     | `ViewProps`                          | -                            | All standard React Native View props are supported                                       |
+| prop               | type                                 | default                                  | description                                                                              |
+| ------------------ | ------------------------------------ | ---------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `children`         | `React.ReactNode`                    | -                                        | Per-event chip content template (event via `useAgendaEvent()`); defaults to tint + title |
+| `maxEventsPerCell` | `number`                             | `2`                                      | Maximum event chips per cell before the overflow label                                   |
+| `moreLabel`        | `(count: number) => string`          | `` (count) => `+${count}` ``             | Custom overflow label; pressing it opens the day view for that date                      |
+| `dayLabel`         | `(date: CalendarDate) => string`     | The date in full, in the agenda's locale | Accessibility label of a day cell, e.g. "Wednesday, May 12, 2027"                        |
+| `moreEventsLabel`  | `(count: number) => string`          | `` (count) => `${count} more events` ``  | Accessibility label of a cell's overflow button. `moreLabel` only sets the visible text  |
+| `className`        | `string`                             | -                                        | Additional CSS classes for the month grid container                                      |
+| `classNames`       | `ElementSlots<AgendaMonthGridSlots>` | -                                        | Additional CSS classes for individual slots                                              |
+| `styles`           | `object`                             | -                                        | Additional native styles for individual slots                                            |
+| `...ViewProps`     | `ViewProps`                          | -                                        | All standard React Native View props are supported                                       |
 
 #### ElementSlots\<AgendaMonthGridSlots>
 
@@ -884,7 +889,7 @@ const agenda = useAgenda({ events, defaultView: 'week' });
 | `goToNext`               | `() => void`                                                                          | Moves to the next day/week/month depending on the view                    |
 | `goToPrevious`           | `() => void`                                                                          | Moves to the previous day/week/month depending on the view                |
 | `goToToday`              | `() => void`                                                                          | Jumps to today                                                            |
-| `getEventsForDay`        | `(day: CalendarDate) => AgendaEvent[]`                                                | Timed events whose start falls on the given day                           |
+| `getEventsForDay`        | `(day: CalendarDate) => AgendaEvent[]`                                                | Timed events whose start falls on the given day, sorted by start time     |
 | `getEventLayout`         | `(eventId: string) => AgendaEventLayout`                                              | Overlap column layout for a timed event                                   |
 | `getAllEventsForDay`     | `(day: CalendarDate) => AgendaEvent[]`                                                | All events (timed + all-day) covering the given day                       |
 | `getAllDayLayoutForDays` | `(days: CalendarDate[]) => AgendaAllDayLayoutItem[]`                                  | Packed all-day rows for an arbitrary visible day range                    |

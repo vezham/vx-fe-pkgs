@@ -2,6 +2,7 @@
 title: "LineChart"
 description: "A React Native line chart for mobile trend data with multi-series, sparkline, and custom tooltip support."
 sourceUrl: https://heroui.pro/docs/native/components/line-chart
+status: updated
 ---
 
 import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
@@ -172,6 +173,18 @@ import { ChartTooltipLabel, ChartTooltipValue } from 'heroui-native-pro';
     className="text-sm text-foreground"
   />
 </LineChart.Tooltip>;
+
+```
+
+`ChartTooltipLabel`'s `format` receives the row's x value: a number, or the category string (`"Jan"`). `ChartTooltipValue`'s `format` receives numbers only.
+
+```tsx
+const formatMonth = (month: number | string) => {
+  'worklet';
+  return `${month} 2026`;
+};
+
+<ChartTooltipLabel xKey="month" format={formatMonth} />;
 
 ```
 
@@ -357,3 +370,7 @@ Returns `{ active, index, x }` shared values of the nearest chart's press state.
 ### useChartSelectedValue
 
 `useChartSelectedValue(dataKey, format?)` returns a `SharedValue<string>` with the formatted value of `dataKey` at the pressed row.
+
+### useChartSelectedLabel
+
+`useChartSelectedLabel(xKey, format?)` returns a `SharedValue<string>` with the x value of the pressed row: a number or a category, passed through `format` when given.

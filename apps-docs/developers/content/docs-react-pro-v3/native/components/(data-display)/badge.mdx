@@ -2,6 +2,7 @@
 title: "Badge"
 description: "Displays a small indicator positioned relative to another element, commonly used for notification counts, status dots, and labels"
 sourceUrl: https://heroui.pro/docs/native/components/badge
+status: updated
 ---
 
 import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
@@ -92,6 +93,18 @@ Control the badge size with the `size` prop.
 <Badge size="sm">5</Badge>
 <Badge size="md">5</Badge>
 <Badge size="lg">5</Badge>
+
+```
+
+### Inline
+
+Outside `Badge.Anchor`, the badge lays out inline like any other view and ignores `placement`. Use it for counts in rows and columns, such as an unread count in a list row.
+
+```tsx
+<View className="flex-row items-center gap-2">
+  <Text>Inbox</Text>
+  <Badge size="sm" color="accent">3</Badge>
+</View>
 
 ```
 

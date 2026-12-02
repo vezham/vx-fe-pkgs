@@ -111,6 +111,31 @@ Add the HeroUI Native Pro source path to your `global.css` file so Tailwind can 
   The `@source` path is relative to your `global.css` file. Adjust accordingly if your CSS file is not at the project root (e.g., `../node_modules/heroui-native-pro/lib` if `global.css` is in `app/`).
 </Callout>
 
+## Optional Peer Dependencies
+
+Some components need extra packages. They are optional peers of `heroui-native-pro`: install only the ones for the components you use. Packages that ship native code need a rebuild of the app after installing them.
+
+| Package                                 | Version    | Used by                                                                                                                                                                              |
+| --------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@internationalized/date`               | `^3.12.0`  | Agenda, Calendar, RangeCalendar, DateField, DatePicker, DateRangePicker, DateTimePicker, TimePicker, WheelTimePicker, WheelDateTimePicker                                            |
+| `@internationalized/number`             | `^3.6.6`   | NumberValue                                                                                                                                                                          |
+| `@legendapp/list`                       | `^3.7.0`   | Required by WheelPicker and everything built on it (WheelPickerGroup, WheelTimePicker, WheelDateTimePicker, TimePicker, DateTimePicker). Also required by `ChatConversation.Content` |
+| `@lodev09/react-native-true-sheet`      | `^4.1.0`   | `bottom-sheet` presentations (Autocomplete, DateField, DatePicker, DateRangePicker, DateTimePicker, TimePicker)                                                                      |
+| `@react-native-masked-view/masked-view` | `>=0.3.0`  | TextShimmer and the parts that use it (ChatLoader, ChatTool, Reasoning). Without it, the text renders static                                                                         |
+| `libphonenumber-js`                     | `^1.12.10` | PhoneNumberField                                                                                                                                                                     |
+| `react-native-animateable-text`         | `>=0.19.3` | Chart tooltip text updated natively on the UI thread                                                                                                                                 |
+| `react-native-enriched-markdown`        | `>=1.1.0`  | Markdown and CodeBlock rendering and syntax highlighting. Without it, the source renders as plain text                                                                               |
+| `react-native-keyboard-controller`      | `>=1.21.7` | Keyboard-aware ChatConversation (together with `@legendapp/list`)                                                                                                                    |
+| `react-native-numeric-text`             | `>=0.3.1`  | Native rolling digits in `NumberStepper.Value`                                                                                                                                       |
+| `react-native-pager-view`               | `>=6.0.0`  | MorphTabs, SwipeableTabs                                                                                                                                                             |
+| `react-native-reanimated-dnd`           | `>=2.0.0`  | Agenda event drag and drop                                                                                                                                                           |
+| `react-native-screens`                  | `>=4.0.0`  | Full-window overlays in DateField, DatePicker, DateRangePicker, TimePicker and FAB                                                                                                   |
+| `react-native-skia`                     | `>=3.0.0`  | All charts                                                                                                                                                                           |
+| `react-native-streamdown`               | `>=0.3.0`  | `StreamMarkdown` syntax repair on a worklet runtime                                                                                                                                  |
+| `remend`                                | `>=1.3.0`  | `StreamMarkdown` syntax repair on the JS thread, when `react-native-streamdown` is not installed                                                                                     |
+
+Each component page lists the setup its peer needs.
+
 ## Use a Pro Component
 
 ```tsx

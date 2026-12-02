@@ -2,11 +2,14 @@
 title: "WheelPicker"
 description: "A vertical wheel picker with snap-to-row selection, distance-based fade and scale, and optional fade overlays."
 sourceUrl: https://heroui.pro/docs/native/components/wheel-picker
+status: updated
 ---
 
 import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 <NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-picker-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-picker-docs-dark.mp4" href="https://heroui.pro/docs/native/components/wheel-picker" linkLabel="Preview on HeroUI Pro" aria-label="WheelPicker preview" />
+
+> `WheelPicker` renders its rows with [`@legendapp/list`](https://legendapp.com/open-source/list/v3/overview/), a required peer dependency: install it alongside `heroui-native-pro`.
 
 ## Import
 
@@ -180,6 +183,84 @@ ref.current?.scrollToIndex({ index: 0, animated: false });
 
 ```
 
+### Animated readout on the UI thread
+
+Show text that follows the wheel without React renders: read `selectedIndex` from [`useWheelPicker`](#usewheelpicker) in a component rendered inside the wheel, and write the text from the UI thread. Before Reanimated 4.8, a React Native `Text` cannot take its content from a shared value, so use [`react-native-animateable-text`](https://github.com/axelra-ag/react-native-animateable-text), which accepts a `text` animated prop.
+
+```tsx
+import AnimateableText from 'react-native-animateable-text';
+import Animated, {
+  useAnimatedProps,
+  useAnimatedStyle,
+  useDerivedValue,
+  withTiming,
+} from 'react-native-reanimated';
+import { WheelPicker, useWheelPicker } from 'heroui-native-pro';
+
+const CELSIUS_ITEMS = Array.from({ length: 51 }, (_, index) => ({
+  value: index - 10,
+  label: `${index - 10}°C`,
+}));
+
+const FahrenheitReadout = () => {
+  const { selectedIndex, isUserScrolling } = useWheelPicker();
+
+  const fahrenheit = useDerivedValue(() => {
+    const celsius = selectedIndex.get() - 10;
+    return `${((celsius * 9) / 5 + 32).toFixed(1)}°F`;
+  });
+
+  const animatedProps = useAnimatedProps(() => ({ text: fahrenheit.get() }));
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    opacity: withTiming(isUserScrolling.get() ? 0.45 : 1, { duration: 150 }),
+  }));
+
+  return (
+    <Animated.View
+      pointerEvents="none"
+      className="absolute inset-y-0 right-4 justify-center"
+      style={animatedStyle}
+    >
+      <AnimateableText animatedProps={animatedProps} />
+    </Animated.View>
+  );
+};
+
+<WheelPicker defaultValue={21} items={CELSIUS_ITEMS}>
+  <WheelPicker.Indicator>
+    <FahrenheitReadout />
+  </WheelPicker.Indicator>
+  <WheelPicker.Mask />
+</WheelPicker>;
+
+```
+
+The wheel is uncontrolled and the readout writes its text from the UI thread, so scrolling never renders the readout or the screen; inside the wheel, only the two rows whose selection flips re-render. `react-native-animateable-text` is a native module: install it and rebuild the app.
+
+**Note:** On Reanimated 4.8 and later, `Animated.Text` accepts shared values as children, so the readout needs no extra package: `<Animated.Text>{fahrenheit}</Animated.Text>`.
+
+### Subscribe to value changes
+
+Run side effects (haptics, analytics, syncing another store) on every value change without re-rendering the parent: subscribe through the ref in an effect, keep the returned unsubscribe function, and call it in the effect's cleanup when the component unmounts.
+
+```tsx
+const wheelRef = useRef<WheelPickerRootRef>(null);
+
+useEffect(() => {
+  const unsubscribe = wheelRef.current?.subscribe({
+    callback: ({ value }) => analytics.track('size', { value }),
+  });
+
+  return () => {
+    unsubscribe?.();
+  };
+}, []);
+
+<WheelPicker ref={wheelRef} items={SIZE_ITEMS} defaultValue="m" />;
+
+```
+
 ## Example
 
 ```tsx
@@ -243,10 +324,11 @@ export default function BirthYearPicker() {
 | `classNames`    | `ElementSlots<WheelPickerRootSlots>`                    | -                       | Additional CSS classes for individual root slots                                                                                                                          |
 | `styles`        | `WheelPickerRootStyles`                                 | -                       | Inline styles for individual root slots                                                                                                                                   |
 | `renderItem`    | `WheelPickerRenderItem<T>`                              | -                       | Custom row renderer. When omitted, the default renderer shows `item.label` inside a `WheelPicker.ItemLabel`                                                               |
-| `keyExtractor`  | `(item: WheelPickerOption<T>, index: number) => string` | Primitive-aware default | Key extractor for the underlying `FlatList`. Defaults to `` `${value}:${index}` `` for primitives and `String(index)` otherwise                                           |
+| `keyExtractor`  | `(item: WheelPickerOption<T>, index: number) => string` | Primitive-aware default | Key extractor for the underlying `LegendList`. Defaults to `` `${value}:${index}` `` for primitives and `String(index)` otherwise                                         |
+| `recycleItems`  | `boolean`                                               | `true`                  | Reuse row components for other items while scrolling. Set `false` when a custom `renderItem` keeps its own row state                                                      |
 | `onValueChange` | `(value: T) => void`                                    | -                       | Fires when the selected row changes during scroll, on tap-to-focus, and on imperative `scrollToIndex` / `scrollToValue`                                                   |
 | `animation`     | `WheelPickerRootAnimation`                              | -                       | Animation configuration for the per-item opacity / scale interpolation                                                                                                    |
-| `ref`           | `WheelPickerRootRef`                                    | -                       | Imperative ref exposing `scrollToIndex` and `scrollToValue` in addition to the underlying view                                                                            |
+| `ref`           | `WheelPickerRootRef`                                    | -                       | Imperative ref exposing `scrollToIndex`, `scrollToValue`, `getValue` and `subscribe` in addition to the underlying view                                                   |
 | `...ViewProps`  | `Omit<ViewProps, 'children'>`                           | -                       | All standard React Native View props are supported                                                                                                                        |
 
 #### WheelPickerOption
@@ -273,12 +355,12 @@ Argument passed to `renderItem`.
 
 #### ElementSlots\<WheelPickerRootSlots>
 
-| slot               | description                                                               |
-| ------------------ | ------------------------------------------------------------------------- |
-| `container`        | Outer viewport wrapping the scroll list and overlays                      |
-| `contentContainer` | Scroll content container carrier; receives the vertical centering padding |
-| `item`             | Per-row animated container (see animated property notes below)            |
-| `itemLabel`        | Default label text inside a row                                           |
+| slot               | description                                                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `container`        | Outer viewport wrapping the scroll list and overlays                                                                         |
+| `contentContainer` | Scroll content container carrier; receives the vertical centering padding. `alignItems` (e.g. `items-start`) aligns each row |
+| `item`             | Per-row animated container (see animated property notes below)                                                               |
+| `itemLabel`        | Default label text inside a row                                                                                              |
 
 The `item` slot animates `opacity` and `transform` (scale) for distance-based fade and scale. These properties cannot be overridden via `className`; use the `animation` prop to customize, or `animation="disabled"` to remove them entirely.
 
@@ -314,6 +396,23 @@ Exposed via the root `ref` on top of the underlying `View` ref.
 | --------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
 | `scrollToIndex` | `(params: { index: number; animated?: boolean }) => void`    | Scroll the wheel so the given index becomes the selected row                                                  |
 | `scrollToValue` | `(value: unknown, options?: { animated?: boolean }) => void` | Scroll the wheel so the row matching `value` becomes the selected row. No-op when the value is not in `items` |
+| `getValue`      | `() => unknown`                                              | Return the current value without subscribing or re-rendering. Inside a group, returns this wheel's entry      |
+| `subscribe`     | `(options: WheelPickerSubscribeOptions) => () => void`       | Run a callback on every value change without re-rendering. Returns the unsubscribe function                   |
+
+#### WheelPickerSubscribeOptions
+
+| property   | type                                       | description                                                                         |
+| ---------- | ------------------------------------------ | ----------------------------------------------------------------------------------- |
+| `callback` | `(change: WheelPickerValueChange) => void` | Called after the value changes. Runs outside React rendering and re-renders nothing |
+
+#### WheelPickerValueChange
+
+| property        | type      | description                         |
+| --------------- | --------- | ----------------------------------- |
+| `value`         | `unknown` | The wheel's value after the change  |
+| `previousValue` | `unknown` | The wheel's value before the change |
+
+`subscribe` fires while scrolling, on tap-to-focus, on imperative scrolls, and when a controlled `value` prop changes. In controlled mode it reports the value the parent passed back, so it never sees a rejected change.
 
 ### WheelPicker.Indicator
 
@@ -416,10 +515,36 @@ const { itemHeight, visibleCount, scrollY, isDisabled } = useWheelPicker();
 | `visibleCount`            | `number`                                                  | Number of visible rows (always odd)                          |
 | `isDisabled`              | `boolean`                                                 | Whether the wheel is disabled                                |
 | `scrollY`                 | `SharedValue<number>`                                     | Shared scroll offset (UI thread) driving per-item animations |
+| `selectedIndex`           | `DerivedValue<number>`                                    | Row at the center, updated on the UI thread as rows cross it |
+| `isUserScrolling`         | `DerivedValue<boolean>`                                   | `true` from the user's touch until the wheel comes to rest   |
 | `isInsideGroup`           | `boolean`                                                 | Whether a `WheelPickerGroup` parent provided the value       |
 | `resolvedAnimation`       | `WheelPickerResolvedAnimationConfig`                      | Resolved `[edge, center]` opacity and scale ranges           |
 | `isItemAnimationDisabled` | `boolean`                                                 | Whether per-item animation is disabled (own + cascade)       |
 | `scrollToIndex`           | `(params: { index: number; animated?: boolean }) => void` | Imperative helper to scroll the wheel to a row index         |
+
+`selectedIndex` and `isUserScrolling` are read-only shared values for reacting on the UI thread, with no JS round trip. `selectedIndex` changes as each row crosses the center during any scroll, user or programmatic, without throttling; during an iOS overscroll bounce it stays on the boundary row. `isUserScrolling` covers user drags and flings only and stays `false` during programmatic scrolls (tap-to-focus, `scrollToIndex` / `scrollToValue`, controlled value sync). For the committed value on the JS thread, use `value` / `onValueChange` or the ref's `subscribe`.
+
+```tsx
+import { useAnimatedReaction } from 'react-native-reanimated';
+import { useWheelPicker } from 'heroui-native-pro';
+
+// Rendered inside <WheelPicker>, e.g. next to WheelPicker.Indicator.
+const SelectionTicks = () => {
+  const { selectedIndex, isUserScrolling } = useWheelPicker();
+
+  useAnimatedReaction(
+    () => selectedIndex.get(),
+    (index, previous) => {
+      if (previous !== null && index !== previous && isUserScrolling.get()) {
+        // Runs on the UI thread for every row the user scrolls past.
+      }
+    }
+  );
+
+  return null;
+};
+
+```
 
 ### useWheelPickerItem
 

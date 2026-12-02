@@ -9,10 +9,12 @@ import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '
 
 <NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/number-stepper-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/number-stepper-docs-dark.mp4" href="https://heroui.pro/docs/native/components/number-stepper" linkLabel="Preview on HeroUI Pro" aria-label="Number Stepper preview" />
 
+A numeric stepper control for incrementing and decrementing values with animated transitions.
+
 ## Import
 
 ```tsx
-import { NumberStepper } from 'heroui-native';
+import { NumberStepper } from 'heroui-native-pro';
 
 ```
 
@@ -30,7 +32,7 @@ import { NumberStepper } from 'heroui-native';
 * **NumberStepper**: Root container that manages numeric value state, and provides context to sub-components. Supports both controlled and uncontrolled modes.
 * **NumberStepper.RootBackground**: Optional theme-aware background container rendered behind the root surface. Mounted automatically when the active theme registers default background content (e.g. `glass`). Replace or remove it via the `background` prop.
 * **NumberStepper.DecrementButton**: Pressable button that decreases the value by one step. Auto-disables at the minimum boundary. Renders a minus icon by default.
-* **NumberStepper.Value**: Displays the current numeric value with direction-aware flip animations on change.
+* **NumberStepper.Value**: Displays the current numeric value with direction-aware animations on change: native rolling digits when `react-native-numeric-text` is installed, otherwise flip keyframes (see [Native digit transitions](#native-digit-transitions)).
 * **NumberStepper.IncrementButton**: Pressable button that increases the value by one step. Auto-disables at the maximum boundary. Renders a plus icon by default.
 
 ## Usage
@@ -99,7 +101,11 @@ const [value, setValue] = useState(5);
 
 Use a render function to access number stepper state for conditional rendering.
 
+The buttons step the value on press-in, so by the time `onPress` runs the render function has already received the new value. To act on a press that started at the boundary (and not on the press that reached it), read `isAtMin` in `onPressIn`:
+
 ```tsx
+const isRemovePressRef = useRef(false);
+
 <NumberStepper
   value={quantity}
   onValueChange={setQuantity}
@@ -110,8 +116,11 @@ Use a render function to access number stepper state for conditional rendering.
     <>
       <NumberStepper.DecrementButton
         keepActiveAtBoundary
+        onPressIn={() => {
+          isRemovePressRef.current = isAtMin;
+        }}
         onPress={() => {
-          if (isAtMin) {
+          if (isRemovePressRef.current) {
             Alert.alert('Removed', 'Item removed from cart');
           }
         }}
@@ -122,19 +131,45 @@ Use a render function to access number stepper state for conditional rendering.
       <NumberStepper.IncrementButton />
     </>
   )}
-</NumberStepper>
+</NumberStepper>;
 
 ```
+
+### Native digit transitions
+
+`NumberStepper.Value` uses [`react-native-numeric-text`](https://github.com/AmatoGiulio/react-native-numeric-text) when it is installed: the value is a native text whose digits roll to each new value (SwiftUI `.contentTransition(.numericText())` on iOS 17+, its own renderer on Android). It is an optional peer dependency (`>=0.3.1`, New Architecture only):
+
+```bash
+npx expo install react-native-numeric-text
+
+```
+
+Rebuild the app after installing it. Which renderer is used:
+
+| Condition                                                                   | Renderer                              |
+| --------------------------------------------------------------------------- | ------------------------------------- |
+| Package installed, app rebuilt with its native view, no `children` on Value | `NumericText` (native rolling digits) |
+| Package not installed, native view missing (not rebuilt), or web            | Text with entering/exiting keyframes  |
+| `children` passed to `NumberStepper.Value`                                  | Text with entering/exiting keyframes  |
+
+With `NumericText`:
+
+* Digits roll up after an increment and down after a decrement.
+* `animation="disabled"` on the Value, or `animation="disable-all"` on the root, turns the transition off. Otherwise the system reduce-motion setting applies.
+* The `className` and `style` text properties `fontSize`, `fontWeight`, `fontFamily`, `color` and `textAlign` are passed to the native text; other style properties apply to its view.
+* The value animation's `entering`, `exiting`, `translateYDistance` and `scaleValue` apply only to the keyframe fallback, and `ref` is not attached.
 
 ## Example
 
 ```tsx
-import { NumberStepper } from 'heroui-native';
-import { useState } from 'react';
+import { NumberStepper } from 'heroui-native-pro';
+import { useRef, useState } from 'react';
 import { Alert, View } from 'react-native';
 
 export default function NumberStepperExample() {
   const [quantity, setQuantity] = useState(1);
+  // The press steps on press-in: decide there whether it is a removal.
+  const isRemovePressRef = useRef(false);
 
   return (
     <View className="flex-1 px-5 items-center justify-center">
@@ -148,8 +183,11 @@ export default function NumberStepperExample() {
           <>
             <NumberStepper.DecrementButton
               keepActiveAtBoundary
+              onPressIn={() => {
+                isRemovePressRef.current = isAtMin;
+              }}
               onPress={() => {
-                if (isAtMin) {
+                if (isRemovePressRef.current) {
                   Alert.alert('Removed', 'Item removed from cart');
                 }
               }}
@@ -231,16 +269,16 @@ Absolute-fill container rendered behind the root surface. With no children, the 
 
 ### NumberStepper.Value
 
-| prop                    | type                          | default | description                                                 |
-| ----------------------- | ----------------------------- | ------- | ----------------------------------------------------------- |
-| `children`              | `React.ReactNode`             | -       | Custom content to display instead of the default value text |
-| `className`             | `string`                      | -       | Additional CSS classes for the value text                   |
-| `animation`             | `NumberStepperValueAnimation` | -       | Animation configuration for the value display               |
-| `...Animated.TextProps` | `Animated.TextProps`          | -       | All Reanimated Animated.Text props are supported            |
+| prop                    | type                          | default | description                                                                                                                |
+| ----------------------- | ----------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `children`              | `React.ReactNode`             | -       | Custom content to display instead of the default value text                                                                |
+| `className`             | `string`                      | -       | Additional CSS classes for the value text                                                                                  |
+| `animation`             | `NumberStepperValueAnimation` | -       | Animation configuration for the value display                                                                              |
+| `...Animated.TextProps` | `Animated.TextProps`          | -       | All Reanimated Animated.Text props are supported. With `NumericText`, only `style`, `testID` and accessibility props apply |
 
 #### NumberStepperValueAnimation
 
-Animation configuration for the value component. Can be:
+Animation configuration for the value component. With `react-native-numeric-text`, only disabling applies (see [Native digit transitions](#native-digit-transitions)). Can be:
 
 * `false` or `"disabled"`: Disable all animations
 * `true` or `undefined`: Use default animations
@@ -301,10 +339,10 @@ Animation configuration for button press scale effect. Can be:
 
 ### useNumberStepper
 
-Hook to access the number stepper root context. Must be used within a `NumberStepper` component.
+Hook to access the number stepper root context. Must be used within a `NumberStepper` component. The calling component re-renders on every value and direction change; the stepper's own parts subscribe more narrowly (a step re-renders the value, and a button only when it reaches or leaves its boundary).
 
 ```tsx
-import { useNumberStepper } from 'heroui-native';
+import { useNumberStepper } from 'heroui-native-pro';
 
 const {
   value,

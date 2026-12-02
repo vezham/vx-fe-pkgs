@@ -78,10 +78,10 @@ The DatePicker uses a popover presentation by default. Pass `Calendar` compound 
           </Calendar.Header>
           <Calendar.Grid>
             <Calendar.GridHeader>
-              {(day) => <Calendar.HeaderCell day={day} />}
+              <Calendar.HeaderCell />
             </Calendar.GridHeader>
             <Calendar.GridBody>
-              {(date) => <Calendar.Cell date={date} />}
+              <Calendar.Cell />
             </Calendar.GridBody>
           </Calendar.Grid>
         </DatePicker.Calendar>
@@ -129,10 +129,10 @@ const [isOpen, setIsOpen] = useState(false);
           </Calendar.Header>
           <Calendar.Grid>
             <Calendar.GridHeader>
-              {(day) => <Calendar.HeaderCell day={day} />}
+              <Calendar.HeaderCell />
             </Calendar.GridHeader>
             <Calendar.GridBody>
-              {(date) => <Calendar.Cell date={date} />}
+              <Calendar.Cell />
             </Calendar.GridBody>
           </Calendar.Grid>
         </DatePicker.Calendar>
@@ -309,17 +309,15 @@ Use `Calendar.YearPickerTrigger` inside `DatePicker.Calendar` to add a year pick
   </Calendar.Header>
   <Calendar.Grid>
     <Calendar.GridHeader>
-      {(day) => <Calendar.HeaderCell day={day} />}
+      <Calendar.HeaderCell />
     </Calendar.GridHeader>
     <Calendar.GridBody>
-      {(date) => <Calendar.Cell date={date} />}
+      <Calendar.Cell />
     </Calendar.GridBody>
   </Calendar.Grid>
   <Calendar.YearPickerGrid>
     <Calendar.YearPickerGridBody>
-      {({ year, isSelected }) => (
-        <Calendar.YearPickerCell year={year} isSelected={isSelected} />
-      )}
+      <Calendar.YearPickerCell />
     </Calendar.YearPickerGridBody>
   </Calendar.YearPickerGrid>
 </DatePicker.Calendar>
@@ -368,20 +366,15 @@ export default function DatePickerExample() {
                 </Calendar.Header>
                 <Calendar.Grid>
                   <Calendar.GridHeader>
-                    {(day) => <Calendar.HeaderCell day={day} />}
+                    <Calendar.HeaderCell />
                   </Calendar.GridHeader>
                   <Calendar.GridBody>
-                    {(date) => <Calendar.Cell date={date} />}
+                    <Calendar.Cell />
                   </Calendar.GridBody>
                 </Calendar.Grid>
                 <Calendar.YearPickerGrid>
                   <Calendar.YearPickerGridBody>
-                    {({ year, isSelected }) => (
-                      <Calendar.YearPickerCell
-                        year={year}
-                        isSelected={isSelected}
-                      />
-                    )}
+                    <Calendar.YearPickerCell />
                   </Calendar.YearPickerGridBody>
                 </Calendar.YearPickerGrid>
               </DatePicker.Calendar>
@@ -408,10 +401,10 @@ export default function DatePickerExample() {
                 </Calendar.Header>
                 <Calendar.Grid>
                   <Calendar.GridHeader>
-                    {(day) => <Calendar.HeaderCell day={day} />}
+                    <Calendar.HeaderCell />
                   </Calendar.GridHeader>
                   <Calendar.GridBody>
-                    {(date) => <Calendar.Cell date={date} />}
+                    <Calendar.Cell />
                   </Calendar.GridBody>
                 </Calendar.Grid>
               </DatePicker.Calendar>

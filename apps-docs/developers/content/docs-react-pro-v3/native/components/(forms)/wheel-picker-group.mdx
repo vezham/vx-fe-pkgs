@@ -2,11 +2,14 @@
 title: "WheelPickerGroup"
 description: "A coordinated row of `WheelPicker` instances that share layout, emit a composite values record, and report when every wheel has come to rest."
 sourceUrl: https://heroui.pro/docs/native/components/wheel-picker-group
+status: updated
 ---
 
 import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
 
 <NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-picker-group-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-picker-group-docs-dark.mp4" href="https://heroui.pro/docs/native/components/wheel-picker-group" linkLabel="Preview on HeroUI Pro" aria-label="WheelPickerGroup preview" />
+
+> Each wheel renders its rows with [`@legendapp/list`](https://legendapp.com/open-source/list/v3/overview/), a required peer dependency: install it alongside `heroui-native-pro`.
 
 ## Import
 
@@ -138,6 +141,36 @@ const overlayColor = useThemeColor('overlay');
 
 ```
 
+### Subscribe to values
+
+Run side effects on value changes without re-rendering anything. Subscribe through the ref in an effect, keep the returned unsubscribe function, and call it in the effect's cleanup when the component unmounts. Pass `name` to observe only some wheels.
+
+```tsx
+const groupRef = useRef<WheelPickerGroupRootRef>(null);
+
+useEffect(() => {
+  const unsubscribe = groupRef.current?.subscribe({
+    name: 'amount',
+    callback: ({ values }) => analytics.track('amount', values),
+  });
+
+  return () => {
+    unsubscribe?.();
+  };
+}, []);
+
+<WheelPickerGroup
+  ref={groupRef}
+  defaultValues={{ currency: 'USD', amount: 100 }}
+>
+  <WheelPicker name="currency" items={CURRENCY_ITEMS} />
+  <WheelPicker name="amount" items={AMOUNT_ITEMS} />
+</WheelPickerGroup>;
+
+```
+
+Inside the group, use the [`useWheelPickerGroupSubscription`](#usewheelpickergroupsubscription) hook instead of a ref.
+
 ### Disable animations
 
 Pass `animation="disable-all"` on the group to cascade the disabled state to every child wheel (rows snap without fading or scaling, and any animated descendants of a child wheel are also disabled).
@@ -240,7 +273,7 @@ export default function TransferAmountPicker() {
 | `onValuesChange` | `(values: WheelPickerGroupValues) => void` | -       | Fires when any wheel's value changes: during scroll, on tap-to-focus, and on imperative scrolls. Not fired on external `values` updates |
 | `onValuesCommit` | `(values: WheelPickerGroupValues) => void` | -       | Fires exactly once after every wheel in the group has come to rest                                                                      |
 | `animation`      | `WheelPickerGroupRootAnimation`            | -       | Animation configuration. Cascades `disable-all` to every child wheel                                                                    |
-| `ref`            | `WheelPickerGroupRootRef`                  | -       | Forwarded to the underlying root `View`                                                                                                 |
+| `ref`            | `WheelPickerGroupRootRef`                  | -       | Root `View` ref plus `getValues` and `subscribe` (see `WheelPickerGroupImperativeMethods`)                                              |
 | `...ViewProps`   | `Omit<ViewProps, 'children'>`              | -       | All standard React Native View props are supported                                                                                      |
 
 #### WheelPickerGroupValues
@@ -250,6 +283,32 @@ Shared values record exchanged with the group through `values`, `defaultValues`,
 | key      | type      | description                                                                                                            |
 | -------- | --------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `[name]` | `unknown` | One entry per child wheel, keyed by the wheel's `name` prop. The value type is `unknown` to allow heterogeneous wheels |
+
+#### WheelPickerGroupImperativeMethods
+
+Exposed via the root `ref` on top of the underlying `View` ref.
+
+| method      | signature                                                   | description                                                                                                               |
+| ----------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `getValues` | `() => WheelPickerGroupValues`                              | Return the current values of every wheel without subscribing or re-rendering                                              |
+| `subscribe` | `(options: WheelPickerGroupSubscribeOptions) => () => void` | Run a callback on value changes without re-rendering. Returns the unsubscribe function; calling it more than once is safe |
+
+`subscribe` fires while a wheel scrolls, on tap-to-focus, on imperative scrolls, and when a controlled `values` prop changes. In controlled mode it reports the values the parent passed back, so it never sees a rejected change. Changes applied together (e.g. two wheels settling in the same frame) arrive as one call.
+
+#### WheelPickerGroupSubscribeOptions
+
+| property   | type                                             | description                                                                                    |
+| ---------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `name`     | `string \| readonly string[]`                    | Wheel name(s) to observe. The callback runs only when one of them changes. Omit to observe all |
+| `callback` | `(change: WheelPickerGroupValuesChange) => void` | Called after the values change. Runs outside React rendering and re-renders nothing            |
+
+#### WheelPickerGroupValuesChange
+
+| property         | type                     | description                                                |
+| ---------------- | ------------------------ | ---------------------------------------------------------- |
+| `values`         | `WheelPickerGroupValues` | Values of every wheel after the change                     |
+| `previousValues` | `WheelPickerGroupValues` | Values of every wheel before the change                    |
+| `changedNames`   | `string[]`               | Names of the observed wheels whose value changed this time |
 
 #### WheelPickerGroupRootAnimation
 
@@ -342,3 +401,61 @@ const { itemHeight, visibleCount, getValue, setValue } = useWheelPickerGroup();
 | `setValue`            | `(name: string, value: unknown) => void` | Write the value for the wheel identified by `name`. Merges into the group's values record                 |
 | `notifyScrollState`   | `(isScrolling: boolean) => void`         | Notify the group that one of its wheels has started or stopped scrolling. Used internally by child wheels |
 | `isAnyWheelScrolling` | `() => boolean`                          | Returns `true` while at least one wheel in the group is scrolling                                         |
+
+**Note:** A component that calls `useWheelPickerGroup` re-renders whenever any wheel in the group changes. To read one wheel's value, use `useWheelPickerGroupValue` instead.
+
+### useWheelPickerGroupValue
+
+Reads the value of one wheel in the group, by its `name`. The component that calls it re-renders only when that wheel's value changes; the parent and the wheels do not re-render. Must be used within a `WheelPickerGroup` component.
+
+```tsx
+import {
+  WheelPicker,
+  WheelPickerGroup,
+  useWheelPickerGroupValue,
+} from 'heroui-native-pro';
+
+const UnitLabel = () => {
+  const count = useWheelPickerGroupValue<number>('count');
+  return <Text>{count === 1 ? 'item' : 'items'}</Text>;
+};
+
+<WheelPickerGroup defaultValues={{ count: 1 }}>
+  <WheelPicker name="count" items={counts} />
+  <UnitLabel />
+</WheelPickerGroup>;
+
+```
+
+**Note:** Children of `WheelPickerGroup` are laid out in the group's row, next to the wheels, so the hook suits parts that sit beside or over them (unit labels, custom overlays). To show a value somewhere else on the screen, use `onValuesChange` instead.
+
+#### Parameters
+
+| parameter | type     | description                     |
+| --------- | -------- | ------------------------------- |
+| `name`    | `string` | The `name` of the wheel to read |
+
+#### Returns: `T | undefined`
+
+The current value of the wheel, or `undefined` when it has none. `T` defaults to `unknown` and is not checked at runtime.
+
+### useWheelPickerGroupSubscription
+
+Runs a callback on value changes for as long as the calling component is mounted. Same behavior and options as the ref's `subscribe`, for components rendered inside the group. It re-renders nothing by itself. Must be used within a `WheelPickerGroup` component.
+
+```tsx
+import { useWheelPickerGroupSubscription } from 'heroui-native-pro';
+
+const HapticTicks = () => {
+  useWheelPickerGroupSubscription({
+    name: ['hours', 'minutes'],
+    callback: () => Haptics.selectionAsync(),
+  });
+  return null;
+};
+
+```
+
+#### Parameters: WheelPickerGroupSubscribeOptions
+
+The latest `callback` is always used without re-subscribing; changing `name` re-subscribes.

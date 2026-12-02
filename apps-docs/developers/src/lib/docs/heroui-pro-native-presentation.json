@@ -203,7 +203,7 @@
         {
           "slug": "slide-button",
           "title": "SlideButton",
-          "status": null,
+          "status": "updated",
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/slide-button-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/slide-button-docs-dark.mp4"
@@ -272,7 +272,7 @@
         {
           "slug": "line-chart",
           "title": "LineChart",
-          "status": null,
+          "status": "updated",
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/line-chart-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/line-chart-docs-dark.mp4"
@@ -332,7 +332,7 @@
         {
           "slug": "badge",
           "title": "Badge",
-          "status": null,
+          "status": "updated",
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/badge-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/badge-docs-dark.mp4"
@@ -366,21 +366,21 @@
           }
         },
         {
-          "slug": "swipeable-row",
-          "title": "SwipeableRow",
-          "status": null,
-          "video": {
-            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/swipeable-row-docs-light.mp4",
-            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/swipeable-row-docs-dark.mp4"
-          }
-        },
-        {
           "slug": "table",
           "title": "Table",
           "status": null,
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/table-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/table-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "swipeable-row",
+          "title": "SwipeableRow",
+          "status": null,
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/swipeable-row-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/swipeable-row-docs-dark.mp4"
           }
         },
         {
@@ -410,7 +410,7 @@
         {
           "slug": "agenda",
           "title": "Agenda",
-          "status": null,
+          "status": "updated",
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/agenda-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/agenda-docs-dark.mp4"
@@ -419,7 +419,7 @@
         {
           "slug": "calendar",
           "title": "Calendar",
-          "status": null,
+          "status": "updated",
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/calendar-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/calendar-docs-dark.mp4"
@@ -428,7 +428,7 @@
         {
           "slug": "date-field",
           "title": "DateField",
-          "status": "updated",
+          "status": null,
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-field-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/date-field-docs-dark.mp4"
@@ -464,7 +464,7 @@
         {
           "slug": "range-calendar",
           "title": "RangeCalendar",
-          "status": null,
+          "status": "updated",
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/range-calendar-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/range-calendar-docs-dark.mp4"
@@ -482,7 +482,7 @@
         {
           "slug": "wheel-date-time-picker",
           "title": "WheelDateTimePicker",
-          "status": null,
+          "status": "updated",
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-date-time-picker-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-date-time-picker-docs-dark.mp4"
@@ -491,7 +491,7 @@
         {
           "slug": "wheel-time-picker",
           "title": "WheelTimePicker",
-          "status": null,
+          "status": "updated",
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-time-picker-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-time-picker-docs-dark.mp4"
@@ -557,7 +557,7 @@
         {
           "slug": "autocomplete",
           "title": "Autocomplete",
-          "status": "updated",
+          "status": null,
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/autocomplete-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/autocomplete-docs-dark.mp4"
@@ -575,7 +575,7 @@
         {
           "slug": "number-field",
           "title": "NumberField",
-          "status": "updated",
+          "status": null,
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/number-field-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/number-field-docs-dark.mp4"
@@ -611,7 +611,7 @@
         {
           "slug": "radio-button-group",
           "title": "RadioButtonGroup",
-          "status": null,
+          "status": "updated",
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/radio-button-group-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/radio-button-group-docs-dark.mp4"
@@ -620,7 +620,7 @@
         {
           "slug": "wheel-picker",
           "title": "WheelPicker",
-          "status": null,
+          "status": "updated",
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-picker-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-picker-docs-dark.mp4"
@@ -629,7 +629,7 @@
         {
           "slug": "wheel-picker-group",
           "title": "WheelPickerGroup",
-          "status": null,
+          "status": "updated",
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-picker-group-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/wheel-picker-group-docs-dark.mp4"
@@ -644,7 +644,7 @@
         {
           "slug": "morph-tabs",
           "title": "MorphTabs",
-          "status": "updated",
+          "status": null,
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/morph-tabs-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/morph-tabs-docs-dark.mp4"
@@ -653,19 +653,10 @@
         {
           "slug": "segment",
           "title": "Segment",
-          "status": null,
+          "status": "updated",
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/segment-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/segment-docs-dark.mp4"
-          }
-        },
-        {
-          "slug": "stepper",
-          "title": "Stepper",
-          "status": null,
-          "video": {
-            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/stepper-docs-light.mp4",
-            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/stepper-docs-dark.mp4"
           }
         },
         {
@@ -675,6 +666,15 @@
           "video": {
             "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/split-view-docs-light.mp4",
             "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/split-view-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "stepper",
+          "title": "Stepper",
+          "status": null,
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/stepper-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/stepper-docs-dark.mp4"
           }
         },
         {

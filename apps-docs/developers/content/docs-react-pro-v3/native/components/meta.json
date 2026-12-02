@@ -45,8 +45,8 @@
     "(data-display)/carousel",
     "(data-display)/empty-state",
     "(data-display)/flip-card",
-    "(data-display)/swipeable-row",
     "(data-display)/table",
+    "(data-display)/swipeable-row",
     "(data-display)/timeline",
     "(data-display)/widget",
     "---Date and Time---",
@@ -79,8 +79,8 @@
     "---Navigation---",
     "(navigation)/morph-tabs",
     "(navigation)/segment",
-    "(navigation)/stepper",
     "(navigation)/split-view",
+    "(navigation)/stepper",
     "(navigation)/swipeable-tabs"
   ]
 }

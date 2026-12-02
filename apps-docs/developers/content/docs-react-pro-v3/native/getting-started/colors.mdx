@@ -72,6 +72,19 @@ Override these variables in your `global.css` to use a custom chart palette:
   theme, and export Native CSS.
 </Callout>
 
+## Inset Fill (Pro)
+
+Inset tracks in Pro components paint with a translucent `fill` color instead of solid `--default`, so they keep the same contrast on `--background` and on a `--surface` card. This covers the `Segment` track, the `NumberStepper` pill, and `secondary` `RadioButtonGroup` items. `heroui-native-pro/styles` defines it as:
+
+```css
+@theme inline static {
+  --color-fill: var(--fill, var(--default));
+}
+
+```
+
+`--fill` comes from `heroui-native`. Until your installed `heroui-native` defines it, `fill` resolves to `--default` and nothing changes visually. Themes that define `--fill` change these insets with no Pro update.
+
 ## useThemeColorPro Hook
 
 The `useThemeColorPro` hook is the Pro counterpart to OSS's [`useThemeColor`](https://heroui.com/docs/native/getting-started/colors#usethemecolor-hook): it resolves Pro-specific theme variables (currently the chart palette) to their runtime string values, and updates automatically when the theme switches between light and dark.

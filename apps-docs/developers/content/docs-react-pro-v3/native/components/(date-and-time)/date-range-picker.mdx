@@ -78,10 +78,10 @@ The DateRangePicker uses a popover presentation by default. Pass `RangeCalendar`
           </RangeCalendar.Header>
           <RangeCalendar.Grid>
             <RangeCalendar.GridHeader>
-              {(day) => <RangeCalendar.HeaderCell day={day} />}
+              <RangeCalendar.HeaderCell />
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
-              {(date) => <RangeCalendar.Cell date={date} />}
+              <RangeCalendar.Cell />
             </RangeCalendar.GridBody>
           </RangeCalendar.Grid>
         </DateRangePicker.Calendar>
@@ -129,10 +129,10 @@ const [isOpen, setIsOpen] = useState(false);
           </RangeCalendar.Header>
           <RangeCalendar.Grid>
             <RangeCalendar.GridHeader>
-              {(day) => <RangeCalendar.HeaderCell day={day} />}
+              <RangeCalendar.HeaderCell />
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
-              {(date) => <RangeCalendar.Cell date={date} />}
+              <RangeCalendar.Cell />
             </RangeCalendar.GridBody>
           </RangeCalendar.Grid>
         </DateRangePicker.Calendar>
@@ -340,10 +340,10 @@ export default function DateRangePickerExample() {
                 </RangeCalendar.Header>
                 <RangeCalendar.Grid>
                   <RangeCalendar.GridHeader>
-                    {(day) => <RangeCalendar.HeaderCell day={day} />}
+                    <RangeCalendar.HeaderCell />
                   </RangeCalendar.GridHeader>
                   <RangeCalendar.GridBody>
-                    {(date) => <RangeCalendar.Cell date={date} />}
+                    <RangeCalendar.Cell />
                   </RangeCalendar.GridBody>
                 </RangeCalendar.Grid>
               </DateRangePicker.Calendar>
