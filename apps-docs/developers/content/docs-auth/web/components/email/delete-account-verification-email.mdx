@@ -74,6 +74,24 @@ export const EmailPreview = ({ children, title }: Props) => {
 
 </ComponentPreview>
 
+## Better Auth setup
+
+Render this template from `user.deleteUser.sendDeleteAccountVerification`. Install `@react-email/render` in the server application and replace `sendEmail` with your email transport.
+
+```tsx
+import { render } from '@react-email/render'
+import { AuthEmail } from '@vezham/react/auth/email'
+
+sendDeleteAccountVerification: async ({ user, url }) => {
+  const html = await render(
+    <AuthEmail.DeleteAccountVerification url={url} email={user.email} appName="My App" />
+  )
+  await sendEmail({ to: user.email, subject: 'Confirm account deletion', html })
+}
+```
+
+The callback requires the matching user session. To send the user through sign-in first when needed, see [Auth.Redirect and account deletion emails](/docs/ui/auth/web/components/auth-redirect#account-deletion-emails).
+
 ## Props
 
 ```tsx

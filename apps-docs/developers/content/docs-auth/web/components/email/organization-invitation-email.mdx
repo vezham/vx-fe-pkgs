@@ -78,6 +78,45 @@ export const EmailPreview = ({ children, title }: Props) => {
 
 </ComponentPreview>
 
+## Server setup
+
+Render this template in the organization plugin's `sendInvitationEmail` callback. Install `@react-email/render` in the server application and replace `sendEmail` with your email transport.
+
+```tsx
+import { render } from '@react-email/render'
+import { betterAuth } from '@vezham/auth'
+import { organization } from '@vezham/auth/plugins'
+import { AuthEmail } from '@vezham/react/auth/email'
+
+const baseURL = process.env.BETTER_AUTH_URL!
+
+export const auth = betterAuth({
+  plugins: [
+    organization({
+      async sendInvitationEmail(data) {
+        const invitationURL = new URL('/auth/accept-invitation', baseURL)
+        invitationURL.searchParams.set('invitationId', data.id)
+        const html = await render(
+          <AuthEmail.OrganizationInvitation
+            url={invitationURL.toString()}
+            email={data.email}
+            inviterName={data.inviter.user.name}
+            inviterEmail={data.inviter.user.email}
+            organizationName={data.organization.name}
+            organizationLogoURL={data.organization.logo ?? undefined}
+            role={data.role}
+            appName="My App"
+          />
+        )
+        await sendEmail({ to: data.email, subject: `Invitation to ${data.organization.name}`, html })
+      }
+    })
+  ]
+})
+```
+
+Include the organization UI plugin's `viewPaths.auth.acceptInvitation` in your auth route allow-list. Use the organization settings route when you want to show the full pending-invitations list instead.
+
 ## Props
 
 ```tsx
