@@ -30,6 +30,10 @@ the package notices record the original adapted version and revision.
   `AuthClient`. Typecheck outputs for these packages are separate from `dist`,
   so typechecking does not overwrite the build's declarations. NodeNext still
   reports errors in the upstream HeroUI declarations and external types.
+- `node apps-docs/developers/scripts/audit-auth-declarations.mjs` checks relative
+  declaration imports in both headless packages and the public styled Auth
+  tree. The latest built output has 1,236 checked imports and no missing
+  extensions or declaration targets. This does not check external types.
 - All 54 registered auth examples have preview controls for selected documented,
   editable props. The settings, organization, email, and plugin examples keep
   their local mock providers; controls are forwarded through those wrappers.

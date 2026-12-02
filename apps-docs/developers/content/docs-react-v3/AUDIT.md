@@ -1,8 +1,10 @@
 # HeroUI source audit
 
-Compared on 2026-12-02 with the HeroUI `v3` checkout at revision
-`34fcb9d4071196c56ae8891e959d67173590a867`.
-The remote `v3` branch was rechecked on 2026-12-03 and still matched this revision.
+Compared with the HeroUI `v3` checkout at revision
+`9adb9c89305ed814ff160a7368b7e8575a50f790`. On 2026-12-03, the remote
+`v3` branch was at `34fcb9d4071196c56ae8891e959d67173590a867`; its only
+subsequent commit changes the docs package dependency and lockfile, not the
+documentation or demo sources being compared.
 
 Run the repeatable content audit from the workspace root:
 
