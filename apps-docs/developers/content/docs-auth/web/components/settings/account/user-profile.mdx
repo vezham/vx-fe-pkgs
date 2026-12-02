@@ -11,6 +11,16 @@ import { ComponentPreview } from '../../../../../../src/components/docs/componen
 
 Render inside [Auth.Provider](/docs/ui/auth/web/components/auth-provider). The preview uses an isolated local account and transport.
 
+Set `profile.name` to `false` on `Auth.Provider` to hide the display-name field. A hidden name is not validated or included in profile updates, so the existing name is retained. This setting is separate from `emailAndPassword.name`, which controls sign-up.
+
+```tsx
+<Auth.Provider authClient={authClient} navigate={navigate} profile={{ name: false }}>
+  {children}
+</Auth.Provider>
+```
+
+To hide the entire profile card when no additional profile fields are visible, also set `avatar={{ enabled: false }}`. An avatar-only card retains its upload and delete actions without a separate save button.
+
 <ComponentPreview name="react-auth-user-profile">
 
 ```tsx title="user-profile.tsx"

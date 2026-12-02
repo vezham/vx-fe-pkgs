@@ -11,6 +11,8 @@ import { ComponentPreview } from '../../../../../src/components/docs/component-p
 
 Render inside [Auth.Provider](/docs/ui/auth/web/components/auth-provider). The preview uses an isolated local account and transport.
 
+The password starts masked; its localized visibility control does not change the entered value. Invalid email is shown beside the field. Email and username sign-in failures retain the password and show the server error in the form; accounts requiring email verification are directed to the verification view.
+
 <ComponentPreview name="react-auth-sign-in">
 
 ```tsx title="sign-in.tsx"
