@@ -46,6 +46,73 @@ Override product-specific messages with `localization`, or pass an application-o
 </Auth.Provider>
 ```
 
+### Match the browser language
+
+Use `matchAuthLocale` with the locales your application supplies. In a client-only app, pass `navigator.languages`:
+
+```tsx
+import { defaultAuthLocale, matchAuthLocale } from '@vezham/auth-ui-core'
+
+import { germanAuthLocale } from './auth-locales'
+
+const locale = matchAuthLocale({
+  requested: navigator.languages,
+  supported: [defaultAuthLocale, germanAuthLocale],
+  fallback: defaultAuthLocale
+})
+
+<Auth.Provider authClient={authClient} locale={locale} navigate={navigate}>
+  {children}
+</Auth.Provider>
+```
+
+For server rendering, choose the same locale from a user preference or the `Accept-Language` header and provide it on the first render. This avoids a hydration mismatch. Changing `locale` updates mounted Auth components; email templates receive their localization separately on the server. Product-specific `localization` overrides take priority over the locale.
+
+## Custom OAuth providers
+
+Built-in providers use their Better Auth ID. For a custom or Generic OAuth provider, provide its configured ID and display label; an icon is optional.
+
+```tsx
+<Auth.Provider
+  authClient={authClient}
+  navigate={navigate}
+  socialProviders={['github', { id: 'company-oauth', label: 'Company SSO' }]}>
+  {children}
+</Auth.Provider>
+```
+
+The label and icon are shared by sign-in, sign-up, and linked-account views. Configure the same ID in the server's `genericOAuth` plugin, and register `/api/auth/callback/company-oauth` with the provider. See the [Better Auth Generic OAuth guide](https://www.better-auth.com/docs/plugins/generic-oauth) for server configuration.
+
+## Popup social sign-in
+
+Redirect is the default. To use Better Auth's experimental popup flow, enable the server and client plugins first:
+
+```ts title="lib/auth.ts"
+import { betterAuth } from '@vezham/auth'
+import { bearer, oauthPopup } from '@vezham/auth/plugins'
+
+export const auth = betterAuth({ plugins: [bearer(), oauthPopup()] })
+```
+
+```ts title="lib/auth-client.ts"
+import { oauthPopupClient } from '@vezham/auth/client/plugins'
+import { createAuthClient } from '@vezham/auth/react'
+
+export const authClient = createAuthClient({ plugins: [oauthPopupClient()] })
+```
+
+```tsx
+<Auth.Provider
+  authClient={authClient}
+  navigate={navigate}
+  socialProviders={['github', 'google']}
+  socialSignInMode="popup">
+  {children}
+</Auth.Provider>
+```
+
+After a successful popup sign-in, the UI refreshes the session and runs the configured navigation.
+
 ## Plugins
 
 Register each UI plugin in `plugins` after enabling its matching server and client plugin. See the [plugin guides](/docs/ui/auth/web/plugins/two-factor).
