@@ -123,4 +123,26 @@ Register each UI plugin in `plugins` after enabling its matching server and clie
 import type { AuthProviderProps } from '@vezham/react/auth'
 ```
 
-Use the exported props type for inherited configuration and component props.
+| Prop                          | Required | Description                                                                                  |
+| ----------------------------- | -------- | -------------------------------------------------------------------------------------------- |
+| `authClient`                  | Yes      | Better Auth client used for authentication requests.                                         |
+| `navigate`                    | Yes      | Application navigation callback receiving `to` and optional `replace`, `view`, and `params`. |
+| `children`                    | No       | Components that consume the provider.                                                        |
+| `queryClient`                 | No       | Existing TanStack Query client to reuse.                                                     |
+| `additionalFields`            | No       | Additional fields for sign-up and user profiles.                                             |
+| `avatar`                      | No       | Avatar upload, resizing, and deletion configuration.                                         |
+| `basePaths`                   | No       | Base paths for Auth, settings, and other application sections.                               |
+| `baseURL`                     | No       | Base URL used when composing authentication URLs.                                            |
+| `emailAndPassword`            | No       | Email and password authentication options.                                                   |
+| `locale`                      | No       | Language metadata and translated Auth messages.                                              |
+| `localization`                | No       | Product-specific message overrides.                                                          |
+| `plugins`                     | No       | UI plugins registered for this provider.                                                     |
+| `profile`                     | No       | Account profile editing options.                                                             |
+| `redirectTo`                  | No       | Destination after successful authentication.                                                 |
+| `multipleAccountsPerProvider` | No       | Allow linking more than one account for the same provider.                                   |
+| `allowUnlinkingAllAccounts`   | No       | Allow unlinking the final sign-in account; enable the matching server option too.            |
+| `socialProviders`             | No       | Built-in provider IDs or custom provider descriptors.                                        |
+| `socialSignInMode`            | No       | `redirect` or experimental `popup` sign-in.                                                  |
+| `viewPaths`                   | No       | Overrides for Auth, settings, and plugin view paths.                                         |
+
+Use `AuthProviderProps` for the exact types and nested configuration options.

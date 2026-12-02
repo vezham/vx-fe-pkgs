@@ -591,6 +591,10 @@ export const createPreviewClient = (authenticated: boolean): PreviewClient => {
 
 ## Custom links
 
+Use `links` to add entries above the built-in menu items. Each entry can be a React element or a descriptor with `label`, `href`, and optional `icon`, `variant`, and `visibility`. Visibility accepts `authenticated`, `unauthenticated`, or `always` and defaults to `always`. Set `hideSettings` when replacing the built-in Settings link.
+
+For shared interactive items, such as a theme toggle or account switcher, use a plugin's `userMenuItems` slot instead.
+
 <ComponentPreview name="react-auth-user-user-button-links">
 
 ```tsx title="user-button-links.tsx"
