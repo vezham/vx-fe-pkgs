@@ -21,13 +21,16 @@ import {
   validateAdditionalFieldRequired,
   validateAdditionalFieldValue
 } from '@vezham/auth-ui-core'
+import { Eye, EyeClosed as EyeSlash } from '@vezham/icons-react'
 import {
   Alert,
   Button,
+  type CardProps,
   Description,
   FieldError,
   Form,
   Input,
+  InputGroup,
   Label,
   Spinner,
   TextField
@@ -235,6 +238,68 @@ const AuthFormTextField = ({
   )
 }
 
+const AuthFormPasswordField = ({
+  autoComplete,
+  isDisabled,
+  isVisible,
+  labels,
+  maxLength,
+  minLength,
+  onVisibilityChange,
+  variant
+}: {
+  autoComplete: string
+  isDisabled: boolean
+  isVisible: boolean
+  labels: {
+    hidePassword: string
+    password: string
+    passwordPlaceholder: string
+    showPassword: string
+  }
+  maxLength?: number
+  minLength?: number
+  onVisibilityChange: () => void
+  variant?: CardProps['variant']
+}) => {
+  const field = useFieldContext<string>()
+
+  return (
+    <TextField
+      isInvalid={isAuthFormFieldInvalid(field.state.meta) || undefined}
+      minLength={minLength}
+      maxLength={maxLength}
+      name={field.name}
+      autoComplete={autoComplete}
+      isDisabled={isDisabled}
+      value={field.state.value}
+      onBlur={field.handleBlur}
+      onChange={field.handleChange}
+      validationBehavior="aria">
+      <Label>{labels.password}</Label>
+      <InputGroup variant={variant === 'transparent' ? 'primary' : 'secondary'}>
+        <InputGroup.Input
+          placeholder={labels.passwordPlaceholder}
+          type={isVisible ? 'text' : 'password'}
+          required
+        />
+        <InputGroup.Suffix className="px-0">
+          <Button
+            isIconOnly
+            aria-label={isVisible ? labels.hidePassword : labels.showPassword}
+            size="sm"
+            variant="ghost"
+            onPress={onVisibilityChange}
+            isDisabled={isDisabled}>
+            {isVisible ? <EyeSlash size={16} /> : <Eye size={16} />}
+          </Button>
+        </InputGroup.Suffix>
+      </InputGroup>
+      <AuthFormFieldError />
+    </TextField>
+  )
+}
+
 const AuthFormSubmitButton = ({
   children,
   isDisabled,
@@ -299,6 +364,7 @@ export const { useAppForm: useAuthForm } = createFormHook({
   fieldComponents: {
     AuthFormAdditionalField,
     AuthFormFieldError,
+    AuthFormPasswordField,
     AuthFormTextField
   },
   fieldContext,

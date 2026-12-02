@@ -26,15 +26,12 @@ import {
   useSignInEmail
 } from '@vezham/auth-ui-react'
 import { useSignInUsername } from '@vezham/auth-ui-react/plugins/username'
-import { Eye, EyeClosed as EyeSlash } from '@vezham/icons-react'
 import {
-  Button,
   Card,
   type CardProps,
   Checkbox,
   Description,
   Input,
-  InputGroup,
   Label,
   Link,
   TextField,
@@ -199,57 +196,19 @@ const renderSignInUsernameCard = ({
                   )
               }}>
               {field => (
-                <TextField
-                  isInvalid={
-                    isAuthFormFieldInvalid(field.state.meta) || undefined
-                  }
-                  minLength={emailAndPassword?.minPasswordLength}
-                  maxLength={emailAndPassword?.maxPasswordLength}
-                  name={field.name}
+                <field.AuthFormPasswordField
                   autoComplete={withPasskeyAutoFill(
                     'current-password',
                     passkeyAutoFill
                   )}
                   isDisabled={isPending}
-                  value={field.state.value}
-                  onBlur={field.handleBlur}
-                  onChange={field.handleChange}
-                  validationBehavior="aria">
-                  <Label>{localization.auth.password}</Label>
-
-                  <InputGroup
-                    variant={
-                      variant === 'transparent' ? 'primary' : 'secondary'
-                    }>
-                    <InputGroup.Input
-                      placeholder={localization.auth.passwordPlaceholder}
-                      type={isPasswordVisible ? 'text' : 'password'}
-                      required
-                    />
-
-                    <InputGroup.Suffix className="px-0">
-                      <Button
-                        isIconOnly
-                        aria-label={
-                          isPasswordVisible
-                            ? localization.auth.hidePassword
-                            : localization.auth.showPassword
-                        }
-                        size="sm"
-                        variant="ghost"
-                        onPress={onTogglePassword}
-                        isDisabled={isPending}>
-                        {isPasswordVisible ? (
-                          <EyeSlash size={16} />
-                        ) : (
-                          <Eye size={16} />
-                        )}
-                      </Button>
-                    </InputGroup.Suffix>
-                  </InputGroup>
-
-                  <field.AuthFormFieldError />
-                </TextField>
+                  isVisible={isPasswordVisible}
+                  labels={localization.auth}
+                  maxLength={emailAndPassword?.maxPasswordLength}
+                  minLength={emailAndPassword?.minPasswordLength}
+                  onVisibilityChange={onTogglePassword}
+                  variant={variant}
+                />
               )}
             </form.AppField>
 
