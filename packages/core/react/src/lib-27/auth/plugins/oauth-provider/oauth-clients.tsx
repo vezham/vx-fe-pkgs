@@ -339,20 +339,10 @@ const OAuthClientEditor = ({
                     })
                 }}>
                 {field => (
-                  <TextField
+                  <field.AuthFormValidatedInput
                     isRequired
-                    name={field.name}
-                    onBlur={field.handleBlur}
-                    onChange={field.handleChange}
-                    value={field.state.value}
-                    isInvalid={
-                      isAuthFormFieldInvalid(field.state.meta) || undefined
-                    }
-                    validationBehavior="aria">
-                    <Label>{labels.clientName}</Label>
-                    <Input variant="secondary" />
-                    <field.AuthFormFieldError />
-                  </TextField>
+                    label={labels.clientName}
+                  />
                 )}
               </form.AppField>
               <form.Field name="applicationType">

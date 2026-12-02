@@ -12,14 +12,12 @@ import {
 } from '@vezham/auth-ui-react/plugins/email-otp'
 import {
   Button,
-  Card,
   type CardProps,
   Fieldset,
   Input,
   Label,
   Skeleton,
   TextField,
-  cn,
   toast
 } from '@vezham/react-v3'
 
@@ -28,6 +26,7 @@ import {
   submitAuthForm,
   useAuthForm
 } from '../../auth-form'
+import { AuthSettingsCard } from '../../auth-settings-card'
 import { OpenEmailButton } from '../../open-email-button'
 import { OtpField } from '../../otp-field'
 
@@ -181,124 +180,115 @@ export const ChangeEmailOtp = ({
     state.step === 'currentCode' ? currentEmail : state.newEmail
 
   return (
-    <div>
-      <h2 className={cn('mb-3 text-sm font-semibold')}>
-        {localization.settings.changeEmail}
-      </h2>
+    <AuthSettingsCard
+      title={localization.settings.changeEmail}
+      className={className}
+      variant={variant}
+      {...props}>
+      <form.AppForm>
+        <form.AuthFormRoot>
+          <Fieldset className="w-full gap-4">
+            <Fieldset.Group>
+              {state.step === 'email' ? (
+                <form.AppField
+                  key={`${session?.user.id}-${currentEmail}-email`}
+                  name="email"
+                  validators={{
+                    onChange: ({ value }) =>
+                      validateEmailAddress(value, {
+                        invalidMessage: localization.auth.invalidEmail,
+                        requiredMessage: localization.auth.fieldRequired
+                      })
+                  }}>
+                  {field => (
+                    <TextField
+                      type="email"
+                      isDisabled={isPending || !session}
+                      isInvalid={isAuthFormFieldInvalid(field.state.meta)}
+                      name={field.name}
+                      validationBehavior="aria"
+                      value={field.state.value}
+                      onBlur={field.handleBlur}
+                      onChange={field.handleChange}>
+                      <Label>{localization.auth.email}</Label>
 
-      <Card className={cn('gap-4 p-4', className)} variant={variant} {...props}>
-        <Card.Content>
-          <form.AppForm>
-            <form.AuthFormRoot>
-              <Fieldset className="w-full gap-4">
-                <Fieldset.Group>
-                  {state.step === 'email' ? (
-                    <form.AppField
-                      key={`${session?.user.id}-${currentEmail}-email`}
-                      name="email"
-                      validators={{
-                        onChange: ({ value }) =>
-                          validateEmailAddress(value, {
-                            invalidMessage: localization.auth.invalidEmail,
-                            requiredMessage: localization.auth.fieldRequired
-                          })
-                      }}>
-                      {field => (
-                        <TextField
-                          type="email"
-                          isDisabled={isPending || !session}
-                          isInvalid={isAuthFormFieldInvalid(field.state.meta)}
-                          name={field.name}
-                          validationBehavior="aria"
-                          value={field.state.value}
-                          onBlur={field.handleBlur}
-                          onChange={field.handleChange}>
-                          <Label>{localization.auth.email}</Label>
-
-                          {session ? (
-                            <Input
-                              variant={
-                                variant === 'transparent'
-                                  ? 'primary'
-                                  : 'secondary'
-                              }
-                              autoComplete="email"
-                              placeholder={localization.auth.emailPlaceholder}
-                            />
-                          ) : (
-                            <Skeleton className="h-10 w-full rounded-xl md:h-9" />
-                          )}
-
-                          <field.AuthFormFieldError />
-                        </TextField>
-                      )}
-                    </form.AppField>
-                  ) : (
-                    <div className="flex flex-col gap-2">
-                      <p className="text-muted text-sm">
-                        {emailOtpLocalization.confirmEmailDescription.replace(
-                          '{{email}}',
-                          codeTarget ?? ''
-                        )}
-                      </p>
-
-                      <form.AppField name="code">
-                        {field => (
-                          <OtpField
-                            isDisabled={isPending}
-                            label={
-                              state.step === 'currentCode'
-                                ? emailOtpLocalization.confirmCurrentEmail
-                                : emailOtpLocalization.confirmNewEmail
-                            }
-                            length={otpLength}
-                            name="otp"
-                            value={field.state.value}
-                            variant={variant}
-                            onChange={field.handleChange}
-                            onComplete={() => void submitAuthForm(form)}
-                          />
-                        )}
-                      </form.AppField>
-
-                      {codeTarget && (
-                        <OpenEmailButton
-                          email={codeTarget}
-                          variant="secondary"
+                      {session ? (
+                        <Input
+                          variant={
+                            variant === 'transparent' ? 'primary' : 'secondary'
+                          }
+                          autoComplete="email"
+                          placeholder={localization.auth.emailPlaceholder}
                         />
+                      ) : (
+                        <Skeleton className="h-10 w-full rounded-xl md:h-9" />
                       )}
-                    </div>
-                  )}
-                </Fieldset.Group>
 
-                <Fieldset.Actions>
-                  {state.step !== 'email' && (
-                    <Button
-                      variant="tertiary"
-                      size="sm"
-                      isDisabled={isPending}
-                      onPress={resetFlow}>
-                      {localization.settings.cancel}
-                    </Button>
+                      <field.AuthFormFieldError />
+                    </TextField>
                   )}
+                </form.AppField>
+              ) : (
+                <div className="flex flex-col gap-2">
+                  <p className="text-muted text-sm">
+                    {emailOtpLocalization.confirmEmailDescription.replace(
+                      '{{email}}',
+                      codeTarget ?? ''
+                    )}
+                  </p>
 
-                  <form.AuthFormSubmitButton
-                    isPending={isPending}
-                    isDisabled={
-                      !session || (state.step !== 'email' && !codeComplete)
-                    }
-                    size="sm">
-                    {state.step === 'email'
-                      ? localization.settings.updateEmail
-                      : emailOtpLocalization.verifyCode}
-                  </form.AuthFormSubmitButton>
-                </Fieldset.Actions>
-              </Fieldset>
-              <form.AuthFormServerError />
-            </form.AuthFormRoot>
-          </form.AppForm>
-        </Card.Content>
-      </Card>
-    </div>
+                  <form.AppField name="code">
+                    {field => (
+                      <OtpField
+                        isDisabled={isPending}
+                        label={
+                          state.step === 'currentCode'
+                            ? emailOtpLocalization.confirmCurrentEmail
+                            : emailOtpLocalization.confirmNewEmail
+                        }
+                        length={otpLength}
+                        name="otp"
+                        value={field.state.value}
+                        variant={variant}
+                        onChange={field.handleChange}
+                        onComplete={() => void submitAuthForm(form)}
+                      />
+                    )}
+                  </form.AppField>
+
+                  {codeTarget && (
+                    <OpenEmailButton email={codeTarget} variant="secondary" />
+                  )}
+                </div>
+              )}
+            </Fieldset.Group>
+
+            <Fieldset.Actions>
+              {state.step !== 'email' && (
+                <Button
+                  variant="tertiary"
+                  size="sm"
+                  isDisabled={isPending}
+                  onPress={resetFlow}>
+                  {localization.settings.cancel}
+                </Button>
+              )}
+
+              <form.AuthFormSubmitButton
+                isPending={isPending}
+                isDisabled={
+                  !session || (state.step !== 'email' && !codeComplete)
+                }
+                size="sm">
+                {state.step === 'email'
+                  ? localization.settings.updateEmail
+                  : emailOtpLocalization.verifyCode}
+              </form.AuthFormSubmitButton>
+            </Fieldset.Actions>
+          </Fieldset>
+          <form.AuthFormServerError />
+        </form.AuthFormRoot>
+      </form.AppForm>
+    </AuthSettingsCard>
   )
 }

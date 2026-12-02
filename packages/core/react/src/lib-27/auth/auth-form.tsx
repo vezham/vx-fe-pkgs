@@ -514,10 +514,12 @@ const AuthFormPasswordField = ({
 }
 
 const AuthFormRememberMe = ({
+  inheritVariant = false,
   isDisabled,
   label,
   variant
 }: {
+  inheritVariant?: boolean
   isDisabled: boolean
   label: string
   variant?: CardProps['variant']
@@ -529,7 +531,13 @@ const AuthFormRememberMe = ({
       isDisabled={isDisabled}
       isSelected={field.state.value}
       onChange={field.handleChange}
-      variant={variant === 'transparent' ? 'primary' : 'secondary'}>
+      variant={
+        inheritVariant
+          ? undefined
+          : variant === 'transparent'
+            ? 'primary'
+            : 'secondary'
+      }>
       <Checkbox.Content>
         <Checkbox.Control>
           <Checkbox.Indicator />

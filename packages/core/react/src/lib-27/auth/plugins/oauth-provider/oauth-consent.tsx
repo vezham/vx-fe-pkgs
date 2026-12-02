@@ -38,6 +38,7 @@ import {
 } from '@vezham/react-v3'
 
 import { UserAvatar } from '../../user/user-avatar'
+import { OAuthInvalidRequest } from './oauth-invalid-request'
 
 export type OAuthConsentProps = {
   className?: string
@@ -365,20 +366,14 @@ export const OAuthConsent = ({
     hasSession: Boolean(session),
     isPending: consent.isPending
   })
-  const cardClassName = cn('w-full max-w-md gap-5 md:p-6', className)
 
   if (invalidRequest) {
     return (
-      <Card className={cardClassName} variant={variant}>
-        <Card.Header>
-          <Card.Title className="text-xl font-semibold">
-            {localization.invalidRequest}
-          </Card.Title>
-          <Card.Description>
-            {localization.invalidRequestDescription}
-          </Card.Description>
-        </Card.Header>
-      </Card>
+      <OAuthInvalidRequest
+        className={className}
+        labels={localization}
+        variant={variant}
+      />
     )
   }
 

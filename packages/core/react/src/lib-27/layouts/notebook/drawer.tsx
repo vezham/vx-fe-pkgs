@@ -9,43 +9,41 @@ import { Brand } from '../../components/brand'
 
 export type NotebookSection = { id: string; title: string; url: string }
 
-const NotebookSectionSelect = ({
+export const NotebookSectionSelect = ({
+  onSectionChange,
   sections,
   selectedSection
 }: {
-  sections: readonly NotebookSection[]
+  onSectionChange: (id: string) => void
+  sections: readonly { id: string; title: string }[]
   selectedSection: string | undefined
-}) => {
-  const navigate = useNavigate()
-  return (
-    <Select
-      aria-label="Documentation section"
-      className="w-full"
-      value={selectedSection}
-      onChange={key => {
-        const section = sections.find(section => section.id === key)
-        if (section) void navigate({ to: section.url })
-      }}>
-      <Select.Trigger>
-        <Select.Value />
-        <Select.Indicator />
-      </Select.Trigger>
-      <Select.Popover>
-        <ListBox>
-          {sections.map(section => (
-            <ListBox.Item
-              key={section.id}
-              id={section.id}
-              textValue={section.title}>
-              {section.title}
-              <ListBox.ItemIndicator />
-            </ListBox.Item>
-          ))}
-        </ListBox>
-      </Select.Popover>
-    </Select>
-  )
-}
+}) => (
+  <Select
+    aria-label="Documentation section"
+    className="w-full"
+    value={selectedSection}
+    onChange={key => {
+      if (typeof key === 'string') onSectionChange(key)
+    }}>
+    <Select.Trigger>
+      <Select.Value />
+      <Select.Indicator />
+    </Select.Trigger>
+    <Select.Popover>
+      <ListBox>
+        {sections.map(section => (
+          <ListBox.Item
+            key={section.id}
+            id={section.id}
+            textValue={section.title}>
+            {section.title}
+            <ListBox.ItemIndicator />
+          </ListBox.Item>
+        ))}
+      </ListBox>
+    </Select.Popover>
+  </Select>
+)
 
 export type NotebookDrawerHeaderProps = ComponentProps<'div'> & {
   brand?: ReactNode
@@ -63,12 +61,17 @@ export const NotebookDrawerHeader = ({
   className,
   ...props
 }: NotebookDrawerHeaderProps) => {
+  const navigate = useNavigate()
   const { slots } = useNotebookLayout()
   const SidebarTrigger = slots.sidebar.trigger
   const sectionSelect = (
     <NotebookSectionSelect
       sections={sections}
       selectedSection={selectedSection}
+      onSectionChange={key => {
+        const section = sections.find(item => item.id === key)
+        if (section) void navigate({ to: section.url })
+      }}
     />
   )
   return (

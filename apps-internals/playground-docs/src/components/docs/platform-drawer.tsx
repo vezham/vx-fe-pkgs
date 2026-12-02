@@ -2,7 +2,6 @@ import { Link } from '@tanstack/react-router'
 import type { ComponentProps } from 'react'
 
 import { VezhamLogo } from '@vezham/icons-react'
-import { ListBox, Select } from '@vezham/react-v3'
 import { Notebook } from '@vezham/react/layouts/notebook'
 
 import { i18n } from '@app/docs'
@@ -34,29 +33,11 @@ const PlatformSectionSelect = ({
   onSectionChange,
   selectedSection
 }: SectionSelectProps) => (
-  <Select
-    aria-label="Documentation section"
-    className="w-full"
-    selectedKey={selectedSection}
-    onSelectionChange={key => onSectionChange(key as PlatformSection)}>
-    <Select.Trigger>
-      <Select.Value />
-      <Select.Indicator />
-    </Select.Trigger>
-    <Select.Popover>
-      <ListBox>
-        {platformSections.map(section => (
-          <ListBox.Item
-            key={section.id}
-            id={section.id}
-            textValue={section.title}>
-            {section.title}
-            <ListBox.ItemIndicator />
-          </ListBox.Item>
-        ))}
-      </ListBox>
-    </Select.Popover>
-  </Select>
+  <Notebook.SectionSelect
+    sections={platformSections}
+    selectedSection={selectedSection}
+    onSectionChange={key => onSectionChange(key as PlatformSection)}
+  />
 )
 
 type HeaderProps = ComponentProps<'div'> &

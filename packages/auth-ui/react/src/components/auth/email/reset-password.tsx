@@ -8,7 +8,10 @@ import { EmailExpirationNotice } from './email-expiration-notice'
 import { EmailLogo } from './email-logo'
 import { EmailPoweredBy } from './email-powered-by'
 import { EmailShell } from './email-shell'
-import type { EmailTemplateProps } from './email-template-props'
+import {
+  type EmailTemplateProps,
+  resolveEmailTemplateProps
+} from './email-template-props'
 
 const resetPasswordEmailLocalization = {
   RESET_YOUR_PASSWORD: 'Reset your password',
@@ -63,19 +66,19 @@ export interface ResetPasswordEmailProps extends EmailTemplateProps<ResetPasswor
  * />
  * ```
  */
-export const ResetPasswordEmail = ({
-  url,
-  email,
-  appName,
-  expirationMinutes = 60,
-  logoURL,
-  colors,
-  classNames,
-  darkMode = true,
-  poweredBy,
-  head,
-  ...props
-}: ResetPasswordEmailProps) => {
+export const ResetPasswordEmail = (props: ResetPasswordEmailProps) => {
+  const {
+    url,
+    email,
+    appName,
+    expirationMinutes,
+    logoURL,
+    colors,
+    classNames,
+    darkMode,
+    poweredBy,
+    head
+  } = resolveEmailTemplateProps(props)
   const localization = {
     ...ResetPasswordEmail.localization,
     ...props.localization

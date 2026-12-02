@@ -34,6 +34,7 @@ import {
 
 import { useBrowserSearch } from '../../lib/use-browser-search'
 import { UserAvatar } from '../../user/user-avatar'
+import { OAuthInvalidRequest } from './oauth-invalid-request'
 
 export type OAuthSelectAccountProps = {
   className?: string
@@ -231,8 +232,6 @@ export const OAuthSelectAccount = ({
       publicClient.isError ||
       (!publicClient.isPending && session && !client))
 
-  const cardClassName = cn('w-full max-w-md gap-5 md:p-6', className)
-
   const selectAccount = async (
     deviceSession: ListDeviceSession<OAuthProviderMultiSessionAuthClient>
   ) => {
@@ -255,16 +254,11 @@ export const OAuthSelectAccount = ({
 
   if (invalidRequest) {
     return (
-      <Card className={cardClassName} variant={variant}>
-        <Card.Header>
-          <Card.Title className="text-xl font-semibold">
-            {localization.invalidRequest}
-          </Card.Title>
-          <Card.Description>
-            {localization.invalidRequestDescription}
-          </Card.Description>
-        </Card.Header>
-      </Card>
+      <OAuthInvalidRequest
+        className={className}
+        labels={localization}
+        variant={variant}
+      />
     )
   }
 

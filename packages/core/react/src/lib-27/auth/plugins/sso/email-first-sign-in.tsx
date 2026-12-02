@@ -34,7 +34,6 @@ import {
   Button,
   Card,
   type CardProps,
-  Checkbox,
   Description,
   InputGroup,
   Label,
@@ -254,18 +253,11 @@ const renderEmailFirstSignInCard = ({
                 {emailAndPassword.rememberMe && (
                   <form.AppField name="rememberMe">
                     {field => (
-                      <Checkbox
-                        name={field.name}
+                      <field.AuthFormRememberMe
                         isDisabled={isPending}
-                        isSelected={field.state.value}
-                        onChange={field.handleChange}>
-                        <Checkbox.Content>
-                          <Checkbox.Control>
-                            <Checkbox.Indicator />
-                          </Checkbox.Control>
-                          {localization.auth.rememberMe}
-                        </Checkbox.Content>
-                      </Checkbox>
+                        label={localization.auth.rememberMe}
+                        inheritVariant
+                      />
                     )}
                   </form.AppField>
                 )}

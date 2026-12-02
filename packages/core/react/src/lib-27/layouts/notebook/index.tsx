@@ -2,7 +2,11 @@ import type { ComponentProps } from 'react'
 
 import { DocsLayout } from '@vezham/docs-react/layouts/notebook'
 
-import { NotebookDrawerFooter, NotebookDrawerHeader } from './drawer'
+import {
+  NotebookDrawerFooter,
+  NotebookDrawerHeader,
+  NotebookSectionSelect
+} from './drawer'
 import { NotebookHeader } from './header'
 import { getLayoutOptions } from './layout'
 import { NotebookSectionTabs } from './section-tabs'
@@ -18,6 +22,7 @@ export const Notebook = Object.assign(NotebookRoot, {
   },
   Header: NotebookHeader,
   SectionTabs: NotebookSectionTabs,
+  SectionSelect: NotebookSectionSelect,
   getLayoutOptions
 })
 

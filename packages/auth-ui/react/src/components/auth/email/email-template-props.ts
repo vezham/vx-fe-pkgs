@@ -24,3 +24,14 @@ export type EmailTemplateProps<Localization> = {
   /** Localization overrides for the email text. */
   localization?: Partial<Localization>
 }
+
+export const resolveEmailTemplateProps = <
+  Localization,
+  Props extends EmailTemplateProps<Localization>
+>(
+  props: Props
+) => ({
+  ...props,
+  expirationMinutes: props.expirationMinutes ?? 60,
+  darkMode: props.darkMode ?? true
+})

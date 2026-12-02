@@ -33,7 +33,6 @@ import {
   Button,
   Card,
   type CardProps,
-  Checkbox,
   Description,
   InputGroup,
   Label,
@@ -288,21 +287,11 @@ const renderPhoneNumberCard = ({
               {mode === 'password' && emailAndPassword?.rememberMe && (
                 <form.AppField name="rememberMe">
                   {field => (
-                    <Checkbox
-                      name={field.name}
+                    <field.AuthFormRememberMe
                       isDisabled={isPending || isPasswordPending}
-                      isSelected={field.state.value}
-                      variant={
-                        variant === 'transparent' ? 'primary' : 'secondary'
-                      }
-                      onChange={field.handleChange}>
-                      <Checkbox.Content>
-                        <Checkbox.Control>
-                          <Checkbox.Indicator />
-                        </Checkbox.Control>
-                        {localization.auth.rememberMe}
-                      </Checkbox.Content>
-                    </Checkbox>
+                      label={localization.auth.rememberMe}
+                      variant={variant}
+                    />
                   )}
                 </form.AppField>
               )}

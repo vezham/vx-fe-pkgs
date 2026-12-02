@@ -8,7 +8,10 @@ import { EmailExpirationNotice } from './email-expiration-notice'
 import { EmailLogo } from './email-logo'
 import { EmailPoweredBy } from './email-powered-by'
 import { EmailShell } from './email-shell'
-import type { EmailTemplateProps } from './email-template-props'
+import {
+  type EmailTemplateProps,
+  resolveEmailTemplateProps
+} from './email-template-props'
 
 const emailVerificationEmailLocalization = {
   VERIFY_YOUR_EMAIL_ADDRESS: 'Verify your email address',
@@ -63,19 +66,8 @@ export interface EmailVerificationEmailProps extends EmailTemplateProps<EmailVer
  * />
  * ```
  */
-export const EmailVerificationEmail = ({
-  url,
-  email,
-  appName,
-  expirationMinutes = 60,
-  logoURL,
-  colors,
-  classNames,
-  darkMode = true,
-  poweredBy,
-  head,
-  ...props
-}: EmailVerificationEmailProps) => {
+export const EmailVerificationEmail = (props: EmailVerificationEmailProps) => {
+  const emailProps = resolveEmailTemplateProps(props)
   const localization = {
     ...EmailVerificationEmail.localization,
     ...props.localization
@@ -85,43 +77,47 @@ export const EmailVerificationEmail = ({
 
   return (
     <EmailShell
-      classNames={classNames}
-      colors={colors}
-      darkMode={darkMode}
-      head={head}
+      classNames={emailProps.classNames}
+      colors={emailProps.colors}
+      darkMode={emailProps.darkMode}
+      head={emailProps.head}
       previewText={previewText}>
       <EmailLogo
-        logoURL={logoURL}
-        alt={appName || localization.LOGO}
-        className={classNames?.logo}
+        logoURL={emailProps.logoURL}
+        alt={emailProps.appName || localization.LOGO}
+        className={emailProps.classNames?.logo}
       />
 
       <Heading
-        className={cn('m-0 mb-5 text-2xl font-semibold', classNames?.title)}>
+        className={cn(
+          'm-0 mb-5 text-2xl font-semibold',
+          emailProps.classNames?.title
+        )}>
         {localization.VERIFY_EMAIL_ADDRESS}
       </Heading>
 
-      <Text className={cn('text-sm font-normal', classNames?.content)}>
+      <Text
+        className={cn('text-sm font-normal', emailProps.classNames?.content)}>
         <EmailAddressText
-          appName={appName}
-          email={email}
+          appName={emailProps.appName}
+          email={emailProps.email}
           text={localization.CLICK_BUTTON_TO_VERIFY_EMAIL}
           placeholder="{emailAddress}"
         />
       </Text>
 
       <EmailActionLink
-        classNames={classNames}
+        classNames={emailProps.classNames}
         description={localization.OR_COPY_AND_PASTE_URL}
-        url={url}
+        url={emailProps.url}
         preserveDescriptionMargin>
         {localization.VERIFY_EMAIL_ADDRESS}
       </EmailActionLink>
 
       <EmailExpirationNotice
-        appName={appName}
-        classNames={classNames}
-        expirationMinutes={expirationMinutes}
+        appName={emailProps.appName}
+        classNames={emailProps.classNames}
+        expirationMinutes={emailProps.expirationMinutes}
         expiresText={localization.THIS_LINK_EXPIRES_IN_MINUTES}
         sentByText={localization.EMAIL_SENT_BY}
         preserveDescriptionMargin
@@ -130,15 +126,15 @@ export const EmailVerificationEmail = ({
       <Text
         className={cn(
           'text-muted-foreground mt-3 text-xs',
-          classNames?.description
+          emailProps.classNames?.description
         )}>
         {localization.IF_YOU_DIDNT_REQUEST_THIS_EMAIL}
       </Text>
 
-      {poweredBy && (
+      {emailProps.poweredBy && (
         <EmailPoweredBy
           text={localization.POWERED_BY_BETTER_AUTH}
-          classNames={classNames}
+          classNames={emailProps.classNames}
         />
       )}
     </EmailShell>
