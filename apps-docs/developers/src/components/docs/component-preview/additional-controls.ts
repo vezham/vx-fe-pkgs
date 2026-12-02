@@ -137,6 +137,17 @@ import type {
   UserViewProps,
   VerifyEmailProps
 } from '@vezham/react/auth'
+import type {
+  OrganizationDangerZoneProps,
+  OrganizationMembersProps,
+  OrganizationProfileProps,
+  OrganizationProps,
+  OrganizationSettingsProps,
+  OrganizationSwitcherProps,
+  OrganizationsProps,
+  OrganizationsSettingsProps,
+  UserInvitationsProps
+} from '@vezham/react/auth/plugins/organization'
 import type { BrandProps } from '@vezham/react/components/brand'
 import type { InstallTabsProps } from '@vezham/react/components/install-tabs'
 import type { VideoPlayerProps } from '@vezham/react/components/video-player'
@@ -2378,6 +2389,35 @@ const authUserButtonIconControls = defineControls<UserButtonProps>()({
     initial: 'icon'
   }
 })
+const organizationControls = defineControls<OrganizationProps>()({
+  ...authRecoveryControls,
+  hideNav: { type: 'boolean' }
+})
+const organizationSettingsControls =
+  defineControls<OrganizationSettingsProps>()(authRecoveryControls)
+const organizationProfileControls = defineControls<OrganizationProfileProps>()({
+  ...authRecoveryControls,
+  hideSlug: { type: 'boolean' }
+})
+const organizationListControls =
+  defineControls<OrganizationsProps>()(authRecoveryControls)
+const organizationListSettingsControls =
+  defineControls<OrganizationsSettingsProps>()(authRecoveryControls)
+const organizationDangerControls =
+  defineControls<OrganizationDangerZoneProps>()(authRecoveryControls)
+const organizationInvitationsControls =
+  defineControls<UserInvitationsProps>()(authRecoveryControls)
+const organizationMembersControls = defineControls<OrganizationMembersProps>()({
+  pageSize: { type: 'number', min: 1, step: 1 }
+})
+const organizationSwitcherControls =
+  defineControls<OrganizationSwitcherProps>()({
+    variant: { ...buttonControls.variant, default: 'ghost' },
+    hideCreate: { type: 'boolean' },
+    hidePersonal: { type: 'boolean' },
+    hideSettings: { type: 'boolean' },
+    hideSlug: { type: 'boolean' }
+  })
 const authAccountSettingsPropsControls =
   defineControls<AccountSettingsProps>()(authRecoveryControls)
 const authChangeEmailPropsControls =
@@ -2401,6 +2441,51 @@ export const additionalControls: Record<
   string,
   { controls: DemoControls; source: () => Promise<{ default: string }> }
 > = {
+  'react-auth-organization-organization': {
+    controls: organizationControls,
+    source: () =>
+      import('@src/demos/react/auth/organization/organization.tsx?raw')
+  },
+  'react-auth-organization-organization-settings': {
+    controls: organizationSettingsControls,
+    source: () =>
+      import('@src/demos/react/auth/organization/organization-settings.tsx?raw')
+  },
+  'react-auth-organization-organization-profile': {
+    controls: organizationProfileControls,
+    source: () =>
+      import('@src/demos/react/auth/organization/organization-profile.tsx?raw')
+  },
+  'react-auth-organization-organizations': {
+    controls: organizationListControls,
+    source: () =>
+      import('@src/demos/react/auth/organization/organizations.tsx?raw')
+  },
+  'react-auth-organization-organizations-settings': {
+    controls: organizationListSettingsControls,
+    source: () =>
+      import('@src/demos/react/auth/organization/organizations-settings.tsx?raw')
+  },
+  'react-auth-organization-organization-danger-zone': {
+    controls: organizationDangerControls,
+    source: () =>
+      import('@src/demos/react/auth/organization/organization-danger-zone.tsx?raw')
+  },
+  'react-auth-organization-user-invitations': {
+    controls: organizationInvitationsControls,
+    source: () =>
+      import('@src/demos/react/auth/organization/user-invitations.tsx?raw')
+  },
+  'react-auth-organization-organization-members': {
+    controls: organizationMembersControls,
+    source: () =>
+      import('@src/demos/react/auth/organization/organization-members.tsx?raw')
+  },
+  'react-auth-organization-organization-switcher': {
+    controls: organizationSwitcherControls,
+    source: () =>
+      import('@src/demos/react/auth/organization/organization-switcher.tsx?raw')
+  },
   'react-auth-user-avatar': {
     controls: authUserAvatarControls,
     source: () => import('@src/demos/react/auth/user/user-avatar.tsx?raw')

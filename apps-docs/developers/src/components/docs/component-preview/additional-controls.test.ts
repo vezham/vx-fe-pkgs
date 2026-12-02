@@ -2149,6 +2149,46 @@ const pages = {
 
 describe('preview controls', () => {
   it.each([
+    ['organization', 'OrganizationProps'],
+    ['organization-settings', 'OrganizationSettingsProps'],
+    ['organization-profile', 'OrganizationProfileProps'],
+    ['organizations', 'OrganizationsProps'],
+    ['organizations-settings', 'OrganizationsSettingsProps'],
+    ['organization-danger-zone', 'OrganizationDangerZoneProps'],
+    ['user-invitations', 'UserInvitationsProps'],
+    ['organization-members', 'OrganizationMembersProps'],
+    ['organization-switcher', 'OrganizationSwitcherProps']
+  ])('uses documented organization controls for %s', async (name, type) => {
+    const entry = additionalControls[`react-auth-organization-${name}`]
+    const markdown = readFileSync(
+      join(
+        process.cwd(),
+        'content/docs-auth/web/plugins/(authorization)/organization.mdx'
+      ),
+      'utf8'
+    )
+    const props = markdown
+      .split(`\`\`\`tsx title="${type}"`)[1]
+      ?.split('```')[0]
+    expect(props).toBeDefined()
+    for (const key of Object.keys(entry.controls))
+      expect(props).toContain(`${key}?:`)
+    const source = (await entry.source()).default
+    const values = Object.fromEntries(
+      Object.entries(entry.controls).map(([key, item]) => [
+        key,
+        item.type === 'boolean'
+          ? true
+          : item.type === 'number'
+            ? 5
+            : 'secondary'
+      ])
+    )
+    const code = renderDemoSource(source, entry.controls, values)
+    expect(code).not.toContain('{...props}')
+    expect(syntaxErrors(code, name)).toEqual([])
+  })
+  it.each([
     ['react-auth-user-avatar', 'user-avatar'],
     ['react-auth-user-view', 'user-view'],
     ['react-auth-user-button', 'user-button'],

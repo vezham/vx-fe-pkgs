@@ -1112,6 +1112,17 @@ describe('local component previews', () => {
     )
   }, 20_000)
 
+  it('applies organization profile controls through the demo providers', async () => {
+    render(
+      <ComponentPreview name="react-auth-organization-organization-profile" />
+    )
+    await act(() => vi.dynamicImportSettled())
+    expect(await screen.findByLabelText('Slug')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Show controls' }))
+    fireEvent.click(screen.getByRole('switch', { name: 'hideSlug' }))
+    await waitFor(() => expect(screen.queryByLabelText('Slug')).toBeNull())
+  }, 20_000)
+
   it('keeps the reset token inside the isolated password-reset example URL', async () => {
     render(<ComponentPreview name="react-auth-reset-password" />)
     expect(await screen.findByTitle('ResetPassword example')).toHaveAttribute(
