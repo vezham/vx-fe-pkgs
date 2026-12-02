@@ -30,6 +30,7 @@ export const Default = (props: Pick<CardGalleryCardProps, 'headingAs'>) => {
           eyebrow="Design"
           title="Foundations"
           headingAs="h3"
+          {...props}
           description="Color, type, and spacing."
           action={
             <CardGallery.Action href="#" aria-label="Browse foundations" />
@@ -40,6 +41,7 @@ export const Default = (props: Pick<CardGalleryCardProps, 'headingAs'>) => {
           eyebrow="Guides"
           title="Start building"
           headingAs="h3"
+          {...props}
           description="Practical recipes for common tasks."
           action={<CardGallery.Action href="#" aria-label="Browse guides" />}
         />

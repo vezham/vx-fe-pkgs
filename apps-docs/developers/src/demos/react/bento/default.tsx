@@ -24,6 +24,7 @@ export const Default = (props: Pick<BentoCardProps, 'headingAs'>) => {
         eyebrow="Design"
         title="Tokens"
         headingAs="h3"
+        {...props}
         description="A shared language for color, type, and spacing."
         icon={<Palette size={28} aria-hidden="true" />}
         action={<Bento.Action href="#" aria-label="Explore design tokens" />}
