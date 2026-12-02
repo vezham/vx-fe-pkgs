@@ -40,10 +40,10 @@ differences. Those include renamed render callback props, text expressed through
 checks do not prove equivalent behavior for every control. No missing pages,
 prose, resource metadata, registered demos, or licenses were reported. The audit
 does not establish visual or behavioral parity. The developers test and
-typecheck targets passed (1,609 tests). The production app and all 18
-dependencies built successfully without the Nx cache before the latest
-error-message demo adjustment; its focused behavior tests passed afterward.
-The earlier production preview returned HTTP 200 for the Web Button page. Browser
+typecheck targets passed (1,609 tests), and the latest error-message demo
+adjustment passed its focused behavior tests. The production app was rebuilt
+without the Nx cache against the previously clean-built dependencies. The earlier
+production preview returned HTTP 200 for the Web Button page. Browser
 interaction verification remains outstanding because the browser access host
 was unavailable during this review.
 
