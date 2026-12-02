@@ -21,6 +21,9 @@ the package notices record the original adapted version and revision.
 - All 54 registered auth examples have preview controls for selected documented,
   editable props. The settings, organization, email, and plugin examples keep
   their local mock providers; controls are forwarded through those wrappers.
+- All 55 checked repository source URLs resolve to paths in this workspace, and
+  all 74 checked internal Auth Markdown links resolve to local content routes. Upstream
+  attribution remains in the adapted example sources and license notices.
 - Multi-file examples retain their filename tabs while the first file reflects
   control changes. The email controls update the rendered email preview.
 - The developers test suite and typecheck passed after the auth controls were

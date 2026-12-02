@@ -17,7 +17,7 @@ The Agent Auth plugin adds the application-owned UI that the protocol does not r
 <Step>
 ### Configure Agent Auth on the server
 
-Point `deviceAuthorizationPage` at the BAUI route. Define each capability with a clear description and the approval strength it needs.
+Point `deviceAuthorizationPage` at the Vezham Auth route. Define each capability with a clear description and the approval strength it needs.
 
 ```ts title="lib/auth.ts"
 import { betterAuth } from '@vezham/auth'
@@ -103,7 +103,7 @@ const validAuthPathSegments = new Set([
 
 ## Passkey approvals
 
-Capabilities with `approvalStrength: "webauthn"` return a WebAuthn challenge. Connect your passkey library through `authenticateWithPasskey`. BAUI retries the same approval with the signed response.
+Capabilities with `approvalStrength: "webauthn"` return a WebAuthn challenge. Connect your passkey library through `authenticateWithPasskey`. Vezham Auth retries the same approval with the signed response.
 
 ```ts title="lib/auth-client.ts"
 export const agentAuthAdapter = createAgentAuthClientAdapter(authClient, {
