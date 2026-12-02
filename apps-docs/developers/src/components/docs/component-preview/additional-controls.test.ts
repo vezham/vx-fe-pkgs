@@ -2149,6 +2149,31 @@ const pages = {
 
 describe('preview controls', () => {
   it.each([
+    ['settings', 'settings/settings'],
+    ['account-settings', 'settings/account/account-settings'],
+    ['change-email', 'settings/account/change-email'],
+    ['user-profile', 'settings/account/user-profile'],
+    ['active-sessions', 'settings/security/active-sessions'],
+    ['change-password', 'settings/security/change-password'],
+    ['linked-accounts', 'settings/security/linked-accounts'],
+    ['security-settings', 'settings/security/security-settings']
+  ])('uses documented controls for auth %s', async (name, page) => {
+    const entry = additionalControls[`react-auth-${name}`]
+    const markdown = readFileSync(
+      join(process.cwd(), 'content/docs-auth/web/components', `${page}.mdx`),
+      'utf8'
+    )
+    for (const key of Object.keys(entry.controls))
+      expect(markdown.split('## Props')[1]).toContain(`\`${key}\``)
+    const source = (await entry.source()).default
+    const code = renderDemoSource(source, entry.controls, {
+      variant: 'secondary'
+    })
+    expect(code).toContain('variant="secondary"')
+    expect(code).not.toContain('{...props}')
+    expect(syntaxErrors(code, name)).toEqual([])
+  })
+  it.each([
     'auth',
     'sign-in',
     'sign-up',

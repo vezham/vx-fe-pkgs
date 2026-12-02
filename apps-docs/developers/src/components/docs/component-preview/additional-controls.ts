@@ -119,11 +119,19 @@ import type {
   TypographyProps
 } from '@vezham/react-v3'
 import type {
+  AccountSettingsProps,
+  ActiveSessionsProps,
   AuthProps,
+  ChangeEmailProps,
+  ChangePasswordProps,
   ForgotPasswordProps,
+  LinkedAccountsProps,
   ResetPasswordProps,
+  SecuritySettingsProps,
+  SettingsProps,
   SignInProps,
   SignUpProps,
+  UserProfileProps,
   VerifyEmailProps
 } from '@vezham/react/auth'
 import type { BrandProps } from '@vezham/react/components/brand'
@@ -2339,6 +2347,25 @@ const authResetControls =
 const authVerifyControls =
   defineControls<VerifyEmailProps>()(authRecoveryControls)
 
+const authSettingsControls = defineControls<SettingsProps>()({
+  ...authRecoveryControls,
+  hideNav: { type: 'boolean' }
+})
+const authAccountSettingsPropsControls =
+  defineControls<AccountSettingsProps>()(authRecoveryControls)
+const authChangeEmailPropsControls =
+  defineControls<ChangeEmailProps>()(authRecoveryControls)
+const authUserProfilePropsControls =
+  defineControls<UserProfileProps>()(authRecoveryControls)
+const authActiveSessionsPropsControls =
+  defineControls<ActiveSessionsProps>()(authRecoveryControls)
+const authChangePasswordPropsControls =
+  defineControls<ChangePasswordProps>()(authRecoveryControls)
+const authLinkedAccountsPropsControls =
+  defineControls<LinkedAccountsProps>()(authRecoveryControls)
+const authSecuritySettingsPropsControls =
+  defineControls<SecuritySettingsProps>()(authRecoveryControls)
+
 const widgetUsageControls = defineControls<WidgetProps>()({
   className: { type: 'string', initial: 'w-full max-w-[520px]' }
 })
@@ -2347,6 +2374,45 @@ export const additionalControls: Record<
   string,
   { controls: DemoControls; source: () => Promise<{ default: string }> }
 > = {
+  'react-auth-settings': {
+    controls: authSettingsControls,
+    source: () => import('@src/demos/react/auth/settings/settings.tsx?raw')
+  },
+  'react-auth-account-settings': {
+    controls: authAccountSettingsPropsControls,
+    source: () =>
+      import('@src/demos/react/auth/settings/account/account-settings.tsx?raw')
+  },
+  'react-auth-change-email': {
+    controls: authChangeEmailPropsControls,
+    source: () =>
+      import('@src/demos/react/auth/settings/account/change-email.tsx?raw')
+  },
+  'react-auth-user-profile': {
+    controls: authUserProfilePropsControls,
+    source: () =>
+      import('@src/demos/react/auth/settings/account/user-profile.tsx?raw')
+  },
+  'react-auth-active-sessions': {
+    controls: authActiveSessionsPropsControls,
+    source: () =>
+      import('@src/demos/react/auth/settings/security/active-sessions.tsx?raw')
+  },
+  'react-auth-change-password': {
+    controls: authChangePasswordPropsControls,
+    source: () =>
+      import('@src/demos/react/auth/settings/security/change-password.tsx?raw')
+  },
+  'react-auth-linked-accounts': {
+    controls: authLinkedAccountsPropsControls,
+    source: () =>
+      import('@src/demos/react/auth/settings/security/linked-accounts.tsx?raw')
+  },
+  'react-auth-security-settings': {
+    controls: authSecuritySettingsPropsControls,
+    source: () =>
+      import('@src/demos/react/auth/settings/security/security-settings.tsx?raw')
+  },
   'react-auth-auth': {
     controls: authRouterControls,
     source: () => import('@src/demos/react/auth/auth.tsx?raw')
