@@ -16,45 +16,45 @@ export function Default(props: Partial<PressableFeedbackRippleProps>) {
           Primary
         </Button>
         <Button variant="secondary">
-          <PressableFeedback.Ripple />
+          <PressableFeedback.Ripple {...props} />
           Secondary
         </Button>
         <Button variant="tertiary">
-          <PressableFeedback.Ripple />
+          <PressableFeedback.Ripple {...props} />
           Tertiary
         </Button>
         <Button variant="outline">
-          <PressableFeedback.Ripple />
+          <PressableFeedback.Ripple {...props} />
           Outline
         </Button>
         <Button variant="ghost">
-          <PressableFeedback.Ripple />
+          <PressableFeedback.Ripple {...props} />
           Ghost
         </Button>
         <Button variant="danger">
-          <PressableFeedback.Ripple />
+          <PressableFeedback.Ripple {...props} />
           Danger
         </Button>
       </div>
 
       <div className="flex flex-wrap gap-3">
         <Button>
-          <PressableFeedback.Ripple />
+          <PressableFeedback.Ripple {...props} />
           <Globe />
           Search
         </Button>
         <Button variant="secondary">
-          <PressableFeedback.Ripple />
+          <PressableFeedback.Ripple {...props} />
           <Plus />
           Add Member
         </Button>
         <Button variant="tertiary">
-          <PressableFeedback.Ripple />
+          <PressableFeedback.Ripple {...props} />
           <Envelope />
           Email
         </Button>
         <Button variant="danger">
-          <PressableFeedback.Ripple />
+          <PressableFeedback.Ripple {...props} />
           <TrashBin />
           Delete
         </Button>
@@ -62,15 +62,15 @@ export function Default(props: Partial<PressableFeedbackRippleProps>) {
 
       <div className="flex gap-3">
         <Button isIconOnly variant="tertiary">
-          <PressableFeedback.Ripple />
+          <PressableFeedback.Ripple {...props} />
           <Ellipsis />
         </Button>
         <Button isIconOnly variant="secondary">
-          <PressableFeedback.Ripple />
+          <PressableFeedback.Ripple {...props} />
           <Gear />
         </Button>
         <Button isIconOnly variant="danger">
-          <PressableFeedback.Ripple />
+          <PressableFeedback.Ripple {...props} />
           <TrashBin />
         </Button>
       </div>
