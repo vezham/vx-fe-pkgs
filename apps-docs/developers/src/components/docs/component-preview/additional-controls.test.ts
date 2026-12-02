@@ -73,6 +73,38 @@ const unboundPropsReferences = (source: string, name: string) => {
   return lines
 }
 
+const overriddenControlProps = (source: string, names: string[]) => {
+  const file = ts.createSourceFile(
+    'demo.tsx',
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX
+  )
+  const controlled = new Set(names)
+  const overridden: string[] = []
+  const visit = (node: ts.Node) => {
+    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+      const attributes = node.attributes.properties
+      const spread = attributes.findIndex(
+        attribute =>
+          ts.isJsxSpreadAttribute(attribute) &&
+          attribute.expression.getText(file) === 'props'
+      )
+      if (spread >= 0)
+        for (const attribute of attributes.slice(spread + 1))
+          if (
+            ts.isJsxAttribute(attribute) &&
+            controlled.has(attribute.name.getText(file))
+          )
+            overridden.push(attribute.name.getText(file))
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(file)
+  return overridden
+}
+
 const pages = {
   'number-field-disabled':
     'docs-react-v3/web/components/(forms)/number-field.mdx',
@@ -2201,6 +2233,18 @@ const pages = {
 } as const
 
 describe('preview controls', () => {
+  it('detects fixed props that override a demo control', () => {
+    expect(
+      overriddenControlProps('<Example {...props} isDisabled />', [
+        'isDisabled'
+      ])
+    ).toEqual(['isDisabled'])
+    expect(
+      overriddenControlProps('<Example isDisabled {...props} />', [
+        'isDisabled'
+      ])
+    ).toEqual([])
+  })
   it('preserves literal spread text entered into a control', () => {
     const code = renderDemoSource(
       'export function Demo(props: { label?: string }) { return <Example {...props} /> }',
@@ -2245,9 +2289,13 @@ describe('preview controls', () => {
       'export function Demo() { return <Example render={(props) => <div {...props} />} label={props.label} /> }'
     expect(unboundPropsReferences(code, 'example')).toEqual([1])
   })
-  it('keeps generated control sources free of removed wrapper references', async () => {
+  it('preserves control precedence and removes wrapper references in generated sources', async () => {
     for (const [name, entry] of Object.entries(additionalControls)) {
       const source = await entry.source()
+      expect(
+        overriddenControlProps(source.default, Object.keys(entry.controls)),
+        name
+      ).toEqual([])
       const code = renderDemoSource(
         source.default,
         entry.controls,
