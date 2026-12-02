@@ -130,6 +130,7 @@ import type {
   SecuritySettingsProps,
   SettingsProps,
   SignInProps,
+  SignOutProps,
   SignUpProps,
   UserAvatarProps,
   UserButtonProps,
@@ -149,9 +150,16 @@ import type {
   PasswordChangedEmailProps,
   ResetPasswordEmailProps
 } from '@vezham/react/auth/email'
+import type { ApiKeysProps } from '@vezham/react/auth/plugins/api-key'
+import type { DangerZoneProps } from '@vezham/react/auth/plugins/delete-user'
+import type { DeviceAuthorizationProps } from '@vezham/react/auth/plugins/device-authorization'
+import type { MagicLinkProps } from '@vezham/react/auth/plugins/magic-link'
+import type { ManageAccountsProps } from '@vezham/react/auth/plugins/multi-session'
 import type {
   OrganizationDangerZoneProps,
+  OrganizationInvitationsProps,
   OrganizationMembersProps,
+  OrganizationPeopleProps,
   OrganizationProfileProps,
   OrganizationProps,
   OrganizationSettingsProps,
@@ -160,6 +168,9 @@ import type {
   OrganizationsSettingsProps,
   UserInvitationsProps
 } from '@vezham/react/auth/plugins/organization'
+import type { PasskeysProps } from '@vezham/react/auth/plugins/passkey'
+import type { AppearanceProps } from '@vezham/react/auth/plugins/theme'
+import type { SignInUsernameProps } from '@vezham/react/auth/plugins/username'
 import type { BrandProps } from '@vezham/react/components/brand'
 import type { InstallTabsProps } from '@vezham/react/components/install-tabs'
 import type { VideoPlayerProps } from '@vezham/react/components/video-player'
@@ -2471,6 +2482,37 @@ const authPasswordChangedEmailPropsControls =
 const authResetPasswordEmailPropsControls =
   defineControls<ResetPasswordEmailProps>()(authEmailControls)
 
+const authApiKeysControls = defineControls<ApiKeysProps>()({
+  ...authRecoveryControls,
+  isPending: { type: 'boolean' },
+  hideCreate: { type: 'boolean' },
+  hideDelete: { type: 'boolean' },
+  hideUpdate: { type: 'boolean' }
+})
+const authDangerControls =
+  defineControls<DangerZoneProps>()(authRecoveryControls)
+const authDeviceControls =
+  defineControls<DeviceAuthorizationProps>()(authRecoveryControls)
+const authMagicLinkControls =
+  defineControls<MagicLinkProps>()(authSignInControls)
+const authManageAccountsControls =
+  defineControls<ManageAccountsProps>()(authRecoveryControls)
+const authPasskeysControls =
+  defineControls<PasskeysProps>()(authRecoveryControls)
+const authAppearanceControls =
+  defineControls<AppearanceProps>()(authRecoveryControls)
+const authUsernameControls =
+  defineControls<SignInUsernameProps>()(authSignInControls)
+
+const authClassNameControls = defineControls<SignOutProps>()({
+  className: { type: 'string', placeholder: 'Optional classes' }
+})
+const organizationPeopleControls = defineControls<OrganizationPeopleProps>()(
+  authClassNameControls
+)
+const organizationInvitationsListControls =
+  defineControls<OrganizationInvitationsProps>()(authClassNameControls)
+
 const widgetUsageControls = defineControls<WidgetProps>()({
   className: { type: 'string', initial: 'w-full max-w-[520px]' }
 })
@@ -2479,6 +2521,20 @@ export const additionalControls: Record<
   string,
   { controls: DemoControls; source: () => Promise<{ default: string }> }
 > = {
+  'react-auth-sign-out': {
+    controls: authClassNameControls,
+    source: () => import('@src/demos/react/auth/sign-out.tsx?raw')
+  },
+  'react-auth-organization-organization-people': {
+    controls: organizationPeopleControls,
+    source: () =>
+      import('@src/demos/react/auth/organization/organization-people.tsx?raw')
+  },
+  'react-auth-organization-organization-invitations': {
+    controls: organizationInvitationsListControls,
+    source: () =>
+      import('@src/demos/react/auth/organization/organization-invitations.tsx?raw')
+  },
   'react-auth-organization-organization': {
     controls: organizationControls,
     source: () =>
@@ -2629,6 +2685,65 @@ export const additionalControls: Record<
     controls: authResetPasswordEmailPropsControls,
     source: () =>
       import('@src/demos/react/auth/email/reset-password-email.tsx?raw')
+  },
+  'react-auth-api-key-api-keys': {
+    controls: authApiKeysControls,
+    source: () => import('@src/demos/react/auth/api-key/api-keys.tsx?raw')
+  },
+  'react-auth-delete-user-danger-zone': {
+    controls: authDangerControls,
+    source: () =>
+      import('@src/demos/react/auth/delete-user/danger-zone.tsx?raw')
+  },
+  'react-auth-device-authorization-device-authorization': {
+    controls: authDeviceControls,
+    source: () =>
+      import('@src/demos/react/auth/device-authorization/device-authorization.tsx?raw')
+  },
+  'react-auth-magic-link-magic-link': {
+    controls: authMagicLinkControls,
+    source: () => import('@src/demos/react/auth/magic-link/magic-link.tsx?raw')
+  },
+  'react-auth-multi-session-manage-accounts': {
+    controls: authManageAccountsControls,
+    source: () =>
+      import('@src/demos/react/auth/multi-session/manage-accounts.tsx?raw')
+  },
+  'react-auth-multi-session-switch-account-submenu': {
+    controls: authUserButtonControls,
+    source: () =>
+      import('@src/demos/react/auth/multi-session/switch-account-submenu.tsx?raw')
+  },
+  'react-auth-passkey-passkey-sign-in': {
+    controls: authSignInControls,
+    source: () =>
+      import('@src/demos/react/auth/passkey/passkey-sign-in.tsx?raw')
+  },
+  'react-auth-settings-security-passkeys': {
+    controls: authPasskeysControls,
+    source: () =>
+      import('@src/demos/react/auth/settings/security/passkeys.tsx?raw')
+  },
+  'react-auth-theme-appearance': {
+    controls: authAppearanceControls,
+    source: () => import('@src/demos/react/auth/theme/appearance.tsx?raw')
+  },
+  'react-auth-theme-theme-toggle-item': {
+    controls: authUserButtonControls,
+    source: () =>
+      import('@src/demos/react/auth/theme/theme-toggle-item.tsx?raw')
+  },
+  'react-auth-username-sign-in': {
+    controls: authUsernameControls,
+    source: () => import('@src/demos/react/auth/username/sign-in.tsx?raw')
+  },
+  'react-auth-username-sign-up': {
+    controls: authSignUpControls,
+    source: () => import('@src/demos/react/auth/username/sign-up.tsx?raw')
+  },
+  'react-auth-username-user-profile': {
+    controls: authUserProfilePropsControls,
+    source: () => import('@src/demos/react/auth/username/user-profile.tsx?raw')
   },
   'react-auth-auth': {
     controls: authRouterControls,

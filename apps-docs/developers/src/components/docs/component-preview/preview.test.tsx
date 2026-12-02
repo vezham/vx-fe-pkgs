@@ -1141,6 +1141,22 @@ describe('local component previews', () => {
     )
   }, 20_000)
 
+  it('applies controls inside the magic-link plugin preview', async () => {
+    const { container } = render(
+      <ComponentPreview name="react-auth-magic-link-magic-link" />
+    )
+    await act(() => vi.dynamicImportSettled())
+    expect(
+      await screen.findByRole('button', { name: 'Show controls' })
+    ).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Show controls' }))
+    fireEvent.click(screen.getByRole('button', { name: /variant/ }))
+    fireEvent.click(await screen.findByRole('option', { name: 'secondary' }))
+    await waitFor(() =>
+      expect(container.querySelector('.card--secondary')).not.toBeNull()
+    )
+  }, 20_000)
+
   it('keeps the reset token inside the isolated password-reset example URL', async () => {
     render(<ComponentPreview name="react-auth-reset-password" />)
     expect(await screen.findByTitle('ResetPassword example')).toHaveAttribute(

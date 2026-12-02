@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import ts from 'typescript'
 
+import { authDemos } from '../../../demos/react/auth/index'
 import { additionalControls } from './additional-controls'
 import { renderDemoSource } from './demo-controls'
 
@@ -2148,6 +2149,80 @@ const pages = {
 } as const
 
 describe('preview controls', () => {
+  it('registers controls for every auth demo', () => {
+    const missing = Object.keys(authDemos).filter(
+      name => !additionalControls[name]
+    )
+    expect(missing).toEqual([])
+  })
+  it.each([
+    ['api-key-api-keys', 'plugins/(authorization)/api-key', 'ApiKeysProps'],
+    [
+      'delete-user-danger-zone',
+      'plugins/(utility)/delete-user',
+      'DangerZoneProps'
+    ],
+    [
+      'device-authorization-device-authorization',
+      'plugins/(utility)/device-authorization',
+      'DeviceAuthorizationProps'
+    ],
+    [
+      'magic-link-magic-link',
+      'plugins/(authentication)/magic-link',
+      'MagicLinkProps'
+    ],
+    [
+      'multi-session-manage-accounts',
+      'plugins/(utility)/multi-session',
+      'ManageAccountsProps'
+    ],
+    ['multi-session-switch-account-submenu', 'components/user/user-button', ''],
+    ['passkey-passkey-sign-in', 'components/auth/sign-in', ''],
+    [
+      'settings-security-passkeys',
+      'plugins/(authentication)/passkey',
+      'PasskeysProps'
+    ],
+    ['theme-appearance', 'plugins/(utility)/theme', 'AppearanceProps'],
+    ['theme-theme-toggle-item', 'components/user/user-button', ''],
+    [
+      'username-sign-in',
+      'plugins/(authentication)/username',
+      'SignInUsernameProps'
+    ],
+    ['username-sign-up', 'components/auth/sign-up', ''],
+    ['username-user-profile', 'components/settings/account/user-profile', '']
+  ])('uses documented plugin controls for %s', async (name, page, type) => {
+    const entry = additionalControls[`react-auth-${name}`]
+    const markdown = readFileSync(
+      join(process.cwd(), 'content/docs-auth/web', `${page}.mdx`),
+      'utf8'
+    )
+    const props = type
+      ? markdown.split(`\`\`\`tsx title="${type}"`)[1]?.split('```')[0]
+      : markdown.split('## Props')[1]
+    expect(props).toBeDefined()
+    for (const key of Object.keys(entry.controls))
+      expect(props).toContain(type ? `${key}?:` : `\`${key}\``)
+    const values = Object.fromEntries(
+      Object.entries(entry.controls).map(([key, item]) => [
+        key,
+        item.type === 'boolean'
+          ? true
+          : item.type === 'enum' && Array.isArray(item.options)
+            ? item.options.find(option => option !== item.default)
+            : undefined
+      ])
+    )
+    const code = renderDemoSource(
+      (await entry.source()).default,
+      entry.controls,
+      values
+    )
+    expect(code).not.toContain('{...props}')
+    expect(syntaxErrors(code, name)).toEqual([])
+  })
   it.each([
     'change-email-confirmation-email',
     'delete-account-verification-email',
@@ -2190,7 +2265,9 @@ describe('preview controls', () => {
     ['organization-danger-zone', 'OrganizationDangerZoneProps'],
     ['user-invitations', 'UserInvitationsProps'],
     ['organization-members', 'OrganizationMembersProps'],
-    ['organization-switcher', 'OrganizationSwitcherProps']
+    ['organization-switcher', 'OrganizationSwitcherProps'],
+    ['organization-people', 'OrganizationPeopleProps'],
+    ['organization-invitations', 'OrganizationInvitationsProps']
   ])('uses documented organization controls for %s', async (name, type) => {
     const entry = additionalControls[`react-auth-organization-${name}`]
     const markdown = readFileSync(
@@ -2220,6 +2297,18 @@ describe('preview controls', () => {
     const code = renderDemoSource(source, entry.controls, values)
     expect(code).not.toContain('{...props}')
     expect(syntaxErrors(code, name)).toEqual([])
+  })
+  it('uses the documented sign-out class name control', async () => {
+    const entry = additionalControls['react-auth-sign-out']
+    const markdown = readFileSync(
+      join(process.cwd(), 'content/docs-auth/web/components/auth/sign-out.mdx'),
+      'utf8'
+    )
+    expect(markdown.split('## Props')[1]).toContain('`className`')
+    const source = (await entry.source()).default
+    const code = renderDemoSource(source, entry.controls, { className: 'p-4' })
+    expect(code).toContain('className="p-4"')
+    expect(syntaxErrors(code, 'sign-out')).toEqual([])
   })
   it.each([
     ['react-auth-user-avatar', 'user-avatar'],

@@ -90,7 +90,19 @@ import { Username } from '@vezham/react/auth/plugins/username'
 
 ## Components
 
-### `<Auth.SignIn />`
+### `<Username />`
+
+The username sign-in view accepts `SignInUsernameProps`, including
+`variant`, `socialLayout`, and `socialPosition`.
+
+```tsx title="SignInUsernameProps"
+type SignInUsernameProps = {
+  className?: string
+  socialLayout?: SocialLayout
+  socialPosition?: 'top' | 'bottom'
+  variant?: CardProps['variant']
+}
+```
 
 <ComponentPreview name="react-auth-username-sign-in">
 
