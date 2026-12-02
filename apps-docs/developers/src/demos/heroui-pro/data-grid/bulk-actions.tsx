@@ -90,7 +90,7 @@ function formatDate(dateStr: string) {
   });
 }
 
-export function BulkActions(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize">) {
+export function BulkActions(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize" | "showSelectionCheckboxes">) {
   const [employees, setEmployees] = useState(initialEmployees);
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
 
@@ -180,8 +180,8 @@ export function BulkActions(props: Pick<DataGridProps<object>, "variant" | "stic
   return (
     <div className="w-full max-w-4xl">
       <DataGrid
-        {...props}
         showSelectionCheckboxes
+        {...props}
         aria-label="Employees"
         columns={columns}
         data={employees}

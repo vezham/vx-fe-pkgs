@@ -1037,8 +1037,13 @@ const dataGridControls = defineControls<DataGridProps<object>>()({
   allowsColumnResize: { type: 'boolean', default: true }
 })
 
-const dataGridStickyControls = defineControls<DataGridProps<object>>()({
+const dataGridSelectionControls = defineControls<DataGridProps<object>>()({
   ...dataGridControls,
+  showSelectionCheckboxes: { type: 'boolean', default: true }
+})
+
+const dataGridStickyControls = defineControls<DataGridProps<object>>()({
+  ...dataGridSelectionControls,
   stickyHeader: { type: 'boolean', initial: true }
 })
 
@@ -6743,7 +6748,7 @@ const registeredControls: Record<
     source: () => import('@src/demos/heroui-pro/sidebar/with-avatar.tsx?raw')
   },
   'pro-data-grid-default': {
-    controls: dataGridControls,
+    controls: dataGridSelectionControls,
     source: () => import('@src/demos/heroui-pro/data-grid/default.tsx?raw')
   },
   'pro-data-grid-async-loading': {
@@ -6761,7 +6766,7 @@ const registeredControls: Record<
     source: () => import('@src/demos/heroui-pro/data-grid/with-footer.tsx?raw')
   },
   'pro-data-grid-bulk-actions': {
-    controls: dataGridControls,
+    controls: dataGridSelectionControls,
     source: () => import('@src/demos/heroui-pro/data-grid/bulk-actions.tsx?raw')
   },
   'pro-data-grid-editable-cells': {
@@ -6784,20 +6789,20 @@ const registeredControls: Record<
       import('@src/demos/heroui-pro/data-grid/drag-and-drop.tsx?raw')
   },
   'pro-data-grid-pinned-columns': {
-    controls: dataGridControls,
+    controls: dataGridSelectionControls,
     source: () =>
       import('@src/demos/heroui-pro/data-grid/pinned-columns.tsx?raw')
   },
   'pro-data-grid-servers': {
-    controls: dataGridControls,
+    controls: dataGridSelectionControls,
     source: () => import('@src/demos/heroui-pro/data-grid/servers.tsx?raw')
   },
   'pro-data-grid-team-members': {
-    controls: dataGridControls,
+    controls: dataGridSelectionControls,
     source: () => import('@src/demos/heroui-pro/data-grid/team-members.tsx?raw')
   },
   'pro-data-grid-virtualized': {
-    controls: dataGridControls,
+    controls: dataGridSelectionControls,
     source: () => import('@src/demos/heroui-pro/data-grid/virtualized.tsx?raw')
   },
   'pro-data-grid-sticky-header': {

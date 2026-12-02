@@ -160,7 +160,7 @@ function formatCurrency(amount: number) {
 /* -------------------------------------------------------------------------------------------------
  * Demo
  * -----------------------------------------------------------------------------------------------*/
-export function Virtualized(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize">) {
+export function Virtualized(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize" | "showSelectionCheckboxes">) {
   const [search, setSearch] = useState("");
   const [tab, setTab] = useState<Key>("all");
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
@@ -332,8 +332,8 @@ export function Virtualized(props: Pick<DataGridProps<object>, "variant" | "stic
 
       {/* Table */}
       <DataGrid
-        variant="primary" {...props}
-        showSelectionCheckboxes
+        variant="primary" showSelectionCheckboxes
+        {...props}
         virtualized
         aria-label="Product inventory"
         columns={columns}

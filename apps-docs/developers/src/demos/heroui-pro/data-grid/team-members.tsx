@@ -340,7 +340,7 @@ function TeamsCell({teams}: {teams: TeamName[]}) {
 /* -------------------------------------------------------------------------------------------------
  * Demo
  * -----------------------------------------------------------------------------------------------*/
-export function TeamMembers(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize">) {
+export function TeamMembers(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize" | "showSelectionCheckboxes">) {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(DEFAULT_ROWS_PER_PAGE);
@@ -944,8 +944,8 @@ export function TeamMembers(props: Pick<DataGridProps<object>, "variant" | "stic
 
       {/* Table */}
       <DataGrid
-        allowsColumnResize variant="primary" {...props}
-        showSelectionCheckboxes
+        allowsColumnResize variant="primary" showSelectionCheckboxes
+        {...props}
         aria-label="Team Members"
         columns={columns}
         contentClassName="min-w-[1600px]"

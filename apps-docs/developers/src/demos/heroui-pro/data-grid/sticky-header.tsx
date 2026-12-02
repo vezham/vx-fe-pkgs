@@ -5,6 +5,7 @@ import {Default} from "./default";
 
 export function StickyHeader(props: {
   allowsColumnResize?: boolean;
+  showSelectionCheckboxes?: boolean;
   stickyHeader?: boolean;
   variant?: "primary" | "secondary";
 }) {

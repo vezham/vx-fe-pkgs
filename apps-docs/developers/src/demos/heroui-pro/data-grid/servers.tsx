@@ -100,7 +100,7 @@ const ALL_COLUMNS: ColumnId[] = [
   "requests",
 ];
 
-export function Servers(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize">) {
+export function Servers(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize" | "showSelectionCheckboxes">) {
   const [search, setSearch] = useState("");
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
@@ -373,8 +373,8 @@ export function Servers(props: Pick<DataGridProps<object>, "variant" | "stickyHe
 
       {/* Table */}
       <DataGrid
-        variant="primary" {...props}
-        showSelectionCheckboxes
+        variant="primary" showSelectionCheckboxes
+        {...props}
         aria-label="Servers"
         columns={columns}
         data={sortedServers}

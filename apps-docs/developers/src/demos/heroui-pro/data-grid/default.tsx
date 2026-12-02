@@ -178,7 +178,7 @@ function RowActionsMenu({paymentId}: {paymentId: string}) {
 
 export function Default(props: Pick<
   DataGridProps<Payment>,
-  "allowsColumnResize" | "scrollContainerClassName" | "stickyHeader" | "variant"
+  "allowsColumnResize" | "scrollContainerClassName" | "showSelectionCheckboxes" | "stickyHeader" | "variant"
 >) {
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
 

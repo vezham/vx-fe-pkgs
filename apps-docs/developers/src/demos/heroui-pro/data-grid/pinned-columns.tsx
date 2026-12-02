@@ -273,7 +273,7 @@ function ConnectionStrengthCell({strength}: {strength: ConnectionStrength}) {
 
 type ViewId = "all" | "us" | "europe";
 
-export function PinnedColumns(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize">) {
+export function PinnedColumns(props: Pick<DataGridProps<object>, "variant" | "stickyHeader" | "allowsColumnResize" | "showSelectionCheckboxes">) {
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
   const [view, setView] = useState<ViewId>("all");
   const [search, setSearch] = useState("");
@@ -495,8 +495,8 @@ export function PinnedColumns(props: Pick<DataGridProps<object>, "variant" | "st
 
       {/* Table */}
       <DataGrid
-        variant="primary" {...props}
-        showSelectionCheckboxes
+        variant="primary" showSelectionCheckboxes
+        {...props}
         aria-label="Companies"
         className="[&_.table__cell]:py-1.5 [&_.table__cell]:text-xs [&_.table__column]:py-1.5 [&_.table__column]:text-[11px]"
         columns={columns}
