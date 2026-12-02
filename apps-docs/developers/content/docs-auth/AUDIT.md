@@ -37,6 +37,9 @@ the package notices record the original adapted version and revision.
 - All 54 registered auth examples have preview controls for selected documented,
   editable props. The settings, organization, email, and plugin examples keep
   their local mock providers; controls are forwarded through those wrappers.
+- The current shared control-registry and default checks pass (1,261 tests),
+  including Auth demo registration and documented prop/source checks. This is
+  not a substitute for testing each server-backed authentication flow.
 - All 55 checked repository source URLs resolve to paths in this workspace, and
   all 74 checked internal Auth Markdown links resolve to local content routes. Upstream
   attribution remains in the adapted example sources and license notices.

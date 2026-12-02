@@ -91,6 +91,11 @@ generated source; mixed comparison values remain unchanged until selected.
 The shared control-default audit also passed after these changes. These checks
 do not replace visual browser verification.
 
+The current control-registry and default checks pass together (1,261 tests).
+They check registration, documented prop names and options, and generated
+source syntax across the React demo collections; they do not test every
+interaction or establish visual parity.
+
 ## Remaining differences from the upstream site
 
 - Chinese routes intentionally reuse English content and demos, as requested.
