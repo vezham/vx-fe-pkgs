@@ -44,6 +44,26 @@ import type { AdditionalFieldProps } from './lib/auth-plugin'
 // vx-bot/NOTE: Re-exported here so the main entrypoint surface is unchanged.
 export type { AdditionalFieldProps } from './lib/auth-plugin'
 
+const AdditionalFieldOptions = ({
+  options
+}: {
+  options: AdditionalFieldProps['field']['options']
+}) => (
+  <ListBox>
+    {options?.map(option => (
+      <ListBox.Item
+        key={option.value}
+        id={option.value}
+        textValue={
+          typeof option.label === 'string' ? option.label : option.value
+        }>
+        {option.label}
+        <ListBox.ItemIndicator />
+      </ListBox.Item>
+    ))}
+  </ListBox>
+)
+
 /** Convert a `defaultValue` into a `CalendarDate` for HeroUI date inputs. */
 const toDateValue = (value: unknown): CalendarDate | undefined => {
   if (value instanceof Date) {
@@ -400,20 +420,7 @@ const renderAdditionalField = ({
         </Select.Trigger>
 
         <Select.Popover>
-          <ListBox>
-            {field.options?.map(option => (
-              <ListBox.Item
-                key={option.value}
-                id={option.value}
-                textValue={
-                  typeof option.label === 'string' ? option.label : option.value
-                }>
-                {option.label}
-
-                <ListBox.ItemIndicator />
-              </ListBox.Item>
-            ))}
-          </ListBox>
+          <AdditionalFieldOptions options={field.options} />
         </Select.Popover>
 
         <FieldError>{errorMessage}</FieldError>
@@ -444,20 +451,7 @@ const renderAdditionalField = ({
         </ComboBox.InputGroup>
 
         <ComboBox.Popover>
-          <ListBox>
-            {field.options?.map(option => (
-              <ListBox.Item
-                key={option.value}
-                id={option.value}
-                textValue={
-                  typeof option.label === 'string' ? option.label : option.value
-                }>
-                {option.label}
-
-                <ListBox.ItemIndicator />
-              </ListBox.Item>
-            ))}
-          </ListBox>
+          <AdditionalFieldOptions options={field.options} />
         </ComboBox.Popover>
 
         <FieldError>{errorMessage}</FieldError>

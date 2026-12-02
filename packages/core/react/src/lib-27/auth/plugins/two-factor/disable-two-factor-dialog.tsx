@@ -3,15 +3,7 @@ import { twoFactorPlugin } from '@vezham/auth-ui-core/plugins/two-factor'
 import { useAuth, useAuthPlugin } from '@vezham/auth-ui-react'
 import { useDisableTwoFactor } from '@vezham/auth-ui-react/plugins/two-factor'
 import { ShieldWarning as ShieldExclamation } from '@vezham/icons-react'
-import {
-  AlertDialog,
-  Button,
-  FieldError,
-  Input,
-  Label,
-  TextField,
-  toast
-} from '@vezham/react-v3'
+import { AlertDialog, Button, toast } from '@vezham/react-v3'
 
 import { useAuthForm } from '../../auth-form'
 import { useTwoFactorPasswordRequirement } from '../../lib/use-two-factor-password'
@@ -80,25 +72,10 @@ export const DisableTwoFactorDialog = ({
                 {requiresPassword && (
                   <form.AppField name="password">
                     {field => (
-                      <TextField
-                        className="mt-4"
-                        name={field.name}
-                        autoComplete="current-password"
+                      <field.AuthFormConfirmationPassword
                         isDisabled={isPending}
-                        value={field.state.value}
-                        onBlur={field.handleBlur}
-                        onChange={field.handleChange}>
-                        <Label>{localization.auth.password}</Label>
-
-                        <Input
-                          required
-                          type="password"
-                          placeholder={localization.auth.passwordPlaceholder}
-                          variant="secondary"
-                        />
-
-                        <FieldError />
-                      </TextField>
+                        labels={localization.auth}
+                      />
                     )}
                   </form.AppField>
                 )}

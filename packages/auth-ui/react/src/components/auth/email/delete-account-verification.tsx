@@ -1,22 +1,12 @@
 import type { ReactNode } from 'react'
-import {
-  Body,
-  Container,
-  Heading,
-  Html,
-  Preview,
-  Section,
-  Tailwind,
-  Text,
-  pixelBasedPreset
-} from 'react-email'
+import { Heading, Section, Text } from 'react-email'
 
 import { cn } from '@vezham/styles-v3'
 
 import { EmailActionLink } from './email-action-link'
-import { EmailHead } from './email-head'
 import { EmailLogo } from './email-logo'
 import { EmailPoweredBy } from './email-powered-by'
+import { EmailShell } from './email-shell'
 import { type EmailClassNames, type EmailColors } from './email-styles'
 
 const deleteAccountVerificationEmailLocalization = {
@@ -116,107 +106,84 @@ export const DeleteAccountVerificationEmail = ({
     .replace(' .', '.')
 
   return (
-    <Html>
-      <EmailHead colors={colors} darkMode={darkMode}>
-        {head}
-      </EmailHead>
+    <EmailShell
+      classNames={classNames}
+      colors={colors}
+      darkMode={darkMode}
+      head={head}
+      previewText={localization.ACCOUNT_DELETION_REQUESTED}>
+      <EmailLogo
+        logoURL={logoURL}
+        alt={appName || localization.LOGO}
+        className={classNames?.logo}
+      />
 
-      <Preview>{localization.ACCOUNT_DELETION_REQUESTED}</Preview>
+      <Heading
+        className={cn('m-0 mb-5 text-2xl font-semibold', classNames?.title)}>
+        {localization.CONFIRM_ACCOUNT_DELETION}
+      </Heading>
 
-      <Tailwind config={{ presets: [pixelBasedPreset] }}>
-        <Body className={cn('bg-background font-sans', classNames?.body)}>
-          <Container
-            className={cn('m-auto max-w-xl px-2 py-10', classNames?.container)}>
-            <Section
-              className={cn(
-                'border-border bg-card text-card-foreground rounded-none border p-8',
-                classNames?.card
-              )}>
-              <EmailLogo
-                logoURL={logoURL}
-                alt={appName || localization.LOGO}
-                className={classNames?.logo}
-              />
+      <Text className={cn('text-sm', classNames?.content)}>{requestText}</Text>
 
-              <Heading
-                className={cn(
-                  'm-0 mb-5 text-2xl font-semibold',
-                  classNames?.title
-                )}>
-                {localization.CONFIRM_ACCOUNT_DELETION}
-              </Heading>
+      {email && (
+        <Section
+          className={cn(
+            'border-border bg-muted my-6 border p-4',
+            classNames?.codeBlock
+          )}>
+          <Text
+            className={cn(
+              'text-muted-foreground m-0 mb-2 text-xs',
+              classNames?.description
+            )}>
+            {localization.ACCOUNT}
+          </Text>
+          <Text
+            className={cn('m-0 text-sm font-semibold', classNames?.content)}>
+            {email}
+          </Text>
+        </Section>
+      )}
 
-              <Text className={cn('text-sm', classNames?.content)}>
-                {requestText}
-              </Text>
+      <Text className={cn('text-sm font-semibold', classNames?.content)}>
+        {localization.DELETION_IS_PERMANENT}
+      </Text>
 
-              {email && (
-                <Section
-                  className={cn(
-                    'border-border bg-muted my-6 border p-4',
-                    classNames?.codeBlock
-                  )}>
-                  <Text
-                    className={cn(
-                      'text-muted-foreground m-0 mb-2 text-xs',
-                      classNames?.description
-                    )}>
-                    {localization.ACCOUNT}
-                  </Text>
-                  <Text
-                    className={cn(
-                      'm-0 text-sm font-semibold',
-                      classNames?.content
-                    )}>
-                    {email}
-                  </Text>
-                </Section>
-              )}
+      <EmailActionLink
+        classNames={classNames}
+        description={localization.OR_COPY_AND_PASTE_URL}
+        url={url}>
+        {localization.DELETE_MY_ACCOUNT}
+      </EmailActionLink>
 
-              <Text
-                className={cn('text-sm font-semibold', classNames?.content)}>
-                {localization.DELETION_IS_PERMANENT}
-              </Text>
+      <Text
+        className={cn(
+          'text-muted-foreground m-0 mb-3 text-xs',
+          classNames?.description
+        )}>
+        {localization.THIS_LINK_EXPIRES_IN_HOURS.replace(
+          '{expirationHours}',
+          expirationHours.toString()
+        )}
+        {appName &&
+          ` ${localization.EMAIL_SENT_BY.replace('{appName}', appName)}`}
+      </Text>
 
-              <EmailActionLink
-                classNames={classNames}
-                description={localization.OR_COPY_AND_PASTE_URL}
-                url={url}>
-                {localization.DELETE_MY_ACCOUNT}
-              </EmailActionLink>
+      <Text
+        className={cn(
+          'text-muted-foreground m-0 text-xs',
+          classNames?.description
+        )}>
+        {localization.IF_YOU_DIDNT_REQUEST_ACCOUNT_DELETION}
+      </Text>
 
-              <Text
-                className={cn(
-                  'text-muted-foreground m-0 mb-3 text-xs',
-                  classNames?.description
-                )}>
-                {localization.THIS_LINK_EXPIRES_IN_HOURS.replace(
-                  '{expirationHours}',
-                  expirationHours.toString()
-                )}
-                {appName &&
-                  ` ${localization.EMAIL_SENT_BY.replace('{appName}', appName)}`}
-              </Text>
-
-              <Text
-                className={cn(
-                  'text-muted-foreground m-0 text-xs',
-                  classNames?.description
-                )}>
-                {localization.IF_YOU_DIDNT_REQUEST_ACCOUNT_DELETION}
-              </Text>
-
-              {poweredBy && (
-                <EmailPoweredBy
-                  text={localization.POWERED_BY_BETTER_AUTH}
-                  classNames={classNames}
-                />
-              )}
-            </Section>
-          </Container>
-        </Body>
-      </Tailwind>
-    </Html>
+      {poweredBy && (
+        <EmailPoweredBy
+          text={localization.POWERED_BY_BETTER_AUTH}
+          classNames={classNames}
+        />
+      )}
+    </EmailShell>
   )
 }
 

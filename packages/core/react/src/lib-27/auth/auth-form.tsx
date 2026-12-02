@@ -19,7 +19,8 @@ import {
   getFormFieldErrors,
   normalizeAuthFormServerError,
   validateAdditionalFieldRequired,
-  validateAdditionalFieldValue
+  validateAdditionalFieldValue,
+  validateEmailAddress
 } from '@vezham/auth-ui-core'
 import {
   Alert,
@@ -239,6 +240,68 @@ const AuthFormTextField = ({
   )
 }
 
+export const getAuthEmailValidators = (labels: {
+  fieldRequired: string
+  invalidEmail: string
+}) => ({
+  onChange: ({ value }: { value: string }) =>
+    validateEmailAddress(value, {
+      invalidMessage: labels.invalidEmail,
+      requiredMessage: labels.fieldRequired
+    })
+})
+
+const AuthFormEmailField = ({
+  isDisabled,
+  labels,
+  variant
+}: {
+  isDisabled: boolean
+  labels: { email: string; emailPlaceholder: string }
+  variant?: CardProps['variant']
+}) => (
+  <AuthFormTextField
+    type="email"
+    autoComplete="email"
+    isDisabled={isDisabled}
+    label={labels.email}
+    inputProps={{
+      placeholder: labels.emailPlaceholder,
+      required: true,
+      variant: variant === 'transparent' ? 'primary' : 'secondary'
+    }}
+  />
+)
+
+const AuthFormConfirmationPassword = ({
+  isDisabled,
+  labels
+}: {
+  isDisabled: boolean
+  labels: { password: string; passwordPlaceholder: string }
+}) => {
+  const field = useFieldContext<string>()
+  return (
+    <TextField
+      className="mt-4"
+      name={field.name}
+      autoComplete="current-password"
+      isDisabled={isDisabled}
+      value={field.state.value}
+      onBlur={field.handleBlur}
+      onChange={field.handleChange}>
+      <Label>{labels.password}</Label>
+      <Input
+        required
+        type="password"
+        placeholder={labels.passwordPlaceholder}
+        variant="secondary"
+      />
+      <FieldError />
+    </TextField>
+  )
+}
+
 const AuthFormPasswordField = ({
   autoComplete,
   isDisabled,
@@ -386,6 +449,8 @@ const AuthFormAdditionalField = (props: AuthFormAdditionalFieldProps) => {
 export const { useAppForm: useAuthForm } = createFormHook({
   fieldComponents: {
     AuthFormAdditionalField,
+    AuthFormConfirmationPassword,
+    AuthFormEmailField,
     AuthFormFieldError,
     AuthFormPasswordField,
     AuthFormRememberMe,

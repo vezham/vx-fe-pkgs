@@ -1,10 +1,9 @@
 import type { ReactNode } from 'react'
 
-import { validateEmailAddress } from '@vezham/auth-ui-core'
 import type { useAuth } from '@vezham/auth-ui-react'
 import { Card, type CardProps, Description, Link, cn } from '@vezham/react-v3'
 
-import { useAuthForm } from './auth-form'
+import { getAuthEmailValidators, useAuthForm } from './auth-form'
 
 export const ForgotPasswordForm = ({
   captcha,
@@ -48,24 +47,12 @@ export const ForgotPasswordForm = ({
             serverErrorMessage={localization.errors.generic}>
             <form.AppField
               name="email"
-              validators={{
-                onChange: ({ value }) =>
-                  validateEmailAddress(value, {
-                    invalidMessage: localization.auth.invalidEmail,
-                    requiredMessage: localization.auth.fieldRequired
-                  })
-              }}>
+              validators={getAuthEmailValidators(localization.auth)}>
               {field => (
-                <field.AuthFormTextField
-                  type="email"
-                  autoComplete="email"
+                <field.AuthFormEmailField
                   isDisabled={isPending}
-                  label={localization.auth.email}
-                  inputProps={{
-                    placeholder: localization.auth.emailPlaceholder,
-                    required: true,
-                    variant: variant === 'transparent' ? 'primary' : 'secondary'
-                  }}
+                  labels={localization.auth}
+                  variant={variant}
                 />
               )}
             </form.AppField>

@@ -1,10 +1,6 @@
 import { useIsMutating } from '@tanstack/react-query'
 
-import {
-  authMutationKeys,
-  getAuthCallbackURL,
-  validateEmailAddress
-} from '@vezham/auth-ui-core'
+import { authMutationKeys, getAuthCallbackURL } from '@vezham/auth-ui-core'
 import type { MagicLinkAuthClient } from '@vezham/auth-ui-core/plugins/magic-link'
 import { magicLinkPlugin } from '@vezham/auth-ui-core/plugins/magic-link'
 import { getSsoFallbackEmail } from '@vezham/auth-ui-core/plugins/sso'
@@ -12,7 +8,7 @@ import { useAuth, useAuthPlugin } from '@vezham/auth-ui-react'
 import { useSignInMagicLink } from '@vezham/auth-ui-react/plugins/magic-link'
 import { Card, type CardProps, Description, Link, cn } from '@vezham/react-v3'
 
-import { useAuthForm } from '../../auth-form'
+import { getAuthEmailValidators, useAuthForm } from '../../auth-form'
 import { FieldSeparator } from '../../field-separator'
 import { ProviderButtons, type SocialLayout } from '../../provider-buttons'
 import { ReauthenticationNotice } from '../../reauthentication'
@@ -113,24 +109,12 @@ export const MagicLink = ({
             serverErrorMessage={localization.errors.generic}>
             <form.AppField
               name="email"
-              validators={{
-                onChange: ({ value }) =>
-                  validateEmailAddress(value, {
-                    invalidMessage: localization.auth.invalidEmail,
-                    requiredMessage: localization.auth.fieldRequired
-                  })
-              }}>
+              validators={getAuthEmailValidators(localization.auth)}>
               {field => (
-                <field.AuthFormTextField
-                  type="email"
-                  autoComplete="email"
+                <field.AuthFormEmailField
                   isDisabled={isPending}
-                  label={localization.auth.email}
-                  inputProps={{
-                    placeholder: localization.auth.emailPlaceholder,
-                    required: true,
-                    variant: variant === 'transparent' ? 'primary' : 'secondary'
-                  }}
+                  labels={localization.auth}
+                  variant={variant}
                 />
               )}
             </form.AppField>
