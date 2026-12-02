@@ -11,7 +11,7 @@ export function Disabled(props: Partial<Pick<ContextMenuProps, "isDisabled">>) {
     <ContextMenu isDisabled {...props}>
       <ContextMenu.Trigger>
         <div className="border-border text-muted flex h-48 w-80 items-center justify-center rounded-xl border border-dashed text-sm select-none">
-          Right-click here
+          Right-click here{(props.isDisabled ?? true) && " (disabled)"}
         </div>
       </ContextMenu.Trigger>
       <ContextMenu.Popover>

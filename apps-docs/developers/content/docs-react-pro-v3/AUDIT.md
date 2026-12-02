@@ -22,6 +22,13 @@ control adapters, renamed helper props, type-only imports, equivalent default
 props, and text expressed through `children`. This comparison does not prove
 equivalent behavior for every control.
 
+The 49 initial-source differences were reviewed by category on 2026-12-03.
+Most are control plumbing, equivalent prop ordering or defaults, renamed helper
+parameters, and extracted markup. The disabled Context Menu example had also
+lost its explanatory label; it now shows the label when the menu is disabled
+and removes it when the control enables the menu. This source review does not
+replace interaction or visual testing.
+
 Subsequent focused tests verified that the default and With Ripple examples
 apply selected ripple props across their buttons, and that both outer sections
 of the Developer Settings example receive the selected Item Card Group layout.
