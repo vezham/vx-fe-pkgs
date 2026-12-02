@@ -15,7 +15,9 @@ the package notices record the original adapted version and revision.
   they do not establish identical exports or behavior.
 - An index-barrel export comparison found the upstream error-body message helper
   missing from core. It is now shared by the API-key and passkey dialogs, as in
-  upstream, with tests for server messages and fallback errors.
+  upstream, with tests for server messages and fallback errors. The Auth core
+  and Vezham React package suites passed 440 and 495 tests respectively, with
+  both package typechecks passing.
 - All 54 registered auth examples have preview controls for selected documented,
   editable props. The settings, organization, email, and plugin examples keep
   their local mock providers; controls are forwarded through those wrappers.
@@ -24,9 +26,9 @@ the package notices record the original adapted version and revision.
 - The developers test suite and typecheck passed after the auth controls were
   added. A registry test checks that newly registered auth examples also have
   controls; the control tests check documented props and generated code.
-- The production app was rebuilt without the Nx cache against the previously
-  clean-built dependencies after the latest demo adjustment. The earlier Sign In
-  documentation route returned HTTP 200.
+- The production app was rebuilt without the Nx cache against the built
+  dependencies after the helper update. The earlier Sign In documentation route
+  returned HTTP 200.
   Browser interaction verification remains outstanding because the browser
   access host was unavailable during this review.
 
