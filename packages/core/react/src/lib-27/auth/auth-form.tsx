@@ -309,6 +309,11 @@ const AuthFormStringSelect = ({
   )
 }
 
+export const getAuthRequiredValueValidators = (requiredMessage: string) => ({
+  onChange: ({ value }: { value: string }) =>
+    validateStringLength(value, { requiredMessage })
+})
+
 export const getAuthEmailValidators = (labels: {
   fieldRequired: string
   invalidEmail: string
@@ -319,6 +324,43 @@ export const getAuthEmailValidators = (labels: {
       requiredMessage: labels.fieldRequired
     })
 })
+
+const AuthFormEmailInput = ({
+  autoComplete = 'email',
+  isDisabled,
+  labels,
+  required = false,
+  variant
+}: {
+  autoComplete?: string
+  isDisabled: boolean
+  labels: { email: string; emailPlaceholder: string }
+  required?: boolean
+  variant?: CardProps['variant']
+}) => {
+  const field = useFieldContext<string>()
+
+  return (
+    <TextField
+      name={field.name}
+      type="email"
+      autoComplete={autoComplete}
+      isDisabled={isDisabled}
+      isInvalid={isAuthFormFieldInvalid(field.state.meta)}
+      validationBehavior="aria"
+      value={field.state.value}
+      onBlur={field.handleBlur}
+      onChange={field.handleChange}>
+      <Label>{labels.email}</Label>
+      <Input
+        placeholder={labels.emailPlaceholder}
+        required={required}
+        variant={variant === 'transparent' ? 'primary' : 'secondary'}
+      />
+      <AuthFormFieldError />
+    </TextField>
+  )
+}
 
 const AuthFormEmailField = ({
   isDisabled,
@@ -563,6 +605,7 @@ export const { useAppForm: useAuthForm } = createFormHook({
     AuthFormAdditionalField,
     AuthFormConfirmationPassword,
     AuthFormEmailField,
+    AuthFormEmailInput,
     AuthFormFieldError,
     AuthFormPasswordField,
     AuthFormProfileName,

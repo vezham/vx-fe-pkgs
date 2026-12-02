@@ -1,22 +1,14 @@
 import { useState } from 'react'
 
-import { validateEmailAddress } from '@vezham/auth-ui-core'
 import {
   isPasskeyAutoFillEnabled,
   withPasskeyAutoFill
 } from '@vezham/auth-ui-core/plugins/passkey'
 import { useAuth, useFetchOptions, useSignInEmail } from '@vezham/auth-ui-react'
-import {
-  Card,
-  type CardProps,
-  Input,
-  Label,
-  Link,
-  TextField
-} from '@vezham/react-v3'
+import { Card, type CardProps, Link } from '@vezham/react-v3'
 
 import { AuthCard } from './auth-card'
-import { isAuthFormFieldInvalid } from './auth-form'
+import { getAuthEmailValidators } from './auth-form'
 import { AuthSocialOptions } from './auth-social-options'
 import { getAuthCaptcha, useAuthPending } from './lib/auth-activity'
 import { useEmailVerificationRedirect } from './lib/use-email-verification-redirect'
@@ -147,38 +139,15 @@ export const SignIn = ({
               serverErrorMessage={localization.errors.generic}>
               <form.AppField
                 name="email"
-                validators={{
-                  onChange: ({ value }) =>
-                    validateEmailAddress(value, {
-                      invalidMessage: localization.auth.invalidEmail,
-                      requiredMessage: localization.auth.fieldRequired
-                    })
-                }}>
+                validators={getAuthEmailValidators(localization.auth)}>
                 {field => (
-                  <TextField
-                    isInvalid={
-                      isAuthFormFieldInvalid(field.state.meta) || undefined
-                    }
-                    name={field.name}
-                    type="email"
+                  <field.AuthFormEmailInput
                     autoComplete={withPasskeyAutoFill('email', passkeyAutoFill)}
                     isDisabled={isPending}
-                    value={field.state.value}
-                    onBlur={field.handleBlur}
-                    onChange={field.handleChange}
-                    validationBehavior="aria">
-                    <Label>{localization.auth.email}</Label>
-
-                    <Input
-                      placeholder={localization.auth.emailPlaceholder}
-                      variant={
-                        variant === 'transparent' ? 'primary' : 'secondary'
-                      }
-                      required
-                    />
-
-                    <field.AuthFormFieldError />
-                  </TextField>
+                    labels={localization.auth}
+                    required
+                    variant={variant}
+                  />
                 )}
               </form.AppField>
 

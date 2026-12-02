@@ -6,8 +6,7 @@ import {
   authMutationKeys,
   getAuthCallbackURL,
   getAuthErrorCode,
-  getAuthLinkURL,
-  validateEmailAddress
+  getAuthLinkURL
 } from '@vezham/auth-ui-core'
 import {
   type PasskeyAuthClient,
@@ -37,7 +36,6 @@ import {
   type CardProps,
   Checkbox,
   Description,
-  Input,
   InputGroup,
   Label,
   Link,
@@ -47,6 +45,7 @@ import {
 
 import {
   clearAuthFormServerError,
+  getAuthEmailValidators,
   isAuthFormFieldInvalid,
   useAuthForm
 } from '../../auth-form'
@@ -154,33 +153,14 @@ const renderEmailFirstSignInCard = ({
             serverErrorMessage={ssoLocalization.ssoUnavailable}>
             <form.AppField
               name="email"
-              validators={{
-                onChange: ({ value }) =>
-                  validateEmailAddress(value, {
-                    invalidMessage: localization.auth.invalidEmail,
-                    requiredMessage: localization.auth.fieldRequired
-                  })
-              }}>
+              validators={getAuthEmailValidators(localization.auth)}>
               {field => (
-                <TextField
-                  isInvalid={isAuthFormFieldInvalid(field.state.meta)}
-                  name={field.name}
-                  type="email"
+                <field.AuthFormEmailInput
                   autoComplete={withPasskeyAutoFill('email', passkeyAutoFill)}
                   isDisabled={isPending}
-                  validationBehavior="aria"
-                  value={field.state.value}
-                  onBlur={field.handleBlur}
-                  onChange={field.handleChange}>
-                  <Label>{localization.auth.email}</Label>
-                  <Input
-                    placeholder={localization.auth.emailPlaceholder}
-                    variant={
-                      variant === 'transparent' ? 'primary' : 'secondary'
-                    }
-                  />
-                  <field.AuthFormFieldError />
-                </TextField>
+                  labels={localization.auth}
+                  variant={variant}
+                />
               )}
             </form.AppField>
 

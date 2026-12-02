@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 
-import { createQrCodeSvgData, validateStringLength } from '@vezham/auth-ui-core'
+import { createQrCodeSvgData } from '@vezham/auth-ui-core'
 import type {
   TwoFactorAuthClient,
   TwoFactorLocalization,
@@ -35,6 +35,7 @@ import {
 } from '@vezham/react-v3'
 
 import {
+  getAuthRequiredValueValidators,
   isAuthFormFieldInvalid,
   submitAuthForm,
   useAuthForm
@@ -178,12 +179,9 @@ const renderEnableTwoFactorDialog = ({
                   {requiresPassword && (
                     <form.AppField
                       name="password"
-                      validators={{
-                        onChange: ({ value }) =>
-                          validateStringLength(value, {
-                            requiredMessage: localization.auth.fieldRequired
-                          })
-                      }}>
+                      validators={getAuthRequiredValueValidators(
+                        localization.auth.fieldRequired
+                      )}>
                       {field => (
                         <TextField
                           className="mt-4"

@@ -1,7 +1,7 @@
 import { useSelector } from '@tanstack/react-form'
 import { useEffect } from 'react'
 
-import { getAuthLinkURL, validateEmailAddress } from '@vezham/auth-ui-core'
+import { getAuthLinkURL } from '@vezham/auth-ui-core'
 import type { EmailOtpAuthClient } from '@vezham/auth-ui-core/plugins/email-otp'
 import { emailOtpPlugin } from '@vezham/auth-ui-core/plugins/email-otp'
 import { useAuth, useAuthPlugin } from '@vezham/auth-ui-react'
@@ -9,15 +9,12 @@ import { useResetPasswordOtp } from '@vezham/auth-ui-react/plugins/email-otp'
 import {
   Card,
   type CardProps,
-  Input,
-  Label,
-  TextField,
   cn,
   toast,
   useIsHydrated
 } from '@vezham/react-v3'
 
-import { isAuthFormFieldInvalid, submitAuthForm } from '../../auth-form'
+import { getAuthEmailValidators, submitAuthForm } from '../../auth-form'
 import { RECOVERY_EMAIL_STORAGE_KEY } from '../../lib/recovery-email'
 import { useSessionStorageValue } from '../../lib/use-session-storage-value'
 import { OpenEmailButton } from '../../open-email-button'
@@ -128,35 +125,13 @@ const ResetPasswordOtpForm = ({
             {!hasStoredEmail && (
               <form.AppField
                 name="email"
-                validators={{
-                  onChange: ({ value }) =>
-                    validateEmailAddress(value, {
-                      invalidMessage: localization.auth.invalidEmail,
-                      requiredMessage: localization.auth.fieldRequired
-                    })
-                }}>
+                validators={getAuthEmailValidators(localization.auth)}>
                 {field => (
-                  <TextField
-                    name={field.name}
-                    type="email"
-                    autoComplete="email"
+                  <field.AuthFormEmailInput
                     isDisabled={isPending}
-                    isInvalid={isAuthFormFieldInvalid(field.state.meta)}
-                    validationBehavior="aria"
-                    value={field.state.value}
-                    onBlur={field.handleBlur}
-                    onChange={field.handleChange}>
-                    <Label>{localization.auth.email}</Label>
-
-                    <Input
-                      placeholder={localization.auth.emailPlaceholder}
-                      variant={
-                        variant === 'transparent' ? 'primary' : 'secondary'
-                      }
-                    />
-
-                    <field.AuthFormFieldError />
-                  </TextField>
+                    labels={localization.auth}
+                    variant={variant}
+                  />
                 )}
               </form.AppField>
             )}

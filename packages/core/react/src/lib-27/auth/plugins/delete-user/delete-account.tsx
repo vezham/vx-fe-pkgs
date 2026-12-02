@@ -3,8 +3,7 @@ import { useState } from 'react'
 
 import {
   authQueryKeys,
-  isReauthenticationRequiredError,
-  validateStringLength
+  isReauthenticationRequiredError
 } from '@vezham/auth-ui-core'
 import { deleteUserPlugin } from '@vezham/auth-ui-core/plugins/delete-user'
 import {
@@ -31,6 +30,7 @@ import {
 
 import {
   clearAuthFormServerError,
+  getAuthRequiredValueValidators,
   isAuthFormFieldInvalid,
   useAuthForm
 } from '../../auth-form'
@@ -175,13 +175,9 @@ export const DeleteAccount = ({
                         {needsPassword && (
                           <form.AppField
                             name="password"
-                            validators={{
-                              onChange: ({ value }) =>
-                                validateStringLength(value, {
-                                  requiredMessage:
-                                    localization.auth.fieldRequired
-                                })
-                            }}>
+                            validators={getAuthRequiredValueValidators(
+                              localization.auth.fieldRequired
+                            )}>
                             {field => (
                               <TextField
                                 className="mt-4"

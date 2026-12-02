@@ -8,7 +8,6 @@ import {
   getAuthCallbackURL,
   getAuthLinkURL,
   isPasswordCompromisedError,
-  validateEmailAddress,
   validateStringLength
 } from '@vezham/auth-ui-core'
 import { useAuth, useFetchOptions, useSignUpEmail } from '@vezham/auth-ui-react'
@@ -27,6 +26,7 @@ import {
 import { AuthCard } from './auth-card'
 import {
   getAuthAdditionalFieldValidators,
+  getAuthEmailValidators,
   isAuthFormFieldInvalid,
   useAuthForm
 } from './auth-form'
@@ -124,32 +124,14 @@ const SignUpIdentityFields = ({
 
     <form.AppField
       name="email"
-      validators={{
-        onChange: ({ value }) =>
-          validateEmailAddress(value, {
-            invalidMessage: emailLabels.invalidEmail,
-            requiredMessage: emailLabels.fieldRequired
-          })
-      }}>
+      validators={getAuthEmailValidators(emailLabels)}>
       {field => (
-        <TextField
-          name={field.name}
-          type="email"
-          autoComplete="email"
+        <field.AuthFormEmailInput
           isDisabled={isDisabled}
-          value={field.state.value}
-          onBlur={field.handleBlur}
-          onChange={field.handleChange}
-          isInvalid={isAuthFormFieldInvalid(field.state.meta) || undefined}
-          validationBehavior="aria">
-          <Label>{emailLabels.email}</Label>
-          <Input
-            placeholder={emailLabels.emailPlaceholder}
-            required
-            variant={variant === 'transparent' ? 'primary' : 'secondary'}
-          />
-          <field.AuthFormFieldError />
-        </TextField>
+          labels={emailLabels}
+          required
+          variant={variant}
+        />
       )}
     </form.AppField>
   </>

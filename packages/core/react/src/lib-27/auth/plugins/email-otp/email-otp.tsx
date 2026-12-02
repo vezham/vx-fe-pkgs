@@ -1,7 +1,6 @@
 import { useSelector } from '@tanstack/react-form'
 import { type ReactNode, useState } from 'react'
 
-import { validateEmailAddress } from '@vezham/auth-ui-core'
 import type { EmailOtpAuthClient } from '@vezham/auth-ui-core/plugins/email-otp'
 import { emailOtpPlugin } from '@vezham/auth-ui-core/plugins/email-otp'
 import { getSsoFallbackEmail } from '@vezham/auth-ui-core/plugins/sso'
@@ -10,19 +9,11 @@ import {
   useSendVerificationOtp,
   useSignInEmailOtp
 } from '@vezham/auth-ui-react/plugins/email-otp'
-import {
-  Button,
-  Card,
-  type CardProps,
-  Input,
-  Label,
-  TextField,
-  cn
-} from '@vezham/react-v3'
+import { Button, Card, type CardProps, cn } from '@vezham/react-v3'
 
 import {
   clearAuthFormServerError,
-  isAuthFormFieldInvalid,
+  getAuthEmailValidators,
   setAuthFormServerError,
   useAuthForm
 } from '../../auth-form'
@@ -91,34 +82,14 @@ const EmailOtpEntryFields = ({
       )}
     </form.AppField>
   ) : (
-    <form.AppField
-      name="email"
-      validators={{
-        onChange: ({ value }) =>
-          validateEmailAddress(value, {
-            invalidMessage: labels.invalidEmail,
-            requiredMessage: labels.fieldRequired
-          })
-      }}>
+    <form.AppField name="email" validators={getAuthEmailValidators(labels)}>
       {field => (
-        <TextField
-          name={field.name}
-          type="email"
-          autoComplete="email"
+        <field.AuthFormEmailInput
           isDisabled={isDisabled}
-          value={field.state.value}
-          onBlur={field.handleBlur}
-          onChange={field.handleChange}
-          isInvalid={isAuthFormFieldInvalid(field.state.meta) || undefined}
-          validationBehavior="aria">
-          <Label>{labels.email}</Label>
-          <Input
-            placeholder={labels.emailPlaceholder}
-            required
-            variant={variant === 'transparent' ? 'primary' : 'secondary'}
-          />
-          <field.AuthFormFieldError />
-        </TextField>
+          labels={labels}
+          required
+          variant={variant}
+        />
       )}
     </form.AppField>
   )
