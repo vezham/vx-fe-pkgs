@@ -19,7 +19,6 @@ import type {
 } from '@vezham/auth-ui-core/plugins/username'
 import { usernamePlugin } from '@vezham/auth-ui-core/plugins/username'
 import {
-  AuthPrompts,
   useAuth,
   useAuthPlugin,
   useFetchOptions,
@@ -33,16 +32,15 @@ import {
   Input,
   Label,
   Link,
-  TextField,
-  cn
+  TextField
 } from '@vezham/react-v3'
 
+import { AuthCard } from '../../auth-card'
 import { isAuthFormFieldInvalid, useAuthForm } from '../../auth-form'
 import { AuthSocialOptions } from '../../auth-social-options'
 import { useSignInContinuation } from '../../lib/use-sign-in-continuation'
 import { getAuthPasswordValidators } from '../../password-validation'
 import type { SocialLayout } from '../../provider-buttons'
-import { ReauthenticationNotice } from '../../reauthentication'
 import { LastUsedBadge } from '../last-login-method/last-used-badge'
 
 type UsernameFormValues = {
@@ -108,17 +106,12 @@ const renderSignInUsernameCard = ({
   variant,
   viewPaths
 }: SignInUsernameViewProps) => (
-  <Card
-    className={cn('w-full max-w-sm gap-4 md:p-6', className)}
-    variant={variant}>
-    <AuthPrompts view="signIn" />
-    <ReauthenticationNotice />
-    <Card.Header>
-      <Card.Title className="mb-1 text-xl font-semibold">
-        {localization.auth.signIn}
-      </Card.Title>
-    </Card.Header>
-
+  <AuthCard
+    className={className}
+    variant={variant}
+    title={localization.auth.signIn}
+    promptView="signIn"
+    reauthentication>
     <Card.Content className="gap-4">
       <AuthSocialOptions
         isVisible={socialPosition === 'top'}
@@ -268,7 +261,7 @@ const renderSignInUsernameCard = ({
         </Description>
       )}
     </Card.Footer>
-  </Card>
+  </AuthCard>
 )
 
 /**

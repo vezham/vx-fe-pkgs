@@ -6,12 +6,12 @@ import { magicLinkPlugin } from '@vezham/auth-ui-core/plugins/magic-link'
 import { getSsoFallbackEmail } from '@vezham/auth-ui-core/plugins/sso'
 import { useAuth, useAuthPlugin } from '@vezham/auth-ui-react'
 import { useSignInMagicLink } from '@vezham/auth-ui-react/plugins/magic-link'
-import { Card, type CardProps, Description, Link, cn } from '@vezham/react-v3'
+import { Card, type CardProps, Description, Link } from '@vezham/react-v3'
 
+import { AuthCard } from '../../auth-card'
 import { getAuthEmailValidators, useAuthForm } from '../../auth-form'
 import { AuthSocialOptions } from '../../auth-social-options'
 import type { SocialLayout } from '../../provider-buttons'
-import { ReauthenticationNotice } from '../../reauthentication'
 import { MAGIC_LINK_SENT_STORAGE_KEY } from './magic-link-sent'
 
 export type MagicLinkProps = {
@@ -80,16 +80,11 @@ export const MagicLink = ({
   const showSeparator = !!socialProviders?.length
 
   return (
-    <Card
-      className={cn('w-full max-w-sm gap-4 md:p-6', className)}
-      variant={variant}>
-      <ReauthenticationNotice />
-      <Card.Header>
-        <Card.Title className="mb-1 text-xl font-semibold">
-          {localization.auth.signIn}
-        </Card.Title>
-      </Card.Header>
-
+    <AuthCard
+      className={className}
+      variant={variant}
+      title={localization.auth.signIn}
+      reauthentication>
       <Card.Content className="gap-4">
         <AuthSocialOptions
           isVisible={socialPosition === 'top'}
@@ -162,6 +157,6 @@ export const MagicLink = ({
           </Description>
         </Card.Footer>
       )}
-    </Card>
+    </AuthCard>
   )
 }

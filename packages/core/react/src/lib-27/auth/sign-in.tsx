@@ -11,12 +11,7 @@ import {
   isPasskeyAutoFillEnabled,
   withPasskeyAutoFill
 } from '@vezham/auth-ui-core/plugins/passkey'
-import {
-  AuthPrompts,
-  useAuth,
-  useFetchOptions,
-  useSignInEmail
-} from '@vezham/auth-ui-react'
+import { useAuth, useFetchOptions, useSignInEmail } from '@vezham/auth-ui-react'
 import {
   Card,
   type CardProps,
@@ -24,17 +19,16 @@ import {
   Input,
   Label,
   Link,
-  TextField,
-  cn
+  TextField
 } from '@vezham/react-v3'
 
+import { AuthCard } from './auth-card'
 import { isAuthFormFieldInvalid, useAuthForm } from './auth-form'
 import { AuthSocialOptions } from './auth-social-options'
 import { useSignInContinuation } from './lib/use-sign-in-continuation'
 import { getAuthPasswordValidators } from './password-validation'
 import { LastUsedBadge } from './plugins/last-login-method/last-used-badge'
 import type { SocialLayout } from './provider-buttons'
-import { ReauthenticationNotice } from './reauthentication'
 
 export interface SignInProps {
   className?: string
@@ -156,17 +150,12 @@ export const SignIn = ({
   const showSeparator = emailAndPassword?.enabled && !!socialProviders?.length
 
   return (
-    <Card
-      className={cn('w-full max-w-sm gap-4 md:p-6', className)}
-      variant={variant}>
-      <AuthPrompts view="signIn" />
-      <ReauthenticationNotice />
-      <Card.Header>
-        <Card.Title className="mb-1 text-xl font-semibold">
-          {localization.auth.signIn}
-        </Card.Title>
-      </Card.Header>
-
+    <AuthCard
+      className={className}
+      variant={variant}
+      title={localization.auth.signIn}
+      promptView="signIn"
+      reauthentication>
       <Card.Content className="gap-4">
         <AuthSocialOptions
           isVisible={socialPosition === 'top'}
@@ -304,6 +293,6 @@ export const SignIn = ({
         localization={localization.auth}
         signUpHref={`${basePaths.auth}/${viewPaths.auth.signUp}`}
       />
-    </Card>
+    </AuthCard>
   )
 }

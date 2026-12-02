@@ -13,12 +13,7 @@ import {
   validateEmailAddress,
   validateStringLength
 } from '@vezham/auth-ui-core'
-import {
-  AuthPrompts,
-  useAuth,
-  useFetchOptions,
-  useSignUpEmail
-} from '@vezham/auth-ui-react'
+import { useAuth, useFetchOptions, useSignUpEmail } from '@vezham/auth-ui-react'
 import {
   Card,
   type CardProps,
@@ -28,10 +23,10 @@ import {
   InputGroup,
   Label,
   Link,
-  TextField,
-  cn
+  TextField
 } from '@vezham/react-v3'
 
+import { AuthCard } from './auth-card'
 import {
   getAuthAdditionalFieldValidators,
   isAuthFormFieldInvalid,
@@ -462,16 +457,11 @@ export const SignUp = ({
   const showSeparator = emailAndPassword?.enabled && !!socialProviders?.length
 
   return (
-    <Card
-      className={cn('w-full max-w-sm gap-4 md:p-6', className)}
-      variant={variant}>
-      <AuthPrompts view="signUp" />
-      <Card.Header>
-        <Card.Title className="mb-1 text-xl font-semibold">
-          {localization.auth.signUp}
-        </Card.Title>
-      </Card.Header>
-
+    <AuthCard
+      className={className}
+      variant={variant}
+      title={localization.auth.signUp}
+      promptView="signUp">
       <Card.Content className="gap-4">
         <AuthSocialOptions
           view="signUp"
@@ -616,6 +606,6 @@ export const SignUp = ({
         )}
         labels={localization.auth}
       />
-    </Card>
+    </AuthCard>
   )
 }
