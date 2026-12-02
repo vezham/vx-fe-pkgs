@@ -1,4 +1,7 @@
-import { isReauthenticationRequiredError } from '@vezham/auth-ui-core'
+import {
+  getAuthErrorBodyMessage,
+  isReauthenticationRequiredError
+} from '@vezham/auth-ui-core'
 import type {
   AddPasskeyParams,
   PasskeyAuthClient
@@ -124,8 +127,8 @@ export const AddPasskeyDialog = ({
                         />
 
                         <FieldError>
-                          {addPasskey.error?.error?.message ??
-                            addPasskey.error?.message}
+                          {addPasskey.error &&
+                            getAuthErrorBodyMessage(addPasskey.error)}
                         </FieldError>
                       </TextField>
                     )}

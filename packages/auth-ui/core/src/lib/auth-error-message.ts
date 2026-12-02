@@ -25,6 +25,12 @@ export const getAuthErrorCode = (error: unknown): string | undefined => {
   return typeof body?.code === 'string' ? body.code.toUpperCase() : undefined
 }
 
+/** Reads a Better Fetch response message, falling back to the error's message. */
+export const getAuthErrorBodyMessage = (error: Error): string => {
+  const body = asRecord(asRecord(error)?.error)
+  return typeof body?.message === 'string' ? body.message : error.message
+}
+
 const clientMessageKeys = {
   POPUP_BLOCKED: 'popupBlocked',
   POPUP_TIMEOUT: 'popupTimeout',

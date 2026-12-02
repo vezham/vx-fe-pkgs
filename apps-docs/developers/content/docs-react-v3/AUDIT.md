@@ -2,6 +2,7 @@
 
 Compared on 2026-12-02 with the HeroUI `v3` checkout at revision
 `34fcb9d4071196c56ae8891e959d67173590a867`.
+The remote `v3` branch was rechecked on 2026-12-03 and still matched this revision.
 
 Run the repeatable content audit from the workspace root:
 

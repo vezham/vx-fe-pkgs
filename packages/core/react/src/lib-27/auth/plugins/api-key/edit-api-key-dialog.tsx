@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 
+import { getAuthErrorBodyMessage } from '@vezham/auth-ui-core'
 import type {
   ApiKeyAuthClient,
   ListedApiKey
@@ -68,8 +69,7 @@ export const EditApiKeyDialog = ({
                 </div>
                 {updateApiKey.error && (
                   <p className="text-danger mt-3 text-sm" role="alert">
-                    {updateApiKey.error.error?.message ??
-                      updateApiKey.error?.message}
+                    {getAuthErrorBodyMessage(updateApiKey.error)}
                   </p>
                 )}
               </AlertDialog.Body>

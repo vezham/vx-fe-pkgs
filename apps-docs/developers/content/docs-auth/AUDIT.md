@@ -2,7 +2,7 @@
 
 Reviewed on 2026-12-02 against the Better Auth UI `main` branch at
 `1690f0d666b3702eaa180d63c0e937096e8d6b9a`. The checked-out revision matched
-the remote branch when reviewed. The implementation is maintained locally;
+the remote branch when reviewed and was rechecked on 2026-12-03. The implementation is maintained locally;
 the package notices record the original adapted version and revision.
 
 - The upstream component and plugin documentation names are represented in the
@@ -13,6 +13,9 @@ the package notices record the original adapted version and revision.
   basenames under upstream's HeroUI auth components are also represented in the
   reorganized Vezham Auth UI tree. These checks establish file coverage only;
   they do not establish identical exports or behavior.
+- An index-barrel export comparison found the upstream error-body message helper
+  missing from core. It is now shared by the API-key and passkey dialogs, as in
+  upstream, with tests for server messages and fallback errors.
 - All 54 registered auth examples have preview controls for selected documented,
   editable props. The settings, organization, email, and plugin examples keep
   their local mock providers; controls are forwarded through those wrappers.

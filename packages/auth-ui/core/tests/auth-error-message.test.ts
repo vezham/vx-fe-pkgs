@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest'
 
 import { createAuthClient } from '@vezham/auth/client'
 
-import { getAuthErrorMessage } from '../src/lib/auth-error-message'
+import {
+  getAuthErrorBodyMessage,
+  getAuthErrorMessage
+} from '../src/lib/auth-error-message'
 import { authMutationKeys } from '../src/lib/auth-mutation-keys'
 import { localization } from '../src/lib/localization'
 import { passkeyMutationKeys } from '../src/plugins/passkey/passkey-mutation-keys'
@@ -12,6 +15,19 @@ const popup = authMutationKeys.signIn.popup
 const passkey = passkeyMutationKeys.signIn
 
 describe('auth error messages', () => {
+  it('prefers a response body message and falls back to the error message', () => {
+    const error = Object.assign(new Error('Request failed'), {
+      error: { message: 'A key with this name already exists' }
+    })
+    expect(getAuthErrorBodyMessage(error)).toBe(
+      'A key with this name already exists'
+    )
+    expect(getAuthErrorBodyMessage(new Error('Request failed'))).toBe(
+      'Request failed'
+    )
+    error.error.message = ''
+    expect(getAuthErrorBodyMessage(error)).toBe('')
+  })
   it('silences popup closure only in the popup flow', () => {
     const error = { code: 'POPUP_CLOSED', message: 'Popup closed' }
     expect(getAuthErrorMessage(error, localization, popup)).toBeNull()

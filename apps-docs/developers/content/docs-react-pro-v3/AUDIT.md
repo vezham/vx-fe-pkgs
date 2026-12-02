@@ -4,7 +4,7 @@ Comparison on 2026-12-02 against the public Native documentation and the
 authenticated HeroUI React documentation service:
 
 - The Web package alias is `@heroui-pro/react@1.0.0`, matching the stable
-  release advertised by the documentation site.
+  release advertised by the documentation site, rechecked on 2026-12-03.
 - All 69 Web component pages and 488 registered demos exist locally. A fresh
   import into a temporary directory identified six page differences; these are
   local API-table additions and clarifications, including typed controls.
