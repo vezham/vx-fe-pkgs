@@ -1,4 +1,4 @@
-import { type ChangeEvent, useRef, useState } from 'react'
+import type { ChangeEvent } from 'react'
 
 import { fileToAvatarDataUrl } from '@vezham/auth-ui-core'
 import { useAuth, useSession, useUpdateUser } from '@vezham/auth-ui-react'
@@ -9,6 +9,10 @@ import {
 import { Button, Dropdown, Label, Spinner, cn, toast } from '@vezham/react-v3'
 
 import { prepareAuthImage } from '../../lib/prepare-auth-image'
+import {
+  takeImageChangeFile,
+  useImageChangeState
+} from '../../lib/use-image-change-state'
 import { UserAvatar } from '../../user/user-avatar'
 
 export type ChangeAvatarProps = {
@@ -22,17 +26,12 @@ export const ChangeAvatar = ({ className }: ChangeAvatarProps) => {
   const { mutate: updateUser, isPending: updatePending } =
     useUpdateUser(authClient)
 
-  const fileInputRef = useRef<HTMLInputElement>(null)
-  const [isUploading, setIsUploading] = useState(false)
-  const [isDeleting, setIsDeleting] = useState(false)
-
-  const isPending = updatePending || isUploading || isDeleting
+  const { fileInputRef, isPending, setIsDeleting, setIsUploading } =
+    useImageChangeState(updatePending)
 
   const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
+    const file = takeImageChangeFile(e)
     if (!file) return
-
-    e.target.value = ''
 
     setIsUploading(true)
 

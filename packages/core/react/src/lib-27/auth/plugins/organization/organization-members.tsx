@@ -23,12 +23,12 @@ import {
   useRemoveMember
 } from '@vezham/auth-ui-react/plugins/organization'
 import type { Member, User } from '@vezham/auth/client'
-import { Close as Xmark } from '@vezham/icons-react'
-import { Button, Chip, Table, cn, toast } from '@vezham/react-v3'
+import { Button, Table, cn, toast } from '@vezham/react-v3'
 
 import { getHeroUISortDescriptor, getTanStackSorting } from '../../table-bridge'
 import { InviteMemberDialog } from './invite-member-dialog'
 import { OrganizationMemberRow } from './organization-member-row'
+import { OrganizationRoleFilterChip } from './organization-role-filter-chip'
 import { OrganizationSortableTableHeader } from './organization-sortable-table-header'
 import {
   ORGANIZATION_TABLE_PAGE_SIZE,
@@ -583,24 +583,12 @@ export const OrganizationMembers = ({
         </div>
 
         {roleFilter !== 'all' && (
-          <Chip size="sm" variant="secondary" className="w-fit">
-            <Chip.Label>
-              {organizationLocalization.role}:{' '}
-              <span className="capitalize">
-                {roles?.[roleFilter] ?? roleFilter}
-              </span>
-            </Chip.Label>
-
-            <button
-              type="button"
-              aria-label={organizationLocalization.clear}
-              className="text-muted hover:text-foreground inline-flex cursor-pointer items-center"
-              onClick={() =>
-                table.getColumn('role')?.setFilterValue(undefined)
-              }>
-              <Xmark size={16} className="size-3" />
-            </button>
-          </Chip>
+          <OrganizationRoleFilterChip
+            localization={organizationLocalization}
+            role={roleFilter}
+            roles={roles}
+            onClear={() => table.getColumn('role')?.setFilterValue(undefined)}
+          />
         )}
 
         <OrganizationTableBulkAction

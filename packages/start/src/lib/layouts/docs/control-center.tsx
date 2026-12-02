@@ -6,18 +6,21 @@ import {
 
 import { getLanguageDisplayName } from '../../provider/tanstack-docs/i18n'
 
-export const DocsControlCenter = <Language extends string>({
+export const DocsControlCenter = <Language extends string, Location>({
   config,
-  getLanguageHref,
+  getLanguageLocation,
   language,
   languages,
-  onLanguageChange
+  router
 }: {
   config: ControlCenterConfig
-  getLanguageHref: (language: Language) => string
+  getLanguageLocation: (language: Language) => Location
   language: Language
   languages: readonly Language[]
-  onLanguageChange: (language: Language) => void
+  router: {
+    buildLocation: (location: Location) => { href: string }
+    navigate: (location: Location) => unknown
+  }
 }) => {
   const { resolvedTheme, setTheme } = useTheme()
   return (
@@ -32,11 +35,11 @@ export const DocsControlCenter = <Language extends string>({
           options: languages.map(item => ({
             value: item,
             label: getLanguageDisplayName(item),
-            href: getLanguageHref(item)
+            href: router.buildLocation(getLanguageLocation(item)).href
           })),
           onChange: (value: string) => {
             const next = languages.find(item => item === value)
-            if (next) onLanguageChange(next)
+            if (next) void router.navigate(getLanguageLocation(next))
           }
         }
       }}

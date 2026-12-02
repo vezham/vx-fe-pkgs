@@ -1,4 +1,4 @@
-import { type ChangeEvent, useRef, useState } from 'react'
+import type { ChangeEvent } from 'react'
 
 import { fileToBase64 } from '@vezham/auth-ui-core'
 import type { OrganizationAuthClient } from '@vezham/auth-ui-core/plugins/organization'
@@ -16,6 +16,10 @@ import {
 import { Button, Dropdown, Label, Spinner, cn, toast } from '@vezham/react-v3'
 
 import { prepareAuthImage } from '../../lib/prepare-auth-image'
+import {
+  takeImageChangeFile,
+  useImageChangeState
+} from '../../lib/use-image-change-state'
 import { OrganizationLogo } from './organization-logo'
 
 export type ChangeOrganizationLogoProps = {
@@ -38,17 +42,15 @@ export const ChangeOrganizationLogo = ({
   const { mutate: updateOrganization, isPending: updatePending } =
     useUpdateOrganization(authClient)
 
-  const fileInputRef = useRef<HTMLInputElement>(null)
-  const [isUploading, setIsUploading] = useState(false)
-  const [isDeleting, setIsDeleting] = useState(false)
-
-  const isPending = updatePending || isUploading || isDeleting
+  const { fileInputRef, isPending, setIsDeleting, setIsUploading } =
+    useImageChangeState(updatePending)
 
   const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file || !activeOrganization || !canUpdate.data?.success) return
-
-    e.target.value = ''
+    const file = takeImageChangeFile(
+      e,
+      Boolean(activeOrganization && canUpdate.data?.success)
+    )
+    if (!file) return
 
     setIsUploading(true)
 

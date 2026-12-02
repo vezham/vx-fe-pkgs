@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
-import { Button, Heading, Section, Text } from 'react-email'
+import { Heading, Section, Text } from 'react-email'
 
 import { cn } from '@vezham/styles-v3'
 
 import { EmailLogo } from './email-logo'
 import { EmailPoweredBy } from './email-powered-by'
-import { EmailSecurityNotice } from './email-security-notice'
+import { EmailSecurityAction } from './email-security-action'
 import { EmailShell } from './email-shell'
 import { type EmailClassNames, type EmailColors } from './email-styles'
 
@@ -185,27 +185,14 @@ export const EmailChangedEmail = ({
         </Section>
       )}
 
-      <Text className={cn('text-sm font-normal', classNames?.content)}>
-        {localization.IF_YOU_MADE_THIS_CHANGE}
-      </Text>
-
-      {revertURL && (
-        <Section className="my-6">
-          <Button
-            href={revertURL}
-            className={cn(
-              'bg-primary text-primary-foreground inline-block rounded-none px-6 py-2.5 text-sm font-medium whitespace-nowrap no-underline',
-              classNames?.button
-            )}>
-            {localization.I_DIDNT_MAKE_THIS_CHANGE}
-          </Button>
-        </Section>
-      )}
-
-      <EmailSecurityNotice
+      <EmailSecurityAction
+        actionLabel={localization.I_DIDNT_MAKE_THIS_CHANGE}
+        actionURL={revertURL}
         appName={appName}
         classNames={classNames}
+        confirmation={localization.IF_YOU_MADE_THIS_CHANGE}
         sentBy={localization.EMAIL_SENT_BY}
+        spacing="my-6"
         supportEmail={supportEmail}
         warning={localization.IF_YOU_DIDNT_AUTHORIZE_THIS_CHANGE}
       />

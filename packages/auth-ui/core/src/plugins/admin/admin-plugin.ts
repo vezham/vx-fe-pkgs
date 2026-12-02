@@ -1,4 +1,5 @@
 import { createAuthPlugin } from '../../lib/create-auth-plugin'
+import { normalizePositiveInteger } from '../../lib/normalize-positive-integer'
 import { type AdminLocalization, adminLocalization } from './admin-localization'
 
 export type AdminPluginOptions = {
@@ -23,13 +24,6 @@ export type AdminPluginOptions = {
   roles?: readonly string[]
   /** Show session IP addresses. @default false */
   showIpAddress?: boolean
-}
-
-const resolvePageSize = (pageSize?: number) => {
-  const value = pageSize ?? 20
-  return Number.isFinite(value)
-    ? Math.min(100, Math.max(1, Math.floor(value)))
-    : 20
 }
 
 const resolveRoles = (roles?: readonly string[]) => {
@@ -112,7 +106,7 @@ export const adminPlugin = createAuthPlugin(
       defaultRole,
       impersonationRedirectTo: options.impersonationRedirectTo,
       localization: { ...adminLocalization, ...options.localization },
-      pageSize: resolvePageSize(options.pageSize),
+      pageSize: normalizePositiveInteger(options.pageSize, 20, 100),
       roles: roles.includes(defaultRole) ? roles : [defaultRole, ...roles],
       showIpAddress: options.showIpAddress ?? false
     }

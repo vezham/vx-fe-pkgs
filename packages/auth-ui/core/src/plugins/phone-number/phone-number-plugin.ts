@@ -3,6 +3,7 @@ import type {
   AuthPluginLocalizationContext
 } from '../../lib/auth-plugin'
 import { createAuthPlugin } from '../../lib/create-auth-plugin'
+import { normalizePositiveInteger } from '../../lib/normalize-positive-integer'
 // vx-bot/NOTE: Side-effect import so this file participates in declaration merging on the
 // vx-bot/NOTE: same module instance that external consumers reach via `@vezham/auth-ui-core`.
 import type {} from '../../lib/view-paths'
@@ -97,16 +98,6 @@ export type PhoneNumberPluginOptions = {
   changePhoneNumber?: boolean
 }
 
-const DEFAULT_OTP_LENGTH = 6
-
-const resolveOtpLength = (value?: number) => {
-  if (value === undefined || !Number.isFinite(value)) {
-    return DEFAULT_OTP_LENGTH
-  }
-
-  return Math.max(1, Math.floor(value))
-}
-
 export const phoneNumberPlugin = createAuthPlugin(
   'phoneNumber',
   (options: PhoneNumberPluginOptions = {}) => {
@@ -134,7 +125,7 @@ export const phoneNumberPlugin = createAuthPlugin(
         ...plugin,
         locale: options.locale ?? context.languageTag
       }),
-      otpLength: resolveOtpLength(options.otpLength),
+      otpLength: normalizePositiveInteger(options.otpLength, 6),
       signIn: options.signIn ?? true,
       passwordSignIn: options.passwordSignIn ?? false,
       passwordReset: options.passwordReset ?? false,

@@ -34,6 +34,7 @@ import { getHeroUISortDescriptor, getTanStackSorting } from '../../table-bridge'
 import { InviteMemberDialog } from './invite-member-dialog'
 import { OrganizationInvitationTableRow } from './organization-invitation-row'
 import { OrganizationInvitationsEmpty } from './organization-invitations-empty'
+import { OrganizationRoleFilterChip } from './organization-role-filter-chip'
 import { OrganizationSortableTableHeader } from './organization-sortable-table-header'
 import {
   ORGANIZATION_TABLE_PAGE_SIZE,
@@ -237,24 +238,12 @@ const renderOrganizationInvitations = ({
       {(roleFilter !== 'all' || statusFilter !== 'all') && (
         <div className="flex flex-wrap gap-2">
           {roleFilter !== 'all' && (
-            <Chip size="sm" variant="secondary" className="w-fit">
-              <Chip.Label>
-                {organizationLocalization.role}:{' '}
-                <span className="capitalize">
-                  {roles?.[roleFilter] ?? roleFilter}
-                </span>
-              </Chip.Label>
-
-              <button
-                type="button"
-                aria-label={organizationLocalization.clear}
-                className="text-muted hover:text-foreground inline-flex cursor-pointer items-center"
-                onClick={() =>
-                  table.getColumn('role')?.setFilterValue(undefined)
-                }>
-                <Xmark size={16} className="size-3" />
-              </button>
-            </Chip>
+            <OrganizationRoleFilterChip
+              localization={organizationLocalization}
+              role={roleFilter}
+              roles={roles}
+              onClear={() => table.getColumn('role')?.setFilterValue(undefined)}
+            />
           )}
 
           {statusFilter !== 'all' && (

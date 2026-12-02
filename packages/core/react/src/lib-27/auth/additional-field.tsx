@@ -39,6 +39,7 @@ import {
   toast
 } from '@vezham/react-v3'
 
+import { CalendarGrid } from '../components/calendar-grid'
 import type { AdditionalFieldProps } from './lib/auth-plugin'
 
 // vx-bot/NOTE: Re-exported here so the main entrypoint surface is unchanged.
@@ -510,21 +511,7 @@ const renderAdditionalField = ({
                   <Calendar.NavButton slot="next" />
                 </Calendar.Header>
 
-                <Calendar.Grid>
-                  <Calendar.GridHeader>
-                    {day => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
-                  </Calendar.GridHeader>
-
-                  <Calendar.GridBody>
-                    {date => <Calendar.Cell date={date} />}
-                  </Calendar.GridBody>
-                </Calendar.Grid>
-
-                <Calendar.YearPickerGrid>
-                  <Calendar.YearPickerGridBody>
-                    {({ year }) => <Calendar.YearPickerCell year={year} />}
-                  </Calendar.YearPickerGridBody>
-                </Calendar.YearPickerGrid>
+                <CalendarGrid />
               </Calendar>
 
               {isDateTime && (

@@ -28,12 +28,8 @@ export const ControlCenter = () => {
       config={controlCenter}
       language={locale}
       languages={i18n.languages}
-      getLanguageHref={language =>
-        router.buildLocation(languageLocation(language)).href
-      }
-      onLanguageChange={language =>
-        void router.navigate(languageLocation(language))
-      }
+      getLanguageLocation={languageLocation}
+      router={router}
     />
   )
 }

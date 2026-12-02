@@ -24,6 +24,12 @@
       "import": "./dist/lib-27/components/brand/index.js",
       "default": "./dist/lib-27/components/brand/index.js"
     },
+    "./components/calendar-grid": {
+      "@vx/fe-kit": "./src/lib-27/components/calendar-grid/index.tsx",
+      "types": "./dist/lib-27/components/calendar-grid/index.d.ts",
+      "import": "./dist/lib-27/components/calendar-grid/index.js",
+      "default": "./dist/lib-27/components/calendar-grid/index.js"
+    },
     "./components/video-player": {
       "@vx/fe-kit": "./src/lib-27/components/video-player/index.tsx",
       "types": "./dist/lib-27/components/video-player/index.d.ts",

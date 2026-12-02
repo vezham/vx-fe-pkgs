@@ -1,4 +1,5 @@
 import { createAuthPlugin } from '../../lib/create-auth-plugin'
+import { normalizePositiveInteger } from '../../lib/normalize-positive-integer'
 import type {} from '../../lib/view-paths'
 import {
   type DashLocalizationOverrides,
@@ -28,13 +29,6 @@ export type DashPluginOptions = {
   localization?: DashLocalizationOverrides
 }
 
-const resolvePageSize = (pageSize?: number) => {
-  const value = pageSize ?? 20
-  return Number.isFinite(value)
-    ? Math.min(100, Math.max(1, Math.floor(value)))
-    : 20
-}
-
 /**
  * Adds user and organization activity views backed by Better Auth
  * Infrastructure Dash audit logs.
@@ -48,7 +42,7 @@ export const dashPlugin = createAuthPlugin(
     admin: options.admin ?? true,
     user: options.user ?? true,
     organization: options.organization ?? true,
-    pageSize: resolvePageSize(options.pageSize),
+    pageSize: normalizePositiveInteger(options.pageSize, 20, 100),
     showIpAddress: options.showIpAddress ?? false,
     localization: {
       ...dashLocalization,
