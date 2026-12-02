@@ -26,6 +26,49 @@ const syntaxErrors = (source: string, name: string) => {
   )
 }
 
+const unboundPropsReferences = (source: string, name: string) => {
+  const file = ts.createSourceFile(
+    `${name}.tsx`,
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX
+  )
+  const lines: number[] = []
+  const visit = (node: ts.Node) => {
+    if (
+      ts.isIdentifier(node) &&
+      node.text === 'props' &&
+      !(
+        ts.isPropertyAccessExpression(node.parent) && node.parent.name === node
+      ) &&
+      !(ts.isParameter(node.parent) && node.parent.name === node)
+    ) {
+      let scope: ts.Node | undefined = node.parent
+      let hasParameter = false
+      while (scope) {
+        if (
+          ts.isFunctionLike(scope) &&
+          scope.parameters.some(
+            parameter => parameter.name.getText(file) === 'props'
+          )
+        ) {
+          hasParameter = true
+          break
+        }
+        scope = scope.parent
+      }
+      if (!hasParameter)
+        lines.push(
+          file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1
+        )
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(file)
+  return lines
+}
+
 const pages = {
   'number-field-disabled':
     'docs-react-v3/web/components/(forms)/number-field.mdx',
@@ -2154,6 +2197,22 @@ const pages = {
 } as const
 
 describe('preview controls', () => {
+  it('detects removed wrapper references without flagging callback parameters', () => {
+    const code =
+      'export function Demo() { return <Example render={(props) => <div {...props} />} label={props.label} /> }'
+    expect(unboundPropsReferences(code, 'example')).toEqual([1])
+  })
+  it('keeps generated control sources free of removed wrapper references', async () => {
+    for (const [name, entry] of Object.entries(additionalControls)) {
+      const source = await entry.source()
+      const code = renderDemoSource(
+        source.default,
+        entry.controls,
+        getInitialControlValues(entry.controls)
+      )
+      expect(unboundPropsReferences(code, name), name).toEqual([])
+    }
+  }, 30000)
   it('registers controls for every auth demo', () => {
     const missing = Object.keys(authDemos).filter(
       name => !additionalControls[name]
