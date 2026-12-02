@@ -40,6 +40,10 @@ the package notices record the original adapted version and revision.
 - The current shared control-registry and default checks pass (1,261 tests),
   including Auth demo registration and documented prop/source checks. This is
   not a substitute for testing each server-backed authentication flow.
+- The ten locally refactored email templates were rendered alongside the
+  reviewed upstream source with minimal, populated, zero-expiration, and
+  localized light/dark-logo inputs. Text and link destinations matched in all
+  40 cases. This comparison did not verify CSS or visual rendering.
 - All 55 checked repository source URLs resolve to paths in this workspace, and
   all 74 checked internal Auth Markdown links resolve to local content routes. Upstream
   attribution remains in the adapted example sources and license notices.
