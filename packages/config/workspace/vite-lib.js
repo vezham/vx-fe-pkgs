@@ -1,3 +1,5 @@
 import { loadConfig } from './loader.cjs'
 
-export const { defineConfig } = loadConfig('../src/lib/integrations/vite-lib')
+export const { defineConfig, declarationImportExtensions } = loadConfig(
+  '../src/lib/integrations/vite-lib'
+)

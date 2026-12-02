@@ -153,6 +153,7 @@
     "THIRD_PARTY_NOTICES.md"
   ],
   "dependencies": {
+    "@tanstack/query-core": "^5.104.5",
     "@tanstack/react-query": "^5.104.5",
     "@vezham/auth-ui-core": "workspace:*",
     "@vezham/styles-v3": "npm:@heroui/styles@3.2.8"

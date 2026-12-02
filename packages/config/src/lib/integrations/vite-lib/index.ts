@@ -94,3 +94,5 @@ export const defineConfig = (overrides: ViteConfigOverrides = {}) =>
       config
     ) as ViteConfig
   })
+
+export { declarationImportExtensions } from './declaration-imports'

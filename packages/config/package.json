@@ -87,9 +87,11 @@
   "files": [
     "!**/*.tsbuildinfo",
     "dist",
-    "LICENSE"
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "dependencies": {
+    "typescript": "6.0.3",
     "yaml": "catalog:"
   },
   "publishConfig": {

@@ -18,6 +18,13 @@ the package notices record the original adapted version and revision.
   upstream, with tests for server messages and fallback errors. The Auth core
   and Vezham React package suites passed 440 and 495 tests respectively, with
   both package typechecks passing.
+- NodeNext consumers exposed missing extensions in the built core and React
+  declarations, plus a missing direct Query Core dependency in React. The
+  builds now rewrite relative declaration imports using the upstream approach;
+  the upstream resolution cases pass, and a NodeNext check finds no remaining
+  Auth declaration-extension or missing Query Core errors. That check still
+  reports external dependency type diagnostics, including missing optional
+  environment types.
 - All 54 registered auth examples have preview controls for selected documented,
   editable props. The settings, organization, email, and plugin examples keep
   their local mock providers; controls are forwarded through those wrappers.
