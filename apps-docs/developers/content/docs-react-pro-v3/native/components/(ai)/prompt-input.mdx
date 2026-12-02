@@ -1,0 +1,727 @@
+---
+title: "PromptInput"
+description: "A composable AI prompt composer with attachments, toolbar actions, and send states."
+sourceUrl: https://heroui.pro/docs/native/components/prompt-input
+status: new
+---
+
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/prompt-input-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/prompt-input-docs-dark.mp4" href="https://heroui.pro/docs/native/components/prompt-input" linkLabel="Preview on HeroUI Pro" aria-label="PromptInput preview" />
+
+A composable AI prompt composer with attachments, toolbar actions, and send states.
+
+## Import
+
+```tsx
+import { PromptInput } from 'heroui-native-pro';
+
+```
+
+## Anatomy
+
+```tsx
+<PromptInput value={value} onValueChange={setValue} onSubmit={send}>
+  <PromptInput.SlashMenu>
+    <PromptInput.SlashMenuItem command="...">
+      <PromptInput.SlashMenuItemIcon>...</PromptInput.SlashMenuItemIcon>
+      <PromptInput.SlashMenuItemContent>
+        <PromptInput.SlashMenuItemLabel />
+        <PromptInput.SlashMenuItemDescription />
+      </PromptInput.SlashMenuItemContent>
+    </PromptInput.SlashMenuItem>
+  </PromptInput.SlashMenu>
+  <PromptInput.Shell>
+    <PromptInput.Background />
+    <PromptInput.Content>
+      <PromptInput.Attachments>...</PromptInput.Attachments>
+      <PromptInput.TextArea />
+    </PromptInput.Content>
+    <PromptInput.Toolbar>
+      <PromptInput.ToolbarStart>
+        <PromptInput.Action>...</PromptInput.Action>
+      </PromptInput.ToolbarStart>
+      <PromptInput.ToolbarEnd>
+        <PromptInput.Send>
+          <PromptInput.SendIcon />
+        </PromptInput.Send>
+      </PromptInput.ToolbarEnd>
+    </PromptInput.Toolbar>
+  </PromptInput.Shell>
+  <PromptInput.Footer>...</PromptInput.Footer>
+</PromptInput>
+
+```
+
+* **PromptInput**: Root column. Owns the text, the status, and the layout.
+* **PromptInput.Shell**: Bordered field surface. Pressing it outside its buttons focuses the field.
+* **PromptInput.Background**: Theme background layer of the shell, such as the glass frosted layer. The shell renders it by default; replace it through the shell's `background` prop.
+* **PromptInput.Content**: Column of attachments and the field.
+* **PromptInput.Attachments**: Row of attachments, for example a horizontal `ChatAttachmentGroup`. It expands the compact and inline layouts while it has children. Presses on the row do not focus the field, so scrolling a strip of attachments leaves the keyboard as it is.
+* **PromptInput.TextArea**: Multiline field. It starts at one line, grows to `maxHeight`, then scrolls.
+* **PromptInput.Toolbar**: Action row. In the stacked layout it sits under the field. In the compact and inline rows, its `ToolbarStart` and `ToolbarEnd` groups flank the field.
+* **PromptInput.ToolbarStart**: Leading group of the toolbar, such as attach and tool buttons.
+* **PromptInput.ToolbarEnd**: Trailing group of the toolbar, such as the send button.
+* **PromptInput.Action**: Round icon button (heroui-native `Button`, `tertiary` by default).
+* **PromptInput.Send**: Round send button reflecting the status. Renders `SendIcon` by default.
+* **PromptInput.SendIcon**: Status glyph of the send button: an up arrow, a spinner, a stop square, or an x mark. Colored like the button's label.
+* **PromptInput.Footer**: Muted note under the shell.
+* **PromptInput.SlashMenu**: Commands panel (`menu` role) shown above the shell while the text starts with `/`.
+* **PromptInput.SlashMenuItem**: One command row (`menuitem` role).
+* **PromptInput.SlashMenuItemIcon**: Leading icon box of a row, hidden from screen readers.
+* **PromptInput.SlashMenuItemContent**: Text column of a row.
+* **PromptInput.SlashMenuItemLabel**: Label of a row. Renders the item's `label` by default.
+* **PromptInput.SlashMenuItemDescription**: Secondary text of a row. Renders the item's `description` by default.
+
+## Usage
+
+### Basic usage
+
+`onSubmit` receives the text; clear the value there. Return inserts a new line, and Send sends. The field starts at one line and grows to `maxHeight`.
+
+```tsx
+const [value, setValue] = useState('');
+
+<PromptInput
+  value={value}
+  onValueChange={setValue}
+  onSubmit={(text) => {
+    send(text);
+    setValue('');
+  }}
+>
+  <PromptInput.Shell>
+    <PromptInput.Content>
+      <PromptInput.TextArea placeholder="Chat with AI" />
+    </PromptInput.Content>
+    <PromptInput.Toolbar>
+      <PromptInput.ToolbarStart>
+        <PromptInput.Action accessibilityLabel="Add to chat" onPress={openAttachSheet}>
+          <PaperClipIcon />
+        </PromptInput.Action>
+      </PromptInput.ToolbarStart>
+      <PromptInput.ToolbarEnd>
+        <PromptInput.Send />
+      </PromptInput.ToolbarEnd>
+    </PromptInput.Toolbar>
+  </PromptInput.Shell>
+  <PromptInput.Footer>AI can make mistakes. Check important info.</PromptInput.Footer>
+</PromptInput>;
+
+```
+
+### Layouts
+
+`layout` sets how the field and the toolbar sit together. Layouts switch instantly.
+
+* `"stacked"` (default): the field above a toolbar row.
+* `"compact"`: a single-line pill with the toolbar groups flanking the field. It switches to the stacked layout once the text needs a second line or attachments are shown. It switches back once the text is cleared and no attachments remain.
+* `"inline"`: always a single row. The field grows in place between the toolbar groups, which stay by its last line. The corners go from pill to card once it grows.
+
+```tsx
+<PromptInput layout="compact" value={value} onValueChange={setValue} onSubmit={send}>
+  ...
+</PromptInput>
+
+```
+
+### Variants
+
+`variant` sets the shell surface. `"primary"` uses the field surface, and `"secondary"` uses the default fill.
+
+```tsx
+<PromptInput variant="secondary" value={value} onValueChange={setValue} onSubmit={send}>
+  ...
+</PromptInput>
+
+```
+
+### Status and stopping
+
+`status` follows your chat runtime: `"ready"`, `"submitted"` (spinner), `"streaming"` (stop button), or `"error"` (danger fill). While a reply generates, nothing can be sent. With `onStop`, Send becomes a Stop button; without it, Send is disabled. The field is read-only meanwhile unless `lockInputOnRun={false}`.
+
+```tsx
+<PromptInput value={value} status={status} onValueChange={setValue} onSubmit={send} onStop={stop}>
+  ...
+</PromptInput>
+
+```
+
+### Attachments
+
+Render a horizontal `ChatAttachmentGroup` in `PromptInput.Attachments`. Render nothing when there are no attachments, so the compact and inline layouts can shrink back. The attach button is a regular `PromptInput.Action`: open your own sheet or picker from it, and call `Keyboard.dismiss()` first.
+
+```tsx
+<PromptInput.Content>
+  <PromptInput.Attachments>
+    {files.length > 0 ? (
+      <ChatAttachmentGroup orientation="horizontal">
+        {files.map((file) => (
+          <ChatAttachment key={file.id} {...file}>
+            <ChatAttachment.Preview />
+            <ChatAttachment.Info />
+            <ChatAttachment.Remove onPress={() => remove(file.id)} />
+          </ChatAttachment>
+        ))}
+      </ChatAttachmentGroup>
+    ) : null}
+  </PromptInput.Attachments>
+  <PromptInput.TextArea />
+</PromptInput.Content>
+
+```
+
+### Controlling when Send enables
+
+While `PromptInput.Attachments` shows attachments, Send enables with an empty field and `onSubmit` receives `""`, so a photo can be sent without a caption. Pass `canSubmit` to decide yourself when there is something to send. Pass `isSubmitDisabled` to block sending while files upload. The field stays editable, and Stop still works.
+
+```tsx
+<PromptInput
+  value={value}
+  onValueChange={setValue}
+  isSubmitDisabled={files.some((file) => file.isUploading)}
+  onSubmit={(text) => send({ text, files })}
+>
+  ...
+</PromptInput>
+
+```
+
+### Slash commands
+
+`PromptInput.SlashMenu` opens above the shell while the text starts with `/` and has no space yet. The text after the slash filters the items by `command` (prefix), `label`, and `keywords`. Selecting an item replaces the text with `/{command} `, ready for its argument, then calls `onSelect`. Without matches, the panel hides, or shows `emptyContent`. Items must be direct children of the menu, since the menu filters them by their props.
+
+```tsx
+<PromptInput value={value} onValueChange={setValue} onSubmit={send}>
+  <PromptInput.SlashMenu emptyContent={<Text>No matching commands</Text>}>
+    <PromptInput.SlashMenuItem command="summarize" description="Condense the conversation" icon={<ListIcon />} />
+    <PromptInput.SlashMenuItem command="image" description="Generate an image" keywords={['picture']} />
+  </PromptInput.SlashMenu>
+  <PromptInput.Shell>...</PromptInput.Shell>
+</PromptInput>
+
+```
+
+### Custom slash command rows
+
+Compose the row parts to restyle a row. They read the item's `icon`, `label`, and `description`, so keep those props on the item for filtering and the screen reader label.
+
+```tsx
+<PromptInput.SlashMenuItem command="translate" description="Translate the next message into another language">
+  <PromptInput.SlashMenuItemIcon className="size-8 rounded-full bg-accent-soft">
+    <LanguageIcon />
+  </PromptInput.SlashMenuItemIcon>
+  <PromptInput.SlashMenuItemContent>
+    <PromptInput.SlashMenuItemLabel className="text-accent" />
+    <PromptInput.SlashMenuItemDescription numberOfLines={2} />
+  </PromptInput.SlashMenuItemContent>
+</PromptInput.SlashMenuItem>
+
+```
+
+### Styling the parts
+
+Every part takes `className`. The field, toolbar, and attachments row set their side padding with logical properties (`paddingStart` / `paddingEnd`). Override it with `ps-*` / `pe-*`, not `px-*`.
+
+```tsx
+<PromptInput.Shell className="rounded-[28px] bg-surface">
+  <PromptInput.Content>
+    <PromptInput.TextArea className="ps-3 pe-3 font-medium" />
+  </PromptInput.Content>
+  <PromptInput.Toolbar className="ps-3 pe-3 pb-3">...</PromptInput.Toolbar>
+</PromptInput.Shell>
+
+```
+
+### Styling the send button
+
+`PromptInput.Send` is a heroui-native `Button`, so `variant` and `className` restyle it. Its default `PromptInput.SendIcon` takes the label color of the button's variant, so the glyph stays legible. Pass `PromptInput.SendIcon` yourself to change its `size` or `color`.
+
+```tsx
+<PromptInput.Send variant="secondary" className="bg-foreground">
+  <PromptInput.SendIcon size={18} color={themeColorBackground} />
+</PromptInput.Send>
+
+```
+
+### Send content by status
+
+Pass a function as `children` for content that changes with the status. It receives `{ status, action, isError, isDisabled }`, where `action` is `"send"`, `"stop"`, or `"none"`. For a labeled button, pass `isIconOnly={false}` and widen it with `className`. Custom components inside `PromptInput.Send` read the same state with `usePromptInputSend()`.
+
+```tsx
+<PromptInput.Send isIconOnly={false} className="w-auto px-4">
+  {({ action }) => (
+    <Button.Label>{action === 'stop' ? 'Stop' : 'Send'}</Button.Label>
+  )}
+</PromptInput.Send>
+
+```
+
+### In a conversation
+
+Place the composer in `ChatConversation.Composer`, which floats it over the list and moves it with the keyboard. The composer tells the conversation just before it calls `onSubmit`, so the list holds still while the keyboard closes and the sent message flies up. The composer also passes its `status` to the conversation, so the list knows when a reply is generating.
+
+```tsx
+<ChatConversation>
+  <ChatConversation.Content
+    data={messages}
+    itemEntrance={(message) => (message.role === 'user' ? 'send' : 'reply')}
+    renderItem={renderMessage}
+  />
+  <ChatConversation.ScrollButton />
+  <ChatConversation.Composer className="pb-safe-offset-3">
+    <PromptInput value={value} status={status} onValueChange={setValue} onSubmit={send} onStop={stop}>
+      ...
+    </PromptInput>
+  </ChatConversation.Composer>
+</ChatConversation>
+
+```
+
+### Sending from outside the field
+
+Send text that does not come from the field, such as a tapped suggestion, with `submit(text)` from `usePromptInput()`. It runs the same checks as Send, prepares the conversation for the send, then calls `onSubmit(text)`. Nothing is sent while a reply generates or while `isSubmitDisabled` is set. Render the suggestions inside `PromptInput`, above `PromptInput.Shell`, so they can reach it.
+
+```tsx
+const Suggestions = () => {
+  const { submit } = usePromptInput();
+
+  return (
+    <PromptSuggestion variant="card">
+      <PromptSuggestion.Items orientation="horizontal">
+        {suggestions.map((suggestion) => (
+          <PromptSuggestion.Item key={suggestion.id} onPress={() => submit(suggestion.prompt)}>
+            <PromptSuggestion.ItemTitle>{suggestion.title}</PromptSuggestion.ItemTitle>
+          </PromptSuggestion.Item>
+        ))}
+      </PromptSuggestion.Items>
+    </PromptSuggestion>
+  );
+};
+
+<PromptInput value={value} status={status} onValueChange={setValue} onSubmit={send}>
+  {messages.length === 0 ? <Suggestions /> : null}
+  <PromptInput.Shell>...</PromptInput.Shell>
+</PromptInput>;
+
+```
+
+## Example
+
+```tsx
+import { useThemeColor } from 'heroui-native';
+import {
+  ChatAttachment,
+  ChatAttachmentGroup,
+  PromptInput,
+} from 'heroui-native-pro';
+import { useState } from 'react';
+import { Keyboard } from 'react-native';
+import { PaperClipIcon } from './icons/paper-clip';
+
+const PHOTO_URL =
+  'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/demo1.jpg';
+
+const DEMO_ATTACHMENTS = [
+  { id: 'photo', name: 'desk.jpg', mimeType: 'image/jpeg', src: PHOTO_URL },
+  {
+    id: 'brief',
+    name: 'final-v2-annual-financial-summary-report.pdf',
+    mimeType: 'application/pdf',
+    size: 824_120,
+  },
+  { id: 'sheet', name: 'quarterly-report.xlsx', size: 98_400 },
+  {
+    id: 'memo',
+    name: 'voice-memo.m4a',
+    mimeType: 'audio/mp4',
+    size: 1_802_240,
+  },
+];
+
+export default function Composer() {
+  const themeColorField = useThemeColor('field');
+  const [attachments, setAttachments] = useState(DEMO_ATTACHMENTS);
+  const [value, setValue] = useState('');
+
+  return (
+    <PromptInput
+      value={value}
+      onValueChange={setValue}
+      onSubmit={() => {
+        setValue('');
+        setAttachments([]);
+      }}
+    >
+      <PromptInput.Shell>
+        <PromptInput.Content>
+          <PromptInput.Attachments className="ps-0 pe-0">
+            {attachments.length > 0 ? (
+              <ChatAttachmentGroup
+                orientation="horizontal"
+                scrollShadowProps={{ color: themeColorField }}
+                classNames={{ content: 'px-2' }}
+              >
+                {attachments.map((attachment) => (
+                  <ChatAttachment
+                    key={attachment.id}
+                    name={attachment.name}
+                    mimeType={attachment.mimeType}
+                    size={attachment.size}
+                    src={attachment.src}
+                  >
+                    <ChatAttachment.Preview />
+                    <ChatAttachment.Info />
+                    <ChatAttachment.Remove
+                      accessibilityLabel="Remove attachment"
+                      onPress={() =>
+                        setAttachments((current) =>
+                          current.filter((item) => item.id !== attachment.id)
+                        )
+                      }
+                    />
+                  </ChatAttachment>
+                ))}
+              </ChatAttachmentGroup>
+            ) : null}
+          </PromptInput.Attachments>
+          <PromptInput.TextArea placeholder="Ask about your files" />
+        </PromptInput.Content>
+        <PromptInput.Toolbar>
+          <PromptInput.ToolbarStart>
+            <PromptInput.Action
+              accessibilityLabel="Add to chat"
+              onPress={() => {
+                Keyboard.dismiss();
+                setAttachments(DEMO_ATTACHMENTS);
+              }}
+            >
+              <PaperClipIcon size={16} colorClassName="accent-foreground" />
+            </PromptInput.Action>
+          </PromptInput.ToolbarStart>
+          <PromptInput.ToolbarEnd>
+            <PromptInput.Send />
+          </PromptInput.ToolbarEnd>
+        </PromptInput.Toolbar>
+      </PromptInput.Shell>
+      <PromptInput.Footer>
+        AI can make mistakes. Check important info.
+      </PromptInput.Footer>
+    </PromptInput>
+  );
+}
+
+```
+
+## API Reference
+
+### PromptInput
+
+| prop               | type                                               | default                       | description                                                                |
+| ------------------ | -------------------------------------------------- | ----------------------------- | -------------------------------------------------------------------------- |
+| `children`         | `ReactNode`                                        | -                             | `SlashMenu`, `Shell`, and `Footer`                                         |
+| `layout`           | `'stacked' \| 'compact' \| 'inline'`               | `'stacked'`                   | Layout of the composer                                                     |
+| `maxHeight`        | `number`                                           | `160`                         | Maximum field height in pixels before the text scrolls                     |
+| `variant`          | `'primary' \| 'secondary'`                         | `'primary'`                   | Shell surface: field surface or default fill                               |
+| `value`            | `string`                                           | -                             | Text (controlled)                                                          |
+| `defaultValue`     | `string`                                           | `''`                          | Initial text (uncontrolled)                                                |
+| `status`           | `'ready' \| 'submitted' \| 'streaming' \| 'error'` | `'ready'`                     | Lifecycle status                                                           |
+| `isDisabled`       | `boolean`                                          | `false`                       | Disables the composer                                                      |
+| `canSubmit`        | `boolean`                                          | `true` while attachments show | Something to send besides the text; Send enables with an empty field       |
+| `isSubmitDisabled` | `boolean`                                          | `false`                       | Blocks sending, such as during uploads. The field and Stop keep working    |
+| `lockInputOnRun`   | `boolean`                                          | `true`                        | Makes the field read-only while a reply generates                          |
+| `className`        | `string`                                           | -                             | Additional CSS classes for the root                                        |
+| `onSubmit`         | `(value: string) => void`                          | -                             | Called with the text when Send is pressed. Empty with `canSubmit`          |
+| `onStop`           | `() => void`                                       | -                             | Called when Stop is pressed. Without it, Send is disabled while generating |
+| `onValueChange`    | `(value: string) => void`                          | -                             | Called when the text changes                                               |
+| `animation`        | `PromptInputRootAnimation`                         | -                             | Animation configuration for the composer                                   |
+| `...ViewProps`     | `ViewProps`                                        | -                             | All standard React Native View props are supported                         |
+
+#### PromptInputRootAnimation
+
+Animation configuration for the root. Layouts always switch instantly. Can be:
+
+* `'disable-all'`: Disable all animations, including the slash menu and the button press feedback
+* `undefined`: Use default animations
+
+### PromptInput.Shell
+
+| prop                | type                                     | default       | description                                                    |
+| ------------------- | ---------------------------------------- | ------------- | -------------------------------------------------------------- |
+| `children`          | `ReactNode`                              | -             | `Content` and `Toolbar`                                        |
+| `className`         | `string`                                 | -             | Additional CSS classes for the shell                           |
+| `style`             | `StyleProp<ViewStyle>`                   | -             | Inline style of the shell                                      |
+| `background`        | `ReactNode`                              | theme default | Background layer. A node replaces it, and `null` removes it    |
+| `onPress`           | `(event: GestureResponderEvent) => void` | -             | Called on a press, before the field focuses                    |
+| `...PressableProps` | `PressableProps`                         | -             | React Native `Pressable` props, without `children` and `style` |
+
+### PromptInput.Background
+
+| prop                 | type         | default                                        | description                                        |
+| -------------------- | ------------ | ---------------------------------------------- | -------------------------------------------------- |
+| `className`          | `string`     | -                                              | Additional CSS classes                             |
+| `fallbackColor`      | `ThemeColor` | `'field'` (primary) or `'default'` (secondary) | Opaque fallback color of the theme layer           |
+| `forceFallbackColor` | `boolean`    | `false`                                        | Paints the fallback color on every platform        |
+| `...ViewProps`       | `ViewProps`  | -                                              | All standard React Native View props are supported |
+
+### PromptInput.Content
+
+| prop           | type        | default | description                                        |
+| -------------- | ----------- | ------- | -------------------------------------------------- |
+| `children`     | `ReactNode` | -       | `Attachments` and `TextArea`                       |
+| `className`    | `string`    | -       | Additional CSS classes for the column              |
+| `...ViewProps` | `ViewProps` | -       | All standard React Native View props are supported |
+
+### PromptInput.Attachments
+
+| prop           | type        | default | description                                           |
+| -------------- | ----------- | ------- | ----------------------------------------------------- |
+| `children`     | `ReactNode` | -       | Attachments. The row renders nothing without children |
+| `className`    | `string`    | -       | Additional CSS classes for the row                    |
+| `...ViewProps` | `ViewProps` | -       | All standard React Native View props are supported    |
+
+### PromptInput.TextArea
+
+| prop                   | type             | default                          | description                                                                      |
+| ---------------------- | ---------------- | -------------------------------- | -------------------------------------------------------------------------------- |
+| `placeholder`          | `string`         | `'What do you want to know?'`    | Placeholder text                                                                 |
+| `placeholderTextColor` | `ColorValue`     | `field-placeholder` color        | Placeholder color                                                                |
+| `editable`             | `boolean`        | `false` while disabled or locked | Whether the field is editable                                                    |
+| `className`            | `string`         | -                                | Additional CSS classes for the field                                             |
+| `accessibilityLabel`   | `string`         | `'Message input'`                | Screen reader label. Pass a translated label to localize it                      |
+| `...TextInputProps`    | `TextInputProps` | -                                | React Native `TextInput` props, without `value`, `defaultValue`, and `multiline` |
+
+### PromptInput.Toolbar
+
+| prop           | type        | default | description                                        |
+| -------------- | ----------- | ------- | -------------------------------------------------- |
+| `children`     | `ReactNode` | -       | `ToolbarStart` and `ToolbarEnd`                    |
+| `className`    | `string`    | -       | Additional CSS classes for the row                 |
+| `...ViewProps` | `ViewProps` | -       | All standard React Native View props are supported |
+
+### PromptInput.ToolbarStart
+
+| prop           | type        | default | description                                        |
+| -------------- | ----------- | ------- | -------------------------------------------------- |
+| `children`     | `ReactNode` | -       | Leading actions                                    |
+| `className`    | `string`    | -       | Additional CSS classes for the group               |
+| `...ViewProps` | `ViewProps` | -       | All standard React Native View props are supported |
+
+### PromptInput.ToolbarEnd
+
+| prop           | type        | default | description                                        |
+| -------------- | ----------- | ------- | -------------------------------------------------- |
+| `children`     | `ReactNode` | -       | Trailing actions                                   |
+| `className`    | `string`    | -       | Additional CSS classes for the group               |
+| `...ViewProps` | `ViewProps` | -       | All standard React Native View props are supported |
+
+### PromptInput.Action
+
+| prop                 | type              | default          | description                                                                                                         |
+| -------------------- | ----------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `children`           | `ReactNode`       | -                | Icon                                                                                                                |
+| `size`               | `ButtonSize`      | `'sm'`           | heroui-native `Button` size. `sm` is 32px                                                                           |
+| `hitSlop`            | `Insets`          | `6` on each side | Extends the touch target to 44pt                                                                                    |
+| `variant`            | `ButtonVariant`   | `'tertiary'`     | heroui-native `Button` variant                                                                                      |
+| `isIconOnly`         | `boolean`         | `true`           | Round icon-only button                                                                                              |
+| `isDisabled`         | `boolean`         | -                | Disables the button. It is also disabled with the composer, and while a reply generates when `lockInputOnRun` is on |
+| `className`          | `string`          | -                | Additional CSS classes                                                                                              |
+| `accessibilityLabel` | `string`          | -                | Screen reader label. Set it, since the button shows only an icon                                                    |
+| `...ButtonRootProps` | `ButtonRootProps` | -                | heroui-native `Button` props                                                                                        |
+
+### PromptInput.Send
+
+| prop                 | type                                                        | default                      | description                                                 |
+| -------------------- | ----------------------------------------------------------- | ---------------------------- | ----------------------------------------------------------- |
+| `children`           | `ReactNode \| ((state: PromptInputSendState) => ReactNode)` | `<PromptInput.SendIcon />`   | Button content. A function receives the send state          |
+| `size`               | `ButtonSize`                                                | `'sm'`                       | heroui-native `Button` size. `sm` is 32px                   |
+| `hitSlop`            | `Insets`                                                    | `6` on each side             | Extends the touch target to 44pt                            |
+| `isIconOnly`         | `boolean`                                                   | `true`                       | Round icon-only button. Pass `false` for a labeled button   |
+| `status`             | `ChatStatus`                                                | root `status`                | Status override                                             |
+| `isDisabled`         | `boolean`                                                   | from the status and the text | Overrides the computed disabled state                       |
+| `className`          | `string`                                                    | -                            | Additional CSS classes                                      |
+| `accessibilityLabel` | `string`                                                    | `'Send message'` or `'Stop'` | Screen reader label. Pass a translated label to localize it |
+| `onPress`            | `(event: GestureResponderEvent) => void`                    | -                            | Called before the message is sent or the reply stopped      |
+| `onStop`             | `() => void`                                                | root `onStop`                | Stop handler override                                       |
+| `...ButtonRootProps` | `ButtonRootProps`                                           | -                            | heroui-native `Button` props                                |
+
+#### PromptInputSendState
+
+| prop         | type                         | description                                                       |
+| ------------ | ---------------------------- | ----------------------------------------------------------------- |
+| `status`     | `ChatStatus`                 | Status the button reflects                                        |
+| `action`     | `'send' \| 'stop' \| 'none'` | What a press does. `'none'` means the button is disabled          |
+| `isError`    | `boolean`                    | Whether the status is `'error'`. The button takes the danger fill |
+| `isDisabled` | `boolean`                    | Whether the button is disabled                                    |
+
+### PromptInput.SendIcon
+
+Render it inside `PromptInput.Send`. It shows an up arrow when ready, a spinner when submitted, a stop square while streaming, and an x mark on error.
+
+| prop     | type         | default                           | description                                        |
+| -------- | ------------ | --------------------------------- | -------------------------------------------------- |
+| `size`   | `number`     | `16`                              | Size of the glyph. The spinner keeps its `sm` size |
+| `color`  | `string`     | label color of the button variant | Color of the glyph. `danger-foreground` on error   |
+| `status` | `ChatStatus` | status of the `Send`              | Status override                                    |
+
+### PromptInput.Footer
+
+| prop           | type        | default | description                                        |
+| -------------- | ----------- | ------- | -------------------------------------------------- |
+| `children`     | `ReactNode` | -       | Note text                                          |
+| `className`    | `string`    | -       | Additional CSS classes                             |
+| `...TextProps` | `TextProps` | -       | All standard React Native Text props are supported |
+
+### PromptInput.SlashMenu
+
+| prop           | type                                         | default | description                                             |
+| -------------- | -------------------------------------------- | ------- | ------------------------------------------------------- |
+| `children`     | `ReactNode`                                  | -       | `SlashMenuItem` elements, as direct children            |
+| `emptyContent` | `ReactNode`                                  | -       | Shown when nothing matches. Without it, the panel hides |
+| `className`    | `string`                                     | -       | Additional CSS classes for the panel                    |
+| `classNames`   | `ElementSlots<SlashMenuSlots>`               | -       | Additional CSS classes for the slots                    |
+| `styles`       | `Partial<Record<SlashMenuSlots, ViewStyle>>` | -       | Styles for the slots                                    |
+| `onSelect`     | `(command: string) => void`                  | -       | Called after an item replaces the text                  |
+| `animation`    | `PromptInputSlashMenuAnimation`              | -       | Show and hide animation of the panel                    |
+| `...ViewProps` | `ViewProps`                                  | -       | All standard React Native View props are supported      |
+
+#### `ElementSlots<SlashMenuSlots>`
+
+| prop         | type     | description                                  |
+| ------------ | -------- | -------------------------------------------- |
+| `container`  | `string` | Panel above the shell                        |
+| `background` | `string` | Glass frosted layer behind the panel         |
+| `scroll`     | `string` | Scrolling list of commands, up to 240px tall |
+| `empty`      | `string` | Wrapper of `emptyContent`                    |
+
+#### `styles`
+
+| prop         | type        | description                          |
+| ------------ | ----------- | ------------------------------------ |
+| `container`  | `ViewStyle` | Panel above the shell                |
+| `background` | `ViewStyle` | Glass frosted layer behind the panel |
+| `scroll`     | `ViewStyle` | Scrolling list of commands           |
+| `empty`      | `ViewStyle` | Wrapper of `emptyContent`            |
+
+#### PromptInputSlashMenuAnimation
+
+Animation configuration for the slash menu. Can be:
+
+* `false` or `'disabled'`: No entering or exiting animation
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
+
+| prop                               | type                            | default   | description                                     |
+| ---------------------------------- | ------------------------------- | --------- | ----------------------------------------------- |
+| `state`                            | `'disabled' \| boolean`         | -         | Disable animations while customizing properties |
+| `entering.value`                   | `EntryOrExitLayoutType`         | `FadeIn`  |
+| `.duration(150)`                   |
+| `.easing(Easing.out(Easing.ease))` | Entering animation of the panel |
+| `exiting.value`                    | `EntryOrExitLayoutType`         | `FadeOut` |
+| `.duration(120)`                   |
+| `.easing(Easing.in(Easing.ease))`  | Exiting animation of the panel  |
+
+### PromptInput.SlashMenuItem
+
+| prop                        | type                                     | default                            | description                                |
+| --------------------------- | ---------------------------------------- | ---------------------------------- | ------------------------------------------ |
+| `children`                  | `ReactNode`                              | icon, label, and description parts | Row content                                |
+| `command`                   | `string`                                 | -                                  | Command name, without the slash (required) |
+| `label`                     | `string`                                 | `/{command}`                       | Row label                                  |
+| `description`               | `string`                                 | -                                  | Secondary text                             |
+| `icon`                      | `ReactNode`                              | -                                  | Leading icon                               |
+| `keywords`                  | `string[]`                               | -                                  | Extra search terms                         |
+| `className`                 | `string`                                 | -                                  | Additional CSS classes for the row         |
+| `accessibilityLabel`        | `string`                                 | `'{label}, {description}'`         | Screen reader label                        |
+| `onPress`                   | `(event: GestureResponderEvent) => void` | -                                  | Called before the item replaces the text   |
+| `...PressableFeedbackProps` | `PressableFeedbackProps`                 | -                                  | heroui-native `PressableFeedback` props    |
+
+### PromptInput.SlashMenuItemIcon
+
+| prop           | type        | default     | description                                        |
+| -------------- | ----------- | ----------- | -------------------------------------------------- |
+| `children`     | `ReactNode` | item `icon` | Icon. The box renders nothing without an icon      |
+| `className`    | `string`    | -           | Additional CSS classes for the icon box            |
+| `...ViewProps` | `ViewProps` | -           | All standard React Native View props are supported |
+
+### PromptInput.SlashMenuItemContent
+
+| prop           | type        | default | description                                         |
+| -------------- | ----------- | ------- | --------------------------------------------------- |
+| `children`     | `ReactNode` | -       | `SlashMenuItemLabel` and `SlashMenuItemDescription` |
+| `className`    | `string`    | -       | Additional CSS classes for the column               |
+| `...ViewProps` | `ViewProps` | -       | All standard React Native View props are supported  |
+
+### PromptInput.SlashMenuItemLabel
+
+| prop            | type        | default      | description                                        |
+| --------------- | ----------- | ------------ | -------------------------------------------------- |
+| `children`      | `ReactNode` | item `label` | Label text                                         |
+| `numberOfLines` | `number`    | `1`          | Maximum number of lines                            |
+| `className`     | `string`    | -            | Additional CSS classes                             |
+| `...TextProps`  | `TextProps` | -            | All standard React Native Text props are supported |
+
+### PromptInput.SlashMenuItemDescription
+
+| prop            | type        | default            | description                                        |
+| --------------- | ----------- | ------------------ | -------------------------------------------------- |
+| `children`      | `ReactNode` | item `description` | Description text. Renders nothing without one      |
+| `numberOfLines` | `number`    | `1`                | Maximum number of lines                            |
+| `className`     | `string`    | -                  | Additional CSS classes                             |
+| `...TextProps`  | `TextProps` | -                  | All standard React Native Text props are supported |
+
+### usePromptInput
+
+Reads the composer state inside a `PromptInput`, for custom parts.
+
+| property           | type                              | description                                                                                   |
+| ------------------ | --------------------------------- | --------------------------------------------------------------------------------------------- |
+| `value`            | `string`                          | Text of the message                                                                           |
+| `setValue`         | `(value: string) => void`         | Updates the text                                                                              |
+| `status`           | `ChatStatus`                      | Lifecycle status                                                                              |
+| `isGenerating`     | `boolean`                         | Whether a reply is generating (`'submitted'` or `'streaming'`)                                |
+| `isDisabled`       | `boolean`                         | Whether the composer is disabled                                                              |
+| `lockInputOnRun`   | `boolean`                         | Whether the field is read-only while a reply generates                                        |
+| `layout`           | `PromptInputLayout`               | Layout of the composer                                                                        |
+| `isExpanded`       | `boolean`                         | Always true when stacked. In compact and inline, true once the text wraps or attachments show |
+| `isRowLayout`      | `boolean`                         | Whether the toolbar groups flank the field in a single row                                    |
+| `isFocused`        | `boolean`                         | Whether the field is focused                                                                  |
+| `variant`          | `PromptInputVariant`              | Shell surface                                                                                 |
+| `maxHeight`        | `number`                          | Maximum height of the field                                                                   |
+| `slashQuery`       | `string \| null`                  | Text after the leading slash while the slash menu is open, else `null`                        |
+| `canSubmit`        | `boolean`                         | Whether there is something to send besides the text                                           |
+| `isSubmitDisabled` | `boolean`                         | Whether sending is blocked                                                                    |
+| `submit`           | `(text?: string) => void`         | Sends the field, or `text` when given, through the same checks as Send                        |
+| `onStop`           | `(() => void) \| undefined`       | Stop handler                                                                                  |
+| `focus`            | `() => void`                      | Focuses the field                                                                             |
+| `inputRef`         | `RefObject<TextInputRef \| null>` | Ref of the field                                                                              |
+
+### usePromptInputSend
+
+Reads the send state inside a `PromptInput.Send`. It returns `PromptInputSendState`.
+
+| property     | type                         | description                     |
+| ------------ | ---------------------------- | ------------------------------- |
+| `status`     | `ChatStatus`                 | Status the button reflects      |
+| `action`     | `'send' \| 'stop' \| 'none'` | What a press does               |
+| `isError`    | `boolean`                    | Whether the status is `'error'` |
+| `isDisabled` | `boolean`                    | Whether the button is disabled  |
+
+### usePromptInputSlashMenuItem
+
+Reads the row state inside a `PromptInput.SlashMenuItem`.
+
+| property      | type                  | description                            |
+| ------------- | --------------------- | -------------------------------------- |
+| `command`     | `string`              | Command name, without the slash        |
+| `label`       | `string`              | Row label (`label`, else `/{command}`) |
+| `description` | `string \| undefined` | Secondary text                         |
+| `icon`        | `ReactNode`           | Leading icon                           |
+
+### Utilities
+
+| function                                               | returns          | description                                                                          |
+| ------------------------------------------------------ | ---------------- | ------------------------------------------------------------------------------------ |
+| `isPromptInputGenerating(status)`                      | `boolean`        | `true` while `'submitted'` or `'streaming'`                                          |
+| `getSlashQuery(value)`                                 | `string \| null` | Text after a leading `/` while it has no whitespace, otherwise `null`                |
+| `matchesSlashQuery(query, command, label?, keywords?)` | `boolean`        | Whether a command matches the query: command prefix, or label or keyword contains it |

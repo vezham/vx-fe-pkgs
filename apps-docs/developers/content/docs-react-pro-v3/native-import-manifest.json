@@ -1,7 +1,7 @@
 {
   "sourceUrl": "https://heroui.pro/docs/native",
   "package": "heroui-native-pro",
-  "components": 53,
+  "components": 71,
   "pages": [
     {
       "path": "getting-started",
@@ -352,6 +352,96 @@
       "path": "components/swipeable-tabs",
       "title": "SwipeableTabs",
       "sourceUrl": "https://heroui.pro/docs/native/components/swipeable-tabs"
+    },
+    {
+      "path": "components/approval-card",
+      "title": "ApprovalCard",
+      "sourceUrl": "https://heroui.pro/docs/native/components/approval-card"
+    },
+    {
+      "path": "components/chain-of-thought",
+      "title": "ChainOfThought",
+      "sourceUrl": "https://heroui.pro/docs/native/components/chain-of-thought"
+    },
+    {
+      "path": "components/chat-attachment",
+      "title": "ChatAttachment",
+      "sourceUrl": "https://heroui.pro/docs/native/components/chat-attachment"
+    },
+    {
+      "path": "components/chat-conversation",
+      "title": "ChatConversation",
+      "sourceUrl": "https://heroui.pro/docs/native/components/chat-conversation"
+    },
+    {
+      "path": "components/chat-list-view",
+      "title": "ChatListView",
+      "sourceUrl": "https://heroui.pro/docs/native/components/chat-list-view"
+    },
+    {
+      "path": "components/chat-loader",
+      "title": "ChatLoader",
+      "sourceUrl": "https://heroui.pro/docs/native/components/chat-loader"
+    },
+    {
+      "path": "components/chat-message",
+      "title": "ChatMessage",
+      "sourceUrl": "https://heroui.pro/docs/native/components/chat-message"
+    },
+    {
+      "path": "components/chat-message-actions",
+      "title": "ChatMessageActions",
+      "sourceUrl": "https://heroui.pro/docs/native/components/chat-message-actions"
+    },
+    {
+      "path": "components/chat-source",
+      "title": "ChatSource",
+      "sourceUrl": "https://heroui.pro/docs/native/components/chat-source"
+    },
+    {
+      "path": "components/chat-tool",
+      "title": "ChatTool",
+      "sourceUrl": "https://heroui.pro/docs/native/components/chat-tool"
+    },
+    {
+      "path": "components/code-block",
+      "title": "CodeBlock",
+      "sourceUrl": "https://heroui.pro/docs/native/components/code-block"
+    },
+    {
+      "path": "components/loader",
+      "title": "Loader",
+      "sourceUrl": "https://heroui.pro/docs/native/components/loader"
+    },
+    {
+      "path": "components/markdown",
+      "title": "Markdown",
+      "sourceUrl": "https://heroui.pro/docs/native/components/markdown"
+    },
+    {
+      "path": "components/model-selector",
+      "title": "ModelSelector",
+      "sourceUrl": "https://heroui.pro/docs/native/components/model-selector"
+    },
+    {
+      "path": "components/prompt-input",
+      "title": "PromptInput",
+      "sourceUrl": "https://heroui.pro/docs/native/components/prompt-input"
+    },
+    {
+      "path": "components/prompt-suggestion",
+      "title": "PromptSuggestion",
+      "sourceUrl": "https://heroui.pro/docs/native/components/prompt-suggestion"
+    },
+    {
+      "path": "components/reasoning",
+      "title": "Reasoning",
+      "sourceUrl": "https://heroui.pro/docs/native/components/reasoning"
+    },
+    {
+      "path": "components/text-shimmer",
+      "title": "TextShimmer",
+      "sourceUrl": "https://heroui.pro/docs/native/components/text-shimmer"
     }
   ]
 }

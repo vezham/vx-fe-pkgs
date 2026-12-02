@@ -1,0 +1,633 @@
+---
+title: "ChatSource"
+description: "Citation chips and grouped source lists for AI responses."
+sourceUrl: https://heroui.pro/docs/native/components/chat-source
+status: new
+---
+
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-source-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-source-docs-dark.mp4" href="https://heroui.pro/docs/native/components/chat-source" linkLabel="Preview on HeroUI Pro" aria-label="ChatSource preview" />
+
+Citation chips and grouped source lists for AI responses.
+
+## Import
+
+```tsx
+import { ChatSource, ChatSources } from 'heroui-native-pro';
+
+```
+
+## Anatomy
+
+```tsx
+<ChatSource href="..." title="..." description="...">
+  <ChatSource.Trigger>
+    <ChatSource.Icon />
+    <ChatSource.Title />
+  </ChatSource.Trigger>
+  <ChatSource.Preview />
+</ChatSource>
+
+<ChatSources>
+  <ChatSources.Trigger>...</ChatSources.Trigger>
+  <ChatSources.Content>
+    <ChatSources.List>
+      <ChatSource ... />
+    </ChatSources.List>
+  </ChatSources.Content>
+</ChatSources>
+
+```
+
+* **ChatSource**: Root row. Owns the source data and how URLs open. Without children it renders the chip and, when enabled, the preview.
+* **ChatSource.Trigger**: The citation chip. URL chips open the source on press and the preview on long press. Screen readers open the preview through the `longpress` accessibility action. Document chips are static unless they receive `onPress` or `onLongPress`.
+* **ChatSource.Icon**: Favicon, or the first letter of the label when there is no favicon or it fails to load.
+* **ChatSource.DocumentIcon**: Document glyph used by document chips.
+* **ChatSource.Title**: Single-line, truncated chip label. Defaults to `title`, then the URL domain.
+* **ChatSource.Preview**: Card opened by a long press, built on heroui-native `Popover`. Shows the favicon, domain, title, and description. Pressing anywhere on the card opens the source.
+* **ChatSources**: Disclosure grouping several sources. Owns the expanded state.
+* **ChatSources.Trigger**: Pressable muted label followed by a chevron that rotates as the content expands.
+* **ChatSources.Content**: Collapsible panel with a top border.
+* **ChatSources.List**: Row of chips, wrapping or horizontally scrolling with heroui-native `ScrollShadow` edge fades. With `maxVisible`, it shows that many chips and a "+N more" / "Show less" chip. It also works on its own, without the disclosure.
+
+## Usage
+
+### Basic usage
+
+Pass the source data to `ChatSource`. URL chips open `href` when pressed. When the source has a `title` or a `description`, a long press opens a preview card above the chip.
+
+```tsx
+<ChatSource
+  href="https://heroui.com"
+  title="HeroUI Pro"
+  description="Presentation-only AI chat compounds for React Native."
+  faviconUrl="https://heroui.com/favicon.png"
+/>
+
+```
+
+### Document sources
+
+Without an `href` (or with `sourceType="document"`), the chip shows a document glyph. It is static unless the trigger receives `onPress`.
+
+```tsx
+<ChatSource sourceType="document" title="Q3-launch-brief.pdf" />
+
+<ChatSource sourceType="document" title="Q3-launch-brief.pdf">
+  <ChatSource.Trigger onPress={openAttachment} />
+</ChatSource>
+
+```
+
+### Opening links in your app
+
+URLs open with React Native `Linking.openURL` by default. Pass `onOpenUrl` to route them to an in-app browser instead.
+
+```tsx
+import * as WebBrowser from 'expo-web-browser';
+
+<ChatSource
+  href="https://heroui.com"
+  title="HeroUI"
+  onOpenUrl={(href) => WebBrowser.openBrowserAsync(href)}
+/>;
+
+```
+
+### Grouped sources
+
+`ChatSources` collapses several chips behind a trigger. The content is collapsed by default.
+
+```tsx
+<ChatSources>
+  <ChatSources.Trigger>3 sources</ChatSources.Trigger>
+  <ChatSources.Content>
+    <ChatSources.List>
+      <ChatSource href="https://heroui.com" title="HeroUI" />
+      <ChatSource href="https://tailwind-variants.org" title="Tailwind Variants" />
+      <ChatSource sourceType="document" title="design-system-audit.pdf" />
+    </ChatSources.List>
+  </ChatSources.Content>
+</ChatSources>
+
+```
+
+### Horizontal list
+
+Set `orientation="horizontal"` on `ChatSources.List` to keep long source lists on a single scrolling row. Its edges fade with heroui-native `ScrollShadow`. `scrollShadowProps` tunes its `size` (default `24`), `color` (match the surface behind the list), and `visibility`.
+
+```tsx
+<ChatSources.List orientation="horizontal">
+  {sources.map((source) => (
+    <ChatSource key={source.href} href={source.href} title={source.title} />
+  ))}
+</ChatSources.List>
+
+```
+
+### Max visible
+
+Set `maxVisible` on `ChatSources.List` to show that many sources, followed by a "+N more" chip that reveals the rest and turns into "Show less". Sources wrapped in fragments count one by one. Control it with `showAll` / `onShowAllChange`, or start expanded with `defaultShowAll`. Localize the chip with `renderToggle`.
+
+```tsx
+<ChatSources.List
+  maxVisible={3}
+  renderToggle={({ hiddenCount, showAll }) =>
+    showAll ? 'Show less' : `+${hiddenCount} more`
+  }
+>
+  {sources.map((source) => (
+    <ChatSource key={source.href} href={source.href} title={source.title} />
+  ))}
+</ChatSources.List>
+
+```
+
+### Custom trigger label
+
+String children of `ChatSources.Trigger` get the trigger typography. Other nodes, such as stacked favicons, render as-is in the same row. Consecutive strings and numbers (`{sources.length} sources`) share a single `Text`.
+
+```tsx
+import { cn } from 'heroui-native';
+
+<ChatSources.Trigger>
+  <View className="flex-row">
+    {sources.map((source, index) => (
+      <Image
+        key={source.href}
+        source={{ uri: source.faviconUrl }}
+        className={cn(
+          'size-5 rounded-full border border-border bg-background',
+          index > 0 && '-ms-1.5'
+        )}
+      />
+    ))}
+  </View>
+  Sources
+</ChatSources.Trigger>
+
+```
+
+### Preview styling
+
+Style the preview through `classNames`. The title and description show two lines. A `line-clamp-*` class on their slot overrides it, since uniwind resolves it to the `Text` `numberOfLines`.
+
+```tsx
+<ChatSource href="..." title="..." description="...">
+  <ChatSource.Trigger />
+  <ChatSource.Preview
+    classNames={{ title: 'text-base', description: 'line-clamp-4 text-xs' }}
+  />
+</ChatSource>
+
+```
+
+### Composition
+
+Compose the chip and the preview from the parts. Set `enablePreview` to show a custom preview for a source without a title or description. `extractSourceDomain` returns the hostname of a URL without `www.`.
+
+```tsx
+import { ChatSource, extractSourceDomain } from 'heroui-native-pro';
+
+<ChatSource enablePreview href="https://react.dev">
+  <ChatSource.Trigger>
+    <ChatSource.Icon faviconUrl={faviconUrl} />
+    <ChatSource.Title>React docs</ChatSource.Title>
+  </ChatSource.Trigger>
+  <ChatSource.Preview>
+    <View className="gap-2 p-3">
+      <View className="flex-row items-center gap-2">
+        <ChatSource.Icon faviconUrl={faviconUrl} />
+        <Text className="text-sm font-medium text-foreground">
+          {extractSourceDomain('https://react.dev')}
+        </Text>
+      </View>
+      <Text className="text-sm text-muted">Official React documentation.</Text>
+    </View>
+  </ChatSource.Preview>
+</ChatSource>;
+
+```
+
+### Content below the group
+
+`ChatSources` animates its height with a layout transition. Give views laid out after it the same transition, `ChatSourcesLayoutTransition`, so they move in sync with the panel. Inside `ChatConversation.Content` this is not needed: the panel changes height in one commit and fades in.
+
+```tsx
+import Animated from 'react-native-reanimated';
+import { ChatSourcesLayoutTransition } from 'heroui-native-pro';
+
+<ChatSources>...</ChatSources>
+<Animated.View layout={ChatSourcesLayoutTransition}>...</Animated.View>
+
+```
+
+## Example
+
+```tsx
+import { ChatMessage, ChatSource, ChatSources } from 'heroui-native-pro';
+import { View } from 'react-native';
+
+const getFaviconUrl = (href: string) =>
+  `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(href)}&sz=64`;
+
+const SOURCES = [
+  { href: 'https://heroui.com', title: 'HeroUI' },
+  {
+    href: 'https://tailwind-variants.org',
+    title: 'Tailwind Variants',
+    description: 'Tailwind Variants powers slot-based styling in Pro components.',
+  },
+];
+
+export default function ChatSourceExample() {
+  return (
+    <View className="flex-1 justify-center px-5">
+      <ChatMessage.Assistant>
+        <ChatMessage.Avatar alt="Assistant" fallback="AI" />
+        <ChatMessage.Body>
+          <ChatMessage.Content>
+            Answer synthesized from multiple sources.
+          </ChatMessage.Content>
+          <ChatSources>
+            <ChatSources.Trigger>{SOURCES.length + 1} sources</ChatSources.Trigger>
+            <ChatSources.Content>
+              <ChatSources.List>
+                {SOURCES.map((source) => (
+                  <ChatSource
+                    key={source.href}
+                    href={source.href}
+                    title={source.title}
+                    description={source.description}
+                    faviconUrl={getFaviconUrl(source.href)}
+                  />
+                ))}
+                <ChatSource sourceType="document" title="design-system-audit.pdf" />
+              </ChatSources.List>
+            </ChatSources.Content>
+          </ChatSources>
+        </ChatMessage.Body>
+      </ChatMessage.Assistant>
+    </View>
+  );
+}
+
+```
+
+## API Reference
+
+### ChatSource
+
+| prop            | type                      | default                                            | description                                                                 |
+| --------------- | ------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------- |
+| `children`      | `ReactNode`               | -                                                  | Custom parts. Defaults to the chip and, when enabled, the preview           |
+| `href`          | `string`                  | -                                                  | URL of the source. Its domain is the label when there is no `title`         |
+| `title`         | `string`                  | -                                                  | Chip label and preview heading                                              |
+| `description`   | `string`                  | -                                                  | Summary shown in the preview                                                |
+| `faviconUrl`    | `string`                  | -                                                  | Favicon shown in the chip and the preview                                   |
+| `sourceType`    | `'url' \| 'document'`     | `'url'` with `href`, else `'document'`             | Kind of source                                                              |
+| `enablePreview` | `boolean`                 | `true` for URL sources with a title or description | Whether a long press opens the preview. Always `false` for documents        |
+| `className`     | `string`                  | -                                                  | Additional CSS classes for the root row                                     |
+| `onOpenUrl`     | `(href: string) => void`  | `Linking.openURL`                                  | Opens the URL when the chip or the preview is pressed                       |
+| `animation`     | `ChatSourceRootAnimation` | -                                                  | `'disable-all'` disables the chip press feedback and the preview animations |
+| `...ViewProps`  | `ViewProps`               | -                                                  | All React Native `View` props are supported                                 |
+
+### ChatSource.Trigger
+
+| prop                        | type                                     | default                  | description                                                                                                          |
+| --------------------------- | ---------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `children`                  | `ReactNode`                              | -                        | Custom chip content. Text renders in a `ChatSource.Title`. Defaults to the favicon (or document glyph) and the title |
+| `className`                 | `string`                                 | -                        | Additional CSS classes for the chip                                                                                  |
+| `classNames`                | `ElementSlots<TriggerSlots>`             | -                        | Additional CSS classes for the slots                                                                                 |
+| `style`                     | `StyleProp<ViewStyle>`                   | -                        | Inline style of the chip                                                                                             |
+| `styles`                    | `ChatSourceTriggerStyles`                | -                        | Inline styles for the slots                                                                                          |
+| `accessibilityLabel`        | `string`                                 | `title`, then the domain | Accessible name of the chip                                                                                          |
+| `onPress`                   | `(event: GestureResponderEvent) => void` | -                        | Called when the chip is pressed, before the URL opens                                                                |
+| `onLongPress`               | `(event: GestureResponderEvent) => void` | -                        | Called when the chip is long-pressed, before the preview opens                                                       |
+| `animation`                 | `ChatSourceTriggerAnimation`             | -                        | Press feedback configuration                                                                                         |
+| `...PressableFeedbackProps` | `PressableFeedbackProps`                 | -                        | heroui-native `PressableFeedback` props, except `asChild` and `isAnimatedStyleActive`                                |
+
+#### ElementSlots\<TriggerSlots>
+
+| prop        | type     | description                                                             |
+| ----------- | -------- | ----------------------------------------------------------------------- |
+| `anchor`    | `string` | Popover anchor wrapping the chip. Renders only with the preview enabled |
+| `container` | `string` | The chip                                                                |
+
+#### styles
+
+| prop        | type        | description                   |
+| ----------- | ----------- | ----------------------------- |
+| `anchor`    | `ViewStyle` | Styles for the popover anchor |
+| `container` | `ViewStyle` | Styles for the chip           |
+
+#### ChatSourceTriggerAnimation
+
+Animation configuration for the chip press feedback. Can be:
+
+* `false` or `"disabled"`: Disable the press scale and the highlight
+* `"disable-all"`: Disable all animations of the chip
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
+
+| prop        | type                                     | default | description                                               |
+| ----------- | ---------------------------------------- | ------- | --------------------------------------------------------- |
+| `state`     | `'disabled' \| 'disable-all' \| boolean` | -       | Disable animations while customizing properties           |
+| `scale`     | `PressableFeedbackScaleAnimation`        | -       | Press scale of the chip. `false` keeps only the highlight |
+| `highlight` | `PressableFeedbackHighlightAnimation`    | -       | Highlight overlay that fades in while pressed             |
+
+### ChatSource.Icon
+
+| prop         | type                      | default | description                                                            |
+| ------------ | ------------------------- | ------- | ---------------------------------------------------------------------- |
+| `children`   | `ReactNode`               | -       | Custom icon, rendered inside the 16px `image` slot                     |
+| `faviconUrl` | `string`                  | -       | Favicon URL. Overrides the root `faviconUrl`                           |
+| `className`  | `string`                  | -       | Additional CSS classes for the image, custom icon wrapper, or fallback |
+| `classNames` | `ElementSlots<IconSlots>` | -       | Additional CSS classes for the slots                                   |
+| `styles`     | `ChatSourceIconStyles`    | -       | Inline styles for the slots                                            |
+
+#### ElementSlots\<IconSlots>
+
+| prop           | type     | description                                      |
+| -------------- | -------- | ------------------------------------------------ |
+| `image`        | `string` | Favicon `Image`, or the wrapper of a custom icon |
+| `fallback`     | `string` | Circle shown without a favicon                   |
+| `fallbackText` | `string` | Initial inside the fallback circle               |
+
+#### styles
+
+| prop           | type         | description                                                  |
+| -------------- | ------------ | ------------------------------------------------------------ |
+| `image`        | `ImageStyle` | Styles for the favicon `Image`. Not applied to a custom icon |
+| `fallback`     | `ViewStyle`  | Styles for the fallback circle                               |
+| `fallbackText` | `TextStyle`  | Styles for the initial                                       |
+
+### ChatSource.DocumentIcon
+
+| prop           | type                              | default | description                                  |
+| -------------- | --------------------------------- | ------- | -------------------------------------------- |
+| `className`    | `string`                          | -       | Additional CSS classes for the glyph wrapper |
+| `iconProps`    | `ChatSourceDocumentIconIconProps` | -       | Props of the default glyph                   |
+| `...ViewProps` | `ViewProps`                       | -       | All React Native `View` props are supported  |
+
+#### ChatSourceDocumentIconIconProps
+
+| prop    | type     | default       | description                  |
+| ------- | -------- | ------------- | ---------------------------- |
+| `size`  | `number` | `16`          | Size of the glyph, in pixels |
+| `color` | `string` | theme `muted` | Color of the glyph           |
+
+### ChatSource.Title
+
+| prop           | type        | default | description                                          |
+| -------------- | ----------- | ------- | ---------------------------------------------------- |
+| `children`     | `ReactNode` | -       | Label. Defaults to the root `title`, then the domain |
+| `className`    | `string`    | -       | Additional CSS classes for the label                 |
+| `...TextProps` | `TextProps` | -       | All React Native `Text` props are supported          |
+
+### ChatSource.Preview
+
+Renders only for URL sources with the preview enabled.
+
+| prop                     | type                                             | default | description                                                               |
+| ------------------------ | ------------------------------------------------ | ------- | ------------------------------------------------------------------------- |
+| `children`               | `ReactNode`                                      | -       | Custom card content. Pressing anywhere on the card still opens the source |
+| `title`                  | `ReactNode`                                      | -       | Preview heading. Overrides the root `title`                               |
+| `description`            | `ReactNode`                                      | -       | Preview summary. Overrides the root `description`                         |
+| `width`                  | `number \| 'trigger' \| 'content-fit' \| 'full'` | `288`   | Width of the card                                                         |
+| `placement`              | `'top' \| 'bottom' \| 'left' \| 'right'`         | `'top'` | Placement of the card relative to the chip                                |
+| `offset`                 | `number`                                         | `8`     | Distance from the chip, in pixels                                         |
+| `className`              | `string`                                         | -       | Additional CSS classes for the card                                       |
+| `classNames`             | `ElementSlots<PreviewSlots>`                     | -       | Additional CSS classes for the slots                                      |
+| `styles`                 | `ChatSourcePreviewStyles`                        | -       | Inline styles for the slots                                               |
+| `...PopoverContentProps` | `PopoverContentProps`                            | -       | heroui-native `Popover.Content` props for the `popover` presentation      |
+
+#### ElementSlots\<PreviewSlots>
+
+`domain`, `title`, and `description` apply to the default content only. A `line-clamp-*` class on `title` or `description` sets their line count (default `2`).
+
+| prop          | type     | description                                     |
+| ------------- | -------- | ----------------------------------------------- |
+| `content`     | `string` | The `Popover.Content` card                      |
+| `body`        | `string` | Pressable filling the card, carries the padding |
+| `header`      | `string` | Favicon and domain row                          |
+| `domain`      | `string` | Source domain                                   |
+| `title`       | `string` | Page title                                      |
+| `description` | `string` | Page summary                                    |
+
+#### styles
+
+| prop          | type        | description                     |
+| ------------- | ----------- | ------------------------------- |
+| `body`        | `ViewStyle` | Styles for the pressable body   |
+| `header`      | `ViewStyle` | Styles for the header row       |
+| `domain`      | `TextStyle` | Styles for the domain text      |
+| `title`       | `TextStyle` | Styles for the title text       |
+| `description` | `TextStyle` | Styles for the description text |
+
+### ChatSources
+
+| prop               | type                            | default | description                                                                |
+| ------------------ | ------------------------------- | ------- | -------------------------------------------------------------------------- |
+| `children`         | `ReactNode`                     | -       | Trigger and content                                                        |
+| `isExpanded`       | `boolean`                       | -       | Controlled expanded state                                                  |
+| `defaultExpanded`  | `boolean`                       | `false` | Expanded state on mount, for uncontrolled usage                            |
+| `isDisabled`       | `boolean`                       | `false` | Disables the trigger. The content keeps its current state                  |
+| `stateKey`         | `string`                        | -       | Keeps the expanded state across row remounts in `ChatConversation.Content` |
+| `className`        | `string`                        | -       | Additional CSS classes for the root column                                 |
+| `onExpandedChange` | `(isExpanded: boolean) => void` | -       | Called when the expanded state changes                                     |
+| `animation`        | `ChatSourcesRootAnimation`      | -       | Animation configuration                                                    |
+| `...ViewProps`     | `ViewProps`                     | -       | All React Native `View` props are supported                                |
+
+#### ChatSourcesRootAnimation
+
+Animation configuration for the `ChatSources` root. Can be:
+
+* `false` or `"disabled"`: Disable only the layout transition
+* `"disable-all"`: Disable all animations including the chevron, the panel fade, and every chip
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
+
+| prop               | type                                                                                   | default            | description                                     |
+| ------------------ | -------------------------------------------------------------------------------------- | ------------------ | ----------------------------------------------- |
+| `state`            | `'disabled' \| 'disable-all' \| boolean`                                               | -                  | Disable animations while customizing properties |
+| `layout.value`     | `LayoutTransition`                                                                     | `LinearTransition` |
+| `.springify()`     |
+| `.damping(140)`    |
+| `.stiffness(1600)` |
+| `.mass(4)`         | Layout transition of the root and the panel. Exported as `ChatSourcesLayoutTransition` |
+
+### ChatSources.Trigger
+
+| prop                    | type                                     | default | description                                                                  |
+| ----------------------- | ---------------------------------------- | ------- | ---------------------------------------------------------------------------- |
+| `children`              | `ReactNode`                              | -       | Label. Strings and numbers are wrapped in a `Text`; other nodes render as-is |
+| `className`             | `string`                                 | -       | Additional CSS classes for the container                                     |
+| `classNames`            | `ElementSlots<SourcesTriggerSlots>`      | -       | Additional CSS classes for the slots                                         |
+| `style`                 | `ViewStyle`                              | -       | Inline style of the container                                                |
+| `styles`                | `ChatSourcesTriggerStyles`               | -       | Inline styles for the slots                                                  |
+| `iconProps`             | `ChatSourcesTriggerIconProps`            | -       | Props of the default chevron                                                 |
+| `onPress`               | `(event: GestureResponderEvent) => void` | -       | Called when the trigger is pressed, before the content toggles               |
+| `animation`             | `ChatSourcesTriggerAnimation`            | -       | Chevron rotation configuration                                               |
+| `isAnimatedStyleActive` | `boolean`                                | `true`  | When `false`, the animated rotation is not applied to the `indicator` slot   |
+| `...PressableProps`     | `PressableProps`                         | -       | All React Native `Pressable` props except `children` and `style`             |
+
+#### ElementSlots\<SourcesTriggerSlots>
+
+| prop        | type     | description                               |
+| ----------- | -------- | ----------------------------------------- |
+| `container` | `string` | The `Pressable` row                       |
+| `label`     | `string` | Row wrapping the children                 |
+| `text`      | `string` | `Text` wrapping each string or number run |
+| `indicator` | `string` | View hosting the chevron                  |
+
+#### styles
+
+| prop        | type        | description                  |
+| ----------- | ----------- | ---------------------------- |
+| `label`     | `ViewStyle` | Styles for the label row     |
+| `text`      | `TextStyle` | Styles for each label `Text` |
+| `indicator` | `ViewStyle` | Styles for the chevron view  |
+
+#### ChatSourcesTriggerIconProps
+
+| prop    | type     | default       | description                    |
+| ------- | -------- | ------------- | ------------------------------ |
+| `size`  | `number` | `14`          | Size of the chevron, in pixels |
+| `color` | `string` | theme `muted` | Color of the chevron           |
+
+#### ChatSourcesTriggerAnimation
+
+Animation configuration for the chevron. Can be:
+
+* `false` or `"disabled"`: The chevron snaps between its two rotations
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
+
+| prop                    | type                    | default                                      | description                                        |
+| ----------------------- | ----------------------- | -------------------------------------------- | -------------------------------------------------- |
+| `state`                 | `'disabled' \| boolean` | -                                            | Disable animations while customizing properties    |
+| `rotation.value`        | `[number, number]`      | `[0, -180]`                                  | Rotation values \[collapsed, expanded], in degrees |
+| `rotation.springConfig` | `WithSpringConfig`      | `{ damping: 140, stiffness: 1000, mass: 4 }` | Spring configuration of the rotation               |
+
+### ChatSources.Content
+
+| prop           | type                                              | default | description                                  |
+| -------------- | ------------------------------------------------- | ------- | -------------------------------------------- |
+| `children`     | `ReactNode`                                       | -       | Expanded content, usually `ChatSources.List` |
+| `className`    | `string`                                          | -       | Additional CSS classes for the container     |
+| `classNames`   | `ElementSlots<SourcesContentSlots>`               | -       | Additional CSS classes for the slots         |
+| `styles`       | `Partial<Record<SourcesContentSlots, ViewStyle>>` | -       | Inline styles for the slots                  |
+| `animation`    | `ChatSourcesContentAnimation`                     | -       | Panel fade configuration                     |
+| `...ViewProps` | `ViewProps`                                       | -       | All React Native `View` props are supported  |
+
+#### ElementSlots\<SourcesContentSlots>
+
+| prop        | type     | description                                           |
+| ----------- | -------- | ----------------------------------------------------- |
+| `container` | `string` | Always-mounted clipping wrapper whose height animates |
+| `body`      | `string` | Bordered panel, mounted only while expanded           |
+
+#### styles
+
+| prop        | type        | description                     |
+| ----------- | ----------- | ------------------------------- |
+| `container` | `ViewStyle` | Styles for the clipping wrapper |
+| `body`      | `ViewStyle` | Styles for the panel            |
+
+#### ChatSourcesContentAnimation
+
+Animation configuration for the panel. Can be:
+
+* `false` or `"disabled"`: The panel appears and disappears instantly
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
+
+| prop                                   | type                            | default   | description                                     |
+| -------------------------------------- | ------------------------------- | --------- | ----------------------------------------------- |
+| `state`                                | `'disabled' \| boolean`         | -         | Disable animations while customizing properties |
+| `entering.value`                       | `EntryOrExitLayoutType`         | `FadeIn`  |
+| `.duration(150)`                       |
+| `.easing(Easing.bezier(0, 0, 0.2, 1))` | Entering animation of the panel |
+| `exiting.value`                        | `EntryOrExitLayoutType`         | `FadeOut` |
+| `.duration(150)`                       |
+| `.easing(Easing.in(Easing.ease))`      | Exiting animation of the panel  |
+
+### ChatSources.List
+
+| prop                | type                                                               | default  | description                                                                        |
+| ------------------- | ------------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------- |
+| `children`          | `ReactNode`                                                        | -        | `ChatSource` elements. Fragments are flattened before counting                     |
+| `orientation`       | `'wrap' \| 'horizontal'`                                           | `'wrap'` | Wrapping rows, or a single horizontally scrolling strip                            |
+| `maxVisible`        | `number`                                                           | -        | Shows this many sources, then a "+N more" chip that reveals the rest. Rounded down |
+| `showAll`           | `boolean`                                                          | -        | Whether every source is shown (controlled)                                         |
+| `defaultShowAll`    | `boolean`                                                          | `false`  | Whether every source is shown on mount (uncontrolled)                              |
+| `stateKey`          | `string`                                                           | -        | Keeps the show-all state across row remounts in `ChatConversation.Content`         |
+| `className`         | `string`                                                           | -        | Additional CSS classes for the container                                           |
+| `classNames`        | `ElementSlots<SourcesListSlots>`                                   | -        | Additional CSS classes for the slots                                               |
+| `styles`            | `ChatSourcesListStyles`                                            | -        | Inline styles for the slots                                                        |
+| `scrollShadowProps` | `Omit<ScrollShadowProps, 'children' \| 'LinearGradientComponent'>` | -        | Props of the horizontal `ScrollShadow`. `size` defaults to `24`                    |
+| `renderToggle`      | `(state: ChatSourcesListToggleState) => ReactNode`                 | -        | Label of the more / less chip. A string is also its accessible name                |
+| `onShowAllChange`   | `(showAll: boolean) => void`                                       | -        | Called when the more / less chip toggles the list                                  |
+| `...ViewProps`      | `ViewProps`                                                        | -        | All React Native `View` props are supported                                        |
+
+#### ElementSlots\<SourcesListSlots>
+
+`scrollShadow`, `scrollView`, and `content` apply to the horizontal orientation only. To bleed the strip to the screen edges, pair a negative `container` margin with matching `content` padding.
+
+| prop           | type     | description                            |
+| -------------- | -------- | -------------------------------------- |
+| `container`    | `string` | Outer view                             |
+| `scrollShadow` | `string` | `ScrollShadow` of the horizontal strip |
+| `scrollView`   | `string` | Horizontal `ScrollView`                |
+| `content`      | `string` | `ScrollView` content row               |
+| `toggle`       | `string` | The "+N more" / "Show less" chip       |
+| `toggleText`   | `string` | `Text` of the more / less chip label   |
+
+#### styles
+
+| prop           | type        | description                           |
+| -------------- | ----------- | ------------------------------------- |
+| `container`    | `ViewStyle` | Styles for the outer view             |
+| `scrollShadow` | `ViewStyle` | Styles for the `ScrollShadow`         |
+| `scrollView`   | `ViewStyle` | Styles for the `ScrollView`           |
+| `content`      | `ViewStyle` | Styles for the content row            |
+| `toggle`       | `ViewStyle` | Styles for the more / less chip       |
+| `toggleText`   | `TextStyle` | Styles for the more / less chip label |
+
+#### ChatSourcesListToggleState
+
+| prop          | type      | description                    |
+| ------------- | --------- | ------------------------------ |
+| `hiddenCount` | `number`  | Sources hidden while collapsed |
+| `showAll`     | `boolean` | Whether every source is shown  |
+
+### useChatSource
+
+Returns the source data and actions of the enclosing `ChatSource`.
+
+| property            | type                                   | description                                |
+| ------------------- | -------------------------------------- | ------------------------------------------ |
+| `sourceType`        | `'url' \| 'document'`                  | Kind of source                             |
+| `href`              | `string \| undefined`                  | URL of the source                          |
+| `title`             | `string \| undefined`                  | Title of the source                        |
+| `description`       | `string \| undefined`                  | Summary of the source                      |
+| `faviconUrl`        | `string \| undefined`                  | Favicon URL                                |
+| `domain`            | `string \| undefined`                  | Domain extracted from `href`               |
+| `isUrl`             | `boolean`                              | Whether the source is a URL with an `href` |
+| `enablePreview`     | `boolean`                              | Whether a long press opens the preview     |
+| `previewTriggerRef` | `RefObject<PopoverTriggerRef \| null>` | Anchor the preview is positioned against   |
+| `openUrl`           | `() => void`                           | Opens the source URL                       |
+| `openPreview`       | `() => void`                           | Opens the preview                          |
+| `closePreview`      | `() => void`                           | Closes the preview                         |
+
+### useChatSources
+
+Returns the disclosure state of the enclosing `ChatSources`.
+
+| property        | type                            | description                      |
+| --------------- | ------------------------------- | -------------------------------- |
+| `isExpanded`    | `boolean`                       | Whether the content is expanded  |
+| `isDisabled`    | `boolean`                       | Whether the trigger is disabled  |
+| `setIsExpanded` | `(isExpanded: boolean) => void` | Expands or collapses the content |

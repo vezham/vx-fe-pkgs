@@ -2,6 +2,174 @@
   "sourceUrl": "https://heroui.pro/docs/native/components",
   "groups": [
     {
+      "category": "ai",
+      "title": "AI",
+      "components": [
+        {
+          "slug": "approval-card",
+          "title": "ApprovalCard",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/approval-card-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/approval-card-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "chain-of-thought",
+          "title": "ChainOfThought",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chain-of-thought-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chain-of-thought-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "chat-attachment",
+          "title": "ChatAttachment",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-attachment-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-attachment-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "chat-conversation",
+          "title": "ChatConversation",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-conversation-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-conversation-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "chat-list-view",
+          "title": "ChatListView",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-list-view-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-list-view-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "chat-loader",
+          "title": "ChatLoader",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-loader-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-loader-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "chat-message",
+          "title": "ChatMessage",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-message-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-message-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "chat-message-actions",
+          "title": "ChatMessageActions",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-message-actions-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-message-actions-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "chat-source",
+          "title": "ChatSource",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-source-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-source-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "chat-tool",
+          "title": "ChatTool",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-tool-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-tool-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "code-block",
+          "title": "CodeBlock",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/code-block-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/code-block-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "loader",
+          "title": "Loader",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/loader-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/loader-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "markdown",
+          "title": "Markdown",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/markdown-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/markdown-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "model-selector",
+          "title": "ModelSelector",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/model-selector-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/model-selector-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "prompt-input",
+          "title": "PromptInput",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/prompt-input-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/prompt-input-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "prompt-suggestion",
+          "title": "PromptSuggestion",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/prompt-suggestion-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/prompt-suggestion-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "reasoning",
+          "title": "Reasoning",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/reasoning-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/reasoning-docs-dark.mp4"
+          }
+        },
+        {
+          "slug": "text-shimmer",
+          "title": "TextShimmer",
+          "status": "new",
+          "video": {
+            "light": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/text-shimmer-docs-light.mp4",
+            "dark": "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/text-shimmer-docs-dark.mp4"
+          }
+        }
+      ]
+    },
+    {
       "category": "buttons",
       "title": "Buttons",
       "components": [

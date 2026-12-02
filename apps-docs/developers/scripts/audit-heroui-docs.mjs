@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url'
 import ts from 'typescript'
 import yaml from 'yaml'
 
+import { renderDemoSource } from '../src/components/docs/component-preview/demo-controls.ts'
 import {
   makeHeroUiGalleryGroups,
   readTypeScriptConstant as readConstant
@@ -159,6 +160,63 @@ const importedEntries = Object.fromEntries(
     match => [match[1], match[2]]
   )
 )
+// vx-bot/NOTE: Controlled previews display executable modules instead of the static
+// vx-bot/NOTE: MDX code block, so verify their source points at the registered demo.
+const additionalControlSource = await readFile(
+  path.join(
+    app,
+    'src/components/docs/component-preview/additional-controls.ts'
+  ),
+  'utf8'
+)
+const controlledSource = await readFile(
+  path.join(demoRoot, 'controlled-sources.ts'),
+  'utf8'
+)
+const additionalControlTree = ts.createSourceFile(
+  'additional-controls.ts',
+  additionalControlSource,
+  ts.ScriptTarget.Latest,
+  true
+)
+const additionalDynamicSources = []
+for (const statement of additionalControlTree.statements) {
+  if (!ts.isVariableStatement(statement)) continue
+  for (const declaration of statement.declarationList.declarations) {
+    if (
+      declaration.name.getText(additionalControlTree) !==
+        'additionalControls' ||
+      !declaration.initializer ||
+      !ts.isObjectLiteralExpression(declaration.initializer)
+    )
+      continue
+    for (const entry of declaration.initializer.properties) {
+      if (
+        !ts.isPropertyAssignment(entry) ||
+        !ts.isObjectLiteralExpression(entry.initializer)
+      )
+        continue
+      const source = entry.initializer.properties.find(
+        property =>
+          ts.isPropertyAssignment(property) &&
+          property.name.getText(additionalControlTree) === 'source'
+      )
+      const match = source
+        ?.getText(additionalControlTree)
+        .match(/@src\/demos\/heroui\/([^']+)\?raw/)
+      if (match && ts.isStringLiteral(entry.name))
+        additionalDynamicSources.push([entry.name.text, match[1]])
+    }
+  }
+}
+const dynamicSources = Object.fromEntries([
+  ...additionalDynamicSources,
+  ...[
+    ...controlledSource.matchAll(
+      /["']([\w-]+)["']:\s*\(\)\s*=>\s*import\(["']\.\/([^"']+)\?raw["']\)/g
+    )
+  ].map(match => [match[1], match[2]])
+])
 for (const [name, file] of Object.entries(registry))
   if (importedEntries[name] !== file.replace(/^en\//, ''))
     issues.push(`${name}: missing or changed demo registry entry`)
@@ -259,6 +317,14 @@ for (const [sourcePlatform, platform] of [
         'utf8'
       )
       if (
+        dynamicSources[props.name] &&
+        dynamicSources[props.name] !== importedEntries[props.name]
+      )
+        issues.push(
+          `${label}: controlled source points to a different demo ${props.name}`
+        )
+      if (
+        !dynamicSources[props.name] &&
         code?.trim() !== executable.slice(executable.indexOf('\n') + 1).trim()
       )
         issues.push(
@@ -275,6 +341,18 @@ for (const [sourcePlatform, platform] of [
     })
   }
 }
+
+const printer = ts.createPrinter({ removeComments: true })
+const normalizeDemo = (source, file) =>
+  printer.printFile(
+    ts.createSourceFile(
+      file,
+      renderDemoSource(source, {}, {}),
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX
+    )
+  )
 
 for (const file of new Set(Object.values(registry))) {
   totals.demos++
@@ -304,7 +382,11 @@ for (const file of new Set(Object.values(registry))) {
       .map(line => line.trimEnd())
       .join('\n')
       .trim()
-  if (normalize(expected) !== normalize(actual.slice(actual.indexOf('\n') + 1)))
+  const adapted = actual.slice(actual.indexOf('\n') + 1)
+  if (
+    normalize(expected) !== normalize(adapted) &&
+    normalizeDemo(expected, file) !== normalizeDemo(adapted, file)
+  )
     issues.push(`${file}: executable source differs from upstream adaptations`)
 }
 const license = await readFile(path.resolve(upstream, '../../LICENSE'), 'utf8')

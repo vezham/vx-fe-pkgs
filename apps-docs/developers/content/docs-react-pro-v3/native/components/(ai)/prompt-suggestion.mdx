@@ -1,0 +1,502 @@
+---
+title: "PromptSuggestion"
+description: "Suggested prompts and starter actions for AI chat empty states."
+sourceUrl: https://heroui.pro/docs/native/components/prompt-suggestion
+status: new
+---
+
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/prompt-suggestion-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/prompt-suggestion-docs-dark.mp4" href="https://heroui.pro/docs/native/components/prompt-suggestion" linkLabel="Preview on HeroUI Pro" aria-label="PromptSuggestion preview" />
+
+Suggested prompts and starter actions for AI chat empty states.
+
+## Import
+
+```tsx
+import { PromptSuggestion } from 'heroui-native-pro';
+
+```
+
+## Anatomy
+
+```tsx
+<PromptSuggestion>
+  <PromptSuggestion.Header>
+    <PromptSuggestion.Title>...</PromptSuggestion.Title>
+    <PromptSuggestion.Description>...</PromptSuggestion.Description>
+  </PromptSuggestion.Header>
+  <PromptSuggestion.Group label="..." description="...">
+    <PromptSuggestion.Items>
+      <PromptSuggestion.Item>
+        <PromptSuggestion.ItemHeader>
+          <PromptSuggestion.ItemTitle>...</PromptSuggestion.ItemTitle>
+          <PromptSuggestion.ItemDescription>...</PromptSuggestion.ItemDescription>
+        </PromptSuggestion.ItemHeader>
+        <PromptSuggestion.ItemFooter>
+          <PromptSuggestion.ItemTags>...</PromptSuggestion.ItemTags>
+          <PromptSuggestion.ItemMeta>...</PromptSuggestion.ItemMeta>
+        </PromptSuggestion.ItemFooter>
+      </PromptSuggestion.Item>
+    </PromptSuggestion.Items>
+  </PromptSuggestion.Group>
+</PromptSuggestion>
+
+```
+
+* **PromptSuggestion**: Root column. Sets the `variant` shared by every item.
+* **PromptSuggestion.Header**: Groups the title and description.
+* **PromptSuggestion.Title**: Screen heading, announced as a header.
+* **PromptSuggestion.Description**: Supporting text under the title.
+* **PromptSuggestion.Group**: Section with an optional `label` and `description`. The label is announced as a header.
+* **PromptSuggestion.Items**: List of items, either a full-width column or a horizontally scrolling strip.
+* **PromptSuggestion.Item**: Pressable suggestion, a button or (with `href`) a link. A pill shows its text and a trailing chevron. A card is a heroui-native `Card` built from the item parts below.
+* **PromptSuggestion.ItemHeader**: `Card.Header` grouping the card title and description.
+* **PromptSuggestion.ItemTitle**: `Card.Title` sized for prompt cards. Screen readers announce the card by its text.
+* **PromptSuggestion.ItemDescription**: `Card.Description` sized for prompt cards. Screen readers read it as the card's hint.
+* **PromptSuggestion.ItemFooter**: `Card.Footer` laid out as a row and pinned to the bottom of the card.
+* **PromptSuggestion.ItemTags**: Wrapping row of tags, for example `Chip`s.
+* **PromptSuggestion.ItemMeta**: Small muted text, such as an estimated time.
+
+## Usage
+
+### Basic usage
+
+Pills stack full-width by default. Handle the press with `onPress`, for example to send the prompt as the first message.
+
+```tsx
+<PromptSuggestion>
+  <PromptSuggestion.Header>
+    <PromptSuggestion.Title>What do you want to work on?</PromptSuggestion.Title>
+    <PromptSuggestion.Description>
+      Ask a question or start from one of the suggestions below.
+    </PromptSuggestion.Description>
+  </PromptSuggestion.Header>
+  <PromptSuggestion.Items>
+    {prompts.map((prompt) => (
+      <PromptSuggestion.Item key={prompt} onPress={() => send(prompt)}>
+        {prompt}
+      </PromptSuggestion.Item>
+    ))}
+  </PromptSuggestion.Items>
+</PromptSuggestion>
+
+```
+
+### Horizontal strip
+
+`orientation="horizontal"` renders a horizontally scrolling strip, a common pattern above the chat composer. Pills size to their text (up to 288px wide) and cards share a 256px width. To bleed the strip to the screen edges, pair a negative `container` margin with matching `content` padding.
+
+```tsx
+<PromptSuggestion.Items
+  orientation="horizontal"
+  classNames={{ container: '-mx-5', content: 'px-5' }}
+>
+  ...
+</PromptSuggestion.Items>
+
+```
+
+### Cards
+
+`variant="card"` renders each item as a heroui-native `Card`. Group the cards under a `label` and `description`, and put the title and description of each card in an `ItemHeader`. A card is announced by its `ItemTitle` and described by its `ItemDescription`; tags and meta are left out.
+
+```tsx
+<PromptSuggestion variant="card">
+  <PromptSuggestion.Group
+    label="At work"
+    description="Planning, updates, and stakeholder communication."
+  >
+    <PromptSuggestion.Items>
+      <PromptSuggestion.Item onPress={startWeeklyUpdate}>
+        <PromptSuggestion.ItemHeader>
+          <PromptSuggestion.ItemTitle>Weekly project update</PromptSuggestion.ItemTitle>
+          <PromptSuggestion.ItemDescription>
+            Turn rough notes into a clear weekly update.
+          </PromptSuggestion.ItemDescription>
+        </PromptSuggestion.ItemHeader>
+      </PromptSuggestion.Item>
+    </PromptSuggestion.Items>
+  </PromptSuggestion.Group>
+</PromptSuggestion>
+
+```
+
+### Card footer
+
+`ItemFooter` is a row pinned to the bottom of the card, so footers line up across a horizontal strip of cards with different text lengths. Tags let touches through to the card by default, because heroui-native `Chip` is pressable. Pass `pointerEvents="auto"` to `ItemTags` for interactive tags.
+
+```tsx
+<PromptSuggestion.ItemFooter>
+  <PromptSuggestion.ItemTags>
+    <Chip size="sm" variant="soft" color="default">Writing</Chip>
+  </PromptSuggestion.ItemTags>
+  <PromptSuggestion.ItemMeta>2 min</PromptSuggestion.ItemMeta>
+</PromptSuggestion.ItemFooter>
+
+```
+
+### Custom pill content
+
+Text children render as the pill label. Any other children render as-is, next to the chevron. Hide the chevron with `showEndIcon={false}`.
+
+```tsx
+<PromptSuggestion.Item showEndIcon={false}>
+  <View className="flex-1 flex-row items-start gap-3">
+    <SparklesIcon size={18} />
+    <Text className="flex-1 text-sm text-foreground">Rewrite my last message</Text>
+  </View>
+</PromptSuggestion.Item>
+
+```
+
+### Disabled
+
+Disabled items are dimmed and ignore presses.
+
+```tsx
+<PromptSuggestion.Item isDisabled>
+  Explain this error message in plain language
+</PromptSuggestion.Item>
+
+```
+
+### Links
+
+Set `href` to make an item a link. It gets the `link` role and opens the URL on press, after `onPress`. Call `event.preventDefault()` in `onPress` to keep the URL from opening, or pass `onOpenUrl` to open it yourself, for example in an in-app browser. Don't put other buttons or links inside an item.
+
+```tsx
+<PromptSuggestion.Item href="https://heroui.com/docs" onOpenUrl={openInAppBrowser}>
+  Read the docs
+</PromptSuggestion.Item>
+
+```
+
+### Sending a suggestion in a chat
+
+To send a suggestion from a composer in `ChatConversation`, render the suggestions inside its `PromptInput` and call `submit(prompt)` from `usePromptInput()` in `onPress`. The send then moves the list and the keyboard like Send does. See [Sending from outside the field](/docs/ui/react-pro-v3/native/components/prompt-input#sending-from-outside-the-field).
+
+```tsx
+const Suggestions = () => {
+  const { submit } = usePromptInput();
+
+  return (
+    <PromptSuggestion>
+      <PromptSuggestion.Items orientation="horizontal">
+        {prompts.map((prompt) => (
+          <PromptSuggestion.Item key={prompt} onPress={() => submit(prompt)}>
+            {prompt}
+          </PromptSuggestion.Item>
+        ))}
+      </PromptSuggestion.Items>
+    </PromptSuggestion>
+  );
+};
+
+<PromptInput value={value} onValueChange={setValue} onSubmit={send}>
+  {messages.length === 0 ? <Suggestions /> : null}
+  <PromptInput.Shell>...</PromptInput.Shell>
+</PromptInput>;
+
+```
+
+### Press feedback
+
+Items scale down and show a highlight overlay while pressed. The highlight peaks at 5% opacity, half the heroui-native `PressableFeedback.Highlight` default. Customize both with `animation`, or turn them off for every item with `animation="disable-all"` on the root.
+
+```tsx
+<PromptSuggestion.Item animation={{ scale: { value: 0.97 }, highlight: { opacity: { value: [0, 0.15] } } }} />
+<PromptSuggestion.Item animation={{ scale: false }} />
+<PromptSuggestion animation="disable-all">...</PromptSuggestion>
+
+```
+
+## Example
+
+```tsx
+import { Chip } from 'heroui-native';
+import { PromptSuggestion } from 'heroui-native-pro';
+import { View } from 'react-native';
+
+const CARDS = [
+  {
+    id: 'weekly-update',
+    title: 'Weekly project update',
+    description: 'Turn rough notes into a clear weekly update.',
+    tags: ['Writing', 'Team'],
+    meta: '2 min',
+  },
+  {
+    id: 'meeting-summary',
+    title: 'Meeting summary',
+    description: 'Capture decisions, owners, and next steps.',
+    tags: ['Notes'],
+    meta: '1 min',
+  },
+  {
+    id: 'launch-plan',
+    title: 'Launch planning',
+    description: 'Outline milestones, risks, and launch tasks.',
+    tags: ['Planning', 'Product'],
+    meta: '5 min',
+  },
+];
+
+export default function ChatEmptyState({
+  onSend,
+}: {
+  onSend: (prompt: string) => void;
+}) {
+  return (
+    <View className="flex-1 px-5 justify-center">
+      <PromptSuggestion variant="card">
+        <PromptSuggestion.Header>
+          <PromptSuggestion.Title>How can I help?</PromptSuggestion.Title>
+          <PromptSuggestion.Description>
+            Start from one of the suggestions below.
+          </PromptSuggestion.Description>
+        </PromptSuggestion.Header>
+        <PromptSuggestion.Group label="Explore">
+          <PromptSuggestion.Items
+            orientation="horizontal"
+            classNames={{ container: '-mx-5', content: 'px-5 py-1' }}
+          >
+            {CARDS.map((card) => (
+              <PromptSuggestion.Item
+                key={card.id}
+                onPress={() => onSend(card.title)}
+              >
+                <PromptSuggestion.ItemHeader>
+                  <PromptSuggestion.ItemTitle>
+                    {card.title}
+                  </PromptSuggestion.ItemTitle>
+                  <PromptSuggestion.ItemDescription>
+                    {card.description}
+                  </PromptSuggestion.ItemDescription>
+                </PromptSuggestion.ItemHeader>
+                <PromptSuggestion.ItemFooter>
+                  <PromptSuggestion.ItemTags>
+                    {card.tags.map((tag) => (
+                      <Chip key={tag} size="sm" variant="soft" color="default">
+                        {tag}
+                      </Chip>
+                    ))}
+                  </PromptSuggestion.ItemTags>
+                  <PromptSuggestion.ItemMeta>{card.meta}</PromptSuggestion.ItemMeta>
+                </PromptSuggestion.ItemFooter>
+              </PromptSuggestion.Item>
+            ))}
+          </PromptSuggestion.Items>
+        </PromptSuggestion.Group>
+      </PromptSuggestion>
+    </View>
+  );
+}
+
+```
+
+## API Reference
+
+### PromptSuggestion
+
+| prop           | type                            | default  | description                                        |
+| -------------- | ------------------------------- | -------- | -------------------------------------------------- |
+| `children`     | `ReactNode`                     | -        | Header, groups, and item lists                     |
+| `variant`      | `'pill' \| 'card'`              | `'pill'` | Visual variant shared by every item                |
+| `className`    | `string`                        | -        | Additional CSS classes for the root column         |
+| `animation`    | `PromptSuggestionRootAnimation` | -        | Animation configuration for the root               |
+| `...ViewProps` | `ViewProps`                     | -        | All standard React Native View props are supported |
+
+#### PromptSuggestionRootAnimation
+
+Animation configuration for the root. Can be:
+
+* `'disable-all'`: Disable the press feedback of every item
+* `undefined`: Use default animations
+
+### PromptSuggestion.Header
+
+| prop           | type        | default | description                                        |
+| -------------- | ----------- | ------- | -------------------------------------------------- |
+| `children`     | `ReactNode` | -       | Title and description                              |
+| `className`    | `string`    | -       | Additional CSS classes                             |
+| `...ViewProps` | `ViewProps` | -       | All standard React Native View props are supported |
+
+### PromptSuggestion.Title
+
+| prop           | type        | default | description                                        |
+| -------------- | ----------- | ------- | -------------------------------------------------- |
+| `children`     | `ReactNode` | -       | Title text                                         |
+| `className`    | `string`    | -       | Additional CSS classes                             |
+| `...TextProps` | `TextProps` | -       | All standard React Native Text props are supported |
+
+### PromptSuggestion.Description
+
+| prop           | type        | default | description                                        |
+| -------------- | ----------- | ------- | -------------------------------------------------- |
+| `children`     | `ReactNode` | -       | Description text                                   |
+| `className`    | `string`    | -       | Additional CSS classes                             |
+| `...TextProps` | `TextProps` | -       | All standard React Native Text props are supported |
+
+### PromptSuggestion.Group
+
+| prop           | type                                                                                        | default | description                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
+| `children`     | `ReactNode`                                                                                 | -       | Usually a `PromptSuggestion.Items` list                                           |
+| `label`        | `ReactNode`                                                                                 | -       | Group heading. Text renders in the `label` slot; other nodes render as-is         |
+| `description`  | `ReactNode`                                                                                 | -       | Supporting text. Text renders in the `description` slot; other nodes render as-is |
+| `className`    | `string`                                                                                    | -       | Additional CSS classes for the container                                          |
+| `classNames`   | `ElementSlots<GroupSlots>`                                                                  | -       | Additional CSS classes for the slots                                              |
+| `styles`       | `{ container?: ViewStyle; header?: ViewStyle; label?: TextStyle; description?: TextStyle }` | -       | Styles for the slots                                                              |
+| `...ViewProps` | `ViewProps`                                                                                 | -       | All standard React Native View props are supported                                |
+
+#### `ElementSlots<GroupSlots>`
+
+| prop          | type     | description                                                       |
+| ------------- | -------- | ----------------------------------------------------------------- |
+| `container`   | `string` | Group column                                                      |
+| `header`      | `string` | Wrapper of the label and description, rendered when either is set |
+| `label`       | `string` | Group heading text                                                |
+| `description` | `string` | Supporting text under the label                                   |
+
+#### `styles`
+
+| prop          | type        | description                          |
+| ------------- | ----------- | ------------------------------------ |
+| `container`   | `ViewStyle` | Group column                         |
+| `header`      | `ViewStyle` | Wrapper of the label and description |
+| `label`       | `TextStyle` | Group heading text                   |
+| `description` | `TextStyle` | Supporting text under the label      |
+
+### PromptSuggestion.Items
+
+| prop           | type                                     | default      | description                                        |
+| -------------- | ---------------------------------------- | ------------ | -------------------------------------------------- |
+| `children`     | `ReactNode`                              | -            | `PromptSuggestion.Item` elements                   |
+| `orientation`  | `'vertical' \| 'horizontal'`             | `'vertical'` | Full-width column, or horizontally scrolling strip |
+| `className`    | `string`                                 | -            | Additional CSS classes for the container           |
+| `classNames`   | `ElementSlots<ItemsSlots>`               | -            | Additional CSS classes for the slots               |
+| `styles`       | `Partial<Record<ItemsSlots, ViewStyle>>` | -            | Styles for the slots                               |
+| `...ViewProps` | `ViewProps`                              | -            | All standard React Native View props are supported |
+
+#### `ElementSlots<ItemsSlots>`
+
+| prop         | type     | description                                |
+| ------------ | -------- | ------------------------------------------ |
+| `container`  | `string` | Outer view                                 |
+| `scrollView` | `string` | Horizontal `ScrollView` (horizontal only)  |
+| `content`    | `string` | `ScrollView` content row (horizontal only) |
+
+#### `styles`
+
+| prop         | type        | description                                |
+| ------------ | ----------- | ------------------------------------------ |
+| `container`  | `ViewStyle` | Outer view                                 |
+| `scrollView` | `ViewStyle` | Horizontal `ScrollView` (horizontal only)  |
+| `content`    | `ViewStyle` | `ScrollView` content row (horizontal only) |
+
+### PromptSuggestion.Item
+
+| prop                        | type                                                                                  | default                      | description                                                                                    |
+| --------------------------- | ------------------------------------------------------------------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------- |
+| `children`                  | `ReactNode`                                                                           | -                            | Prompt text (pill) or card content (card)                                                      |
+| `showEndIcon`               | `boolean`                                                                             | `true`                       | Whether the pill shows the trailing chevron                                                    |
+| `isDisabled`                | `boolean`                                                                             | `false`                      | Whether the item is disabled and dimmed                                                        |
+| `className`                 | `string`                                                                              | -                            | Additional CSS classes for the pressable                                                       |
+| `classNames`                | `ElementSlots<ItemSlots>`                                                             | -                            | Additional CSS classes for the slots                                                           |
+| `styles`                    | `{ container?: ViewStyle; label?: TextStyle; endIcon?: ViewStyle; card?: ViewStyle }` | -                            | Styles for the slots                                                                           |
+| `href`                      | `string`                                                                              | -                            | Makes the item a link (`link` role) that opens this URL on press                               |
+| `accessibilityLabel`        | `string`                                                                              | card: `ItemTitle` text       | Screen reader label. A pill is announced by its text                                           |
+| `accessibilityHint`         | `string`                                                                              | card: `ItemDescription` text | Screen reader hint                                                                             |
+| `onPress`                   | `(event: GestureResponderEvent) => void`                                              | -                            | Called when the item is pressed, before `href` opens. `event.preventDefault()` keeps it closed |
+| `onOpenUrl`                 | `(href: string) => void`                                                              | -                            | Opens `href` instead of `Linking.openURL`                                                      |
+| `animation`                 | `PromptSuggestionItemAnimation`                                                       | -                            | Press scale and highlight configuration                                                        |
+| `...PressableFeedbackProps` | `PressableFeedbackProps`                                                              | -                            | heroui-native `PressableFeedback` props, without `asChild` and `isAnimatedStyleActive`         |
+
+#### `ElementSlots<ItemSlots>`
+
+| prop        | type     | description                          |
+| ----------- | -------- | ------------------------------------ |
+| `container` | `string` | Pressable                            |
+| `label`     | `string` | Pill text (pill, text children only) |
+| `endIcon`   | `string` | Trailing chevron wrapper (pill)      |
+| `card`      | `string` | heroui-native `Card` surface (card)  |
+
+#### `styles`
+
+| prop        | type        | description                          |
+| ----------- | ----------- | ------------------------------------ |
+| `container` | `ViewStyle` | Pressable                            |
+| `label`     | `TextStyle` | Pill text (pill, text children only) |
+| `endIcon`   | `ViewStyle` | Trailing chevron wrapper (pill)      |
+| `card`      | `ViewStyle` | heroui-native `Card` surface (card)  |
+
+#### PromptSuggestionItemAnimation
+
+Animation configuration for the item press feedback. Can be:
+
+* `false` or `'disabled'`: No press scale and no highlight animation
+* `'disable-all'`: Disable all animations, including animated children of a card
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
+
+| prop                              | type                                     | default                                              | description                                     |
+| --------------------------------- | ---------------------------------------- | ---------------------------------------------------- | ----------------------------------------------- |
+| `state`                           | `'disabled' \| 'disable-all' \| boolean` | -                                                    | Disable animations while customizing properties |
+| `scale`                           | `PressableFeedbackScaleAnimation`        | -                                                    | Press scale. `false` keeps only the highlight   |
+| `scale.value`                     | `number`                                 | `0.985`                                              | Scale when pressed                              |
+| `scale.timingConfig`              | `WithTimingConfig`                       | `{ duration: 300, easing: Easing.out(Easing.ease) }` | Scale timing                                    |
+| `scale.ignoreScaleCoefficient`    | `boolean`                                | `false`                                              | Uses `scale.value` regardless of the item width |
+| `highlight`                       | `PressableFeedbackHighlightAnimation`    | -                                                    | Highlight overlay. `false` disables it          |
+| `highlight.opacity.value`         | `[number, number]`                       | `[0, 0.05]`                                          | Opacity `[unpressed, pressed]`                  |
+| `highlight.opacity.timingConfig`  | `WithTimingConfig`                       | `{ duration: 200 }`                                  | Opacity timing                                  |
+| `highlight.backgroundColor.value` | `string`                                 | theme-based                                          | Highlight color                                 |
+
+### PromptSuggestion.ItemHeader
+
+| prop                 | type              | default | description                       |
+| -------------------- | ----------------- | ------- | --------------------------------- |
+| `children`           | `ReactNode`       | -       | `ItemTitle` and `ItemDescription` |
+| `className`          | `string`          | -       | Additional CSS classes            |
+| `...CardHeaderProps` | `CardHeaderProps` | -       | heroui-native `Card.Header` props |
+
+### PromptSuggestion.ItemTitle
+
+| prop                | type             | default | description                      |
+| ------------------- | ---------------- | ------- | -------------------------------- |
+| `children`          | `ReactNode`      | -       | Title text                       |
+| `className`         | `string`         | -       | Additional CSS classes           |
+| `...CardTitleProps` | `CardTitleProps` | -       | heroui-native `Card.Title` props |
+
+### PromptSuggestion.ItemDescription
+
+| prop                      | type                   | default | description                            |
+| ------------------------- | ---------------------- | ------- | -------------------------------------- |
+| `children`                | `ReactNode`            | -       | Description text                       |
+| `className`               | `string`               | -       | Additional CSS classes                 |
+| `...CardDescriptionProps` | `CardDescriptionProps` | -       | heroui-native `Card.Description` props |
+
+### PromptSuggestion.ItemFooter
+
+| prop                 | type              | default | description                       |
+| -------------------- | ----------------- | ------- | --------------------------------- |
+| `children`           | `ReactNode`       | -       | `ItemTags` and `ItemMeta`         |
+| `className`          | `string`          | -       | Additional CSS classes            |
+| `...CardFooterProps` | `CardFooterProps` | -       | heroui-native `Card.Footer` props |
+
+### PromptSuggestion.ItemTags
+
+| prop            | type                         | default  | description                                                          |
+| --------------- | ---------------------------- | -------- | -------------------------------------------------------------------- |
+| `children`      | `ReactNode`                  | -        | Tag elements                                                         |
+| `className`     | `string`                     | -        | Additional CSS classes                                               |
+| `pointerEvents` | `ViewProps['pointerEvents']` | `'none'` | Touches pass through to the item. Pass `'auto'` for interactive tags |
+| `...ViewProps`  | `ViewProps`                  | -        | All standard React Native View props are supported                   |
+
+### PromptSuggestion.ItemMeta
+
+| prop           | type        | default | description                                        |
+| -------------- | ----------- | ------- | -------------------------------------------------- |
+| `children`     | `ReactNode` | -       | Meta text                                          |
+| `className`    | `string`    | -       | Additional CSS classes                             |
+| `...TextProps` | `TextProps` | -       | All standard React Native Text props are supported |

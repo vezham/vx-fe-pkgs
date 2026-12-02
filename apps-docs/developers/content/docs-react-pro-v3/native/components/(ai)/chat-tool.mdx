@@ -1,0 +1,671 @@
+---
+title: "ChatTool"
+description: "Collapsible tool-call cards for inputs, outputs, errors, approvals, and grouped tool activity."
+sourceUrl: https://heroui.pro/docs/native/components/chat-tool
+status: new
+---
+
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-tool-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/chat-tool-docs-dark.mp4" href="https://heroui.pro/docs/native/components/chat-tool" linkLabel="Preview on HeroUI Pro" aria-label="ChatTool preview" />
+
+Collapsible tool-call cards for inputs, outputs, errors, approvals, and grouped tool activity.
+
+## Import
+
+```tsx
+import { ChatTool, ChatToolGroup } from 'heroui-native-pro';
+
+```
+
+## Anatomy
+
+```tsx
+<ChatTool state="output-available">
+  <ChatTool.Trigger>
+    <ChatTool.StatusIcon />
+    ...
+    <ChatTool.Duration>...</ChatTool.Duration>
+  </ChatTool.Trigger>
+  <ChatTool.Content>
+    <ChatTool.Args />
+    <ChatTool.Result />
+    <ChatTool.Error />
+    <ChatTool.Meta />
+  </ChatTool.Content>
+  <ChatTool.Approval>
+    <ChatTool.ApprovalActions>
+      <ChatTool.Reject />
+      <ChatTool.Approve />
+    </ChatTool.ApprovalActions>
+  </ChatTool.Approval>
+</ChatTool>
+
+<ChatToolGroup>
+  <ChatToolGroup.Trigger>...</ChatToolGroup.Trigger>
+  <ChatToolGroup.Content>
+    <ChatTool />
+  </ChatToolGroup.Content>
+</ChatToolGroup>
+
+```
+
+* **ChatTool**: Bordered card and disclosure root. Its border and status icon follow `state`. Without children it renders a preset from its props.
+* **ChatTool.Trigger**: Full-width pressable row with a chevron. Text children form one label that shimmers while the tool is active. A trigger of a card that cannot expand has no chevron and no button role.
+* **ChatTool.StatusIcon**: State glyph: wrench while streaming or running, then check, cross, or exclamation mark.
+* **ChatTool.Duration**: Trailing muted duration or timestamp with tabular digits.
+* **ChatTool.Content**: Collapsible body. Renders nothing when the card cannot expand.
+* **ChatTool.Args** / **ChatTool.Result**: Tool input and output as JSON `CodeBlock`s, collapsed past `maxLines`. `Result` renders nothing in the `output-error` state.
+* **ChatTool.Error**: Selectable error details in the danger color. Renders nothing without `errorText` or children.
+* **ChatTool.Approval**: Footer shown only in the `requires-action` state. Place it after `ChatTool.Content`, outside the collapsible body, so the actions stay visible on a collapsed card.
+* **ChatTool.ApprovalActions**: Trailing row of approval buttons.
+* **ChatTool.Approve** / **ChatTool.Reject**: Small heroui-native `Button`s, `primary` and `secondary`.
+* **ChatTool.Meta**: Selectable tool call id footer in a monospace font.
+* **ChatToolGroup**: Card grouping consecutive tool calls.
+* **ChatToolGroup.Trigger**: Same row as `ChatTool.Trigger`, shimmering while the group `isActive`.
+* **ChatToolGroup.Content**: Collapsible column of `ChatTool`s.
+
+## Usage
+
+### Basic usage
+
+Pass the tool data to `ChatTool` to render the preset card. The card expands when it has args, a result, an error, or a tool call id.
+
+```tsx
+<ChatTool
+  state="output-available"
+  toolName="getWeather"
+  triggerPrefix="Used tool: "
+  duration="0.8s"
+  input={{ city: 'Paris' }}
+  output={{ summary: '18°C, partly cloudy' }}
+/>
+
+```
+
+### Streaming
+
+Pass the raw partial JSON through `argsText` while the model generates the input. The label shimmers while the tool is `input-streaming` or `input-available`. Override it with `isActive`.
+
+```tsx
+<ChatTool
+  defaultExpanded
+  state="input-streaming"
+  toolName="searchDocs"
+  triggerPrefix="Running tool: "
+  argsText='{"query":"HeroUI Pro'
+/>
+
+```
+
+### Error
+
+`output-error` tints the border and icon with the danger color and hides the result.
+
+```tsx
+<ChatTool
+  state="output-error"
+  toolName="fetchPage"
+  triggerPrefix="Failed tool: "
+  argsText='{"url":"https://example.com"}'
+  errorText="Request timed out after 30s"
+/>
+
+```
+
+### Denied
+
+`output-denied` shows a muted cross on the neutral card. `deniedLabel` replaces the duration and defaults to "Declined".
+
+```tsx
+<ChatTool
+  state="output-denied"
+  toolName="sendEmail"
+  triggerPrefix="Rejected: "
+  argsText='{"to":"team@acme.com"}'
+  deniedLabel="Declined"
+/>
+
+```
+
+### Approval
+
+In `requires-action`, the approval footer renders below the trigger when `onApprove` or `onReject` is set. Labels default to "Approve" / "Reject". Pass `approveLabel` / `rejectLabel` to localize them.
+
+An uncontrolled card expands when it enters `requires-action`, so the user sees what they approve. It stays open after they answer. Pass `defaultExpanded={false}` to keep it collapsed. Measure a `duration` from the approval, not from the start of the call.
+
+```tsx
+<ChatTool
+  state="requires-action"
+  toolName="sendEmail"
+  triggerPrefix="Approval needed: "
+  argsText='{"to":"team@acme.com"}'
+  approveLabel="Send"
+  rejectLabel="Cancel"
+  onApprove={approve}
+  onReject={reject}
+/>
+
+```
+
+### Long output, copy, and long press
+
+Args and results collapse past `maxLines` (default `12`, `0` shows everything) behind a "Show more" toggle. Long lines scroll sideways, so JSON keeps its indentation. Set `isCodeWrapped` to wrap them instead. With `onCopy`, each code block shows a copy button. `onTriggerLongPress` fires on the preset trigger, for example to open a context menu.
+
+```tsx
+import * as Clipboard from 'expo-clipboard';
+
+<ChatTool
+  state="output-available"
+  toolName="searchWeb"
+  output={results}
+  maxLines={8}
+  onCopy={Clipboard.setStringAsync}
+  onTriggerLongPress={openToolMenu}
+/>;
+
+```
+
+### Selection actions
+
+`markdownTextProps` is forwarded to the highlighted renderer of the args and result code blocks (see `CodeBlock.Code`). Use `contextMenuItems` to act on a selected part of a tool result.
+
+```tsx
+<ChatTool
+  state="output-available"
+  toolName="searchWeb"
+  output={results}
+  markdownTextProps={{
+    contextMenuItems: [
+      { text: 'Ask about this', icon: 'sparkles', onPress: ({ text }) => ask(text) },
+    ],
+  }}
+/>
+
+```
+
+### Composition
+
+Compose the card from the parts. Consecutive strings, numbers, and React Native `Text` elements in the trigger form one label. Other nodes render as row items.
+
+```tsx
+<ChatTool state="output-available">
+  <ChatTool.Trigger onLongPress={openToolMenu}>
+    <ChatTool.StatusIcon />
+    Used tool: <Text className="font-medium">getWeather</Text>
+    <ChatTool.Duration>0.8s</ChatTool.Duration>
+  </ChatTool.Trigger>
+  <ChatTool.Content>
+    <ChatTool.Args label="Parameters" input={{ city: 'Paris' }} />
+    <ChatTool.Result label="Result" value={{ summary: '18°C' }} />
+    <ChatTool.Meta toolCallId="call_8f2c1a9e" />
+  </ChatTool.Content>
+</ChatTool>
+
+```
+
+### Grouped
+
+`ChatToolGroup` collapses consecutive tool calls into one card. Set `isActive` to shimmer its label while a grouped tool runs. `isToolRunning` returns `true` for `input-streaming` and `input-available`.
+
+```tsx
+import { ChatTool, ChatToolGroup, isToolRunning } from 'heroui-native-pro';
+
+<ChatToolGroup isActive={parts.some((part) => isToolRunning(part.state))}>
+  <ChatToolGroup.Trigger>{parts.length} tool calls</ChatToolGroup.Trigger>
+  <ChatToolGroup.Content>
+    {parts.map((part) => (
+      <ChatTool key={part.toolCallId} state={part.state} toolName={part.toolName} />
+    ))}
+  </ChatToolGroup.Content>
+</ChatToolGroup>;
+
+```
+
+### In a chat list
+
+In `ChatConversation.Content`, the card changes height in a single commit and fades its body in, so the messages below move with it. The card keeps its expanded state with the message under its `stateKey` (default: `toolCallId`), so it survives scrolling away. Give a `ChatToolGroup` its own `stateKey`.
+
+In your own list, give content laid out after the card the same layout transition, `ChatToolLayoutTransition`. Keep the expanded state in your message store with `isExpanded` / `onExpandedChange`.
+
+```tsx
+import Animated from 'react-native-reanimated';
+import { ChatTool, ChatToolLayoutTransition } from 'heroui-native-pro';
+
+<ChatTool
+  state={part.state}
+  toolName={part.toolName}
+  isExpanded={part.isExpanded}
+  onExpandedChange={(isExpanded) => updatePart(part.toolCallId, { isExpanded })}
+/>
+<Animated.View layout={ChatToolLayoutTransition}>...</Animated.View>
+
+```
+
+## Example
+
+```tsx
+import type { ChatToolState } from 'heroui-native-pro';
+import { ChatMessage, ChatTool } from 'heroui-native-pro';
+import { useEffect, useState } from 'react';
+import { View } from 'react-native';
+
+const EMAIL_ARGS = '{"to":"team@acme.com","subject":"Launch update"}';
+
+const TRIGGER_PREFIX: Record<ChatToolState, string> = {
+  'input-streaming': 'Running tool: ',
+  'input-available': 'Running tool: ',
+  'output-available': 'Used tool: ',
+  'output-error': 'Failed tool: ',
+  'output-denied': 'Rejected: ',
+  'requires-action': 'Approval needed: ',
+};
+
+export default function ChatToolExample() {
+  const [state, setState] = useState<ChatToolState>('requires-action');
+
+  useEffect(() => {
+    if (state !== 'input-available') return undefined;
+
+    const timeout = setTimeout(() => setState('output-available'), 1200);
+
+    return () => clearTimeout(timeout);
+  }, [state]);
+
+  return (
+    <View className="flex-1 justify-center px-5">
+      <ChatMessage.Assistant>
+        <ChatMessage.Avatar alt="Assistant" fallback="AI" />
+        <ChatMessage.Body>
+          <ChatMessage.Content>
+            I drafted the launch update. Should I send it to the team?
+          </ChatMessage.Content>
+          <ChatTool
+            state={state}
+            toolName="sendEmail"
+            triggerPrefix={TRIGGER_PREFIX[state]}
+            argsText={EMAIL_ARGS}
+            output={state === 'output-available' ? { status: 'sent' } : undefined}
+            approveLabel="Send"
+            rejectLabel="Cancel"
+            onApprove={() => setState('input-available')}
+            onReject={() => setState('output-denied')}
+          />
+        </ChatMessage.Body>
+      </ChatMessage.Assistant>
+    </View>
+  );
+}
+
+```
+
+## API Reference
+
+### ChatTool
+
+| prop                 | type                                     | default                                                  | description                                                                                       |
+| -------------------- | ---------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `children`           | `ReactNode`                              | -                                                        | Custom parts. When set, every preset prop that renders content is ignored                         |
+| `state`              | `ChatToolState`                          | -                                                        | Lifecycle state of the tool call. Required                                                        |
+| `isExpanded`         | `boolean`                                | -                                                        | Controlled expanded state                                                                         |
+| `defaultExpanded`    | `boolean`                                | `true` in `requires-action`, else `false`                | Expanded state on mount. When unset, the card also expands on entering `requires-action`          |
+| `isDisabled`         | `boolean`                                | `false`                                                  | Disables the trigger. The content keeps its current state                                         |
+| `isActive`           | `boolean`                                | `true` while `input-streaming` or `input-available`      | Whether the trigger label shimmers                                                                |
+| `isExpandable`       | `boolean`                                | `true` with children, else whether the preset has a body | Whether the card can expand                                                                       |
+| `stateKey`           | `string`                                 | `toolCallId`                                             | Keeps the expanded state across row remounts in `ChatConversation.Content`                        |
+| `className`          | `string`                                 | -                                                        | Additional CSS classes for the card                                                               |
+| `toolName`           | `string`                                 | -                                                        | Preset: tool name, rendered after `triggerPrefix` in medium weight                                |
+| `triggerPrefix`      | `ReactNode`                              | -                                                        | Preset: label before `toolName`                                                                   |
+| `duration`           | `ReactNode`                              | -                                                        | Preset: trailing duration or timestamp                                                            |
+| `deniedLabel`        | `ReactNode`                              | `'Declined'`                                             | Preset: trailing label in the `output-denied` state, shown instead of `duration`                  |
+| `input`              | `unknown`                                | -                                                        | Preset: tool input. Strings render as-is; other values render as formatted JSON                   |
+| `argsText`           | `string`                                 | -                                                        | Preset: preformatted input, used instead of `input`                                               |
+| `output`             | `unknown`                                | -                                                        | Preset: tool output, rendered like `input`. Hidden in the `output-error` state                    |
+| `errorText`          | `string`                                 | -                                                        | Preset: error details                                                                             |
+| `toolCallId`         | `string`                                 | -                                                        | Preset: tool call id footer                                                                       |
+| `maxLines`           | `number`                                 | `12`                                                     | Lines the args and result show before "Show more". `0` shows every line                           |
+| `isCodeWrapped`      | `boolean`                                | `false`                                                  | Wraps long lines in the args and result instead of scrolling them sideways                        |
+| `approveLabel`       | `ReactNode`                              | `'Approve'`                                              | Preset: approve button label                                                                      |
+| `rejectLabel`        | `ReactNode`                              | `'Reject'`                                               | Preset: reject button label                                                                       |
+| `markdownTextProps`  | `CodeBlockMarkdownTextProps`             | -                                                        | Props of the args and result highlighted renderer, such as `contextMenuItems`                     |
+| `onApprove`          | `() => void`                             | -                                                        | Preset: called when the user approves. The approval footer renders when this or `onReject` is set |
+| `onReject`           | `() => void`                             | -                                                        | Preset: called when the user rejects                                                              |
+| `onTriggerLongPress` | `(event: GestureResponderEvent) => void` | -                                                        | Preset: called when the trigger is long-pressed                                                   |
+| `onCopy`             | `(text: string) => unknown`              | -                                                        | Writes text to the clipboard. When set, the args and result show a copy button                    |
+| `onExpandedChange`   | `(isExpanded: boolean) => void`          | -                                                        | Called when the expanded state changes                                                            |
+| `animation`          | `ChatToolRootAnimation`                  | -                                                        | Animation configuration                                                                           |
+| `...ViewProps`       | `ViewProps`                              | -                                                        | All React Native `View` props are supported                                                       |
+
+#### ChatToolState
+
+| value              | description                                                                                          |
+| ------------------ | ---------------------------------------------------------------------------------------------------- |
+| `input-streaming`  | The model is generating the input. Wrench icon and shimmering label. Use `argsText` for partial JSON |
+| `input-available`  | The input is complete and the tool runs. Wrench icon and shimmering label                            |
+| `output-available` | The tool returned a result. Success check                                                            |
+| `output-error`     | The tool failed. Danger cross and border; the result is hidden                                       |
+| `output-denied`    | The user rejected the call. Muted cross on the neutral card; `deniedLabel` replaces the duration     |
+| `requires-action`  | The tool waits for approval. Warning icon and border; the approval footer renders                    |
+
+#### ChatToolRootAnimation
+
+Animation configuration for the `ChatTool` and `ChatToolGroup` roots. Can be:
+
+* `false` or `"disabled"`: Disable only the layout transition
+* `"disable-all"`: Disable all animations including the chevron, the panel fade, the shimmer, and the copy buttons
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
+
+| prop               | type                                                                                                      | default            | description                                     |
+| ------------------ | --------------------------------------------------------------------------------------------------------- | ------------------ | ----------------------------------------------- |
+| `state`            | `'disabled' \| 'disable-all' \| boolean`                                                                  | -                  | Disable animations while customizing properties |
+| `layout.value`     | `LayoutTransition`                                                                                        | `LinearTransition` |
+| `.springify()`     |
+| `.damping(140)`    |
+| `.stiffness(1600)` |
+| `.mass(4)`         | Layout transition of the card, the panel, and the approval footer. Exported as `ChatToolLayoutTransition` |
+
+### ChatTool.Trigger
+
+| prop                    | type                                     | default | description                                                                   |
+| ----------------------- | ---------------------------------------- | ------- | ----------------------------------------------------------------------------- |
+| `children`              | `ReactNode`                              | -       | Trigger content. Text runs form one label; other nodes are row items          |
+| `className`             | `string`                                 | -       | Additional CSS classes for the container                                      |
+| `classNames`            | `ElementSlots<TriggerSlots>`             | -       | Additional CSS classes for the slots                                          |
+| `style`                 | `ViewStyle`                              | -       | Inline style of the container                                                 |
+| `styles`                | `ChatToolTriggerStyles`                  | -       | Inline styles for the slots                                                   |
+| `iconProps`             | `ChatToolTriggerIconProps`               | -       | Props of the default chevron                                                  |
+| `onPress`               | `(event: GestureResponderEvent) => void` | -       | Called when the trigger is pressed, before the content toggles                |
+| `onLongPress`           | `(event: GestureResponderEvent) => void` | -       | Called when the trigger is long-pressed. Works on non-expandable triggers too |
+| `animation`             | `ChatToolTriggerAnimation`               | -       | Chevron rotation configuration                                                |
+| `isAnimatedStyleActive` | `boolean`                                | `true`  | When `false`, the animated rotation is not applied to the `indicator` slot    |
+| `...PressableProps`     | `PressableProps`                         | -       | All React Native `Pressable` props except `children` and `style`              |
+
+#### ElementSlots\<TriggerSlots>
+
+| prop               | type     | description                                                   |
+| ------------------ | -------- | ------------------------------------------------------------- |
+| `container`        | `string` | The `Pressable` row                                           |
+| `content`          | `string` | Row hosting the status icon, the label, and the duration      |
+| `label`            | `string` | `Text` grouping the text children                             |
+| `shimmerContainer` | `string` | Container of the `TextShimmer` label while the tool is active |
+| `indicator`        | `string` | View hosting the chevron                                      |
+
+#### styles
+
+| prop        | type        | description                 |
+| ----------- | ----------- | --------------------------- |
+| `content`   | `ViewStyle` | Styles for the content row  |
+| `label`     | `TextStyle` | Styles for the label `Text` |
+| `indicator` | `ViewStyle` | Styles for the chevron view |
+
+#### ChatToolTriggerIconProps
+
+| prop    | type     | default       | description                    |
+| ------- | -------- | ------------- | ------------------------------ |
+| `size`  | `number` | `14`          | Size of the chevron, in pixels |
+| `color` | `string` | theme `muted` | Color of the chevron           |
+
+#### ChatToolTriggerAnimation
+
+Animation configuration for the chevron. Can be:
+
+* `false` or `"disabled"`: The chevron snaps between its two rotations
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
+
+| prop                    | type                    | default                                      | description                                        |
+| ----------------------- | ----------------------- | -------------------------------------------- | -------------------------------------------------- |
+| `state`                 | `'disabled' \| boolean` | -                                            | Disable animations while customizing properties    |
+| `rotation.value`        | `[number, number]`      | `[0, -180]`                                  | Rotation values \[collapsed, expanded], in degrees |
+| `rotation.springConfig` | `WithSpringConfig`      | `{ damping: 140, stiffness: 1000, mass: 4 }` | Spring configuration of the rotation               |
+
+### ChatTool.StatusIcon
+
+| prop           | type                          | default | description                                 |
+| -------------- | ----------------------------- | ------- | ------------------------------------------- |
+| `children`     | `ReactNode`                   | -       | Custom glyph replacing the state default    |
+| `className`    | `string`                      | -       | Additional CSS classes for the wrapper      |
+| `iconProps`    | `ChatToolStatusIconIconProps` | -       | Props of the default glyphs                 |
+| `...ViewProps` | `ViewProps`                   | -       | All React Native `View` props are supported |
+
+#### ChatToolStatusIconIconProps
+
+| prop    | type     | default                                                                                    | description                  |
+| ------- | -------- | ------------------------------------------------------------------------------------------ | ---------------------------- |
+| `size`  | `number` | `14`                                                                                       | Size of the glyph, in pixels |
+| `color` | `string` | `success` when complete, `danger` on error, `warning` awaiting approval, otherwise `muted` | Color of the glyph           |
+
+### ChatTool.Duration
+
+| prop           | type        | default | description                                                                      |
+| -------------- | ----------- | ------- | -------------------------------------------------------------------------------- |
+| `children`     | `ReactNode` | -       | Duration or timestamp. Strings and numbers render as muted tabular text          |
+| `className`    | `string`    | -       | Additional CSS classes. Applied to the `Text` for text children, else the `View` |
+| `...ViewProps` | `ViewProps` | -       | All React Native `View` props are supported                                      |
+
+### ChatTool.Content
+
+| prop           | type                                       | default | description                                           |
+| -------------- | ------------------------------------------ | ------- | ----------------------------------------------------- |
+| `children`     | `ReactNode`                                | -       | Expanded content, usually the args, result, and error |
+| `className`    | `string`                                   | -       | Additional CSS classes for the container              |
+| `classNames`   | `ElementSlots<ContentSlots>`               | -       | Additional CSS classes for the slots                  |
+| `styles`       | `Partial<Record<ContentSlots, ViewStyle>>` | -       | Inline styles for the slots                           |
+| `animation`    | `ChatToolContentAnimation`                 | -       | Panel fade configuration                              |
+| `...ViewProps` | `ViewProps`                                | -       | All React Native `View` props are supported           |
+
+#### ElementSlots\<ContentSlots>
+
+| prop        | type     | description                                           |
+| ----------- | -------- | ----------------------------------------------------- |
+| `container` | `string` | Always-mounted clipping wrapper whose height animates |
+| `body`      | `string` | Padded column, mounted only while expanded            |
+
+#### styles
+
+| prop        | type        | description                     |
+| ----------- | ----------- | ------------------------------- |
+| `container` | `ViewStyle` | Styles for the clipping wrapper |
+| `body`      | `ViewStyle` | Styles for the body             |
+
+#### ChatToolContentAnimation
+
+Animation configuration for the panel. Can be:
+
+* `false` or `"disabled"`: The panel appears and disappears instantly
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
+
+| prop                                   | type                            | default   | description                                     |
+| -------------------------------------- | ------------------------------- | --------- | ----------------------------------------------- |
+| `state`                                | `'disabled' \| boolean`         | -         | Disable animations while customizing properties |
+| `entering.value`                       | `EntryOrExitLayoutType`         | `FadeIn`  |
+| `.duration(200)`                       |
+| `.easing(Easing.bezier(0, 0, 0.2, 1))` | Entering animation of the panel |
+| `exiting.value`                        | `EntryOrExitLayoutType`         | `FadeOut` |
+| `.duration(200)`                       |
+| `.easing(Easing.in(Easing.ease))`      | Exiting animation of the panel  |
+
+### ChatTool.Args
+
+| prop                     | type                         | default                  | description                                                             |
+| ------------------------ | ---------------------------- | ------------------------ | ----------------------------------------------------------------------- |
+| `children`               | `ReactNode`                  | -                        | Custom content replacing the code block                                 |
+| `input`                  | `unknown`                    | -                        | Tool input, rendered as formatted JSON                                  |
+| `argsText`               | `string`                     | -                        | Preformatted input, used instead of `input`                             |
+| `label`                  | `ReactNode`                  | -                        | Section label. Strings and numbers render as a small uppercase label    |
+| `language`               | `string`                     | `'json'`                 | Language of the code block                                              |
+| `maxLines`               | `number`                     | root `maxLines`          | Lines shown before "Show more". `0` shows every line                    |
+| `isCodeWrapped`          | `boolean`                    | root `isCodeWrapped`     | Wraps long lines instead of scrolling them sideways                     |
+| `className`              | `string`                     | -                        | Additional CSS classes for the section column                           |
+| `classNames`             | `ElementSlots<SectionSlots>` | -                        | Additional CSS classes for the slots                                    |
+| `styles`                 | `ChatToolSectionStyles`      | -                        | Inline styles for the slots                                             |
+| `showMoreLabel`          | `string`                     | `'Show more'`            | Label of the "Show more" toggle                                         |
+| `showLessLabel`          | `string`                     | `'Show less'`            | Label of the "Show less" toggle                                         |
+| `copyAccessibilityLabel` | `string`                     | `'Copy code'`            | Accessibility label of the copy button                                  |
+| `markdownTextProps`      | `CodeBlockMarkdownTextProps` | root `markdownTextProps` | Props of the highlighted renderer                                       |
+| `onCopy`                 | `(text: string) => unknown`  | root `onCopy`            | Writes the code to the clipboard. The copy button renders only when set |
+| `...ViewProps`           | `ViewProps`                  | -                        | All React Native `View` props are supported                             |
+
+#### ElementSlots\<SectionSlots>
+
+| prop          | type     | description                    |
+| ------------- | -------- | ------------------------------ |
+| `container`   | `string` | Section column                 |
+| `label`       | `string` | Section label `Text`           |
+| `code`        | `string` | The section's `CodeBlock`      |
+| `codeContent` | `string` | The section's `CodeBlock.Code` |
+
+#### styles
+
+| prop          | type        | description                     |
+| ------------- | ----------- | ------------------------------- |
+| `container`   | `ViewStyle` | Styles for the section column   |
+| `label`       | `TextStyle` | Styles for the label `Text`     |
+| `code`        | `ViewStyle` | Styles for the `CodeBlock`      |
+| `codeContent` | `ViewStyle` | Styles for the `CodeBlock.Code` |
+
+### ChatTool.Result
+
+Takes the same props as `ChatTool.Args`, with `value` instead of `input` and `argsText`.
+
+| prop                     | type                         | default                  | description                                                             |
+| ------------------------ | ---------------------------- | ------------------------ | ----------------------------------------------------------------------- |
+| `children`               | `ReactNode`                  | -                        | Custom content replacing the code block                                 |
+| `value`                  | `unknown`                    | -                        | Tool output, rendered as formatted JSON                                 |
+| `label`                  | `ReactNode`                  | -                        | Section label. Strings and numbers render as a small uppercase label    |
+| `language`               | `string`                     | `'json'`                 | Language of the code block                                              |
+| `maxLines`               | `number`                     | root `maxLines`          | Lines shown before "Show more". `0` shows every line                    |
+| `isCodeWrapped`          | `boolean`                    | root `isCodeWrapped`     | Wraps long lines instead of scrolling them sideways                     |
+| `className`              | `string`                     | -                        | Additional CSS classes for the section column                           |
+| `classNames`             | `ElementSlots<SectionSlots>` | -                        | Additional CSS classes for the slots                                    |
+| `styles`                 | `ChatToolSectionStyles`      | -                        | Inline styles for the slots                                             |
+| `showMoreLabel`          | `string`                     | `'Show more'`            | Label of the "Show more" toggle                                         |
+| `showLessLabel`          | `string`                     | `'Show less'`            | Label of the "Show less" toggle                                         |
+| `copyAccessibilityLabel` | `string`                     | `'Copy code'`            | Accessibility label of the copy button                                  |
+| `markdownTextProps`      | `CodeBlockMarkdownTextProps` | root `markdownTextProps` | Props of the highlighted renderer                                       |
+| `onCopy`                 | `(text: string) => unknown`  | root `onCopy`            | Writes the code to the clipboard. The copy button renders only when set |
+| `...ViewProps`           | `ViewProps`                  | -                        | All React Native `View` props are supported                             |
+
+### ChatTool.Error
+
+| prop           | type                                          | default | description                                                          |
+| -------------- | --------------------------------------------- | ------- | -------------------------------------------------------------------- |
+| `children`     | `ReactNode`                                   | -       | Custom error content. Strings and numbers render in the danger color |
+| `errorText`    | `string`                                      | -       | Error message                                                        |
+| `label`        | `ReactNode`                                   | -       | Section label. Strings and numbers render as a small uppercase label |
+| `className`    | `string`                                      | -       | Additional CSS classes for the section column                        |
+| `classNames`   | `ElementSlots<Exclude<SectionSlots, 'code'>>` | -       | Additional CSS classes for the `container` and `label` slots         |
+| `styles`       | `Omit<ChatToolSectionStyles, 'code'>`         | -       | Inline styles for the `container` and `label` slots                  |
+| `...ViewProps` | `ViewProps`                                   | -       | All React Native `View` props are supported                          |
+
+### ChatTool.Approval
+
+Renders only in the `requires-action` state.
+
+| prop           | type        | default | description                                        |
+| -------------- | ----------- | ------- | -------------------------------------------------- |
+| `children`     | `ReactNode` | -       | Footer content, usually `ChatTool.ApprovalActions` |
+| `className`    | `string`    | -       | Additional CSS classes for the footer              |
+| `...ViewProps` | `ViewProps` | -       | All React Native `View` props are supported        |
+
+### ChatTool.ApprovalActions
+
+| prop           | type        | default | description                                               |
+| -------------- | ----------- | ------- | --------------------------------------------------------- |
+| `children`     | `ReactNode` | -       | Buttons, usually `ChatTool.Reject` and `ChatTool.Approve` |
+| `className`    | `string`    | -       | Additional CSS classes for the row                        |
+| `...ViewProps` | `ViewProps` | -       | All React Native `View` props are supported               |
+
+### ChatTool.Approve / ChatTool.Reject
+
+| prop                 | type              | default                     | description                                                |
+| -------------------- | ----------------- | --------------------------- | ---------------------------------------------------------- |
+| `children`           | `ReactNode`       | `'Approve'` / `'Reject'`    | Button label. Strings and numbers render in `Button.Label` |
+| `size`               | `ButtonSize`      | `'sm'`                      | Size of the button                                         |
+| `variant`            | `ButtonVariant`   | `'primary'` / `'secondary'` | Visual variant of the button                               |
+| `...ButtonRootProps` | `ButtonRootProps` | -                           | All heroui-native `Button` props are supported             |
+
+### ChatTool.Meta
+
+| prop           | type                                          | default | description                                 |
+| -------------- | --------------------------------------------- | ------- | ------------------------------------------- |
+| `toolCallId`   | `string`                                      | -       | Tool call id. Required                      |
+| `className`    | `string`                                      | -       | Additional CSS classes for the container    |
+| `classNames`   | `ElementSlots<MetaSlots>`                     | -       | Additional CSS classes for the slots        |
+| `styles`       | `{ container?: ViewStyle; text?: TextStyle }` | -       | Inline styles for the slots                 |
+| `...ViewProps` | `ViewProps`                                   | -       | All React Native `View` props are supported |
+
+#### ElementSlots\<MetaSlots>
+
+| prop        | type     | description         |
+| ----------- | -------- | ------------------- |
+| `container` | `string` | Footer row          |
+| `text`      | `string` | Tool call id `Text` |
+
+### ChatToolGroup
+
+| prop               | type                            | default | description                                                                |
+| ------------------ | ------------------------------- | ------- | -------------------------------------------------------------------------- |
+| `children`         | `ReactNode`                     | -       | Usually `ChatToolGroup.Trigger` followed by `ChatToolGroup.Content`        |
+| `isExpanded`       | `boolean`                       | -       | Controlled expanded state                                                  |
+| `defaultExpanded`  | `boolean`                       | `false` | Expanded state on mount, for uncontrolled usage                            |
+| `isDisabled`       | `boolean`                       | `false` | Disables the trigger. The content keeps its current state                  |
+| `isActive`         | `boolean`                       | `false` | Whether the trigger label shimmers                                         |
+| `stateKey`         | `string`                        | -       | Keeps the expanded state across row remounts in `ChatConversation.Content` |
+| `className`        | `string`                        | -       | Additional CSS classes for the card                                        |
+| `onExpandedChange` | `(isExpanded: boolean) => void` | -       | Called when the expanded state changes                                     |
+| `animation`        | `ChatToolRootAnimation`         | -       | Animation configuration. Same as the `ChatTool` root                       |
+| `...ViewProps`     | `ViewProps`                     | -       | All React Native `View` props are supported                                |
+
+### ChatToolGroup.Trigger
+
+Takes the same props as `ChatTool.Trigger`.
+
+### ChatToolGroup.Content
+
+| prop           | type                                            | default | description                                 |
+| -------------- | ----------------------------------------------- | ------- | ------------------------------------------- |
+| `children`     | `ReactNode`                                     | -       | Grouped `ChatTool`s                         |
+| `className`    | `string`                                        | -       | Additional CSS classes for the container    |
+| `classNames`   | `ElementSlots<GroupContentSlots>`               | -       | Additional CSS classes for the slots        |
+| `styles`       | `Partial<Record<GroupContentSlots, ViewStyle>>` | -       | Inline styles for the slots                 |
+| `animation`    | `ChatToolContentAnimation`                      | -       | Panel fade configuration                    |
+| `...ViewProps` | `ViewProps`                                     | -       | All React Native `View` props are supported |
+
+#### ElementSlots\<GroupContentSlots>
+
+| prop        | type     | description                                           |
+| ----------- | -------- | ----------------------------------------------------- |
+| `container` | `string` | Always-mounted clipping wrapper whose height animates |
+| `body`      | `string` | Column of tools, mounted only while expanded          |
+
+### useChatTool
+
+Returns the state of the enclosing `ChatTool`, for custom parts.
+
+| property            | type                                       | description                                                   |
+| ------------------- | ------------------------------------------ | ------------------------------------------------------------- |
+| `state`             | `ChatToolState`                            | Lifecycle state of the tool call                              |
+| `visualState`       | `ChatToolVisualState`                      | Visual state derived from `state` with `mapToolStateToVisual` |
+| `isActive`          | `boolean`                                  | Whether the trigger label shimmers                            |
+| `isExpandable`      | `boolean`                                  | Whether the card can expand                                   |
+| `isExpanded`        | `boolean`                                  | Whether the content is expanded                               |
+| `isDisabled`        | `boolean`                                  | Whether the trigger is disabled                               |
+| `maxLines`          | `number`                                   | Line clamp of the args and result                             |
+| `isCodeWrapped`     | `boolean`                                  | Whether long lines in the args and result wrap                |
+| `onCopy`            | `((text: string) => unknown) \| undefined` | Clipboard writer shared with the args and result              |
+| `markdownTextProps` | `CodeBlockMarkdownTextProps \| undefined`  | Highlighted-renderer props shared with the args and result    |
+| `setIsExpanded`     | `(isExpanded: boolean) => void`            | Expands or collapses the content                              |
+
+### useChatToolGroup
+
+Returns the state of the enclosing `ChatToolGroup`.
+
+| property        | type                            | description                        |
+| --------------- | ------------------------------- | ---------------------------------- |
+| `isActive`      | `boolean`                       | Whether the trigger label shimmers |
+| `isExpanded`    | `boolean`                       | Whether the content is expanded    |
+| `isDisabled`    | `boolean`                       | Whether the trigger is disabled    |
+| `setIsExpanded` | `(isExpanded: boolean) => void` | Expands or collapses the content   |

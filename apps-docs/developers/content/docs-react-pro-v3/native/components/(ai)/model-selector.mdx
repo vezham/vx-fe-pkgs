@@ -1,0 +1,632 @@
+---
+title: "ModelSelector"
+description: "Picks the model, and its reasoning effort, for an AI composer."
+sourceUrl: https://heroui.pro/docs/native/components/model-selector
+status: new
+---
+
+import { Callout, Tab, Tabs, NativeVideoPlayerView, NativeImageHeroView } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
+<NativeVideoPlayerView srcLight="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/model-selector-docs-light.mp4" srcDark="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native-pro/videos/model-selector-docs-dark.mp4" href="https://heroui.pro/docs/native/components/model-selector" linkLabel="Preview on HeroUI Pro" aria-label="ModelSelector preview" />
+
+Picks the model, and its reasoning effort, for an AI composer.
+
+## Import
+
+```tsx
+import { ModelSelector } from 'heroui-native-pro';
+
+```
+
+## Anatomy
+
+```tsx
+<ModelSelector models={models}>
+  <ModelSelector.Trigger />
+  <ModelSelector.Content>
+    <ModelSelector.Search />
+    <ModelSelector.List>
+      <ModelSelector.Group title="...">
+        <ModelSelector.Item model={model} />
+      </ModelSelector.Group>
+    </ModelSelector.List>
+    <ModelSelector.Effort />
+  </ModelSelector.Content>
+</ModelSelector>
+
+```
+
+* **ModelSelector**: Root that wraps heroui-native `Select`. Owns the selected model id, the effort level, the copy (`labels`), and the presentation. With no children it renders `Trigger` and `Content`.
+* **ModelSelector.Trigger**: Ghost `Button` with the selected model's icon, short name, and a chevron that turns as the content opens.
+* **ModelSelector.Content**: Renders `Select.Portal`, `Select.Overlay`, and `Select.Content` with the root's `presentation`: a popover anchored to the trigger or a bottom sheet. With no children it renders `List` and `Effort`.
+* **ModelSelector.Search**: Optional search field. It filters the list by model or provider name, ignoring case and diacritics.
+* **ModelSelector.List**: Scrollable list with a title. With no children it groups `models` by provider. Shows an empty state when a search matches nothing.
+* **ModelSelector.Group**: Optional titled section, such as one provider. Its title hides while a search leaves it empty.
+* **ModelSelector.Item**: One model row: icon, name, badge, `children` as trailing meta, and the check indicator. Screen readers read the badge, description, ratings, and context window as the row's hint.
+* **ModelSelector.Effort**: Optional slider over the selected model's effort levels. Max levels add a sheen; Ultra adds a glow and sparks. Hidden for models with fewer than two levels.
+
+## Usage
+
+### Basic usage
+
+With no children, the root renders the default trigger and content, grouped by provider.
+
+```tsx
+<ModelSelector models={models} defaultValue="claude-opus-5-5" />
+
+```
+
+### In a composer
+
+Place the selector in `PromptInput.ToolbarEnd`, before the send button. The popover opens above the trigger.
+
+```tsx
+<PromptInput.ToolbarEnd>
+  <ModelSelector
+    models={models}
+    defaultValue="claude-opus-5-5"
+    defaultEffort="ultra"
+  >
+    <ModelSelector.Trigger />
+    <ModelSelector.Content>
+      <ModelSelector.List>
+        {providers.map((provider) => (
+          <ModelSelector.Group key={provider} title={provider}>
+            {models
+              .filter((model) => model.provider === provider)
+              .map((model) => (
+                <ModelSelector.Item key={model.id} model={model} />
+              ))}
+          </ModelSelector.Group>
+        ))}
+      </ModelSelector.List>
+      <ModelSelector.Effort />
+    </ModelSelector.Content>
+  </ModelSelector>
+  <PromptInput.Send />
+</PromptInput.ToolbarEnd>
+
+```
+
+### Bottom sheet
+
+Set `presentation` on the root. `ModelSelector.Content` follows it. The sheet sizes to its content and the list scrolls inside it.
+
+```tsx
+<ModelSelector models={models} presentation="bottom-sheet" />
+
+```
+
+### Search
+
+`ModelSelector.Search` fixes the list height, so the content keeps its size while the search narrows the list. It does not focus on open by default; pass `autoFocus` to change that. The bottom sheet keeps the field above the keyboard.
+
+```tsx
+<ModelSelector models={moreModels} presentation="bottom-sheet">
+  <ModelSelector.Trigger />
+  <ModelSelector.Content>
+    <ModelSelector.Search />
+    <ModelSelector.List />
+    <ModelSelector.Effort />
+  </ModelSelector.Content>
+</ModelSelector>
+
+```
+
+### Row meta
+
+`ModelSelector.Item` children render after the name, such as a price. Screen readers read them after the name.
+
+```tsx
+<ModelSelector.Item model={model}>{prices[model.id]}</ModelSelector.Item>
+
+```
+
+### Effort levels
+
+Give a model `efforts` from lowest to highest. `tone: 'max'` adds a sheen and `tone: 'ultra'` adds a glow and sparks. Give Ultra to the last level, since it draws at the track end. A level's `description` shows under the slider and is read as the slider value. The note row keeps the height of the tallest description, so moving the slider never shifts the layout.
+
+```tsx
+const efforts: ModelSelectorEffortLevel[] = [
+  { id: 'low', label: 'Low' },
+  { id: 'medium', label: 'Medium' },
+  { id: 'high', label: 'High' },
+  {
+    id: 'max',
+    label: 'Max',
+    description: 'Max uses your usage limit faster.',
+    tone: 'max',
+  },
+  {
+    id: 'ultra',
+    label: 'Ultra',
+    description: 'Ultra uses your limit fastest.',
+    tone: 'ultra',
+  },
+];
+
+```
+
+### Controlled
+
+Control the model with `value` and `onChange`, and the level with `effort` and `onEffortChange`. When a picked model lacks the current level, the effort falls back to the model's `defaultEffort` (else its first level), and `onEffortChange` reports it. Switching back to a model that has the earlier level restores it.
+
+```tsx
+const [model, setModel] = useState('claude-opus-5-5');
+const [effort, setEffort] = useState('high');
+
+<ModelSelector
+  models={models}
+  value={model}
+  onChange={setModel}
+  effort={effort}
+  onEffortChange={setEffort}
+/>;
+
+```
+
+### Custom content
+
+Children of `ModelSelector.Effort` replace the Faster and Smarter row under the track. `title={null}` removes the list title.
+
+```tsx
+<ModelSelector models={models} defaultValue="claude-sonnet-5-5">
+  <ModelSelector.Trigger />
+  <ModelSelector.Content>
+    <ModelSelector.List title={null} />
+    <ModelSelector.Effort>
+      <Text className="text-xs text-muted">Quick</Text>
+      <Text className="text-xs text-muted">Thorough</Text>
+    </ModelSelector.Effort>
+  </ModelSelector.Content>
+</ModelSelector>
+
+```
+
+### Disabled
+
+Set `isDisabled` on a model to list it without letting it be picked. Set `isDisabled` on the root to disable the whole selector.
+
+```tsx
+<ModelSelector
+  models={models.map((model) =>
+    model.id === 'claude-fable-5-2' ? { ...model, isDisabled: true } : model
+  )}
+/>
+
+<ModelSelector models={models} isDisabled />
+
+```
+
+### Localization
+
+Every visible and spoken string comes from `labels`. Pass the entries to translate; the rest keep their English defaults.
+
+```tsx
+<ModelSelector
+  models={models}
+  labels={{
+    effort: 'Esfuerzo',
+    faster: 'Más rápido',
+    smarter: 'Más inteligente',
+    title: 'Modelos',
+    trigger: 'Modelo',
+    emptyTitle: (query) => `Ningún modelo coincide con “${query}”`,
+  }}
+/>
+
+```
+
+### Icons
+
+`icon` renders in a 16×16 slot in the trigger and the rows. Size it to fill its parent.
+
+```tsx
+const AnthropicLogo = () => (
+  <Svg width="100%" height="100%" viewBox="0 0 256 257">
+    <Path fill="#d97757" d="..." />
+  </Svg>
+);
+
+```
+
+## Example
+
+```tsx
+import { useToast } from 'heroui-native';
+import type {
+  ModelSelectorEffortLevel,
+  ModelSelectorModel,
+} from 'heroui-native-pro';
+import { ModelSelector, PromptInput } from 'heroui-native-pro';
+import { useState } from 'react';
+import { AnthropicLogo, OpenAILogo } from './logos';
+
+const EFFORTS: ModelSelectorEffortLevel[] = [
+  { id: 'low', label: 'Low' },
+  { id: 'medium', label: 'Medium' },
+  { id: 'high', label: 'High' },
+  {
+    id: 'max',
+    label: 'Max',
+    description: 'Max uses your usage limit faster.',
+    tone: 'max',
+  },
+  {
+    id: 'ultra',
+    label: 'Ultra',
+    description: 'Ultra uses your limit fastest.',
+    tone: 'ultra',
+  },
+];
+
+const MODELS: ModelSelectorModel[] = [
+  {
+    id: 'claude-fable-5-2',
+    name: 'Claude Fable 5.2',
+    shortName: 'Fable 5.2',
+    provider: 'Anthropic',
+    badge: 'New',
+    description: 'For demanding reasoning and long-horizon agentic work.',
+    icon: <AnthropicLogo />,
+    contextWindow: 1_000_000,
+    intelligence: 5,
+    speed: 2,
+    efforts: EFFORTS,
+    defaultEffort: 'medium',
+  },
+  {
+    id: 'claude-opus-5-5',
+    name: 'Claude Opus 5.5',
+    shortName: 'Opus 5.5',
+    provider: 'Anthropic',
+    description: 'Frontier intelligence for complex coding and agents.',
+    icon: <AnthropicLogo />,
+    contextWindow: 1_000_000,
+    intelligence: 5,
+    speed: 3,
+    efforts: EFFORTS,
+    defaultEffort: 'medium',
+  },
+  {
+    id: 'claude-sonnet-5-5',
+    name: 'Claude Sonnet 5.5',
+    shortName: 'Sonnet 5.5',
+    provider: 'Anthropic',
+    description: 'Balanced speed and intelligence for everyday work.',
+    icon: <AnthropicLogo />,
+    contextWindow: 1_000_000,
+    intelligence: 4,
+    speed: 4,
+    efforts: EFFORTS.slice(0, 4),
+    defaultEffort: 'medium',
+  },
+  {
+    id: 'gpt-6-1-sol',
+    name: 'GPT-6.1 Sol',
+    provider: 'OpenAI',
+    description: 'Near-Astra performance for complex work at a lower cost.',
+    icon: <OpenAILogo />,
+    contextWindow: 1_050_000,
+    intelligence: 4,
+    speed: 3,
+  },
+];
+
+const PROVIDERS = [...new Set(MODELS.map((model) => model.provider))];
+
+export default function Composer() {
+  const { toast } = useToast();
+  const [value, setValue] = useState('');
+
+  return (
+    <PromptInput
+      value={value}
+      onValueChange={setValue}
+      onSubmit={(text) => {
+        toast.show({ label: 'Sent', description: text });
+        setValue('');
+      }}
+    >
+      <PromptInput.Shell>
+        <PromptInput.Content>
+          <PromptInput.TextArea placeholder="Ask anything" />
+        </PromptInput.Content>
+        <PromptInput.Toolbar>
+          <PromptInput.ToolbarEnd>
+            <ModelSelector
+              models={MODELS}
+              defaultValue="claude-opus-5-5"
+              defaultEffort="ultra"
+            >
+              <ModelSelector.Trigger />
+              <ModelSelector.Content>
+                <ModelSelector.List>
+                  {PROVIDERS.map((provider) => (
+                    <ModelSelector.Group key={provider} title={provider}>
+                      {MODELS.filter(
+                        (model) => model.provider === provider
+                      ).map((model) => (
+                        <ModelSelector.Item key={model.id} model={model} />
+                      ))}
+                    </ModelSelector.Group>
+                  ))}
+                </ModelSelector.List>
+                <ModelSelector.Effort />
+              </ModelSelector.Content>
+            </ModelSelector>
+            <PromptInput.Send />
+          </PromptInput.ToolbarEnd>
+        </PromptInput.Toolbar>
+      </PromptInput.Shell>
+    </PromptInput>
+  );
+}
+
+```
+
+## API Reference
+
+### ModelSelector
+
+| prop                 | type                           | default                                                | description                                                                     |
+| -------------------- | ------------------------------ | ------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| `children`           | `ReactNode`                    | `Trigger` and `Content`                                | Trigger and content parts                                                       |
+| `models`             | `ModelSelectorModel[]`         | -                                                      | Models to pick from (required)                                                  |
+| `presentation`       | `'popover' \| 'bottom-sheet'`  | `'popover'`                                            | How the content is presented                                                    |
+| `value`              | `string`                       | -                                                      | Selected model id (controlled)                                                  |
+| `defaultValue`       | `string`                       | first enabled model                                    | Initial model id (uncontrolled)                                                 |
+| `effort`             | `string`                       | -                                                      | Selected effort level id (controlled)                                           |
+| `defaultEffort`      | `string`                       | selected model's `defaultEffort`, else its first level | Initial effort level id (uncontrolled)                                          |
+| `isOpen`             | `boolean`                      | -                                                      | Open state (controlled)                                                         |
+| `isDefaultOpen`      | `boolean`                      | -                                                      | Initial open state (uncontrolled)                                               |
+| `isDisabled`         | `boolean`                      | -                                                      | Disables the trigger                                                            |
+| `className`          | `string`                       | -                                                      | Additional CSS classes for the root                                             |
+| `labels`             | `Partial<ModelSelectorLabels>` | -                                                      | Replaces the visible and spoken copy, for example to localize it                |
+| `accessibilityLabel` | `string`                       | `labels.trigger`                                       | Names the trigger for screen readers. The trigger reads it, then the model name |
+| `onChange`           | `(value: string) => void`      | -                                                      | Called when the user picks a model                                              |
+| `onEffortChange`     | `(effort: string) => void`     | -                                                      | Called when the user moves the slider, and when the level falls back            |
+| `onOpenChange`       | `(open: boolean) => void`      | -                                                      | Called when the open state changes                                              |
+| `animation`          | `ModelSelectorRootAnimation`   | -                                                      | `'disable-all'` disables every animation of the selector and its parts          |
+| `...ViewProps`       | `ViewProps`                    | -                                                      | All standard React Native View props are supported                              |
+
+#### ModelSelectorModel
+
+| prop            | type                         | default | description                                                            |
+| --------------- | ---------------------------- | ------- | ---------------------------------------------------------------------- |
+| `id`            | `string`                     | -       | Stable identifier, used as the value (required)                        |
+| `name`          | `string`                     | -       | Full name, shown in the rows (required)                                |
+| `shortName`     | `string`                     | `name`  | Name shown in the trigger                                              |
+| `provider`      | `string`                     | -       | Groups the default list; models without one are listed without a title |
+| `description`   | `string`                     | -       | Read in the row's accessibility hint                                   |
+| `badge`         | `string`                     | -       | Short label after the name, such as `"New"`                            |
+| `icon`          | `ReactNode`                  | -       | Provider logo, laid out in a 16×16 slot                                |
+| `contextWindow` | `number`                     | -       | Context window in tokens, read in the hint as "1 million"              |
+| `intelligence`  | `number`                     | -       | Rating from 1 to 5, read in the hint                                   |
+| `speed`         | `number`                     | -       | Rating from 1 to 5, read in the hint                                   |
+| `efforts`       | `ModelSelectorEffortLevel[]` | -       | Levels from lowest to highest. Fewer than two hides the slider         |
+| `defaultEffort` | `string`                     | -       | Level used when the current one is not one of this model's levels      |
+| `isDisabled`    | `boolean`                    | -       | Whether the model is listed but cannot be picked                       |
+
+#### ModelSelectorEffortLevel
+
+| prop          | type               | default | description                                                |
+| ------------- | ------------------ | ------- | ---------------------------------------------------------- |
+| `id`          | `string`           | -       | Stable identifier, reported by `onEffortChange` (required) |
+| `label`       | `string`           | -       | Visible level name, such as `"High"` (required)            |
+| `description` | `string`           | -       | Usage note under the slider; read as the slider value      |
+| `tone`        | `'max' \| 'ultra'` | -       | `'max'` adds a sheen; `'ultra'` adds a glow and sparks     |
+
+#### ModelSelectorLabels
+
+| prop                 | type                                     | default                                       | description                                          |
+| -------------------- | ---------------------------------------- | --------------------------------------------- | ---------------------------------------------------- |
+| `contextWindow`      | `string`                                 | `'context window'`                            | Text after the spoken context window size            |
+| `effort`             | `string`                                 | `'Effort'`                                    | Slider label                                         |
+| `emptyHint`          | `string`                                 | `'Try a model or provider name.'`             | Second line of the empty search state                |
+| `emptyTitle`         | `(query: string) => string`              | `` (query) => `No models match “${query}”` `` | First line of the empty search state, also announced |
+| `faster`             | `string`                                 | `'Faster'`                                    | Start end of the slider                              |
+| `intelligence`       | `string`                                 | `'Intelligence'`                              | Intelligence rating label                            |
+| `rating`             | `(value: number, max: number) => string` | `` (value, max) => `${value} of ${max}` ``    | Spoken rating                                        |
+| `searchPlaceholder`  | `string`                                 | `'Search models'`                             | Search placeholder and accessibility label           |
+| `smarter`            | `string`                                 | `'Smarter'`                                   | End of the slider                                    |
+| `speed`              | `string`                                 | `'Speed'`                                     | Speed rating label                                   |
+| `title`              | `string`                                 | `'Models'`                                    | Text above the list                                  |
+| `trigger`            | `string`                                 | `'Model'`                                     | Names the trigger for screen readers                 |
+| `speakContextWindow` | `(tokens: number) => string`             | long English notation, such as `"1 million"`  | Spoken context window size                           |
+
+#### ModelSelectorRootAnimation
+
+Animation configuration for the root. Can be:
+
+* `'disable-all'`: Disable all animations, including the trigger chevron, the content, and the effort slider
+* `undefined`: Use default animations
+
+### ModelSelector.Trigger
+
+| prop                 | type              | default                       | description                                    |
+| -------------------- | ----------------- | ----------------------------- | ---------------------------------------------- |
+| `children`           | `ReactNode`       | icon, short name, and chevron | Replaces the trigger content                   |
+| `variant`            | `ButtonVariant`   | `'ghost'`                     | heroui-native `Button` variant                 |
+| `size`               | `ButtonSize`      | `'sm'`                        | heroui-native `Button` size. `sm` is 32px tall |
+| `hitSlop`            | `Insets`          | `6` on each side              | Extends the touch target to 44pt               |
+| `isDisabled`         | `boolean`         | root `isDisabled`             | Whether the trigger is disabled                |
+| `className`          | `string`          | -                             | Additional CSS classes                         |
+| `accessibilityLabel` | `string`          | `'{label}, {model name}'`     | Screen reader label                            |
+| `...ButtonRootProps` | `ButtonRootProps` | -                             | heroui-native `Button` props                   |
+
+### ModelSelector.Content
+
+The root's `presentation` decides which `Select.Content` props apply.
+
+| prop                        | type                                             | default             | description                                                  |
+| --------------------------- | ------------------------------------------------ | ------------------- | ------------------------------------------------------------ |
+| `children`                  | `ReactNode`                                      | `List` and `Effort` | Search, list, and effort parts                               |
+| `placement`                 | `'top' \| 'bottom' \| 'left' \| 'right'`         | `'top'`             | Popover placement                                            |
+| `align`                     | `'start' \| 'center' \| 'end'`                   | `'end'`             | Popover alignment                                            |
+| `width`                     | `number \| 'trigger' \| 'content-fit' \| 'full'` | `288`               | Popover width                                                |
+| `detents`                   | `SheetDetent[]`                                  | `['auto']`          | Bottom-sheet detents. `'auto'` sizes to the content          |
+| `scrollableRef`             | `RefObject`                                      | the list            | Bottom-sheet scrollable                                      |
+| `className`                 | `string`                                         | -                   | Additional CSS classes for the popover                       |
+| `contentContainerClassName` | `string`                                         | -                   | Additional CSS classes for the bottom-sheet content          |
+| `portalProps`               | `Omit<SelectPortalProps, 'children'>`            | -                   | Props for `Select.Portal`                                    |
+| `overlayProps`              | `SelectOverlayProps`                             | -                   | Props for `Select.Overlay`                                   |
+| `...SelectContentProps`     | `SelectContentProps`                             | -                   | heroui-native `Select.Content` props, without `presentation` |
+
+### ModelSelector.Search
+
+| prop                  | type                    | default                    | description                                                       |
+| --------------------- | ----------------------- | -------------------------- | ----------------------------------------------------------------- |
+| `children`            | `ReactNode`             | icon, input, clear button  | Replaces the default `SearchField` composition                    |
+| `placeholder`         | `string`                | `labels.searchPlaceholder` | Placeholder of the default input                                  |
+| `autoFocus`           | `boolean`               | `false`                    | Whether the default input focuses when the content opens          |
+| `className`           | `string`                | -                          | Additional CSS classes                                            |
+| `inputProps`          | `SearchFieldInputProps` | -                          | Props for the default `SearchField.Input` (`secondary` variant)   |
+| `...SearchFieldProps` | `SearchFieldProps`      | -                          | heroui-native `SearchField` props, without `value` and `onChange` |
+
+`placeholder`, `autoFocus`, and `inputProps` apply only to the default input.
+
+### ModelSelector.List
+
+| prop                           | type                                      | default            | description                                              |
+| ------------------------------ | ----------------------------------------- | ------------------ | -------------------------------------------------------- |
+| `children`                     | `ReactNode`                               | models by provider | Groups and items                                         |
+| `title`                        | `ReactNode`                               | `labels.title`     | Text above the list. `null` removes it                   |
+| `keyboardShouldPersistTaps`    | `'always' \| 'never' \| 'handled'`        | `'handled'`        | Keeps a row press to one tap while the keyboard is open  |
+| `showsVerticalScrollIndicator` | `boolean`                                 | `false`            | Whether the scroll indicator shows                       |
+| `className`                    | `string`                                  | -                  | Additional CSS classes for the scroll view               |
+| `classNames`                   | `ElementSlots<ListSlots>`                 | -                  | Additional CSS classes for the slots                     |
+| `styles`                       | `{ title?: TextStyle; list?: ViewStyle }` | -                  | Styles for the slots                                     |
+| `...ScrollViewProps`           | `ScrollViewProps`                         | -                  | All standard React Native ScrollView props are supported |
+
+#### `ElementSlots<ListSlots>`
+
+| prop    | type     | description         |
+| ------- | -------- | ------------------- |
+| `title` | `string` | Text above the list |
+| `list`  | `string` | Scroll view         |
+
+#### `styles`
+
+| prop    | type        | description         |
+| ------- | ----------- | ------------------- |
+| `title` | `TextStyle` | Text above the list |
+| `list`  | `ViewStyle` | Scroll view         |
+
+### ModelSelector.Group
+
+| prop           | type                                           | default | description                                        |
+| -------------- | ---------------------------------------------- | ------- | -------------------------------------------------- |
+| `children`     | `ReactNode`                                    | -       | The group's `ModelSelector.Item`s                  |
+| `title`        | `ReactNode`                                    | -       | Group heading, such as the provider name           |
+| `className`    | `string`                                       | -       | Additional CSS classes for the container           |
+| `classNames`   | `ElementSlots<GroupSlots>`                     | -       | Additional CSS classes for the slots               |
+| `styles`       | `{ container?: ViewStyle; title?: TextStyle }` | -       | Styles for the slots                               |
+| `...ViewProps` | `ViewProps`                                    | -       | All standard React Native View props are supported |
+
+#### `ElementSlots<GroupSlots>`
+
+| prop        | type     | description   |
+| ----------- | -------- | ------------- |
+| `container` | `string` | Group column  |
+| `title`     | `string` | Group heading |
+
+#### `styles`
+
+| prop        | type        | description   |
+| ----------- | ----------- | ------------- |
+| `container` | `ViewStyle` | Group column  |
+| `title`     | `TextStyle` | Group heading |
+
+### ModelSelector.Item
+
+| prop                 | type                                                                              | default                                         | description                                                                             |
+| -------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `children`           | `ReactNode`                                                                       | -                                               | Trailing meta after the name, such as a price                                           |
+| `model`              | `ModelSelectorModel`                                                              | -                                               | The model this row picks (required)                                                     |
+| `className`          | `string`                                                                          | -                                               | Additional CSS classes for the row                                                      |
+| `classNames`         | `ElementSlots<ItemSlots>`                                                         | -                                               | Additional CSS classes for the slots                                                    |
+| `styles`             | `{ container?: ViewStyle; icon?: ViewStyle; name?: TextStyle; meta?: TextStyle }` | -                                               | Styles for the slots                                                                    |
+| `accessibilityLabel` | `string`                                                                          | model name and meta                             | Screen reader label                                                                     |
+| `accessibilityHint`  | `string`                                                                          | badge, description, ratings, and context window | Screen reader hint                                                                      |
+| `...SelectItemProps` | `SelectItemProps`                                                                 | -                                               | heroui-native `Select.Item` props, without `value`, `label`, `disabled`, and `children` |
+
+#### `ElementSlots<ItemSlots>`
+
+| prop        | type     | description                                                        |
+| ----------- | -------- | ------------------------------------------------------------------ |
+| `container` | `string` | Row                                                                |
+| `icon`      | `string` | 16×16 icon slot                                                    |
+| `name`      | `string` | Model name                                                         |
+| `badge`     | `string` | Badge `Chip`                                                       |
+| `meta`      | `string` | Trailing meta text                                                 |
+| `indicator` | `string` | 16×16 check slot, reserved on every row so badges and meta line up |
+
+#### `styles`
+
+| prop        | type        | description        |
+| ----------- | ----------- | ------------------ |
+| `container` | `ViewStyle` | Row                |
+| `icon`      | `ViewStyle` | Icon slot          |
+| `name`      | `TextStyle` | Model name         |
+| `meta`      | `TextStyle` | Trailing meta text |
+
+### ModelSelector.Effort
+
+| prop              | type                           | default            | description                                                                   |
+| ----------------- | ------------------------------ | ------------------ | ----------------------------------------------------------------------------- |
+| `children`        | `ReactNode`                    | Faster and Smarter | Replaces the row under the track. `null` removes it                           |
+| `isDisabled`      | `boolean`                      | `false`            | Whether the slider is disabled. Disabled sliders show no effects              |
+| `showOuterSparks` | `boolean`                      | `true`             | Shows Ultra's particles outside the track; in-track effects stay              |
+| `className`       | `string`                       | -                  | Additional CSS classes for the slider                                         |
+| `classNames`      | `ElementSlots<EffortSlots>`    | -                  | Additional CSS classes for the slots                                          |
+| `animation`       | `ModelSelectorEffortAnimation` | -                  | Step timing and effect durations                                              |
+| `...SliderProps`  | `SliderProps`                  | -                  | heroui-native `Slider` props, without the value, range, and `animation` props |
+
+#### `ElementSlots<EffortSlots>`
+
+| prop        | type     | description                                           |
+| ----------- | -------- | ----------------------------------------------------- |
+| `separator` | `string` | `Separator` above the slider, between list and slider |
+| `header`    | `string` | Row with the label and the level name                 |
+| `label`     | `string` | Slider label                                          |
+| `value`     | `string` | Active level name                                     |
+| `body`      | `string` | Track and the row under it                            |
+| `track`     | `string` | Track                                                 |
+| `fill`      | `string` | Fill up to the thumb                                  |
+| `thumb`     | `string` | Thumb container                                       |
+| `thumbKnob` | `string` | Thumb knob                                            |
+| `glow`      | `string` | Ultra glow around the track                           |
+| `ends`      | `string` | Row under the track                                   |
+| `hint`      | `string` | Note row under the slider                             |
+
+#### ModelSelectorEffortAnimation
+
+Animation configuration for the effort slider. Can be:
+
+* `false` or `'disabled'`: Levels snap and the Max and Ultra effects stay still
+* `true` or `undefined`: Use default animations
+* `object`: Custom animation configuration
+
+Reduced motion also snaps the levels and stops the effects.
+
+| prop                | type                    | default                                                      | description                                      |
+| ------------------- | ----------------------- | ------------------------------------------------------------ | ------------------------------------------------ |
+| `state`             | `'disabled' \| boolean` | -                                                            | Disable animations while customizing properties  |
+| `step.timingConfig` | `WithTimingConfig`      | `{ duration: 200, easing: Easing.bezier(0.23, 1, 0.32, 1) }` | Thumb and fill travel between levels             |
+| `sheen.duration`    | `number`                | `8000`                                                       | Length of one Max sheen pass and its rest, in ms |
+| `glow.duration`     | `number`                | `10000`                                                      | Length of one Ultra glow breath, in ms           |
+
+### useModelSelector
+
+Reads the root state inside any `ModelSelector` part.
+
+| property       | type                              | description                                                       |
+| -------------- | --------------------------------- | ----------------------------------------------------------------- |
+| `models`       | `ModelSelectorModel[]`            | Models to pick from                                               |
+| `model`        | `ModelSelectorModel \| undefined` | Selected model                                                    |
+| `effort`       | `string \| null`                  | Selected effort level id, or `null` when the model has no efforts |
+| `setEffort`    | `(effort: string) => void`        | Picks an effort level                                             |
+| `labels`       | `ModelSelectorLabels`             | Resolved copy                                                     |
+| `label`        | `string`                          | Accessibility label of the trigger, before the model name         |
+| `presentation` | `'popover' \| 'bottom-sheet'`     | How the content is presented                                      |
