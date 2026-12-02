@@ -7,8 +7,8 @@ import { useSignInMagicLink } from '@vezham/auth-ui-react/plugins/magic-link'
 import { Card, type CardProps } from '@vezham/react-v3'
 
 import { AuthCard } from '../../auth-card'
-import { getAuthEmailValidators, useAuthForm } from '../../auth-form'
 import { AuthSocialOptions } from '../../auth-social-options'
+import { EmailOnlyField, useEmailOnlyForm } from '../../email-only-form'
 import { useAuthPending } from '../../lib/auth-activity'
 import type { SocialLayout } from '../../provider-buttons'
 import { SignUpPrompt } from '../../sign-up-prompt'
@@ -62,14 +62,14 @@ export const MagicLink = ({
 
   const isPending = useAuthPending()
 
-  const form = useAuthForm({
-    defaultValues: { email: getSsoFallbackEmail() },
-    onSubmit: async ({ value }) =>
+  const form = useEmailOnlyForm(
+    email =>
       signInMagicLink({
-        email: value.email,
+        email,
         callbackURL: getAuthCallbackURL(baseURL, redirectTo)
-      })
-  })
+      }),
+    getSsoFallbackEmail()
+  )
 
   const showSeparator = !!socialProviders?.length
 
@@ -94,17 +94,12 @@ export const MagicLink = ({
           <form.AuthFormRoot
             className="flex flex-col gap-4"
             serverErrorMessage={localization.errors.generic}>
-            <form.AppField
-              name="email"
-              validators={getAuthEmailValidators(localization.auth)}>
-              {field => (
-                <field.AuthFormEmailField
-                  isDisabled={isPending}
-                  labels={localization.auth}
-                  variant={variant}
-                />
-              )}
-            </form.AppField>
+            <EmailOnlyField
+              form={form}
+              isDisabled={isPending}
+              labels={localization.auth}
+              variant={variant}
+            />
 
             <form.AuthFormServerError />
 

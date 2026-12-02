@@ -5,9 +5,7 @@ import {
   isPasswordCompromisedError
 } from '@vezham/auth-ui-core'
 import { useAuth, useResetPassword } from '@vezham/auth-ui-react'
-import { Eye, EyeClosed as EyeSlash } from '@vezham/icons-react'
 import {
-  Button,
   Card,
   type CardProps,
   FieldError,
@@ -24,6 +22,7 @@ import {
   getAuthConfirmPasswordValidators,
   getAuthPasswordValidators
 } from './password-validation'
+import { PasswordVisibilityToggle } from './password-visibility-toggle'
 import { RememberPasswordFooter } from './remember-password-footer'
 
 export type ResetPasswordProps = {
@@ -149,27 +148,14 @@ export const ResetPassword = ({ className, variant }: ResetPasswordProps) => {
                         required
                       />
 
-                      <InputGroup.Suffix className="px-0">
-                        <Button
-                          isIconOnly
-                          aria-label={
-                            isPasswordVisible
-                              ? localization.auth.hidePassword
-                              : localization.auth.showPassword
-                          }
-                          size="sm"
-                          variant="ghost"
-                          onPress={() =>
-                            setIsPasswordVisible(!isPasswordVisible)
-                          }
-                          isDisabled={isPending}>
-                          {isPasswordVisible ? (
-                            <EyeSlash size={16} />
-                          ) : (
-                            <Eye size={16} />
-                          )}
-                        </Button>
-                      </InputGroup.Suffix>
+                      <PasswordVisibilityToggle
+                        isDisabled={isPending}
+                        isVisible={isPasswordVisible}
+                        labels={localization.auth}
+                        onVisibilityChange={() =>
+                          setIsPasswordVisible(!isPasswordVisible)
+                        }
+                      />
                     </InputGroup>
 
                     {isCompromised ? (
@@ -222,29 +208,14 @@ export const ResetPassword = ({ className, variant }: ResetPasswordProps) => {
                         name="confirmPassword"
                       />
 
-                      <InputGroup.Suffix className="px-0">
-                        <Button
-                          isIconOnly
-                          aria-label={
-                            isConfirmPasswordVisible
-                              ? localization.auth.hidePassword
-                              : localization.auth.showPassword
-                          }
-                          size="sm"
-                          variant="ghost"
-                          onPress={() =>
-                            setIsConfirmPasswordVisible(
-                              !isConfirmPasswordVisible
-                            )
-                          }
-                          isDisabled={isPending}>
-                          {isConfirmPasswordVisible ? (
-                            <EyeSlash size={16} />
-                          ) : (
-                            <Eye size={16} />
-                          )}
-                        </Button>
-                      </InputGroup.Suffix>
+                      <PasswordVisibilityToggle
+                        isDisabled={isPending}
+                        isVisible={isConfirmPasswordVisible}
+                        labels={localization.auth}
+                        onVisibilityChange={() =>
+                          setIsConfirmPasswordVisible(!isConfirmPasswordVisible)
+                        }
+                      />
                     </InputGroup>
 
                     <field.AuthFormFieldError />

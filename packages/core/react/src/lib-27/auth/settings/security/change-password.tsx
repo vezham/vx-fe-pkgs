@@ -20,7 +20,6 @@ import {
   useSession
 } from '@vezham/auth-ui-react'
 import { useRequestPasswordResetOtp } from '@vezham/auth-ui-react/plugins/email-otp'
-import { Eye, EyeClosed as EyeSlash } from '@vezham/icons-react'
 import {
   Button,
   Card,
@@ -41,6 +40,8 @@ import { getAuthCaptcha } from '../../lib/auth-activity'
 import { RECOVERY_EMAIL_STORAGE_KEY } from '../../lib/recovery-email'
 import { OpenEmailButton } from '../../open-email-button'
 import { PasswordStrengthMeter } from '../../password-strength-meter'
+import { validateAuthPassword } from '../../password-validation'
+import { PasswordVisibilityToggle } from '../../password-visibility-toggle'
 
 export type ChangePasswordProps = {
   className?: string
@@ -292,27 +293,14 @@ const ChangePasswordFields = ({
                       type={isCurrentPasswordVisible ? 'text' : 'password'}
                     />
 
-                    <InputGroup.Suffix className="px-0">
-                      <Button
-                        isIconOnly
-                        aria-label={
-                          isCurrentPasswordVisible
-                            ? localization.auth.hidePassword
-                            : localization.auth.showPassword
-                        }
-                        size="sm"
-                        variant="ghost"
-                        onPress={() =>
-                          setIsCurrentPasswordVisible(!isCurrentPasswordVisible)
-                        }
-                        isDisabled={isPending}>
-                        {isCurrentPasswordVisible ? (
-                          <EyeSlash size={16} />
-                        ) : (
-                          <Eye size={16} />
-                        )}
-                      </Button>
-                    </InputGroup.Suffix>
+                    <PasswordVisibilityToggle
+                      isDisabled={isPending}
+                      isVisible={isCurrentPasswordVisible}
+                      labels={localization.auth}
+                      onVisibilityChange={() =>
+                        setIsCurrentPasswordVisible(!isCurrentPasswordVisible)
+                      }
+                    />
                   </InputGroup>
 
                   {!session && (
@@ -328,19 +316,11 @@ const ChangePasswordFields = ({
               name="newPassword"
               validators={{
                 onChange: ({ value }) =>
-                  validateStringLength(value, {
-                    maxLength: emailAndPassword?.maxPasswordLength,
-                    maxLengthMessage: localization.auth.tooLong.replace(
-                      '{{max}}',
-                      String(emailAndPassword?.maxPasswordLength)
-                    ),
-                    minLength: emailAndPassword?.minPasswordLength,
-                    minLengthMessage: localization.auth.tooShort.replace(
-                      '{{min}}',
-                      String(emailAndPassword?.minPasswordLength)
-                    ),
-                    requiredMessage: localization.auth.fieldRequired
-                  })
+                  validateAuthPassword(
+                    value,
+                    emailAndPassword,
+                    localization.auth
+                  )
               }}>
               {field => {
                 const isInvalid =
@@ -374,27 +354,14 @@ const ChangePasswordFields = ({
                         required
                       />
 
-                      <InputGroup.Suffix className="px-0">
-                        <Button
-                          isIconOnly
-                          aria-label={
-                            isNewPasswordVisible
-                              ? localization.auth.hidePassword
-                              : localization.auth.showPassword
-                          }
-                          size="sm"
-                          variant="ghost"
-                          onPress={() =>
-                            setIsNewPasswordVisible(!isNewPasswordVisible)
-                          }
-                          isDisabled={isPending}>
-                          {isNewPasswordVisible ? (
-                            <EyeSlash size={16} />
-                          ) : (
-                            <Eye size={16} />
-                          )}
-                        </Button>
-                      </InputGroup.Suffix>
+                      <PasswordVisibilityToggle
+                        isDisabled={isPending}
+                        isVisible={isNewPasswordVisible}
+                        labels={localization.auth}
+                        onVisibilityChange={() =>
+                          setIsNewPasswordVisible(!isNewPasswordVisible)
+                        }
+                      />
                     </InputGroup>
 
                     {!session && (
@@ -421,19 +388,11 @@ const ChangePasswordFields = ({
                 validators={{
                   onChangeListenTo: ['newPassword'],
                   onChange: ({ fieldApi, value }) =>
-                    validateStringLength(value, {
-                      maxLength: emailAndPassword?.maxPasswordLength,
-                      maxLengthMessage: localization.auth.tooLong.replace(
-                        '{{max}}',
-                        String(emailAndPassword?.maxPasswordLength)
-                      ),
-                      minLength: emailAndPassword?.minPasswordLength,
-                      minLengthMessage: localization.auth.tooShort.replace(
-                        '{{min}}',
-                        String(emailAndPassword?.minPasswordLength)
-                      ),
-                      requiredMessage: localization.auth.fieldRequired
-                    }) ??
+                    validateAuthPassword(
+                      value,
+                      emailAndPassword,
+                      localization.auth
+                    ) ??
                     validateMatchingValue(
                       value,
                       fieldApi.form.getFieldValue('newPassword'),
@@ -470,29 +429,14 @@ const ChangePasswordFields = ({
                         required
                       />
 
-                      <InputGroup.Suffix className="px-0">
-                        <Button
-                          isIconOnly
-                          aria-label={
-                            isConfirmPasswordVisible
-                              ? localization.auth.hidePassword
-                              : localization.auth.showPassword
-                          }
-                          size="sm"
-                          variant="ghost"
-                          onPress={() =>
-                            setIsConfirmPasswordVisible(
-                              !isConfirmPasswordVisible
-                            )
-                          }
-                          isDisabled={isPending}>
-                          {isConfirmPasswordVisible ? (
-                            <EyeSlash size={16} />
-                          ) : (
-                            <Eye size={16} />
-                          )}
-                        </Button>
-                      </InputGroup.Suffix>
+                      <PasswordVisibilityToggle
+                        isDisabled={isPending}
+                        isVisible={isConfirmPasswordVisible}
+                        labels={localization.auth}
+                        onVisibilityChange={() =>
+                          setIsConfirmPasswordVisible(!isConfirmPasswordVisible)
+                        }
+                      />
                     </InputGroup>
 
                     {!session && (

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import type { useAuth } from '@vezham/auth-ui-react'
 import { Card, type CardProps, cn } from '@vezham/react-v3'
 
-import { getAuthEmailValidators, useAuthForm } from './auth-form'
+import { EmailOnlyField, useEmailOnlyForm } from './email-only-form'
 import { RememberPasswordFooter } from './remember-password-footer'
 
 export const ForgotPasswordForm = ({
@@ -27,10 +27,7 @@ export const ForgotPasswordForm = ({
   submitLabel: string
   variant?: CardProps['variant']
 }) => {
-  const form = useAuthForm({
-    defaultValues: { email: '' },
-    onSubmit: async ({ value }) => onSubmit(value.email)
-  })
+  const form = useEmailOnlyForm(onSubmit)
 
   return (
     <Card
@@ -46,17 +43,12 @@ export const ForgotPasswordForm = ({
           <form.AuthFormRoot
             className="flex flex-col gap-4"
             serverErrorMessage={localization.errors.generic}>
-            <form.AppField
-              name="email"
-              validators={getAuthEmailValidators(localization.auth)}>
-              {field => (
-                <field.AuthFormEmailField
-                  isDisabled={isPending}
-                  labels={localization.auth}
-                  variant={variant}
-                />
-              )}
-            </form.AppField>
+            <EmailOnlyField
+              form={form}
+              isDisabled={isPending}
+              labels={localization.auth}
+              variant={variant}
+            />
             {serverErrorBeforeSubmit && <form.AuthFormServerError />}
             {captcha && <div className="flex justify-center">{captcha}</div>}
             <form.AuthFormSubmitButton
