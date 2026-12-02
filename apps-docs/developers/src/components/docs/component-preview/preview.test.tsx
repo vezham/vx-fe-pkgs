@@ -1259,6 +1259,19 @@ describe('local component previews', () => {
         'npm install -D typescript vitest'
       )
     )
+    fireEvent.click(screen.getByRole('button', { name: 'Show controls' }))
+    fireEvent.click(screen.getByRole('switch', { name: 'dev' }))
+    await waitFor(() =>
+      expect(screen.getByRole('tabpanel', { name: 'npm' })).toHaveTextContent(
+        'npm install typescript vitest'
+      )
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
+    await waitFor(() =>
+      expect(screen.getByRole('tabpanel', { name: 'npm' })).toHaveTextContent(
+        'npm install -D typescript vitest'
+      )
+    )
   })
 
   it('renders the packaged manager logos in shared install tabs', async () => {

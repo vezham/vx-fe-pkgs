@@ -2449,6 +2449,22 @@ describe('preview controls', () => {
     expect(code.match(/\{\.\.\.svgProps\}/g)).toHaveLength(5)
     expect(code).toContain('layout="list"')
   })
+  it.each([
+    ['pro-data-grid-sticky-header', 'stickyHeader'],
+    ['pro-drop-zone-multiple-files', 'multiple'],
+    ['pro-app-layout-resizable-aside', 'asideResizable']
+  ])('can disable an initially enabled %s control', async (name, prop) => {
+    const entry = additionalControls[name]
+    const source = (await entry.source()).default
+    const initial = getInitialControlValues(entry.controls)
+    expect(initial[prop]).toBe(true)
+    const code = renderDemoSource(source, entry.controls, {
+      ...initial,
+      [prop]: false
+    })
+    expect(code).toContain(`${prop}={false}`)
+    expect(syntaxErrors(code, name)).toEqual([])
+  })
   it('keeps nested render-function props in generated JSX', () => {
     const code = renderDemoSource(
       'export function Demo(props: Props) { return <Separator {...props} render={(renderProps) => <div {...renderProps} />} />; }',
