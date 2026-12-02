@@ -1,16 +1,10 @@
 import type { ComponentType } from 'react'
 
-import { Eye, EyeClosed as EyeSlash } from '@vezham/icons-react'
-import {
-  Button,
-  type CardProps,
-  InputGroup,
-  Label,
-  TextField
-} from '@vezham/react-v3'
+import { type CardProps, InputGroup, Label, TextField } from '@vezham/react-v3'
 
 import { isAuthFormFieldInvalid } from './auth-form'
 import { PasswordStrengthMeter } from './password-strength-meter'
+import { PasswordVisibilityToggle } from './password-visibility-toggle'
 
 export type AuthPasswordField<Value> = {
   AuthFormFieldError: ComponentType
@@ -58,17 +52,12 @@ export const NewPasswordField = ({
         placeholder={labels.newPasswordPlaceholder}
         type={isVisible ? 'text' : 'password'}
       />
-      <InputGroup.Suffix className="px-0">
-        <Button
-          isIconOnly
-          aria-label={isVisible ? labels.hidePassword : labels.showPassword}
-          size="sm"
-          variant="ghost"
-          onPress={onVisibilityChange}
-          isDisabled={isDisabled}>
-          {isVisible ? <EyeSlash size={16} /> : <Eye size={16} />}
-        </Button>
-      </InputGroup.Suffix>
+      <PasswordVisibilityToggle
+        isDisabled={isDisabled}
+        isVisible={isVisible}
+        labels={labels}
+        onVisibilityChange={onVisibilityChange}
+      />
     </InputGroup>
     <field.AuthFormFieldError />
     <PasswordStrengthMeter password={field.state.value} />

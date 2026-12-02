@@ -11,7 +11,6 @@ import {
   getAuthLinkURL,
   isPasswordCompromisedError,
   validateEmailAddress,
-  validateMatchingValue,
   validateStringLength
 } from '@vezham/auth-ui-core'
 import {
@@ -20,9 +19,7 @@ import {
   useFetchOptions,
   useSignUpEmail
 } from '@vezham/auth-ui-react'
-import { Eye, EyeClosed as EyeSlash } from '@vezham/icons-react'
 import {
-  Button,
   Card,
   type CardProps,
   Description,
@@ -43,9 +40,10 @@ import {
 import { FieldSeparator } from './field-separator'
 import { PasswordStrengthMeter } from './password-strength-meter'
 import {
-  getAuthPasswordValidators,
-  validateAuthPassword
+  getAuthConfirmPasswordValidators,
+  getAuthPasswordValidators
 } from './password-validation'
+import { PasswordVisibilityToggle } from './password-visibility-toggle'
 import { ProviderButtons, type SocialLayout } from './provider-buttons'
 
 export type SignUpProps = {
@@ -267,17 +265,12 @@ const SignUpPasswordField = ({
         name="password"
         required
       />
-      <InputGroup.Suffix className="px-0">
-        <Button
-          isIconOnly
-          aria-label={isVisible ? labels.hidePassword : labels.showPassword}
-          size="sm"
-          variant="ghost"
-          onPress={onVisibilityChange}
-          isDisabled={isDisabled}>
-          {isVisible ? <EyeSlash size={16} /> : <Eye size={16} />}
-        </Button>
-      </InputGroup.Suffix>
+      <PasswordVisibilityToggle
+        isDisabled={isDisabled}
+        isVisible={isVisible}
+        labels={labels}
+        onVisibilityChange={onVisibilityChange}
+      />
     </InputGroup>
     {isCompromised ? (
       <FieldError>{labels.passwordCompromised}</FieldError>
@@ -329,17 +322,12 @@ const SignUpConfirmPasswordField = ({
         type={isVisible ? 'text' : 'password'}
         required
       />
-      <InputGroup.Suffix className="px-0">
-        <Button
-          isIconOnly
-          aria-label={isVisible ? labels.hidePassword : labels.showPassword}
-          size="sm"
-          variant="ghost"
-          onPress={onVisibilityChange}
-          isDisabled={isDisabled}>
-          {isVisible ? <EyeSlash size={16} /> : <Eye size={16} />}
-        </Button>
-      </InputGroup.Suffix>
+      <PasswordVisibilityToggle
+        isDisabled={isDisabled}
+        isVisible={isVisible}
+        labels={labels}
+        onVisibilityChange={onVisibilityChange}
+      />
     </InputGroup>
     <field.AuthFormFieldError />
   </TextField>
@@ -593,20 +581,10 @@ export const SignUp = ({
               {emailAndPassword?.confirmPassword && (
                 <form.AppField
                   name="confirmPassword"
-                  validators={{
-                    onChangeListenTo: ['password'],
-                    onChange: ({ fieldApi, value }) =>
-                      validateAuthPassword(
-                        value,
-                        emailAndPassword,
-                        localization.auth
-                      ) ??
-                      validateMatchingValue(
-                        value,
-                        fieldApi.form.getFieldValue('password'),
-                        localization.auth.passwordsDoNotMatch
-                      )
-                  }}>
+                  validators={getAuthConfirmPasswordValidators(
+                    emailAndPassword,
+                    localization.auth
+                  )}>
                   {field => (
                     <SignUpConfirmPasswordField
                       field={field}

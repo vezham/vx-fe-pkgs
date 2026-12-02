@@ -10,9 +10,7 @@ import type { EmailOtpAuthClient } from '@vezham/auth-ui-core/plugins/email-otp'
 import { emailOtpPlugin } from '@vezham/auth-ui-core/plugins/email-otp'
 import { useAuth, useAuthPlugin } from '@vezham/auth-ui-react'
 import { useResetPasswordOtp } from '@vezham/auth-ui-react/plugins/email-otp'
-import { Eye, EyeClosed as EyeSlash } from '@vezham/icons-react'
 import {
-  Button,
   Card,
   type CardProps,
   Description,
@@ -41,6 +39,7 @@ import {
 import { OpenEmailButton } from '../../open-email-button'
 import { OtpField } from '../../otp-field'
 import { validateAuthPassword } from '../../password-validation'
+import { PasswordVisibilityToggle } from '../../password-visibility-toggle'
 
 export type ResetPasswordOtpProps = {
   className?: string
@@ -82,17 +81,12 @@ const ConfirmPasswordOtpField = ({
         placeholder={labels.confirmPasswordPlaceholder}
         type={isVisible ? 'text' : 'password'}
       />
-      <InputGroup.Suffix className="px-0">
-        <Button
-          isIconOnly
-          aria-label={isVisible ? labels.hidePassword : labels.showPassword}
-          size="sm"
-          variant="ghost"
-          onPress={onVisibilityChange}
-          isDisabled={isDisabled}>
-          {isVisible ? <EyeSlash size={16} /> : <Eye size={16} />}
-        </Button>
-      </InputGroup.Suffix>
+      <PasswordVisibilityToggle
+        isDisabled={isDisabled}
+        isVisible={isVisible}
+        labels={labels}
+        onVisibilityChange={onVisibilityChange}
+      />
     </InputGroup>
     <field.AuthFormFieldError />
   </TextField>

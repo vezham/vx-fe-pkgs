@@ -1,4 +1,7 @@
-import { validateStringLength } from '@vezham/auth-ui-core'
+import {
+  validateMatchingValue,
+  validateStringLength
+} from '@vezham/auth-ui-core'
 
 export const validateAuthPassword = (
   value: string,
@@ -26,4 +29,26 @@ export const getAuthPasswordValidators = (
 ) => ({
   onChange: ({ value }: { value: string }) =>
     validateAuthPassword(value, limits, localization)
+})
+
+export const getAuthConfirmPasswordValidators = (
+  limits: Parameters<typeof validateAuthPassword>[1],
+  localization: Parameters<typeof validateAuthPassword>[2] & {
+    passwordsDoNotMatch: string
+  }
+) => ({
+  onChangeListenTo: ['password' as const],
+  onChange: ({
+    fieldApi,
+    value
+  }: {
+    fieldApi: { form: { getFieldValue: (name: 'password') => string } }
+    value: string
+  }) =>
+    validateAuthPassword(value, limits, localization) ??
+    validateMatchingValue(
+      value,
+      fieldApi.form.getFieldValue('password'),
+      localization.passwordsDoNotMatch
+    )
 })

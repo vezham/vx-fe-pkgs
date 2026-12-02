@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react'
 
 import {
   getAuthLinkURL,
-  isPasswordCompromisedError,
-  validateMatchingValue
+  isPasswordCompromisedError
 } from '@vezham/auth-ui-core'
 import { useAuth, useResetPassword } from '@vezham/auth-ui-react'
 import { Eye, EyeClosed as EyeSlash } from '@vezham/icons-react'
@@ -24,8 +23,8 @@ import {
 import { isAuthFormFieldInvalid, useAuthForm } from './auth-form'
 import { PasswordStrengthMeter } from './password-strength-meter'
 import {
-  getAuthPasswordValidators,
-  validateAuthPassword
+  getAuthConfirmPasswordValidators,
+  getAuthPasswordValidators
 } from './password-validation'
 
 export type ResetPasswordProps = {
@@ -194,20 +193,10 @@ export const ResetPassword = ({ className, variant }: ResetPasswordProps) => {
             {emailAndPassword?.confirmPassword && (
               <form.AppField
                 name="confirmPassword"
-                validators={{
-                  onChangeListenTo: ['password'],
-                  onChange: ({ fieldApi, value }) =>
-                    validateAuthPassword(
-                      value,
-                      emailAndPassword,
-                      localization.auth
-                    ) ??
-                    validateMatchingValue(
-                      value,
-                      fieldApi.form.getFieldValue('password'),
-                      localization.auth.passwordsDoNotMatch
-                    )
-                }}>
+                validators={getAuthConfirmPasswordValidators(
+                  emailAndPassword,
+                  localization.auth
+                )}>
                 {field => (
                   <TextField
                     minLength={emailAndPassword?.minPasswordLength}

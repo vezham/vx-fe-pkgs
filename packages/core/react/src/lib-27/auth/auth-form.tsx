@@ -21,7 +21,6 @@ import {
   validateAdditionalFieldRequired,
   validateAdditionalFieldValue
 } from '@vezham/auth-ui-core'
-import { Eye, EyeClosed as EyeSlash } from '@vezham/icons-react'
 import {
   Alert,
   Button,
@@ -38,6 +37,7 @@ import {
 } from '@vezham/react-v3'
 
 import { AdditionalField, type AdditionalFieldProps } from './additional-field'
+import { PasswordVisibilityToggle } from './password-visibility-toggle'
 
 const { fieldContext, formContext, useFieldContext, useFormContext } =
   createFormHookContexts()
@@ -284,17 +284,12 @@ const AuthFormPasswordField = ({
           type={isVisible ? 'text' : 'password'}
           required
         />
-        <InputGroup.Suffix className="px-0">
-          <Button
-            isIconOnly
-            aria-label={isVisible ? labels.hidePassword : labels.showPassword}
-            size="sm"
-            variant="ghost"
-            onPress={onVisibilityChange}
-            isDisabled={isDisabled}>
-            {isVisible ? <EyeSlash size={16} /> : <Eye size={16} />}
-          </Button>
-        </InputGroup.Suffix>
+        <PasswordVisibilityToggle
+          isDisabled={isDisabled}
+          isVisible={isVisible}
+          labels={labels}
+          onVisibilityChange={onVisibilityChange}
+        />
       </InputGroup>
       <AuthFormFieldError />
     </TextField>
