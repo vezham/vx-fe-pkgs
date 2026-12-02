@@ -40,7 +40,7 @@ export function Disabled(props: AccordionProps) {
 
       <div className="w-full max-w-md space-y-2">
         <h3 className="text-sm font-medium text-muted">Individual items disabled</h3>
-        <Accordion className="w-full max-w-md">
+        <Accordion {...props} className="w-full max-w-md">
           <Accordion.Item>
             <Accordion.Heading>
               <Accordion.Trigger>
