@@ -35,7 +35,10 @@ import { InviteMemberDialog } from './invite-member-dialog'
 import { OrganizationInvitationTableRow } from './organization-invitation-row'
 import { OrganizationInvitationsEmpty } from './organization-invitations-empty'
 import { OrganizationRoleFilterChip } from './organization-role-filter-chip'
-import { OrganizationSortableTableHeader } from './organization-sortable-table-header'
+import {
+  OrganizationSortableTableHeader,
+  createOrganizationRoleColumn
+} from './organization-sortable-table-header'
 import {
   ORGANIZATION_TABLE_PAGE_SIZE,
   createOrganizationColumnHelper,
@@ -456,18 +459,7 @@ export const OrganizationInvitations = ({
         )}
       </Table.Column>
     ),
-    role: (
-      <Table.Column key="role" allowsSorting id="role">
-        {({ sortDirection }) => (
-          <OrganizationSortableTableHeader
-            column={table.getColumn('role')}
-            interactive={false}
-            nativeSortDirection={sortDirection}>
-            {organizationLocalization.role}
-          </OrganizationSortableTableHeader>
-        )}
-      </Table.Column>
-    ),
+    role: createOrganizationRoleColumn(table, organizationLocalization.role),
     status: (
       <Table.Column key="status" allowsSorting id="status">
         {({ sortDirection }) => (

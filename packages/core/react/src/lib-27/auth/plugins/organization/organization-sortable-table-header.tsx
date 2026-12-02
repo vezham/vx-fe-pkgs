@@ -4,7 +4,10 @@ import type { ComponentProps, ReactNode } from 'react'
 import { AltArrowUp as ChevronUp } from '@vezham/icons-react'
 import { Button, Table, cn } from '@vezham/react-v3'
 
-import type { organizationTableFeatures } from './organization-table'
+import type {
+  organizationTableFeatures,
+  useOrganizationTable
+} from './organization-table'
 
 export const OrganizationSortableTableHeader = <TData extends RowData>({
   children,
@@ -69,3 +72,20 @@ export const OrganizationSortableTableHeader = <TData extends RowData>({
     </Subscribe>
   )
 }
+
+/** Creates a role column element for the shared organization tables. */
+export const createOrganizationRoleColumn = <TData extends RowData>(
+  table: ReturnType<typeof useOrganizationTable<TData, null>>,
+  label: string
+) => (
+  <Table.Column key="role" allowsSorting id="role">
+    {({ sortDirection }) => (
+      <OrganizationSortableTableHeader
+        column={table.getColumn('role')}
+        interactive={false}
+        nativeSortDirection={sortDirection}>
+        {label}
+      </OrganizationSortableTableHeader>
+    )}
+  </Table.Column>
+)

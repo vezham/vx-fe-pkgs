@@ -29,7 +29,10 @@ import { getHeroUISortDescriptor, getTanStackSorting } from '../../table-bridge'
 import { InviteMemberDialog } from './invite-member-dialog'
 import { OrganizationMemberRow } from './organization-member-row'
 import { OrganizationRoleFilterChip } from './organization-role-filter-chip'
-import { OrganizationSortableTableHeader } from './organization-sortable-table-header'
+import {
+  OrganizationSortableTableHeader,
+  createOrganizationRoleColumn
+} from './organization-sortable-table-header'
 import {
   ORGANIZATION_TABLE_PAGE_SIZE,
   createOrganizationColumnHelper,
@@ -492,18 +495,7 @@ export const OrganizationMembers = ({
         )}
       </Table.Column>
     ),
-    role: (
-      <Table.Column key="role" allowsSorting id="role">
-        {({ sortDirection }) => (
-          <OrganizationSortableTableHeader
-            column={table.getColumn('role')}
-            interactive={false}
-            nativeSortDirection={sortDirection}>
-            {organizationLocalization.role}
-          </OrganizationSortableTableHeader>
-        )}
-      </Table.Column>
-    ),
+    role: createOrganizationRoleColumn(table, organizationLocalization.role),
     teams: (
       <Table.Column key="teams">{organizationLocalization.teams}</Table.Column>
     ),

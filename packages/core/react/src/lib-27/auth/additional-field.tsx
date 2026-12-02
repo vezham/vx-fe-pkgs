@@ -257,30 +257,6 @@ const renderAdditionalField = ({
     )
   }
 
-  if (inputType === 'textarea') {
-    return (
-      <TextField
-        name={name}
-        value={value == null ? '' : String(value)}
-        onBlur={onBlur}
-        onChange={nextValue => onChange(nextValue || null)}
-        isInvalid={isInvalid}
-        isDisabled={isPending}
-        isReadOnly={field.readOnly}
-        validationBehavior="aria">
-        <Label>{field.label}</Label>
-
-        <TextArea
-          placeholder={field.placeholder}
-          aria-required={field.required}
-          variant={inputVariant}
-        />
-
-        <FieldError>{errorMessage}</FieldError>
-      </TextField>
-    )
-  }
-
   if (inputType === 'number') {
     const maxFractionDigits = field.formatOptions?.maximumFractionDigits
 
@@ -541,6 +517,7 @@ const renderAdditionalField = ({
 
   return (
     <HeroInputField
+      inputType={inputType}
       name={name}
       field={field}
       value={value}
@@ -555,6 +532,7 @@ const renderAdditionalField = ({
 }
 
 function HeroInputField({
+  inputType,
   name,
   field,
   value,
@@ -564,7 +542,7 @@ function HeroInputField({
   errors,
   isPending,
   variant
-}: AdditionalFieldProps) {
+}: AdditionalFieldProps & { inputType: ReturnType<typeof resolveInputType> }) {
   const inputRef = useRef<HTMLInputElement>(null)
   const inputVariant = variant === 'transparent' ? 'primary' : 'secondary'
   const isNumeric = field.type === 'number'
@@ -598,7 +576,13 @@ function HeroInputField({
       isReadOnly={field.readOnly}
       validationBehavior="aria">
       <Label>{field.label}</Label>
-      {hasAffixes ? (
+      {inputType === 'textarea' ? (
+        <TextArea
+          placeholder={field.placeholder}
+          aria-required={field.required}
+          variant={inputVariant}
+        />
+      ) : hasAffixes ? (
         <InputGroup variant={inputVariant}>
           {field.prefix != null ? (
             <InputGroup.Prefix>{field.prefix}</InputGroup.Prefix>
