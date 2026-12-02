@@ -680,6 +680,11 @@ const typographyControls = defineControls<TypographyProps>()({
   truncate: { type: 'boolean' }
 })
 
+const typographyComparisonControls = defineControls<TypographyProps>()({
+  ...typographyControls,
+  color: { type: 'enum', options: ['default', 'muted'] }
+})
+
 const typographyProseControls = defineControls<{
   dir?: 'ltr' | 'rtl' | 'auto'
 }>()({
@@ -3613,7 +3618,7 @@ const registeredControls: Record<
     source: () => import('@src/demos/heroui/alert-dialog/default.tsx?raw')
   },
   'typography-default': {
-    controls: typographyControls,
+    controls: typographyComparisonControls,
     source: () => import('@src/demos/heroui/typography/default.tsx?raw')
   },
   'disclosure-custom-styles': {

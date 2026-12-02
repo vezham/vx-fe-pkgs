@@ -22,3 +22,20 @@ describe('preview color controls', () => {
     expect(onChange).toHaveBeenCalledWith('defaultValue', '#ff0000')
   })
 })
+
+it('distinguishes the original value from a default enum option', () => {
+  const onChange = vi.fn()
+  render(
+    <PreviewControls
+      id="example-controls"
+      isOpen
+      controls={{ color: { type: 'enum', options: ['default', 'muted'] } }}
+      values={{ color: undefined }}
+      onChange={onChange}
+      onReset={vi.fn()}
+    />
+  )
+  expect(screen.getByText('Original')).toBeInTheDocument()
+  fireEvent.click(screen.getByText('default'))
+  expect(onChange).toHaveBeenCalledWith('color', 'default')
+})

@@ -19,6 +19,12 @@ import {
   isUnsettable
 } from './demo-controls'
 
+const unsetLabel = (
+  control: Parameters<typeof getEnumOptions>[0],
+  values: DemoControlValues
+) =>
+  getEnumOptions(control, values).includes('default') ? 'Original' : 'Default'
+
 export const PreviewControls = ({
   id,
   isOpen,
@@ -95,7 +101,7 @@ export const PreviewControls = ({
             }}>
             {isUnsettable(control) && (
               <ToggleButton id="__default" className="flex-1">
-                Default
+                {unsetLabel(control, values)}
               </ToggleButton>
             )}
             {getEnumOptions(control, values).map(option => (
@@ -119,8 +125,10 @@ export const PreviewControls = ({
             <Select.Popover>
               <ListBox aria-label={`${name} options`}>
                 {isUnsettable(control) && (
-                  <ListBox.Item id="__default" textValue="Default">
-                    Default
+                  <ListBox.Item
+                    id="__default"
+                    textValue={unsetLabel(control, values)}>
+                    {unsetLabel(control, values)}
                     <ListBox.ItemIndicator />
                   </ListBox.Item>
                 )}
