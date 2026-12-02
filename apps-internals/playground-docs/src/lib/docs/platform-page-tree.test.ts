@@ -76,6 +76,21 @@ describe('platform page tree', () => {
     ).toEqual([child])
   })
 
+  it('removes separators even in a matching indexed group', () => {
+    const index = page('/docs/web')
+    const child = page('/docs/web/start')
+    expect(
+      filter([
+        {
+          type: 'folder',
+          name: 'Web',
+          index,
+          children: [{ type: 'separator', name: 'Guide' }, child]
+        }
+      ])
+    ).toEqual([index, child])
+  })
+
   it('keeps multiple matching folders and returns an empty tree when none match', () => {
     const nodes: Node[] = ['a', 'b'].map(name => ({
       type: 'folder',

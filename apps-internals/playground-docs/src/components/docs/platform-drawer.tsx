@@ -3,6 +3,7 @@ import type { ComponentProps } from 'react'
 
 import { VezhamLogo } from '@vezham/icons-react'
 import { ListBox, Select } from '@vezham/react-v3'
+import { Notebook } from '@vezham/react/layouts/notebook'
 
 import { i18n } from '@app/docs'
 import { ControlCenter } from '@components/docs/control-center'
@@ -120,11 +121,18 @@ export const PlatformDrawerFooter = ({
 }: ComponentProps<'div'> &
   PlatformNavigationProps & { locale: Locale; page: string }) => {
   return (
-    <div
+    <Notebook.Drawer.Footer
       {...props}
-      className={`!hidden !w-full items-center !justify-between gap-2 !border-0 px-4 pt-2 pb-4 max-md:!flex ${className ?? ''}`}>
-      <PlatformTabs getPlatformParams={getPlatformParams} platform={platform} />
-      <ControlCenter locale={locale} page={page} platform={platform} />
-    </div>
+      className={className}
+      secondary={
+        <PlatformTabs
+          getPlatformParams={getPlatformParams}
+          platform={platform}
+        />
+      }
+      controls={
+        <ControlCenter locale={locale} page={page} platform={platform} />
+      }
+    />
   )
 }

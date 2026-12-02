@@ -6,6 +6,7 @@ export type SidebarGroupTreeOptions = {
   docsBase: string
   nodes: readonly Node[]
   prefix: string
+  excludeSeparators?: boolean
   preserveSeparators?: boolean
   resolveIcon?: (icon: ReactNode) => ReactNode
 }
@@ -23,6 +24,7 @@ const filterNodes = ({
   docsBase,
   nodes,
   prefix,
+  excludeSeparators = false,
   preserveSeparators = false,
   resolveIcon = icon => icon
 }: SidebarGroupTreeOptions): Node[] =>
@@ -33,7 +35,7 @@ const filterNodes = ({
         : []
     }
     if (node.type === 'separator')
-      return preserveSeparators
+      return preserveSeparators && !excludeSeparators
         ? [{ ...node, icon: resolveIcon(node.icon) }]
         : []
     if (node.type !== 'folder') return []
@@ -42,6 +44,7 @@ const filterNodes = ({
       docsBase,
       nodes: node.children,
       prefix,
+      excludeSeparators,
       resolveIcon,
       preserveSeparators:
         preserveSeparators ||

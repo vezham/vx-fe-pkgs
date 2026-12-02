@@ -11,18 +11,6 @@ export const sectionTabVariants = tv({
   defaultVariants: { selected: false }
 })
 
-export const platformIconVariants = tv({
-  base: 'me-1 shrink-0',
-  variants: {
-    platform: { web: '', native: '' },
-    selected: { true: '', false: '' }
-  },
-  compoundVariants: [
-    { platform: 'web', selected: true, class: 'text-sky-400' },
-    { platform: 'native', selected: true, class: 'text-indigo-500' }
-  ]
-})
-
 export const versionSelectorVariants = tv({
   slots: {
     trigger:

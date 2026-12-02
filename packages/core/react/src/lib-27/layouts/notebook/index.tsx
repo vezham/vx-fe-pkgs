@@ -33,4 +33,7 @@ export type {
   NotebookLayoutProps
 } from './layout'
 export type { NotebookSectionTabsProps } from './section-tabs'
-export { notebookSectionTabVariants } from './variants'
+export {
+  notebookPlatformIconVariants,
+  notebookSectionTabVariants
+} from './variants'

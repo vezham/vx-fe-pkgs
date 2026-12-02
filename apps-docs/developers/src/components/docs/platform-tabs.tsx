@@ -3,9 +3,9 @@ import type { ComponentPropsWithoutRef } from 'react'
 
 import { Globe, Smartphone } from '@vezham/icons-react'
 import { Tabs } from '@vezham/react-v3'
+import { notebookPlatformIconVariants as platformIconVariants } from '@vezham/react/layouts/notebook'
 
 import { getUiLibraryRoute } from '@components/docs/library-routes'
-import { platformIconVariants } from '@components/docs/navigation.variants'
 import { type UiLibrary, uiPlatforms } from '@config/ui-libraries'
 
 type Platform = 'web' | 'native'

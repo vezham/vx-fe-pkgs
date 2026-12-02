@@ -3,8 +3,7 @@ import type { ComponentPropsWithoutRef } from 'react'
 
 import { Globe, Smartphone } from '@vezham/icons-react'
 import { Tabs } from '@vezham/react-v3'
-
-import { platformIconVariants } from '@components/docs/navigation.variants'
+import { notebookPlatformIconVariants as platformIconVariants } from '@vezham/react/layouts/notebook'
 
 type Platform = 'web' | 'native'
 
