@@ -531,6 +531,82 @@ const renderAdditionalField = ({
   )
 }
 
+const getNativeInputProps = (field: AdditionalFieldProps['field']) => {
+  const isNumeric = field.type === 'number'
+  const maxFractionDigits = field.formatOptions?.maximumFractionDigits
+  const nativeInputType = isNumeric ? 'number' : undefined
+  const nativeInputMode = isNumeric
+    ? maxFractionDigits
+      ? 'decimal'
+      : 'numeric'
+    : undefined
+  const nativeStep = maxFractionDigits ? 1 / 10 ** maxFractionDigits : undefined
+  return {
+    placeholder: field.placeholder,
+    'aria-required': field.required,
+    type: nativeInputType,
+    inputMode: nativeInputMode,
+    step: nativeStep
+  } as const
+}
+
+const HeroAffixedInput = ({
+  field,
+  isPending,
+  inputVariant
+}: Pick<AdditionalFieldProps, 'field' | 'isPending'> & {
+  inputVariant: 'primary' | 'secondary'
+}) => {
+  const inputRef = useRef<HTMLInputElement>(null)
+  const inputProps = getNativeInputProps(field)
+  return (
+    <InputGroup variant={inputVariant}>
+      {field.prefix != null ? (
+        <InputGroup.Prefix>{field.prefix}</InputGroup.Prefix>
+      ) : null}
+      <InputGroup.Input {...inputProps} ref={inputRef} />
+      {field.copyable ? (
+        <InputGroup.Suffix className="px-0">
+          <CopyButton
+            getValue={() => inputRef.current?.value}
+            isDisabled={isPending}
+          />
+        </InputGroup.Suffix>
+      ) : field.suffix != null ? (
+        <InputGroup.Suffix>{field.suffix}</InputGroup.Suffix>
+      ) : null}
+    </InputGroup>
+  )
+}
+
+const HeroInputControl = ({
+  inputType,
+  field,
+  isPending,
+  variant
+}: Pick<AdditionalFieldProps, 'field' | 'isPending' | 'variant'> & {
+  inputType: ReturnType<typeof resolveInputType>
+}) => {
+  const inputVariant = variant === 'transparent' ? 'primary' : 'secondary'
+  if (inputType === 'textarea')
+    return (
+      <TextArea
+        placeholder={field.placeholder}
+        aria-required={field.required}
+        variant={inputVariant}
+      />
+    )
+  if (field.prefix != null || field.suffix != null || field.copyable)
+    return (
+      <HeroAffixedInput
+        field={field}
+        isPending={isPending}
+        inputVariant={inputVariant}
+      />
+    )
+  return <Input {...getNativeInputProps(field)} variant={inputVariant} />
+}
+
 function HeroInputField({
   inputType,
   name,
@@ -543,27 +619,7 @@ function HeroInputField({
   isPending,
   variant
 }: AdditionalFieldProps & { inputType: ReturnType<typeof resolveInputType> }) {
-  const inputRef = useRef<HTMLInputElement>(null)
-  const inputVariant = variant === 'transparent' ? 'primary' : 'secondary'
-  const isNumeric = field.type === 'number'
-  const maxFractionDigits = field.formatOptions?.maximumFractionDigits
-  const nativeInputType = isNumeric ? 'number' : undefined
-  const nativeInputMode = isNumeric
-    ? maxFractionDigits
-      ? 'decimal'
-      : 'numeric'
-    : undefined
-  const nativeStep = maxFractionDigits ? 1 / 10 ** maxFractionDigits : undefined
   const errorMessage = getFormFieldErrorMessage(errors ?? [])
-  const hasAffixes =
-    field.prefix != null || field.suffix != null || field.copyable
-  const inputProps = {
-    placeholder: field.placeholder,
-    'aria-required': field.required,
-    type: nativeInputType,
-    inputMode: nativeInputMode,
-    step: nativeStep
-  } as const
 
   return (
     <TextField
@@ -576,32 +632,12 @@ function HeroInputField({
       isReadOnly={field.readOnly}
       validationBehavior="aria">
       <Label>{field.label}</Label>
-      {inputType === 'textarea' ? (
-        <TextArea
-          placeholder={field.placeholder}
-          aria-required={field.required}
-          variant={inputVariant}
-        />
-      ) : hasAffixes ? (
-        <InputGroup variant={inputVariant}>
-          {field.prefix != null ? (
-            <InputGroup.Prefix>{field.prefix}</InputGroup.Prefix>
-          ) : null}
-          <InputGroup.Input {...inputProps} ref={inputRef} />
-          {field.copyable ? (
-            <InputGroup.Suffix className="px-0">
-              <CopyButton
-                getValue={() => inputRef.current?.value}
-                isDisabled={isPending}
-              />
-            </InputGroup.Suffix>
-          ) : field.suffix != null ? (
-            <InputGroup.Suffix>{field.suffix}</InputGroup.Suffix>
-          ) : null}
-        </InputGroup>
-      ) : (
-        <Input {...inputProps} variant={inputVariant} />
-      )}
+      <HeroInputControl
+        inputType={inputType}
+        field={field}
+        isPending={isPending}
+        variant={variant}
+      />
       <FieldError>{errorMessage}</FieldError>
     </TextField>
   )

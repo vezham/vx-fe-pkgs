@@ -268,15 +268,27 @@ export const renderDemoSource = (
   )
 
   const props = formatProps(getChangedProps(controls, values, interacted))
+  const existingText = code + props.join('')
+  let escapedSpread = '__vx_preview_literal_spread__'
+  while (existingText.indexOf(escapedSpread) !== -1) escapedSpread += '_'
+  const safeProps = props.map(prop =>
+    prop.replaceAll(PROPS_SPREAD, escapedSpread)
+  )
 
   // vx-bot/NOTE: A demo can spread the props more than once (a row of swatches); each one is replaced.
-  while (code.includes(PROPS_SPREAD)) {
-    const next = insertProps(code, props)
+  let spreadsRemaining = code.split(PROPS_SPREAD).length - 1
+  while (spreadsRemaining > 0) {
+    const next = insertProps(code, safeProps)
     // vx-bot/NOTE: A nested JSX element inside an attribute can confuse the tag formatter.
     // vx-bot/NOTE: Fall back to a direct replacement if it failed to consume this spread.
-    const before = code.split(PROPS_SPREAD).length
-    const after = next.split(PROPS_SPREAD).length
-    code = after < before ? next : code.replace(PROPS_SPREAD, props.join(' '))
+    const after = next.split(PROPS_SPREAD).length - 1
+    if (after < spreadsRemaining) {
+      code = next
+      spreadsRemaining = after
+    } else {
+      code = code.replace(PROPS_SPREAD, safeProps.join(' '))
+      spreadsRemaining = code.split(PROPS_SPREAD).length - 1
+    }
   }
 
   // vx-bot/NOTE: Some APIs, such as toast(), receive options in an object rather than JSX.
@@ -296,6 +308,7 @@ export const renderDemoSource = (
   return code
     .split(SHADOWED_PROPS_SPREAD)
     .join(PROPS_SPREAD)
+    .replaceAll(escapedSpread, PROPS_SPREAD)
     .replace(/\n{3,}/g, '\n\n')
     .trim()
 }

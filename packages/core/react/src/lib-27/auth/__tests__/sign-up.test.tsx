@@ -69,6 +69,47 @@ afterEach(() => {
 })
 
 describe('<SignUp />', () => {
+  it('renders additional text areas and affixed and copyable inputs', () => {
+    render(
+      <AuthProvider
+        additionalFields={[
+          {
+            name: 'bio',
+            type: 'string',
+            inputType: 'textarea',
+            label: 'Biography',
+            signUp: true
+          },
+          {
+            name: 'site',
+            type: 'string',
+            label: 'Site',
+            prefix: 'https://',
+            suffix: '.example',
+            signUp: true
+          },
+          {
+            name: 'token',
+            type: 'string',
+            label: 'Token',
+            copyable: true,
+            signUp: true
+          }
+        ]}
+        authClient={createMockAuthClient()}
+        navigate={() => undefined}>
+        <SignUp />
+      </AuthProvider>
+    )
+    expect(screen.getByLabelText(/Biography/).tagName).toBe('TEXTAREA')
+    expect(screen.getByLabelText(/Site/)).toBeInTheDocument()
+    expect(screen.getByText('https://')).toBeInTheDocument()
+    expect(screen.getByText('.example')).toBeInTheDocument()
+    expect(screen.getByLabelText(/Token/)).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /copy to clipboard/i })
+    ).toBeEnabled()
+  })
   it('trims the submitted email address', async () => {
     const user = userEvent.setup()
     const signUpEmail = vi.fn<
