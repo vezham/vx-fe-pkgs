@@ -343,16 +343,23 @@ for (const [sourcePlatform, platform] of [
 }
 
 const printer = ts.createPrinter({ removeComments: true })
-const normalizeDemo = (source, file) =>
-  printer.printFile(
+const normalizeDemo = (source, file) => {
+  // vx-bot/NOTE: Do not strip render-prop spreads in upstream demos that have no
+  // vx-bot/NOTE: injected control parameter of their own.
+  const hasControlParameter =
+    /export\s+(?:(?:default\s+)?function\s+\w+|const\s+\w+\s*=)\s*\(\s*props\s*:/.test(
+      source
+    )
+  return printer.printFile(
     ts.createSourceFile(
       file,
-      renderDemoSource(source, {}, {}),
+      hasControlParameter ? renderDemoSource(source, {}, {}) : source,
       ts.ScriptTarget.Latest,
       true,
       ts.ScriptKind.TSX
     )
   )
+}
 
 for (const file of new Set(Object.values(registry))) {
   totals.demos++

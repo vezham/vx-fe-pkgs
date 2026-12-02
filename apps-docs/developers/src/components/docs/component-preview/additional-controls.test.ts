@@ -2,7 +2,11 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import ts from 'typescript'
 
+import { proDemos } from '../../../demos/heroui-pro/index'
+import { controlledSources } from '../../../demos/heroui/controlled-sources'
+import { demos as ossDemos } from '../../../demos/heroui/index'
 import { authDemos } from '../../../demos/react/auth/index'
+import { reactDemos } from '../../../demos/react/index'
 import { additionalControls } from './additional-controls'
 import { renderDemoSource } from './demo-controls'
 
@@ -2153,6 +2157,20 @@ describe('preview controls', () => {
     const missing = Object.keys(authDemos).filter(
       name => !additionalControls[name]
     )
+    expect(missing).toEqual([])
+  })
+  it('registers controls and live source for every React demo', () => {
+    const missing = [
+      ...Object.entries(ossDemos)
+        .filter(([name, entry]) =>
+          entry.controls
+            ? !controlledSources[name] && !additionalControls[name]
+            : !additionalControls[name]
+        )
+        .map(([name]) => name),
+      ...Object.keys(proDemos).filter(name => !additionalControls[name]),
+      ...Object.keys(reactDemos).filter(name => !additionalControls[name])
+    ]
     expect(missing).toEqual([])
   })
   it.each([

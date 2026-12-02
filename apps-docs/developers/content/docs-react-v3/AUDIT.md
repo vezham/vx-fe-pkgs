@@ -1,7 +1,7 @@
 # HeroUI source audit
 
-Compared with the local HeroUI checkout at revision
-`b2c65a5b5236550526f23d475b1ad0c6e5eab1a2`.
+Compared on 2026-12-02 with the HeroUI `v3` checkout at revision
+`34fcb9d4071196c56ae8891e959d67173590a867`.
 
 Run the repeatable content audit from the workspace root:
 
@@ -10,27 +10,33 @@ node apps-docs/developers/scripts/audit-heroui-docs.mjs /path/to/heroui/apps/doc
 ```
 
 The audit checks page and navigation-file coverage, prose, headings, frontmatter,
-preview attributes, gallery groups and media URLs, registered demos, displayed source versus executable source,
-the supported MDX component names, and the original licenses. It fails on an
-unexpected difference. It accepts the documented route rewrites and the conversion
-of upstream status icons to status metadata.
+preview attributes, gallery groups and media URLs, registered demos, displayed
+source versus executable source, the supported MDX component names, and the
+original licenses. Controlled previews use the live source module; the audit
+checks that it points to the registered demo. It also normalizes the control
+parameter and spread before comparing demo source. It accepts the documented
+route rewrites and the conversion of upstream status icons to status metadata.
 
 ## Coverage
 
 | Area                                       |                    Count |
 | ------------------------------------------ | -----------------------: |
-| English pages                              | 256 (179 Web, 77 Native) |
+| English pages                              | 259 (181 Web, 78 Native) |
 | Navigation metadata files                  |                        9 |
 | Preview instances                          |                      820 |
 | Registered executable demos                |                      707 |
 | Pages with resource links                  |                      119 |
-| Pages with New, Updated, or Preview status |                       26 |
-| Custom MDX component names                 |                       21 |
+| Pages with New, Updated, or Preview status |                       28 |
+| Custom MDX component names                 |                       23 |
 | Gallery tiles                              |  112 (73 Web, 39 Native) |
 
-No missing pages, prose, headings, resource metadata, preview source, or original
-licenses were found. The audit does not establish visual or behavioral parity;
-the browser tests cover representative interactive pages separately.
+The current audit reports one heading difference and 67 demo-source differences
+after normalizing control injection. The heading difference includes the local
+`Typography.Prose` API table; demo differences include control-specific
+adaptations and still need individual behavioral review. No missing pages,
+prose, resource metadata, registered demos, or licenses were reported. The audit
+does not establish visual or behavioral parity; browser tests cover
+representative interactive pages separately.
 
 ## Corrected integration omissions
 
@@ -88,9 +94,11 @@ These differences should remain explicit when assessing parity. The audit script
 checks the imported documentation contract, not all marketing-site features or
 every upstream screenshot.
 
-## Verification
+## Earlier verification
 
-- Source audit: no unexpected differences across the coverage listed above.
+- The earlier source audit passed against revision
+  `b2c65a5b5236550526f23d475b1ad0c6e5eab1a2`; the current findings are listed
+  above.
 - Nx lint, type checking, and production build passed; all 22 unit tests passed.
 - Chromium coverage includes decoded video frames, advancing playback time,
   play/pause, mute, restart, viewport pausing, theme changes, and mobile playback,

@@ -1687,7 +1687,9 @@ const meterCustomValueControls = {
   color: meterControls.color,
   size: meterControls.size
 }
-const meterSizesControls = { value: { ...meterControls.value, initial: 60 } }
+const meterSizesControls = {
+  value: { ...meterControls.value, default: 60, initial: 60 }
+}
 const meterWithoutLabelControls = {
   value: { ...meterControls.value, initial: 45 },
   color: meterControls.color,

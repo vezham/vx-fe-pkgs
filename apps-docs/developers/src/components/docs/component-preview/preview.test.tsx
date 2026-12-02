@@ -64,6 +64,35 @@ afterEach(() => {
 })
 
 describe('local component previews', () => {
+  it('preserves the original meter values until the comparison is changed', async () => {
+    render(<ComponentPreview name="meter-sizes" />)
+    await act(() => vi.dynamicImportSettled())
+    const meters = await screen.findAllByRole('meter')
+    expect(meters.map(meter => meter.getAttribute('aria-valuenow'))).toEqual([
+      '40',
+      '60',
+      '80'
+    ])
+    fireEvent.click(screen.getByRole('button', { name: 'Show controls' }))
+    fireEvent.change(screen.getByRole('slider', { name: 'value' }), {
+      target: { value: '90' }
+    })
+    await waitFor(() =>
+      expect(meters.map(meter => meter.getAttribute('aria-valuenow'))).toEqual([
+        '90',
+        '90',
+        '90'
+      ])
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
+    await waitFor(() =>
+      expect(meters.map(meter => meter.getAttribute('aria-valuenow'))).toEqual([
+        '40',
+        '60',
+        '80'
+      ])
+    )
+  }, 20_000)
   it('updates and resets the Pro file tree size comparison', async () => {
     const { container } = render(
       <ComponentPreview name="pro-file-tree-sizes" />
