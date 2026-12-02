@@ -116,7 +116,7 @@ const PreviewCodeBlock = ({
   )
 }
 
-export const LivePreviewSource = ({
+const LivePreviewSource = ({
   code,
   isTabbed = false
 }: {
