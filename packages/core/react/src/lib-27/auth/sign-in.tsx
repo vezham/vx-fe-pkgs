@@ -15,7 +15,6 @@ import { useAuth, useFetchOptions, useSignInEmail } from '@vezham/auth-ui-react'
 import {
   Card,
   type CardProps,
-  Description,
   Input,
   Label,
   Link,
@@ -29,6 +28,7 @@ import { useSignInContinuation } from './lib/use-sign-in-continuation'
 import { getAuthPasswordValidators } from './password-validation'
 import { LastUsedBadge } from './plugins/last-login-method/last-used-badge'
 import type { SocialLayout } from './provider-buttons'
+import { SignUpPrompt } from './sign-up-prompt'
 
 export interface SignInProps {
   className?: string
@@ -58,16 +58,7 @@ const SignInFooter = ({
         {localization.forgotPasswordLink}
       </Link>
     )}
-    {canSignUp && (
-      <Description className="text-sm">
-        {localization.needToCreateAnAccount}{' '}
-        <Link
-          href={signUpHref}
-          className="text-accent decoration-accent-hover no-underline hover:underline">
-          {localization.signUp}
-        </Link>
-      </Description>
-    )}
+    {canSignUp && <SignUpPrompt href={signUpHref} labels={localization} />}
   </Card.Footer>
 )
 

@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react'
 
 import type { useAuth } from '@vezham/auth-ui-react'
-import { Card, type CardProps, Description, Link, cn } from '@vezham/react-v3'
+import { Card, type CardProps, cn } from '@vezham/react-v3'
 
 import { getAuthEmailValidators, useAuthForm } from './auth-form'
+import { RememberPasswordFooter } from './remember-password-footer'
 
 export const ForgotPasswordForm = ({
   captcha,
@@ -68,16 +69,11 @@ export const ForgotPasswordForm = ({
           </form.AuthFormRoot>
         </form.AppForm>
       </Card.Content>
-      <Card.Footer className="flex-col gap-3">
-        <Description className="text-sm">
-          {localization.auth.rememberYourPassword}{' '}
-          <Link
-            href={signInHref}
-            className="text-accent decoration-accent-hover no-underline hover:underline">
-            {localization.auth.signIn}
-          </Link>
-        </Description>
-      </Card.Footer>
+      <RememberPasswordFooter
+        href={signInHref}
+        rememberPassword={localization.auth.rememberYourPassword}
+        signIn={localization.auth.signIn}
+      />
     </Card>
   )
 }

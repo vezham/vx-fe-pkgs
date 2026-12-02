@@ -28,7 +28,6 @@ import { useSignInUsername } from '@vezham/auth-ui-react/plugins/username'
 import {
   Card,
   type CardProps,
-  Description,
   Input,
   Label,
   Link,
@@ -41,6 +40,7 @@ import { AuthSocialOptions } from '../../auth-social-options'
 import { useSignInContinuation } from '../../lib/use-sign-in-continuation'
 import { getAuthPasswordValidators } from '../../password-validation'
 import type { SocialLayout } from '../../provider-buttons'
+import { SignUpPrompt } from '../../sign-up-prompt'
 import { LastUsedBadge } from '../last-login-method/last-used-badge'
 
 type UsernameFormValues = {
@@ -251,14 +251,10 @@ const renderSignInUsernameCard = ({
       )}
 
       {emailAndPassword?.enabled && (
-        <Description className="text-sm">
-          {localization.auth.needToCreateAnAccount}{' '}
-          <Link
-            href={`${basePaths.auth}/${viewPaths.auth.signUp}`}
-            className="text-accent decoration-accent-hover no-underline hover:underline">
-            {localization.auth.signUp}
-          </Link>
-        </Description>
+        <SignUpPrompt
+          href={`${basePaths.auth}/${viewPaths.auth.signUp}`}
+          labels={localization.auth}
+        />
       )}
     </Card.Footer>
   </AuthCard>

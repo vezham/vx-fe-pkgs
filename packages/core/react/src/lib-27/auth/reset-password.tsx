@@ -10,11 +10,9 @@ import {
   Button,
   Card,
   type CardProps,
-  Description,
   FieldError,
   InputGroup,
   Label,
-  Link,
   TextField,
   cn,
   toast
@@ -26,6 +24,7 @@ import {
   getAuthConfirmPasswordValidators,
   getAuthPasswordValidators
 } from './password-validation'
+import { RememberPasswordFooter } from './remember-password-footer'
 
 export type ResetPasswordProps = {
   className?: string
@@ -265,19 +264,14 @@ export const ResetPassword = ({ className, variant }: ResetPasswordProps) => {
         </form.AppForm>
       </Card.Content>
 
-      <Card.Footer className="flex-col gap-3">
-        <Description className="text-sm">
-          {localization.auth.rememberYourPassword}{' '}
-          <Link
-            href={getAuthLinkURL(
-              `${basePaths.auth}/${viewPaths.auth.signIn}`,
-              redirectTo
-            )}
-            className="text-accent decoration-accent-hover no-underline hover:underline">
-            {localization.auth.signIn}
-          </Link>
-        </Description>
-      </Card.Footer>
+      <RememberPasswordFooter
+        href={getAuthLinkURL(
+          `${basePaths.auth}/${viewPaths.auth.signIn}`,
+          redirectTo
+        )}
+        rememberPassword={localization.auth.rememberYourPassword}
+        signIn={localization.auth.signIn}
+      />
     </Card>
   )
 }

@@ -1,9 +1,10 @@
 import { magicLinkPlugin } from '@vezham/auth-ui-core/plugins/magic-link'
 import { useAuth, useAuthPlugin } from '@vezham/auth-ui-react'
-import { Card, type CardProps, Description, Link, cn } from '@vezham/react-v3'
+import { Card, type CardProps } from '@vezham/react-v3'
 
+import { EmailSentCard } from '../../email-sent-card'
 import { useSessionStorageValue } from '../../lib/use-session-storage-value'
-import { OpenEmailButton } from '../../open-email-button'
+import { SignUpPrompt } from '../../sign-up-prompt'
 
 /** `sessionStorage` key the magic-link form stores the submitted email under. */
 export const MAGIC_LINK_SENT_STORAGE_KEY = 'vezham.auth.magic-link-sent'
@@ -32,37 +33,24 @@ export const MagicLinkSent = ({ className, variant }: MagicLinkSentProps) => {
   const email = useSessionStorageValue(MAGIC_LINK_SENT_STORAGE_KEY)
 
   return (
-    <Card
-      className={cn('w-full max-w-sm gap-4 md:p-6', className)}
-      variant={variant}>
-      <Card.Header>
-        <Card.Title className="mb-1 text-xl font-semibold">
-          {localization.auth.checkYourEmailTitle}
-        </Card.Title>
-      </Card.Header>
-
-      <Card.Content className="gap-4">
-        <Description className="text-sm">
-          {email
-            ? magicLinkLocalization.magicLinkSentTo.replace('{{email}}', email)
-            : magicLinkLocalization.magicLinkSent}
-        </Description>
-
-        {email && <OpenEmailButton email={email} />}
-      </Card.Content>
-
+    <EmailSentCard
+      className={className}
+      variant={variant}
+      email={email}
+      title={localization.auth.checkYourEmailTitle}
+      message={
+        email
+          ? magicLinkLocalization.magicLinkSentTo.replace('{{email}}', email)
+          : magicLinkLocalization.magicLinkSent
+      }>
       {emailAndPassword?.enabled && (
         <Card.Footer className="flex-col gap-3">
-          <Description className="text-sm">
-            {localization.auth.needToCreateAnAccount}{' '}
-            <Link
-              href={`${basePaths.auth}/${viewPaths.auth.signUp}`}
-              className="text-accent decoration-accent-hover no-underline hover:underline">
-              {localization.auth.signUp}
-            </Link>
-          </Description>
+          <SignUpPrompt
+            href={`${basePaths.auth}/${viewPaths.auth.signUp}`}
+            labels={localization.auth}
+          />
         </Card.Footer>
       )}
-    </Card>
+    </EmailSentCard>
   )
 }

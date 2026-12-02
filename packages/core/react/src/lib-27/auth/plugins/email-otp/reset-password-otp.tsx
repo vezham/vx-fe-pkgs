@@ -13,11 +13,9 @@ import { useResetPasswordOtp } from '@vezham/auth-ui-react/plugins/email-otp'
 import {
   Card,
   type CardProps,
-  Description,
   Input,
   InputGroup,
   Label,
-  Link,
   TextField,
   cn,
   toast,
@@ -40,6 +38,7 @@ import { OpenEmailButton } from '../../open-email-button'
 import { OtpField } from '../../otp-field'
 import { validateAuthPassword } from '../../password-validation'
 import { PasswordVisibilityToggle } from '../../password-visibility-toggle'
+import { RememberPasswordFooter } from '../../remember-password-footer'
 
 export type ResetPasswordOtpProps = {
   className?: string
@@ -103,27 +102,6 @@ const ResetPasswordOtpHeader = ({
     <Card.Title className="mb-1 text-xl font-semibold">{title}</Card.Title>
     {codeSentTo ? <Card.Description>{codeSentTo}</Card.Description> : null}
   </Card.Header>
-)
-
-const ResetPasswordOtpFooter = ({
-  href,
-  rememberPassword,
-  signIn
-}: {
-  href: string
-  rememberPassword: string
-  signIn: string
-}) => (
-  <Card.Footer className="flex-col gap-3">
-    <Description className="text-sm">
-      {rememberPassword}{' '}
-      <Link
-        href={href}
-        className="text-accent decoration-accent-hover no-underline hover:underline">
-        {signIn}
-      </Link>
-    </Description>
-  </Card.Footer>
 )
 
 /**
@@ -340,7 +318,7 @@ const ResetPasswordOtpForm = ({
         </form.AppForm>
       </Card.Content>
 
-      <ResetPasswordOtpFooter
+      <RememberPasswordFooter
         href={getAuthLinkURL(
           `${basePaths.auth}/${viewPaths.auth.signIn}`,
           redirectTo

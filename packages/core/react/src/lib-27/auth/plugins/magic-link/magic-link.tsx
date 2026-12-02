@@ -6,12 +6,13 @@ import { magicLinkPlugin } from '@vezham/auth-ui-core/plugins/magic-link'
 import { getSsoFallbackEmail } from '@vezham/auth-ui-core/plugins/sso'
 import { useAuth, useAuthPlugin } from '@vezham/auth-ui-react'
 import { useSignInMagicLink } from '@vezham/auth-ui-react/plugins/magic-link'
-import { Card, type CardProps, Description, Link } from '@vezham/react-v3'
+import { Card, type CardProps } from '@vezham/react-v3'
 
 import { AuthCard } from '../../auth-card'
 import { getAuthEmailValidators, useAuthForm } from '../../auth-form'
 import { AuthSocialOptions } from '../../auth-social-options'
 import type { SocialLayout } from '../../provider-buttons'
+import { SignUpPrompt } from '../../sign-up-prompt'
 import { MAGIC_LINK_SENT_STORAGE_KEY } from './magic-link-sent'
 
 export type MagicLinkProps = {
@@ -147,14 +148,10 @@ export const MagicLink = ({
 
       {emailAndPassword?.enabled && (
         <Card.Footer className="flex-col gap-3">
-          <Description className="text-sm">
-            {localization.auth.needToCreateAnAccount}{' '}
-            <Link
-              href={`${basePaths.auth}/${viewPaths.auth.signUp}`}
-              className="text-accent decoration-accent-hover no-underline hover:underline">
-              {localization.auth.signUp}
-            </Link>
-          </Description>
+          <SignUpPrompt
+            href={`${basePaths.auth}/${viewPaths.auth.signUp}`}
+            labels={localization.auth}
+          />
         </Card.Footer>
       )}
     </AuthCard>
