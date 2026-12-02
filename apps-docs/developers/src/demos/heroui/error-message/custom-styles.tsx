@@ -4,7 +4,7 @@
 import type {Key} from "@vezham/react-v3";
 
 import {Description, ErrorMessage, Label, Tag, TagGroup} from "@vezham/react-v3";
-import {useMemo, useState} from "react";
+import {Fragment, useMemo, useState} from "react";
 
 export function CustomStyles(props: {children?: string}) {
   const [selected, setSelected] = useState<Iterable<Key>>(new Set());
@@ -24,7 +24,9 @@ export function CustomStyles(props: {children?: string}) {
         <Tag id="docs">Docs</Tag>
       </TagGroup.List>
       <Description>Pick at least one topic</Description>
-      {isInvalid && <ErrorMessage className="font-medium text-danger" {...props} />}
+      <ErrorMessage className="font-medium text-danger">
+        {isInvalid && <Fragment {...props} />}
+      </ErrorMessage>
     </TagGroup>
   );
 }

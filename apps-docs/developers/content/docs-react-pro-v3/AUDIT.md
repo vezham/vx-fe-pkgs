@@ -23,8 +23,9 @@ props, and text expressed through `children`. This comparison does not prove
 equivalent behavior for every control.
 
 The developers test and typecheck targets passed (1,609 tests). The final
-picker control and registry audit passed their focused tests, and the production
-app and all 18 dependencies built successfully without the Nx cache.
+picker control and registry audit passed their focused tests. The production app
+and all 18 dependencies built successfully without the Nx cache before a later
+HeroUI error-message demo adjustment, whose focused behavior tests passed.
 The production preview returned HTTP 200 for representative Web and Native
 Pro pages. Browser interaction verification remains outstanding: the browser
 access host was unavailable during this review.

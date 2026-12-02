@@ -36,13 +36,14 @@ after normalizing control injection. The heading difference includes the local
 adaptations. A separate initial-source comparison covered all 707 registered
 examples: 670 matched after normalizing source and controls, and 37 retained
 differences. Those include renamed render callback props, text expressed through
-`children`, the error-message conditional, and release examples. These source
+`children`, message-slot text adapters, and release examples. These source
 checks do not prove equivalent behavior for every control. No missing pages,
 prose, resource metadata, registered demos, or licenses were reported. The audit
 does not establish visual or behavioral parity. The developers test and
 typecheck targets passed (1,609 tests). The production app and all 18
-dependencies built successfully without the Nx cache; the earlier production
-preview returned HTTP 200 for the Web Button page. Browser
+dependencies built successfully without the Nx cache before the latest
+error-message demo adjustment; its focused behavior tests passed afterward.
+The earlier production preview returned HTTP 200 for the Web Button page. Browser
 interaction verification remains outstanding because the browser access host
 was unavailable during this review.
 

@@ -16,8 +16,9 @@ the package notices record the original adapted version and revision.
 - The developers test suite and typecheck passed after the auth controls were
   added. A registry test checks that newly registered auth examples also have
   controls; the control tests check documented props and generated code.
-- The latest production app and all 18 dependencies built successfully without
-  the Nx cache, and the earlier Sign In documentation route returned HTTP 200.
+- The production app and all 18 dependencies built successfully without the Nx
+  cache before a later HeroUI error-message demo adjustment, and the earlier
+  Sign In documentation route returned HTTP 200.
   Browser interaction verification remains outstanding because the browser
   access host was unavailable during this review.
 

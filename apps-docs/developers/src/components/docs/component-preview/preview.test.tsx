@@ -160,6 +160,29 @@ describe('local component previews', () => {
     expect(sizes()).toEqual([1, 1, 1])
   }, 20_000)
 
+  it.each([
+    ['error-message-basic', 'News', 'Please select at least one category'],
+    ['error-message-custom-styles', 'API', 'Choose at least one topic']
+  ])(
+    'retains the error message slot in %s when the selection is valid',
+    async (name, option, message) => {
+      const { container } = render(<ComponentPreview name={name} />)
+      await act(() => vi.dynamicImportSettled())
+      await screen.findByText(message)
+      const error = container.querySelector('[data-slot="error-message"]')
+      expect(error).toHaveTextContent(message)
+      fireEvent.click(screen.getByRole('button', { name: 'Show controls' }))
+      fireEvent.change(screen.getByRole('textbox', { name: 'children' }), {
+        target: { value: 'Choose an item' }
+      })
+      expect(error).toHaveTextContent('Choose an item')
+      fireEvent.click(screen.getByText(option))
+      await waitFor(() => expect(error).toBeEmptyDOMElement())
+      expect(container.querySelector('[data-slot="error-message"]')).toBe(error)
+    },
+    20_000
+  )
+
   it('updates and resets the Pro emoji size comparison', async () => {
     const { container } = render(
       <ComponentPreview name="pro-emoji-reaction-button-sizes" />

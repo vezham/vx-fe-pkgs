@@ -4,7 +4,7 @@
 import type {Key} from "@vezham/react-v3";
 
 import {Description, ErrorMessage, Label, Tag, TagGroup} from "@vezham/react-v3";
-import {useMemo, useState} from "react";
+import {Fragment, useMemo, useState} from "react";
 
 export function ErrorMessageBasic(props: {children?: string}) {
   const [selected, setSelected] = useState<Iterable<Key>>(new Set());
@@ -24,7 +24,7 @@ export function ErrorMessageBasic(props: {children?: string}) {
         <Tag id="shopping">Shopping</Tag>
       </TagGroup.List>
       <Description>Select at least one category</Description>
-      {isInvalid && <ErrorMessage {...props} />}
+      <ErrorMessage>{isInvalid && <Fragment {...props} />}</ErrorMessage>
     </TagGroup>
   );
 }
