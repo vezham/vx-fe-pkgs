@@ -43,7 +43,10 @@ the package notices record the original adapted version and revision.
 - The ten locally refactored email templates were rendered alongside the
   reviewed upstream source with minimal, populated, zero-expiration, and
   localized light/dark-logo inputs. Text and link destinations matched in all
-  40 cases. This comparison did not verify CSS or visual rendering.
+  40 cases. A subsequent structure and attribute comparison found a missing
+  footer margin reset in five templates; it was restored. The same 40 cases
+  then matched after normalizing class and inline-declaration order. This does
+  not establish CSS cascade or visual parity.
 - All 55 checked repository source URLs resolve to paths in this workspace, and
   all 74 checked internal Auth Markdown links resolve to local content routes. Upstream
   attribution remains in the adapted example sources and license notices.

@@ -83,6 +83,70 @@ describe('email template shell', () => {
     expect(html).toContain('today')
   })
 
+  it.each([
+    [
+      'reset password',
+      <ResetPasswordEmail url="https://example.com/reset" poweredBy />,
+      true
+    ],
+    [
+      'email verification',
+      <EmailVerificationEmail url="https://example.com/verify" poweredBy />,
+      false
+    ],
+    [
+      'magic link',
+      <MagicLinkEmail url="https://example.com/link" poweredBy />,
+      true
+    ],
+    ['OTP', <OtpEmail verificationCode="123456" poweredBy />, false],
+    [
+      'change email',
+      <ChangeEmailConfirmationEmail
+        url="https://example.com/change"
+        poweredBy
+      />,
+      true
+    ],
+    [
+      'delete account',
+      <DeleteAccountVerificationEmail
+        url="https://example.com/delete"
+        poweredBy
+      />,
+      true
+    ],
+    ['email changed', <EmailChangedEmail poweredBy />, false],
+    ['password changed', <PasswordChangedEmail poweredBy />, false],
+    ['new device', <NewDeviceEmail poweredBy />, false],
+    [
+      'organization invitation',
+      <OrganizationInvitationEmail
+        url="https://example.com/invite"
+        poweredBy
+      />,
+      true
+    ]
+  ])(
+    'preserves the upstream powered-by margins for %s',
+    async (_, template, resetMargins) => {
+      const html = await new Response(
+        await renderToReadableStream(template)
+      ).text()
+      const footer = html.match(
+        /<p\b[^>]*>(?:(?!<\/p>)[\s\S])*?better-auth\.com[\s\S]*?<\/p>/
+      )?.[0]
+      expect(footer).toBeDefined()
+      if (resetMargins) {
+        expect(footer).toContain('margin-left:0')
+        expect(footer).toContain('margin-right:0')
+      } else {
+        expect(footer).not.toContain('margin-left:0')
+        expect(footer).not.toContain('margin-right:0')
+      }
+    }
+  )
+
   it('renders customized expiration and sender text only when present', async () => {
     const template = (
       <ResetPasswordEmail

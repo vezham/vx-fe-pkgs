@@ -179,6 +179,7 @@ export const DeleteAccountVerificationEmail = ({
 
       {poweredBy && (
         <EmailPoweredBy
+          resetMargins
           text={localization.POWERED_BY_BETTER_AUTH}
           classNames={classNames}
         />
