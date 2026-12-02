@@ -15,6 +15,7 @@ import {
 } from '@vezham/icons-react'
 import { Button, Dropdown, Label, Spinner, cn, toast } from '@vezham/react-v3'
 
+import { prepareAuthImage } from '../../lib/prepare-auth-image'
 import { OrganizationLogo } from './organization-logo'
 
 export type ChangeOrganizationLogoProps = {
@@ -52,11 +53,7 @@ export const ChangeOrganizationLogo = ({
     setIsUploading(true)
 
     try {
-      const resized =
-        (await logo.resize?.(file, logo.size, logo.extension)) || file
-
-      const image =
-        (await logo.upload?.(resized)) || (await fileToBase64(resized))
+      const image = await prepareAuthImage(file, logo, fileToBase64)
 
       updateOrganization(
         { data: { logo: image } },

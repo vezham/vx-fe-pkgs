@@ -299,28 +299,34 @@ const attributeName = (attribute: string): string => {
   return attribute.split('=')[0] ?? attribute
 }
 
+type DelimiterState = { depth: number; quote: string | null }
+
+const advanceDelimiterState = (state: DelimiterState, char: string) => {
+  if (state.quote) {
+    if (char === state.quote) state.quote = null
+  } else if (char === '"' || char === "'" || char === '`') {
+    state.quote = char
+  } else if (char === '{') {
+    state.depth++
+  } else if (char === '}') {
+    state.depth--
+  }
+}
+
 /** Splits JSX attribute text on whitespace that is outside braces and strings. */
 const splitAttributes = (text: string): string[] => {
   const attributes: string[] = []
   let current = ''
-  let depth = 0
-  let quote: string | null = null
+  const state: DelimiterState = { depth: 0, quote: null }
 
   for (const char of text) {
-    if (quote) {
-      if (char === quote) quote = null
-    } else if (char === '"' || char === "'" || char === '`') {
-      quote = char
-    } else if (char === '{') {
-      depth++
-    } else if (char === '}') {
-      depth--
-    } else if (/\s/.test(char) && depth === 0) {
+    if (!state.quote && state.depth === 0 && /\s/.test(char)) {
       if (current) attributes.push(current)
       current = ''
       continue
     }
 
+    advanceDelimiterState(state, char)
     current += char
   }
 
@@ -331,26 +337,19 @@ const splitAttributes = (text: string): string[] => {
 
 /** Index of the `>` (or `/>`) that closes the opening tag, scanning from `start`. */
 const findTagEnd = (code: string, start: number): number => {
-  let depth = 0
-  let quote: string | null = null
+  const state: DelimiterState = { depth: 0, quote: null }
 
   for (let index = start; index < code.length; index++) {
-    const char = code[index]
+    const char = code.charAt(index)
 
-    if (quote) {
-      if (char === quote) quote = null
-    } else if (char === '"' || char === "'" || char === '`') {
-      quote = char
-    } else if (char === '{') {
-      depth++
-    } else if (char === '}') {
-      depth--
-    } else if (
-      depth === 0 &&
+    if (
+      !state.quote &&
+      state.depth === 0 &&
       (char === '>' || (char === '/' && code[index + 1] === '>'))
     ) {
       return index
     }
+    advanceDelimiterState(state, char)
   }
 
   return -1

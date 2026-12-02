@@ -8,6 +8,7 @@ import {
 } from '@vezham/icons-react'
 import { Button, Dropdown, Label, Spinner, cn, toast } from '@vezham/react-v3'
 
+import { prepareAuthImage } from '../../lib/prepare-auth-image'
 import { UserAvatar } from '../../user/user-avatar'
 
 export type ChangeAvatarProps = {
@@ -36,11 +37,7 @@ export const ChangeAvatar = ({ className }: ChangeAvatarProps) => {
     setIsUploading(true)
 
     try {
-      const resized =
-        (await avatar.resize?.(file, avatar.size, avatar.extension)) || file
-
-      const image =
-        (await avatar.upload?.(resized)) || (await fileToAvatarDataUrl(resized))
+      const image = await prepareAuthImage(file, avatar, fileToAvatarDataUrl)
 
       updateUser(
         { image },
