@@ -25,10 +25,6 @@ vi.mock('@vezham/docs-react/provider/base', () => ({
 vi.mock('@app/docs', () => ({
   i18n: { defaultLanguage: 'en', languages: ['en', 'cn'] }
 }))
-vi.mock('@vezham/start/tanstack-docs', () => ({
-  getLanguageDisplayName: (locale: string) =>
-    locale === 'en' ? 'English' : 'Chinese'
-}))
 
 beforeEach(() => vi.clearAllMocks())
 
@@ -45,7 +41,7 @@ describe('docs control center adapter', () => {
     )
     expect(app.setTheme).toHaveBeenCalledWith('light')
     fireEvent.click(screen.getByRole('button', { name: 'Language' }))
-    const chinese = await screen.findByRole('link', { name: 'Chinese' })
+    const chinese = await screen.findByRole('link', { name: '中文' })
     expect(chinese.getAttribute('aria-current')).toBe('true')
     fireEvent.click(screen.getByRole('link', { name: 'English' }))
     expect(app.navigate).toHaveBeenCalledWith({
