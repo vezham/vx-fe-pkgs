@@ -8,6 +8,11 @@ the package notices record the original adapted version and revision.
 - The upstream component and plugin documentation names are represented in the
   Web collection: 31 component names and 23 plugin names. Local navigation
   groups those pages for Vezham Auth.
+- All 306 upstream core and 224 upstream React TypeScript source paths exist
+  in the corresponding local headless packages. The 170 distinct source
+  basenames under upstream's HeroUI auth components are also represented in the
+  reorganized Vezham Auth UI tree. These checks establish file coverage only;
+  they do not establish identical exports or behavior.
 - All 54 registered auth examples have preview controls for selected documented,
   editable props. The settings, organization, email, and plugin examples keep
   their local mock providers; controls are forwarded through those wrappers.
