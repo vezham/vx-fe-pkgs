@@ -24,7 +24,10 @@ export const ControlCenter = ({ locale, page, platform }: Props) => {
       language={locale}
       languages={i18n.languages}
       getLanguageLocation={languageLocation}
-      router={router}
+      router={{
+        buildLocation: location => router.buildLocation(location),
+        navigate: location => router.navigate(location)
+      }}
     />
   )
 }

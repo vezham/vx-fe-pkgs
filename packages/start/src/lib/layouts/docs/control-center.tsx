@@ -18,8 +18,8 @@ export const DocsControlCenter = <Language extends string, Location>({
   language: Language
   languages: readonly Language[]
   router: {
-    buildLocation: (location: Location) => { href: string }
-    navigate: (location: Location) => unknown
+    buildLocation: (location: NoInfer<Location>) => { href: string }
+    navigate: (location: NoInfer<Location>) => unknown
   }
 }) => {
   const { resolvedTheme, setTheme } = useTheme()
