@@ -76,6 +76,8 @@ import {
   cn
 } from '@vezham/react-v3'
 
+import { AuthAlertDialog } from '../../auth-alert-dialog'
+import { AuthDialogHeader } from '../../auth-dialog-header'
 import { getAuthAdditionalFieldValidators, useAuthForm } from '../../auth-form'
 import { getRequestErrorMessage } from '../../lib/get-request-error-message'
 import { useServerTableState } from '../../server-table-state'
@@ -816,135 +818,123 @@ function CreateUserDialog({
   }
 
   return (
-    <AlertDialog.Backdrop
+    <AuthAlertDialog
       isOpen={isOpen}
       onOpenChange={open => (open ? onOpenChange(true) : close())}>
-      <AlertDialog.Container>
-        <AlertDialog.Dialog>
-          <form.AppForm>
-            <form.AuthFormRoot>
-              <AlertDialog.CloseTrigger />
-              <AlertDialog.Header>
-                <AlertDialog.Icon status="default">
-                  <PersonPlus size={16} />
-                </AlertDialog.Icon>
-                <AlertDialog.Heading>
-                  {config.localization.createUser}
-                </AlertDialog.Heading>
-              </AlertDialog.Header>
-              <AlertDialog.Body className="overflow-visible">
-                <p className="text-muted text-sm">
-                  {config.localization.usersDescription}
-                </p>
-                <div className="mt-4 flex flex-col gap-4">
-                  <form.Field name="name">
-                    {field => (
-                      <TextField
-                        isRequired
-                        name={field.name}
-                        value={field.state.value}
-                        onChange={field.handleChange}>
-                        <Label>{config.localization.name}</Label>
-                        <Input variant="secondary" />
-                        <FieldError />
-                      </TextField>
-                    )}
-                  </form.Field>
-                  <form.Field name="email">
-                    {field => (
-                      <TextField
-                        isRequired
-                        name={field.name}
-                        type="email"
-                        value={field.state.value}
-                        onChange={field.handleChange}>
-                        <Label>{config.localization.email}</Label>
-                        <Input autoComplete="off" variant="secondary" />
-                        <FieldError />
-                      </TextField>
-                    )}
-                  </form.Field>
-                  <form.Field name="password">
-                    {field => (
-                      <TextField
-                        isRequired
-                        name={field.name}
-                        type="password"
-                        value={field.state.value}
-                        onChange={field.handleChange}>
-                        <Label>{config.localization.password}</Label>
-                        <Input
-                          autoComplete="new-password"
-                          variant="secondary"
-                        />
-                        <FieldError />
-                      </TextField>
-                    )}
-                  </form.Field>
-                  {canSetRole.isPending ? (
-                    <Skeleton className="h-10 w-full" />
-                  ) : canSetRole.data?.success ? (
-                    <form.Field name="roles">
-                      {field => (
-                        <AdminRolesSelect
-                          allowMultipleRoles={config.allowMultipleRoles}
+      <form.AppForm>
+        <form.AuthFormRoot>
+          <AuthDialogHeader
+            icon={<PersonPlus size={16} />}
+            title={config.localization.createUser}
+          />
+          <AlertDialog.Body className="overflow-visible">
+            <p className="text-muted text-sm">
+              {config.localization.usersDescription}
+            </p>
+            <div className="mt-4 flex flex-col gap-4">
+              <form.Field name="name">
+                {field => (
+                  <TextField
+                    isRequired
+                    name={field.name}
+                    value={field.state.value}
+                    onChange={field.handleChange}>
+                    <Label>{config.localization.name}</Label>
+                    <Input variant="secondary" />
+                    <FieldError />
+                  </TextField>
+                )}
+              </form.Field>
+              <form.Field name="email">
+                {field => (
+                  <TextField
+                    isRequired
+                    name={field.name}
+                    type="email"
+                    value={field.state.value}
+                    onChange={field.handleChange}>
+                    <Label>{config.localization.email}</Label>
+                    <Input autoComplete="off" variant="secondary" />
+                    <FieldError />
+                  </TextField>
+                )}
+              </form.Field>
+              <form.Field name="password">
+                {field => (
+                  <TextField
+                    isRequired
+                    name={field.name}
+                    type="password"
+                    value={field.state.value}
+                    onChange={field.handleChange}>
+                    <Label>{config.localization.password}</Label>
+                    <Input autoComplete="new-password" variant="secondary" />
+                    <FieldError />
+                  </TextField>
+                )}
+              </form.Field>
+              {canSetRole.isPending ? (
+                <Skeleton className="h-10 w-full" />
+              ) : canSetRole.data?.success ? (
+                <form.Field name="roles">
+                  {field => (
+                    <AdminRolesSelect
+                      allowMultipleRoles={config.allowMultipleRoles}
 
-                          label={config.localization.role}
-                          onChange={field.handleChange}
-                          roles={config.roles}
-                          value={field.state.value}
-                        />
-                      )}
-                    </form.Field>
-                  ) : null}
-                  <form.Field name="emailVerified">
-                    {field => (
-                      <Switch
-                        isSelected={field.state.value}
-                        onChange={field.handleChange}>
-                        {config.localization.emailVerified}
-                      </Switch>
-                    )}
-                  </form.Field>
-                  {configuredAdditionalFields.map(configuredField => (
-                    <form.AppField
-                      key={configuredField.name}
-                      name={`additionalFields.${configuredField.name}`}
-                      validators={getAuthAdditionalFieldValidators(
-                        configuredField,
-                        localization.auth.fieldRequired
-                      )}>
-                      {field => (
-                        <field.AuthFormAdditionalField
-                          field={configuredField}
-                          isPending={createUser.isPending}
-                        />
-                      )}
-                    </form.AppField>
-                  ))}
-                  {createUser.error ? (
-                    <FieldError>
-                      {getRequestErrorMessage(createUser.error)}
-                    </FieldError>
-                  ) : null}
-                </div>
-              </AlertDialog.Body>
-              <AlertDialog.Footer>
-                <Button
-                  isDisabled={createUser.isPending}
-                  slot="close"
-                  variant="tertiary">
-                  {config.localization.cancel}
-                </Button>
-                <form.AuthFormSubmitButton isDisabled={createUser.isPending}>
-                  {config.localization.createUser}
-                </form.AuthFormSubmitButton>
-              </AlertDialog.Footer>
-            </form.AuthFormRoot>
-          </form.AppForm>
-        </AlertDialog.Dialog>
-      </AlertDialog.Container>
-    </AlertDialog.Backdrop>
+                      label={config.localization.role}
+                      onChange={field.handleChange}
+                      roles={config.roles}
+                      value={field.state.value}
+                    />
+                  )}
+                </form.Field>
+              ) : null}
+              <form.Field name="emailVerified">
+                {field => (
+                  <Switch
+                    isSelected={field.state.value}
+                    onChange={field.handleChange}>
+                    {config.localization.emailVerified}
+                  </Switch>
+                )}
+              </form.Field>
+              {configuredAdditionalFields.map(configuredField => (
+                <form.AppField
+                  key={configuredField.name}
+                  name={`additionalFields.${configuredField.name}`}
+                  validators={getAuthAdditionalFieldValidators(
+                    configuredField,
+                    localization.auth.fieldRequired
+                  )}>
+                  {field => (
+                    <field.AuthFormAdditionalField
+                      field={configuredField}
+                      isPending={createUser.isPending}
+                    />
+                  )}
+                </form.AppField>
+              ))}
+              {createUser.error ? (
+                <FieldError>
+                  {getRequestErrorMessage(createUser.error)}
+                </FieldError>
+              ) : null}
+            </div>
+          </AlertDialog.Body>
+          <AlertDialog.Footer>
+            <Button
+              isDisabled={createUser.isPending}
+              slot="close"
+              variant="tertiary">
+              {config.localization.cancel}
+            </Button>
+            <form.AuthFormSubmitButton isDisabled={createUser.isPending}>
+              {config.localization.createUser}
+            </form.AuthFormSubmitButton>
+          </AlertDialog.Footer>
+        </form.AuthFormRoot>
+      </form.AppForm>
+    </AuthAlertDialog>
   )
 }
 
@@ -1225,49 +1215,59 @@ const useUserDrawerState = ({
           : config.localization.impersonateUser
 
   return {
-    isOpen,
-    onOpenChange,
-    localization,
-    locale,
-    config,
-    contributedTabs,
-    user,
-    sessionsPermission,
-    sessions,
-    canUpdate,
-    canSetRole,
-    canSetEmail,
-    canSetPassword,
-    canBan,
-    canImpersonate,
-    canDelete,
-    canRevoke,
-    userIdCopied,
-    copyUserId,
-    banReason,
-    setBanReason,
-    banDuration,
-    setBanDuration,
-    banDurationSeconds,
-    passwordOpen,
-    setPasswordOpen,
-    dangerousAction,
-    setDangerousAction,
-    detail,
-    targetIsAdmin,
-    canImpersonateAdmins,
-    isSelf,
-    updateUser,
-    setRoleMutation,
-    setPassword,
-    unban,
-    revokeSession,
-    configuredUserFields,
-    profileForm,
-    confirmDangerousAction,
-    closeDangerousAction,
-    dangerousMutation,
-    dangerousLabel
+    context: {
+      isOpen,
+      onOpenChange,
+      localization,
+      locale,
+      config,
+      contributedTabs,
+      user
+    },
+    permissions: {
+      sessionsPermission,
+      sessions,
+      canUpdate,
+      canSetRole,
+      canSetEmail,
+      canSetPassword,
+      canBan,
+      canImpersonate,
+      canDelete,
+      canRevoke
+    },
+    copy: { userIdCopied, copyUserId },
+    ban: {
+      banReason,
+      setBanReason,
+      banDuration,
+      setBanDuration,
+      banDurationSeconds
+    },
+    dialogs: {
+      passwordOpen,
+      setPasswordOpen,
+      dangerousAction,
+      setDangerousAction
+    },
+    profile: {
+      detail,
+      targetIsAdmin,
+      canImpersonateAdmins,
+      isSelf,
+      updateUser,
+      setRoleMutation,
+      setPassword,
+      unban,
+      revokeSession
+    },
+    fields: { configuredUserFields, profileForm },
+    danger: {
+      confirmDangerousAction,
+      closeDangerousAction,
+      dangerousMutation,
+      dangerousLabel
+    }
   }
 }
 
@@ -1281,7 +1281,9 @@ const renderUserDrawer = (state: UserDrawerState) => {
     locale,
     config,
     contributedTabs,
-    user,
+    user
+  } = state.context
+  const {
     sessionsPermission,
     sessions,
     canUpdate,
@@ -1291,18 +1293,19 @@ const renderUserDrawer = (state: UserDrawerState) => {
     canBan,
     canImpersonate,
     canDelete,
-    canRevoke,
-    userIdCopied,
-    copyUserId,
+    canRevoke
+  } = state.permissions
+  const { userIdCopied, copyUserId } = state.copy
+  const {
     banReason,
     setBanReason,
     banDuration,
     setBanDuration,
-    banDurationSeconds,
-    passwordOpen,
-    setPasswordOpen,
-    dangerousAction,
-    setDangerousAction,
+    banDurationSeconds
+  } = state.ban
+  const { passwordOpen, setPasswordOpen, dangerousAction, setDangerousAction } =
+    state.dialogs
+  const {
     detail,
     targetIsAdmin,
     canImpersonateAdmins,
@@ -1311,14 +1314,15 @@ const renderUserDrawer = (state: UserDrawerState) => {
     setRoleMutation,
     setPassword,
     unban,
-    revokeSession,
-    configuredUserFields,
-    profileForm,
+    revokeSession
+  } = state.profile
+  const { configuredUserFields, profileForm } = state.fields
+  const {
     confirmDangerousAction,
     closeDangerousAction,
     dangerousMutation,
     dangerousLabel
-  } = state
+  } = state.danger
 
   return (
     <>
@@ -1891,58 +1895,49 @@ function PasswordDialog({
   }
 
   return (
-    <AlertDialog.Backdrop
+    <AuthAlertDialog
       isOpen={isOpen}
       onOpenChange={open => (open ? onOpenChange(true) : close())}>
-      <AlertDialog.Container>
-        <AlertDialog.Dialog>
-          <form.AppForm>
-            <form.AuthFormRoot>
-              <AlertDialog.CloseTrigger />
-              <AlertDialog.Header>
-                <AlertDialog.Icon status="default">
-                  <Key size={16} />
-                </AlertDialog.Icon>
-                <AlertDialog.Heading>
-                  {config.localization.setPassword}
-                </AlertDialog.Heading>
-              </AlertDialog.Header>
-              <AlertDialog.Body className="overflow-visible">
-                <form.AppField
-                  name="password"
-                  validators={{
-                    onChange: ({ value }) =>
-                      value ? undefined : config.localization.password
-                  }}>
-                  {field => (
-                    <field.AuthFormTextField
-                      inputProps={{
-                        autoComplete: 'new-password',
-                        variant: 'secondary'
-                      }}
-                      label={config.localization.password}
-                      type="password"
-                    />
-                  )}
-                </form.AppField>
-                <form.AuthFormServerError />
-              </AlertDialog.Body>
-              <AlertDialog.Footer>
-                <Button
-                  isDisabled={mutation.isPending}
-                  slot="close"
-                  variant="tertiary">
-                  {config.localization.cancel}
-                </Button>
-                <form.AuthFormSubmitButton
-                  isDisabled={mutation.isPending || !userId}>
-                  {config.localization.setPassword}
-                </form.AuthFormSubmitButton>
-              </AlertDialog.Footer>
-            </form.AuthFormRoot>
-          </form.AppForm>
-        </AlertDialog.Dialog>
-      </AlertDialog.Container>
-    </AlertDialog.Backdrop>
+      <form.AppForm>
+        <form.AuthFormRoot>
+          <AuthDialogHeader
+            icon={<Key size={16} />}
+            title={config.localization.setPassword}
+          />
+          <AlertDialog.Body className="overflow-visible">
+            <form.AppField
+              name="password"
+              validators={{
+                onChange: ({ value }) =>
+                  value ? undefined : config.localization.password
+              }}>
+              {field => (
+                <field.AuthFormTextField
+                  inputProps={{
+                    autoComplete: 'new-password',
+                    variant: 'secondary'
+                  }}
+                  label={config.localization.password}
+                  type="password"
+                />
+              )}
+            </form.AppField>
+            <form.AuthFormServerError />
+          </AlertDialog.Body>
+          <AlertDialog.Footer>
+            <Button
+              isDisabled={mutation.isPending}
+              slot="close"
+              variant="tertiary">
+              {config.localization.cancel}
+            </Button>
+            <form.AuthFormSubmitButton
+              isDisabled={mutation.isPending || !userId}>
+              {config.localization.setPassword}
+            </form.AuthFormSubmitButton>
+          </AlertDialog.Footer>
+        </form.AuthFormRoot>
+      </form.AppForm>
+    </AuthAlertDialog>
   )
 }

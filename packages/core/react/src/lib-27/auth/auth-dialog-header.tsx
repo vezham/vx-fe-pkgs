@@ -9,8 +9,11 @@ export const AuthDialogHeader = ({
   icon: ReactNode
   title: ReactNode
 }) => (
-  <AlertDialog.Header>
-    <AlertDialog.Icon status="default">{icon}</AlertDialog.Icon>
-    <AlertDialog.Heading>{title}</AlertDialog.Heading>
-  </AlertDialog.Header>
+  <>
+    <AlertDialog.CloseTrigger />
+    <AlertDialog.Header>
+      <AlertDialog.Icon status="default">{icon}</AlertDialog.Icon>
+      <AlertDialog.Heading>{title}</AlertDialog.Heading>
+    </AlertDialog.Header>
+  </>
 )

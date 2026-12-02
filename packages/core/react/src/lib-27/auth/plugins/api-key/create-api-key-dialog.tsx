@@ -118,8 +118,6 @@ export const CreateApiKeyDialog = ({
           <AlertDialog.Dialog>
             <form.AppForm>
               <form.AuthFormRoot>
-                <AlertDialog.CloseTrigger />
-
                 <AuthDialogHeader
                   icon={<Key size={16} />}
                   title={apiKeyLocalization.createApiKey}
