@@ -25,6 +25,11 @@ describe('auth error messages', () => {
     expect(getAuthErrorBodyMessage(new Error('Request failed'))).toBe(
       'Request failed'
     )
+    expect(
+      getAuthErrorBodyMessage(
+        Object.assign(new Error('Bad Request'), { error: { message: 42 } })
+      )
+    ).toBe('Bad Request')
     error.error.message = ''
     expect(getAuthErrorBodyMessage(error)).toBe('')
   })

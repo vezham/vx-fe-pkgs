@@ -8,6 +8,13 @@ the package notices record the original adapted version and revision.
 - The upstream component and plugin documentation names are represented in the
   Web collection: 31 component names and 23 plugin names. Local navigation
   groups those pages for Vezham Auth.
+- Upstream's core and React test files are represented locally, except the
+  declaration-extension test, which is covered by the shared declaration
+  rewrite tests. A test-name comparison identified the upstream malformed
+  error-body case, now covered locally; the other unmatched tests concern the
+  differently configured typecheck output and Agent Auth peer dependency.
+  Upstream marks that peer required while Vezham marks its engine alias optional;
+  the Agent Auth subpath's declarations still reference the engine package.
 - `node apps-docs/developers/scripts/audit-auth-pure-behavior.mjs /path/to/better-auth-ui`
   compares redirect handling, callback result classification, and password
   strength against upstream. On Node 24, 35,007 deterministic edge and generated
