@@ -36,8 +36,7 @@ export function FormExample(props: Partial<Pick<TimeFieldProps<TimeValue>, "gran
   return (
     <Form className="flex w-[280px] flex-col gap-4" onSubmit={handleSubmit}>
       <TimeField
-        {...props}
-        isRequired
+        isRequired {...props}
         className="w-full"
         isInvalid={isInvalid}
         maxValue={maxTime}

@@ -51,7 +51,7 @@ export function WithChartConnectNulls(props: Partial<TrendChipProps>) {
           <div className="flex flex-col gap-1">
             <KPI.Value className="text-3xl" style="unit" unit="minute" value={16} />
             <div className="flex items-center gap-1.5">
-              <TrendChip {...props} trend="down" variant="tertiary">
+              <TrendChip variant="tertiary" {...props} trend="down">
                 27%
                 <TrendChip.Suffix>vs last week</TrendChip.Suffix>
               </TrendChip>
@@ -76,7 +76,7 @@ export function WithChartConnectNulls(props: Partial<TrendChipProps>) {
           <div className="flex flex-col gap-1">
             <KPI.Value className="text-3xl" style="unit" unit="minute" value={141} />
             <div className="flex items-center gap-1.5">
-              <TrendChip {...props} trend="down" variant="tertiary">
+              <TrendChip variant="tertiary" {...props} trend="down">
                 20%
                 <TrendChip.Suffix>vs last week</TrendChip.Suffix>
               </TrendChip>

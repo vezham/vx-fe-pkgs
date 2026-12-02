@@ -106,12 +106,11 @@ export function Users(props: Pick<DataGridProps<object>, "variant" | "stickyHead
         </Button>
       </div>
       <DataGrid
-        {...props}
+        variant="secondary" {...props}
         aria-label="Users"
         columns={columns}
         data={users}
         getRowId={(item) => item.id}
-        variant="secondary"
       />
     </div>
   );

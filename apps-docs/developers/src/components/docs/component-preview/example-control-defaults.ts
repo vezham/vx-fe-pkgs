@@ -2,12 +2,20 @@
 import type { DemoControlValues } from './demo-controls'
 
 export const exampleControlDefaults: Record<string, DemoControlValues> = {
+  'autocomplete-on-surface': { variant: 'secondary' },
   'badge-colors': { size: 'sm' },
   'badge-custom-styles': { size: 'sm' },
   'badge-dot': { size: 'sm' },
   'badge-placements': { size: 'sm' },
   'badge-variants': { size: 'sm' },
   'badge-with-content': { size: 'sm' },
+  'color-swatch-picker-custom-styles': { variant: 'square' },
+  'combo-box-custom-validation': { isRequired: true },
+  'date-field-form-example': { isRequired: true },
+  'date-field-with-validation': { isRequired: true },
+  'date-picker-form-example': { isRequired: true },
+  'date-range-picker-form-example': { isRequired: true },
+  'number-field-custom-styles': { variant: 'secondary' },
   'pro-app-layout-resizable-aside': {
     asideResizable: true,
     sidebarResizable: true
@@ -32,16 +40,23 @@ export const exampleControlDefaults: Record<string, DemoControlValues> = {
   'pro-composed-chart-area-with-line': { height: 260 },
   'pro-composed-chart-bar-with-area': { height: 260 },
   'pro-composed-chart-multi-type': { height: 280 },
+  'pro-context-menu-disabled': { isDisabled: true },
   'pro-data-grid-sticky-header': { stickyHeader: true },
+  'pro-data-grid-users': { variant: 'secondary' },
   'pro-drop-zone-custom-triggers': { multiple: true },
   'pro-drop-zone-max-size-limit': { multiple: true },
   'pro-drop-zone-multiple-files': { multiple: true },
   'pro-drop-zone-with-file-list': { multiple: true },
+  'pro-emoji-reaction-button-sizes': { size: undefined },
   'pro-floating-toc-left-aligned-bars': { placement: 'left' },
   'pro-floating-toc-left-placement': { placement: 'left' },
   'pro-floating-toc-press-mode': { placement: 'left' },
   'pro-floating-toc-press-mode-in-page': { placement: 'left' },
   'pro-item-card-variants': { variant: undefined },
+  'pro-kpi-with-chart-connect-nulls': { variant: 'tertiary' },
+  'pro-kpi-with-chart-inline': { variant: 'tertiary' },
+  'pro-kpi-with-chart-tooltip': { variant: 'tertiary' },
+  'pro-kpi-with-progress': { status: undefined },
   'pro-line-chart-custom-tooltip': { height: 200 },
   'pro-line-chart-dashed-comparison': { height: 200 },
   'pro-line-chart-kpiwith-chart': { height: 70 },
@@ -81,6 +96,10 @@ export const exampleControlDefaults: Record<string, DemoControlValues> = {
   'react-brand-link': { logoSize: 22 },
   'react-install-tabs-development': { dev: true, showIcons: false },
   'react-video-player-themed': { autoPlay: false, muted: true },
+  'scroll-shadow-custom-styles': { hideScrollBar: true },
   'select-custom-styles': { variant: 'secondary' },
-  'sheet-with-form': { placement: 'right' }
+  'sheet-with-form': { placement: 'right' },
+  'time-field-form-example': { isRequired: true },
+  'time-field-with-validation': { isRequired: true },
+  'typography-primitives': { color: undefined }
 }

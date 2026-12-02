@@ -35,8 +35,7 @@ export function FormExample(props: Partial<Pick<DateFieldProps<DateValue>, "gran
   return (
     <Form className="flex w-[280px] flex-col gap-4" onSubmit={handleSubmit}>
       <DateField
-        {...props}
-        isRequired
+        isRequired {...props}
         className="w-full"
         isInvalid={isInvalid}
         minValue={todayDate}

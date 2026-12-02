@@ -49,7 +49,7 @@ export function WithChartInline(props: Partial<TrendChipProps>) {
           <div className="flex flex-col gap-1">
             <KPI.Value className="text-3xl" maximumFractionDigits={0} value={2441} />
             <div className="flex items-center gap-1.5">
-              <TrendChip {...props} trend="up" variant="tertiary">
+              <TrendChip variant="tertiary" {...props} trend="up">
                 3.5%
                 <TrendChip.Suffix>last 30d</TrendChip.Suffix>
               </TrendChip>
@@ -73,7 +73,7 @@ export function WithChartInline(props: Partial<TrendChipProps>) {
               value={0.423}
             />
             <div className="flex items-center gap-1.5">
-              <TrendChip {...props} trend="down" variant="tertiary">
+              <TrendChip variant="tertiary" {...props} trend="down">
                 5.9%
                 <TrendChip.Suffix>vs last 7d</TrendChip.Suffix>
               </TrendChip>

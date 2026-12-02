@@ -45,8 +45,7 @@ export function FormExample(props: Partial<Pick<DateRangePickerProps<DateValue>,
   return (
     <Form className="flex w-80 flex-col gap-3" onSubmit={handleSubmit}>
       <DateRangePicker
-        {...props}
-        isRequired
+        isRequired {...props}
         endName="tripEndDate"
         isInvalid={isInvalid}
         minValue={currentDate}

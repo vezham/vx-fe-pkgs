@@ -16,8 +16,7 @@ export function WithValidation(props: Partial<Pick<DateFieldProps<DateValue>, "g
   return (
     <div className="flex flex-col gap-4">
       <DateField
-        {...props}
-        isRequired
+        isRequired {...props}
         className="w-[256px]"
         isInvalid={isInvalid}
         minValue={todayDate}

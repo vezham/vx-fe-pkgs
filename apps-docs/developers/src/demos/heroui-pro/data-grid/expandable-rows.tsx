@@ -164,7 +164,7 @@ export function ExpandableRows(props: Pick<DataGridProps<object>, "variant" | "s
   return (
     <div className="flex w-full max-w-3xl flex-col gap-3">
       <DataGrid
-        {...props}
+        variant="primary" {...props}
         aria-label="Files"
         columns={columns}
         contentClassName="min-w-[660px]"
@@ -173,7 +173,6 @@ export function ExpandableRows(props: Pick<DataGridProps<object>, "variant" | "s
         getChildren={(item) => item.children}
         getRowId={(item) => item.id}
         treeColumn="name"
-        variant="primary"
         onExpandedChange={setExpandedKeys}
       />
     </div>

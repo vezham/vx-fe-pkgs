@@ -134,12 +134,11 @@ export function DragAndDrop(props: Pick<DataGridProps<object>, "variant" | "stic
         Drag rows to reorder. Use keyboard (Enter to grab, arrows to move, Enter to drop).
       </p>
       <DataGrid
-        {...props}
+        variant="primary" {...props}
         aria-label="Task backlog"
         columns={columns}
         data={tasks}
         getRowId={(item) => item.id}
-        variant="primary"
         onReorder={handleReorder}
       />
     </div>

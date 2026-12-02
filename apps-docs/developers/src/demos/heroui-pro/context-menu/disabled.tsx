@@ -8,10 +8,10 @@ import type {ContextMenuProps} from "@vezham/react-pro-v3";
 
 export function Disabled(props: Partial<Pick<ContextMenuProps, "isDisabled">>) {
   return (
-    <ContextMenu {...props} isDisabled>
+    <ContextMenu isDisabled {...props}>
       <ContextMenu.Trigger>
         <div className="border-border text-muted flex h-48 w-80 items-center justify-center rounded-xl border border-dashed text-sm select-none">
-          Right-click here (disabled)
+          Right-click here
         </div>
       </ContextMenu.Trigger>
       <ContextMenu.Popover>

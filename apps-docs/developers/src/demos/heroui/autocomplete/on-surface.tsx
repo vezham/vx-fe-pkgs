@@ -30,12 +30,11 @@ export function OnSurface(props: Partial<Pick<AutocompleteProps<object>, "varian
   return (
     <Surface className="w-[320px] rounded-3xl p-6">
       <Autocomplete
-        {...props}
+        variant="secondary" {...props}
         className="w-full"
         placeholder="Select one"
         selectionMode="single"
         value={selectedKey}
-        variant="secondary"
         onChange={setSelectedKey}
       >
         <Label>State</Label>

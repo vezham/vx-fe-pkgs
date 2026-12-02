@@ -5,12 +5,11 @@ import type {NumberFieldProps} from "@vezham/react-v3";
 export function CustomStyles(props: Partial<Pick<NumberFieldProps, "variant" | "isDisabled" | "isInvalid" | "isReadOnly">>) {
   return (
     <NumberField
-      {...props}
+      variant="secondary" {...props}
       className="w-full max-w-48"
       defaultValue={2}
       minValue={1}
       name="guests"
-      variant="secondary"
     >
       <Label className="font-medium text-foreground">Guests</Label>
       <NumberField.Group className="rounded-xl bg-default">

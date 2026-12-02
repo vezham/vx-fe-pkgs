@@ -10,7 +10,7 @@ export function Primitives(props: Partial<Pick<TypographyProps, "align" | "color
         Convenience primitives are thin wrappers over Typography, so you can choose explicit
         composition without learning a second styling system.
       </Typography.Paragraph>
-      <Typography.Paragraph {...props} color="muted" size="sm">
+      <Typography.Paragraph color="muted" {...props} size="sm">
         Paragraph supports base, sm, and xs sizes.
       </Typography.Paragraph>
       <Typography.Code {...props}>Typography.Code</Typography.Code>

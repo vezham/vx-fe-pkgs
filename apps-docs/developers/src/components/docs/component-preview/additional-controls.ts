@@ -2532,6 +2532,12 @@ const widgetUsageControls = defineControls<WidgetProps>()({
   className: { type: 'string', initial: 'w-full max-w-[520px]' }
 })
 
+const withoutInvalidState = (controls: DemoControls): DemoControls => {
+  const result = { ...controls }
+  delete result.isInvalid
+  return result
+}
+
 const registeredControls: Record<
   string,
   { controls: DemoControls; source: () => Promise<{ default: string }> }
@@ -4153,7 +4159,7 @@ const registeredControls: Record<
       import('@src/demos/heroui/date-field/with-prefix-and-suffix.tsx?raw')
   },
   'date-field-form-example': {
-    controls: dateFieldControls,
+    controls: withoutInvalidState(dateFieldControls),
     source: () => import('@src/demos/heroui/date-field/form-example.tsx?raw')
   },
   'date-field-on-surface': {
@@ -4221,7 +4227,7 @@ const registeredControls: Record<
       import('@src/demos/heroui/time-field/with-prefix-and-suffix.tsx?raw')
   },
   'time-field-form-example': {
-    controls: timeFieldControls,
+    controls: withoutInvalidState(timeFieldControls),
     source: () => import('@src/demos/heroui/time-field/form-example.tsx?raw')
   },
   'time-field-render-function': {
@@ -4281,7 +4287,7 @@ const registeredControls: Record<
       import('@src/demos/heroui/date-picker/international-calendar.tsx?raw')
   },
   'date-picker-form-example': {
-    controls: datePickerControls,
+    controls: withoutInvalidState(datePickerControls),
     source: () => import('@src/demos/heroui/date-picker/form-example.tsx?raw')
   },
   'date-picker-format-options': {
@@ -4327,7 +4333,7 @@ const registeredControls: Record<
     source: () => import('@src/demos/heroui/date-range-picker/disabled.tsx?raw')
   },
   'date-range-picker-form-example': {
-    controls: dateRangePickerControls,
+    controls: withoutInvalidState(dateRangePickerControls),
     source: () =>
       import('@src/demos/heroui/date-range-picker/form-example.tsx?raw')
   },
@@ -5282,7 +5288,7 @@ const registeredControls: Record<
     source: () => import('@src/demos/heroui/number-field/custom-styles.tsx?raw')
   },
   'number-field-form-example': {
-    controls: numberFieldControls,
+    controls: withoutInvalidState(numberFieldControls),
     source: () => import('@src/demos/heroui/number-field/form-example.tsx?raw')
   },
   'number-field-render-function': {

@@ -11,15 +11,15 @@ export function Sizes(props: Pick<EmojiReactionButtonProps, "size">) {
         <div key={size} className="flex items-center gap-3">
           <span className="text-muted w-8 text-xs font-medium">{size}</span>
           <div className="flex items-center gap-2">
-            <EmojiReactionButton {...props} isSelected size={size}>
+            <EmojiReactionButton size={size} {...props} isSelected>
               <EmojiReactionButton.Emoji>👍</EmojiReactionButton.Emoji>
               <EmojiReactionButton.Count>5</EmojiReactionButton.Count>
             </EmojiReactionButton>
-            <EmojiReactionButton {...props} size={size}>
+            <EmojiReactionButton size={size} {...props}>
               <EmojiReactionButton.Emoji>😂</EmojiReactionButton.Emoji>
               <EmojiReactionButton.Count>2</EmojiReactionButton.Count>
             </EmojiReactionButton>
-            <EmojiReactionButton {...props} size={size}>
+            <EmojiReactionButton size={size} {...props}>
               <EmojiReactionButton.Emoji>🎉</EmojiReactionButton.Emoji>
               <EmojiReactionButton.Count>1</EmojiReactionButton.Count>
             </EmojiReactionButton>

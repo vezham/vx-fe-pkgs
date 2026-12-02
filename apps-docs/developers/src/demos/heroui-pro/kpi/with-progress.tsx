@@ -19,7 +19,7 @@ export function WithProgress(props: ProgressProps) {
         </KPI.Header>
         <KPI.Content>
           <KPI.Value maximumFractionDigits={0} style="percent" value={0.38} />
-          <KPI.Progress {...props} status="success" value={38} />
+          <KPI.Progress status="success" {...props} value={38} />
         </KPI.Content>
       </KPI>
 
@@ -32,7 +32,7 @@ export function WithProgress(props: ProgressProps) {
         </KPI.Header>
         <KPI.Content>
           <KPI.Value maximumFractionDigits={0} style="percent" value={0.98} />
-          <KPI.Progress {...props} status="danger" value={98} />
+          <KPI.Progress status="danger" {...props} value={98} />
         </KPI.Content>
       </KPI>
 
@@ -45,7 +45,7 @@ export function WithProgress(props: ProgressProps) {
         </KPI.Header>
         <KPI.Content>
           <KPI.Value maximumFractionDigits={0} style="percent" value={0.64} />
-          <KPI.Progress {...props} status="warning" value={64} />
+          <KPI.Progress status="warning" {...props} value={64} />
         </KPI.Content>
       </KPI>
     </div>

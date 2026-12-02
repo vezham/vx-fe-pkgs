@@ -2442,12 +2442,29 @@ describe('preview controls', () => {
       'height={240}'
     )
   })
+  it.each([
+    'date-field-form-example',
+    'time-field-form-example',
+    'date-picker-form-example',
+    'date-range-picker-form-example',
+    'number-field-form-example'
+  ])('keeps validation state owned by the %s demo', name => {
+    expect(additionalControls[name].controls).not.toHaveProperty('isInvalid')
+  })
   it('preserves icon helper props in the linked accounts example', async () => {
     const entry = additionalControls['pro-item-card-group-linked-accounts']
     const source = (await entry.source()).default
     const code = renderDemoSource(source, entry.controls, { layout: 'list' })
     expect(code.match(/\{\.\.\.svgProps\}/g)).toHaveLength(5)
     expect(code).toContain('layout="list"')
+  })
+  it('prints a selected size across the emoji comparison', async () => {
+    const entry = additionalControls['pro-emoji-reaction-button-sizes']
+    const source = (await entry.source()).default
+    const code = renderDemoSource(source, entry.controls, { size: 'md' })
+    expect(code.match(/size="md"/g)).toHaveLength(3)
+    expect(code).not.toContain('size={size}')
+    expect(syntaxErrors(code, 'emoji-sizes')).toEqual([])
   })
   it.each([
     ['pro-data-grid-sticky-header', 'stickyHeader'],

@@ -160,6 +160,27 @@ describe('local component previews', () => {
     expect(sizes()).toEqual([1, 1, 1])
   }, 20_000)
 
+  it('updates and resets the Pro emoji size comparison', async () => {
+    const { container } = render(
+      <ComponentPreview name="pro-emoji-reaction-button-sizes" />
+    )
+    await act(() => vi.dynamicImportSettled())
+    const sizes = () =>
+      ['sm', 'md', 'lg'].map(
+        size =>
+          container.querySelectorAll(`.emoji-reaction-button--${size}`).length
+      )
+    expect(sizes()).toEqual([3, 3, 3])
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show controls' })
+    )
+    fireEvent.click(screen.getByRole('button', { name: /size/ }))
+    fireEvent.click(await screen.findByRole('option', { name: 'md' }))
+    expect(sizes()).toEqual([0, 9, 0])
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
+    expect(sizes()).toEqual([3, 3, 3])
+  }, 20_000)
+
   it('enables and resets the disabled Pro segment', async () => {
     render(<ComponentPreview name="pro-segment-disabled" />)
     await act(() => vi.dynamicImportSettled())

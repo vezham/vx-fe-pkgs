@@ -17,7 +17,7 @@ authenticated HeroUI React documentation service:
   `heroui-native-pro`, rather than a web-executable demo.
 
 The initial source comparison covered 501 Web demo and supporting source files:
-465 matched after normalization, and 36 retained differences. These include
+452 matched after normalization, and 49 retained differences. These include
 control adapters, renamed helper props, type-only imports, equivalent default
 props, and text expressed through `children`. This comparison does not prove
 equivalent behavior for every control.

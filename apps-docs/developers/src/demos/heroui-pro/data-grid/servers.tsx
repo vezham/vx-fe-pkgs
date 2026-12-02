@@ -373,7 +373,7 @@ export function Servers(props: Pick<DataGridProps<object>, "variant" | "stickyHe
 
       {/* Table */}
       <DataGrid
-        {...props}
+        variant="primary" {...props}
         showSelectionCheckboxes
         aria-label="Servers"
         columns={columns}
@@ -382,7 +382,6 @@ export function Servers(props: Pick<DataGridProps<object>, "variant" | "stickyHe
         selectedKeys={selectedKeys}
         selectionMode="multiple"
         sortDescriptor={sortDescriptor}
-        variant="primary"
         onSelectionChange={setSelectedKeys}
         onSortChange={setSortDescriptor}
       />

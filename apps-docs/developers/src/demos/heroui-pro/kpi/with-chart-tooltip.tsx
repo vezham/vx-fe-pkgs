@@ -43,7 +43,7 @@ export function WithChartTooltip(props: Partial<TrendChipProps>) {
               value={21300}
             />
             <div className="flex items-center gap-1.5">
-              <TrendChip {...props} trend="up" variant="tertiary">
+              <TrendChip variant="tertiary" {...props} trend="up">
                 11.5%
                 <TrendChip.Suffix>last 30d</TrendChip.Suffix>
               </TrendChip>

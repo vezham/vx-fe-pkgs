@@ -17,8 +17,7 @@ export function WithValidation(props: Partial<Pick<TimeFieldProps<TimeValue>, "g
   return (
     <div className="flex flex-col gap-4">
       <TimeField
-        {...props}
-        isRequired
+        isRequired {...props}
         className="w-[256px]"
         isInvalid={isInvalid}
         maxValue={maxTime}

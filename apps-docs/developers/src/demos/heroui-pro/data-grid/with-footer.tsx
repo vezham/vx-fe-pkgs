@@ -134,13 +134,12 @@ export function WithFooter(props: Pick<DataGridProps<object>, "variant" | "stick
   return (
     <div className="w-full max-w-4xl">
       <DataGrid
-        {...props}
+        variant="primary" {...props}
         aria-label="Invoices"
         columns={columns}
         data={paginatedInvoices}
         footer={footer}
         getRowId={(item) => item.id}
-        variant="primary"
       />
     </div>
   );

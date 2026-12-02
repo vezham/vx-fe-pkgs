@@ -495,7 +495,7 @@ export function PinnedColumns(props: Pick<DataGridProps<object>, "variant" | "st
 
       {/* Table */}
       <DataGrid
-        {...props}
+        variant="primary" {...props}
         showSelectionCheckboxes
         aria-label="Companies"
         className="[&_.table__cell]:py-1.5 [&_.table__cell]:text-xs [&_.table__column]:py-1.5 [&_.table__column]:text-[11px]"
@@ -506,7 +506,6 @@ export function PinnedColumns(props: Pick<DataGridProps<object>, "variant" | "st
         getRowId={(item) => item.id}
         selectedKeys={selectedKeys}
         selectionMode="multiple"
-        variant="primary"
         onSelectionChange={setSelectedKeys}
       />
     </div>

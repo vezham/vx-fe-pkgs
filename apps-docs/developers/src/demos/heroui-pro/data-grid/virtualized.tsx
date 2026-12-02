@@ -332,7 +332,7 @@ export function Virtualized(props: Pick<DataGridProps<object>, "variant" | "stic
 
       {/* Table */}
       <DataGrid
-        {...props}
+        variant="primary" {...props}
         showSelectionCheckboxes
         virtualized
         aria-label="Product inventory"
@@ -347,7 +347,6 @@ export function Virtualized(props: Pick<DataGridProps<object>, "variant" | "stic
         rowHeight={58}
         selectedKeys={selectedKeys}
         selectionMode="multiple"
-        variant="primary"
         onSelectionChange={setSelectedKeys}
       />
     </div>

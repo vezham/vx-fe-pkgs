@@ -23,8 +23,7 @@ export function CustomValidation(props: Partial<Pick<ComboBoxProps<object>, "isD
       }}
     >
       <ComboBox
-        {...props}
-        isRequired
+        isRequired {...props}
         className="w-full"
         name="animal"
         validate={(value) => {

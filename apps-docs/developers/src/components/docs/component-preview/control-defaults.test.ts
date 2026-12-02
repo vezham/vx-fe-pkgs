@@ -56,6 +56,7 @@ const literalValue = (attribute: ts.JsxAttribute) => {
 describe('demo control defaults', () => {
   it('matches literal props in single-value examples', () => {
     const mismatches: string[] = []
+    const overridden: string[] = []
     const sources = demoSources()
     let checked = 0
     for (const [name, relativePath] of sources) {
@@ -71,6 +72,22 @@ describe('demo control defaults', () => {
       )
       const values = new Map<string, Set<boolean | number | string>>()
       const visit = (node: ts.Node) => {
+        if (ts.isObjectLiteralExpression(node)) {
+          const spread = node.properties.findIndex(
+            property =>
+              ts.isSpreadAssignment(property) &&
+              property.expression.getText(source) === 'props'
+          )
+          if (spread >= 0) {
+            for (const property of node.properties.slice(spread + 1)) {
+              if (!ts.isPropertyAssignment(property)) continue
+              const prop = property.name
+                .getText(source)
+                .replace(/^['"]|['"]$/g, '')
+              if (controls[prop]) overridden.push(`${name}.${prop}`)
+            }
+          }
+        }
         if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
           const attributes = node.attributes.properties
           const spread = attributes.findIndex(
@@ -79,6 +96,11 @@ describe('demo control defaults', () => {
               attribute.expression.getText(source) === 'props'
           )
           if (spread >= 0) {
+            for (const attribute of attributes.slice(spread + 1)) {
+              if (!ts.isJsxAttribute(attribute)) continue
+              const prop = attribute.name.getText(source)
+              if (controls[prop]) overridden.push(`${name}.${prop}`)
+            }
             for (const attribute of attributes.slice(0, spread)) {
               if (!ts.isJsxAttribute(attribute)) continue
               const prop = attribute.name.getText(source)
@@ -117,5 +139,6 @@ describe('demo control defaults', () => {
     expect(sources.size).toBeGreaterThan(900)
     expect(checked).toBeGreaterThan(100)
     expect(mismatches).toEqual([])
+    expect(overridden).toEqual([])
   }, 60_000)
 })

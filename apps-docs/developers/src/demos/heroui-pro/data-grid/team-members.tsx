@@ -944,8 +944,7 @@ export function TeamMembers(props: Pick<DataGridProps<object>, "variant" | "stic
 
       {/* Table */}
       <DataGrid
-        {...props}
-        allowsColumnResize
+        allowsColumnResize variant="primary" {...props}
         showSelectionCheckboxes
         aria-label="Team Members"
         columns={columns}
@@ -957,7 +956,6 @@ export function TeamMembers(props: Pick<DataGridProps<object>, "variant" | "stic
         selectedKeys={selectedKeys}
         selectionMode="multiple"
         sortDescriptor={sortDescriptor}
-        variant="primary"
         onSelectionChange={setSelectedKeys}
         onSortChange={setSortDescriptor}
       />
