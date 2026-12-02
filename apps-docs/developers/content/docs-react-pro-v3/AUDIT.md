@@ -41,8 +41,7 @@ establish visual parity or exercise every interactive state.
 
 The developers test and typecheck targets passed (1,649 tests). The final
 picker control and registry audit passed their focused tests. The production app
-was rebuilt without the Nx cache against the previously clean-built dependencies
-after the HeroUI error-message demo adjustment, whose focused tests passed.
-The production preview returned HTTP 200 for representative Web and Native
-Pro pages. Browser interaction verification remains outstanding: the browser
+and its dependencies were rebuilt without the Nx cache on 2026-12-03. The
+production preview returned HTTP 200 for Web Context Menu and Native Chat
+Attachment pages. Browser interaction verification remains outstanding: the browser
 access host was unavailable during this review.

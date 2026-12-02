@@ -70,9 +70,9 @@ the package notices record the original adapted version and revision.
 - The developers test suite passed all 1,649 tests on 2026-12-03; the
   typecheck also passed after the auth controls were added. A registry test checks that newly registered auth examples also have
   controls; the control tests check documented props and generated code.
-- The production app was rebuilt without the Nx cache against the built
-  dependencies after the helper update. The earlier Sign In documentation route
-  returned HTTP 200.
+- The production app and dependencies were rebuilt without the Nx cache on
+  2026-12-03. The Quick Start and Agent Auth documentation routes returned
+  HTTP 200 from the production preview.
   Browser interaction verification remains outstanding because the browser
   access host was unavailable during this review.
 
