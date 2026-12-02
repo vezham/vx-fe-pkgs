@@ -6,12 +6,16 @@ import {Label} from "@vezham/react-v3";
 import {ContextMenu} from "@vezham/react-pro-v3";
 import type {ContextMenuProps} from "@vezham/react-pro-v3";
 
+function TriggerLabel({isDisabled = true}: Partial<Pick<ContextMenuProps, "isDisabled">>) {
+  return <>Right-click here{isDisabled && " (disabled)"}</>;
+}
+
 export function Disabled(props: Partial<Pick<ContextMenuProps, "isDisabled">>) {
   return (
     <ContextMenu isDisabled {...props}>
       <ContextMenu.Trigger>
         <div className="border-border text-muted flex h-48 w-80 items-center justify-center rounded-xl border border-dashed text-sm select-none">
-          Right-click here{(props.isDisabled ?? true) && " (disabled)"}
+          <TriggerLabel {...props} />
         </div>
       </ContextMenu.Trigger>
       <ContextMenu.Popover>
