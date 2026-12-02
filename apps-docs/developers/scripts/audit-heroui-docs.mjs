@@ -2,9 +2,13 @@ import { readFile, readdir } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
-import vm from 'node:vm'
 import ts from 'typescript'
 import yaml from 'yaml'
+
+import {
+  makeHeroUiGalleryGroups,
+  readTypeScriptConstant as readConstant
+} from './heroui-presentation-utils.mjs'
 
 const upstream = path.resolve(process.argv[2])
 const app = path.resolve(import.meta.dirname, '..')
@@ -98,30 +102,6 @@ const exportedNames = async (file, seen = new Set()) => {
   }
   return names
 }
-const readConstant = async (file, name) => {
-  const source = ts.createSourceFile(
-    file,
-    await readFile(file, 'utf8'),
-    ts.ScriptTarget.Latest,
-    true
-  )
-  const declaration = source.statements
-    .filter(ts.isVariableStatement)
-    .flatMap(statement => [...statement.declarationList.declarations])
-    .find(item => item.name.getText(source) === name)
-  if (!declaration?.initializer) throw new Error(`Missing ${name} in ${file}`)
-  const exports = {}
-  vm.runInNewContext(
-    ts.transpileModule(
-      `export const value = ${declaration.initializer.getText(source)}`,
-      {
-        compilerOptions: { module: ts.ModuleKind.CommonJS }
-      }
-    ).outputText,
-    { exports }
-  )
-  return exports.value
-}
 const presentation = path.join(app, 'src/lib/docs/heroui-presentation.ts')
 const gallery = await readConstant(presentation, 'componentGalleryGroups')
 const catalogSource = path.join(upstream, 'src/lib/components-catalog.ts')
@@ -131,17 +111,11 @@ for (const [platform, sourcePlatform] of [
   ['web', 'react'],
   ['native', 'native']
 ]) {
-  const expected = categoryOrder
-    .filter(key => freeComponents[sourcePlatform][key])
-    .map(key => ({
-      category: key
-        .split('-')
-        .map(word => word[0].toUpperCase() + word.slice(1))
-        .join(' '),
-      components: freeComponents[sourcePlatform][key].map(
-        name => `(${key})/${name}`
-      )
-    }))
+  const expected = makeHeroUiGalleryGroups(
+    categoryOrder,
+    freeComponents,
+    sourcePlatform
+  )
   if (JSON.stringify(gallery[platform]) !== JSON.stringify(expected))
     issues.push(`${platform}: changed gallery category or component order`)
   totals.galleryEntries += expected.reduce(

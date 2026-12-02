@@ -4,23 +4,14 @@ import vm from 'node:vm'
 import prettier from 'prettier'
 import ts from 'typescript'
 
+import {
+  makeHeroUiGalleryGroups,
+  readTypeScriptConstant
+} from './heroui-presentation-utils.mjs'
+
 const upstream = path.resolve(process.argv[2])
-const readConstant = async (file, name) => {
-  const source = await readFile(path.join(upstream, 'src', file), 'utf8')
-  const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true)
-  const declaration = ast.statements
-    .filter(ts.isVariableStatement)
-    .flatMap(statement => [...statement.declarationList.declarations])
-    .find(item => item.name.getText(ast) === name)
-  if (!declaration?.initializer) throw new Error(`Missing ${name} in ${file}`)
-  const exports = {}
-  const output = ts.transpileModule(
-    `export const value = ${declaration.initializer.getText(ast)}`,
-    { compilerOptions: { module: ts.ModuleKind.CommonJS } }
-  ).outputText
-  vm.runInNewContext(output, { exports })
-  return exports.value
-}
+const readConstant = (file, name) =>
+  readTypeScriptConstant(path.join(upstream, 'src', file), name)
 const load = async file => {
   const source = await readFile(path.join(upstream, 'src', file), 'utf8')
   const output = ts.transpileModule(source, {
@@ -75,17 +66,10 @@ const related = Object.fromEntries(
 const catalogSource = 'lib/components-catalog.ts'
 const freeComponents = await readConstant(catalogSource, 'FREE_COMPONENTS')
 const categoryOrder = await readConstant(catalogSource, 'CATEGORY_ORDER')
-const makeGroups = platform =>
-  categoryOrder
-    .filter(key => freeComponents[platform][key])
-    .map(key => ({
-      category: key
-        .split('-')
-        .map(word => word[0].toUpperCase() + word.slice(1))
-        .join(' '),
-      components: freeComponents[platform][key].map(name => `(${key})/${name}`)
-    }))
-const galleryGroups = { web: makeGroups('react'), native: makeGroups('native') }
+const galleryGroups = {
+  web: makeHeroUiGalleryGroups(categoryOrder, freeComponents, 'react'),
+  native: makeHeroUiGalleryGroups(categoryOrder, freeComponents, 'native')
+}
 const cdn = await readConstant('utils/constants.ts', 'CDN_URL')
 const galleryMedia = {
   imageBaseUrl: `${cdn}/docs/related-components`,

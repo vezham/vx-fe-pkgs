@@ -19,6 +19,7 @@ import {
   serializeTableUrlState
 } from '@vezham/auth-ui-core'
 
+import { resetTablePage } from '../../lib/reset-table-page'
 import { ORGANIZATION_TABLE_PAGE_SIZE } from './organization-table'
 
 const TABLE_STATE_STORAGE_PREFIX = 'vezham.auth:organization-table'
@@ -163,9 +164,7 @@ export const useOrganizationTableState = (
     const resetPage = () => {
       if (restoringUrlState.current) return
       rowSelectionAtom.set({})
-      paginationAtom.set(current =>
-        current.pageIndex === 0 ? current : { ...current, pageIndex: 0 }
-      )
+      paginationAtom.set(resetTablePage)
     }
     const subscriptions = [
       columnFiltersAtom.subscribe(resetPage),

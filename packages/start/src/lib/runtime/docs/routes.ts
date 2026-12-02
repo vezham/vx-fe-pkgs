@@ -1,4 +1,15 @@
+import { notFound } from '@tanstack/react-router'
+
 export const defaultDocsRoute = '/docs'
+
+export const getActiveDocsSection = <Section extends { id: string }>(
+  page: string | undefined,
+  sections: readonly Section[]
+): Section => {
+  const section = sections.find(item => item.id === page?.split('/')[0])
+  if (!page || !section) throw notFound()
+  return section
+}
 
 export const getDocsImageRoute = (docsRoute = defaultDocsRoute) => {
   return `/og${docsRoute}`

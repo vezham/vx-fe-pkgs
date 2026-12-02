@@ -8,6 +8,8 @@ import {
 } from '@tanstack/react-table'
 import { useCallback, useEffect, useMemo } from 'react'
 
+import { resetTablePage } from './lib/reset-table-page'
+
 export const useServerTableState = ({
   initialSorting = [],
   pageSize
@@ -38,9 +40,7 @@ export const useServerTableState = ({
 
   useEffect(() => {
     const resetPage = () => {
-      paginationAtom.set(current =>
-        current.pageIndex === 0 ? current : { ...current, pageIndex: 0 }
-      )
+      paginationAtom.set(resetTablePage)
     }
     const subscriptions = [
       columnFiltersAtom.subscribe(resetPage),

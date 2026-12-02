@@ -1,7 +1,7 @@
 import { createFileRoute, notFound, useNavigate } from '@tanstack/react-router'
 
 import { DocsRoutePage } from '@vezham/start/pages/docs/route'
-import { localizedUrl } from '@vezham/start/runtime/docs'
+import { getActiveDocsSection, localizedUrl } from '@vezham/start/runtime/docs'
 
 import { i18n } from '@app/docs'
 import {
@@ -28,9 +28,9 @@ const RouteComponent = () => {
   const { lang, platform, _splat } = Route.useParams()
   if (platform !== 'web' && platform !== 'native') throw notFound()
 
-  const section = _splat?.split('/')[0]
-  const currentSection = platformSections.find(item => item.id === section)
-  if (!data || !currentSection || !_splat) throw notFound()
+  const currentSection = getActiveDocsSection(_splat, platformSections)
+  if (!data || !_splat) throw notFound()
+  const section = currentSection.id
 
   const locale = (lang ?? i18n.defaultLanguage) as Locale
   const getPlatformParams = (value: 'web' | 'native') => ({

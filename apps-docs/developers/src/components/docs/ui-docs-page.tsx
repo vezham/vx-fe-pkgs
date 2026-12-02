@@ -1,5 +1,7 @@
 import { notFound } from '@tanstack/react-router'
 
+import { getActiveDocsSection } from '@vezham/start/runtime/docs'
+
 import { i18n } from '@app/docs'
 import { getPlatformDocs } from '@components/docs/platform-docs'
 import { getPlatformLayoutOptions } from '@components/docs/platform-layout'
@@ -24,9 +26,8 @@ export const UiDocsPage = ({ library, data, params }: Props) => {
 
   const locale = data.locale as Locale
   const platformSections = getPlatformSections(platform, library, locale)
-  const section = _splat?.split('/')[0]
-  const currentSection = platformSections.find(item => item.id === section)
-  if (!data || !currentSection || !_splat) throw notFound()
+  const currentSection = getActiveDocsSection(_splat, platformSections)
+  if (!data || !_splat) throw notFound()
 
   const getPlatformParams = (value: 'web' | 'native') => ({
     lang: locale === i18n.defaultLanguage ? undefined : locale,
