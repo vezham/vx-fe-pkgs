@@ -8,7 +8,11 @@ import { demos as ossDemos } from '../../../demos/heroui/index'
 import { authDemos } from '../../../demos/react/auth/index'
 import { reactDemos } from '../../../demos/react/index'
 import { additionalControls } from './additional-controls'
-import { getInitialControlValues, renderDemoSource } from './demo-controls'
+import {
+  getChangedProps,
+  getInitialControlValues,
+  renderDemoSource
+} from './demo-controls'
 import { exampleControlDefaults } from './example-control-defaults'
 
 const syntaxErrors = (source: string, name: string) => {
@@ -2197,6 +2201,36 @@ const pages = {
 } as const
 
 describe('preview controls', () => {
+  it('forwards selected defaults when an example starts with a different value', async () => {
+    let checked = 0
+    for (const [name, entry] of Object.entries(additionalControls)) {
+      const initial = getInitialControlValues(entry.controls)
+      for (const [prop, control] of Object.entries(entry.controls)) {
+        const fallback =
+          control.type === 'boolean'
+            ? (control.default ?? false)
+            : control.default
+        if (
+          control.initial === undefined ||
+          fallback === undefined ||
+          control.initial === fallback
+        )
+          continue
+        const selected = { ...initial, [prop]: fallback }
+        expect(
+          getChangedProps(entry.controls, selected),
+          `${name}: ${prop}`
+        ).toHaveProperty(prop, fallback)
+        const source = (await entry.source()).default
+        expect(
+          renderDemoSource(source, entry.controls, selected),
+          `${name}: ${prop}`
+        ).not.toBe(renderDemoSource(source, entry.controls, initial))
+        checked++
+      }
+    }
+    expect(checked).toBeGreaterThan(0)
+  }, 30000)
   it('detects removed wrapper references without flagging callback parameters', () => {
     const code =
       'export function Demo() { return <Example render={(props) => <div {...props} />} label={props.label} /> }'
