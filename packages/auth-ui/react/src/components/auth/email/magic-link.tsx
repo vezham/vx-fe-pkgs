@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react'
-import { Heading, Img, Link, Text } from 'react-email'
+import { Heading, Link, Text } from 'react-email'
 
 import { cn } from '@vezham/styles-v3'
 
 import { EmailActionLink } from './email-action-link'
+import { EmailLogo } from './email-logo'
 import { EmailPoweredBy } from './email-powered-by'
 import { EmailShell } from './email-shell'
 import { type EmailClassNames, type EmailColors } from './email-styles'
@@ -60,48 +61,6 @@ export interface MagicLinkEmailProps {
    * @remarks `MagicLinkEmailLocalization`
    */
   localization?: Partial<MagicLinkEmailLocalization>
-}
-
-const MagicLinkLogo = ({
-  logoURL,
-  alt,
-  className
-}: {
-  logoURL?: string | { light: string; dark: string }
-  alt: string
-  className?: string
-}) => {
-  if (!logoURL) return null
-  if (typeof logoURL === 'string') {
-    return (
-      <Img
-        src={logoURL}
-        width={48}
-        height={48}
-        alt={alt}
-        className={cn('mx-auto mb-8', className)}
-      />
-    )
-  }
-
-  return (
-    <>
-      <Img
-        src={logoURL.light}
-        width={48}
-        height={48}
-        alt={alt}
-        className={cn('logo-light mx-auto mb-8', className)}
-      />
-      <Img
-        src={logoURL.dark}
-        width={48}
-        height={48}
-        alt={alt}
-        className={cn('logo-dark mx-auto mb-8 hidden', className)}
-      />
-    </>
-  )
 }
 
 const MagicLinkInstructions = ({
@@ -181,7 +140,7 @@ export const MagicLinkEmail = ({
       darkMode={darkMode}
       head={head}
       previewText={previewText}>
-      <MagicLinkLogo
+      <EmailLogo
         logoURL={logoURL}
         alt={appName || localization.LOGO}
         className={classNames?.logo}

@@ -6,16 +6,17 @@ type Props = {
   logoURL?: string | { light: string; dark: string }
   alt: string
   className?: string
+  size?: number
 }
 
-export const EmailLogo = ({ logoURL, alt, className }: Props) => {
+export const EmailLogo = ({ logoURL, alt, className, size = 48 }: Props) => {
   if (!logoURL) return null
   if (typeof logoURL === 'string')
     return (
       <Img
         src={logoURL}
-        width={48}
-        height={48}
+        width={size}
+        height={size}
         alt={alt}
         className={cn('mx-auto mb-8', className)}
       />
@@ -24,15 +25,15 @@ export const EmailLogo = ({ logoURL, alt, className }: Props) => {
     <>
       <Img
         src={logoURL.light}
-        width={48}
-        height={48}
+        width={size}
+        height={size}
         alt={alt}
         className={cn('logo-light mx-auto mb-8', className)}
       />
       <Img
         src={logoURL.dark}
-        width={48}
-        height={48}
+        width={size}
+        height={size}
         alt={alt}
         className={cn('logo-dark mx-auto mb-8 hidden', className)}
       />

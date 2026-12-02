@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react'
-import { Heading, Img, Link, Text } from 'react-email'
+import { Heading, Link, Text } from 'react-email'
 
 import { cn } from '@vezham/styles-v3'
 
 import { EmailActionLink } from './email-action-link'
+import { EmailLogo } from './email-logo'
 import { EmailPoweredBy } from './email-powered-by'
 import { EmailShell } from './email-shell'
 import { type EmailClassNames, type EmailColors } from './email-styles'
@@ -78,49 +79,6 @@ export interface OrganizationInvitationEmailProps {
    * @remarks `OrganizationInvitationEmailLocalization`
    */
   localization?: Partial<OrganizationInvitationEmailLocalization>
-}
-
-const InvitationEmailLogo = ({
-  logoURL,
-  alt,
-  className,
-  size
-}: {
-  logoURL?: string | { light: string; dark: string }
-  alt: string
-  className?: string
-  size: number
-}) => {
-  if (!logoURL) return null
-  if (typeof logoURL === 'string') {
-    return (
-      <Img
-        src={logoURL}
-        width={size}
-        height={size}
-        alt={alt}
-        className={cn('mx-auto mb-8', className)}
-      />
-    )
-  }
-  return (
-    <>
-      <Img
-        src={logoURL.light}
-        width={size}
-        height={size}
-        alt={alt}
-        className={cn('logo-light mx-auto mb-8', className)}
-      />
-      <Img
-        src={logoURL.dark}
-        width={size}
-        height={size}
-        alt={alt}
-        className={cn('logo-dark mx-auto mb-8 hidden', className)}
-      />
-    </>
-  )
 }
 
 const OrganizationInvitationMessage = ({
@@ -259,7 +217,7 @@ export const OrganizationInvitationEmail = ({
       darkMode={darkMode}
       head={head}
       previewText={previewText}>
-      <InvitationEmailLogo
+      <EmailLogo
         logoURL={logoURL}
         alt={appName || localization.LOGO}
         className={classNames?.logo}
@@ -276,7 +234,7 @@ export const OrganizationInvitationEmail = ({
           : localization.YOU_RE_INVITED}
       </Heading>
 
-      <InvitationEmailLogo
+      <EmailLogo
         logoURL={organizationLogoURL}
         alt={organizationName || localization.ORGANIZATION_LOGO}
         className={cn('mb-5 rounded-md', classNames?.logo)}
