@@ -8,9 +8,27 @@ const files = (await readdir(content, { recursive: true })).filter(file =>
   file.endsWith('.mdx')
 )
 const imports = new Map()
+const propTables = []
 
 for (const file of files) {
   const markdown = await readFile(path.join(content, file), 'utf8')
+  const propsSection = markdown.split(/^## Props\s*$/m)[1]?.split(/^## /m)[0]
+  if (propsSection) {
+    const rows = [...propsSection.matchAll(/^\|\s*`([^`]+)`\s*\|/gm)].map(
+      match => match[1]
+    )
+    const types = [
+      ...propsSection.matchAll(
+        /import\s+type\s*\{\s*(\w+Props)\s*\}\s*from\s*['"](@vezham\/[^'"]+)['"]/g
+      )
+    ]
+    if (rows.length && types.length !== 1)
+      throw new Error(`${file}: expected one imported props type for its table`)
+    if (rows.length) {
+      const [, symbol, module] = types[0]
+      propTables.push({ file, key: `${module}\0${symbol}`, rows })
+    }
+  }
   for (const match of markdown.matchAll(
     /```(?:tsx?|jsx?)[^\n]*\n([\s\S]*?)```/g
   )) {
@@ -45,12 +63,20 @@ const entries = [...imports.entries()]
 if (!entries.length)
   throw new Error('No named Auth documentation imports found')
 const virtualFile = path.resolve(app, '../../.auth-doc-import-audit.ts')
-const source = entries
+const importSource = entries
   .map(([key], index) => {
     const [module, symbol] = key.split('\0')
     return `import type { ${symbol} as AuthDocImport${index} } from '${module}'`
   })
   .join('\n')
+const source = [
+  importSource,
+  ...propTables.map(({ key }, index) => {
+    const importIndex = entries.findIndex(([entryKey]) => entryKey === key)
+    if (importIndex < 0) throw new Error(`Missing props type import: ${key}`)
+    return `type AuthDocProps${index} = AuthDocImport${importIndex}`
+  })
+].join('\n')
 const options = {
   noEmit: true,
   skipLibCheck: true,
@@ -87,3 +113,28 @@ console.log(
   `Checked ${entries.length} distinct named Auth documentation imports`
 )
 if (diagnostics.length) process.exitCode = 1
+
+const checker = program.getTypeChecker()
+const virtualSource = program.getSourceFile(virtualFile)
+let propErrors = 0
+for (const statement of virtualSource.statements) {
+  if (!ts.isTypeAliasDeclaration(statement)) continue
+  const index = Number(statement.name.text.replace('AuthDocProps', ''))
+  const { file, rows } = propTables[index]
+  const type = checker.getTypeAtLocation(statement.name)
+  const actual = checker
+    .getPropertiesOfType(type)
+    .map(property => property.name)
+  const unknown = rows.filter(row => !actual.includes(row))
+  const missing = actual.filter(property => !rows.includes(property))
+  if (unknown.length || missing.length) {
+    console.error(
+      `${file}: unknown props [${unknown.join(', ')}]; missing props [${missing.join(', ')}]`
+    )
+    propErrors++
+  }
+}
+console.log(
+  `Checked ${propTables.length} Auth props tables against exported types`
+)
+if (propErrors) process.exitCode = 1

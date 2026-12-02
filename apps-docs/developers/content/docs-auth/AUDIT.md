@@ -65,6 +65,8 @@ the package notices record the original adapted version and revision.
   attribution remains in the adapted example sources and license notices.
 - Named `@vezham` imports in TypeScript and JavaScript snippets are checked
   against workspace exports with `node apps-docs/developers/scripts/audit-auth-doc-imports.mjs`.
+  The same audit checks all 31 documented Auth props tables against their
+  exported types for missing and unknown property names.
 - Multi-file examples retain their filename tabs while the first file reflects
   control changes. The email controls update the rendered email preview.
 - The developers test suite passed all 1,649 tests on 2026-12-03; the
