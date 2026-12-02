@@ -131,7 +131,10 @@ import type {
   SettingsProps,
   SignInProps,
   SignUpProps,
+  UserAvatarProps,
+  UserButtonProps,
   UserProfileProps,
+  UserViewProps,
   VerifyEmailProps
 } from '@vezham/react/auth'
 import type { BrandProps } from '@vezham/react/components/brand'
@@ -2351,6 +2354,30 @@ const authSettingsControls = defineControls<SettingsProps>()({
   ...authRecoveryControls,
   hideNav: { type: 'boolean' }
 })
+const authUserAvatarControls = defineControls<UserAvatarProps>()({
+  size: { type: 'enum', options: ['sm', 'md', 'lg'], default: 'sm' },
+  isPending: { type: 'boolean' }
+})
+const authUserViewControls = defineControls<UserViewProps>()({
+  size: { type: 'enum', options: ['sm', 'md', 'lg'], default: 'md' },
+  isPending: { type: 'boolean' },
+  hideSubtitle: { type: 'boolean' }
+})
+const authUserButtonControls = defineControls<UserButtonProps>()({
+  size: { type: 'enum', options: ['default', 'icon'], default: 'default' },
+  variant: { ...buttonControls.variant, default: 'ghost' },
+  hideSettings: { type: 'boolean' },
+  hideSubtitle: { type: 'boolean' }
+})
+const authUserButtonIconControls = defineControls<UserButtonProps>()({
+  ...authUserButtonControls,
+  size: {
+    type: 'enum',
+    options: ['default', 'icon'],
+    default: 'default',
+    initial: 'icon'
+  }
+})
 const authAccountSettingsPropsControls =
   defineControls<AccountSettingsProps>()(authRecoveryControls)
 const authChangeEmailPropsControls =
@@ -2374,6 +2401,26 @@ export const additionalControls: Record<
   string,
   { controls: DemoControls; source: () => Promise<{ default: string }> }
 > = {
+  'react-auth-user-avatar': {
+    controls: authUserAvatarControls,
+    source: () => import('@src/demos/react/auth/user/user-avatar.tsx?raw')
+  },
+  'react-auth-user-view': {
+    controls: authUserViewControls,
+    source: () => import('@src/demos/react/auth/user/user-view.tsx?raw')
+  },
+  'react-auth-user-button': {
+    controls: authUserButtonControls,
+    source: () => import('@src/demos/react/auth/user/user-button.tsx?raw')
+  },
+  'react-auth-user-user-button-icon': {
+    controls: authUserButtonIconControls,
+    source: () => import('@src/demos/react/auth/user/user-button-icon.tsx?raw')
+  },
+  'react-auth-user-user-button-links': {
+    controls: authUserButtonControls,
+    source: () => import('@src/demos/react/auth/user/user-button-links.tsx?raw')
+  },
   'react-auth-settings': {
     controls: authSettingsControls,
     source: () => import('@src/demos/react/auth/settings/settings.tsx?raw')

@@ -2149,6 +2149,31 @@ const pages = {
 
 describe('preview controls', () => {
   it.each([
+    ['react-auth-user-avatar', 'user-avatar'],
+    ['react-auth-user-view', 'user-view'],
+    ['react-auth-user-button', 'user-button'],
+    ['react-auth-user-user-button-icon', 'user-button'],
+    ['react-auth-user-user-button-links', 'user-button']
+  ])('uses documented user controls for %s', async (name, page) => {
+    const entry = additionalControls[name]
+    const markdown = readFileSync(
+      join(
+        process.cwd(),
+        'content/docs-auth/web/components/user',
+        `${page}.mdx`
+      ),
+      'utf8'
+    )
+    for (const key of Object.keys(entry.controls))
+      expect(markdown.split('## Props')[1]).toContain(`\`${key}\``)
+    const source = (await entry.source()).default
+    const size = name.includes('user-button') ? 'icon' : 'lg'
+    const code = renderDemoSource(source, entry.controls, { size })
+    expect(code).toContain(`size="${size}"`)
+    expect(code).not.toContain('{...props}')
+    expect(syntaxErrors(code, name)).toEqual([])
+  })
+  it.each([
     ['settings', 'settings/settings'],
     ['account-settings', 'settings/account/account-settings'],
     ['change-email', 'settings/account/change-email'],
