@@ -1317,8 +1317,7 @@ const separatorBasicControls = defineControls<SeparatorProps>()({
   ...separatorExtraControls,
   orientation: {
     type: 'enum',
-    options: ['horizontal', 'vertical'],
-    default: 'horizontal'
+    options: ['horizontal', 'vertical']
   }
 })
 

@@ -12,9 +12,9 @@ export function Basic(props: Partial<SeparatorProps>) {
       <Separator {...props} className="my-4" />
       <div className="text-small flex h-5 items-center space-x-4">
         <div>Blog</div>
-        <Separator orientation="vertical" />
+        <Separator orientation="vertical" {...props} />
         <div>Docs</div>
-        <Separator orientation="vertical" />
+        <Separator orientation="vertical" {...props} />
         <div>Source</div>
       </div>
     </div>
