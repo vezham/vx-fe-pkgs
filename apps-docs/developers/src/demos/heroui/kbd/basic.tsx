@@ -17,7 +17,7 @@ export function Basic(props: KbdProps) {
         <Kbd.Abbr keyValue="ctrl" />
         <Kbd.Content>C</Kbd.Content>
       </Kbd>
-      <Kbd>
+      <Kbd {...props}>
         <Kbd.Abbr keyValue="option" />
         <Kbd.Content>D</Kbd.Content>
       </Kbd>
