@@ -74,7 +74,7 @@ export function Basic(props: Partial<ButtonGroupProps>) {
       {/* Individual buttons */}
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap gap-x-2 gap-y-4">
-          <ButtonGroup variant="tertiary">
+          <ButtonGroup variant="tertiary" {...props}>
             <Button>
               <CodeFork className="size-3.5" />
               Fork
@@ -87,7 +87,7 @@ export function Basic(props: Partial<ButtonGroupProps>) {
               <ChevronDown />
             </Button>
           </ButtonGroup>
-          <ButtonGroup variant="tertiary">
+          <ButtonGroup variant="tertiary" {...props}>
             <Button isIconOnly aria-label="Show QR code">
               <QrCode />
             </Button>
@@ -96,7 +96,7 @@ export function Basic(props: Partial<ButtonGroupProps>) {
               Scan to pay
             </Button>
           </ButtonGroup>
-          <ButtonGroup variant="tertiary">
+          <ButtonGroup variant="tertiary" {...props}>
             <Button>
               <ThumbsUp />
               <span className="text-xs font-semibold">2.4K</span>
@@ -106,7 +106,7 @@ export function Basic(props: Partial<ButtonGroupProps>) {
               <ThumbsDown />
             </Button>
           </ButtonGroup>
-          <ButtonGroup variant="tertiary">
+          <ButtonGroup variant="tertiary" {...props}>
             <Button>
               <Star className="size-3.5" />
               Star
@@ -118,7 +118,7 @@ export function Basic(props: Partial<ButtonGroupProps>) {
               </Chip>
             </Button>
           </ButtonGroup>
-          <ButtonGroup variant="tertiary">
+          <ButtonGroup variant="tertiary" {...props}>
             <Button>
               <Pin />
               Pinned
@@ -133,7 +133,7 @@ export function Basic(props: Partial<ButtonGroupProps>) {
 
       {/* Previous/Next Button Group */}
       <div className="flex flex-col gap-2">
-        <ButtonGroup variant="tertiary">
+        <ButtonGroup variant="tertiary" {...props}>
           <Button>
             <ChevronLeft />
             Previous
@@ -148,7 +148,7 @@ export function Basic(props: Partial<ButtonGroupProps>) {
 
       {/* Content Selection Button Group */}
       <div className="flex flex-col gap-2">
-        <ButtonGroup variant="tertiary">
+        <ButtonGroup variant="tertiary" {...props}>
           <Button>
             <Picture />
             Photos
@@ -167,7 +167,7 @@ export function Basic(props: Partial<ButtonGroupProps>) {
 
       {/* Text Alignment Button Group */}
       <div className="flex flex-col gap-2">
-        <ButtonGroup variant="tertiary">
+        <ButtonGroup variant="tertiary" {...props}>
           <Button>Left</Button>
           <Button>
             <ButtonGroup.Separator />
@@ -182,7 +182,7 @@ export function Basic(props: Partial<ButtonGroupProps>) {
 
       {/* Icon-Only Alignment Button Group */}
       <div className="flex flex-col gap-2">
-        <ButtonGroup variant="tertiary">
+        <ButtonGroup variant="tertiary" {...props}>
           <Button isIconOnly aria-label="Align left">
             <TextAlignLeft />
           </Button>
