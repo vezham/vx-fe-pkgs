@@ -1,6 +1,8 @@
 import { renderToReadableStream } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
+import { ChangeEmailConfirmationEmail } from './change-email-confirmation'
+import { DeleteAccountVerificationEmail } from './delete-account-verification'
 import { EmailChangedEmail } from './email-changed'
 import { EmailVerificationEmail } from './email-verification'
 import { MagicLinkEmail } from './magic-link'
@@ -12,6 +14,18 @@ import { ResetPasswordEmail } from './reset-password'
 
 describe('email template shell', () => {
   it.each([
+    [
+      'change email confirmation',
+      <ChangeEmailConfirmationEmail
+        {...ChangeEmailConfirmationEmail.PreviewProps}
+      />
+    ],
+    [
+      'delete account verification',
+      <DeleteAccountVerificationEmail
+        {...DeleteAccountVerificationEmail.PreviewProps}
+      />
+    ],
     [
       'email changed',
       <EmailChangedEmail {...EmailChangedEmail.PreviewProps} />

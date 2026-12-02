@@ -1,39 +1,28 @@
+import type { PaginationState, RowData } from '@tanstack/react-table'
+
 import type { OrganizationLocalization } from '@vezham/auth-ui-core/plugins/organization'
 import { Button, Dropdown, Label } from '@vezham/react-v3'
 
+import type { useOrganizationTable } from './organization-table'
 import { ORGANIZATION_TABLE_PAGE_SIZE_OPTIONS } from './organization-table-state'
 
-export const OrganizationTablePagination = ({
+export const OrganizationTablePagination = <TData extends RowData>({
   disabled,
-  onFirstPage,
-  onLastPage,
-  onNextPage,
-  onPageSizeChange,
-  onPreviousPage,
-  pageCount,
-  pageIndex,
-  pageSize,
-  rowCount,
-  visibleRowCount,
-  canNextPage,
-  canPreviousPage,
-  localization
+  localization,
+  pagination,
+  table
 }: {
   disabled?: boolean
-  onFirstPage: () => void
-  onLastPage: () => void
-  onNextPage: () => void
-  onPageSizeChange: (pageSize: number) => void
-  onPreviousPage: () => void
-  pageCount: number
-  pageIndex: number
-  pageSize: number
-  rowCount: number
-  visibleRowCount: number
-  canNextPage: boolean
-  canPreviousPage: boolean
   localization: OrganizationLocalization
+  pagination: PaginationState
+  table: ReturnType<typeof useOrganizationTable<TData, null>>
 }) => {
+  const { pageIndex, pageSize } = pagination
+  const rowCount = table.getRowCount()
+  const visibleRowCount = table.getRowModel().rows.length
+  const pageCount = table.getPageCount()
+  const canNextPage = table.getCanNextPage()
+  const canPreviousPage = table.getCanPreviousPage()
   if (!rowCount) return null
   const pageStart = pageIndex * pageSize
   const from = pageStart + 1
@@ -59,7 +48,7 @@ export const OrganizationTablePagination = ({
               onSelectionChange={keys => {
                 const [key] = keys === 'all' ? [] : keys
                 const value = Number(key)
-                if (Number.isSafeInteger(value)) onPageSizeChange(value)
+                if (Number.isSafeInteger(value)) table.setPageSize(value)
               }}>
               {Array.from(
                 new Set([...ORGANIZATION_TABLE_PAGE_SIZE_OPTIONS, pageSize])
@@ -86,28 +75,28 @@ export const OrganizationTablePagination = ({
           size="sm"
           variant="secondary"
           isDisabled={disabled || !canPreviousPage}
-          onPress={onFirstPage}>
+          onPress={() => table.firstPage()}>
           {localization.firstPage}
         </Button>
         <Button
           size="sm"
           variant="secondary"
           isDisabled={disabled || !canPreviousPage}
-          onPress={onPreviousPage}>
+          onPress={() => table.previousPage()}>
           {localization.previousPage}
         </Button>
         <Button
           size="sm"
           variant="secondary"
           isDisabled={disabled || !canNextPage}
-          onPress={onNextPage}>
+          onPress={() => table.nextPage()}>
           {localization.nextPage}
         </Button>
         <Button
           size="sm"
           variant="secondary"
           isDisabled={disabled || !canNextPage}
-          onPress={onLastPage}>
+          onPress={() => table.lastPage()}>
           {localization.lastPage}
         </Button>
       </div>

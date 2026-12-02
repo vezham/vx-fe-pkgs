@@ -1,12 +1,9 @@
 import type { ReactNode } from 'react'
 import {
   Body,
-  Button,
   Container,
   Heading,
-  Hr,
   Html,
-  Link,
   Preview,
   Section,
   Tailwind,
@@ -16,6 +13,7 @@ import {
 
 import { cn } from '@vezham/styles-v3'
 
+import { EmailActionLink } from './email-action-link'
 import { EmailHead } from './email-head'
 import { EmailLogo } from './email-logo'
 import { EmailPoweredBy } from './email-powered-by'
@@ -203,40 +201,12 @@ export const ChangeEmailConfirmationEmail = ({
                 </Section>
               )}
 
-              <Section className="my-6">
-                <Button
-                  className={cn(
-                    'bg-primary text-primary-foreground inline-block rounded-none px-6 py-2.5 text-sm font-medium whitespace-nowrap no-underline',
-                    classNames?.button
-                  )}
-                  href={url}>
-                  {localization.APPROVE_EMAIL_CHANGE}
-                </Button>
-              </Section>
-
-              <Text
-                className={cn(
-                  'text-muted-foreground m-0 mb-3 text-xs',
-                  classNames?.description
-                )}>
-                {localization.OR_COPY_AND_PASTE_URL}
-              </Text>
-
-              <Link
-                className={cn(
-                  'text-primary text-xs break-all',
-                  classNames?.link
-                )}
-                href={url}>
-                {url}
-              </Link>
-
-              <Hr
-                className={cn(
-                  'border-border my-6 w-full border border-solid',
-                  classNames?.separator
-                )}
-              />
+              <EmailActionLink
+                classNames={classNames}
+                description={localization.OR_COPY_AND_PASTE_URL}
+                url={url}>
+                {localization.APPROVE_EMAIL_CHANGE}
+              </EmailActionLink>
 
               <Text
                 className={cn(

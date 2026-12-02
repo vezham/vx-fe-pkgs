@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
-import { Button, Heading, Hr, Link, Section, Text } from 'react-email'
+import { Heading, Link, Text } from 'react-email'
 
 import { cn } from '@vezham/styles-v3'
 
+import { EmailActionLink } from './email-action-link'
 import { EmailLogo } from './email-logo'
 import { EmailPoweredBy } from './email-powered-by'
 import { EmailShell } from './email-shell'
@@ -156,37 +157,13 @@ export const EmailVerificationEmail = ({
         })()}
       </Text>
 
-      <Section className="my-6">
-        <Button
-          href={url}
-          className={cn(
-            'bg-primary text-primary-foreground inline-block rounded-none px-6 py-2.5 text-sm font-medium whitespace-nowrap no-underline',
-            classNames?.button
-          )}>
-          {localization.VERIFY_EMAIL_ADDRESS}
-        </Button>
-      </Section>
-
-      <Text
-        className={cn(
-          'text-muted-foreground mb-3 text-xs',
-          classNames?.description
-        )}>
-        {localization.OR_COPY_AND_PASTE_URL}
-      </Text>
-
-      <Link
-        className={cn('text-primary text-xs break-all', classNames?.link)}
-        href={url}>
-        {url}
-      </Link>
-
-      <Hr
-        className={cn(
-          'border-border my-6 w-full border border-solid',
-          classNames?.separator
-        )}
-      />
+      <EmailActionLink
+        classNames={classNames}
+        description={localization.OR_COPY_AND_PASTE_URL}
+        url={url}
+        preserveDescriptionMargin>
+        {localization.VERIFY_EMAIL_ADDRESS}
+      </EmailActionLink>
 
       {expirationMinutes || appName ? (
         <Text
