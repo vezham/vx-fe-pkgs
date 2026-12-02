@@ -1,6 +1,7 @@
 export * from './runtime'
 export * from './icons'
 export * from './i18n'
+export * from './markdown'
 export * from './routes'
 export * from './head'
 export * from './openapi'

@@ -1,5 +1,7 @@
 import { notFound, redirect } from '@tanstack/react-router'
 
+import { createDocsMarkdownHandler } from '@vezham/start/runtime/docs'
+
 import { getUiLibraryRoute } from '@components/docs/library-routes'
 import {
   getAvailablePlatforms,
@@ -14,7 +16,6 @@ import { createPlatformDocsLoader } from './platform-loader'
 type PlatformDocsData = Awaited<
   ReturnType<ReturnType<typeof createPlatformDocsLoader>>
 >
-type PlatformParams = { platform: string; _splat?: string; lang?: string }
 
 export const createUiDocsIndexRouteOptions = (
   library: UiLibrary = 'react'
@@ -73,20 +74,8 @@ export const createPlatformDocsRouteOptions = (library: UiLibrary) => ({
   loader: createPlatformDocsLoader(library)
 })
 
-export const createPlatformMarkdownHandler =
-  (library: UiLibrary) =>
-  async ({ params }: { params: PlatformParams }) => {
-    if (params.platform !== 'web' && params.platform !== 'native')
-      return new Response(null, { status: 404 })
-    if (!getAvailablePlatforms(library).includes(params.platform))
-      return new Response(null, { status: 404 })
-    const runtime = getPlatformDocsRuntime(params.platform, library)
-    const { page } = runtime.getDocsPage({
-      slugs: params._splat?.split('/') ?? [],
-      lang: params.lang,
-      pathFormat: 'markdown-url'
-    })
-    return new Response(await runtime.getLLMText(page), {
-      headers: { 'Content-Type': 'text/markdown' }
-    })
-  }
+export const createPlatformMarkdownHandler = (library: UiLibrary) =>
+  createDocsMarkdownHandler(
+    platform => getPlatformDocsRuntime(platform, library),
+    platform => getAvailablePlatforms(library).includes(platform)
+  )

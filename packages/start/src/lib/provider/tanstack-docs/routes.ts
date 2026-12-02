@@ -1,4 +1,4 @@
-import { notFound, redirect } from '@tanstack/react-router'
+import { Outlet, notFound, redirect } from '@tanstack/react-router'
 
 import type { I18nAPI } from '@vezham/docs-core/i18n'
 
@@ -38,6 +38,22 @@ export const assertRouteLocale = <
     })
   }
 }
+
+export const createLocaleRouteOptions = <Language extends string>(
+  i18n: I18nAPI<Language>
+) => ({
+  beforeLoad: ({
+    location,
+    params
+  }: {
+    location: { href: string }
+    params: { lang?: string }
+  }) => assertRouteLocale(i18n, params, location),
+  component: Outlet,
+  params: {
+    parse: (params: { lang?: string }) => parseRouteLocale(i18n, params)
+  }
+})
 
 export const redirectDefaultLocale = <Language extends string>(
   i18n: I18nAPI<Language>,
