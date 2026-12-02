@@ -131,6 +131,16 @@ describe('local component previews', () => {
         '90'
       ])
     )
+    fireEvent.change(screen.getByRole('slider', { name: 'value' }), {
+      target: { value: '60' }
+    })
+    await waitFor(() =>
+      expect(meters.map(meter => meter.getAttribute('aria-valuenow'))).toEqual([
+        '60',
+        '60',
+        '60'
+      ])
+    )
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     await waitFor(() =>
       expect(meters.map(meter => meter.getAttribute('aria-valuenow'))).toEqual([

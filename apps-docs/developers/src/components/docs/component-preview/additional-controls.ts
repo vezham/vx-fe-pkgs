@@ -1706,7 +1706,12 @@ const meterCustomValueControls = {
   size: meterControls.size
 }
 const meterSizesControls = {
-  value: { ...meterControls.value, default: 60, initial: 60 }
+  value: {
+    ...meterControls.value,
+    default: 60,
+    initial: 60,
+    applyOnInteraction: true
+  }
 }
 const meterWithoutLabelControls = {
   value: { ...meterControls.value, initial: 45 },

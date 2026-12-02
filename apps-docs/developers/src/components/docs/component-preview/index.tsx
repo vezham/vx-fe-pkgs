@@ -157,7 +157,8 @@ const PreviewExample = ({
   attempt,
   retry,
   controls,
-  values
+  values,
+  interacted
 }: {
   visible: boolean
   isolated: (typeof isolatedDemos)[string] | undefined
@@ -167,6 +168,7 @@ const PreviewExample = ({
   retry: () => void
   controls: DemoControls | undefined
   values: DemoControlValues
+  interacted: ReadonlySet<string>
 }) => {
   if (visible && isolated)
     return (
@@ -174,7 +176,9 @@ const PreviewExample = ({
         name={name}
         title={isolated.title}
         search={isolated.search}
-        values={controls ? getChangedProps(controls, values) : undefined}
+        values={
+          controls ? getChangedProps(controls, values, interacted) : undefined
+        }
       />
     )
   if (!visible || !Demo)
@@ -197,7 +201,7 @@ const PreviewExample = ({
               ? String(values.defaultValue ?? '')
               : undefined
           }
-          {...(controls ? getChangedProps(controls, values) : {})}
+          {...(controls ? getChangedProps(controls, values, interacted) : {})}
         />
       </Suspense>
     </PreviewBoundary>
@@ -215,6 +219,9 @@ const ComponentPreviewContent = ({
   const { container, visible } = usePreviewVisibility()
   const [attempt, setAttempt] = useState(0)
   const [controlsOpen, setControlsOpen] = useState(false)
+  const [interacted, setInteracted] = useState<ReadonlySet<string>>(
+    () => new Set()
+  )
   const [codeVisited, setCodeVisited] = useState(false)
   const controlsId = useId()
   const controls =
@@ -288,6 +295,7 @@ const ComponentPreviewContent = ({
                 retry={retry}
                 controls={controls}
                 values={values}
+                interacted={interacted}
               />
             </div>
             {controls && (
@@ -296,12 +304,16 @@ const ComponentPreviewContent = ({
                 isOpen={controlsOpen}
                 controls={controls}
                 values={values}
-                onChange={(key, value) =>
+                onChange={(key, value) => {
+                  setInteracted(current => new Set(current).add(key))
                   setValues(current =>
                     setControlValue(controls, current, key, value)
                   )
-                }
-                onReset={() => setValues(getInitialControlValues(controls))}
+                }}
+                onReset={() => {
+                  setInteracted(new Set())
+                  setValues(getInitialControlValues(controls))
+                }}
               />
             )}
             {controls && (
@@ -327,7 +339,7 @@ const ComponentPreviewContent = ({
             <PreviewSource
               liveCode={
                 controls && source?.name === name
-                  ? renderDemoSource(source.code, controls, values)
+                  ? renderDemoSource(source.code, controls, values, interacted)
                   : undefined
               }>
               {children}

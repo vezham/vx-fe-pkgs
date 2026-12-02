@@ -58,6 +58,7 @@ export type DemoControl =
       type: 'number'
       default?: number
       initial?: number
+      applyOnInteraction?: boolean
       min?: number
       max?: number
       step?: number
@@ -166,7 +167,8 @@ export const setControlValue = (
 /** The props to render and print: only the ones that differ from their defaults. */
 export const getChangedProps = (
   controls: DemoControls,
-  values: DemoControlValues
+  values: DemoControlValues,
+  interacted: ReadonlySet<string> = new Set()
 ): DemoControlValues => {
   const changed: DemoControlValues = {}
 
@@ -178,6 +180,11 @@ export const getChangedProps = (
     if (value === undefined) continue
     if (
       value === fallback &&
+      !(
+        control.type === 'number' &&
+        control.applyOnInteraction &&
+        interacted.has(name)
+      ) &&
       (control.initial === undefined || control.initial === fallback)
     )
       continue
@@ -234,7 +241,8 @@ const protectRenderCallbackProps = (source: string) => {
 export const renderDemoSource = (
   source: string,
   controls: DemoControls,
-  values: DemoControlValues
+  values: DemoControlValues,
+  interacted: ReadonlySet<string> = new Set()
 ): string => {
   let code = protectRenderCallbackProps(source.trim())
 
@@ -259,7 +267,7 @@ export const renderDemoSource = (
     }
   )
 
-  const props = formatProps(getChangedProps(controls, values))
+  const props = formatProps(getChangedProps(controls, values, interacted))
 
   // vx-bot/NOTE: A demo can spread the props more than once (a row of swatches); each one is replaced.
   while (code.includes(PROPS_SPREAD)) {
@@ -272,7 +280,9 @@ export const renderDemoSource = (
   }
 
   // vx-bot/NOTE: Some APIs, such as toast(), receive options in an object rather than JSX.
-  const objectProps = Object.entries(getChangedProps(controls, values))
+  const objectProps = Object.entries(
+    getChangedProps(controls, values, interacted)
+  )
     .filter(([, value]) => value !== undefined)
     .map(([name, value]) => `${name}: ${JSON.stringify(value)},`)
   code = code.replace(/^([ \t]*)\.\.\.props,?[ \t]*$/gm, (_, indent: string) =>
