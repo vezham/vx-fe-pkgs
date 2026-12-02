@@ -2375,6 +2375,14 @@ const textContentControls = (initial: string) =>
     children: { type: 'string', initial }
   })
 
+const textShimmerControls = defineControls<{
+  children?: string
+  className?: string
+}>()({
+  children: { type: 'string', initial: 'Thinking...' },
+  className: { type: 'string', placeholder: 'Text classes' }
+})
+
 const authRecoveryControls = defineControls<ForgotPasswordProps>()({
   variant: {
     type: 'enum',
@@ -7607,7 +7615,7 @@ const registeredControls: Record<
     source: () => import('@src/demos/heroui-pro/widget/default.tsx?raw')
   },
   'pro-text-shimmer-default': {
-    controls: textContentControls('Thinking...'),
+    controls: textShimmerControls,
     source: () => import('@src/demos/heroui-pro/text-shimmer/default.tsx?raw')
   },
   'pro-loader-sizes': {
