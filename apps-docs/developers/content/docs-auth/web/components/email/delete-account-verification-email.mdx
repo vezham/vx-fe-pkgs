@@ -92,6 +92,12 @@ sendDeleteAccountVerification: async ({ user, url }) => {
 
 The callback requires the matching user session. To send the user through sign-in first when needed, see [Auth.Redirect and account deletion emails](/docs/ui/auth/web/components/auth-redirect#account-deletion-emails).
 
+## Features
+
+- Explains that account deletion is permanent and includes a verification button and fallback URL.
+- Explains that ignoring the request keeps the account active.
+- Supports optional expiration details, branding, theming, and localization.
+
 ## Props
 
 ```tsx

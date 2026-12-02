@@ -98,6 +98,12 @@ sendChangeEmailConfirmation: async ({ user, newEmail, url }) => {
 
 Use `AuthEmail.EmailChanged` separately if you send a notification after the address has changed.
 
+## Features
+
+- Shows the current and requested email addresses with an approval button and fallback URL.
+- Explains that ignoring the request leaves the existing address unchanged.
+- Supports optional expiration details, branding, theming, and localization.
+
 ## Props
 
 ```tsx
