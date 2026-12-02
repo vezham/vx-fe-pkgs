@@ -2,7 +2,7 @@
 
 Adapted from [Better Auth UI](https://github.com/better-auth-ui/better-auth-ui), `packages/core`, version 1.7.34, commit `f4dde31f636ed51c48c43e13e6e0982e74a9a2ce`. This package contains the implementation locally and has no Better Auth UI package dependency.
 
-Reviewed against upstream HEAD `5767ba5568cf4798b2a222652bfefbf8d57f0152`.
+Reviewed against upstream HEAD `1690f0d666b3702eaa180d63c0e937096e8d6b9a`.
 
 MIT License
 

@@ -48,14 +48,14 @@ export type AgentAuthPasskeyCeremony = (
 ) => Promise<Record<string, unknown>>
 
 export interface AgentAuthAdapter {
-  getApproval(
+  getApproval: (
     request: AgentApprovalRequest,
     signal?: AbortSignal
-  ): Promise<AgentApproval>
-  approve(decision: AgentApprovalDecision): Promise<void>
-  deny(decision: AgentApprovalDecision): Promise<void>
-  listAgents(signal?: AbortSignal): Promise<AgentAuthorization[]>
-  revoke(agentId: string, capabilities: string[]): Promise<void>
+  ) => Promise<AgentApproval>
+  approve: (decision: AgentApprovalDecision) => Promise<void>
+  deny: (decision: AgentApprovalDecision) => Promise<void>
+  listAgents: (signal?: AbortSignal) => Promise<AgentAuthorization[]>
+  revoke: (agentId: string, capabilities: string[]) => Promise<void>
 }
 
 export type AgentAuthClientAdapterOptions = {
