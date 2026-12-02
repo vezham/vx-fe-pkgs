@@ -25,7 +25,7 @@ export function BadgeBasic(props: Partial<BadgeProps>) {
           <Avatar.Image src={ORANGE_AVATAR_URL} />
           <Avatar.Fallback>AB</Avatar.Fallback>
         </Avatar>
-        <Badge color="accent" size="sm">
+        <Badge color="accent" {...props}>
           New
         </Badge>
       </Badge.Anchor>
@@ -35,7 +35,7 @@ export function BadgeBasic(props: Partial<BadgeProps>) {
           <Avatar.Image src={BLUE_AVATAR_URL} />
           <Avatar.Fallback>CD</Avatar.Fallback>
         </Avatar>
-        <Badge color="success" placement="bottom-right" size="sm" />
+        <Badge color="success" placement="bottom-right" {...props} />
       </Badge.Anchor>
     </div>
   );
