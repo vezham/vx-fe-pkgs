@@ -9,15 +9,17 @@ import { AuthCatalog } from '../../../../src/components/docs/auth-catalog.tsx'
 
 ## Installation
 
+The Auth UI is currently available from this workspace. The published `@vezham/react` 27.0.1 package does not yet include the `@vezham/react/auth` exports, and the Auth UI helper packages are not available on the public npm registry. Use the workspace packages until an Auth-enabled release is published.
+
 `@vezham/react` contains the Vezham UI. Better Auth owns the server, session cookies, database, email delivery, permissions, and provider credentials. [Configure a Better Auth server](https://better-auth.com/docs/installation) and mount its handler before using these components.
 
 ```bash
-pnpm add @vezham/react '@vezham/auth@npm:better-auth@1.7.2' '@vezham/auth-passkey@npm:@better-auth/passkey@1.7.2'
+pnpm add '@vezham/react@workspace:^' '@vezham/auth-ui-core@workspace:^' '@vezham/auth@catalog:' '@vezham/auth-passkey@catalog:'
 ```
 
-`@vezham/auth-ui-core` and `@vezham/auth-ui-react` are local workspace packages containing the configuration, validation, queries, mutations, hooks, and server helpers used by the UI. They have no Better Auth UI package dependency. `@vezham/auth` and the optional engine plugin SDKs remain npm aliases; those targets can switch to Vezham OSS forks without changing application imports. Outside this workspace, use the explicit engine alias installation above until those forks are published.
+Run this command from the application package in the workspace. `@vezham/auth-ui-core` provides the headless APIs used directly by several examples; `@vezham/auth-ui-react` is used by the UI. Neither depends on the Better Auth UI package. The catalog maps `@vezham/auth` and the optional engine plugin SDKs to npm aliases, which can switch to Vezham OSS forks without changing application imports.
 
-Load the workspace's normal Vezham styles. For a standalone application, include Tailwind v4, Vezham v3 styles, and `@vezham/react` styles. Auth uses the existing package stylesheet and requires no additional styling provider.
+Load the workspace's normal Vezham styles, including Tailwind v4, Vezham v3 styles, and `@vezham/react` styles. Auth uses the existing package stylesheet and requires no additional styling provider.
 
 ## Usage
 
