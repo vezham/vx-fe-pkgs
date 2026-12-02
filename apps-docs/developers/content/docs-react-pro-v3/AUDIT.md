@@ -35,11 +35,11 @@ of the Developer Settings example receive the selected Item Card Group layout.
 The generated source reflects those selections. These tests do not establish
 visual parity.
 
-The current shared control-registry and default checks pass (1,261 tests),
+The current shared control-registry and default checks pass (1,265 tests),
 including Pro demo registration and documented prop/source checks. They do not
 establish visual parity or exercise every interactive state.
 
-The developers test and typecheck targets passed (1,609 tests). The final
+The developers test and typecheck targets passed (1,649 tests). The final
 picker control and registry audit passed their focused tests. The production app
 was rebuilt without the Nx cache against the previously clean-built dependencies
 after the HeroUI error-message demo adjustment, whose focused tests passed.

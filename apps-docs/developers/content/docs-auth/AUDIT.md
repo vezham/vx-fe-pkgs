@@ -49,7 +49,7 @@ the package notices record the original adapted version and revision.
 - All 54 registered auth examples have preview controls for selected documented,
   editable props. The settings, organization, email, and plugin examples keep
   their local mock providers; controls are forwarded through those wrappers.
-- The current shared control-registry and default checks pass (1,261 tests),
+- The current shared control-registry and default checks pass (1,265 tests),
   including Auth demo registration and documented prop/source checks. This is
   not a substitute for testing each server-backed authentication flow.
 - The ten locally refactored email templates were rendered alongside the
@@ -67,8 +67,8 @@ the package notices record the original adapted version and revision.
   against workspace exports with `node apps-docs/developers/scripts/audit-auth-doc-imports.mjs`.
 - Multi-file examples retain their filename tabs while the first file reflects
   control changes. The email controls update the rendered email preview.
-- The developers test suite and typecheck passed after the auth controls were
-  added. A registry test checks that newly registered auth examples also have
+- The developers test suite passed all 1,649 tests on 2026-12-03; the
+  typecheck also passed after the auth controls were added. A registry test checks that newly registered auth examples also have
   controls; the control tests check documented props and generated code.
 - The production app was rebuilt without the Nx cache against the built
   dependencies after the helper update. The earlier Sign In documentation route

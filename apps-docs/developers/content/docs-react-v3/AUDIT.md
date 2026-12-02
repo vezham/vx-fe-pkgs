@@ -43,7 +43,7 @@ differences. Those include renamed render callback props, text expressed through
 checks do not prove equivalent behavior for every control. No missing pages,
 prose, resource metadata, registered demos, or licenses were reported. The audit
 does not establish visual or behavioral parity. The developers test and
-typecheck targets passed (1,609 tests), and the latest error-message demo
+typecheck targets passed (1,649 tests), and the latest error-message demo
 adjustment passed its focused behavior tests. The production app was rebuilt
 without the Nx cache against the previously clean-built dependencies. The earlier
 production preview returned HTTP 200 for the Web Button page. Browser
@@ -99,7 +99,7 @@ generated source; mixed comparison values remain unchanged until selected.
 The shared control-default audit also passed after these changes. These checks
 do not replace visual browser verification.
 
-The current control-registry and default checks pass together (1,261 tests).
+The current control-registry and default checks pass together (1,265 tests).
 They check registration, documented prop names and options, and generated
 source syntax across the React demo collections; they do not test every
 interaction or establish visual parity.
