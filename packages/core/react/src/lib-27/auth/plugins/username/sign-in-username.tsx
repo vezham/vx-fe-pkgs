@@ -31,28 +31,20 @@ import {
 } from '@vezham/react-v3'
 
 import { AuthCard } from '../../auth-card'
-import { isAuthFormFieldInvalid, useAuthForm } from '../../auth-form'
+import { isAuthFormFieldInvalid } from '../../auth-form'
 import { AuthSocialOptions } from '../../auth-social-options'
 import { getAuthCaptcha, useAuthPending } from '../../lib/auth-activity'
 import { useEmailVerificationRedirect } from '../../lib/use-email-verification-redirect'
 import { useSignInContinuation } from '../../lib/use-sign-in-continuation'
-import { getAuthPasswordValidators } from '../../password-validation'
+import {
+  PasswordSignInFields,
+  usePasswordSignInForm
+} from '../../password-sign-in-fields'
 import type { SocialLayout } from '../../provider-buttons'
 import { SignUpPrompt } from '../../sign-up-prompt'
 import { LastUsedBadge } from '../last-login-method/last-used-badge'
 
-type UsernameFormValues = {
-  email: string
-  password: string
-  rememberMe: boolean
-}
-
-const useUsernameForm = (options: {
-  defaultValues: UsernameFormValues
-  onSubmit: (props: { value: UsernameFormValues }) => Promise<void>
-}) => useAuthForm(options)
-
-type UsernameForm = ReturnType<typeof useUsernameForm>
+type UsernameForm = ReturnType<typeof usePasswordSignInForm>
 
 export interface SignInUsernameProps {
   className?: string
@@ -173,40 +165,16 @@ const renderSignInUsernameCard = ({
               )}
             </form.AppField>
 
-            <form.AppField
-              name="password"
-              validators={getAuthPasswordValidators(
-                emailAndPassword,
-                localization.auth
-              )}>
-              {field => (
-                <field.AuthFormPasswordField
-                  autoComplete={withPasskeyAutoFill(
-                    'current-password',
-                    passkeyAutoFill
-                  )}
-                  isDisabled={isPending}
-                  isVisible={isPasswordVisible}
-                  labels={localization.auth}
-                  maxLength={emailAndPassword?.maxPasswordLength}
-                  minLength={emailAndPassword?.minPasswordLength}
-                  onVisibilityChange={onTogglePassword}
-                  variant={variant}
-                />
-              )}
-            </form.AppField>
-
-            {emailAndPassword?.rememberMe && (
-              <form.AppField name="rememberMe">
-                {field => (
-                  <field.AuthFormRememberMe
-                    isDisabled={isPending}
-                    label={localization.auth.rememberMe}
-                    variant={variant}
-                  />
-                )}
-              </form.AppField>
-            )}
+            <PasswordSignInFields
+              form={form}
+              isDisabled={isPending}
+              isVisible={isPasswordVisible}
+              labels={localization.auth}
+              limits={emailAndPassword}
+              onVisibilityChange={onTogglePassword}
+              passkeyAutoFill={passkeyAutoFill}
+              variant={variant}
+            />
 
             {Captcha && <div className="flex justify-center">{Captcha}</div>}
 
@@ -307,7 +275,7 @@ export const SignInUsername = ({
       }
     })
 
-  const form = useUsernameForm({
+  const form = usePasswordSignInForm({
     defaultValues: { email: '', password: '', rememberMe: false },
     onSubmit: async ({ value }) => {
       const identifier = value.email.trim()

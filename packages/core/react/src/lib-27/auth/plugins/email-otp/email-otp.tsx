@@ -14,10 +14,8 @@ import {
   Button,
   Card,
   type CardProps,
-  Description,
   Input,
   Label,
-  Link,
   TextField,
   cn
 } from '@vezham/react-v3'
@@ -28,14 +26,15 @@ import {
   setAuthFormServerError,
   useAuthForm
 } from '../../auth-form'
-import { FieldSeparator } from '../../field-separator'
+import { AuthSocialOptions } from '../../auth-social-options'
 import { getAuthCaptcha, useAuthPending } from '../../lib/auth-activity'
 import { useResendCooldown } from '../../lib/use-resend-cooldown'
 import { useSignInContinuation } from '../../lib/use-sign-in-continuation'
 import { OpenEmailButton } from '../../open-email-button'
 import { OtpField } from '../../otp-field'
-import { ProviderButtons, type SocialLayout } from '../../provider-buttons'
+import type { SocialLayout } from '../../provider-buttons'
 import { ReauthenticationNotice } from '../../reauthentication'
+import { SignUpPrompt } from '../../sign-up-prompt'
 
 export type EmailOtpProps = {
   className?: string
@@ -124,43 +123,6 @@ const EmailOtpEntryFields = ({
     </form.AppField>
   )
 
-const EmailOtpSocialOptions = ({
-  isVisible,
-  position,
-  separatorLabel,
-  showProviders,
-  showSeparator,
-  socialLayout
-}: {
-  isVisible: boolean
-  position: 'top' | 'bottom'
-  separatorLabel: string
-  showProviders: boolean
-  showSeparator: boolean
-  socialLayout?: SocialLayout
-}) => {
-  if (!isVisible) return null
-
-  const providers = showProviders ? (
-    <ProviderButtons socialLayout={socialLayout} view="emailOtp" />
-  ) : null
-  const separator = showSeparator ? (
-    <FieldSeparator>{separatorLabel}</FieldSeparator>
-  ) : null
-
-  return position === 'top' ? (
-    <>
-      {providers}
-      {separator}
-    </>
-  ) : (
-    <>
-      {separator}
-      {providers}
-    </>
-  )
-}
-
 const EmailOtpStepActions = ({
   authButtons,
   codeSent,
@@ -218,14 +180,7 @@ const EmailOtpFooter = ({
   labels: { needToCreateAnAccount: string; signUp: string }
 }) => (
   <Card.Footer className="flex-col gap-3">
-    <Description className="text-sm">
-      {labels.needToCreateAnAccount}{' '}
-      <Link
-        href={href}
-        className="text-accent decoration-accent-hover no-underline hover:underline">
-        {labels.signUp}
-      </Link>
-    </Description>
+    <SignUpPrompt href={href} labels={labels} />
   </Card.Footer>
 )
 
@@ -351,7 +306,8 @@ export const EmailOtp = ({
       </Card.Header>
 
       <Card.Content className="gap-4">
-        <EmailOtpSocialOptions
+        <AuthSocialOptions
+          view="emailOtp"
           isVisible={socialPosition === 'top'}
           position="top"
           separatorLabel={localization.auth.or}
@@ -436,7 +392,8 @@ export const EmailOtp = ({
           </form.AuthFormRoot>
         </form.AppForm>
 
-        <EmailOtpSocialOptions
+        <AuthSocialOptions
+          view="emailOtp"
           isVisible={socialPosition === 'bottom' && !codeSent}
           position="bottom"
           separatorLabel={localization.auth.or}

@@ -16,12 +16,15 @@ import {
 } from '@vezham/react-v3'
 
 import { AuthCard } from './auth-card'
-import { isAuthFormFieldInvalid, useAuthForm } from './auth-form'
+import { isAuthFormFieldInvalid } from './auth-form'
 import { AuthSocialOptions } from './auth-social-options'
 import { getAuthCaptcha, useAuthPending } from './lib/auth-activity'
 import { useEmailVerificationRedirect } from './lib/use-email-verification-redirect'
 import { useSignInContinuation } from './lib/use-sign-in-continuation'
-import { getAuthPasswordValidators } from './password-validation'
+import {
+  PasswordSignInFields,
+  usePasswordSignInForm
+} from './password-sign-in-fields'
 import { LastUsedBadge } from './plugins/last-login-method/last-used-badge'
 import type { SocialLayout } from './provider-buttons'
 import { SignUpPrompt } from './sign-up-prompt'
@@ -92,7 +95,7 @@ export const SignIn = ({
       onSuccess: data => continueSignIn(data)
     })
 
-  const form = useAuthForm({
+  const form = usePasswordSignInForm({
     defaultValues: { email: '', password: '', rememberMe: false },
     onSubmit: async ({ value }) => {
       const email = value.email.trim()
@@ -179,42 +182,18 @@ export const SignIn = ({
                 )}
               </form.AppField>
 
-              <form.AppField
-                name="password"
-                validators={getAuthPasswordValidators(
-                  emailAndPassword,
-                  localization.auth
-                )}>
-                {field => (
-                  <field.AuthFormPasswordField
-                    autoComplete={withPasskeyAutoFill(
-                      'current-password',
-                      passkeyAutoFill
-                    )}
-                    isDisabled={isPending}
-                    isVisible={isPasswordVisible}
-                    labels={localization.auth}
-                    maxLength={emailAndPassword?.maxPasswordLength}
-                    minLength={emailAndPassword?.minPasswordLength}
-                    onVisibilityChange={() =>
-                      setIsPasswordVisible(!isPasswordVisible)
-                    }
-                    variant={variant}
-                  />
-                )}
-              </form.AppField>
-
-              {emailAndPassword?.rememberMe && (
-                <form.AppField name="rememberMe">
-                  {field => (
-                    <field.AuthFormRememberMe
-                      isDisabled={isPending}
-                      label={localization.auth.rememberMe}
-                      variant={variant}
-                    />
-                  )}
-                </form.AppField>
-              )}
+              <PasswordSignInFields
+                form={form}
+                isDisabled={isPending}
+                isVisible={isPasswordVisible}
+                labels={localization.auth}
+                limits={emailAndPassword}
+                onVisibilityChange={() =>
+                  setIsPasswordVisible(!isPasswordVisible)
+                }
+                passkeyAutoFill={passkeyAutoFill}
+                variant={variant}
+              />
 
               {Captcha && <div className="flex justify-center">{Captcha}</div>}
 
