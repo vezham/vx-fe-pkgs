@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, relative, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const forbiddenImports = [
@@ -21,6 +21,33 @@ const sourceFiles = (dir: string): string[] => {
 }
 
 describe('core query boundary', () => {
+  it.each(['.', '../react', '../../core/react'])(
+    'keeps typecheck artifacts outside published output for %s',
+    packageDir => {
+      const root = resolve(packageDir)
+      const config = JSON.parse(
+        readFileSync(join(root, 'tsconfig.lib.json'), 'utf8')
+      ) as {
+        compilerOptions: { outDir: string; tsBuildInfoFile: string }
+      }
+      const manifest = JSON.parse(
+        readFileSync(join(root, 'package.json'), 'utf8')
+      ) as {
+        files: string[]
+      }
+      const dist = join(root, 'dist')
+      for (const artifact of [
+        config.compilerOptions.outDir,
+        config.compilerOptions.tsBuildInfoFile
+      ]) {
+        const relativeToDist = relative(dist, resolve(root, artifact))
+        expect(relativeToDist.startsWith('..')).toBe(true)
+      }
+      expect(manifest.files).toContain('dist')
+      expect(manifest.files).not.toContain('out-tsc')
+    }
+  )
+
   it('does not expose the aggregate plugins subpath', () => {
     const packageJson = JSON.parse(readFileSync('package.json', 'utf8')) as {
       exports: Record<string, unknown>
