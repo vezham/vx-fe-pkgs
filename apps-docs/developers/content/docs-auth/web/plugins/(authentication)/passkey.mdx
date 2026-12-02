@@ -15,7 +15,7 @@ The passkey plugin adds passwordless authentication using WebAuthn. Users can si
 It contributes:
 
 - A "Continue with Passkey" button rendered on the sign-in and magic-link views (hidden on sign-up)
-- A `<Passkey.Item />` security card for listing, adding, renaming, and deleting registered passkeys
+- A `<Passkey />` security card for listing, adding, renaming, and deleting registered passkeys
 - `useSignInPasskey`, `useAddPasskey`, `useUpdatePasskey`, `useDeletePasskey`, and `useListPasskeys` hooks
 
 ## Setup
@@ -411,7 +411,7 @@ type PasskeyButtonProps = {
 }
 ```
 
-### `<Passkey.Item />`
+### `<Passkey />`
 
 <ComponentPreview name="react-auth-settings-security-passkeys">
 
@@ -714,7 +714,7 @@ export const createPreviewClient = (authenticated: boolean): PreviewClient => {
 
 </ComponentPreview>
 
-The `<Passkey.Item />` security card is automatically rendered on the security settings page when the plugin is registered.
+The `<Passkey />` security card is automatically rendered on the security settings page when the plugin is registered.
 
 **Usage**
 

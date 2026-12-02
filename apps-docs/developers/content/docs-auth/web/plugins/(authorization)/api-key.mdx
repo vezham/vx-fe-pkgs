@@ -13,7 +13,7 @@ The API key plugin adds programmatic API key management to your authentication U
 
 It contributes:
 
-- An `<ApiKey.Item />` card to the security settings tab for user-owned keys
+- An `<ApiKey />` card to the security settings tab for user-owned keys
 - An `<ApiKey.Organization />` card to `<Organization.Settings />` for organization-owned keys (opt-in via `ApiKey.plugin({ organization: true })`. Requires the [organization plugin](/docs/ui/auth/web/plugins/organization) and a matching server-side API key config)
 
 ## Setup
@@ -129,7 +129,7 @@ ApiKey.plugin({ keyExpiration: false })
 
 ## Components
 
-### `<ApiKey.Item />`
+### `<ApiKey />`
 
 <ComponentPreview name="react-auth-api-key-api-keys">
 
@@ -432,7 +432,7 @@ export const createPreviewClient = (authenticated: boolean): PreviewClient => {
 
 </ComponentPreview>
 
-The `<ApiKey.Item />` security card is automatically rendered in `<Auth.Settings.Security />` when the plugin is registered. Pass `organizationId` to scope the list and create payload to an organization instead of the signed-in user.
+The `<ApiKey />` security card is automatically rendered in `<Auth.Settings.Security />` when the plugin is registered. Pass `organizationId` to scope the list and create payload to an organization instead of the signed-in user.
 
 **Usage**
 
@@ -463,7 +463,7 @@ type ApiKeysProps = {
 
 ### `<ApiKey.Organization />`
 
-A thin wrapper around `<ApiKey.Item />` that resolves the active organization via `useActiveOrganization` and forwards its id. Rendered inside `<Organization.Settings />` only when the plugin is registered with `{ organization: true }`.
+A thin wrapper around `<ApiKey />` that resolves the active organization via `useActiveOrganization` and forwards its id. Rendered inside `<Organization.Settings />` only when the plugin is registered with `{ organization: true }`.
 
 To enable, opt in on the UI plugin and add a matching API key configuration to your Better Auth server config. The plugin uses a fixed `configId` of `"organization"`, so the server entry **must** be `{ configId: "organization", references: "organization" }`:
 
@@ -575,7 +575,7 @@ type ApiKeyLocalization = typeof apiKeyLocalization
 
 ## Lifecycle controls
 
-`<ApiKey.Item />` lets users create, rename, and delete keys. The create form exposes the name, configuration, expiration, and organization. The list shows status, remaining requests, request usage, and the last request time as read-only values.
+`<ApiKey />` lets users create, rename, and delete keys. The create form exposes the name, configuration, expiration, and organization. The list shows status, remaining requests, request usage, and the last request time as read-only values.
 
 The built-in dialog does not show metadata because metadata belongs to the application. For metadata, build a custom form with `useCreateApiKey`. Map named fields or application state to the metadata object. Do not show a raw JSON editor. If metadata affects trusted behavior, validate it in a server route.
 
