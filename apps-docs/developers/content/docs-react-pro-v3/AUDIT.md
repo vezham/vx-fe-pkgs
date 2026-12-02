@@ -16,7 +16,12 @@ authenticated HeroUI React documentation service:
   the upstream catalog. Native component code remains reference code for
   `heroui-native-pro`, rather than a web-executable demo.
 
-The Web demo source comparison is still in progress. Interactive control
-adaptations change example source, and the initial rendered examples must be
-checked against the authenticated upstream examples before declaring parity.
-Browser verification and the final workspace checks also remain outstanding.
+The initial source comparison covered the Web demos. Remaining differences
+include interactive control adaptations and need individual behavioral review
+before declaring parity.
+
+The developers test and typecheck targets passed (1,598 tests), and a clean
+production app build passed after rebuilding stale workspace package artifacts.
+The production preview returned HTTP 200 for representative Web and Native
+Pro pages. Browser interaction verification remains outstanding: the browser
+access host was unavailable during this review.

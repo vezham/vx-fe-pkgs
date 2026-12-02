@@ -16,6 +16,9 @@ the package notices record the original adapted version and revision.
 - The developers test suite and typecheck passed after the auth controls were
   added. A registry test checks that newly registered auth examples also have
   controls; the control tests check documented props and generated code.
+- The clean production app build passed and the Sign In documentation route
+  returned HTTP 200. Browser interaction verification remains outstanding
+  because the browser access host was unavailable during this review.
 
 This is a comparison of documentation coverage and the reviewed upstream
 revision, not proof that the mock preview reproduces every server integration.

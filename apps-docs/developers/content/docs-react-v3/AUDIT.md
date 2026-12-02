@@ -35,8 +35,11 @@ after normalizing control injection. The heading difference includes the local
 `Typography.Prose` API table; demo differences include control-specific
 adaptations and still need individual behavioral review. No missing pages,
 prose, resource metadata, registered demos, or licenses were reported. The audit
-does not establish visual or behavioral parity; browser tests cover
-representative interactive pages separately.
+does not establish visual or behavioral parity. The developers test and
+typecheck targets passed (1,598 tests), as did a clean production app build;
+the production preview returned HTTP 200 for the Web Button page. Browser
+interaction verification remains outstanding because the browser access host
+was unavailable during this review.
 
 ## Corrected integration omissions
 
