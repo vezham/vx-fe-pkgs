@@ -9,7 +9,6 @@ export const Default = (props: Pick<BentoCardProps, 'headingAs'>) => {
         className="md:col-span-2"
         eyebrow="Components"
         title="Build faster."
-        headingAs="h3"
         {...props}
         description="Reusable components for your next interface."
         icon={<Layers size={28} aria-hidden="true" />}
@@ -23,7 +22,6 @@ export const Default = (props: Pick<BentoCardProps, 'headingAs'>) => {
       <Bento.Card
         eyebrow="Design"
         title="Tokens"
-        headingAs="h3"
         {...props}
         description="A shared language for color, type, and spacing."
         icon={<Palette size={28} aria-hidden="true" />}

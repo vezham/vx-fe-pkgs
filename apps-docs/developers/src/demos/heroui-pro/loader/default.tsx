@@ -27,7 +27,7 @@ export function Default(props: LoaderProps) {
     <div className="grid grid-cols-3 gap-6 sm:grid-cols-7">
       {variants.map(({description, variant}) => (
         <div key={variant} className="flex flex-col items-center gap-2">
-          <Loader aria-label={description} size="lg" variant={variant} {...props} />
+          <Loader aria-label={description} variant={variant} {...props} />
           <code className="text-muted text-xs">{variant}</code>
         </div>
       ))}

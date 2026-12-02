@@ -27,7 +27,6 @@ export function Default(props: Pick<ListViewProps<object>, "variant" | "selectio
         aria-label="Files"
         items={files}
         selectedKeys={selected}
-        selectionMode="multiple"
         variant="primary"
         onSelectionChange={setSelected}
         {...props}
