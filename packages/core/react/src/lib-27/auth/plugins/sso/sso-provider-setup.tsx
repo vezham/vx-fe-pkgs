@@ -93,23 +93,13 @@ const SsoRequiredInput = ({
           : validateStringLength(value, { requiredMessage, trim: true })
     }}>
     {field => (
-      <TextField
-        isInvalid={isAuthFormFieldInvalid(field.state.meta) || undefined}
+      <field.AuthFormValidatedInput
         isRequired
-        name={field.name}
-        onBlur={field.handleBlur}
-        onChange={field.handleChange}
-        value={field.state.value}
-        validationBehavior="aria">
-        <Label>{label}</Label>
-        <Input
-          autoComplete={autoComplete}
-          placeholder={placeholder}
-          type={type}
-          variant="secondary"
-        />
-        <field.AuthFormFieldError />
-      </TextField>
+        label={label}
+        autoComplete={autoComplete}
+        placeholder={placeholder}
+        type={type}
+      />
     )}
   </form.AppField>
 )

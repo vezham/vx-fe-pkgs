@@ -25,7 +25,6 @@ import {
   Chip,
   Dropdown,
   Label,
-  SearchField,
   Table,
   cn,
   toast
@@ -42,6 +41,7 @@ import {
   useOrganizationTable
 } from './organization-table'
 import { OrganizationTableBulkAction } from './organization-table-bulk-action'
+import { OrganizationTableFilters } from './organization-table-filters'
 import { OrganizationTablePagination } from './organization-table-pagination'
 import { OrganizationTableRowSkeleton } from './organization-table-row-skeleton'
 import { OrganizationTableSelectAllForTable } from './organization-table-selection'
@@ -152,61 +152,15 @@ const renderOrganizationInvitations = ({
 
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
-        <SearchField
-          className="min-w-0"
-          aria-label={organizationLocalization.search}
-          value={globalFilter}
-          onChange={table.setGlobalFilter}
-          isDisabled={isPending}>
-          <SearchField.Group>
-            <SearchField.SearchIcon />
-
-            <SearchField.Input
-              placeholder={organizationLocalization.search}
-              className="sm:w-[200px]"
-            />
-
-            <SearchField.ClearButton />
-          </SearchField.Group>
-        </SearchField>
-
-        <Dropdown>
-          <Button size="sm" variant="secondary" isDisabled={isPending}>
-            <Funnel size={16} />
-
-            {organizationLocalization.role}
-          </Button>
-
-          <Dropdown.Popover>
-            <Dropdown.Menu
-              selectionMode="single"
-              selectedKeys={new Set([roleFilter])}
-              onSelectionChange={keys => {
-                const [selectedKey] = keys
-                const key =
-                  selectedKey === undefined ? undefined : String(selectedKey)
-                table
-                  .getColumn('role')
-                  ?.setFilterValue(!key || key === 'all' ? undefined : key)
-              }}>
-              <Dropdown.Item id="all" textValue={organizationLocalization.all}>
-                <Label>{organizationLocalization.all}</Label>
-
-                <Dropdown.ItemIndicator />
-              </Dropdown.Item>
-
-              {Object.entries(roles).map(([key, label]) => (
-                <Dropdown.Item key={key} id={key} textValue={label}>
-                  <Label>
-                    {label} ({roleCounts[key] ?? 0})
-                  </Label>
-
-                  <Dropdown.ItemIndicator />
-                </Dropdown.Item>
-              ))}
-            </Dropdown.Menu>
-          </Dropdown.Popover>
-        </Dropdown>
+        <OrganizationTableFilters
+          counts={role => roleCounts[role] ?? 0}
+          disabled={isPending}
+          localization={organizationLocalization}
+          roles={roles}
+          search={globalFilter}
+          selectedRole={roleFilter}
+          table={table}
+        />
 
         <Dropdown>
           <Button size="sm" variant="secondary" isDisabled={isPending}>

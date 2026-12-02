@@ -23,17 +23,8 @@ import {
   useRemoveMember
 } from '@vezham/auth-ui-react/plugins/organization'
 import type { Member, User } from '@vezham/auth/client'
-import { Filter as Funnel, Close as Xmark } from '@vezham/icons-react'
-import {
-  Button,
-  Chip,
-  Dropdown,
-  Label,
-  SearchField,
-  Table,
-  cn,
-  toast
-} from '@vezham/react-v3'
+import { Close as Xmark } from '@vezham/icons-react'
+import { Button, Chip, Table, cn, toast } from '@vezham/react-v3'
 
 import { getHeroUISortDescriptor, getTanStackSorting } from '../../table-bridge'
 import { InviteMemberDialog } from './invite-member-dialog'
@@ -45,6 +36,7 @@ import {
   useOrganizationTable
 } from './organization-table'
 import { OrganizationTableBulkAction } from './organization-table-bulk-action'
+import { OrganizationTableFilters } from './organization-table-filters'
 import { OrganizationTablePagination } from './organization-table-pagination'
 import { OrganizationTableRowSkeleton } from './organization-table-row-skeleton'
 import { OrganizationTableSelectAllForTable } from './organization-table-selection'
@@ -543,68 +535,23 @@ export const OrganizationMembers = ({
         <div className="flex flex-wrap items-center gap-3">
           {/* vx-bot/NOTE: list-members has no search parameter, so a search box would
               only ever filter the page in front of you. */}
-          {!paged && (
-            <SearchField
-              className="min-w-0"
-              aria-label={organizationLocalization.search}
-              value={globalFilter}
-              onChange={table.setGlobalFilter}
-              isDisabled={isPending}>
-              <SearchField.Group>
-                <SearchField.SearchIcon />
-
-                <SearchField.Input
-                  placeholder={organizationLocalization.search}
-                  className="sm:w-[200px]"
-                />
-
-                <SearchField.ClearButton />
-              </SearchField.Group>
-            </SearchField>
-          )}
-
-          <Dropdown>
-            <Button size="sm" variant="secondary" isDisabled={isPending}>
-              <Funnel size={16} />
-
-              {organizationLocalization.role}
-            </Button>
-
-            <Dropdown.Popover>
-              <Dropdown.Menu
-                selectionMode="single"
-                selectedKeys={new Set([roleFilter])}
-                onSelectionChange={keys => {
-                  const [selectedKey] = keys
-                  const key =
-                    selectedKey === undefined ? undefined : String(selectedKey)
-                  table
-                    .getColumn('role')
-                    ?.setFilterValue(!key || key === 'all' ? undefined : key)
-                }}>
-                <Dropdown.Item
-                  id="all"
-                  textValue={organizationLocalization.all}>
-                  <Label>{organizationLocalization.all}</Label>
-
-                  <Dropdown.ItemIndicator />
-                </Dropdown.Item>
-
-                {Object.entries(roles).map(([role, label]) => (
-                  <Dropdown.Item key={role} id={role} textValue={label}>
-                    <Label>
-                      {label}
-                      {!paged
-                        ? ` (${roleFacetRows?.filter(row => hasMemberRole(row.original.role, role)).length ?? 0})`
-                        : ''}
-                    </Label>
-
-                    <Dropdown.ItemIndicator />
-                  </Dropdown.Item>
-                ))}
-              </Dropdown.Menu>
-            </Dropdown.Popover>
-          </Dropdown>
+          <OrganizationTableFilters
+            counts={
+              paged
+                ? undefined
+                : role =>
+                    roleFacetRows?.filter(row =>
+                      hasMemberRole(row.original.role, role)
+                    ).length ?? 0
+            }
+            showSearch={!paged}
+            disabled={isPending}
+            localization={organizationLocalization}
+            roles={roles}
+            search={globalFilter}
+            selectedRole={roleFilter}
+            table={table}
+          />
 
           <div className="ms-auto">
             <OrganizationTableViewOptions

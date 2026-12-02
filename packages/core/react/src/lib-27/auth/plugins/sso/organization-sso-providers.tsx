@@ -39,7 +39,7 @@ import {
   toast
 } from '@vezham/react-v3'
 
-import { isAuthFormFieldInvalid, useAuthForm } from '../../auth-form'
+import { useAuthForm } from '../../auth-form'
 import { getRequestErrorMessage } from '../../lib/get-request-error-message'
 import { SsoDomainVerification } from './sso-domain-verification'
 import { SsoProviderSetup } from './sso-provider-setup'
@@ -413,20 +413,10 @@ function EditSsoProviderDialog({
                       })
                   }}>
                   {field => (
-                    <TextField
-                      isInvalid={
-                        isAuthFormFieldInvalid(field.state.meta) || undefined
-                      }
+                    <field.AuthFormValidatedInput
+                      label={localization.domain}
                       isRequired
-                      name={field.name}
-                      onBlur={field.handleBlur}
-                      onChange={field.handleChange}
-                      value={field.state.value}
-                      validationBehavior="aria">
-                      <Label>{localization.domain}</Label>
-                      <Input variant="secondary" />
-                      <field.AuthFormFieldError />
-                    </TextField>
+                    />
                   )}
                 </form.AppField>
                 <form.AppField
@@ -439,20 +429,11 @@ function EditSsoProviderDialog({
                       })
                   }}>
                   {field => (
-                    <TextField
-                      isInvalid={
-                        isAuthFormFieldInvalid(field.state.meta) || undefined
-                      }
+                    <field.AuthFormValidatedInput
+                      label={localization.issuer}
                       isRequired
-                      name={field.name}
-                      onBlur={field.handleBlur}
-                      onChange={field.handleChange}
-                      value={field.state.value}
-                      validationBehavior="aria">
-                      <Label>{localization.issuer}</Label>
-                      <Input type="url" variant="secondary" />
-                      <field.AuthFormFieldError />
-                    </TextField>
+                      type="url"
+                    />
                   )}
                 </form.AppField>
                 {provider?.oidcConfig ? (
@@ -466,20 +447,10 @@ function EditSsoProviderDialog({
                           })
                       }}>
                       {field => (
-                        <TextField
-                          isInvalid={
-                            isAuthFormFieldInvalid(field.state.meta) ||
-                            undefined
-                          }
-                          name={field.name}
-                          onBlur={field.handleBlur}
-                          onChange={field.handleChange}
-                          value={field.state.value}
-                          validationBehavior="aria">
-                          <Label>{localization.discoveryEndpoint}</Label>
-                          <Input type="url" variant="secondary" />
-                          <field.AuthFormFieldError />
-                        </TextField>
+                        <field.AuthFormValidatedInput
+                          label={localization.discoveryEndpoint}
+                          type="url"
+                        />
                       )}
                     </form.AppField>
                     <div className="grid gap-4 sm:grid-cols-2">
@@ -529,21 +500,11 @@ function EditSsoProviderDialog({
                           })
                       }}>
                       {field => (
-                        <TextField
-                          isInvalid={
-                            isAuthFormFieldInvalid(field.state.meta) ||
-                            undefined
-                          }
+                        <field.AuthFormValidatedInput
+                          label={localization.entryPoint}
                           isRequired
-                          name={field.name}
-                          onBlur={field.handleBlur}
-                          onChange={field.handleChange}
-                          value={field.state.value}
-                          validationBehavior="aria">
-                          <Label>{localization.entryPoint}</Label>
-                          <Input type="url" variant="secondary" />
-                          <field.AuthFormFieldError />
-                        </TextField>
+                          type="url"
+                        />
                       )}
                     </form.AppField>
                     <form.Field name="identityProviderMetadata">

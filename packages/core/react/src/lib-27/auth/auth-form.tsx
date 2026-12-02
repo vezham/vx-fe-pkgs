@@ -242,6 +242,41 @@ const AuthFormTextField = ({
   )
 }
 
+const AuthFormValidatedInput = ({
+  autoComplete,
+  isRequired,
+  label,
+  placeholder,
+  type
+}: {
+  autoComplete?: string
+  isRequired?: boolean
+  label: string
+  placeholder?: string
+  type?: 'password' | 'url'
+}) => {
+  const field = useFieldContext<string>()
+  return (
+    <TextField
+      isInvalid={isAuthFormFieldInvalid(field.state.meta) || undefined}
+      isRequired={isRequired}
+      name={field.name}
+      onBlur={field.handleBlur}
+      onChange={field.handleChange}
+      value={field.state.value}
+      validationBehavior="aria">
+      <Label>{label}</Label>
+      <Input
+        autoComplete={autoComplete}
+        placeholder={placeholder}
+        type={type}
+        variant="secondary"
+      />
+      <AuthFormFieldError />
+    </TextField>
+  )
+}
+
 export const getAuthEmailValidators = (labels: {
   fieldRequired: string
   invalidEmail: string
@@ -500,6 +535,7 @@ export const { useAppForm: useAuthForm } = createFormHook({
     AuthFormPasswordField,
     AuthFormProfileName,
     AuthFormRememberMe,
+    AuthFormValidatedInput,
     AuthFormTextField
   },
   fieldContext,
