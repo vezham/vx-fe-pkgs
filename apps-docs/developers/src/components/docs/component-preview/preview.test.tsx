@@ -1123,6 +1123,24 @@ describe('local component previews', () => {
     await waitFor(() => expect(screen.queryByLabelText('Slug')).toBeNull())
   }, 20_000)
 
+  it('updates the rendered email when its application name changes', async () => {
+    render(
+      <ComponentPreview name="react-auth-email-email-verification-email" />
+    )
+    await act(() => vi.dynamicImportSettled())
+    const iframe = await screen.findByTitle('Email Verification Email Preview')
+    await waitFor(() =>
+      expect(iframe.getAttribute('srcdoc')).toContain('Vezham')
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Show controls' }))
+    fireEvent.change(screen.getByRole('textbox', { name: 'appName' }), {
+      target: { value: 'Example App' }
+    })
+    await waitFor(() =>
+      expect(iframe.getAttribute('srcdoc')).toContain('Example App')
+    )
+  }, 20_000)
+
   it('keeps the reset token inside the isolated password-reset example URL', async () => {
     render(<ComponentPreview name="react-auth-reset-password" />)
     expect(await screen.findByTitle('ResetPassword example')).toHaveAttribute(

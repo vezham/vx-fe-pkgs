@@ -1,9 +1,12 @@
 // vx-bot/INFO: Adapted from Better Auth UI; see the Auth demos LICENSE.
 import { AuthEmail } from '@vezham/react/auth/email'
+import type { ChangeEmailConfirmationEmailProps } from '@vezham/react/auth/email'
 
 import { EmailPreview } from '../email-preview'
 
-export const ChangeEmailConfirmationEmailDemo = () => (
+export const ChangeEmailConfirmationEmailDemo = (
+  props: Partial<ChangeEmailConfirmationEmailProps>
+) => (
   <EmailPreview title="Change Email Confirmation Preview">
     <AuthEmail.ChangeEmailConfirmation
       url="https://example.com/api/auth/change-email/verify?token=example-token"
@@ -13,6 +16,7 @@ export const ChangeEmailConfirmationEmailDemo = () => (
       expirationMinutes={60}
       darkMode={true}
       poweredBy={true}
+      {...props}
     />
   </EmailPreview>
 )

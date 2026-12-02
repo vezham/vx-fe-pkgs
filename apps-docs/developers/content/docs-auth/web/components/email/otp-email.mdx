@@ -80,4 +80,18 @@ export const EmailPreview = ({ children, title }: Props) => {
 import type { OtpEmailProps } from '@vezham/react/auth/email'
 ```
 
+| Prop                | Type                                        | Required | Description                                |
+| ------------------- | ------------------------------------------- | -------- | ------------------------------------------ |
+| `verificationCode`  | `string`                                    | Yes      | One-time code to display.                  |
+| `email`             | `string`                                    | No       | Recipient email address.                   |
+| `appName`           | `string`                                    | No       | Name of the application sending the email. |
+| `expirationMinutes` | `number`                                    | No       | Number of minutes before the code expires. |
+| `logoURL`           | `string \| { light: string; dark: string }` | No       | Logo for the email.                        |
+| `classNames`        | `EmailClassNames`                           | No       | Custom classes for email elements.         |
+| `colors`            | `EmailColors`                               | No       | Custom light and dark colors.              |
+| `poweredBy`         | `boolean`                                   | No       | Whether to show the powered-by footer.     |
+| `darkMode`          | `boolean`                                   | No       | Whether to enable dark mode support.       |
+| `head`              | `ReactNode`                                 | No       | Additional email head content.             |
+| `localization`      | `Partial<OtpEmailEmailLocalization>`        | No       | Text overrides.                            |
+
 Use the exported props type for inherited configuration and component props.

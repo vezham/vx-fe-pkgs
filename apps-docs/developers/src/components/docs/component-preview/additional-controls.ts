@@ -138,6 +138,18 @@ import type {
   VerifyEmailProps
 } from '@vezham/react/auth'
 import type {
+  ChangeEmailConfirmationEmailProps,
+  DeleteAccountVerificationEmailProps,
+  EmailChangedEmailProps,
+  EmailVerificationEmailProps,
+  MagicLinkEmailProps,
+  NewDeviceEmailProps,
+  OrganizationInvitationEmailProps,
+  OtpEmailProps,
+  PasswordChangedEmailProps,
+  ResetPasswordEmailProps
+} from '@vezham/react/auth/email'
+import type {
   OrganizationDangerZoneProps,
   OrganizationMembersProps,
   OrganizationProfileProps,
@@ -2433,6 +2445,32 @@ const authLinkedAccountsPropsControls =
 const authSecuritySettingsPropsControls =
   defineControls<SecuritySettingsProps>()(authRecoveryControls)
 
+const authEmailControls = defineControls<EmailVerificationEmailProps>()({
+  appName: { type: 'string', default: 'Vezham' },
+  darkMode: { type: 'boolean', default: true },
+  poweredBy: { type: 'boolean', default: true }
+})
+const authChangeEmailConfirmationEmailPropsControls =
+  defineControls<ChangeEmailConfirmationEmailProps>()(authEmailControls)
+const authDeleteAccountVerificationEmailPropsControls =
+  defineControls<DeleteAccountVerificationEmailProps>()(authEmailControls)
+const authEmailChangedEmailPropsControls =
+  defineControls<EmailChangedEmailProps>()(authEmailControls)
+const authEmailVerificationEmailPropsControls =
+  defineControls<EmailVerificationEmailProps>()(authEmailControls)
+const authMagicLinkEmailPropsControls =
+  defineControls<MagicLinkEmailProps>()(authEmailControls)
+const authNewDeviceEmailPropsControls =
+  defineControls<NewDeviceEmailProps>()(authEmailControls)
+const authOrganizationInvitationEmailPropsControls =
+  defineControls<OrganizationInvitationEmailProps>()(authEmailControls)
+const authOtpEmailPropsControls =
+  defineControls<OtpEmailProps>()(authEmailControls)
+const authPasswordChangedEmailPropsControls =
+  defineControls<PasswordChangedEmailProps>()(authEmailControls)
+const authResetPasswordEmailPropsControls =
+  defineControls<ResetPasswordEmailProps>()(authEmailControls)
+
 const widgetUsageControls = defineControls<WidgetProps>()({
   className: { type: 'string', initial: 'w-full max-w-[520px]' }
 })
@@ -2544,6 +2582,53 @@ export const additionalControls: Record<
     controls: authSecuritySettingsPropsControls,
     source: () =>
       import('@src/demos/react/auth/settings/security/security-settings.tsx?raw')
+  },
+  'react-auth-email-change-email-confirmation-email': {
+    controls: authChangeEmailConfirmationEmailPropsControls,
+    source: () =>
+      import('@src/demos/react/auth/email/change-email-confirmation-email.tsx?raw')
+  },
+  'react-auth-email-delete-account-verification-email': {
+    controls: authDeleteAccountVerificationEmailPropsControls,
+    source: () =>
+      import('@src/demos/react/auth/email/delete-account-verification-email.tsx?raw')
+  },
+  'react-auth-email-email-changed-email': {
+    controls: authEmailChangedEmailPropsControls,
+    source: () =>
+      import('@src/demos/react/auth/email/email-changed-email.tsx?raw')
+  },
+  'react-auth-email-email-verification-email': {
+    controls: authEmailVerificationEmailPropsControls,
+    source: () =>
+      import('@src/demos/react/auth/email/email-verification-email.tsx?raw')
+  },
+  'react-auth-email-magic-link-email': {
+    controls: authMagicLinkEmailPropsControls,
+    source: () => import('@src/demos/react/auth/email/magic-link-email.tsx?raw')
+  },
+  'react-auth-email-new-device-email': {
+    controls: authNewDeviceEmailPropsControls,
+    source: () => import('@src/demos/react/auth/email/new-device-email.tsx?raw')
+  },
+  'react-auth-email-organization-invitation-email': {
+    controls: authOrganizationInvitationEmailPropsControls,
+    source: () =>
+      import('@src/demos/react/auth/email/organization-invitation-email.tsx?raw')
+  },
+  'react-auth-email-otp-email': {
+    controls: authOtpEmailPropsControls,
+    source: () => import('@src/demos/react/auth/email/otp-email.tsx?raw')
+  },
+  'react-auth-email-password-changed-email': {
+    controls: authPasswordChangedEmailPropsControls,
+    source: () =>
+      import('@src/demos/react/auth/email/password-changed-email.tsx?raw')
+  },
+  'react-auth-email-reset-password-email': {
+    controls: authResetPasswordEmailPropsControls,
+    source: () =>
+      import('@src/demos/react/auth/email/reset-password-email.tsx?raw')
   },
   'react-auth-auth': {
     controls: authRouterControls,

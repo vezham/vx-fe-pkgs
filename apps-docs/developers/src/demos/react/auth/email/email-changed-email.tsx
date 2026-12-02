@@ -1,9 +1,12 @@
 // vx-bot/INFO: Adapted from Better Auth UI; see the Auth demos LICENSE.
 import { AuthEmail } from '@vezham/react/auth/email'
+import type { EmailChangedEmailProps } from '@vezham/react/auth/email'
 
 import { EmailPreview } from '../email-preview'
 
-export const EmailChangedEmailDemo = () => (
+export const EmailChangedEmailDemo = (
+  props: Partial<EmailChangedEmailProps>
+) => (
   <EmailPreview title="Email Changed Email Preview">
     <AuthEmail.EmailChanged
       oldEmail="old@example.com"
@@ -13,6 +16,7 @@ export const EmailChangedEmailDemo = () => (
       revertURL="https://example.com/revert-email"
       darkMode={true}
       poweredBy={true}
+      {...props}
     />
   </EmailPreview>
 )

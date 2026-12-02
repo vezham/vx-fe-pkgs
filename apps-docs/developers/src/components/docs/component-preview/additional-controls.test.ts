@@ -2149,6 +2149,39 @@ const pages = {
 
 describe('preview controls', () => {
   it.each([
+    'change-email-confirmation-email',
+    'delete-account-verification-email',
+    'email-changed-email',
+    'email-verification-email',
+    'magic-link-email',
+    'new-device-email',
+    'organization-invitation-email',
+    'otp-email',
+    'password-changed-email',
+    'reset-password-email'
+  ])('uses documented email controls for %s', async name => {
+    const entry = additionalControls[`react-auth-email-${name}`]
+    const markdown = readFileSync(
+      join(
+        process.cwd(),
+        'content/docs-auth/web/components/email',
+        `${name}.mdx`
+      ),
+      'utf8'
+    )
+    const props = markdown.split('## Props')[1]
+    expect(props).toBeDefined()
+    for (const key of Object.keys(entry.controls))
+      expect(props).toContain(`\`${key}\``)
+    const source = (await entry.source()).default
+    const code = renderDemoSource(source, entry.controls, {
+      appName: 'Example'
+    })
+    expect(code).toContain('appName="Example"')
+    expect(code).not.toContain('{...props}')
+    expect(syntaxErrors(code, name)).toEqual([])
+  })
+  it.each([
     ['organization', 'OrganizationProps'],
     ['organization-settings', 'OrganizationSettingsProps'],
     ['organization-profile', 'OrganizationProfileProps'],

@@ -1,9 +1,10 @@
 // vx-bot/INFO: Adapted from Better Auth UI; see the Auth demos LICENSE.
 import { AuthEmail } from '@vezham/react/auth/email'
+import type { NewDeviceEmailProps } from '@vezham/react/auth/email'
 
 import { EmailPreview } from '../email-preview'
 
-export const NewDeviceEmailDemo = () => (
+export const NewDeviceEmailDemo = (props: Partial<NewDeviceEmailProps>) => (
   <EmailPreview title="New Device Email Preview">
     <AuthEmail.NewDevice
       userEmail="user@example.com"
@@ -19,6 +20,7 @@ export const NewDeviceEmailDemo = () => (
       secureAccountLink="https://example.com/secure-account"
       darkMode={true}
       poweredBy={true}
+      {...props}
     />
   </EmailPreview>
 )
