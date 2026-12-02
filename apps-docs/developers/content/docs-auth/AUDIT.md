@@ -24,6 +24,8 @@ the package notices record the original adapted version and revision.
 - All 55 checked repository source URLs resolve to paths in this workspace, and
   all 74 checked internal Auth Markdown links resolve to local content routes. Upstream
   attribution remains in the adapted example sources and license notices.
+- Named `@vezham` imports in TypeScript and JavaScript snippets are checked
+  against workspace exports with `node apps-docs/developers/scripts/audit-auth-doc-imports.mjs`.
 - Multi-file examples retain their filename tabs while the first file reflects
   control changes. The email controls update the rendered email preview.
 - The developers test suite and typecheck passed after the auth controls were
