@@ -1,8 +1,9 @@
-import { Heading, Link, Text } from 'react-email'
+import { Heading, Text } from 'react-email'
 
 import { cn } from '@vezham/styles-v3'
 
 import { EmailActionLink } from './email-action-link'
+import { EmailAddressText } from './email-address-text'
 import { EmailExpirationNotice } from './email-expiration-notice'
 import { EmailLogo } from './email-logo'
 import { EmailPoweredBy } from './email-powered-by'
@@ -101,37 +102,12 @@ export const EmailVerificationEmail = ({
       </Heading>
 
       <Text className={cn('text-sm font-normal', classNames?.content)}>
-        {(() => {
-          const textWithAppName =
-            localization.CLICK_BUTTON_TO_VERIFY_EMAIL.replace(
-              '{appName}',
-              appName || ''
-            )
-              .replaceAll(/\s{2}/g, ' ')
-              .replace(' .', '.')
-
-          const [beforeEmailAddress, afterEmailAddress] =
-            textWithAppName.split('{emailAddress}')
-
-          return email ? (
-            <>
-              {beforeEmailAddress}
-
-              <Link
-                href={`mailto:${email}`}
-                className="text-primary font-medium">
-                {email}
-              </Link>
-
-              {afterEmailAddress}
-            </>
-          ) : (
-            textWithAppName
-              .replace('{emailAddress}', '')
-              .replaceAll(/\s{2}/g, ' ')
-              .replace(' .', '.')
-          )
-        })()}
+        <EmailAddressText
+          appName={appName}
+          email={email}
+          text={localization.CLICK_BUTTON_TO_VERIFY_EMAIL}
+          placeholder="{emailAddress}"
+        />
       </Text>
 
       <EmailActionLink

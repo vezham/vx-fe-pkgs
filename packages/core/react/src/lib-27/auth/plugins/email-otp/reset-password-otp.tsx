@@ -1,11 +1,10 @@
 import { useSelector } from '@tanstack/react-form'
-import { type ComponentType, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import {
   getAuthLinkURL,
   isPasswordCompromisedError,
-  validateEmailAddress,
-  validateStringLength
+  validateEmailAddress
 } from '@vezham/auth-ui-core'
 import type { EmailOtpAuthClient } from '@vezham/auth-ui-core/plugins/email-otp'
 import { emailOtpPlugin } from '@vezham/auth-ui-core/plugins/email-otp'
@@ -35,78 +34,18 @@ import {
 } from '../../auth-form'
 import { RECOVERY_EMAIL_STORAGE_KEY } from '../../lib/recovery-email'
 import { useSessionStorageValue } from '../../lib/use-session-storage-value'
+import {
+  type AuthPasswordField,
+  NewPasswordField
+} from '../../new-password-field'
 import { OpenEmailButton } from '../../open-email-button'
 import { OtpField } from '../../otp-field'
-import { PasswordStrengthMeter } from '../../password-strength-meter'
+import { validateAuthPassword } from '../../password-validation'
 
 export type ResetPasswordOtpProps = {
   className?: string
   variant?: CardProps['variant']
 }
-
-type ResetPasswordField<Value> = {
-  AuthFormFieldError: ComponentType
-  handleBlur: () => void
-  handleChange: (value: Value) => void
-  name: string
-  state: {
-    meta: { isTouched: boolean; isValid: boolean }
-    value: Value
-  }
-}
-
-const PasswordOtpField = ({
-  field,
-  isDisabled,
-  isVisible,
-  labels,
-  onVisibilityChange,
-  variant
-}: {
-  field: ResetPasswordField<string>
-  isDisabled: boolean
-  isVisible: boolean
-  labels: {
-    hidePassword: string
-    newPassword: string
-    newPasswordPlaceholder: string
-    passwordCompromised: string
-    showPassword: string
-  }
-  onVisibilityChange: () => void
-  variant: CardProps['variant']
-}) => (
-  <TextField
-    name={field.name}
-    autoComplete="new-password"
-    value={field.state.value}
-    onBlur={field.handleBlur}
-    onChange={field.handleChange}
-    isInvalid={isAuthFormFieldInvalid(field.state.meta)}
-    isDisabled={isDisabled}
-    validationBehavior="aria">
-    <Label>{labels.newPassword}</Label>
-    <InputGroup variant={variant === 'transparent' ? 'primary' : 'secondary'}>
-      <InputGroup.Input
-        placeholder={labels.newPasswordPlaceholder}
-        type={isVisible ? 'text' : 'password'}
-      />
-      <InputGroup.Suffix className="px-0">
-        <Button
-          isIconOnly
-          aria-label={isVisible ? labels.hidePassword : labels.showPassword}
-          size="sm"
-          variant="ghost"
-          onPress={onVisibilityChange}
-          isDisabled={isDisabled}>
-          {isVisible ? <EyeSlash size={16} /> : <Eye size={16} />}
-        </Button>
-      </InputGroup.Suffix>
-    </InputGroup>
-    <field.AuthFormFieldError />
-    <PasswordStrengthMeter password={field.state.value} />
-  </TextField>
-)
 
 const ConfirmPasswordOtpField = ({
   field,
@@ -116,7 +55,7 @@ const ConfirmPasswordOtpField = ({
   onVisibilityChange,
   variant
 }: {
-  field: ResetPasswordField<string>
+  field: AuthPasswordField<string>
   isDisabled: boolean
   isVisible: boolean
   labels: {
@@ -250,19 +189,7 @@ const ResetPasswordOtpForm = ({
   )
 
   const validatePassword = (value: string) =>
-    validateStringLength(value, {
-      maxLength: emailAndPassword?.maxPasswordLength,
-      maxLengthMessage: localization.auth.tooLong.replace(
-        '{{max}}',
-        String(emailAndPassword?.maxPasswordLength)
-      ),
-      minLength: emailAndPassword?.minPasswordLength,
-      minLengthMessage: localization.auth.tooShort.replace(
-        '{{min}}',
-        String(emailAndPassword?.minPasswordLength)
-      ),
-      requiredMessage: localization.auth.fieldRequired
-    })
+    validateAuthPassword(value, emailAndPassword, localization.auth)
 
   const form = useAuthForm({
     defaultValues: {
@@ -365,7 +292,7 @@ const ResetPasswordOtpForm = ({
               name="password"
               validators={{ onChange: ({ value }) => validatePassword(value) }}>
               {field => (
-                <PasswordOtpField
+                <NewPasswordField
                   field={field}
                   isDisabled={isPending}
                   isVisible={isPasswordVisible}

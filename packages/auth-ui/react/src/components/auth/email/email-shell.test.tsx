@@ -102,4 +102,25 @@ describe('email template shell', () => {
     expect(html).toContain('Expires after 15 minutes.')
     expect(html).toContain('Sent by Example.')
   })
+
+  it('formats address placeholders with and without an email', async () => {
+    const withEmail = await new Response(
+      await renderToReadableStream(
+        <EmailVerificationEmail
+          url="https://example.com/verify"
+          email="person@example.com"
+          appName="Example"
+        />
+      )
+    ).text()
+    expect(withEmail).toContain('mailto:person@example.com')
+
+    const withoutEmail = await new Response(
+      await renderToReadableStream(
+        <ResetPasswordEmail url="https://example.com/reset" />
+      )
+    ).text()
+    expect(withoutEmail).not.toContain('{email}')
+    expect(withoutEmail).not.toContain('{appName}')
+  })
 })

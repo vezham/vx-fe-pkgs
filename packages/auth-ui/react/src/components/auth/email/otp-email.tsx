@@ -1,7 +1,8 @@
-import { Heading, Hr, Link, Section, Text } from 'react-email'
+import { Heading, Hr, Section, Text } from 'react-email'
 
 import { cn } from '@vezham/styles-v3'
 
+import { EmailAddressText } from './email-address-text'
 import { EmailLogo } from './email-logo'
 import { EmailPoweredBy } from './email-powered-by'
 import { EmailShell } from './email-shell'
@@ -100,36 +101,11 @@ export const OtpEmail = ({
       </Heading>
 
       <Text className={cn('text-sm font-normal', classNames?.content)}>
-        {(() => {
-          const textWithAppName =
-            localization.WE_NEED_TO_VERIFY_YOUR_EMAIL_ADDRESS.replace(
-              '{appName}',
-              appName || ''
-            )
-              .replaceAll(/\s{2}/g, ' ')
-              .replace(' .', '.')
-
-          const [beforeEmail, afterEmail] = textWithAppName.split('{email}')
-
-          return email ? (
-            <>
-              {beforeEmail}
-
-              <Link
-                href={`mailto:${email}`}
-                className="text-primary font-medium">
-                {email}
-              </Link>
-
-              {afterEmail}
-            </>
-          ) : (
-            textWithAppName
-              .replace('{email}', '')
-              .replaceAll(/\s{2}/g, ' ')
-              .replace(' .', '.')
-          )
-        })()}
+        <EmailAddressText
+          appName={appName}
+          email={email}
+          text={localization.WE_NEED_TO_VERIFY_YOUR_EMAIL_ADDRESS}
+        />
       </Text>
 
       <Section

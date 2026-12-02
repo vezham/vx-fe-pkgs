@@ -1,8 +1,9 @@
-import { Heading, Link, Text } from 'react-email'
+import { Heading, Text } from 'react-email'
 
 import { cn } from '@vezham/styles-v3'
 
 import { EmailActionLink } from './email-action-link'
+import { EmailAddressText } from './email-address-text'
 import { EmailExpirationNotice } from './email-expiration-notice'
 import { EmailLogo } from './email-logo'
 import { EmailPoweredBy } from './email-powered-by'
@@ -101,36 +102,11 @@ export const ResetPasswordEmail = ({
       </Heading>
 
       <Text className={cn('text-sm', classNames?.content)}>
-        {(() => {
-          const textWithAppName =
-            localization.WE_RECEIVED_REQUEST_TO_RESET_PASSWORD.replace(
-              '{appName}',
-              appName || ''
-            )
-              .replaceAll(/\s{2}/g, ' ')
-              .replace(' .', '.')
-
-          const [beforeEmail, afterEmail] = textWithAppName.split('{email}')
-
-          return email ? (
-            <>
-              {beforeEmail}
-
-              <Link
-                href={`mailto:${email}`}
-                className="text-primary font-medium">
-                {email}
-              </Link>
-
-              {afterEmail}
-            </>
-          ) : (
-            textWithAppName
-              .replace('{email}', '')
-              .replaceAll(/\s{2}/g, ' ')
-              .replace(' .', '.')
-          )
-        })()}
+        <EmailAddressText
+          appName={appName}
+          email={email}
+          text={localization.WE_RECEIVED_REQUEST_TO_RESET_PASSWORD}
+        />
       </Text>
 
       <EmailActionLink

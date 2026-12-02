@@ -9,13 +9,10 @@ import type { PhoneNumberAuthClient } from '@vezham/auth-ui-core/plugins/phone-n
 import { phoneNumberPlugin } from '@vezham/auth-ui-core/plugins/phone-number'
 import { useAuth, useAuthPlugin } from '@vezham/auth-ui-react'
 import { useResetPhoneNumberPassword } from '@vezham/auth-ui-react/plugins/phone-number'
-import { Eye, EyeClosed as EyeSlash } from '@vezham/icons-react'
 import {
-  Button,
   Card,
   type CardProps,
   Input,
-  InputGroup,
   Label,
   TextField,
   cn,
@@ -29,8 +26,9 @@ import {
   useAuthForm
 } from '../../auth-form'
 import { useSessionStorageValue } from '../../lib/use-session-storage-value'
+import { NewPasswordField } from '../../new-password-field'
 import { OtpField } from '../../otp-field'
-import { PasswordStrengthMeter } from '../../password-strength-meter'
+import { validateAuthPassword } from '../../password-validation'
 import { PHONE_NUMBER_RESET_STORAGE_KEY } from './forgot-phone-number-password'
 
 export type ResetPhoneNumberPasswordProps = {
@@ -82,19 +80,7 @@ const ResetPhoneNumberPasswordForm = ({
   )
 
   const validatePassword = (value: string) =>
-    validateStringLength(value, {
-      maxLength: emailAndPassword?.maxPasswordLength,
-      maxLengthMessage: localization.auth.tooLong.replace(
-        '{{max}}',
-        String(emailAndPassword?.maxPasswordLength)
-      ),
-      minLength: emailAndPassword?.minPasswordLength,
-      minLengthMessage: localization.auth.tooShort.replace(
-        '{{min}}',
-        String(emailAndPassword?.minPasswordLength)
-      ),
-      requiredMessage: localization.auth.fieldRequired
-    })
+    validateAuthPassword(value, emailAndPassword, localization.auth)
 
   const form = useAuthForm({
     defaultValues: {
@@ -201,50 +187,16 @@ const ResetPhoneNumberPasswordForm = ({
               name="password"
               validators={{ onChange: ({ value }) => validatePassword(value) }}>
               {field => (
-                <TextField
-                  name={field.name}
-                  autoComplete="new-password"
-                  value={field.state.value}
+                <NewPasswordField
+                  field={field}
                   isDisabled={isPending}
-                  isInvalid={isAuthFormFieldInvalid(field.state.meta)}
-                  validationBehavior="aria"
-                  onBlur={field.handleBlur}
-                  onChange={field.handleChange}>
-                  <Label>{localization.auth.newPassword}</Label>
-                  <InputGroup
-                    variant={
-                      variant === 'transparent' ? 'primary' : 'secondary'
-                    }>
-                    <InputGroup.Input
-                      placeholder={localization.auth.newPasswordPlaceholder}
-                      type={isPasswordVisible ? 'text' : 'password'}
-                    />
-                    <InputGroup.Suffix className="px-0">
-                      <Button
-                        isIconOnly
-                        aria-label={
-                          isPasswordVisible
-                            ? localization.auth.hidePassword
-                            : localization.auth.showPassword
-                        }
-                        size="sm"
-                        variant="ghost"
-                        isDisabled={isPending}
-                        onPress={() =>
-                          setIsPasswordVisible(!isPasswordVisible)
-                        }>
-                        {isPasswordVisible ? (
-                          <EyeSlash size={16} />
-                        ) : (
-                          <Eye size={16} />
-                        )}
-                      </Button>
-                    </InputGroup.Suffix>
-                  </InputGroup>
-                  <field.AuthFormFieldError />
-
-                  <PasswordStrengthMeter password={field.state.value} />
-                </TextField>
+                  isVisible={isPasswordVisible}
+                  labels={localization.auth}
+                  onVisibilityChange={() =>
+                    setIsPasswordVisible(!isPasswordVisible)
+                  }
+                  variant={variant}
+                />
               )}
             </form.AppField>
             {emailAndPassword?.confirmPassword && (
