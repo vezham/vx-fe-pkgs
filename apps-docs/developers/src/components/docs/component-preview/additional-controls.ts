@@ -1227,7 +1227,7 @@ const colorPickerPlacementControls = defineControls<{
 })
 
 const colorPickerControls = defineControls<{ defaultValue?: string }>()({
-  defaultValue: { type: 'string', initial: '#0485F7' }
+  defaultValue: { type: 'color', initial: '#0485F7' }
 })
 
 const loaderControls = defineControls<LoaderProps>()({

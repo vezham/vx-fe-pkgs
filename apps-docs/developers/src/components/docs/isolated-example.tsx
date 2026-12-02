@@ -33,6 +33,8 @@ export const readExampleControls = (name: string, search: string) => {
           if (control.type === 'number')
             return typeof value === 'number' && Number.isFinite(value)
           if (control.type === 'string') return typeof value === 'string'
+          if (control.type === 'color')
+            return typeof value === 'string' && /^#[\da-f]{6}$/i.test(value)
           return (
             typeof value === 'string' &&
             Array.isArray(control.options) &&

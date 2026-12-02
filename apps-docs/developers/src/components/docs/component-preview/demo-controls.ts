@@ -53,6 +53,7 @@ export type DemoControl =
   | { type: 'boolean'; default?: boolean; initial?: boolean }
   | EnumControl
   | { type: 'string'; default?: string; initial?: string; placeholder?: string }
+  | { type: 'color'; default?: string; initial?: string }
   | {
       type: 'number'
       default?: number
@@ -68,6 +69,7 @@ export type DemoControls = Record<string, DemoControl>
 type BooleanControl = Extract<DemoControl, { type: 'boolean' }>
 type NumberControl = Extract<DemoControl, { type: 'number' }>
 type StringControl = Extract<DemoControl, { type: 'string' }>
+type ColorControl = Extract<DemoControl, { type: 'color' }>
 
 /** The controls a prop of type `V` can have; enum options must be values of `V`. */
 type ControlFor<V> = [Exclude<V, undefined>] extends [boolean]
@@ -75,7 +77,9 @@ type ControlFor<V> = [Exclude<V, undefined>] extends [boolean]
   : [Exclude<V, undefined>] extends [number]
     ? NumberControl
     : [Exclude<V, undefined>] extends [string]
-      ? StringControl | EnumControl<Extract<Exclude<V, undefined>, string>>
+      ? | StringControl
+        | ColorControl
+        | EnumControl<Extract<Exclude<V, undefined>, string>>
       : never
 
 type ControlsFor<P> = { [K in keyof P]?: ControlFor<P[K]> }

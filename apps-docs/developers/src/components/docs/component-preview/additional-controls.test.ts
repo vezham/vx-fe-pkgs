@@ -2630,7 +2630,9 @@ describe('preview controls', () => {
                 : undefined
               : control.type === 'number'
                 ? (control.default ?? 0) + 1
-                : 'example'
+                : control.type === 'color'
+                  ? '#ff0000'
+                  : 'example'
         if (value === undefined) continue
         const changed = renderDemoSource(
           source.default,

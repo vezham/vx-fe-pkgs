@@ -158,7 +158,13 @@ export const PreviewControls = ({
           <input
             aria-label={name}
             className="bg-background w-24 min-w-0 rounded-md border px-2 py-1"
-            type={control.type === 'number' ? 'number' : 'text'}
+            type={
+              control.type === 'number'
+                ? 'number'
+                : control.type === 'color'
+                  ? 'color'
+                  : 'text'
+            }
             value={String(values[name] ?? '')}
             min={control.type === 'number' ? control.min : undefined}
             max={control.type === 'number' ? control.max : undefined}
