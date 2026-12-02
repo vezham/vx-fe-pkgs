@@ -66,7 +66,41 @@ export type * from './user/user-button'
 
 export type * from './lib/auth-plugin'
 
-export const Auth = Object.assign(AuthRoot, {
+export const Auth: typeof AuthRoot & {
+  Provider: typeof AuthProvider
+  SignIn: typeof SignIn
+  SignOut: typeof SignOut
+  SignUp: typeof SignUp
+  ForgotPassword: typeof ForgotPassword
+  ResetPassword: typeof ResetPassword
+  ResetLinkSent: typeof ResetLinkSent
+  VerifyEmail: typeof VerifyEmail
+  Redirect: typeof AuthRedirect
+  Callback: typeof AuthCallback
+  Error: typeof AuthError
+  ProviderButton: typeof ProviderButton
+  ProviderButtons: typeof ProviderButtons
+  OpenEmailButton: typeof OpenEmailButton
+  AdditionalField: typeof AdditionalField
+  OtpField: typeof OtpField
+  PasswordStrengthMeter: typeof PasswordStrengthMeter
+  User: typeof UserView & {
+    Avatar: typeof UserAvatar
+    Button: typeof UserButton
+  }
+  Settings: typeof Settings & {
+    Account: typeof AccountSettings & {
+      Profile: typeof UserProfile
+      ChangeAvatar: typeof ChangeAvatar
+      ChangeEmail: typeof ChangeEmail
+    }
+    Security: typeof SecuritySettings & {
+      Sessions: typeof ActiveSessions & { Item: typeof ActiveSession }
+      ChangePassword: typeof ChangePassword
+      LinkedAccounts: typeof LinkedAccounts & { Item: typeof LinkedAccount }
+    }
+  }
+} = Object.assign(AuthRoot, {
   Provider: AuthProvider,
   SignIn,
   SignOut,

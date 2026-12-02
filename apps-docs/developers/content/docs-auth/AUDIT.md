@@ -25,6 +25,11 @@ the package notices record the original adapted version and revision.
   Auth declaration-extension or missing Query Core errors. That check still
   reports external dependency type diagnostics, including missing optional
   environment types.
+- The public `@vezham/react/auth` declarations use the same extension rewrite,
+  and the compound provider retains its generic type without an undeclared
+  `AuthClient`. Typecheck outputs for these packages are separate from `dist`,
+  so typechecking does not overwrite the build's declarations. NodeNext still
+  reports errors in the upstream HeroUI declarations and external types.
 - All 54 registered auth examples have preview controls for selected documented,
   editable props. The settings, organization, email, and plugin examples keep
   their local mock providers; controls are forwarded through those wrappers.

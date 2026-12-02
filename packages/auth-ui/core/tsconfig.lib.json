@@ -1,10 +1,10 @@
 {
   "extends": "../../../tsconfig.base.json",
   "compilerOptions": {
-    "outDir": "dist",
+    "outDir": "out-tsc/lib",
     "types": [],
     "rootDir": "src",
-    "tsBuildInfoFile": "dist/tsconfig.lib.tsbuildinfo",
+    "tsBuildInfoFile": "out-tsc/tsconfig.lib.tsbuildinfo",
     "forceConsistentCasingInFileNames": true,
     "lib": ["es2022", "dom", "dom.iterable"]
   },

@@ -100,7 +100,7 @@ export const rewriteRelativeImportExtensionsInDeclarations = (
 export const declarationImportExtensions = (): Plugin => {
   let outDir = ''
   return {
-    name: 'vezham:auth-declaration-import-extensions',
+    name: 'vezham:declaration-import-extensions',
     configResolved(config) {
       outDir = resolve(config.root, config.build.outDir)
     },
