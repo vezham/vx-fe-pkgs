@@ -13,20 +13,28 @@ export function Simple(props: Pick<HeroUIToastOptions, "timeout">) {
         })}>
           Default
         </Button>
-        <Button size="sm" variant="secondary" onPress={() => toast.success("Operation completed")}>
+        <Button size="sm" variant="secondary" onPress={() => toast.success("Operation completed", {
+          ...props,
+        })}>
           Success
         </Button>
-        <Button size="sm" variant="secondary" onPress={() => toast.info("New update available")}>
+        <Button size="sm" variant="secondary" onPress={() => toast.info("New update available", {
+          ...props,
+        })}>
           Info
         </Button>
         <Button
           size="sm"
           variant="secondary"
-          onPress={() => toast.warning("Please check your settings")}
+          onPress={() => toast.warning("Please check your settings", {
+            ...props,
+          })}
         >
           Warning
         </Button>
-        <Button size="sm" variant="secondary" onPress={() => toast.danger("Something went wrong")}>
+        <Button size="sm" variant="secondary" onPress={() => toast.danger("Something went wrong", {
+          ...props,
+        })}>
           Error
         </Button>
       </div>
