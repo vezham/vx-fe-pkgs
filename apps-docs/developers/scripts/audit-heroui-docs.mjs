@@ -185,7 +185,7 @@ for (const statement of additionalControlTree.statements) {
   for (const declaration of statement.declarationList.declarations) {
     if (
       declaration.name.getText(additionalControlTree) !==
-        'additionalControls' ||
+        'registeredControls' ||
       !declaration.initializer ||
       !ts.isObjectLiteralExpression(declaration.initializer)
     )
