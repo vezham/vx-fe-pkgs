@@ -6,7 +6,7 @@ import { isAuthFormFieldInvalid } from './auth-form'
 import { PasswordStrengthMeter } from './password-strength-meter'
 import { PasswordVisibilityToggle } from './password-visibility-toggle'
 
-export type AuthPasswordField<Value> = {
+type AuthPasswordField<Value> = {
   AuthFormFieldError: ComponentType
   handleBlur: () => void
   handleChange: (value: Value) => void

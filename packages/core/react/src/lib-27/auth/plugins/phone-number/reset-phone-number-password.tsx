@@ -1,10 +1,7 @@
 import { useSelector } from '@tanstack/react-form'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 
-import {
-  isPasswordCompromisedError,
-  validateStringLength
-} from '@vezham/auth-ui-core'
+import { validateStringLength } from '@vezham/auth-ui-core'
 import type { PhoneNumberAuthClient } from '@vezham/auth-ui-core/plugins/phone-number'
 import { phoneNumberPlugin } from '@vezham/auth-ui-core/plugins/phone-number'
 import { useAuth, useAuthPlugin } from '@vezham/auth-ui-react'
@@ -20,15 +17,14 @@ import {
   useIsHydrated
 } from '@vezham/react-v3'
 
-import {
-  isAuthFormFieldInvalid,
-  setAuthFormServerError,
-  useAuthForm
-} from '../../auth-form'
+import { isAuthFormFieldInvalid } from '../../auth-form'
 import { useSessionStorageValue } from '../../lib/use-session-storage-value'
-import { NewPasswordField } from '../../new-password-field'
 import { OtpField } from '../../otp-field'
-import { validateAuthPassword } from '../../password-validation'
+import {
+  RecoveryPasswordFields,
+  handleRecoveryPasswordError,
+  useRecoveryPasswordForm
+} from '../../recovery-password-fields'
 import { PHONE_NUMBER_RESET_STORAGE_KEY } from './forgot-phone-number-password'
 
 export type ResetPhoneNumberPasswordProps = {
@@ -52,23 +48,16 @@ const ResetPhoneNumberPasswordForm = ({
     PHONE_NUMBER_RESET_STORAGE_KEY
   )
   const hasStoredPhoneNumber = Boolean(initialPhoneNumber)
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false)
 
   const { mutateAsync: resetPassword, isPending } = useResetPhoneNumberPassword(
     authClient,
     {
-      onError: error => {
-        // vx-bot/NOTE: The haveIBeenPwned plugin rejects on the password itself, so
-        // vx-bot/NOTE: it belongs against the field rather than in a toast.
-        if (isPasswordCompromisedError(error)) {
-          setAuthFormServerError(
-            form,
-            { fields: { password: localization.auth.passwordCompromised } },
-            localization.auth.passwordCompromised
-          )
-        }
-        form.setFieldValue('code', '')
-      },
+      onError: error =>
+        handleRecoveryPasswordError(
+          form,
+          error,
+          localization.auth.passwordCompromised
+        ),
       onSuccess: () => {
         sessionStorage.removeItem(PHONE_NUMBER_RESET_STORAGE_KEY)
         toast.success(localization.auth.passwordResetSuccess)
@@ -79,17 +68,9 @@ const ResetPhoneNumberPasswordForm = ({
     }
   )
 
-  const validatePassword = (value: string) =>
-    validateAuthPassword(value, emailAndPassword, localization.auth)
-
-  const form = useAuthForm({
-    defaultValues: {
-      code: '',
-      confirmPassword: '',
-      password: '',
-      phoneNumber: initialPhoneNumber
-    },
-    onSubmit: async ({ value }) => {
+  const form = useRecoveryPasswordForm({
+    phoneNumber: initialPhoneNumber,
+    onSubmit: async value => {
       await resetPassword({
         phoneNumber: value.phoneNumber,
         otp: value.code,
@@ -183,56 +164,14 @@ const ResetPhoneNumberPasswordForm = ({
                 />
               )}
             </form.AppField>
-            <form.AppField
-              name="password"
-              validators={{ onChange: ({ value }) => validatePassword(value) }}>
-              {field => (
-                <NewPasswordField
-                  field={field}
-                  isDisabled={isPending}
-                  isVisible={isPasswordVisible}
-                  labels={localization.auth}
-                  onVisibilityChange={() =>
-                    setIsPasswordVisible(!isPasswordVisible)
-                  }
-                  variant={variant}
-                />
-              )}
-            </form.AppField>
-            {emailAndPassword?.confirmPassword && (
-              <form.AppField
-                name="confirmPassword"
-                validators={{
-                  onChangeListenTo: ['password'],
-                  onChange: ({ value, fieldApi }) =>
-                    validatePassword(value) ??
-                    (value === fieldApi.form.getFieldValue('password')
-                      ? undefined
-                      : localization.auth.passwordsDoNotMatch)
-                }}>
-                {field => (
-                  <TextField
-                    name={field.name}
-                    autoComplete="new-password"
-                    isDisabled={isPending}
-                    isInvalid={isAuthFormFieldInvalid(field.state.meta)}
-                    validationBehavior="aria"
-                    value={field.state.value}
-                    onBlur={field.handleBlur}
-                    onChange={field.handleChange}>
-                    <Label>{localization.auth.confirmPassword}</Label>
-                    <Input
-                      type="password"
-                      placeholder={localization.auth.confirmPasswordPlaceholder}
-                      variant={
-                        variant === 'transparent' ? 'primary' : 'secondary'
-                      }
-                    />
-                    <field.AuthFormFieldError />
-                  </TextField>
-                )}
-              </form.AppField>
-            )}
+            <RecoveryPasswordFields
+              form={form}
+              isPending={isPending}
+              labels={localization.auth}
+              limits={emailAndPassword}
+              variant={variant}
+            />
+
             <form.AuthFormServerError />
             <form.AuthFormSubmitButton
               isPending={isPending}

@@ -1,11 +1,7 @@
 import { useSelector } from '@tanstack/react-form'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 
-import {
-  getAuthLinkURL,
-  isPasswordCompromisedError,
-  validateEmailAddress
-} from '@vezham/auth-ui-core'
+import { getAuthLinkURL, validateEmailAddress } from '@vezham/auth-ui-core'
 import type { EmailOtpAuthClient } from '@vezham/auth-ui-core/plugins/email-otp'
 import { emailOtpPlugin } from '@vezham/auth-ui-core/plugins/email-otp'
 import { useAuth, useAuthPlugin } from '@vezham/auth-ui-react'
@@ -14,7 +10,6 @@ import {
   Card,
   type CardProps,
   Input,
-  InputGroup,
   Label,
   TextField,
   cn,
@@ -22,74 +17,22 @@ import {
   useIsHydrated
 } from '@vezham/react-v3'
 
-import {
-  isAuthFormFieldInvalid,
-  setAuthFormServerError,
-  submitAuthForm,
-  useAuthForm
-} from '../../auth-form'
+import { isAuthFormFieldInvalid, submitAuthForm } from '../../auth-form'
 import { RECOVERY_EMAIL_STORAGE_KEY } from '../../lib/recovery-email'
 import { useSessionStorageValue } from '../../lib/use-session-storage-value'
-import {
-  type AuthPasswordField,
-  NewPasswordField
-} from '../../new-password-field'
 import { OpenEmailButton } from '../../open-email-button'
 import { OtpField } from '../../otp-field'
-import { validateAuthPassword } from '../../password-validation'
-import { PasswordVisibilityToggle } from '../../password-visibility-toggle'
+import {
+  RecoveryPasswordFields,
+  handleRecoveryPasswordError,
+  useRecoveryPasswordForm
+} from '../../recovery-password-fields'
 import { RememberPasswordFooter } from '../../remember-password-footer'
 
 export type ResetPasswordOtpProps = {
   className?: string
   variant?: CardProps['variant']
 }
-
-const ConfirmPasswordOtpField = ({
-  field,
-  isDisabled,
-  isVisible,
-  labels,
-  onVisibilityChange,
-  variant
-}: {
-  field: AuthPasswordField<string>
-  isDisabled: boolean
-  isVisible: boolean
-  labels: {
-    confirmPassword: string
-    confirmPasswordPlaceholder: string
-    hidePassword: string
-    showPassword: string
-  }
-  onVisibilityChange: () => void
-  variant: CardProps['variant']
-}) => (
-  <TextField
-    name={field.name}
-    autoComplete="new-password"
-    isDisabled={isDisabled}
-    isInvalid={isAuthFormFieldInvalid(field.state.meta)}
-    validationBehavior="aria"
-    value={field.state.value}
-    onBlur={field.handleBlur}
-    onChange={field.handleChange}>
-    <Label>{labels.confirmPassword}</Label>
-    <InputGroup variant={variant === 'transparent' ? 'primary' : 'secondary'}>
-      <InputGroup.Input
-        placeholder={labels.confirmPasswordPlaceholder}
-        type={isVisible ? 'text' : 'password'}
-      />
-      <PasswordVisibilityToggle
-        isDisabled={isDisabled}
-        isVisible={isVisible}
-        labels={labels}
-        onVisibilityChange={onVisibilityChange}
-      />
-    </InputGroup>
-    <field.AuthFormFieldError />
-  </TextField>
-)
 
 const ResetPasswordOtpHeader = ({
   codeSentTo,
@@ -134,24 +77,15 @@ const ResetPasswordOtpForm = ({
 
   const initialEmail = useSessionStorageValue(RECOVERY_EMAIL_STORAGE_KEY)
   const hasStoredEmail = Boolean(initialEmail)
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false)
-  const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] =
-    useState(false)
   const { mutateAsync: resetPasswordOtp, isPending } = useResetPasswordOtp(
     authClient,
     {
-      onError: error => {
-        // vx-bot/NOTE: The haveIBeenPwned plugin rejects on the password itself, so
-        // vx-bot/NOTE: it belongs against the field rather than in a toast.
-        if (isPasswordCompromisedError(error)) {
-          setAuthFormServerError(
-            form,
-            { fields: { password: localization.auth.passwordCompromised } },
-            localization.auth.passwordCompromised
-          )
-        }
-        form.setFieldValue('code', '')
-      },
+      onError: error =>
+        handleRecoveryPasswordError(
+          form,
+          error,
+          localization.auth.passwordCompromised
+        ),
       onSuccess: () => {
         sessionStorage.removeItem(RECOVERY_EMAIL_STORAGE_KEY)
         toast.success(localization.auth.passwordResetSuccess)
@@ -160,17 +94,9 @@ const ResetPasswordOtpForm = ({
     }
   )
 
-  const validatePassword = (value: string) =>
-    validateAuthPassword(value, emailAndPassword, localization.auth)
-
-  const form = useAuthForm({
-    defaultValues: {
-      code: '',
-      confirmPassword: '',
-      email: initialEmail,
-      password: ''
-    },
-    onSubmit: async ({ value }) => {
+  const form = useRecoveryPasswordForm({
+    email: initialEmail,
+    onSubmit: async value => {
       await resetPasswordOtp({
         email: value.email,
         otp: value.code,
@@ -260,48 +186,14 @@ const ResetPasswordOtpForm = ({
               )}
             </form.AppField>
 
-            <form.AppField
-              name="password"
-              validators={{ onChange: ({ value }) => validatePassword(value) }}>
-              {field => (
-                <NewPasswordField
-                  field={field}
-                  isDisabled={isPending}
-                  isVisible={isPasswordVisible}
-                  labels={localization.auth}
-                  onVisibilityChange={() =>
-                    setIsPasswordVisible(!isPasswordVisible)
-                  }
-                  variant={variant}
-                />
-              )}
-            </form.AppField>
-
-            {emailAndPassword?.confirmPassword && (
-              <form.AppField
-                name="confirmPassword"
-                validators={{
-                  onChangeListenTo: ['password'],
-                  onChange: ({ value, fieldApi }) =>
-                    validatePassword(value) ??
-                    (value === fieldApi.form.getFieldValue('password')
-                      ? undefined
-                      : localization.auth.passwordsDoNotMatch)
-                }}>
-                {field => (
-                  <ConfirmPasswordOtpField
-                    field={field}
-                    isDisabled={isPending}
-                    isVisible={isConfirmPasswordVisible}
-                    labels={localization.auth}
-                    onVisibilityChange={() =>
-                      setIsConfirmPasswordVisible(!isConfirmPasswordVisible)
-                    }
-                    variant={variant}
-                  />
-                )}
-              </form.AppField>
-            )}
+            <RecoveryPasswordFields
+              form={form}
+              isPending={isPending}
+              labels={localization.auth}
+              limits={emailAndPassword}
+              variant={variant}
+              confirmVisibleToggle
+            />
 
             <div className="flex flex-col gap-3">
               <form.AuthFormSubmitButton
