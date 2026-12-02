@@ -47,7 +47,7 @@ import {
 import { OrganizationTableBulkAction } from './organization-table-bulk-action'
 import { OrganizationTablePagination } from './organization-table-pagination'
 import { OrganizationTableRowSkeleton } from './organization-table-row-skeleton'
-import { OrganizationTableSelectAll } from './organization-table-selection'
+import { OrganizationTableSelectAllForTable } from './organization-table-selection'
 import { useOrganizationTableState } from './organization-table-state'
 import { OrganizationTableViewOptions } from './organization-table-view-options'
 
@@ -476,12 +476,10 @@ export const OrganizationMembers = ({
   const headerCells: Record<string, ReactNode> = {
     select: (
       <Table.Column key="select">
-        <OrganizationTableSelectAll
-          allSelected={table.getIsAllPageRowsSelected()}
+        <OrganizationTableSelectAllForTable
           disabled={isPending}
           localization={organizationLocalization}
-          onCheckedChange={checked => table.toggleAllPageRowsSelected(checked)}
-          someSelected={table.getIsSomePageRowsSelected()}
+          table={table}
         />
       </Table.Column>
     ),

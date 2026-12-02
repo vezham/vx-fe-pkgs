@@ -20,7 +20,8 @@ import {
   normalizeAuthFormServerError,
   validateAdditionalFieldRequired,
   validateAdditionalFieldValue,
-  validateEmailAddress
+  validateEmailAddress,
+  validateStringLength
 } from '@vezham/auth-ui-core'
 import {
   Alert,
@@ -33,6 +34,7 @@ import {
   Input,
   InputGroup,
   Label,
+  Skeleton,
   Spinner,
   TextField
 } from '@vezham/react-v3'
@@ -302,6 +304,49 @@ const AuthFormConfirmationPassword = ({
   )
 }
 
+export const getAuthRequiredNameValidators = (requiredMessage: string) => ({
+  onChange: ({ value }: { value: string }) =>
+    validateStringLength(value, { requiredMessage, trim: true })
+})
+
+const AuthFormProfileName = ({
+  autoComplete,
+  isDisabled,
+  isLoaded,
+  label,
+  placeholder,
+  variant
+}: {
+  autoComplete: string
+  isDisabled: boolean
+  isLoaded: boolean
+  label: string
+  placeholder: string
+  variant?: CardProps['variant']
+}) => {
+  const field = useFieldContext<string>()
+  return (
+    <TextField
+      name={field.name}
+      isDisabled={isDisabled}
+      value={field.state.value}
+      onBlur={field.handleBlur}
+      onChange={field.handleChange}
+      isInvalid={isAuthFormFieldInvalid(field.state.meta) || undefined}
+      validationBehavior="aria">
+      <Label>{label}</Label>
+      <Input
+        className={!isLoaded ? 'hidden' : undefined}
+        autoComplete={autoComplete}
+        placeholder={placeholder}
+        variant={variant === 'transparent' ? 'primary' : 'secondary'}
+      />
+      {!isLoaded && <Skeleton className="h-10 w-full rounded-xl md:h-9" />}
+      <AuthFormFieldError />
+    </TextField>
+  )
+}
+
 const AuthFormPasswordField = ({
   autoComplete,
   isDisabled,
@@ -453,6 +498,7 @@ export const { useAppForm: useAuthForm } = createFormHook({
     AuthFormEmailField,
     AuthFormFieldError,
     AuthFormPasswordField,
+    AuthFormProfileName,
     AuthFormRememberMe,
     AuthFormTextField
   },

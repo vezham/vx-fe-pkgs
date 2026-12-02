@@ -3,8 +3,7 @@ import { useEffect } from 'react'
 import {
   fieldsWithModelValues,
   getAdditionalFieldDefaultValues,
-  getAdditionalFieldSubmitValues,
-  validateStringLength
+  getAdditionalFieldSubmitValues
 } from '@vezham/auth-ui-core'
 import type { OrganizationAuthClient } from '@vezham/auth-ui-core/plugins/organization'
 import { organizationPlugin } from '@vezham/auth-ui-core/plugins/organization'
@@ -17,7 +16,6 @@ import {
 import {
   Card,
   type CardProps,
-  Input,
   Label,
   Skeleton,
   TextField,
@@ -27,7 +25,7 @@ import {
 
 import {
   getAuthAdditionalFieldValidators,
-  isAuthFormFieldInvalid,
+  getAuthRequiredNameValidators,
   useAuthForm
 } from '../../auth-form'
 import { ChangeOrganizationLogo } from './change-organization-logo'
@@ -117,42 +115,19 @@ export const OrganizationProfile = ({
 
               <form.AppField
                 name="name"
-                validators={{
-                  onChange: ({ value }) =>
-                    validateStringLength(value, {
-                      requiredMessage: localization.auth.fieldRequired,
-                      trim: true
-                    })
-                }}>
-                {field => {
-                  const isInvalid = isAuthFormFieldInvalid(field.state.meta)
-
-                  return (
-                    <TextField
-                      name={field.name}
-                      isDisabled={formDisabled || !activeOrganization}
-                      value={field.state.value}
-                      onBlur={field.handleBlur}
-                      onChange={field.handleChange}
-                      isInvalid={isInvalid || undefined}
-                      validationBehavior="aria">
-                      <Label>{organizationLocalization.name}</Label>
-
-                      <Input
-                        className={cn(!activeOrganization && 'hidden')}
-                        autoComplete="organization"
-                        placeholder={organizationLocalization.namePlaceholder}
-                        variant={inputVariant}
-                      />
-
-                      {!activeOrganization && (
-                        <Skeleton className="h-10 w-full rounded-xl md:h-9" />
-                      )}
-
-                      <field.AuthFormFieldError />
-                    </TextField>
-                  )
-                }}
+                validators={getAuthRequiredNameValidators(
+                  localization.auth.fieldRequired
+                )}>
+                {field => (
+                  <field.AuthFormProfileName
+                    autoComplete="organization"
+                    isDisabled={formDisabled || !activeOrganization}
+                    isLoaded={Boolean(activeOrganization)}
+                    label={organizationLocalization.name}
+                    placeholder={organizationLocalization.namePlaceholder}
+                    variant={variant}
+                  />
+                )}
               </form.AppField>
 
               {!hideSlug &&

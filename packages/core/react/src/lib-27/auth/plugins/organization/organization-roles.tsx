@@ -69,7 +69,7 @@ import { OrganizationTableBulkAction } from './organization-table-bulk-action'
 import { OrganizationTablePagination } from './organization-table-pagination'
 import {
   type OrganizationSelectableRow,
-  OrganizationTableSelectAll,
+  OrganizationTableSelectAllForTable,
   OrganizationTableSelectRow
 } from './organization-table-selection'
 import { useOrganizationTableState } from './organization-table-state'
@@ -304,14 +304,10 @@ const renderOrganizationRoles = ({
             <Table.Header>
               {showSelection && (
                 <Table.Column>
-                  <OrganizationTableSelectAll
-                    allSelected={table.getIsAllPageRowsSelected()}
+                  <OrganizationTableSelectAllForTable
                     disabled={rolesLoading}
                     localization={localization}
-                    onCheckedChange={checked =>
-                      table.toggleAllPageRowsSelected(checked)
-                    }
-                    someSelected={table.getIsSomePageRowsSelected()}
+                    table={table}
                   />
                 </Table.Column>
               )}

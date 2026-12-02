@@ -5,6 +5,7 @@ import type { OrganizationLocalization } from '@vezham/auth-ui-core/plugins/orga
 import { Checkbox } from '@vezham/react-v3'
 
 import type { organizationTableFeatures } from './organization-table'
+import type { useOrganizationTable } from './organization-table'
 
 export type OrganizationSelectableRow<TData extends RowData> = Row<
   typeof organizationTableFeatures,
@@ -52,7 +53,7 @@ const SelectionCheckbox = ({
   )
 }
 
-export const OrganizationTableSelectAll = ({
+const OrganizationTableSelectAll = ({
   allSelected,
   disabled,
   onCheckedChange,
@@ -75,6 +76,24 @@ export const OrganizationTableSelectAll = ({
     />
   )
 }
+
+export const OrganizationTableSelectAllForTable = <TData extends RowData>({
+  disabled,
+  localization,
+  table
+}: {
+  disabled: boolean
+  localization: OrganizationLocalization
+  table: ReturnType<typeof useOrganizationTable<TData, null>>
+}) => (
+  <OrganizationTableSelectAll
+    allSelected={table.getIsAllPageRowsSelected()}
+    disabled={disabled}
+    localization={localization}
+    onCheckedChange={checked => table.toggleAllPageRowsSelected(checked)}
+    someSelected={table.getIsSomePageRowsSelected()}
+  />
+)
 
 export const OrganizationTableSelectRow = <TData extends RowData>({
   disabled,

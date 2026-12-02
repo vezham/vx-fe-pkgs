@@ -3,24 +3,14 @@ import { useEffect, useMemo } from 'react'
 import {
   fieldsWithModelValues,
   getAdditionalFieldDefaultValues,
-  getAdditionalFieldSubmitValues,
-  validateStringLength
+  getAdditionalFieldSubmitValues
 } from '@vezham/auth-ui-core'
 import { useAuth, useSession, useUpdateUser } from '@vezham/auth-ui-react'
-import {
-  Card,
-  type CardProps,
-  Input,
-  Label,
-  Skeleton,
-  TextField,
-  cn,
-  toast
-} from '@vezham/react-v3'
+import { Card, type CardProps, Skeleton, cn, toast } from '@vezham/react-v3'
 
 import {
   getAuthAdditionalFieldValidators,
-  isAuthFormFieldInvalid,
+  getAuthRequiredNameValidators,
   useAuthForm
 } from '../../auth-form'
 import { ChangeAvatar } from './change-avatar'
@@ -93,44 +83,19 @@ export const UserProfile = ({
               {profile.name && (
                 <form.AppField
                   name="name"
-                  validators={{
-                    onChange: ({ value }) =>
-                      validateStringLength(value, {
-                        requiredMessage: localization.auth.fieldRequired,
-                        trim: true
-                      })
-                  }}>
-                  {field => {
-                    const isInvalid = isAuthFormFieldInvalid(field.state.meta)
-
-                    return (
-                      <TextField
-                        name={field.name}
-                        isDisabled={isPending || !session}
-                        value={field.state.value}
-                        onBlur={field.handleBlur}
-                        onChange={field.handleChange}
-                        isInvalid={isInvalid || undefined}
-                        validationBehavior="aria">
-                        <Label>{localization.auth.name}</Label>
-
-                        <Input
-                          className={cn(!session && 'hidden')}
-                          autoComplete="name"
-                          placeholder={localization.auth.name}
-                          variant={
-                            variant === 'transparent' ? 'primary' : 'secondary'
-                          }
-                        />
-
-                        {!session && (
-                          <Skeleton className="h-10 w-full rounded-xl md:h-9" />
-                        )}
-
-                        <field.AuthFormFieldError />
-                      </TextField>
-                    )
-                  }}
+                  validators={getAuthRequiredNameValidators(
+                    localization.auth.fieldRequired
+                  )}>
+                  {field => (
+                    <field.AuthFormProfileName
+                      autoComplete="name"
+                      isDisabled={isPending || !session}
+                      isLoaded={Boolean(session)}
+                      label={localization.auth.name}
+                      placeholder={localization.auth.name}
+                      variant={variant}
+                    />
+                  )}
                 </form.AppField>
               )}
 
