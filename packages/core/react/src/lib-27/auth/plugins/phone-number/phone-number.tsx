@@ -49,6 +49,7 @@ import {
   useAuthForm
 } from '../../auth-form'
 import { FieldSeparator } from '../../field-separator'
+import { getAuthCaptcha } from '../../lib/auth-activity'
 import { useResendCooldown } from '../../lib/use-resend-cooldown'
 import { useSignInContinuation } from '../../lib/use-sign-in-continuation'
 import { OtpField } from '../../otp-field'
@@ -478,9 +479,7 @@ export const PhoneNumber = ({
       socialProviders?.length &&
       (emailAndPassword?.enabled || signIn || passwordSignIn)
     )
-  const Captcha = plugins.find(plugin =>
-    Boolean(plugin.captchaComponent)
-  )?.captchaComponent
+  const Captcha = getAuthCaptcha(plugins)
 
   const sendCode = async () => {
     const normalizedPhoneNumber = form.state.values.phoneNumber.e164

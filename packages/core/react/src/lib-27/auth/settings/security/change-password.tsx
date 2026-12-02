@@ -37,6 +37,7 @@ import {
 } from '@vezham/react-v3'
 
 import { isAuthFormFieldInvalid, useAuthForm } from '../../auth-form'
+import { getAuthCaptcha } from '../../lib/auth-activity'
 import { RECOVERY_EMAIL_STORAGE_KEY } from '../../lib/recovery-email'
 import { OpenEmailButton } from '../../open-email-button'
 import { PasswordStrengthMeter } from '../../password-strength-meter'
@@ -134,9 +135,7 @@ function SetPassword({
     })
   const isPending = isLinkPending || isOtpPending
 
-  const Captcha = plugins.find(plugin =>
-    Boolean(plugin.captchaComponent)
-  )?.captchaComponent
+  const Captcha = getAuthCaptcha(plugins)
 
   const handleSetPassword = () => {
     if (!session?.user.email) return

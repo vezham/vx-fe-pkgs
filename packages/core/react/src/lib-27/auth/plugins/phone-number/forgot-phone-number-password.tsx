@@ -9,6 +9,7 @@ import { useRequestPhoneNumberPasswordReset } from '@vezham/auth-ui-react/plugin
 import { Card, type CardProps, Description, Link, cn } from '@vezham/react-v3'
 
 import { useAuthForm } from '../../auth-form'
+import { getAuthCaptcha } from '../../lib/auth-activity'
 import { InternationalPhoneField } from './international-phone-field'
 
 export const PHONE_NUMBER_RESET_STORAGE_KEY = 'vezham.auth.phone-number-reset'
@@ -44,9 +45,7 @@ export const ForgotPhoneNumberPassword = ({
         })
       }
     })
-  const Captcha = plugins.find(plugin =>
-    Boolean(plugin.captchaComponent)
-  )?.captchaComponent
+  const Captcha = getAuthCaptcha(plugins)
 
   const form = useAuthForm({
     defaultValues: {

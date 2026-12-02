@@ -1,8 +1,7 @@
 import { useSelector } from '@tanstack/react-form'
-import { useIsMutating } from '@tanstack/react-query'
 import { type ReactNode, useState } from 'react'
 
-import { authMutationKeys, validateEmailAddress } from '@vezham/auth-ui-core'
+import { validateEmailAddress } from '@vezham/auth-ui-core'
 import type { EmailOtpAuthClient } from '@vezham/auth-ui-core/plugins/email-otp'
 import { emailOtpPlugin } from '@vezham/auth-ui-core/plugins/email-otp'
 import { getSsoFallbackEmail } from '@vezham/auth-ui-core/plugins/sso'
@@ -30,6 +29,7 @@ import {
   useAuthForm
 } from '../../auth-form'
 import { FieldSeparator } from '../../field-separator'
+import { getAuthCaptcha, useAuthPending } from '../../lib/auth-activity'
 import { useResendCooldown } from '../../lib/use-resend-cooldown'
 import { useSignInContinuation } from '../../lib/use-sign-in-continuation'
 import { OpenEmailButton } from '../../open-email-button'
@@ -259,9 +259,7 @@ export const EmailOtp = ({
     useAuthPlugin(emailOtpPlugin)
 
   const { fetchOptions, resetCaptcha } = useFetchOptions()
-  const Captcha = plugins.find(plugin =>
-    Boolean(plugin.captchaComponent)
-  )?.captchaComponent
+  const Captcha = getAuthCaptcha(plugins)
   const otpClient = authClient
   const continueSignIn = useSignInContinuation()
   const { cooldown, isCoolingDown, startCooldown } = useResendCooldown()
@@ -287,13 +285,7 @@ export const EmailOtp = ({
       onSuccess: data => continueSignIn(data)
     })
 
-  const signInMutating = useIsMutating({
-    mutationKey: authMutationKeys.signIn.all
-  })
-  const signUpMutating = useIsMutating({
-    mutationKey: authMutationKeys.signUp.all
-  })
-  const isPending = signInMutating + signUpMutating > 0 || isSending
+  const isPending = useAuthPending() || isSending
 
   const sendCode = () => {
     clearAuthFormServerError(form)

@@ -1,10 +1,8 @@
-import { useIsMutating } from '@tanstack/react-query'
 import { type ComponentType, useMemo, useState } from 'react'
 
 import {
   type AdditionalFieldFormValues,
   type AdditionalFields,
-  authMutationKeys,
   getAdditionalFieldDefaultValues,
   getAdditionalFieldSubmitValues,
   getAuthCallbackURL,
@@ -33,6 +31,7 @@ import {
   useAuthForm
 } from './auth-form'
 import { AuthSocialOptions } from './auth-social-options'
+import { getAuthCaptcha, useAuthPending } from './lib/auth-activity'
 import { PasswordStrengthMeter } from './password-strength-meter'
 import {
   getAuthConfirmPasswordValidators,
@@ -412,17 +411,9 @@ export const SignUp = ({
   const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] =
     useState(false)
 
-  const signInMutating = useIsMutating({
-    mutationKey: authMutationKeys.signIn.all
-  })
-  const signUpMutating = useIsMutating({
-    mutationKey: authMutationKeys.signUp.all
-  })
-  const isPending = signInMutating + signUpMutating > 0
+  const isPending = useAuthPending()
 
-  const Captcha = plugins.find(plugin =>
-    Boolean(plugin.captchaComponent)
-  )?.captchaComponent
+  const Captcha = getAuthCaptcha(plugins)
   const signUpFields = useMemo(
     () => additionalFields?.filter(field => field.signUp) ?? [],
     [additionalFields]

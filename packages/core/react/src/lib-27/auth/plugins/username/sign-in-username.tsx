@@ -1,11 +1,7 @@
-import { useIsMutating } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 
 import {
-  authMutationKeys,
-  getAuthErrorCode,
-  getAuthLinkURL,
   validateEmailAddress,
   validateStringLength
 } from '@vezham/auth-ui-core'
@@ -37,6 +33,8 @@ import {
 import { AuthCard } from '../../auth-card'
 import { isAuthFormFieldInvalid, useAuthForm } from '../../auth-form'
 import { AuthSocialOptions } from '../../auth-social-options'
+import { getAuthCaptcha, useAuthPending } from '../../lib/auth-activity'
+import { useEmailVerificationRedirect } from '../../lib/use-email-verification-redirect'
 import { useSignInContinuation } from '../../lib/use-sign-in-continuation'
 import { getAuthPasswordValidators } from '../../password-validation'
 import type { SocialLayout } from '../../provider-buttons'
@@ -278,13 +276,12 @@ export const SignInUsername = ({
     localization,
     plugins,
     socialProviders,
-    redirectTo,
-    viewPaths,
-    navigate
+    viewPaths
   } = useAuth<UsernameAuthClient>()
 
   const { fetchOptions, resetFetchOptions } = useFetchOptions()
   const continueSignIn = useSignInContinuation()
+  const redirectUnverifiedEmail = useEmailVerificationRedirect()
 
   const { localization: usernameLocalization } = useAuthPlugin(usernamePlugin)
 
@@ -329,35 +326,15 @@ export const SignInUsername = ({
           await signInUsername({ ...params, username: identifier })
         }
       } catch (error) {
-        if (getAuthErrorCode(error) !== 'EMAIL_NOT_VERIFIED') throw error
-
-        if (isEmail) {
-          sessionStorage.setItem('vezham.auth.verify-email', identifier)
-        } else {
-          sessionStorage.removeItem('vezham.auth.verify-email')
-        }
-        navigate({
-          to: getAuthLinkURL(
-            `${basePaths.auth}/${viewPaths.auth.verifyEmail}`,
-            redirectTo
-          )
-        })
+        redirectUnverifiedEmail(error, isEmail ? identifier : undefined)
       }
     }
   })
 
-  const signInMutating = useIsMutating({
-    mutationKey: authMutationKeys.signIn.all
-  })
-  const signUpMutating = useIsMutating({
-    mutationKey: authMutationKeys.signUp.all
-  })
-  const isPending = signInMutating + signUpMutating > 0
+  const isPending = useAuthPending()
   const isSignInPending = isSignInEmailPending || isSignInUsernamePending
 
-  const Captcha = plugins.find(plugin =>
-    Boolean(plugin.captchaComponent)
-  )?.captchaComponent
+  const Captcha = getAuthCaptcha(plugins)
 
   const passkeyAutoFill = isPasskeyAutoFillEnabled(plugins)
 

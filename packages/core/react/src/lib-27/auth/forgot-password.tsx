@@ -7,6 +7,7 @@ import {
 import type { CardProps } from '@vezham/react-v3'
 
 import { ForgotPasswordForm } from './forgot-password-form'
+import { getAuthCaptcha } from './lib/auth-activity'
 import { RESET_LINK_SENT_STORAGE_KEY } from './reset-link-sent'
 
 export type ForgotPasswordProps = {
@@ -50,9 +51,7 @@ export const ForgotPassword = ({ className, variant }: ForgotPasswordProps) => {
       }
     })
 
-  const Captcha = plugins.find(plugin =>
-    Boolean(plugin.captchaComponent)
-  )?.captchaComponent
+  const Captcha = getAuthCaptcha(plugins)
 
   return (
     <ForgotPasswordForm

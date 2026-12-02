@@ -6,6 +6,7 @@ import { useRequestPasswordResetOtp } from '@vezham/auth-ui-react/plugins/email-
 import type { CardProps } from '@vezham/react-v3'
 
 import { ForgotPasswordForm } from '../../forgot-password-form'
+import { getAuthCaptcha } from '../../lib/auth-activity'
 import { RECOVERY_EMAIL_STORAGE_KEY } from '../../lib/recovery-email'
 
 export type ForgotPasswordOtpProps = {
@@ -51,9 +52,7 @@ export const ForgotPasswordOtp = ({
       }
     })
 
-  const Captcha = plugins.find(plugin =>
-    Boolean(plugin.captchaComponent)
-  )?.captchaComponent
+  const Captcha = getAuthCaptcha(plugins)
 
   return (
     <ForgotPasswordForm

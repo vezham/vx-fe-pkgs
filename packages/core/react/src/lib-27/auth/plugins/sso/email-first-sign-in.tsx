@@ -51,6 +51,7 @@ import {
   useAuthForm
 } from '../../auth-form'
 import { FieldSeparator } from '../../field-separator'
+import { getAuthCaptcha } from '../../lib/auth-activity'
 import { useSignInContinuation } from '../../lib/use-sign-in-continuation'
 import { getAuthPasswordValidators } from '../../password-validation'
 import { ProviderButtons, type SocialLayout } from '../../provider-buttons'
@@ -405,9 +406,7 @@ export const EmailFirstSignIn = ({
     mutationKey: authMutationKeys.signIn.all
   })
   const isPending = signInMutating > 0
-  const Captcha = plugins.find(plugin =>
-    Boolean(plugin.captchaComponent)
-  )?.captchaComponent
+  const Captcha = getAuthCaptcha(plugins)
 
   const passkeyAutoFill = isPasskeyAutoFillEnabled(plugins)
   const showSocialSeparator =
