@@ -16,9 +16,11 @@ authenticated HeroUI React documentation service:
   the upstream catalog. Native component code remains reference code for
   `heroui-native-pro`, rather than a web-executable demo.
 
-The initial source comparison covered the Web demos. Remaining differences
-include interactive control adaptations and need individual behavioral review
-before declaring parity.
+The initial source comparison covered 501 Web demo and supporting source files:
+465 matched after normalization, and 36 retained differences. These include
+control adapters, renamed helper props, type-only imports, equivalent default
+props, and text expressed through `children`. This comparison does not prove
+equivalent behavior for every control.
 
 The developers test and typecheck targets passed (1,598 tests), and a clean
 production app build passed after rebuilding stale workspace package artifacts.

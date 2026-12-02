@@ -33,7 +33,11 @@ route rewrites and the conversion of upstream status icons to status metadata.
 The current audit reports one heading difference and 58 demo-source differences
 after normalizing control injection. The heading difference includes the local
 `Typography.Prose` API table; demo differences include control-specific
-adaptations and still need individual behavioral review. No missing pages,
+adaptations. A separate initial-source comparison covered all 707 registered
+examples: 673 matched after normalizing source and controls, and 34 retained
+differences. Those include renamed render callback props, text expressed through
+`children`, the error-message conditional, and release examples. These source
+checks do not prove equivalent behavior for every control. No missing pages,
 prose, resource metadata, registered demos, or licenses were reported. The audit
 does not establish visual or behavioral parity. The developers test and
 typecheck targets passed (1,598 tests), as did a clean production app build;
