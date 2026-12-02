@@ -8,6 +8,11 @@ the package notices record the original adapted version and revision.
 - The upstream component and plugin documentation names are represented in the
   Web collection: 31 component names and 23 plugin names. Local navigation
   groups those pages for Vezham Auth.
+- `node apps-docs/developers/scripts/audit-auth-pure-behavior.mjs /path/to/better-auth-ui`
+  compares redirect handling, callback result classification, and password
+  strength against upstream. On Node 24, 35,007 deterministic edge and generated
+  cases matched; a deliberately changed redirect result caused the audit to fail.
+  These samples do not cover server-backed authentication flows.
 - All 306 upstream core and 224 upstream React TypeScript source paths exist
   in the corresponding local headless packages. The 170 distinct source
   basenames under upstream's HeroUI auth components are also represented in the
