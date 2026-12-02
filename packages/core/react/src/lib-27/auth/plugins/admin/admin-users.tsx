@@ -77,6 +77,7 @@ import {
 } from '@vezham/react-v3'
 
 import { getAuthAdditionalFieldValidators, useAuthForm } from '../../auth-form'
+import { getRequestErrorMessage } from '../../lib/get-request-error-message'
 import { useServerTableState } from '../../server-table-state'
 import { getHeroUISortDescriptor, getTanStackSorting } from '../../table-bridge'
 import { UserAvatar } from '../../user/user-avatar'
@@ -100,15 +101,6 @@ const rowSkeletonIds = ['hero-admin-1', 'hero-admin-2', 'hero-admin-3']
 
 const formatDate = (value: Date | string | undefined | null, locale: string) =>
   value ? formatLocaleDate(value, locale, { dateStyle: 'medium' }) : '–'
-
-const getAdminErrorMessage = (error: Error | null) => {
-  const details: unknown = error && 'error' in error ? error.error : undefined
-  const message =
-    details && typeof details === 'object' && 'message' in details
-      ? details.message
-      : undefined
-  return typeof message === 'string' ? message : error?.message
-}
 
 const asAdminRoles = (roles: string[]) =>
   // vx-bot/NOTE: the server can define custom admin roles; the client type lists only the defaults
@@ -922,7 +914,7 @@ function CreateUserDialog({
                   ))}
                   {createUser.error ? (
                     <FieldError>
-                      {getAdminErrorMessage(createUser.error)}
+                      {getRequestErrorMessage(createUser.error)}
                     </FieldError>
                   ) : null}
                 </div>
@@ -1550,8 +1542,8 @@ const renderUserDrawer = (state: UserDrawerState) => {
                               ))}
                             </div>
                             <FieldError>
-                              {getAdminErrorMessage(updateUser.error) ??
-                                getAdminErrorMessage(setRoleMutation.error)}
+                              {getRequestErrorMessage(updateUser.error) ??
+                                getRequestErrorMessage(setRoleMutation.error)}
                             </FieldError>
                           </section>
                           <Separator />
@@ -1694,7 +1686,7 @@ const renderUserDrawer = (state: UserDrawerState) => {
                             </div>
                             {unban.error ? (
                               <FieldError>
-                                {getAdminErrorMessage(unban.error)}
+                                {getRequestErrorMessage(unban.error)}
                               </FieldError>
                             ) : null}
                           </section>
@@ -1866,7 +1858,7 @@ const renderUserDrawer = (state: UserDrawerState) => {
               ) : null}
               {dangerousMutation.error ? (
                 <FieldError>
-                  {getAdminErrorMessage(dangerousMutation.error)}
+                  {getRequestErrorMessage(dangerousMutation.error)}
                 </FieldError>
               ) : null}
             </AlertDialog.Body>

@@ -27,6 +27,7 @@ import {
 } from '@vezham/react-v3'
 
 import { isAuthFormFieldInvalid, useAuthForm } from '../../auth-form'
+import { getRequestErrorMessage } from '../../lib/get-request-error-message'
 
 type SsoProtocol = 'oidc' | 'saml'
 
@@ -52,15 +53,6 @@ export type SsoProviderSetupProps = {
   organizationId?: string
   onRegistered?: (provider: RegisterSsoProviderData) => void
 } & Omit<CardProps, 'children'>
-
-const getErrorMessage = (error: Error | null) => {
-  const details: unknown = error && 'error' in error ? error.error : undefined
-  const message =
-    details && typeof details === 'object' && 'message' in details
-      ? details.message
-      : undefined
-  return typeof message === 'string' ? message : error?.message
-}
 
 type SsoProviderForm = ReturnType<typeof useSsoProviderForm>
 
@@ -296,7 +288,7 @@ const SsoProviderFormFields = ({
             <Alert.Indicator />
             <Alert.Content>
               <Alert.Description>
-                {getErrorMessage(register.error)}
+                {getRequestErrorMessage(register.error)}
               </Alert.Description>
             </Alert.Content>
           </Alert>

@@ -1,13 +1,13 @@
-import type { ReactNode } from 'react'
 import { Heading, Link, Text } from 'react-email'
 
 import { cn } from '@vezham/styles-v3'
 
 import { EmailActionLink } from './email-action-link'
+import { EmailExpirationNotice } from './email-expiration-notice'
 import { EmailLogo } from './email-logo'
 import { EmailPoweredBy } from './email-powered-by'
 import { EmailShell } from './email-shell'
-import { type EmailClassNames, type EmailColors } from './email-styles'
+import type { EmailTemplateProps } from './email-template-props'
 
 const magicLinkEmailLocalization = {
   SIGN_IN_TO_APP_NAME: 'Sign in to {appName}',
@@ -35,32 +35,9 @@ export type MagicLinkEmailLocalization = typeof magicLinkEmailLocalization
 /**
  * Props for the MagicLinkEmail component.
  */
-export interface MagicLinkEmailProps {
+export interface MagicLinkEmailProps extends EmailTemplateProps<MagicLinkEmailLocalization> {
   /** Magic link URL for passwordless authentication */
   url: string
-  /** Email address of the user signing in */
-  email?: string
-  /** Name of the application sending the email */
-  appName?: string
-  /** Number of minutes until the magic link expires */
-  expirationMinutes?: number
-  /** Logo URL(s) - a single string or light/dark variants. If omitted, no logo is shown. */
-  logoURL?: string | { light: string; dark: string }
-  /** Custom CSS class names for styling specific parts of the email */
-  classNames?: EmailClassNames
-  /** Custom color scheme for light and dark modes */
-  colors?: EmailColors
-  /** Whether to show the "Powered by better-auth" footer */
-  poweredBy?: boolean
-  /** Whether to enable dark mode support */
-  darkMode?: boolean
-  /** Additional React nodes to inject into the email head */
-  head?: ReactNode
-  /**
-   * Localization overrides for customizing email text
-   * @remarks `MagicLinkEmailLocalization`
-   */
-  localization?: Partial<MagicLinkEmailLocalization>
 }
 
 const MagicLinkInstructions = ({
@@ -166,26 +143,13 @@ export const MagicLinkEmail = ({
           : localization.SIGN_IN_TO_YOUR_ACCOUNT}
       </EmailActionLink>
 
-      {expirationMinutes || appName ? (
-        <Text
-          className={cn(
-            'text-muted-foreground m-0 mb-3 text-xs',
-            classNames?.description
-          )}>
-          {expirationMinutes
-            ? localization.THIS_LINK_EXPIRES_IN_MINUTES.replace(
-                '{expirationMinutes}',
-                expirationMinutes.toString()
-              )
-            : null}
-          {appName && (
-            <>
-              {expirationMinutes ? ' ' : ''}
-              {localization.EMAIL_SENT_BY.replace('{appName}', appName)}
-            </>
-          )}
-        </Text>
-      ) : null}
+      <EmailExpirationNotice
+        appName={appName}
+        classNames={classNames}
+        expirationMinutes={expirationMinutes}
+        expiresText={localization.THIS_LINK_EXPIRES_IN_MINUTES}
+        sentByText={localization.EMAIL_SENT_BY}
+      />
 
       <Text
         className={cn(

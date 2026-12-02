@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import { Heading, Hr, Link, Section, Text } from 'react-email'
 
 import { cn } from '@vezham/styles-v3'
@@ -6,7 +5,7 @@ import { cn } from '@vezham/styles-v3'
 import { EmailLogo } from './email-logo'
 import { EmailPoweredBy } from './email-powered-by'
 import { EmailShell } from './email-shell'
-import { type EmailClassNames, type EmailColors } from './email-styles'
+import type { EmailTemplateProps } from './email-template-props'
 
 const otpEmailLocalization = {
   YOUR_VERIFICATION_CODE_IS_CODE:
@@ -33,32 +32,9 @@ export type OtpEmailEmailLocalization = typeof otpEmailLocalization
 /**
  * Props for the OtpEmail component.
  */
-export interface OtpEmailProps {
+export interface OtpEmailProps extends EmailTemplateProps<OtpEmailEmailLocalization> {
   /** The one-time verification code to display */
   verificationCode: string
-  /** Email address being verified */
-  email?: string
-  /** Name of the application sending the email */
-  appName?: string
-  /** Number of minutes until the verification code expires */
-  expirationMinutes?: number
-  /** Logo URL(s) - a single string or light/dark variants. If omitted, no logo is shown. */
-  logoURL?: string | { light: string; dark: string }
-  /** Custom CSS class names for styling specific parts of the email */
-  classNames?: EmailClassNames
-  /** Custom color scheme for light and dark modes */
-  colors?: EmailColors
-  /** Whether to show the "Powered by better-auth" footer */
-  poweredBy?: boolean
-  /** Whether to enable dark mode support */
-  darkMode?: boolean
-  /** Additional React nodes to inject into the email head */
-  head?: ReactNode
-  /**
-   * Localization overrides for customizing email text
-   * @remarks `OtpEmailEmailLocalization`
-   */
-  localization?: Partial<OtpEmailEmailLocalization>
 }
 
 /**

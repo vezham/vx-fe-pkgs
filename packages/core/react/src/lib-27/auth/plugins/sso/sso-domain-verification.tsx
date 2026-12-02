@@ -31,21 +31,13 @@ import {
 } from '@vezham/react-v3'
 
 import { useAuthForm } from '../../auth-form'
+import { getRequestErrorMessage } from '../../lib/get-request-error-message'
 
 export type SsoDomainVerificationProps = {
   defaultProviderId?: string
   defaultToken?: string
   tokenPrefix?: string
 } & Omit<CardProps, 'children'>
-
-const getErrorMessage = (error: Error | null) => {
-  const details: unknown = error && 'error' in error ? error.error : undefined
-  const message =
-    details && typeof details === 'object' && 'message' in details
-      ? details.message
-      : undefined
-  return typeof message === 'string' ? message : error?.message
-}
 
 /** DNS token renewal and verification for an existing SSO provider. */
 export const SsoDomainVerification = ({
@@ -182,7 +174,7 @@ export const SsoDomainVerification = ({
                 <Alert.Indicator />
                 <Alert.Content>
                   <Alert.Description>
-                    {getErrorMessage(error)}
+                    {getRequestErrorMessage(error)}
                   </Alert.Description>
                 </Alert.Content>
               </Alert>

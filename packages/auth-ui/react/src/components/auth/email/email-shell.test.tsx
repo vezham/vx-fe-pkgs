@@ -82,4 +82,24 @@ describe('email template shell', () => {
     expect(html).toContain('custom-link')
     expect(html).toContain('today')
   })
+
+  it('renders customized expiration and sender text only when present', async () => {
+    const template = (
+      <ResetPasswordEmail
+        url="https://example.com/reset"
+        appName="Example"
+        expirationMinutes={15}
+        localization={{
+          THIS_LINK_EXPIRES_IN_MINUTES:
+            'Expires after {expirationMinutes} minutes.',
+          EMAIL_SENT_BY: 'Sent by {appName}.'
+        }}
+      />
+    )
+    const html = await new Response(
+      await renderToReadableStream(template)
+    ).text()
+    expect(html).toContain('Expires after 15 minutes.')
+    expect(html).toContain('Sent by Example.')
+  })
 })

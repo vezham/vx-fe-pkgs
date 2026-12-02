@@ -1,13 +1,13 @@
-import type { ReactNode } from 'react'
 import { Heading, Link, Text } from 'react-email'
 
 import { cn } from '@vezham/styles-v3'
 
 import { EmailActionLink } from './email-action-link'
+import { EmailExpirationNotice } from './email-expiration-notice'
 import { EmailLogo } from './email-logo'
 import { EmailPoweredBy } from './email-powered-by'
 import { EmailShell } from './email-shell'
-import { type EmailClassNames, type EmailColors } from './email-styles'
+import type { EmailTemplateProps } from './email-template-props'
 
 const emailVerificationEmailLocalization = {
   VERIFY_YOUR_EMAIL_ADDRESS: 'Verify your email address',
@@ -35,32 +35,9 @@ export type EmailVerificationEmailLocalization =
 /**
  * Props for the EmailVerificationEmail component.
  */
-export interface EmailVerificationEmailProps {
+export interface EmailVerificationEmailProps extends EmailTemplateProps<EmailVerificationEmailLocalization> {
   /** Verification URL that users must click to verify their email */
   url: string
-  /** Email address being verified */
-  email?: string
-  /** Name of the application sending the email */
-  appName?: string
-  /** Number of minutes until the verification link expires */
-  expirationMinutes?: number
-  /** Logo URL(s) - a single string or light/dark variants. If omitted, no logo is shown. */
-  logoURL?: string | { light: string; dark: string }
-  /** Custom CSS class names for styling specific parts of the email */
-  classNames?: EmailClassNames
-  /** Custom color scheme for light and dark modes */
-  colors?: EmailColors
-  /** Whether to show the "Powered by better-auth" footer */
-  poweredBy?: boolean
-  /** Whether to enable dark mode support */
-  darkMode?: boolean
-  /** Additional React nodes to inject into the email head */
-  head?: ReactNode
-  /**
-   * Localization overrides for customizing email text
-   * @remarks `EmailVerificationEmailLocalization`
-   */
-  localization?: Partial<EmailVerificationEmailLocalization>
 }
 
 /**
@@ -165,27 +142,14 @@ export const EmailVerificationEmail = ({
         {localization.VERIFY_EMAIL_ADDRESS}
       </EmailActionLink>
 
-      {expirationMinutes || appName ? (
-        <Text
-          className={cn(
-            'text-muted-foreground mb-3 text-xs',
-            classNames?.description
-          )}>
-          {expirationMinutes
-            ? localization.THIS_LINK_EXPIRES_IN_MINUTES.replace(
-                '{expirationMinutes}',
-                expirationMinutes.toString()
-              )
-            : null}
-
-          {appName && (
-            <>
-              {expirationMinutes ? ' ' : ''}
-              {localization.EMAIL_SENT_BY.replace('{appName}', appName)}
-            </>
-          )}
-        </Text>
-      ) : null}
+      <EmailExpirationNotice
+        appName={appName}
+        classNames={classNames}
+        expirationMinutes={expirationMinutes}
+        expiresText={localization.THIS_LINK_EXPIRES_IN_MINUTES}
+        sentByText={localization.EMAIL_SENT_BY}
+        preserveDescriptionMargin
+      />
 
       <Text
         className={cn(

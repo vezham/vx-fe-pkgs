@@ -40,6 +40,7 @@ import {
 } from '@vezham/react-v3'
 
 import { isAuthFormFieldInvalid, useAuthForm } from '../../auth-form'
+import { getRequestErrorMessage } from '../../lib/get-request-error-message'
 import { SsoDomainVerification } from './sso-domain-verification'
 import { SsoProviderSetup } from './sso-provider-setup'
 
@@ -71,15 +72,6 @@ const getSsoProviderEditorValues = (
   identityProviderMetadata: '',
   issuer: provider?.issuer ?? ''
 })
-
-const getErrorMessage = (error: Error | null) => {
-  const details: unknown = error && 'error' in error ? error.error : undefined
-  const message =
-    details && typeof details === 'object' && 'message' in details
-      ? details.message
-      : undefined
-  return typeof message === 'string' ? message : error?.message
-}
 
 type SsoProviderLabels = {
   deleteProvider: string
@@ -569,7 +561,9 @@ function EditSsoProviderDialog({
                   </>
                 ) : null}
                 {update.error ? (
-                  <FieldError>{getErrorMessage(update.error)}</FieldError>
+                  <FieldError>
+                    {getRequestErrorMessage(update.error)}
+                  </FieldError>
                 ) : null}
               </AlertDialog.Body>
               <AlertDialog.Footer>
@@ -629,7 +623,7 @@ function DeleteSsoProviderDialog({
             </p>
             <p className="font-mono text-xs">{provider?.providerId}</p>
             {remove.error ? (
-              <FieldError>{getErrorMessage(remove.error)}</FieldError>
+              <FieldError>{getRequestErrorMessage(remove.error)}</FieldError>
             ) : null}
           </AlertDialog.Body>
           <AlertDialog.Footer>

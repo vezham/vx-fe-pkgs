@@ -1,7 +1,4 @@
-import type { MutationOptions } from '@tanstack/query-core'
-
-import type { BetterFetchError } from '@vezham/auth/client'
-
+import type { AuthMutationOptions } from '../../lib/auth-mutation-options'
 import type { OrganizationAuthClient } from './organization-auth-client'
 import { organizationMutationKeys } from './organization-mutation-keys'
 import { organizationQueryKeys } from './organization-query-keys'
@@ -45,9 +42,5 @@ export function removeMemberOptions<TAuthClient extends OrganizationAuthClient>(
       ],
       invalidates: [organizationQueryKeys.lists(userId)]
     }
-  } as MutationOptions<
-    Awaited<ReturnType<typeof mutationFn>>,
-    BetterFetchError,
-    Parameters<typeof mutationFn>[0]
-  >
+  } as AuthMutationOptions<typeof mutationFn>
 }

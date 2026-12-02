@@ -1,7 +1,4 @@
-import type { MutationOptions } from '@tanstack/query-core'
-
-import type { BetterFetchError } from '@vezham/auth/client'
-
+import type { AuthMutationOptions } from '../../lib/auth-mutation-options'
 import { isObjectRecord } from '../../lib/object-record'
 import {
   generateOrganizationSlug,
@@ -89,9 +86,5 @@ export function createOrganizationOptions<
         organizationQueryKeys.activeOrganizations(userId)
       ]
     }
-  } as MutationOptions<
-    Awaited<ReturnType<typeof mutationFn>>,
-    BetterFetchError,
-    Parameters<typeof mutationFn>[0]
-  >
+  } as AuthMutationOptions<typeof mutationFn>
 }
