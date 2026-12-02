@@ -2201,6 +2201,15 @@ const pages = {
 } as const
 
 describe('preview controls', () => {
+  it('preserves literal spread text entered into a control', () => {
+    const code = renderDemoSource(
+      'export function Demo(props: { label?: string }) { return <Example {...props} /> }',
+      { label: { type: 'string' } },
+      { label: 'literal {...props}' }
+    )
+    expect(code).toContain('literal {...props}')
+    expect(syntaxErrors(code, 'literal-spread')).toEqual([])
+  })
   it('forwards selected defaults when an example starts with a different value', async () => {
     let checked = 0
     for (const [name, entry] of Object.entries(additionalControls)) {

@@ -69,6 +69,10 @@
     "apps-docs/developers/scripts/import-heroui-pro-docs.mjs",
     "apps-docs/developers/scripts/import-heroui-native-pro-docs.mjs",
     "apps-docs/developers/scripts/import-icon-library.mjs",
+    // vx-bot/NOTE: Auth synchronization audits are run directly from the workspace root.
+    "apps-docs/developers/scripts/audit-auth-declarations.mjs",
+    "apps-docs/developers/scripts/audit-auth-doc-imports.mjs",
+    "apps-docs/developers/scripts/audit-auth-pure-behavior.mjs",
     // vx-bot/NOTE: Referenced by MDX through an alias Fallow 3.37 cannot resolve outside src.
     "apps-internals/playground-docs/src/components/callout/index.story.tsx",
     // vx-bot/NOTE: Public package CSS is copied to dist and consumed through package exports.
@@ -119,6 +123,8 @@
     }
   ],
   "ignoreDependencies": [
+    // vx-bot/NOTE: Auth UI React's emitted useUser declarations reference Query Core types.
+    "@tanstack/query-core",
     // vx-bot/NOTE: Root-supplied framework integrations remain available for generated Next and TanStack apps.
     "@tailwindcss/postcss",
     "@tanstack/react-router",
