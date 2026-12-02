@@ -7,7 +7,7 @@ links:
 
 ## Usage
 
-Render inside [Auth.Provider](/docs/ui/auth/web/components/auth-provider). The preview uses an isolated local account and transport.
+Render inside [Auth.Provider](/docs/ui/auth/web/components/auth-provider).
 
 ```tsx
 import { Auth } from '@vezham/react/auth'
@@ -15,7 +15,39 @@ import { Auth } from '@vezham/react/auth'
 export const Example = () => <Auth.Redirect />
 ```
 
-`Auth.Redirect` checks the current session and invokes the provider navigation callback. Use it on an application route where navigation is expected.
+`Auth.Redirect` checks the current session and uses a full-page navigation. Open it with an encoded destination, for example `/auth/redirect?redirectTo=%2Fsettings%2Faccount`. Signed-out users first go to sign-in and return to the redirect view after authentication. A full-page request also allows the destination to be an API callback.
+
+Only root-relative paths and same-origin HTTP(S) URLs are accepted. Unsafe, cross-origin, malformed, and self-referencing destinations fall back to `/`.
+
+## Account deletion emails
+
+Better Auth's deletion callback needs the matching user session. Wrap the generated deletion URL with the redirect view before sending it, and use your application's email transport:
+
+```ts
+import { betterAuth } from '@vezham/auth'
+
+export const auth = betterAuth({
+  user: {
+    deleteUser: {
+      enabled: true,
+      sendDeleteAccountVerification: async ({ user, url }) => {
+        const appURL = new URL(process.env.BETTER_AUTH_URL!)
+        const deleteURL = new URL(url)
+        if (deleteURL.origin !== appURL.origin) throw new Error('Unexpected callback origin')
+
+        const redirectURL = new URL('/auth/redirect', appURL)
+        redirectURL.searchParams.set(
+          'redirectTo',
+          `${deleteURL.pathname}${deleteURL.search}${deleteURL.hash}`
+        )
+        await sendDeleteAccountEmail({ to: user.email, url: redirectURL.toString() })
+      }
+    }
+  }
+})
+```
+
+The callback and redirect view must share an origin. Replace `sendDeleteAccountEmail` with your email delivery function.
 
 ## Props
 

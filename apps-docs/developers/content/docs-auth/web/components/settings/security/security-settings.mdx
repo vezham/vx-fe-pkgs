@@ -303,6 +303,10 @@ export const createPreviewClient = (authenticated: boolean): PreviewClient => {
 
 </ComponentPreview>
 
+## Fresh-session checks
+
+Sensitive session operations can return `SESSION_NOT_FRESH` or `SESSION_EXPIRED`. The active sessions card offers a reauthentication action. When the user chooses it, the UI signs out and opens the normal sign-in view, then returns to the current page after authentication.
+
 ## Props
 
 ```tsx
