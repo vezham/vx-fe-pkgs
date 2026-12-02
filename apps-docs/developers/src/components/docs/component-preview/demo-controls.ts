@@ -175,7 +175,12 @@ export const getChangedProps = (
     const fallback =
       control.type === 'boolean' ? (control.default ?? false) : control.default
 
-    if (value === undefined || value === fallback) continue
+    if (value === undefined) continue
+    if (
+      value === fallback &&
+      (control.initial === undefined || control.initial === fallback)
+    )
+      continue
     if (control.type === 'number' && Number.isNaN(value)) continue
 
     changed[name] = value

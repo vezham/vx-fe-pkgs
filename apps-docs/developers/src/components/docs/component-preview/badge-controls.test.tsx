@@ -49,11 +49,7 @@ describe('badge comparison controls', () => {
         size: 'md'
       }) as Partial<BadgeProps>
     )
-    expect(medium.map(badge => badge.size)).toEqual([
-      undefined,
-      undefined,
-      undefined
-    ])
+    expect(medium.map(badge => badge.size)).toEqual(['md', 'md', 'md'])
 
     const values = {
       ...initial,
