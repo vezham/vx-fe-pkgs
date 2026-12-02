@@ -50,6 +50,14 @@ production preview returned HTTP 200 for the Web Button page. Browser
 interaction verification remains outstanding because the browser access host
 was unavailable during this review.
 
+The initial-source comparison was repeated on 2026-12-03: all 707 registered
+examples were present, with the same 37 differences. Review of those differences
+found control adapters, equivalent default props and text slots, renamed render
+parameters, and local image/link substitutions. The broader audit's additional
+source differences include examples whose upstream props are supplied by their
+control defaults. These comparisons do not exercise the controls or prove visual
+parity.
+
 ## Corrected integration omissions
 
 - Preview `minHeight`, alignment, solid backgrounds, and containment styles now
