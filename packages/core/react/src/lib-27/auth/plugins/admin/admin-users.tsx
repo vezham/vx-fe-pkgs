@@ -99,6 +99,54 @@ export type AdminUsersProps = {
 
 const rowSkeletonIds = ['hero-admin-1', 'hero-admin-2', 'hero-admin-3']
 
+const AdminRolesSelect = ({
+  allowMultipleRoles,
+  isDisabled,
+  label,
+  onChange,
+  roles,
+  value
+}: {
+  allowMultipleRoles: boolean
+  isDisabled?: boolean
+  label: string
+  onChange: (roles: string[]) => void
+  roles: readonly string[]
+  value: string[]
+}) => {
+  const selectionMode = allowMultipleRoles ? 'multiple' : 'single'
+  return (
+    <Select
+      fullWidth
+      isDisabled={isDisabled}
+      selectionMode={selectionMode}
+      value={value}
+      variant="secondary"
+      onChange={keys => {
+        const next = (
+          Array.isArray(keys) ? keys : keys === null ? [] : [keys]
+        ).map(String)
+        if (next.length) onChange(allowMultipleRoles ? next : next.slice(0, 1))
+      }}>
+      <Label>{label}</Label>
+      <Select.Trigger>
+        <Select.Value />
+        <Select.Indicator />
+      </Select.Trigger>
+      <Select.Popover>
+        <ListBox selectionMode={selectionMode}>
+          {roles.map(role => (
+            <ListBox.Item id={role} key={role} textValue={role}>
+              {role}
+              <ListBox.ItemIndicator />
+            </ListBox.Item>
+          ))}
+        </ListBox>
+      </Select.Popover>
+    </Select>
+  )
+}
+
 const formatDate = (value: Date | string | undefined | null, locale: string) =>
   value ? formatLocaleDate(value, locale, { dateStyle: 'medium' }) : '–'
 
@@ -838,52 +886,14 @@ function CreateUserDialog({
                   ) : canSetRole.data?.success ? (
                     <form.Field name="roles">
                       {field => (
-                        <Select
-                          fullWidth
-                          selectionMode={
-                            config.allowMultipleRoles ? 'multiple' : 'single'
-                          }
+                        <AdminRolesSelect
+                          allowMultipleRoles={config.allowMultipleRoles}
+
+                          label={config.localization.role}
+                          onChange={field.handleChange}
+                          roles={config.roles}
                           value={field.state.value}
-                          variant="secondary"
-                          onChange={keys => {
-                            const next = (
-                              Array.isArray(keys)
-                                ? keys
-                                : keys === null
-                                  ? []
-                                  : [keys]
-                            ).map(String)
-                            if (next.length)
-                              field.handleChange(
-                                config.allowMultipleRoles
-                                  ? next
-                                  : next.slice(0, 1)
-                              )
-                          }}>
-                          <Label>{config.localization.role}</Label>
-                          <Select.Trigger>
-                            <Select.Value />
-                            <Select.Indicator />
-                          </Select.Trigger>
-                          <Select.Popover>
-                            <ListBox
-                              selectionMode={
-                                config.allowMultipleRoles
-                                  ? 'multiple'
-                                  : 'single'
-                              }>
-                              {config.roles.map(role => (
-                                <ListBox.Item
-                                  id={role}
-                                  key={role}
-                                  textValue={role}>
-                                  {role}
-                                  <ListBox.ItemIndicator />
-                                </ListBox.Item>
-                              ))}
-                            </ListBox>
-                          </Select.Popover>
-                        </Select>
+                        />
                       )}
                     </form.Field>
                   ) : null}
@@ -1468,57 +1478,18 @@ const renderUserDrawer = (state: UserDrawerState) => {
                               </profileForm.Field>
                               <profileForm.Field name="roles">
                                 {field => (
-                                  <Select
-                                    fullWidth
+                                  <AdminRolesSelect
+                                    allowMultipleRoles={
+                                      config.allowMultipleRoles
+                                    }
                                     isDisabled={
                                       isSelf || !canSetRole.data?.success
                                     }
-                                    selectionMode={
-                                      config.allowMultipleRoles
-                                        ? 'multiple'
-                                        : 'single'
-                                    }
+                                    label={config.localization.role}
+                                    onChange={field.handleChange}
+                                    roles={config.roles}
                                     value={field.state.value}
-                                    variant="secondary"
-                                    onChange={keys => {
-                                      const next = (
-                                        Array.isArray(keys)
-                                          ? keys
-                                          : keys === null
-                                            ? []
-                                            : [keys]
-                                      ).map(String)
-                                      if (next.length)
-                                        field.handleChange(
-                                          config.allowMultipleRoles
-                                            ? next
-                                            : next.slice(0, 1)
-                                        )
-                                    }}>
-                                    <Label>{config.localization.role}</Label>
-                                    <Select.Trigger>
-                                      <Select.Value />
-                                      <Select.Indicator />
-                                    </Select.Trigger>
-                                    <Select.Popover>
-                                      <ListBox
-                                        selectionMode={
-                                          config.allowMultipleRoles
-                                            ? 'multiple'
-                                            : 'single'
-                                        }>
-                                        {config.roles.map(item => (
-                                          <ListBox.Item
-                                            id={item}
-                                            key={item}
-                                            textValue={item}>
-                                            {item}
-                                            <ListBox.ItemIndicator />
-                                          </ListBox.Item>
-                                        ))}
-                                      </ListBox>
-                                    </Select.Popover>
-                                  </Select>
+                                  />
                                 )}
                               </profileForm.Field>
                               {configuredUserFields.map(configuredField => (

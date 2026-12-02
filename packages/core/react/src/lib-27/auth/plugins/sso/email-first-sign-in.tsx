@@ -52,7 +52,7 @@ import {
 } from '../../auth-form'
 import { FieldSeparator } from '../../field-separator'
 import { useSignInContinuation } from '../../lib/use-sign-in-continuation'
-import { validateAuthPassword } from '../../password-validation'
+import { getAuthPasswordValidators } from '../../password-validation'
 import { ProviderButtons, type SocialLayout } from '../../provider-buttons'
 import { ReauthenticationNotice } from '../../reauthentication'
 
@@ -220,14 +220,10 @@ const renderEmailFirstSignInCard = ({
                 serverErrorMessage={localization.errors.generic}>
                 <form.AppField
                   name="password"
-                  validators={{
-                    onChange: ({ value }) =>
-                      validateAuthPassword(
-                        value,
-                        emailAndPassword,
-                        localization.auth
-                      )
-                  }}>
+                  validators={getAuthPasswordValidators(
+                    emailAndPassword,
+                    localization.auth
+                  )}>
                   {field => (
                     <TextField
                       isInvalid={isAuthFormFieldInvalid(field.state.meta)}

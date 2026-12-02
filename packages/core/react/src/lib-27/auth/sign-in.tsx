@@ -20,7 +20,6 @@ import {
 import {
   Card,
   type CardProps,
-  Checkbox,
   Description,
   Input,
   Label,
@@ -32,7 +31,7 @@ import {
 import { isAuthFormFieldInvalid, useAuthForm } from './auth-form'
 import { FieldSeparator } from './field-separator'
 import { useSignInContinuation } from './lib/use-sign-in-continuation'
-import { validateAuthPassword } from './password-validation'
+import { getAuthPasswordValidators } from './password-validation'
 import { LastUsedBadge } from './plugins/last-login-method/last-used-badge'
 import { ProviderButtons, type SocialLayout } from './provider-buttons'
 import { ReauthenticationNotice } from './reauthentication'
@@ -225,14 +224,10 @@ export const SignIn = ({
 
               <form.AppField
                 name="password"
-                validators={{
-                  onChange: ({ value }) =>
-                    validateAuthPassword(
-                      value,
-                      emailAndPassword,
-                      localization.auth
-                    )
-                }}>
+                validators={getAuthPasswordValidators(
+                  emailAndPassword,
+                  localization.auth
+                )}>
                 {field => (
                   <field.AuthFormPasswordField
                     autoComplete={withPasskeyAutoFill(
@@ -255,22 +250,11 @@ export const SignIn = ({
               {emailAndPassword?.rememberMe && (
                 <form.AppField name="rememberMe">
                   {field => (
-                    <Checkbox
-                      name={field.name}
+                    <field.AuthFormRememberMe
                       isDisabled={isPending}
-                      isSelected={field.state.value}
-                      onChange={field.handleChange}
-                      variant={
-                        variant === 'transparent' ? 'primary' : 'secondary'
-                      }>
-                      <Checkbox.Content>
-                        <Checkbox.Control>
-                          <Checkbox.Indicator />
-                        </Checkbox.Control>
-
-                        {localization.auth.rememberMe}
-                      </Checkbox.Content>
-                    </Checkbox>
+                      label={localization.auth.rememberMe}
+                      variant={variant}
+                    />
                   )}
                 </form.AppField>
               )}

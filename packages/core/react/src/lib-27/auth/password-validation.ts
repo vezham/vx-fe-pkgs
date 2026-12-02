@@ -19,3 +19,11 @@ export const validateAuthPassword = (
     ),
     requiredMessage: localization.fieldRequired
   })
+
+export const getAuthPasswordValidators = (
+  limits: Parameters<typeof validateAuthPassword>[1],
+  localization: Parameters<typeof validateAuthPassword>[2]
+) => ({
+  onChange: ({ value }: { value: string }) =>
+    validateAuthPassword(value, limits, localization)
+})

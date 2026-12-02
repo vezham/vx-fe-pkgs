@@ -23,7 +23,10 @@ import {
 
 import { isAuthFormFieldInvalid, useAuthForm } from './auth-form'
 import { PasswordStrengthMeter } from './password-strength-meter'
-import { validateAuthPassword } from './password-validation'
+import {
+  getAuthPasswordValidators,
+  validateAuthPassword
+} from './password-validation'
 
 export type ResetPasswordProps = {
   className?: string
@@ -115,14 +118,10 @@ export const ResetPassword = ({ className, variant }: ResetPasswordProps) => {
           <form.AuthFormRoot className="flex flex-col gap-4">
             <form.AppField
               name="password"
-              validators={{
-                onChange: ({ value }) =>
-                  validateAuthPassword(
-                    value,
-                    emailAndPassword,
-                    localization.auth
-                  )
-              }}>
+              validators={getAuthPasswordValidators(
+                emailAndPassword,
+                localization.auth
+              )}>
               {field => {
                 const isInvalid =
                   isAuthFormFieldInvalid(field.state.meta) || isCompromised

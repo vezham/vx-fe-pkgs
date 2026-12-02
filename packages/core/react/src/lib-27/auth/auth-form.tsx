@@ -26,6 +26,7 @@ import {
   Alert,
   Button,
   type CardProps,
+  Checkbox,
   Description,
   FieldError,
   Form,
@@ -300,6 +301,33 @@ const AuthFormPasswordField = ({
   )
 }
 
+const AuthFormRememberMe = ({
+  isDisabled,
+  label,
+  variant
+}: {
+  isDisabled: boolean
+  label: string
+  variant?: CardProps['variant']
+}) => {
+  const field = useFieldContext<boolean>()
+  return (
+    <Checkbox
+      name={field.name}
+      isDisabled={isDisabled}
+      isSelected={field.state.value}
+      onChange={field.handleChange}
+      variant={variant === 'transparent' ? 'primary' : 'secondary'}>
+      <Checkbox.Content>
+        <Checkbox.Control>
+          <Checkbox.Indicator />
+        </Checkbox.Control>
+        {label}
+      </Checkbox.Content>
+    </Checkbox>
+  )
+}
+
 const AuthFormSubmitButton = ({
   children,
   isDisabled,
@@ -365,6 +393,7 @@ export const { useAppForm: useAuthForm } = createFormHook({
     AuthFormAdditionalField,
     AuthFormFieldError,
     AuthFormPasswordField,
+    AuthFormRememberMe,
     AuthFormTextField
   },
   fieldContext,

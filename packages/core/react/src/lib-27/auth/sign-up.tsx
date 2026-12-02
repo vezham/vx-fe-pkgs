@@ -42,7 +42,10 @@ import {
 } from './auth-form'
 import { FieldSeparator } from './field-separator'
 import { PasswordStrengthMeter } from './password-strength-meter'
-import { validateAuthPassword } from './password-validation'
+import {
+  getAuthPasswordValidators,
+  validateAuthPassword
+} from './password-validation'
 import { ProviderButtons, type SocialLayout } from './provider-buttons'
 
 export type SignUpProps = {
@@ -560,14 +563,10 @@ export const SignUp = ({
 
               <form.AppField
                 name="password"
-                validators={{
-                  onChange: ({ value }) =>
-                    validateAuthPassword(
-                      value,
-                      emailAndPassword,
-                      localization.auth
-                    )
-                }}>
+                validators={getAuthPasswordValidators(
+                  emailAndPassword,
+                  localization.auth
+                )}>
                 {field => (
                   <SignUpPasswordField
                     field={field}
