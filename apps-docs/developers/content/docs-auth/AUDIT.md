@@ -41,12 +41,13 @@ the package notices record the original adapted version and revision.
   including Auth demo registration and documented prop/source checks. This is
   not a substitute for testing each server-backed authentication flow.
 - The ten locally refactored email templates were rendered alongside the
-  reviewed upstream source with minimal, populated, zero-expiration, and
-  localized light/dark-logo inputs. Text and link destinations matched in all
-  40 cases. A subsequent structure and attribute comparison found a missing
-  footer margin reset in five templates; it was restored. The same 40 cases
-  then matched after normalizing class and inline-declaration order. This does
-  not establish CSS cascade or visual parity.
+  reviewed upstream source with minimal, populated, zero-expiration,
+  localized light/dark-logo, and custom color/class inputs. Text, links,
+  structure, generated style blocks, and inline declarations matched in all
+  50 cases after normalizing class order, style-block whitespace, and
+  margin/padding shorthand in declaration order. This comparison found and
+  restored a footer margin reset in five templates. It does not establish
+  browser-wide CSS cascade or visual parity.
 - All 55 checked repository source URLs resolve to paths in this workspace, and
   all 74 checked internal Auth Markdown links resolve to local content routes. Upstream
   attribution remains in the adapted example sources and license notices.
