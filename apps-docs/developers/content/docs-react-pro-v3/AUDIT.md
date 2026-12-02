@@ -22,6 +22,12 @@ control adapters, renamed helper props, type-only imports, equivalent default
 props, and text expressed through `children`. This comparison does not prove
 equivalent behavior for every control.
 
+Subsequent focused tests verified that the default and With Ripple examples
+apply selected ripple props across their buttons, and that both outer sections
+of the Developer Settings example receive the selected Item Card Group layout.
+The generated source reflects those selections. These tests do not establish
+visual parity.
+
 The developers test and typecheck targets passed (1,609 tests). The final
 picker control and registry audit passed their focused tests. The production app
 was rebuilt without the Nx cache against the previously clean-built dependencies

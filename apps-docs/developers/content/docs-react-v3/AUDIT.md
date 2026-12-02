@@ -82,6 +82,13 @@ was unavailable during this review.
 The earlier resource-chip, line-number, spacing, and expand/collapse fixes remain
 part of the shared documentation presentation.
 
+Subsequent control reviews corrected partial updates in the Avatar, Badge,
+Button Group, Keyboard, Separator, Typography, Color Picker, and Simple Toast
+examples. Their focused regression tests check the affected instances and
+generated source; mixed comparison values remain unchanged until selected.
+The shared control-default audit also passed after these changes. These checks
+do not replace visual browser verification.
+
 ## Remaining differences from the upstream site
 
 - Chinese routes intentionally reuse English content and demos, as requested.
