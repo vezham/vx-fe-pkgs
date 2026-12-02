@@ -118,6 +118,14 @@ import type {
   TooltipProps,
   TypographyProps
 } from '@vezham/react-v3'
+import type {
+  AuthProps,
+  ForgotPasswordProps,
+  ResetPasswordProps,
+  SignInProps,
+  SignUpProps,
+  VerifyEmailProps
+} from '@vezham/react/auth'
 import type { BrandProps } from '@vezham/react/components/brand'
 import type { InstallTabsProps } from '@vezham/react/components/install-tabs'
 import type { VideoPlayerProps } from '@vezham/react/components/video-player'
@@ -2303,6 +2311,34 @@ const textContentControls = (initial: string) =>
     children: { type: 'string', initial }
   })
 
+const authRecoveryControls = defineControls<ForgotPasswordProps>()({
+  variant: {
+    type: 'enum',
+    options: ['default', 'secondary', 'tertiary', 'transparent'],
+    default: 'default'
+  }
+})
+
+const authSignInControls = defineControls<SignInProps>()({
+  ...authRecoveryControls,
+  socialLayout: {
+    type: 'enum',
+    options: ['auto', 'horizontal', 'vertical', 'grid'],
+    default: 'auto'
+  },
+  socialPosition: {
+    type: 'enum',
+    options: ['top', 'bottom'],
+    default: 'bottom'
+  }
+})
+const authSignUpControls = defineControls<SignUpProps>()(authSignInControls)
+const authRouterControls = defineControls<AuthProps>()(authSignInControls)
+const authResetControls =
+  defineControls<ResetPasswordProps>()(authRecoveryControls)
+const authVerifyControls =
+  defineControls<VerifyEmailProps>()(authRecoveryControls)
+
 const widgetUsageControls = defineControls<WidgetProps>()({
   className: { type: 'string', initial: 'w-full max-w-[520px]' }
 })
@@ -2311,6 +2347,30 @@ export const additionalControls: Record<
   string,
   { controls: DemoControls; source: () => Promise<{ default: string }> }
 > = {
+  'react-auth-auth': {
+    controls: authRouterControls,
+    source: () => import('@src/demos/react/auth/auth.tsx?raw')
+  },
+  'react-auth-sign-in': {
+    controls: authSignInControls,
+    source: () => import('@src/demos/react/auth/sign-in.tsx?raw')
+  },
+  'react-auth-sign-up': {
+    controls: authSignUpControls,
+    source: () => import('@src/demos/react/auth/sign-up.tsx?raw')
+  },
+  'react-auth-forgot-password': {
+    controls: authRecoveryControls,
+    source: () => import('@src/demos/react/auth/forgot-password.tsx?raw')
+  },
+  'react-auth-reset-password': {
+    controls: authResetControls,
+    source: () => import('@src/demos/react/auth/reset-password.tsx?raw')
+  },
+  'react-auth-verify-email': {
+    controls: authVerifyControls,
+    source: () => import('@src/demos/react/auth/verify-email.tsx?raw')
+  },
   'description-basic': {
     controls: textContentControls(
       "We'll never share your email with anyone else."

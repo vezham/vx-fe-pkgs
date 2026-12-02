@@ -32,7 +32,7 @@ import {
   setControlValue
 } from './demo-controls'
 import { IsolatedFrame } from './isolated-frame'
-import { LivePreviewSource, PreviewSource } from './source'
+import { PreviewSource } from './source'
 
 const demos = { ...ossDemos, ...proDemos, ...reactDemos }
 
@@ -323,14 +323,16 @@ const ComponentPreviewContent = ({
           id="code"
           shouldForceMount
           className="m-0 min-w-0 p-0 data-[inert]:hidden">
-          {codeVisited &&
-            (controls && source?.name === name ? (
-              <LivePreviewSource
-                code={renderDemoSource(source.code, controls, values)}
-              />
-            ) : (
-              <PreviewSource>{children}</PreviewSource>
-            ))}
+          {codeVisited && (
+            <PreviewSource
+              liveCode={
+                controls && source?.name === name
+                  ? renderDemoSource(source.code, controls, values)
+                  : undefined
+              }>
+              {children}
+            </PreviewSource>
+          )}
         </Tabs.Panel>
       </Tabs>
     </div>

@@ -2148,6 +2148,40 @@ const pages = {
 } as const
 
 describe('preview controls', () => {
+  it.each([
+    'auth',
+    'sign-in',
+    'sign-up',
+    'forgot-password',
+    'reset-password',
+    'verify-email'
+  ])('exposes documented auth props and valid source for %s', async name => {
+    const control = additionalControls[`react-auth-${name}`]
+    const markdown = readFileSync(
+      join(
+        process.cwd(),
+        'content/docs-auth/web/components/auth',
+        `${name}.mdx`
+      ),
+      'utf8'
+    )
+    const props = markdown.split('## Props')[1]
+    expect(props).toBeDefined()
+    for (const key of Object.keys(control.controls))
+      expect(props).toContain(`\`${key}\``)
+    const source = (await control.source()).default
+    const values = Object.fromEntries(
+      Object.entries(control.controls).map(([key, item]) => [
+        key,
+        item.type === 'enum' && Array.isArray(item.options)
+          ? item.options.find(option => option !== item.default)
+          : undefined
+      ])
+    )
+    const code = renderDemoSource(source, control.controls, values)
+    expect(code).not.toContain('{...props}')
+    expect(syntaxErrors(code, name)).toEqual([])
+  })
   it('keeps nested render-function props in generated JSX', () => {
     const code = renderDemoSource(
       'export function Demo(props: Props) { return <Separator {...props} render={(renderProps) => <div {...renderProps} />} />; }',

@@ -116,7 +116,13 @@ const PreviewCodeBlock = ({
   )
 }
 
-export const LivePreviewSource = ({ code }: { code: string }) => {
+export const LivePreviewSource = ({
+  code,
+  isTabbed = false
+}: {
+  code: string
+  isTabbed?: boolean
+}) => {
   const [highlighted, setHighlighted] = useState<{
     code: string
     html: string
@@ -148,6 +154,7 @@ export const LivePreviewSource = ({ code }: { code: string }) => {
   })
   return (
     <PreviewCodeBlock
+      isTabbed={isTabbed}
       highlightedHtml={
         highlighted?.code === code ? highlighted.html : undefined
       }>
@@ -178,12 +185,20 @@ const flattenSource = (children: ReactNode, prefix = ''): ReactNode[] =>
     ]
   })
 
-export const PreviewSource = ({ children }: { children?: ReactNode }) => {
+export const PreviewSource = ({
+  children,
+  liveCode
+}: {
+  children?: ReactNode
+  liveCode?: string
+}) => {
   const nodes = flattenSource(children)
   const files = nodes.filter(
     (child): child is ReactElement<ComponentProps<typeof CodeBlock>> =>
       isValidElement(child)
   )
+
+  if (files.length < 2 && liveCode) return <LivePreviewSource code={liveCode} />
 
   if (files.length < 2)
     return nodes.map(child =>
@@ -216,17 +231,21 @@ export const PreviewSource = ({ children }: { children?: ReactNode }) => {
             </Tabs.List>
           </Tabs.ListContainer>
         </div>
-        {files.map(file => (
+        {files.map((file, index) => (
           <Tabs.Panel
             key={file.key}
             id={`file-${file.key}`}
             className="m-0 min-w-0 p-0">
-            <PreviewCodeBlock
-              {...file.props}
-              title={undefined}
-              icon={undefined}
-              isTabbed
-            />
+            {index === 0 && liveCode ? (
+              <LivePreviewSource code={liveCode} isTabbed />
+            ) : (
+              <PreviewCodeBlock
+                {...file.props}
+                title={undefined}
+                icon={undefined}
+                isTabbed
+              />
+            )}
           </Tabs.Panel>
         ))}
       </Tabs>

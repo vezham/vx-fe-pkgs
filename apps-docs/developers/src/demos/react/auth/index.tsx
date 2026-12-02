@@ -6,9 +6,9 @@ const withProvider =
       import('./demo-provider'),
       load()
     ])
-    const WrappedDemo = () => (
+    const WrappedDemo = (props: Record<string, unknown>) => (
       <DemoProvider authenticated={authenticated}>
-        <Demo />
+        <Demo {...props} />
       </DemoProvider>
     )
     return WrappedDemo

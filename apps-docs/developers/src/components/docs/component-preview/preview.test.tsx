@@ -1077,6 +1077,41 @@ describe('local component previews', () => {
     expect(example.queryByText('This preview could not load.')).toBeNull()
   }, 20_000)
 
+  it('applies auth controls while retaining the setup file tabs', async () => {
+    const data = await createPlatformDocsLoader('auth')({
+      params: { platform: 'web', _splat: 'components/auth/sign-in' }
+    })
+    const page = getPlatformDocs('web', 'auth').getPage(data.path)
+    if (!page) throw new Error('Missing Sign In documentation')
+    await page.load()
+    const MDX = page.body
+    const { container } = render(
+      <Suspense fallback={<p>Loading documentation…</p>}>
+        <MDX components={getMDXComponents()} />
+      </Suspense>
+    )
+    await act(() => vi.dynamicImportSettled())
+    const element = container.querySelector(
+      '[data-component-preview="react-auth-sign-in"]'
+    )
+    if (!(element instanceof HTMLElement)) throw new Error('Missing preview')
+    const example = within(element)
+    await example.findByRole('button', { name: 'Sign In' })
+    fireEvent.click(example.getByRole('button', { name: 'Show controls' }))
+    fireEvent.click(example.getByRole('button', { name: /variant/ }))
+    fireEvent.click(await screen.findByRole('option', { name: 'secondary' }))
+    await waitFor(() =>
+      expect(element.querySelector('.card--secondary')).not.toBeNull()
+    )
+    fireEvent.click(example.getByRole('tab', { name: 'Code' }))
+    expect(example.getByRole('tablist', { name: 'Source files' })).toBeVisible()
+    await waitFor(() =>
+      expect(
+        example.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('variant="secondary"')
+    )
+  }, 20_000)
+
   it('keeps the reset token inside the isolated password-reset example URL', async () => {
     render(<ComponentPreview name="react-auth-reset-password" />)
     expect(await screen.findByTitle('ResetPassword example')).toHaveAttribute(
