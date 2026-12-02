@@ -1,0 +1,21 @@
+# Better Auth UI synchronization
+
+Reviewed on 2026-12-02 against the Better Auth UI `main` branch at
+`1690f0d666b3702eaa180d63c0e937096e8d6b9a`. The checked-out revision matched
+the remote branch when reviewed. The implementation is maintained locally;
+the package notices record the original adapted version and revision.
+
+- The upstream component and plugin documentation names are represented in the
+  Web collection: 31 component names and 23 plugin names. Local navigation
+  groups those pages for Vezham Auth.
+- All 54 registered auth examples have preview controls for selected documented,
+  editable props. The settings, organization, email, and plugin examples keep
+  their local mock providers; controls are forwarded through those wrappers.
+- Multi-file examples retain their filename tabs while the first file reflects
+  control changes. The email controls update the rendered email preview.
+- The developers test suite and typecheck passed after the auth controls were
+  added. A registry test checks that newly registered auth examples also have
+  controls; the control tests check documented props and generated code.
+
+This is a comparison of documentation coverage and the reviewed upstream
+revision, not proof that the mock preview reproduces every server integration.

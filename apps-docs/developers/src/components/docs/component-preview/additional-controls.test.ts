@@ -8,7 +8,8 @@ import { demos as ossDemos } from '../../../demos/heroui/index'
 import { authDemos } from '../../../demos/react/auth/index'
 import { reactDemos } from '../../../demos/react/index'
 import { additionalControls } from './additional-controls'
-import { renderDemoSource } from './demo-controls'
+import { getInitialControlValues, renderDemoSource } from './demo-controls'
+import { exampleControlDefaults } from './example-control-defaults'
 
 const syntaxErrors = (source: string, name: string) => {
   const file = ts.createSourceFile(
@@ -2411,6 +2412,42 @@ describe('preview controls', () => {
     const code = renderDemoSource(source, control.controls, values)
     expect(code).not.toContain('{...props}')
     expect(syntaxErrors(code, name)).toEqual([])
+  })
+  it('prints the compact file list status without an unbound control parameter', async () => {
+    const entry = additionalControls['pro-drop-zone-compact-file-list']
+    const source = (await entry.source()).default
+    for (const status of [undefined, 'failed'] as const) {
+      const code = renderDemoSource(source, entry.controls, { status })
+      expect(code).not.toContain('props.status')
+      expect(code).not.toContain('{...props}')
+      expect(syntaxErrors(code, 'compact-file-list')).toEqual([])
+      if (status) expect(code).toContain('status="failed"')
+    }
+  })
+  it('uses each example’s explicit value as the control reset value', async () => {
+    for (const [name, defaults] of Object.entries(exampleControlDefaults)) {
+      const entry = additionalControls[name]
+      expect(entry).toBeDefined()
+      for (const [prop, value] of Object.entries(defaults)) {
+        expect(entry.controls[prop]).toBeDefined()
+        expect(getInitialControlValues(entry.controls)[prop]).toBe(value)
+      }
+    }
+    const entry = additionalControls['pro-area-chart-stacked']
+    const source = (await entry.source()).default
+    expect(renderDemoSource(source, entry.controls, { height: 300 })).toContain(
+      'height={300}'
+    )
+    expect(renderDemoSource(source, entry.controls, { height: 240 })).toContain(
+      'height={240}'
+    )
+  })
+  it('preserves icon helper props in the linked accounts example', async () => {
+    const entry = additionalControls['pro-item-card-group-linked-accounts']
+    const source = (await entry.source()).default
+    const code = renderDemoSource(source, entry.controls, { layout: 'list' })
+    expect(code.match(/\{\.\.\.svgProps\}/g)).toHaveLength(5)
+    expect(code).toContain('layout="list"')
   })
   it('keeps nested render-function props in generated JSX', () => {
     const code = renderDemoSource(

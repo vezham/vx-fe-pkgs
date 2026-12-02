@@ -207,6 +207,7 @@ import {
 } from '@src/demos/heroui/controls'
 
 import { type DemoControls, defineControls } from './demo-controls'
+import { exampleControlDefaults } from './example-control-defaults'
 
 const accordionControls = defineControls<AccordionProps>()({
   variant: {
@@ -2142,6 +2143,10 @@ const itemCardGroupExtraControls = defineControls<ItemCardGroupProps>()({
   layout: { type: 'enum', options: ['list', 'grid'], default: 'list' }
 })
 
+const itemCardGroupGridControls = defineControls<ItemCardGroupProps>()({
+  layout: { type: 'enum', options: ['list', 'grid'], default: 'grid' }
+})
+
 const itemCardExtraControls = defineControls<ItemCardProps>()({
   variant: {
     type: 'enum',
@@ -2527,7 +2532,7 @@ const widgetUsageControls = defineControls<WidgetProps>()({
   className: { type: 'string', initial: 'w-full max-w-[520px]' }
 })
 
-export const additionalControls: Record<
+const registeredControls: Record<
   string,
   { controls: DemoControls; source: () => Promise<{ default: string }> }
 > = {
@@ -3445,16 +3450,16 @@ export const additionalControls: Record<
       import('@src/demos/heroui-pro/item-card-group/developer-settings.tsx?raw')
   },
   'pro-item-card-group-grid': {
-    controls: itemCardGroupExtraControls,
+    controls: itemCardGroupGridControls,
     source: () => import('@src/demos/heroui-pro/item-card-group/grid.tsx?raw')
   },
   'pro-item-card-group-grid-three-columns': {
-    controls: itemCardGroupExtraControls,
+    controls: itemCardGroupGridControls,
     source: () =>
       import('@src/demos/heroui-pro/item-card-group/grid-three-columns.tsx?raw')
   },
   'pro-item-card-group-linked-accounts': {
-    controls: itemCardGroupExtraControls,
+    controls: itemCardGroupGridControls,
     source: () =>
       import('@src/demos/heroui-pro/item-card-group/linked-accounts.tsx?raw')
   },
@@ -7915,3 +7920,23 @@ export const additionalControls: Record<
     source: () => import('@src/demos/heroui-pro/chat-source/default.tsx?raw')
   }
 }
+
+// vx-bot/NOTE: Reset restores explicit example values; selecting the component
+// vx-bot/NOTE: default still overrides an example's explicit prop.
+export const additionalControls = Object.fromEntries(
+  Object.entries(registeredControls).map(([name, entry]) => {
+    const defaults = exampleControlDefaults[name]
+    if (!defaults) return [name, entry]
+    const controls = { ...entry.controls }
+    for (const [prop, value] of Object.entries(defaults)) {
+      const control = controls[prop]
+      if (control)
+        controls[prop] = {
+          ...control,
+          default: value,
+          initial: value
+        } as typeof control
+    }
+    return [name, { ...entry, controls }]
+  })
+) as typeof registeredControls

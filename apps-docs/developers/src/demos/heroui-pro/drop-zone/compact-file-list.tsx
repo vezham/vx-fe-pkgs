@@ -59,6 +59,37 @@ const initialFiles = [
   },
 ];
 
+function FileDetails({file, status}: {file: (typeof initialFiles)[number]; status?: "uploading" | "complete" | "failed"}) {
+  return (
+              <DropZone.FileInfo>
+                <DropZone.FileName>{file.name}</DropZone.FileName>
+                <DropZone.FileMeta>
+                  {formatFileSize(file.size)}
+                  {(status ?? file.status) === "uploading" && (
+                    <>
+                      {" | "}
+                      <CloudArrowUpIn className="inline size-3 align-[-1px]" /> {file.progress}%
+                    </>
+                  )}
+                  {(status ?? file.status) === "complete" && (
+                    <>
+                      {" | "}
+                      <CircleCheckFill className="text-success inline size-3 align-[-1px]" /> 100%
+                    </>
+                  )}
+                </DropZone.FileMeta>
+                {(status ?? file.status) === "failed" && (
+                  <>
+                    <DropZone.FileMeta>Something went wrong, please retry</DropZone.FileMeta>
+                    <Button className="mt-2 -ml-1" size="sm" variant="danger-soft">
+                      Try again
+                    </Button>
+                  </>
+                )}
+              </DropZone.FileInfo>
+  );
+}
+
 export function CompactFileList(props: {status?: "uploading" | "complete" | "failed"}) {
   const [files, setFiles] = useState(initialFiles);
 
@@ -82,32 +113,7 @@ export function CompactFileList(props: {status?: "uploading" | "complete" | "fai
           return (
             <DropZone.FileItem key={file.id} status={file.status} {...props}>
               <DropZone.FileFormatIcon color={getFormatColor(ext.toLowerCase())} format={ext} />
-              <DropZone.FileInfo>
-                <DropZone.FileName>{file.name}</DropZone.FileName>
-                <DropZone.FileMeta>
-                  {formatFileSize(file.size)}
-                  {(props.status ?? file.status) === "uploading" && (
-                    <>
-                      {" | "}
-                      <CloudArrowUpIn className="inline size-3 align-[-1px]" /> {file.progress}%
-                    </>
-                  )}
-                  {(props.status ?? file.status) === "complete" && (
-                    <>
-                      {" | "}
-                      <CircleCheckFill className="text-success inline size-3 align-[-1px]" /> 100%
-                    </>
-                  )}
-                </DropZone.FileMeta>
-                {(props.status ?? file.status) === "failed" && (
-                  <>
-                    <DropZone.FileMeta>Something went wrong, please retry</DropZone.FileMeta>
-                    <Button className="mt-2 -ml-1" size="sm" variant="danger-soft">
-                      Try again
-                    </Button>
-                  </>
-                )}
-              </DropZone.FileInfo>
+              <FileDetails file={file} {...props} />
               <DropZone.FileRemoveTrigger
                 aria-label={`Remove ${file.name}`}
                 onPress={() => handleRemove(file.id)}

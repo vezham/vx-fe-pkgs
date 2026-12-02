@@ -212,10 +212,9 @@ const protectRenderCallbackProps = (source: string) => {
     }
     if (depth !== 0) continue
     const expression = code.slice(start, end + 1)
-    const protectedExpression = expression.replaceAll(
-      PROPS_SPREAD,
-      SHADOWED_PROPS_SPREAD
-    )
+    const protectedExpression = expression
+      .split(PROPS_SPREAD)
+      .join(SHADOWED_PROPS_SPREAD)
     code = code.slice(0, start) + protectedExpression + code.slice(end + 1)
     pattern.lastIndex = start + protectedExpression.length
   }
@@ -276,7 +275,8 @@ export const renderDemoSource = (
   }
 
   return code
-    .replaceAll(SHADOWED_PROPS_SPREAD, PROPS_SPREAD)
+    .split(SHADOWED_PROPS_SPREAD)
+    .join(PROPS_SPREAD)
     .replace(/\n{3,}/g, '\n\n')
     .trim()
 }
