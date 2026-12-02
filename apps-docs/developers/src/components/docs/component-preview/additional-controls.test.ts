@@ -2433,6 +2433,16 @@ describe('preview controls', () => {
     expect(code).not.toContain('{...props}')
     expect(syntaxErrors(code, 'nested-jsx')).toEqual([])
   })
+  it('preserves props belonging to a shadowing render callback', () => {
+    const source =
+      'export function Demo(props: Props) { return <Button {...props} render={(props) => <button {...props} />} />; }'
+    const controls = { isDisabled: { type: 'boolean' as const } }
+    const code = renderDemoSource(source, controls, { isDisabled: true })
+    expect(code).toContain('isDisabled')
+    expect(code).toContain('render={(props) => <button {...props} />}')
+    expect(code).not.toContain('__previewShadowedProps')
+    expect(syntaxErrors(code, 'shadowed-render-props')).toEqual([])
+  })
   it('prints control changes on each item in a comparison example', () => {
     const code = renderDemoSource(
       'export function Demo(props: Props) { return <><Button {...props}>One</Button><Button {...props}>Two</Button></>; }',
@@ -2522,7 +2532,8 @@ describe('preview controls', () => {
         additionalControls[demo].controls,
         {}
       )
-      expect(generated).not.toContain('{...props}')
+      if (!/render\s*=\s*\{\s*(?:\(\s*props\b|props\s*=>)/.test(generated))
+        expect(generated).not.toContain('{...props}')
       expect(generated).not.toMatch(/^\s*\.\.\.props,?\s*$/m)
       expect(generated).not.toMatch(
         /export\s+(?:default\s+)?function\s+\w+\(\s*props\s*:/

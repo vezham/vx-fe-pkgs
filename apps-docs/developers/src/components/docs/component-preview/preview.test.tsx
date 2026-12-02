@@ -64,6 +64,53 @@ afterEach(() => {
 })
 
 describe('local component previews', () => {
+  it('keeps render callback props in the displayed example', async () => {
+    render(<ComponentPreview name="checkbox-render-function" />)
+    await act(() => vi.dynamicImportSettled())
+    fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('{...props}')
+    )
+  }, 20_000)
+  it('lets range-calendar controls override a documented initial weekday', async () => {
+    const { container } = render(
+      <ComponentPreview name="range-calendar-default-value" />
+    )
+    await act(() => vi.dynamicImportSettled())
+    const firstDay = () =>
+      container.querySelector('[data-slot="range-calendar-header-cell"]')
+    await waitFor(() => expect(firstDay()).not.toBeNull())
+    const initialFirstDay = firstDay()?.textContent
+    fireEvent.click(screen.getByRole('button', { name: 'Show controls' }))
+    fireEvent.click(screen.getByRole('button', { name: /firstDayOfWeek/ }))
+    fireEvent.click(await screen.findByRole('option', { name: 'sun' }))
+    await waitFor(() =>
+      expect(firstDay()?.textContent).not.toBe(initialFirstDay)
+    )
+    fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('firstDayOfWeek="sun"')
+    )
+  }, 20_000)
+
+  it('leaves locale-dependent range-calendar weekdays unset initially', async () => {
+    render(<ComponentPreview name="range-calendar-international-calendar" />)
+    await act(() => vi.dynamicImportSettled())
+    fireEvent.click(screen.getByRole('button', { name: 'Show controls' }))
+    expect(
+      screen.getByRole('button', { name: /firstDayOfWeek/ })
+    ).toHaveTextContent('Default')
+    fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).not.toHaveTextContent('firstDayOfWeek=')
+    )
+  }, 20_000)
   it('preserves the original meter values until the comparison is changed', async () => {
     render(<ComponentPreview name="meter-sizes" />)
     await act(() => vi.dynamicImportSettled())

@@ -26,7 +26,6 @@ export function Invalid(props: Partial<Pick<RangeCalendarProps, "firstDayOfWeek"
       <RangeCalendar
         {...props}
         aria-label="Trip dates"
-        firstDayOfWeek="mon"
         isInvalid={isInvalid}
         value={value}
         onChange={setValue}

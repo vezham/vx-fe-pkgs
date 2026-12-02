@@ -11,7 +11,6 @@ export function DefaultValue(props: Partial<Pick<RangeCalendarProps, "firstDayOf
       {...props}
       aria-label="Trip dates"
       defaultValue={{end: parseDate("2025-02-12"), start: parseDate("2025-02-03")}}
-      firstDayOfWeek="mon"
     >
       <RangeCalendar.Header>
         <RangeCalendar.Heading />

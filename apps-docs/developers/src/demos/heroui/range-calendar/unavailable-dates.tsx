@@ -24,7 +24,6 @@ export function UnavailableDates(props: Partial<Pick<RangeCalendarProps, "firstD
         {...props}
         aria-label="Trip dates"
         defaultValue={{end: now.add({days: 9}), start: now.add({days: 6})}}
-        firstDayOfWeek="mon"
         isDateUnavailable={isDateUnavailable}
       >
         <RangeCalendar.Header>

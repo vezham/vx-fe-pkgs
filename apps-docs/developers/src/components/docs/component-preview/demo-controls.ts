@@ -183,6 +183,44 @@ export const getChangedProps = (
 /** Prettier's default, so the printed tag reads well in the narrow code panel. */
 const PRINT_WIDTH = 80
 const PROPS_SPREAD = '{...props}'
+const SHADOWED_PROPS_SPREAD = '{...__previewShadowedProps}'
+
+// vx-bot/NOTE: Render callbacks may shadow the demo's control parameter. Their
+// vx-bot/NOTE: props belong to the component and must survive source generation.
+const protectRenderCallbackProps = (source: string) => {
+  const pattern =
+    /\brender\s*=\s*\{\s*(?:\(\s*props\s*(?:,[^)]*)?\)|props)\s*=>/g
+  let code = source
+  let match: RegExpExecArray | null
+  while ((match = pattern.exec(code))) {
+    const start = code.indexOf('{', match.index)
+    let depth = 0
+    let quote: string | undefined
+    let end = start
+    for (; end < code.length; end++) {
+      const char = code[end]
+      if (quote) {
+        if (char === '\\') end++
+        else if (char === quote) quote = undefined
+      } else if (char === '"' || char === "'" || char === '`') {
+        quote = char
+      } else if (char === '{') {
+        depth++
+      } else if (char === '}' && --depth === 0) {
+        break
+      }
+    }
+    if (depth !== 0) continue
+    const expression = code.slice(start, end + 1)
+    const protectedExpression = expression.replaceAll(
+      PROPS_SPREAD,
+      SHADOWED_PROPS_SPREAD
+    )
+    code = code.slice(0, start) + protectedExpression + code.slice(end + 1)
+    pattern.lastIndex = start + protectedExpression.length
+  }
+  return code
+}
 
 /** Builds the readable source for a controlled demo file. */
 export const renderDemoSource = (
@@ -190,7 +228,7 @@ export const renderDemoSource = (
   controls: DemoControls,
   values: DemoControlValues
 ): string => {
-  let code = source.trim()
+  let code = protectRenderCallbackProps(source.trim())
 
   // vx-bot/NOTE: `export function Basic(props: ButtonProps)` → `export function Basic()`
   let propsType: string | undefined
@@ -237,7 +275,10 @@ export const renderDemoSource = (
     code = removeUnusedTypeImport(code, name)
   }
 
-  return code.replace(/\n{3,}/g, '\n\n').trim()
+  return code
+    .replaceAll(SHADOWED_PROPS_SPREAD, PROPS_SPREAD)
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
 }
 
 const formatProp = (

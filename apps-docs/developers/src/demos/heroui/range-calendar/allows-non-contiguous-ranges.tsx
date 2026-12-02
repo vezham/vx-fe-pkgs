@@ -25,7 +25,6 @@ export function AllowsNonContiguousRanges(props: Partial<Pick<RangeCalendarProps
         allowsNonContiguousRanges
         aria-label="Trip dates"
         defaultValue={{end: now.add({days: 9}), start: now.add({days: 1})}}
-        firstDayOfWeek="mon"
         isDateUnavailable={isDateUnavailable}
       >
         <RangeCalendar.Header>

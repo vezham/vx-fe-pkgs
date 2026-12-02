@@ -32,7 +32,6 @@ export function CustomStyles(props: Partial<Pick<RangeCalendarProps, "firstDayOf
       aria-label="Hotel stay"
       className="w-63 rounded-xl border border-border/80 bg-surface p-3 shadow-sm ring-1 ring-success/10"
       defaultValue={{end: parseDate("2025-02-14"), start: parseDate("2025-02-08")}}
-      firstDayOfWeek="mon"
     >
       <RangeCalendar.Header className="px-0.5 pb-4">
         <RangeCalendar.Heading className="text-sm font-medium text-foreground" />

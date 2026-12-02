@@ -60,7 +60,6 @@ export function Controlled(props: Partial<Pick<RangeCalendarProps, "firstDayOfWe
       <RangeCalendar
         {...props}
         aria-label="Trip dates"
-        firstDayOfWeek="mon"
         focusedValue={focusedDate}
         value={value}
         onChange={setValue}

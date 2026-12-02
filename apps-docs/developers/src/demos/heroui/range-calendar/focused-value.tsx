@@ -16,7 +16,6 @@ export function FocusedValue(props: Partial<Pick<RangeCalendarProps, "firstDayOf
       <RangeCalendar
         {...props}
         aria-label="Trip dates"
-        firstDayOfWeek="mon"
         focusedValue={focusedDate}
         onFocusChange={setFocusedDate}
       >

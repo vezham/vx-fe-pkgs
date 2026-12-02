@@ -30,7 +30,7 @@ route rewrites and the conversion of upstream status icons to status metadata.
 | Custom MDX component names                 |                       23 |
 | Gallery tiles                              |  112 (73 Web, 39 Native) |
 
-The current audit reports one heading difference and 67 demo-source differences
+The current audit reports one heading difference and 58 demo-source differences
 after normalizing control injection. The heading difference includes the local
 `Typography.Prose` API table; demo differences include control-specific
 adaptations and still need individual behavioral review. No missing pages,
