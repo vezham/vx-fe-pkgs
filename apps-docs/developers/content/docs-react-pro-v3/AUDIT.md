@@ -22,8 +22,10 @@ control adapters, renamed helper props, type-only imports, equivalent default
 props, and text expressed through `children`. This comparison does not prove
 equivalent behavior for every control.
 
-The developers test and typecheck targets passed (1,598 tests), and a clean
-production app build passed after rebuilding stale workspace package artifacts.
+The developers test and typecheck targets passed (1,609 tests). A clean
+production app build passed before the latest demo-control changes, after
+rebuilding stale workspace package artifacts; it needs rerunning for those
+changes.
 The production preview returned HTTP 200 for representative Web and Native
 Pro pages. Browser interaction verification remains outstanding: the browser
 access host was unavailable during this review.

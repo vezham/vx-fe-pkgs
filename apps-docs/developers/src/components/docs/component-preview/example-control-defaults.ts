@@ -47,6 +47,7 @@ export const exampleControlDefaults: Record<string, DemoControlValues> = {
   'pro-drop-zone-max-size-limit': { multiple: true },
   'pro-drop-zone-multiple-files': { multiple: true },
   'pro-drop-zone-with-file-list': { multiple: true },
+  'pro-emoji-picker-sizes': { size: undefined },
   'pro-emoji-reaction-button-sizes': { size: undefined },
   'pro-floating-toc-left-aligned-bars': { placement: 'left' },
   'pro-floating-toc-left-placement': { placement: 'left' },

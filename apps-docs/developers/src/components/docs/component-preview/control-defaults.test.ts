@@ -57,6 +57,7 @@ describe('demo control defaults', () => {
   it('matches literal props in single-value examples', () => {
     const mismatches: string[] = []
     const overridden: string[] = []
+    const dynamicDefaults: string[] = []
     const sources = demoSources()
     let checked = 0
     for (const [name, relativePath] of sources) {
@@ -104,9 +105,19 @@ describe('demo control defaults', () => {
             for (const attribute of attributes.slice(0, spread)) {
               if (!ts.isJsxAttribute(attribute)) continue
               const prop = attribute.name.getText(source)
-              if (!controls[prop]) continue
+              const control = controls[prop]
+              if (!control) continue
               const value = literalValue(attribute)
-              if (value === undefined) continue
+              if (value === undefined) {
+                if (
+                  control.type === 'enum' &&
+                  control.default !== undefined &&
+                  attribute.initializer &&
+                  ts.isJsxExpression(attribute.initializer)
+                )
+                  dynamicDefaults.push(`${name}.${prop}`)
+                continue
+              }
               const observed =
                 values.get(prop) ?? new Set<boolean | number | string>()
               observed.add(value)
@@ -140,5 +151,6 @@ describe('demo control defaults', () => {
     expect(checked).toBeGreaterThan(100)
     expect(mismatches).toEqual([])
     expect(overridden).toEqual([])
+    expect(dynamicDefaults).toEqual([])
   }, 60_000)
 })

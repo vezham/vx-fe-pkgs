@@ -2466,6 +2466,15 @@ describe('preview controls', () => {
     expect(code).not.toContain('size={size}')
     expect(syntaxErrors(code, 'emoji-sizes')).toEqual([])
   })
+  it('prints the middle size in the emoji picker comparison', async () => {
+    const entry = additionalControls['pro-emoji-picker-sizes']
+    const source = (await entry.source()).default
+    expect(getInitialControlValues(entry.controls).size).toBeUndefined()
+    const code = renderDemoSource(source, entry.controls, { size: 'md' })
+    expect(code).toContain('size="md"')
+    expect(code).not.toContain('size={size}')
+    expect(syntaxErrors(code, 'emoji-picker-sizes')).toEqual([])
+  })
   it.each([
     ['pro-data-grid-sticky-header', 'stickyHeader'],
     ['pro-drop-zone-multiple-files', 'multiple'],
