@@ -99,8 +99,10 @@ the package notices record the original adapted version and revision.
 - The developers test suite passed all 1,651 tests on 2026-12-03; the
   typecheck also passed after the auth controls were added. A registry test checks that newly registered auth examples also have
   controls; the control tests check documented props and generated code.
-- A fresh Nx run of the Auth core and React suites passed 443 and 88 tests
-  respectively, including the React package's Chromium tests.
+- A fresh Nx run of the Auth core and React suites passed 443 and 89 tests
+  respectively, including the React package's Chromium tests. A repeat
+  upstream export comparison covered 306 core and 224 React source paths;
+  50,007 sampled pure-behavior cases matched.
 - The production app and dependencies were rebuilt without the Nx cache on
   2026-12-03. The Quick Start and Agent Auth documentation routes returned
   HTTP 200 from the production preview.
