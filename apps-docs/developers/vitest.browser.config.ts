@@ -7,6 +7,7 @@ import { defineConfig } from '@vezham/config/vitest/react'
 export default defineConfig({
   root: import.meta.dirname,
   resolve: { tsconfigPaths: true },
+  define: { 'process.env.NODE_ENV': JSON.stringify('test') },
   plugins: [tailwindcss(), react()],
   test: {
     globals: true,

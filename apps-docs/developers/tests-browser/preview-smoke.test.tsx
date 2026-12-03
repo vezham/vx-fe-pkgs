@@ -17,11 +17,24 @@ const representatives = (entries: Record<string, { file: string }>) => {
   }
   return [...found.values()]
 }
-const examples = [
+const representativeExamples = [
   ...representatives(heroDemos),
   ...representatives(proDemos),
   ...representatives(authDemos)
 ]
+const allExamples = [
+  ...Object.keys(heroDemos),
+  ...Object.keys(proDemos),
+  ...Object.keys(authDemos)
+].filter(name => !isolatedDemos[name])
+const offset = Number(import.meta.env.VITE_PREVIEW_SMOKE_OFFSET ?? 0)
+const limit = Number(
+  import.meta.env.VITE_PREVIEW_SMOKE_LIMIT ?? allExamples.length
+)
+const examples =
+  import.meta.env.VITE_PREVIEW_SMOKE_ALL === '1'
+    ? allExamples.slice(offset, offset + limit)
+    : representativeExamples
 
 afterEach(() => cleanup())
 
