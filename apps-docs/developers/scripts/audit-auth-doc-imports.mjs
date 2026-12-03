@@ -15,8 +15,15 @@ for (const file of files) {
   const markdown = await readFile(path.join(content, file), 'utf8')
   const propsSection = markdown.split(/^## Props\s*$/m)[1]?.split(/^## /m)[0]
   if (propsSection) {
-    const rows = [...propsSection.matchAll(/^\|\s*`([^`]+)`\s*\|/gm)].map(
-      match => match[1]
+    const tableRows = [...propsSection.matchAll(/^\|\s*`([^`]+)`\s*\|.*$/gm)]
+    const rows = tableRows.map(match => match[1])
+    const optional = Object.fromEntries(
+      tableRows.map(match => {
+        const required = match[0].match(/\|\s*(Yes|No)\s*\|/)
+        if (!required)
+          throw new Error(`${file}: missing required status for ${match[1]}`)
+        return [match[1], required[1] === 'No']
+      })
     )
     const types = [
       ...propsSection.matchAll(
@@ -27,7 +34,7 @@ for (const file of files) {
       throw new Error(`${file}: expected one imported props type for its table`)
     if (rows.length) {
       const [, symbol, module] = types[0]
-      propTables.push({ file, key: `${module}\0${symbol}`, rows })
+      propTables.push({ file, key: `${module}\0${symbol}`, rows, optional })
     }
   }
   for (const match of markdown.matchAll(
@@ -55,10 +62,15 @@ for (const file of files) {
               ? 'auth-ui-core/plugins'
               : 'react/auth/plugins'
         const key = `@vezham/${scope}/${plugin}\0${statement.name.text}`
-        const rows = statement.type.members
-          .filter(ts.isPropertySignature)
-          .map(member => member.name.getText(snippet))
-        pluginTypes.push({ file, key, rows })
+        const members = statement.type.members.filter(ts.isPropertySignature)
+        const rows = members.map(member => member.name.getText(snippet))
+        const optional = Object.fromEntries(
+          members.map(member => [
+            member.name.getText(snippet),
+            !!member.questionToken
+          ])
+        )
+        pluginTypes.push({ file, key, rows, optional })
         const locations = imports.get(key) ?? new Set()
         locations.add(file)
         imports.set(key, locations)
@@ -143,16 +155,22 @@ let propErrors = 0
 for (const statement of virtualSource.statements) {
   if (!ts.isTypeAliasDeclaration(statement)) continue
   const index = Number(statement.name.text.replace('AuthDocProps', ''))
-  const { file, rows } = [...propTables, ...pluginTypes][index]
+  const { file, rows, optional } = [...propTables, ...pluginTypes][index]
   const type = checker.getTypeAtLocation(statement.name)
-  const actual = checker
-    .getPropertiesOfType(type)
-    .map(property => property.name)
+  const properties = checker.getPropertiesOfType(type)
+  const actual = properties.map(property => property.name)
   const unknown = rows.filter(row => !actual.includes(row))
   const missing = actual.filter(property => !rows.includes(property))
-  if (unknown.length || missing.length) {
+  const requiredness = properties
+    .filter(
+      property =>
+        rows.includes(property.name) &&
+        !!(property.flags & ts.SymbolFlags.Optional) !== optional[property.name]
+    )
+    .map(property => property.name)
+  if (unknown.length || missing.length || requiredness.length) {
     console.error(
-      `${file}: unknown props [${unknown.join(', ')}]; missing props [${missing.join(', ')}]`
+      `${file}: unknown props [${unknown.join(', ')}]; missing props [${missing.join(', ')}]; incorrect requiredness [${requiredness.join(', ')}]`
     )
     propErrors++
   }

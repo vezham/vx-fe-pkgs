@@ -1582,13 +1582,16 @@ export const OrganizationDemo = () => {
 ```
 
 ```tsx title="OrganizationProps"
+import type { OrganizationView } from '@vezham/auth-ui-core/plugins/organization'
+import type { CardProps } from '@vezham/react-v3'
+
 type OrganizationProps = {
   className?: string
   hideNav?: boolean
   path?: string
   variant?: CardProps['variant']
   /** Built-in view name or a plugin-contributed organization tab id. */
-  view?: Organization.View | (string & {})
+  view?: OrganizationView | (string & {})
 }
 ```
 
