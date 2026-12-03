@@ -35,10 +35,12 @@ const NativeGalleryVideo = ({ page }: { page: GalleryPage }) => {
       />
     )
   const name = page.url.split('/').slice(-1)[0]
-  const videoName = componentGalleryMedia.nativeVideoNames[name] ?? name
-  // vx-bot/NOTE: Both upstream dark ScrollShadow URLs return 403; its light recording remains available.
-  const theme =
-    resolvedTheme === 'dark' && name !== 'scroll-shadow' ? 'dark' : 'light'
+  const theme = resolvedTheme === 'dark' ? 'dark' : 'light'
+  // vx-bot/NOTE: The upstream dark recording uses this spelling in its CDN filename.
+  const videoName =
+    name === 'scroll-shadow' && theme === 'dark'
+      ? 'scoll-shadow'
+      : (componentGalleryMedia.nativeVideoNames[name] ?? name)
   const src = `${componentGalleryMedia.nativeVideoBaseUrl}/${videoName}-docs-${theme}.mp4`
 
   return (

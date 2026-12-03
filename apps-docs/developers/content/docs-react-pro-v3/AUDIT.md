@@ -15,6 +15,8 @@ authenticated HeroUI React documentation service:
 - The Native version's previews use the light and dark recordings linked by
   the upstream catalog. Native component code remains reference code for
   `heroui-native-pro`, rather than a web-executable demo.
+- A HEAD availability check on 2026-12-03 returned HTTP 200 for all 142
+  referenced Native Pro light and dark recordings. This does not test playback.
 
 The initial source comparison covered 501 Web demo and supporting source files:
 452 matched after normalization, and 49 retained differences. These include

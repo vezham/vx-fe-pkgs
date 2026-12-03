@@ -13,20 +13,13 @@ export const DocsVideoPlayer = ({
   ...props
 }: DocsVideoPlayerProps) => {
   const { resolvedTheme } = useTheme()
-  // vx-bot/NOTE: Both dark ScrollShadow recordings in upstream docs return 403.
-  const darkSource = /\/(?:scroll|scoll)-shadow-docs-dark\.mp4(?:\.mp4)?$/.test(
-    srcDark ?? ''
-  )
-    ? (srcLight ?? src)
-    : srcDark
-
   return (
     <VideoPlayer
       aria-label="HeroUI component demonstration"
       {...props}
       src={src}
       srcLight={srcLight}
-      srcDark={darkSource}
+      srcDark={srcDark}
       theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
     />
   )
