@@ -11,6 +11,17 @@ const activate = async (element: HTMLElement) => {
   })
 }
 
+const colorPixel = (color: string) => {
+  const canvas = document.createElement('canvas')
+  canvas.width = 1
+  canvas.height = 1
+  const context = canvas.getContext('2d')
+  if (!context) throw new Error('Canvas is unavailable')
+  context.fillStyle = color
+  context.fillRect(0, 0, 1, 1)
+  return [...context.getImageData(0, 0, 1, 1).data]
+}
+
 const contrastRatio = (control: HTMLElement, group: HTMLElement) => {
   const canvas = document.createElement('canvas')
   canvas.width = 1
@@ -62,6 +73,36 @@ describe('documentation preview controls', () => {
         screen.getByRole('region', { name: 'Example source code' })
       ).toHaveTextContent('isDisabled')
     )
+    const source = screen.getByRole('region', { name: 'Example source code' })
+    let token: HTMLElement | undefined
+    await waitFor(() => {
+      token = [
+        ...source.querySelectorAll<HTMLElement>(
+          'code span[style*="--shiki-dark"]'
+        )
+      ].find(element => {
+        const style = getComputedStyle(element)
+        return (
+          style.getPropertyValue('--shiki-light') !==
+          style.getPropertyValue('--shiki-dark')
+        )
+      })
+      expect(token).toBeDefined()
+    })
+    if (!token) throw new Error('Missing highlighted token')
+    const light = getComputedStyle(token)
+    expect(colorPixel(light.color)).toEqual(
+      colorPixel(light.getPropertyValue('--shiki-light'))
+    )
+    try {
+      document.documentElement.classList.add('dark')
+      const dark = getComputedStyle(token)
+      expect(colorPixel(dark.color)).toEqual(
+        colorPixel(dark.getPropertyValue('--shiki-dark'))
+      )
+    } finally {
+      document.documentElement.classList.remove('dark')
+    }
   }, 30_000)
 
   it('preserves the meter comparison until changed and restores it on reset', async () => {
