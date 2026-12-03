@@ -5,15 +5,21 @@ import type {DateValue} from "@internationalized/date";
 
 import {Button, Calendar, DateField, DatePicker, Description, Label} from "@vezham/react-v3";
 import type {DatePickerProps} from "@vezham/react-v3";
-import {getLocalTimeZone, today} from "@internationalized/date";
+import {getLocalTimeZone, toCalendarDate, toCalendarDateTime, today} from "@internationalized/date";
 import {useState} from "react";
 
-export function Controlled(props: Partial<Pick<DatePickerProps<DateValue>, "granularity" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>) {
+type ControlledProps = Partial<Pick<DatePickerProps<DateValue>, "granularity" | "isDisabled" | "isInvalid" | "isReadOnly" | "isRequired">>;
+
+function ControlledExample({granularity = "day", ...otherProps}: ControlledProps) {
   const [value, setValue] = useState<DateValue | null>(today(getLocalTimeZone()));
+
+  const displayedValue = !value || granularity === "day" || "hour" in value
+    ? value
+    : toCalendarDateTime(toCalendarDate(value));
 
   return (
     <div className="flex w-72 flex-col gap-4">
-      <DatePicker name="date" value={value} onChange={setValue} {...props}>
+      <DatePicker name="date" granularity={granularity} value={displayedValue} onChange={setValue} {...otherProps}>
         <Label>Date</Label>
         <DateField.Group fullWidth>
           <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>
@@ -58,4 +64,8 @@ export function Controlled(props: Partial<Pick<DatePickerProps<DateValue>, "gran
       </div>
     </div>
   );
+}
+
+export function Controlled(props: ControlledProps) {
+  return <ControlledExample {...props} />;
 }

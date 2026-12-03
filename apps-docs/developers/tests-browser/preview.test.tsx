@@ -57,6 +57,59 @@ const contrastRatio = (control: HTMLElement, group: HTMLElement) => {
 }
 
 describe('documentation preview controls', () => {
+  it.each([
+    'date-field-disabled',
+    'date-picker-disabled',
+    'date-picker-controlled',
+    'date-picker-international-calendar'
+  ])(
+    'supports time granularity in %s',
+    async name => {
+      const { container } = render(<ComponentPreview name={name} />)
+      await waitFor(
+        () => {
+          expect(
+            container.querySelector(
+              '[data-slot="date-field"], [data-slot="date-picker"]'
+            )
+          ).not.toBeNull()
+          expect(
+            screen.queryByText('This preview could not load.')
+          ).not.toBeInTheDocument()
+        },
+        { timeout: 20_000 }
+      )
+      await activate(screen.getByRole('button', { name: 'Show controls' }))
+      const trigger = container.querySelector<HTMLButtonElement>(
+        'button[aria-label="granularity"]'
+      )
+      if (!trigger) throw new Error('Missing granularity control')
+      await activate(trigger)
+      await activate(await screen.findByRole('option', { name: 'hour' }))
+      await waitFor(() => {
+        expect(
+          screen.queryByText('This preview could not load.')
+        ).not.toBeInTheDocument()
+        expect(container.querySelector('[data-type="hour"]')).not.toBeNull()
+      })
+      await activate(screen.getByRole('tab', { name: 'Code' }))
+      await waitFor(() =>
+        expect(
+          screen.getByRole('region', { name: 'Example source code' })
+        ).toHaveTextContent('granularity="hour"')
+      )
+      await activate(screen.getByRole('tab', { name: 'Preview' }))
+      await activate(screen.getByRole('button', { name: 'Reset' }))
+      await waitFor(() => {
+        expect(
+          screen.queryByText('This preview could not load.')
+        ).not.toBeInTheDocument()
+        expect(container.querySelector('[data-type="hour"]')).toBeNull()
+      })
+    },
+    30_000
+  )
+
   it('updates dependent color channels when the color space changes', async () => {
     render(<ComponentPreview name="color-slider-basic" />)
     await screen.findByRole('slider', { name: /hue/i }, { timeout: 20_000 })
@@ -372,7 +425,9 @@ describe('documentation preview controls', () => {
     )
     try {
       document.documentElement.classList.add('dark')
-      expect(contrastRatio(selected, segmented)).toBeGreaterThanOrEqual(4.5)
+      await waitFor(() =>
+        expect(contrastRatio(selected, segmented)).toBeGreaterThanOrEqual(4.5)
+      )
     } finally {
       document.documentElement.classList.remove('dark')
     }
