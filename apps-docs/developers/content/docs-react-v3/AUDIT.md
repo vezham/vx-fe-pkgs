@@ -109,6 +109,11 @@ They check registration, documented prop names and options, and generated
 source syntax across the React demo collections; they do not test every
 interaction or establish visual parity.
 
+The source audit also checks that each documented control with static options
+has at least one tested value that changes the generated example code. The
+1,265 tests passed; controls with dynamically generated enum options and the
+effect on the rendered component are outside this particular assertion.
+
 An isolated Chromium harness also exercised the shared control panel: entering
 an unset numeric value, toggling a boolean, and resetting updated both preview
 props and generated source. This did not render the styled documentation page

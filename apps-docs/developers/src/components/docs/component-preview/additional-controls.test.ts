@@ -2771,25 +2771,30 @@ describe('preview controls', () => {
       for (const [prop, control] of Object.entries(
         additionalControls[demo].controls
       )) {
-        const value =
+        const values =
           control.type === 'boolean'
-            ? !(control.default ?? false)
+            ? [!(control.default ?? false)]
             : control.type === 'enum'
               ? Array.isArray(control.options)
-                ? control.options.find(option => option !== control.default)
-                : undefined
+                ? control.options
+                : []
               : control.type === 'number'
-                ? (control.default ?? 0) + 1
+                ? [(control.default ?? 0) + 1]
                 : control.type === 'color'
-                  ? '#ff0000'
-                  : 'example'
-        if (value === undefined) continue
-        const changed = renderDemoSource(
-          source.default,
-          additionalControls[demo].controls,
-          { [prop]: value }
+                  ? ['#ff0000']
+                  : ['example']
+        if (values.length === 0) continue
+        const alternatives = values.map(value =>
+          renderDemoSource(source.default, additionalControls[demo].controls, {
+            [prop]: value
+          })
         )
-        expect(syntaxErrors(changed, demo), `${demo}: ${prop}`).toEqual([])
+        for (const changed of alternatives)
+          expect(syntaxErrors(changed, demo), `${demo}: ${prop}`).toEqual([])
+        expect(
+          alternatives.some(changed => changed !== generated),
+          `${demo}: ${prop} must update the example source`
+        ).toBe(true)
       }
     }
   )
