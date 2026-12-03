@@ -129,6 +129,11 @@ contrast and highlighted-code theme colors in light and dark themes. At a
 panels and code views for usability and page overflow. It does not exercise
 full documentation routes or every screen size.
 
+The Chromium suite also mounts the actual Button documentation route with the
+MDX pipeline and an in-memory router. It verifies that disabling the example
+button updates both the rendered button and its source. This is not an HTTP
+or server-rendering test.
+
 The Chromium suite also changes the Color Slider's color space and confirms
 that its dependent channel, rendered slider, and generated code update together.
 

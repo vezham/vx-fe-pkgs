@@ -56,3 +56,9 @@ and its dependencies were rebuilt without the Nx cache on 2026-12-03. The
 production preview returned HTTP 200 for Web Context Menu and Native Chat
 Attachment pages. Browser interaction verification remains outstanding: the browser
 access host was unavailable during this review.
+
+A later attempt to mount the Chat Attachment documentation route in the
+Chromium in-memory router harness stalled with the renderer using a CPU core.
+The isolated component preview passes its browser checks, but this harness
+result does not establish whether the production route is affected. Route-level
+interaction remains unverified.
