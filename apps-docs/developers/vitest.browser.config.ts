@@ -14,8 +14,10 @@ export default defineConfig({
     globals: true,
     include:
       process.env.VITE_NATIVE_MEDIA_PROBE === '1'
-        ? ['tests-browser-manual/**/*.test.tsx']
-        : ['tests-browser/**/*.test.tsx'],
+        ? ['tests-browser-manual/native-media.test.tsx']
+        : process.env.VITE_CONTROLS_PROBE === '1'
+          ? ['tests-browser-manual/representative-controls.test.tsx']
+          : ['tests-browser/**/*.test.tsx'],
     browser: {
       enabled: true,
       headless: true,

@@ -152,6 +152,13 @@ non-isolated HeroUI, Pro, Auth, and Vezham React examples passed this
 load-and-open check. Isolated-frame examples and individual control values are
 outside its scope.
 
+An opt-in Chromium probe exercised one control in each of 163 representative
+HeroUI, Pro, Auth, and Vezham React demo groups. It checked that the code view
+changed and no preview error appeared; it does not prove each control's visual
+effect. Run it with
+`VITE_CONTROLS_PROBE=1 pnpm exec nx run developers:test-browser --skip-nx-cache`;
+`VITE_CONTROLS_OFFSET` and `VITE_CONTROLS_LIMIT` select a batch.
+
 ## Remaining differences from the upstream site
 
 - Chinese routes intentionally reuse English content and demos, as requested.
