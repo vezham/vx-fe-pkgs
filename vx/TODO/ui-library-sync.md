@@ -10,6 +10,8 @@ from the workspace root to check local documentation routes and heading anchors.
 
 ## React Email
 
+- **2026-12-04 · Editor sync** verified the live upstream `canary` and the local checkout at [`378f75ee`](https://github.com/resend/react-email/commit/378f75ee5014a0af88104f5800abc748d6b0dc7c). Synced Prism tokenization hooks and JavaScript fallback with the bundled grammars. Checked PHP mixed with HTML, Handlebars mixed with HTML, and an unknown language in one editor document. The other upstream addition was the Sendora delivery integration, outside the Components, Templates, and Editor catalog scope.
+
 - **2026-12-04 · Docs catalogs** adapted from [checkout `378f75ee`](https://github.com/resend/react-email/commit/378f75ee5014a0af88104f5800abc748d6b0dc7c). The developers docs cover 19 primitives, 69 component recipes across 25 categories, 62 templates, and editor examples built on the Vezham composer. The site provides 57 additional Tailwind versions of the recipes. [Email docs](../../apps-docs/developers/content/docs-email/web) · [Demo source](../../apps-docs/developers/src/demos/react/email)
 
 - **2026-12-04 · Initial baseline** from [React Email at `02cbb444`](https://github.com/resend/react-email/commit/02cbb444c3a8ba1d338ea20ad82fdfada0852b46). Compared the full component export list and renderer with the local checkout. `@vezham/email-react` includes the email primitives, both plain-text converters, and the headless editor extensions. The Vezham React v3 composer and preview workbench were exercised in Chromium. All ten Auth templates rendered through the package. [Package usage](../../packages/email/react/README.md)
