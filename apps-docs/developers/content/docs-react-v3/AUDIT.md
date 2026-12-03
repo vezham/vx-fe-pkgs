@@ -165,7 +165,8 @@ outside its scope.
   its correctly spelled alternative returns 403.
 - A HEAD availability check on 2026-12-03 found 75 of the 76 referenced Native
   recordings available; the remaining upstream ScrollShadow URL was replaced
-  with the available MP4 above. This check does not establish playback.
+  with the available MP4 above. A Chromium probe decoded and played that dark
+  recording; the other recordings were not individually tested for playback.
 - Release attribution links to the source pull request. The upstream live
   GitHub contributor-avatar fetch is not reproduced locally.
 - Long inline `CollapsibleCode` examples use the local expandable details
