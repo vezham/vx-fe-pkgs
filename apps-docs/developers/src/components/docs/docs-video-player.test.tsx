@@ -6,7 +6,7 @@ import { DocsVideoPlayer } from './docs-video-player'
 const theme = vi.hoisted(() => ({ resolvedTheme: 'dark' }))
 
 vi.mock('@vezham/docs-react/provider/base', () => ({ useTheme: () => theme }))
-vi.mock('@src/lib/docs/component-catalog', () => ({
+vi.mock('../../lib/docs/component-catalog', () => ({
   getComponentCatalog: () => []
 }))
 

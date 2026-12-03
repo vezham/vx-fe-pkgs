@@ -5,6 +5,9 @@ Add a dated entry at the top of that library’s section with the upstream
 revision or published release, the scope checked, and the result. Record any
 open items so the next sync can pick them up.
 
+After updating UI content, run `node apps-docs/developers/scripts/audit-ui-doc-links.mjs`
+from the workspace root to check local documentation routes and heading anchors.
+
 ## HeroUI
 
 - **2026-12-03 · Verified** against [`v3` at `da6ff3be`](https://github.com/heroui-inc/heroui/commit/da6ff3be2c9086fc44aad5921daa304bc1b00ab3). The Web docs listed **3.2.8**. All 259 English Web and Native pages and 707 executable demos were accounted for. [Source comparison](../../apps-docs/developers/scripts/audit-heroui-docs.mjs)

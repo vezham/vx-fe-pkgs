@@ -65,6 +65,7 @@
     // vx-bot/NOTE: HeroUI maintenance scripts run directly outside the app import graph.
     "apps-docs/developers/scripts/adapt-heroui-mdx.mjs",
     "apps-docs/developers/scripts/audit-heroui-docs.mjs",
+    "apps-docs/developers/scripts/audit-ui-doc-links.mjs",
     "apps-docs/developers/scripts/import-heroui-presentation.mjs",
     "apps-docs/developers/scripts/import-heroui-pro-docs.mjs",
     "apps-docs/developers/scripts/import-heroui-native-pro-docs.mjs",
