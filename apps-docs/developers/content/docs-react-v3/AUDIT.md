@@ -58,6 +58,11 @@ source differences include examples whose upstream props are supplied by their
 control defaults. These comparisons do not exercise the controls or prove visual
 parity.
 
+A further comparison checked 69 literal, single-valued upstream props on
+components receiving local control spreads. One differed textually: the Surface
+example omits an explicit `variant="default"`, matching the component's own
+default. This check excludes mixed-value examples and nonliteral props.
+
 ## Corrected integration omissions
 
 - Preview `minHeight`, alignment, solid backgrounds, and containment styles now
