@@ -6,4 +6,4 @@ export {
 } from './document.js'
 export { EmailStudio } from './studio.js'
 export { EmailComposer } from './composer.js'
-export { composeReactEmail } from '../vendor/react-email/editor/core/serializer/compose-react-email.js'
+export { composeEmail } from '../vendor/editor/core/serializer/compose-email.js'

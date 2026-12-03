@@ -77,10 +77,10 @@ export const EmailPreview = ({ children, title }: Props) => {
 
 ## Better Auth setup
 
-Render the template in `user.changeEmail.sendChangeEmailConfirmation` and send it to the user's current email address. Install `@vezham/react-email` in the server application and replace `sendEmail` with your email transport.
+Render the template in `user.changeEmail.sendChangeEmailConfirmation` and send it to the user's current email address. Install `@vezham/email-react` in the server application and replace `sendEmail` with your email transport.
 
 ```tsx
-import { render } from '@vezham/react-email/render'
+import { render } from '@vezham/email-react/render'
 import { AuthEmail } from '@vezham/react/auth/email'
 
 sendChangeEmailConfirmation: async ({ user, newEmail, url }) => {

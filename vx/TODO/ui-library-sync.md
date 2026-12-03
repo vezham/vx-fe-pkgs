@@ -10,7 +10,9 @@ from the workspace root to check local documentation routes and heading anchors.
 
 ## React Email
 
-- **2026-12-04 · Initial baseline** from [React Email at `02cbb444`](https://github.com/resend/react-email/commit/02cbb444c3a8ba1d338ea20ad82fdfada0852b46). The Vezham package adapts the email components and rendering utilities. Its editor and preview use Vezham React v3. [Package usage](../../packages/email/react/README.md)
+- **2026-12-04 · Initial baseline** from [React Email at `02cbb444`](https://github.com/resend/react-email/commit/02cbb444c3a8ba1d338ea20ad82fdfada0852b46). Compared the full component export list and renderer with the local checkout. `@vezham/email-react` includes the email primitives, both plain-text converters, and the headless editor extensions. The Vezham React v3 composer and preview workbench were exercised in Chromium. All ten Auth templates rendered through the package. [Package usage](../../packages/email/react/README.md)
+
+Compatibility references cover [Outlook body padding](https://github.com/resend/react-email/issues/662), [button spacing](https://github.com/resend/react-email/issues/1512), [image preload links](https://github.com/resend/react-email/issues/3034), and [conditional Tailwind rules](https://github.com/resend/react-email/issues/3662).
 
 ## HeroUI
 

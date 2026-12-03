@@ -80,10 +80,10 @@ export const EmailPreview = ({ children, title }: Props) => {
 
 ## Server setup
 
-Render this template in the organization plugin's `sendInvitationEmail` callback. Install `@vezham/react-email` in the server application and replace `sendEmail` with your email transport.
+Render this template in the organization plugin's `sendInvitationEmail` callback. Install `@vezham/email-react` in the server application and replace `sendEmail` with your email transport.
 
 ```tsx
-import { render } from '@vezham/react-email/render'
+import { render } from '@vezham/email-react/render'
 import { betterAuth } from '@vezham/auth'
 import { organization } from '@vezham/auth/plugins'
 import { AuthEmail } from '@vezham/react/auth/email'

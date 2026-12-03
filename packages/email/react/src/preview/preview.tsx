@@ -1,16 +1,23 @@
 'use client'
 
-import { Tabs } from '@vezham/react-v3'
+import { useState } from 'react'
 
-import { toPlainText } from '../vendor/react-email/render/to-plain-text.js'
+import { Button, Tabs } from '@vezham/react-v3'
+
+import { applyColorInversion } from '../vendor/preview/invert-colors.js'
+import { toPlainText } from '../vendor/render/to-plain-text.js'
 
 export const EmailPreview = ({
   html,
+  download = true,
   title = 'Email preview'
 }: {
   html: string
+  download?: boolean
   title?: string
 }) => {
+  const [dark, setDark] = useState(false)
+  const [width, setWidth] = useState(375)
   return (
     <Tabs defaultSelectedKey="preview">
       <Tabs.ListContainer>
@@ -25,14 +32,41 @@ export const EmailPreview = ({
       </Tabs.ListContainer>
       {['preview', 'mobile'].map(view => (
         <Tabs.Panel key={view} id={view}>
+          <div className="mb-2 flex items-center gap-2">
+            <Button
+              size="sm"
+              variant="secondary"
+              aria-pressed={dark}
+              onPress={() => setDark(!dark)}>
+              Emulate dark mode
+            </Button>
+            {view === 'mobile' && (
+              <label>
+                Viewport width{' '}
+                <input
+                  aria-label="Viewport width"
+                  type="range"
+                  min="280"
+                  max="768"
+                  value={width}
+                  onChange={event => setWidth(Number(event.target.value))}
+                />{' '}
+                {width}px
+              </label>
+            )}
+          </div>
           <iframe
+            key={String(dark)}
+            onLoad={event => {
+              if (dark) applyColorInversion(event.currentTarget)
+            }}
             title={title}
-            sandbox=""
+            sandbox="allow-same-origin"
             srcDoc={html}
             style={{
               display: 'block',
               width: '100%',
-              maxWidth: view === 'mobile' ? 375 : undefined,
+              maxWidth: view === 'mobile' ? width : undefined,
               height: 480,
               border: 0
             }}
@@ -45,6 +79,13 @@ export const EmailPreview = ({
       <Tabs.Panel id="text">
         <pre className="whitespace-pre-wrap">{toPlainText(html)}</pre>
       </Tabs.Panel>
+      {download && (
+        <a
+          download="email.html"
+          href={'data:text/html;charset=utf-8,' + encodeURIComponent(html)}>
+          Download HTML
+        </a>
+      )}
     </Tabs>
   )
 }

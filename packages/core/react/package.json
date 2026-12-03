@@ -324,7 +324,7 @@
     "@vezham/auth-oauth-provider": "catalog:",
     "@vezham/auth-passkey": "catalog:",
     "@vezham/auth-sso": "catalog:",
-    "@vezham/react-email": "workspace:*"
+    "@vezham/email-react": "workspace:*"
   },
   "peerDependencies": {
     "@vezham/auth-agent-auth": "catalog:",
@@ -333,7 +333,7 @@
     "@vezham/auth-oauth-provider": "catalog:",
     "@vezham/auth-passkey": "catalog:",
     "@vezham/auth-sso": "catalog:",
-    "@vezham/react-email": "workspace:*"
+    "@vezham/email-react": "workspace:*"
   },
   "peerDependenciesMeta": {
     "@vezham/auth-agent-auth": {
@@ -354,7 +354,7 @@
     "@vezham/auth-sso": {
       "optional": true
     },
-    "@vezham/react-email": {
+    "@vezham/email-react": {
       "optional": true
     }
   }

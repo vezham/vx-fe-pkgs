@@ -1,5 +1,5 @@
 {
-  "name": "react-email",
+  "name": "email-react",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/email/react/src",
   "projectType": "library",

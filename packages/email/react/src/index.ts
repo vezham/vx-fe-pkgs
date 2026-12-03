@@ -1,5 +1,5 @@
-export * as Email from './vendor/react-email/components/index.js'
-export * from './vendor/react-email/components/index.js'
+export * as Email from './vendor/components/index.js'
+export * from './vendor/components/index.js'
 export {
   EmailTemplate,
   type EmailBlock,

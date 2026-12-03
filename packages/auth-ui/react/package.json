@@ -161,7 +161,7 @@
   "devDependencies": {
     "@vezham/auth": "catalog:",
     "@vezham/auth-api-key": "catalog:",
-    "@vezham/react-email": "workspace:*",
+    "@vezham/email-react": "workspace:*",
     "@vitest/browser-playwright": "5.0.5",
     "react": "catalog:",
     "react-dom": "catalog:"
@@ -169,7 +169,7 @@
   "peerDependencies": {
     "@vezham/auth": "catalog:",
     "@vezham/auth-api-key": "catalog:",
-    "@vezham/react-email": "workspace:*",
+    "@vezham/email-react": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
@@ -177,7 +177,7 @@
     "@vezham/auth-api-key": {
       "optional": true
     },
-    "@vezham/react-email": {
+    "@vezham/email-react": {
       "optional": true
     }
   }

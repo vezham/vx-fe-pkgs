@@ -8,7 +8,7 @@ import {
   Section,
   Tailwind,
   pixelBasedPreset
-} from '@vezham/react-email'
+} from '@vezham/email-react'
 import { cn } from '@vezham/styles-v3'
 
 import { EmailHead } from './email-head'

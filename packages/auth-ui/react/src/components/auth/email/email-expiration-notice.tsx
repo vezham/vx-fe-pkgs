@@ -1,4 +1,4 @@
-import { Text } from '@vezham/react-email'
+import { Text } from '@vezham/email-react'
 import { cn } from '@vezham/styles-v3'
 
 import type { EmailClassNames } from './email-styles'

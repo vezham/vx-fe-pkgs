@@ -1,4 +1,4 @@
-import { Link } from '@vezham/react-email'
+import { Link } from '@vezham/email-react'
 
 export const EmailAddressText = ({
   appName,

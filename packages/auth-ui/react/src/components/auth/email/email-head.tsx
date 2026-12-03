@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { Head } from '@vezham/react-email'
+import { Head } from '@vezham/email-react'
 
 import { type EmailColors, EmailStyles } from './email-styles'
 

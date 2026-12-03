@@ -46,19 +46,10 @@ export const EmailStudio = ({ value, onChange }: Props) => {
         aria-busy={result?.document !== value}>
         {result && 'error' in result && <p role="alert">{result.error}</p>}
         {result && 'html' in result && (
-          <>
-            <EmailPreview html={result.html} />
-            {result.document === value && (
-              <a
-                download="email.html"
-                href={
-                  'data:text/html;charset=utf-8,' +
-                  encodeURIComponent(result.html)
-                }>
-                Download HTML
-              </a>
-            )}
-          </>
+          <EmailPreview
+            html={result.html}
+            download={result.document === value}
+          />
         )}
       </section>
     </div>

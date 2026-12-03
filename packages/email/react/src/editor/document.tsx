@@ -10,7 +10,7 @@ import {
   Preview,
   Section,
   Text
-} from '../vendor/react-email/components/index.js'
+} from '../vendor/components/index.js'
 
 export type EmailBlock =
   | { id: string; type: 'heading' | 'text'; text: string }
