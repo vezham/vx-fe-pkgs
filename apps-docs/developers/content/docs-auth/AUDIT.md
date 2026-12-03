@@ -30,6 +30,11 @@ the package notices record the original adapted version and revision.
   resolves relative wildcard barrels and found every named export from those
   306 core and 224 React paths locally. It does not compare type signatures,
   default exports, external wildcard exports, or runtime behavior.
+- A styled HeroUI export review mapped 127 of 130 upstream runtime names to
+  Vezham compound exports. The other three are internal recovery or verification
+  storage keys; the recovery OTP key is consolidated locally. A separate
+  basename-matched review found the upstream exported type names in 128 styled
+  source files. Neither check proves equivalent behavior or type signatures.
 - An index-barrel export comparison found the upstream error-body message helper
   missing from core. It is now shared by the API-key and passkey dialogs, as in
   upstream, with tests for server messages and fallback errors. The Auth core
