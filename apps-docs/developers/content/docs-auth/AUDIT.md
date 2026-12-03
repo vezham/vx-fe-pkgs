@@ -78,7 +78,7 @@ the package notices record the original adapted version and revision.
 - In an isolated Chromium component harness, the Sign In preview moved social
   options above the email field when selected and displayed the changed prop in
   generated code. This is not a server-backed sign-in or a styled route test.
-- The developers test suite passed all 1,649 tests on 2026-12-03; the
+- The developers test suite passed all 1,651 tests on 2026-12-03; the
   typecheck also passed after the auth controls were added. A registry test checks that newly registered auth examples also have
   controls; the control tests check documented props and generated code.
 - A fresh Nx run of the Auth core and React suites passed 443 and 88 tests
