@@ -62,3 +62,10 @@ Chromium in-memory router harness stalled with the renderer using a CPU core.
 The isolated component preview passes its browser checks, but this harness
 result does not establish whether the production route is affected. Route-level
 interaction remains unverified.
+
+Further isolation showed that the memory router finishes loading and the
+stall occurs during React rendering. Mocking the preview or its controls lets
+the route render; retaining only the attachment name control still stalls.
+The result does not isolate an application defect because the harness mounts
+the app's document root inside the test document, and an independent browser
+check of the production route was unavailable.
