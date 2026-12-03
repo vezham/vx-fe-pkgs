@@ -90,7 +90,15 @@ for (const file of files) {
             !!member.questionToken
           ])
         )
-        pluginTypes.push({ file, key, rows, optional })
+        const typesByProp = Object.fromEntries(
+          members.map(member => {
+            const name = member.name.getText(snippet)
+            if (!member.type)
+              throw new Error(`${file}: missing type for ${name}`)
+            return [name, member.type.getText(snippet).replace(/\s+/g, '')]
+          })
+        )
+        pluginTypes.push({ file, key, rows, optional, typesByProp })
         const locations = imports.get(key) ?? new Set()
         locations.add(file)
         imports.set(key, locations)

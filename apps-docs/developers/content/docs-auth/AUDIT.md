@@ -82,8 +82,9 @@ the package notices record the original adapted version and revision.
   type declarations against their exports for missing and unknown property
   names and requiredness. It also checks the displayed type text in the 30
   typed props tables against source declarations, resolving the email
-  localization aliases. A deliberately incorrect type was rejected. Plugin
-  declaration types and prose descriptions are not compared by this check.
+  localization aliases, and the type text in all 60 plugin declarations.
+  Deliberately incorrect table and plugin types were rejected. Prose
+  descriptions are not compared by this check.
 - The 30 component props tables that display type names were also compared
   with their current source declarations. Four email localization types use
   concrete aliases of the shared template's generic localization parameter.
