@@ -68,6 +68,10 @@ the package notices record the original adapted version and revision.
   The same audit checks all 31 documented Auth props tables and 60 plugin
   type declarations against their exports for missing and unknown property
   names and requiredness. It does not compare property types or descriptions.
+- The 30 component props tables that display type names were also compared
+  with their current source declarations. Four email localization types use
+  concrete aliases of the shared template's generic localization parameter.
+  The provider table describes its props without listing individual types.
 - Multi-file examples retain their filename tabs while the first file reflects
   control changes. The email controls update the rendered email preview.
 - The developers test suite passed all 1,649 tests on 2026-12-03; the
