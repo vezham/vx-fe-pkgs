@@ -118,8 +118,9 @@ The repeatable `pnpm exec nx run developers:test-browser` Chromium component
 suite loads the actual Button, Meter comparison, Pro Chat Attachment, Pro Data
 Grid, and Auth Sign In previews. It checks control changes against the rendered
 examples and generated source, including resetting mixed meter values and the
-attachment. The harness loads the app's styles and checks the selected control's
-appearance. It does not exercise full documentation routes or every screen size.
+attachment. The harness loads the app's styles and checks selected-control
+contrast in light and dark themes. It does not exercise full documentation
+routes or every screen size.
 
 ## Remaining differences from the upstream site
 

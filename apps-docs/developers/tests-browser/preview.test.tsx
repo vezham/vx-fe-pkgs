@@ -11,6 +11,38 @@ const activate = async (element: HTMLElement) => {
   })
 }
 
+const contrastRatio = (control: HTMLElement, group: HTMLElement) => {
+  const canvas = document.createElement('canvas')
+  canvas.width = 1
+  canvas.height = 1
+  const context = canvas.getContext('2d')
+  if (!context) throw new Error('Canvas is unavailable')
+  const paint = (color: string) => {
+    context.fillStyle = color
+    context.fillRect(0, 0, 1, 1)
+  }
+  const luminance = () => {
+    const channels = [...context.getImageData(0, 0, 1, 1).data].slice(0, 3)
+    const [red, green, blue] = channels.map(channel => {
+      const value = channel / 255
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+  }
+  paint(document.documentElement.classList.contains('dark') ? '#000' : '#fff')
+  paint(getComputedStyle(document.documentElement).backgroundColor)
+  paint(getComputedStyle(document.body).backgroundColor)
+  paint(getComputedStyle(group).backgroundColor)
+  paint(getComputedStyle(control).backgroundColor)
+  const background = luminance()
+  paint(getComputedStyle(control).color)
+  const foreground = luminance()
+  return (
+    (Math.max(background, foreground) + 0.05) /
+    (Math.min(background, foreground) + 0.05)
+  )
+}
+
 describe('documentation preview controls', () => {
   it('updates the HeroUI button and generated source', async () => {
     render(<ComponentPreview name="button-basic" />)
@@ -105,6 +137,15 @@ describe('documentation preview controls', () => {
     const selected = screen.getByRole('radio', { name: 'top' })
     expect(getComputedStyle(segmented).borderRadius).toBe('16px')
     expect(getComputedStyle(selected).boxShadow).not.toBe('none')
+    await waitFor(() =>
+      expect(contrastRatio(selected, segmented)).toBeGreaterThanOrEqual(4.5)
+    )
+    try {
+      document.documentElement.classList.add('dark')
+      expect(contrastRatio(selected, segmented)).toBeGreaterThanOrEqual(4.5)
+    } finally {
+      document.documentElement.classList.remove('dark')
+    }
     const email = screen.getByRole('textbox', { name: /email/i })
     const social = screen.getByRole('button', { name: /google/i })
     await waitFor(() =>

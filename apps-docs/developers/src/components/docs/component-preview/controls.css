@@ -25,6 +25,8 @@
 }
 
 .preview-controls__segmented .toggle-button[data-selected='true'] {
+  color: var(--toggle-button-fg-selected);
+  background-color: var(--toggle-button-bg-selected);
   box-shadow: 0 0.0625rem 0.125rem rgb(0, 0, 0, 6%);
 }
 
