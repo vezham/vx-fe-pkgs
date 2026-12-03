@@ -39,3 +39,36 @@ it('distinguishes the original value from a default enum option', () => {
   fireEvent.click(screen.getByText('default'))
   expect(onChange).toHaveBeenCalledWith('color', 'default')
 })
+
+it('keeps an unset numeric control distinct from its minimum value', () => {
+  const onChange = vi.fn()
+  const controls = { max: { type: 'number' as const, min: 1, max: 10 } }
+  const { rerender } = render(
+    <PreviewControls
+      id="example-controls"
+      isOpen
+      controls={controls}
+      values={{ max: undefined }}
+      onChange={onChange}
+      onReset={vi.fn()}
+    />
+  )
+  const input = screen.getByLabelText('max')
+  expect(input).toHaveAttribute('placeholder', 'Original')
+  expect(input).toHaveValue(null)
+  fireEvent.change(input, { target: { value: '1' } })
+  expect(onChange).toHaveBeenCalledWith('max', 1)
+
+  rerender(
+    <PreviewControls
+      id="example-controls"
+      isOpen
+      controls={controls}
+      values={{ max: 1 }}
+      onChange={onChange}
+      onReset={vi.fn()}
+    />
+  )
+  fireEvent.change(input, { target: { value: '' } })
+  expect(onChange).toHaveBeenLastCalledWith('max', undefined)
+})

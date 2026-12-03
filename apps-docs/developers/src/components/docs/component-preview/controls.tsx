@@ -143,7 +143,8 @@ export const PreviewControls = ({
           </Select>
         ) : control.type === 'number' &&
           control.min != null &&
-          control.max != null ? (
+          control.max != null &&
+          (control.initial != null || control.default != null) ? (
           <Slider
             aria-label={name}
             minValue={control.min}
@@ -178,7 +179,13 @@ export const PreviewControls = ({
             max={control.type === 'number' ? control.max : undefined}
             step={control.type === 'number' ? control.step : undefined}
             placeholder={
-              control.type === 'string' ? control.placeholder : undefined
+              control.type === 'string'
+                ? control.placeholder
+                : control.type === 'number' &&
+                    control.initial == null &&
+                    control.default == null
+                  ? 'Original'
+                  : undefined
             }
             onChange={event =>
               onChange(

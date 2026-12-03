@@ -272,7 +272,7 @@ export const renderDemoSource = (
   let escapedSpread = '__vx_preview_literal_spread__'
   while (existingText.indexOf(escapedSpread) !== -1) escapedSpread += '_'
   const safeProps = props.map(prop =>
-    prop.replaceAll(PROPS_SPREAD, escapedSpread)
+    prop.split(PROPS_SPREAD).join(escapedSpread)
   )
 
   // vx-bot/NOTE: A demo can spread the props more than once (a row of swatches); each one is replaced.
@@ -308,7 +308,8 @@ export const renderDemoSource = (
   return code
     .split(SHADOWED_PROPS_SPREAD)
     .join(PROPS_SPREAD)
-    .replaceAll(escapedSpread, PROPS_SPREAD)
+    .split(escapedSpread)
+    .join(PROPS_SPREAD)
     .replace(/\n{3,}/g, '\n\n')
     .trim()
 }
