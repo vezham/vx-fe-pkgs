@@ -12,7 +12,10 @@ export default defineConfig({
   plugins: [tailwindcss(), react()],
   test: {
     globals: true,
-    include: ['tests-browser/**/*.test.tsx'],
+    include:
+      process.env.VITE_NATIVE_MEDIA_PROBE === '1'
+        ? ['tests-browser-manual/**/*.test.tsx']
+        : ['tests-browser/**/*.test.tsx'],
     browser: {
       enabled: true,
       headless: true,

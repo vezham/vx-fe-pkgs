@@ -16,9 +16,11 @@ authenticated HeroUI React documentation service:
   the upstream catalog. Native component code remains reference code for
   `heroui-native-pro`, rather than a web-executable demo.
 - A HEAD availability check on 2026-12-03 returned HTTP 200 for all 142
-  referenced Native Pro light and dark recordings. A Chromium probe decoded and
-  played the light and dark Chat Attachment recordings; the others were not
-  individually tested for playback.
+  referenced Native Pro light and dark recordings. A Chromium probe decoded
+  and started each recording; it did not play them to completion. Re-run the
+  opt-in network check with
+  `VITE_NATIVE_MEDIA_PROBE=1 pnpm exec nx run developers:test-browser --skip-nx-cache`.
+  Set `VITE_MEDIA_OFFSET` and `VITE_MEDIA_LIMIT` to check a subset.
 
 The initial source comparison covered 501 Web demo and supporting source files:
 452 matched after normalization, and 49 retained differences. These include
