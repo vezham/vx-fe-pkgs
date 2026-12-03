@@ -201,6 +201,37 @@ describe('documentation preview controls', () => {
     await screen.findByText('screenshot.png')
   }, 30_000)
 
+  it('preserves the Pro Kanban size comparison until a size is selected', async () => {
+    const { container } = render(<ComponentPreview name="pro-kanban-sizes" />)
+    await waitFor(
+      () =>
+        expect(container.querySelectorAll('[data-slot="kanban"]')).toHaveLength(
+          3
+        ),
+      { timeout: 20_000 }
+    )
+    const sizes = () =>
+      [...container.querySelectorAll('[data-slot="kanban"]')].map(board =>
+        ['sm', 'md', 'lg'].find(size =>
+          board.classList.contains(`kanban--${size}`)
+        )
+      )
+    expect(sizes()).toEqual(['sm', 'md', 'lg'])
+    await activate(screen.getByRole('button', { name: 'Show controls' }))
+    await activate(screen.getByRole('button', { name: /default size/i }))
+    await activate(await screen.findByRole('option', { name: 'md' }))
+    await waitFor(() => expect(sizes()).toEqual(['md', 'md', 'md']))
+    await activate(screen.getByRole('tab', { name: 'Code' }))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('size="md"')
+    )
+    await activate(screen.getByRole('tab', { name: 'Preview' }))
+    await activate(screen.getByRole('button', { name: 'Reset' }))
+    await waitFor(() => expect(sizes()).toEqual(['sm', 'md', 'lg']))
+  }, 30_000)
+
   it('updates Pro data-grid selection controls and source', async () => {
     render(<ComponentPreview name="pro-data-grid-default" />)
     await waitFor(

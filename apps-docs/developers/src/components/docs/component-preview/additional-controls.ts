@@ -2172,6 +2172,9 @@ const itemCardExtraControls = defineControls<ItemCardProps>()({
 const kanbanExtraControls = defineControls<KanbanProps>()({
   size: { type: 'enum', options: ['sm', 'md', 'lg'], default: 'md' }
 })
+const kanbanSizeComparisonControls = defineControls<KanbanProps>()({
+  size: { type: 'enum', options: ['sm', 'md', 'lg'] }
+})
 
 const timelineExtraControls = defineControls<TimelineProps>()({
   axis: { type: 'enum', options: ['start', 'center'] },
@@ -3418,7 +3421,7 @@ const registeredControls: Record<
     source: () => import('@src/demos/heroui-pro/kanban/project-board.tsx?raw')
   },
   'pro-kanban-sizes': {
-    controls: kanbanExtraControls,
+    controls: kanbanSizeComparisonControls,
     source: () => import('@src/demos/heroui-pro/kanban/sizes.tsx?raw')
   },
   'pro-item-card-default': {

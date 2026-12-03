@@ -35,6 +35,11 @@ of the Developer Settings example receive the selected Item Card Group layout.
 The generated source reflects those selections. These tests do not establish
 visual parity.
 
+The Kanban size comparison now starts with an unset control, reflecting the
+three different example sizes. A Chromium test verifies that selecting `md`
+applies it to all three boards, updates the source, and reset restores the
+original comparison.
+
 A targeted comparison of the exported examples checked 215 literal controlled
 props, including seven mixed-value cases, against the imported Pro snapshot.
 The three reported differences are Resizable examples that omit the explicit
