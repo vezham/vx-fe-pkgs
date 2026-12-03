@@ -150,7 +150,7 @@ export const walletManager: SiweWalletManager = {
 }
 ```
 
-Pass `walletManager` to `Wallet.plugin()`. Vezham Auth then adds connect, list, primary, and remove controls to security settings.
+Pass `walletManager` to `Wallet.plugin()`. Vezham Auth then adds connect, list, primary, and remove controls to security settings. Without it, the plugin only adds the sign-in flow.
 
 The link challenge must contain a single-use nonce. Verify its domain, chain, address, nonce, and signature before attaching the wallet.
 

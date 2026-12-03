@@ -191,6 +191,8 @@ Enable the matching provider sub-plugins. Dodo needs checkout and portal. Commet
 
 Implement `BillingAdapter` to connect another billing service. The adapter receives an explicit user or organization scope for every operation.
 
+The adapter's `supports` flags determine which actions appear. For example, the restore action is hidden when the provider does not support it.
+
 ```ts
 import type { BillingAdapter } from '@vezham/auth-ui-core/plugins/billing'
 

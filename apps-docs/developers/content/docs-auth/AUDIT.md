@@ -8,6 +8,11 @@ the package notices record the original adapted version and revision.
 - The upstream component and plugin documentation names are represented in the
   Web collection: 31 component names and 23 plugin names. Local navigation
   groups those pages for Vezham Auth.
+- A prose comparison of the upstream plugin topics identified missing
+  explanations for Agent Auth approval enforcement, billing adapter action
+  support, and SIWE wallet-manager behavior. These are now documented and
+  checked against the local implementation; the comparison was not a complete
+  semantic review of every paragraph.
 - Upstream's core and React test files are represented locally, except the
   declaration-extension test, which is covered by the shared declaration
   rewrite tests. A test-name comparison identified the upstream malformed

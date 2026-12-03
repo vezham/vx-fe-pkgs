@@ -133,6 +133,8 @@ export const agentAuthAdapter = createAgentAuthClientAdapter(authClient, {
 
 `<AgentAuth.Approval />` reads `agent_id`, `approval_id`, and `code` from the current URL. It lets the user approve a subset of pending capabilities.
 
+The approval-strength badge describes what each capability requires. The server must enforce that requirement when it processes the approval.
+
 `<AgentAuth.Authorizations />` appears in security settings by default. Set `grants: false` to hide it. You can also render either component directly from `@vezham/react/auth/plugins/agent-auth`.
 
 ## Custom adapters
