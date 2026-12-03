@@ -1,6 +1,8 @@
-import { act, render, screen, waitFor } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
+
+import { CodeBlock } from '@vezham/docs-react/components/codeblock'
 
 import '../src/app/global.css'
 import { ComponentPreview } from '../src/components/docs/component-preview'
@@ -238,5 +240,41 @@ describe('documentation preview controls', () => {
         screen.getByRole('region', { name: 'Example source code' })
       ).toHaveTextContent('socialPosition="top"')
     )
+  }, 30_000)
+
+  it('keeps compact file tabs while updating the Auth example source', async () => {
+    render(
+      <ComponentPreview name="react-auth-sign-in">
+        <CodeBlock title="sign-in.tsx">
+          <code>Original sign-in source</code>
+        </CodeBlock>
+        <CodeBlock title="auth-client.ts">
+          <code>const authClient = createAuthClient()</code>
+        </CodeBlock>
+      </ComponentPreview>
+    )
+    await screen.findAllByText('Sign In', {}, { timeout: 20_000 })
+    await activate(screen.getByRole('button', { name: 'Show controls' }))
+    await activate(screen.getByRole('radio', { name: 'top' }))
+    await activate(screen.getByRole('tab', { name: 'Code' }))
+    const files = screen.getByRole('tablist', { name: 'Source files' })
+    const first = within(files).getByRole('tab', { name: 'sign-in.tsx' })
+    const second = within(files).getByRole('tab', { name: 'auth-client.ts' })
+    expect(first).toHaveAttribute('aria-selected', 'true')
+    expect(files.getBoundingClientRect().height).toBeLessThanOrEqual(40)
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('socialPosition="top"')
+    )
+    await activate(second)
+    expect(
+      screen.getByRole('region', { name: 'Example source code' })
+    ).toHaveTextContent('createAuthClient()')
+    expect(screen.getAllByRole('button', { name: 'Copy Text' })).toHaveLength(1)
+    await activate(first)
+    expect(
+      screen.getByRole('region', { name: 'Example source code' })
+    ).toHaveTextContent('socialPosition="top"')
   }, 30_000)
 })

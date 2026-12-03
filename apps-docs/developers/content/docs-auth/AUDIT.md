@@ -86,7 +86,9 @@ the package notices record the original adapted version and revision.
   concrete aliases of the shared template's generic localization parameter.
   The provider table describes its props without listing individual types.
 - Multi-file examples retain their filename tabs while the first file reflects
-  control changes. The email controls update the rendered email preview.
+  control changes. A Chromium component fixture checks tab switching, compact
+  height, active-file copy controls, and the updated first file. The email
+  controls update the rendered email preview.
 - In an isolated Chromium component harness, the Sign In preview moved social
   options above the email field when selected and displayed the changed prop in
   generated code. This is not a server-backed sign-in or a styled route test.
