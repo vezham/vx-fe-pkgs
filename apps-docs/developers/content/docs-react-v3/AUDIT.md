@@ -157,7 +157,10 @@ HeroUI, Pro, Auth, and Vezham React demo groups. It checked that the code view
 changed and no preview error appeared; it does not prove each control's visual
 effect. Run it with
 `VITE_CONTROLS_PROBE=1 pnpm exec nx run developers:test-browser --skip-nx-cache`;
-`VITE_CONTROLS_OFFSET` and `VITE_CONTROLS_LIMIT` select a batch.
+`VITE_CONTROLS_OFFSET` and `VITE_CONTROLS_LIMIT` select a batch. Set
+`VITE_CONTROLS_ALL=1` to check individual non-isolated demos instead of one
+per group. The first 200 individual demos passed this check; the rest have not
+yet been checked by this probe.
 
 ## Remaining differences from the upstream site
 

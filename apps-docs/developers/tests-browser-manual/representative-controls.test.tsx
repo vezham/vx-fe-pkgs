@@ -1,4 +1,10 @@
 import {
+  RouterContextProvider,
+  createMemoryHistory,
+  createRootRoute,
+  createRouter
+} from '@tanstack/react-router'
+import {
   act,
   cleanup,
   fireEvent,
@@ -34,16 +40,28 @@ const representatives = (entries: Record<string, { file: string }>) => {
   }
   return [...groups.values()]
 }
-const examples = [
+const representativesByGroup = [
   ...representatives(heroDemos),
   ...representatives(proDemos),
   ...representatives(reactDemos)
 ]
+const examples =
+  import.meta.env.VITE_CONTROLS_ALL === '1'
+    ? [
+        ...Object.keys(heroDemos),
+        ...Object.keys(proDemos),
+        ...Object.keys(reactDemos)
+      ].filter(name => !isolatedDemos[name])
+    : representativesByGroup
+const router = createRouter({
+  routeTree: createRootRoute(),
+  history: createMemoryHistory({ initialEntries: ['/'] })
+})
 const offset = Number(import.meta.env.VITE_CONTROLS_OFFSET ?? 0)
 const limit = Number(import.meta.env.VITE_CONTROLS_LIMIT ?? examples.length)
 afterEach(() => cleanup())
 
-describe('representative control interactions', () => {
+describe('documentation control interactions', () => {
   it.each(examples.slice(offset, offset + limit))(
     'updates the generated code for %s',
     async name => {
@@ -114,7 +132,16 @@ describe('representative control interactions', () => {
       if (!choice) throw new Error(`No testable changed control: ${name}`)
       const selected = choice
       window.scrollTo(0, 0)
-      const { container } = render(<ComponentPreview name={name} />)
+      const example = <ComponentPreview name={name} />
+      const { container } = render(
+        name === 'react-brand-link' ? (
+          <RouterContextProvider router={router}>
+            {example}
+          </RouterContextProvider>
+        ) : (
+          example
+        )
+      )
       const element = container.querySelector<HTMLElement>(
         '[data-component-preview]'
       )
