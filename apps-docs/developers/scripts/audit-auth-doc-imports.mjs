@@ -9,6 +9,7 @@ const files = (await readdir(content, { recursive: true })).filter(file =>
 )
 const imports = new Map()
 const propTables = []
+const pluginTypes = []
 
 for (const file of files) {
   const markdown = await readFile(path.join(content, file), 'utf8')
@@ -30,7 +31,7 @@ for (const file of files) {
     }
   }
   for (const match of markdown.matchAll(
-    /```(?:tsx?|jsx?)[^\n]*\n([\s\S]*?)```/g
+    /`{3,}(?:tsx?|jsx?)[^\n]*\n([\s\S]*?)\n`{3,}/g
   )) {
     const snippet = ts.createSourceFile(
       `${file}.tsx`,
@@ -40,6 +41,28 @@ for (const file of files) {
       ts.ScriptKind.TSX
     )
     for (const statement of snippet.statements) {
+      if (
+        file.startsWith('plugins/') &&
+        ts.isTypeAliasDeclaration(statement) &&
+        ts.isTypeLiteralNode(statement.type) &&
+        /(?:Props|Options)$/.test(statement.name.text)
+      ) {
+        const plugin = path.basename(file, '.mdx')
+        const scope =
+          plugin === 'captcha'
+            ? 'auth-ui-react/plugins'
+            : statement.name.text.endsWith('Options')
+              ? 'auth-ui-core/plugins'
+              : 'react/auth/plugins'
+        const key = `@vezham/${scope}/${plugin}\0${statement.name.text}`
+        const rows = statement.type.members
+          .filter(ts.isPropertySignature)
+          .map(member => member.name.getText(snippet))
+        pluginTypes.push({ file, key, rows })
+        const locations = imports.get(key) ?? new Set()
+        locations.add(file)
+        imports.set(key, locations)
+      }
       if (
         !ts.isImportDeclaration(statement) ||
         !ts.isStringLiteral(statement.moduleSpecifier) ||
@@ -71,7 +94,7 @@ const importSource = entries
   .join('\n')
 const source = [
   importSource,
-  ...propTables.map(({ key }, index) => {
+  ...[...propTables, ...pluginTypes].map(({ key }, index) => {
     const importIndex = entries.findIndex(([entryKey]) => entryKey === key)
     if (importIndex < 0) throw new Error(`Missing props type import: ${key}`)
     return `type AuthDocProps${index} = AuthDocImport${importIndex}`
@@ -110,7 +133,7 @@ for (const diagnostic of diagnostics) {
 }
 
 console.log(
-  `Checked ${entries.length} distinct named Auth documentation imports`
+  `Checked ${entries.length} distinct Auth documentation imports and types`
 )
 if (diagnostics.length) process.exitCode = 1
 
@@ -120,7 +143,7 @@ let propErrors = 0
 for (const statement of virtualSource.statements) {
   if (!ts.isTypeAliasDeclaration(statement)) continue
   const index = Number(statement.name.text.replace('AuthDocProps', ''))
-  const { file, rows } = propTables[index]
+  const { file, rows } = [...propTables, ...pluginTypes][index]
   const type = checker.getTypeAtLocation(statement.name)
   const actual = checker
     .getPropertiesOfType(type)
@@ -135,6 +158,6 @@ for (const statement of virtualSource.statements) {
   }
 }
 console.log(
-  `Checked ${propTables.length} Auth props tables against exported types`
+  `Checked ${propTables.length} Auth props tables and ${pluginTypes.length} plugin type declarations against exported types`
 )
 if (propErrors) process.exitCode = 1
