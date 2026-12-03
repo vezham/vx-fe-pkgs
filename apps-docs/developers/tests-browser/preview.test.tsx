@@ -87,7 +87,8 @@ describe('documentation preview controls', () => {
         await activate(screen.getByRole('button', { name: 'Show controls' }))
         const controls = screen.getByRole('group', { name: 'Example controls' })
         expect(controls).toBeVisible()
-        expect(getComputedStyle(controls.parentElement!).flexDirection).toBe(
+        if (!controls.parentElement) throw new Error('Missing controls layout')
+        expect(getComputedStyle(controls.parentElement).flexDirection).toBe(
           'column'
         )
         expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
@@ -302,7 +303,8 @@ describe('documentation preview controls', () => {
     )
     const trigger = container.querySelector<HTMLElement>(
       '[data-slot="emoji-picker-trigger"]'
-    )!
+    )
+    if (!trigger) throw new Error('Missing emoji picker trigger')
     await activate(trigger)
     await waitFor(() =>
       expect(document.querySelector('.emoji-picker__popover--sm')).toBeVisible()
