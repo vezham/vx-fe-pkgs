@@ -124,6 +124,10 @@ contrast and highlighted-code theme colors in light and dark themes. At a
 panels and code views for usability and page overflow. It does not exercise
 full documentation routes or every screen size.
 
+The same suite smoke-tests one non-isolated preview per HeroUI, Pro, and Auth
+demo group. At this revision all 157 representatives loaded and their control
+panels opened; this check does not exercise every example or each control value.
+
 ## Remaining differences from the upstream site
 
 - Chinese routes intentionally reuse English content and demos, as requested.
