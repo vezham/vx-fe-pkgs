@@ -6,7 +6,7 @@ import { demos } from '../../../demos/heroui'
 import { additionalControls } from './additional-controls'
 import type { DemoControls } from './demo-controls'
 
-// vx-bot/NOTE: Mapped comparisons leave the control unset until the user picks a value.
+// vx-bot/NOTE: Comparisons leave the control unset until the user picks a value.
 const conflictingDefaults = (source: string, controls: DemoControls) => {
   const file = ts.createSourceFile(
     'demo.tsx',
@@ -16,8 +16,31 @@ const conflictingDefaults = (source: string, controls: DemoControls) => {
     ts.ScriptKind.TSX
   )
   const arrays = new Map<string, number>()
+  const literals = new Map<string, { prop: string; values: Set<string> }>()
   const findings: string[] = []
   const visit = (node: ts.Node) => {
+    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+      const attributes = node.attributes.properties
+      const spread = attributes.findIndex(
+        attr =>
+          ts.isJsxSpreadAttribute(attr) &&
+          attr.expression.getText(file) === 'props'
+      )
+      if (spread >= 0)
+        for (const attr of attributes.slice(0, spread)) {
+          if (
+            !ts.isJsxAttribute(attr) ||
+            !attr.initializer ||
+            !ts.isStringLiteral(attr.initializer)
+          )
+            continue
+          const prop = attr.name.getText(file)
+          const key = `${node.tagName.getText(file)}:${prop}`
+          const item = literals.get(key) ?? { prop, values: new Set<string>() }
+          item.values.add(attr.initializer.text)
+          literals.set(key, item)
+        }
+    }
     if (
       ts.isVariableDeclaration(node) &&
       ts.isIdentifier(node.name) &&
@@ -80,8 +103,8 @@ const conflictingDefaults = (source: string, controls: DemoControls) => {
                   const control = controls[prop]
                   if (
                     control &&
-                    'default' in control &&
-                    control.default !== undefined
+                    (control.default !== undefined ||
+                      control.initial !== undefined)
                   )
                     findings.push(prop)
                 }
@@ -95,6 +118,15 @@ const conflictingDefaults = (source: string, controls: DemoControls) => {
     ts.forEachChild(node, visit)
   }
   visit(file)
+  for (const { prop, values } of literals.values()) {
+    const control = controls[prop]
+    if (
+      values.size > 1 &&
+      control &&
+      (control.default !== undefined || control.initial !== undefined)
+    )
+      findings.push(prop)
+  }
   return [...new Set(findings)]
 }
 
@@ -109,12 +141,32 @@ describe('comparison control defaults', () => {
     ).toEqual(['size'])
     expect(
       conflictingDefaults(source, {
+        size: { type: 'enum', options: ['sm', 'md', 'lg'], initial: 'md' }
+      })
+    ).toEqual(['size'])
+    expect(
+      conflictingDefaults(source, {
         size: { type: 'enum', options: ['sm', 'md', 'lg'] }
       })
     ).toEqual([])
   })
 
-  it('does not select a single default for mapped comparison controls', async () => {
+  it('detects selected defaults across literal comparison examples', () => {
+    const source =
+      'export function Demo(props: object) { return <><Example size="sm" {...props} /><Example size="lg" {...props} /></> }'
+    expect(
+      conflictingDefaults(source, {
+        size: { type: 'enum', options: ['sm', 'md', 'lg'], default: 'md' }
+      })
+    ).toEqual(['size'])
+    expect(
+      conflictingDefaults(source, {
+        size: { type: 'enum', options: ['sm', 'md', 'lg'] }
+      })
+    ).toEqual([])
+  })
+
+  it('does not select a single value for comparison controls', async () => {
     const entries = Object.entries(additionalControls).map(([name, entry]) => ({
       name,
       controls: demos[name]?.controls ?? entry.controls,

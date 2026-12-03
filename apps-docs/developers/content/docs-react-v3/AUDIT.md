@@ -114,10 +114,11 @@ tested value that changes the generated example code, including dependent
 color-channel options for each color space. The 1,265 tests passed; this
 assertion does not verify the effect on every rendered component.
 
-A source-level regression test checks mapped comparisons that pass a varying
-value before the demo's control props, and rejects a selected single default
-for that same control. It covers the registered HeroUI, Pro, Auth, and Vezham
-React demos; comparisons expressed through other patterns need separate review.
+A source-level regression test checks mapped and repeated literal comparisons
+that pass varying values before the demo's control props, and rejects a selected
+single default or initial value for that control. It covers the registered
+HeroUI, Pro, Auth, and Vezham React demos; comparisons expressed through other
+patterns need separate review.
 
 An isolated Chromium harness also exercised the shared control panel: entering
 an unset numeric value, toggling a boolean, and resetting updated both preview
