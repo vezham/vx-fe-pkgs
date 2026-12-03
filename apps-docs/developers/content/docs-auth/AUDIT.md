@@ -1,9 +1,11 @@
 # Better Auth UI synchronization
 
-Reviewed on 2026-12-02 against the Better Auth UI `main` branch at
-`1690f0d666b3702eaa180d63c0e937096e8d6b9a`. The checked-out revision matched
-the remote branch when reviewed and was rechecked on 2026-12-03. The implementation is maintained locally;
-the package notices record the original adapted version and revision.
+On 2026-12-03 the reference checkout matched the
+[current Better Auth UI main revision](https://github.com/better-auth-ui/better-auth-ui/commit/1690f0d666b3702eaa180d63c0e937096e8d6b9a).
+All 59 HeroUI pages in the [live documentation index](https://better-auth-ui.com/llms.txt)
+matched both the upstream MDX page inventory and the local Web routes after
+accounting for Vezham's sidebar groups. Vezham adds component and plugin indexes.
+The package notices record the original adapted version and revision.
 
 - The upstream component and plugin documentation names are represented in the
   Web collection: 31 component names and 23 plugin names. Local navigation
@@ -104,6 +106,9 @@ the package notices record the original adapted version and revision.
   control changes. A Chromium component fixture checks tab switching, compact
   height, active-file copy controls, and the updated first file. The email
   controls update the rendered email preview.
+- All 108 supporting-file tabs in the Auth demos matched their executable
+  module sources after ignoring whitespace. This comparison caught a stale
+  `demoUser` export in 44 copies of the preview client across 27 pages.
 - In an isolated Chromium component harness, the Sign In preview moved social
   options above the email field when selected and displayed the changed prop in
   generated code. This is not a server-backed sign-in or a styled route test.
@@ -120,9 +125,10 @@ the package notices record the original adapted version and revision.
   50,007 sampled pure-behavior cases matched.
 - The production app and dependencies were rebuilt without the Nx cache on
   2026-12-03. The Quick Start and Agent Auth documentation routes returned
-  HTTP 200 from the production preview.
-  Browser interaction verification remains outstanding because the browser
-  access host was unavailable during this review.
+  HTTP 200 from the production preview. The Sign In control interaction was
+  verified separately in Chromium using the in-memory docs router. The
+  [shared browser verification log](../docs-react-v3/AUDIT.md) records
+  progress across individual demos.
 
 This is a comparison of documentation coverage and the reviewed upstream
 revision, not proof that the mock preview reproduces every server integration.
