@@ -15,7 +15,7 @@ import { createPlatformDocsLoader } from './platform-loader'
 const loader = createPlatformDocsLoader('react-v3')
 
 describe('UI documentation', () => {
-  it('opens Email React at its Web quick start with the composer in its sidebar', async () => {
+  it('opens Email React at its Web quick start with its catalog sections', async () => {
     const page = getPlatformPage('web', '', 'email')
     const data = await createPlatformDocsLoader('email')({
       params: { platform: 'web', _splat: page }
@@ -23,8 +23,20 @@ describe('UI documentation', () => {
     expect(data.routePath).toBe('/docs/ui/email/web/getting-started')
     expect(data.platforms).toEqual(['web'])
     expect(
-      JSON.stringify(deserializePageTree(data.pageTree).children)
-    ).toContain('/docs/ui/email/web/getting-started/editor-and-preview')
+      getPlatformSections('web', 'email').map(section => section.id)
+    ).toEqual(['getting-started', 'components', 'templates', 'editor'])
+  })
+
+  it.each([
+    ['components/buttons', 'Single button'],
+    ['templates/matte/welcome', 'collageTailwindConfig'],
+    ['editor/custom-extensions', 'renderToEmail']
+  ])('exports the example source for %s', async (slug, source) => {
+    const runtime = getPlatformDocsRuntime('web', 'email')
+    const { page } = runtime.getDocsPage({ slugs: slug.split('/') })
+    const markdown = await runtime.getLLMText(page)
+    expect(markdown).toContain(source)
+    expect(markdown).toContain('@vezham/email-react')
   })
 
   it('defaults to the in-house React library', async () => {

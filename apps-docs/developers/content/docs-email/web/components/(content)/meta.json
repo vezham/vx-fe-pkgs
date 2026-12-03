@@ -1,0 +1,17 @@
+{
+  "title": "Content",
+  "pages": [
+    "heading",
+    "text",
+    "link",
+    "buttons",
+    "image",
+    "avatars",
+    "gallery",
+    "list",
+    "code-inline",
+    "code-block",
+    "markdown"
+  ],
+  "icon": "text-format"
+}

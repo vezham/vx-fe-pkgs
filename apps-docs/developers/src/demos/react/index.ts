@@ -8,6 +8,46 @@ export const reactDemos: Record<
   { loader: () => Promise<ComponentType>; file: string }
 > = {
   ...authDemos,
+  'email-editor-bubble-menu': {
+    file: 'email/editor/bubble-menu.tsx',
+    loader: () =>
+      import('./email/editor/bubble-menu').then(module => module.Example)
+  },
+  'email-editor-slash-commands': {
+    file: 'email/editor/slash-commands.tsx',
+    loader: () =>
+      import('./email/editor/slash-commands').then(module => module.Example)
+  },
+  'email-editor-column-layouts': {
+    file: 'email/editor/column-layouts.tsx',
+    loader: () =>
+      import('./email/editor/column-layouts').then(module => module.Example)
+  },
+  'email-editor-buttons': {
+    file: 'email/editor/buttons.tsx',
+    loader: () =>
+      import('./email/editor/buttons').then(module => module.Example)
+  },
+  'email-editor-email-theming': {
+    file: 'email/editor/email-theming.tsx',
+    loader: () =>
+      import('./email/editor/email-theming').then(module => module.Example)
+  },
+  'email-editor-email-export': {
+    file: 'email/editor/email-export.tsx',
+    loader: () =>
+      import('./email/editor/email-export').then(module => module.Example)
+  },
+  'email-editor-custom-extensions': {
+    file: 'email/editor/custom-extensions.tsx',
+    loader: () =>
+      import('./email/editor/custom-extensions').then(module => module.Example)
+  },
+  'email-editor-image-upload': {
+    file: 'email/editor/image-upload.tsx',
+    loader: () =>
+      import('./email/editor/image-upload').then(module => module.Example)
+  },
   'email-composer': {
     file: 'email/composer.tsx',
     loader: () => import('./email/composer').then(module => module.Newsletter)

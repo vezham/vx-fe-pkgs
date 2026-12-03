@@ -1,0 +1,5 @@
+{
+  "title": "Output",
+  "icon": "document-text",
+  "pages": ["email-export", "image-upload"]
+}

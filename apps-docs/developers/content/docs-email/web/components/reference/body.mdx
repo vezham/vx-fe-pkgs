@@ -1,0 +1,29 @@
+---
+title: "Body"
+description: "A React body component to wrap the contents of an email."
+---
+
+## Usage
+
+```tsx
+import { Html, Body, Button } from '@vezham/email-react';
+
+export const Example = () => {
+  return (
+    <Html lang="en" dir="ltr">
+      <Body lang="en" dir="ltr" style={{ backgroundColor: "#ffffff" }}>
+        <Button href="https://example.com" style={{ color: "#61dafb" }}>
+          Click me
+        </Button>
+      </Body>
+    </Html>
+  );
+};
+```
+
+## API Reference
+
+| Prop   | Type     | Description                                          |
+| ------ | -------- | ---------------------------------------------------- |
+| `lang` | `string` | Identify the language of text content on the email.  |
+| `dir`  | `string` | Identify the direction of text content on the email. |

@@ -1,0 +1,46 @@
+import { Column, Link, Row, Section } from '@vezham/email-react'
+
+export const Example = () => {
+  return (
+    <Section
+      style={{
+        paddingTop: 40,
+        paddingBottom: 40,
+        paddingLeft: 32,
+        paddingRight: 32,
+        marginTop: 40,
+        marginBottom: 40
+      }}>
+      <Row>
+        <Column style={{ width: '80%' }}>
+          <strong>Vezham</strong>
+        </Column>
+        <Column align="right">
+          <Row align="right">
+            <Column style={{ paddingLeft: 8, paddingRight: 8 }}>
+              <Link
+                href="#"
+                style={{ color: 'rgb(75,85,99)', textDecoration: 'none' }}>
+                About
+              </Link>
+            </Column>
+            <Column style={{ paddingLeft: 8, paddingRight: 8 }}>
+              <Link
+                href="#"
+                style={{ color: 'rgb(75,85,99)', textDecoration: 'none' }}>
+                Company
+              </Link>
+            </Column>
+            <Column style={{ paddingLeft: 8, paddingRight: 8 }}>
+              <Link
+                href="#"
+                style={{ color: 'rgb(75,85,99)', textDecoration: 'none' }}>
+                Blog
+              </Link>
+            </Column>
+          </Row>
+        </Column>
+      </Row>
+    </Section>
+  )
+}

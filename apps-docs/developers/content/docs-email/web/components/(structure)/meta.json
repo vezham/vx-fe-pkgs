@@ -1,0 +1,5 @@
+{
+  "title": "Structure",
+  "pages": ["headers", "footers", "container", "section", "grid", "divider"],
+  "icon": "layers"
+}

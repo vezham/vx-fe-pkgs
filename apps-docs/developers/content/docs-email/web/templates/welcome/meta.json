@@ -1,0 +1,4 @@
+{
+  "title": "Welcome",
+  "pages": ["koala-welcome", "netlify-welcome", "stripe-welcome"]
+}

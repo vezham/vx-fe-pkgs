@@ -1,0 +1,23 @@
+---
+title: "Image"
+description: "Display an image in your email."
+---
+
+## Usage
+
+```tsx
+import { Img } from '@vezham/email-react';
+
+export const Example = () => {
+  return <Img src="cat.jpg" alt="Cat" width="300" height="300" />;
+};
+```
+
+## API Reference
+
+| Prop     | Type               | Description                        |
+| -------- | ------------------ | ---------------------------------- |
+| `alt`    | `string`           | Alternate description for an image |
+| `src`    | `string`           | The path to the image              |
+| `width`  | `number \| string` | The width of an image in pixels    |
+| `height` | `number \| string` | The height of an image in pixels   |

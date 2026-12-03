@@ -1,0 +1,37 @@
+---
+title: "Text"
+description: "Text components for displaying text with simple and styled formatting."
+---
+
+import { ComponentPreview, Tab, Tabs } from '../../../../../src/components/docs/heroui-mdx.tsx'
+
+## Simple text
+
+<ComponentPreview name="email-component-simple-text" align="start">
+
+<include meta='title="simple-text.tsx"'>../../../../../src/demos/react/email/components/simple-text.tsx</include>
+
+</ComponentPreview>
+
+## Text with styling
+
+<Tabs items={["Inline styles", "Tailwind"]}>
+<Tab value="Inline styles">
+
+<ComponentPreview name="email-component-text-with-styling" align="start">
+
+<include meta='title="text-with-styling.tsx"'>../../../../../src/demos/react/email/components/text-with-styling.tsx</include>
+
+</ComponentPreview>
+
+</Tab>
+<Tab value="Tailwind">
+
+<ComponentPreview name="email-component-text-with-styling-tailwind" align="start">
+
+<include meta='title="text-with-styling-tailwind.tsx"'>../../../../../src/demos/react/email/components/text-with-styling-tailwind.tsx</include>
+
+</ComponentPreview>
+
+</Tab>
+</Tabs>

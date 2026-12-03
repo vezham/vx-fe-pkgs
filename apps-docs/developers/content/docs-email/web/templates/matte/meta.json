@@ -1,0 +1,13 @@
+{
+  "title": "Matte",
+  "pages": [
+    "activation",
+    "feature-announcement",
+    "password-reset",
+    "product-update",
+    "subscription-confirmation",
+    "subscription-update",
+    "text-only",
+    "welcome"
+  ]
+}

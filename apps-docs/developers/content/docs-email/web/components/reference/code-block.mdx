@@ -1,0 +1,29 @@
+---
+title: "Code Block"
+description: "Display code with a selected theme and regex highlighting using Prism.js."
+---
+
+## Usage
+
+```tsx
+import { Email } from '@vezham/email-react'
+
+export const Example = () => (
+  <Email.CodeBlock
+    code="const html = await render(message)"
+    language="javascript"
+    theme={Email.dracula}
+    lineNumbers
+  />
+)
+```
+
+## API Reference
+
+| Prop          | Type      | Description                                                                                             |
+| ------------- | --------- | ------------------------------------------------------------------------------------------------------- |
+| `lineNumbers` | `boolean` | Whether or not to automatically include line numbers on the rendered code block                         |
+| `fontFamily`  | `string`  | The font family value to go into the `fontFamily: "..."` style for all used elements of the component   |
+| `theme`       | `Theme`   | An object representation of a PrismJS CSS theme                                                         |
+| `language`    | `string`  | The language under the supported languages defined in `PrismLanguage`                                   |
+| `code`        | `string`  | The actual code to render in the code block. Just a plain string, with the proper indentation included. |

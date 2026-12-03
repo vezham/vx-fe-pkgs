@@ -1,0 +1,21 @@
+---
+title: "Preview"
+description: "A preview text that will be displayed in the inbox of the recipient."
+---
+
+## Usage
+
+```tsx
+import { Preview } from '@vezham/email-react';
+
+export const Example = () => {
+  return <Preview>Email preview text</Preview>;
+};
+```
+
+## API Reference
+
+| Prop          | Type                 | Default | Description                                                          |
+| ------------- | -------------------- | ------- | -------------------------------------------------------------------- |
+| `children`    | `string \| string[]` |         | Inbox preview text, limited to 200 characters.                       |
+| `useTitleTag` | `boolean`            | `true`  | Also sets the document title. Disable when providing your own title. |

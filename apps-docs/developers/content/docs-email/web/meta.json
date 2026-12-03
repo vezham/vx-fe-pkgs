@@ -1,4 +1,4 @@
 {
   "title": "Vezham Email React",
-  "pages": ["getting-started"]
+  "pages": ["getting-started", "components", "templates", "editor"]
 }

@@ -1,0 +1,13 @@
+{
+  "title": "Studio",
+  "pages": [
+    "abandoned-cart",
+    "activation",
+    "newsletter",
+    "order-confirmation",
+    "order-shipping",
+    "password-reset",
+    "promo",
+    "welcome"
+  ]
+}

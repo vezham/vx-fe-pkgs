@@ -1,0 +1,5 @@
+{
+  "title": "Composition",
+  "icon": "text-format",
+  "pages": ["bubble-menu", "slash-commands", "column-layouts", "buttons"]
+}

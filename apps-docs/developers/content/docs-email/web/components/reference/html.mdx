@@ -1,0 +1,27 @@
+---
+title: "HTML"
+description: "A React html component to wrap emails."
+---
+
+## Usage
+
+```tsx
+import { Html, Button } from '@vezham/email-react';
+
+export const Example = () => {
+  return (
+    <Html lang="en" dir="ltr">
+      <Button href="https://example.com" style={{ color: "#61dafb" }}>
+        Click me
+      </Button>
+    </Html>
+  );
+};
+```
+
+## API Reference
+
+| Prop   | Type     | Description                                         |
+| ------ | -------- | --------------------------------------------------- |
+| `lang` | `string` | Identify the language of text content on the email  |
+| `dir`  | `string` | Identify the direction of text content on the email |

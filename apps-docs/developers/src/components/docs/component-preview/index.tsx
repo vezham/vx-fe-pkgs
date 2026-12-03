@@ -19,6 +19,7 @@ import { demos as ossDemos } from '@src/demos/heroui'
 import { proDemos } from '@src/demos/heroui-pro'
 import { controlledSources } from '@src/demos/heroui/controlled-sources'
 import { reactDemos } from '@src/demos/react'
+import { emailExamples } from '@src/demos/react/email/catalog'
 import { isolatedDemos } from '@src/demos/react/isolated'
 
 import { additionalControls } from './additional-controls'
@@ -34,7 +35,7 @@ import {
 import { IsolatedFrame } from './isolated-frame'
 import { PreviewSource } from './source'
 
-const demos = { ...ossDemos, ...proDemos, ...reactDemos }
+const demos = { ...ossDemos, ...proDemos, ...reactDemos, ...emailExamples }
 
 type Props = {
   children?: ReactNode

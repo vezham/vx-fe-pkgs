@@ -1,0 +1,21 @@
+{
+  "title": "Templates",
+  "pages": [
+    "index",
+    "barebone",
+    "matte",
+    "protocol",
+    "arcane",
+    "studio",
+    "magic-links",
+    "newsletters",
+    "notifications",
+    "receipts",
+    "reset-password",
+    "reviews",
+    "welcome"
+  ],
+  "root": true,
+  "defaultOpen": true,
+  "icon": "layers"
+}

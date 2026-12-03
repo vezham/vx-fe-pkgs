@@ -2567,6 +2567,10 @@ const withoutInvalidState = (controls: DemoControls): DemoControls => {
   return result
 }
 
+const emailEditorControls = defineControls<
+  ComponentProps<typeof EmailComposer>
+>()({ editable: { type: 'boolean', default: true } })
+
 const registeredControls: Record<
   string,
   { controls: DemoControls; source: () => Promise<{ default: string }> }
@@ -6120,10 +6124,41 @@ const registeredControls: Record<
     controls: tooltipControls,
     source: () => import('@src/demos/heroui/tooltip/basic.tsx?raw')
   },
+  'email-editor-bubble-menu': {
+    controls: emailEditorControls,
+    source: () => import('@src/demos/react/email/editor/bubble-menu.tsx?raw')
+  },
+  'email-editor-slash-commands': {
+    controls: emailEditorControls,
+    source: () => import('@src/demos/react/email/editor/slash-commands.tsx?raw')
+  },
+  'email-editor-column-layouts': {
+    controls: emailEditorControls,
+    source: () => import('@src/demos/react/email/editor/column-layouts.tsx?raw')
+  },
+  'email-editor-buttons': {
+    controls: emailEditorControls,
+    source: () => import('@src/demos/react/email/editor/buttons.tsx?raw')
+  },
+  'email-editor-email-theming': {
+    controls: emailEditorControls,
+    source: () => import('@src/demos/react/email/editor/email-theming.tsx?raw')
+  },
+  'email-editor-email-export': {
+    controls: emailEditorControls,
+    source: () => import('@src/demos/react/email/editor/email-export.tsx?raw')
+  },
+  'email-editor-custom-extensions': {
+    controls: emailEditorControls,
+    source: () =>
+      import('@src/demos/react/email/editor/custom-extensions.tsx?raw')
+  },
+  'email-editor-image-upload': {
+    controls: emailEditorControls,
+    source: () => import('@src/demos/react/email/editor/image-upload.tsx?raw')
+  },
   'email-composer': {
-    controls: defineControls<ComponentProps<typeof EmailComposer>>()({
-      editable: { type: 'boolean', default: true }
-    }),
+    controls: emailEditorControls,
     source: () => import('@src/demos/react/email/composer.tsx?raw')
   },
   'react-brand-default': {

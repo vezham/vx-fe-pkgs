@@ -1,0 +1,28 @@
+---
+title: "Button"
+description: "A link that is styled to look like a button."
+---
+
+## Usage
+
+```tsx
+import { Button } from '@vezham/email-react';
+
+export const Example = () => {
+  return (
+    <Button
+      href="https://example.com"
+      style={{ color: "#61dafb", padding: "10px 20px" }}
+    >
+      Click me
+    </Button>
+  );
+};
+```
+
+## API Reference
+
+| Prop     | Type     | Description                                      |
+| -------- | -------- | ------------------------------------------------ |
+| `href`   | `string` | Link to be triggered when the button is clicked  |
+| `target` | `string` | Specify the target attribute for the button link |

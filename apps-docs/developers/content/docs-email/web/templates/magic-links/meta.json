@@ -1,0 +1,11 @@
+{
+  "title": "Magic links",
+  "pages": [
+    "aws-verify-email",
+    "linear-login-code",
+    "notion-magic-link",
+    "plaid-verify-identity",
+    "raycast-magic-link",
+    "slack-confirm"
+  ]
+}

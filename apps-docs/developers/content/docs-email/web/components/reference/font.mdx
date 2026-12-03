@@ -1,0 +1,39 @@
+---
+title: "Font"
+description: "A React Font component to set your fonts."
+---
+
+## Usage
+
+```tsx
+import { Font, Head, Html } from '@vezham/email-react';
+
+export const Example = () => {
+  return (
+    <Html lang="en">
+      <Head>
+        <Font
+          fontFamily="Roboto"
+          fallbackFontFamily="Verdana"
+          webFont={{
+            url: "https://fonts.gstatic.com/s/roboto/v27/KFOmCnqEu92Fr1Mu4mxKKTU1Kg.woff2",
+            format: "woff2",
+          }}
+          fontWeight={400}
+          fontStyle="normal"
+        />
+      </Head>
+    </Html>
+  );
+};
+```
+
+## API Reference
+
+| Prop                 | Type                                         | Description                                                                                                        |
+| -------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `fontFamily`         | `string`                                     | The font family you want to use. If the webFont property is configured, this should contain the name of that font  |
+| `fallbackFontFamily` | `string`                                     | The fallback font family to use, if web fonts are not supported or the chosen font is not installed on the system. |
+| `webFont`            | `{url: string, format: string} \| undefined` | The webFont the supported email client should use                                                                  |
+| `fontWeight`         | `number \| string`                           | The weight of the font                                                                                             |
+| `fontStyle`          | `string`                                     | The style of the font                                                                                              |

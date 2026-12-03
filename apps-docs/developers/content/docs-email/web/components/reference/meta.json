@@ -1,0 +1,25 @@
+{
+  "title": "API Reference",
+  "pages": [
+    "body",
+    "button",
+    "code-block",
+    "code-inline",
+    "column",
+    "container",
+    "font",
+    "head",
+    "heading",
+    "hr",
+    "html",
+    "image",
+    "link",
+    "markdown",
+    "preview",
+    "row",
+    "section",
+    "tailwind",
+    "text"
+  ],
+  "icon": "book-open"
+}

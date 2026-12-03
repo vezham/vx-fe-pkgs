@@ -1,5 +1,6 @@
 {
   "title": "Getting Started",
+  "pages": ["index"],
   "root": true,
-  "pages": ["index", "editor-and-preview"]
+  "icon": "rocket"
 }

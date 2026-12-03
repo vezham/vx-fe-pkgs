@@ -1,0 +1,6 @@
+{
+  "title": "Editor",
+  "pages": ["index", "(composition)", "(customization)", "(output)"],
+  "root": true,
+  "icon": "brush"
+}

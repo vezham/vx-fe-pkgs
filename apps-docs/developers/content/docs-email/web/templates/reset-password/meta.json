@@ -1,0 +1,4 @@
+{
+  "title": "Reset password",
+  "pages": ["dropbox-reset-password", "twitch-reset-password"]
+}

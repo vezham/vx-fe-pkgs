@@ -1,0 +1,40 @@
+---
+title: "Markdown"
+description: "A Markdown component that converts markdown to valid email markup"
+---
+
+## Usage
+
+```tsx
+import { Markdown, Html } from '@vezham/email-react';
+
+export const Example = () => {
+  return (
+    <Html lang="en" dir="ltr">
+      <Markdown
+        markdownCustomStyles={{
+          h1: { color: "red" },
+          h2: { color: "blue" },
+          codeInline: { background: "grey" },
+        }}
+        markdownContainerStyles={{
+          padding: "12px",
+          border: "solid 1px black",
+        }}
+      >{`# Hello, World!`}</Markdown>
+
+      {/* OR */}
+
+      <Markdown children={`# This is a ~~strikethrough~~`} />
+    </Html>
+  );
+};
+```
+
+## API Reference
+
+| Prop                      | Type     | Description                                                                                                      |
+| ------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
+| `children`                | `string` | Contains the markdown content that will be rendered in the email template                                        |
+| `markdownContainerStyles` | `object` | Provide custom styles for the containing div that wraps the markdown content                                     |
+| `markdownCustomStyles`    | `object` | Provide custom styles for the corresponding html element (p, h1, h2, etc.) Element styles override the defaults. |

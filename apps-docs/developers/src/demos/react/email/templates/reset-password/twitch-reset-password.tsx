@@ -1,0 +1,118 @@
+import {
+  Body,
+  Column,
+  Container,
+  Head,
+  Html,
+  Img,
+  Link,
+  Preview,
+  Row,
+  Section,
+  Tailwind,
+  Text
+} from '@vezham/email-react'
+
+import tailwindConfig from '../shared/tailwind.config'
+
+interface Props {
+  username?: string
+  updatedDate?: Date
+}
+
+export const Example = ({ username, updatedDate }: Props) => {
+  const formattedDate = new Intl.DateTimeFormat('en', {
+    dateStyle: 'medium',
+    timeStyle: 'medium'
+  }).format(updatedDate)
+
+  return (
+    <Html>
+      <Head />
+      <Tailwind config={tailwindConfig}>
+        <Body className="font-twitch bg-[#efeef1]">
+          <Preview>You updated the password for your Twitch account</Preview>
+          <Container className="mx-auto my-[30px] max-w-[580px] bg-white">
+            <Section className="p-[30px]">
+              <Img
+                width={114}
+                src={`/email-examples/templates/twitch-logo.png`}
+                alt="Twitch"
+                className="mx-auto"
+              />
+            </Section>
+            <Section className="w-full">
+              <Row>
+                <Column className="w-[249px] [border-bottom:1px_solid_rgb(238,238,238)]" />
+                <Column className="w-[102px] [border-bottom:1px_solid_rgb(145,71,255)]" />
+                <Column className="w-[249px] [border-bottom:1px_solid_rgb(238,238,238)]" />
+              </Row>
+            </Section>
+            <Section className="px-5 pt-[5px] pb-[10px]">
+              <Text className="text-[14px] leading-[1.5]">Hi {username},</Text>
+              <Text className="text-[14px] leading-[1.5]">
+                You updated the password for your Twitch account on{' '}
+                {formattedDate}. If this was you, then no further action is
+                required.
+              </Text>
+              <Text className="text-[14px] leading-[1.5]">
+                However if you did NOT perform this password change, please{' '}
+                <Link href="https://www.twitch.tv" className="underline">
+                  reset your account password
+                </Link>{' '}
+                immediately.
+              </Text>
+              <Text className="text-[14px] leading-[1.5]">
+                Remember to use a password that is both strong and unique to
+                your Twitch account. To learn more about how to create a strong
+                and unique password,{' '}
+                <Link href="https://www.twitch.tv" className="underline">
+                  click here.
+                </Link>
+              </Text>
+              <Text className="text-[14px] leading-[1.5]">
+                Still have questions? Please contact{' '}
+                <Link href="https://www.twitch.tv" className="underline">
+                  Twitch Support
+                </Link>
+              </Text>
+              <Text className="text-[14px] leading-[1.5]">
+                Thanks,
+                <br />
+                Twitch Support Team
+              </Text>
+            </Section>
+          </Container>
+
+          <Section className="mx-auto max-w-[580px]">
+            <Row>
+              <Column align="right" className="w-1/2 pr-2">
+                <Img
+                  src={`/email-examples/templates/twitch-icon-twitter.png`}
+                  alt="Twitter"
+                />
+              </Column>
+              <Column align="left" className="w-1/2 pl-2">
+                <Img
+                  src={`/email-examples/templates/twitch-icon-facebook.png`}
+                  alt="Facebook"
+                />
+              </Column>
+            </Row>
+            <Row>
+              <Text className="text-center text-[#706a7b]">
+                © 2022 Twitch, All Rights Reserved <br />
+                350 Bush Street, 2nd Floor, San Francisco, CA, 94104 - USA
+              </Text>
+            </Row>
+          </Section>
+        </Body>
+      </Tailwind>
+    </Html>
+  )
+}
+
+Example.PreviewProps = {
+  username: 'alanturing',
+  updatedDate: new Date('June 23, 2022 4:06:00 pm UTC')
+} as Props

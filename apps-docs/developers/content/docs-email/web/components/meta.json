@@ -1,0 +1,7 @@
+{
+  "title": "Components",
+  "pages": ["index", "(structure)", "(content)", "(patterns)", "reference"],
+  "root": true,
+  "defaultOpen": true,
+  "icon": "circles-4-diamond"
+}
