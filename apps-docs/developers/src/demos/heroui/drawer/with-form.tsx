@@ -1,10 +1,21 @@
 // vx-bot/INFO: Adapted HeroUI demo (Apache-2.0); see README.md and LICENSE.
-import {Button, Drawer, Input, Label, TextField} from "@vezham/react-v3";
+"use client";
+
+import type {SyntheticEvent} from "react";
+
+import {Button, Drawer, Form, Input, Label, TextField, useOverlayState} from "@vezham/react-v3";
+
 import type {DrawerBackdropProps} from "@vezham/react-v3";
 
 export function WithForm(props: Partial<Pick<DrawerBackdropProps, "variant" | "isDismissable" | "isKeyboardDismissDisabled">>) {
+  const state = useOverlayState();
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    state.close();
+  };
+
   return (
-    <Drawer>
+    <Drawer state={state}>
       <Button variant="secondary">Edit Profile</Button>
       <Drawer.Backdrop {...props}>
         <Drawer.Content placement="right">
@@ -14,7 +25,7 @@ export function WithForm(props: Partial<Pick<DrawerBackdropProps, "variant" | "i
               <Drawer.Heading>Edit Profile</Drawer.Heading>
             </Drawer.Header>
             <Drawer.Body>
-              <form className="flex flex-col gap-4">
+              <Form className="flex flex-col gap-4" id="profile-form" onSubmit={handleSubmit}>
                 <TextField className="w-full" name="name" type="text">
                   <Label>Name</Label>
                   <Input placeholder="Enter your name" variant="secondary" />
@@ -27,13 +38,15 @@ export function WithForm(props: Partial<Pick<DrawerBackdropProps, "variant" | "i
                   <Label>Bio</Label>
                   <Input placeholder="Tell us about yourself" variant="secondary" />
                 </TextField>
-              </form>
+              </Form>
             </Drawer.Body>
             <Drawer.Footer>
               <Button slot="close" variant="secondary">
                 Cancel
               </Button>
-              <Button slot="close">Save Changes</Button>
+              <Button form="profile-form" type="submit">
+                Save Changes
+              </Button>
             </Drawer.Footer>
           </Drawer.Dialog>
         </Drawer.Content>

@@ -10,6 +10,7 @@ from the workspace root to check local documentation routes and heading anchors.
 
 ## HeroUI
 
+- **2026-12-04 · Verified** against [`v3` at `1779d146`](https://github.com/heroui-inc/heroui/commit/1779d14600e21bb7a2bcffe18f847fe00cd6f8b0). The Web docs still list **3.2.8**. Synced the Drawer, Modal, and Sheet form demos and their displayed code so the footer action submits the form. The source comparison returned to the previous baseline across 259 pages and 707 demos. All three affected preview controls passed in Chromium.
 - **2026-12-03 · Verified** against [`v3` at `da6ff3be`](https://github.com/heroui-inc/heroui/commit/da6ff3be2c9086fc44aad5921daa304bc1b00ab3). The Web docs listed **3.2.8**. All 259 English Web and Native pages and 707 executable demos were accounted for. [Source comparison](../../apps-docs/developers/scripts/audit-heroui-docs.mjs)
 
 ## HeroUI Pro
