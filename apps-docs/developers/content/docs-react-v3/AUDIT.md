@@ -109,6 +109,11 @@ They check registration, documented prop names and options, and generated
 source syntax across the React demo collections; they do not test every
 interaction or establish visual parity.
 
+An isolated Chromium harness also exercised the shared control panel: entering
+an unset numeric value, toggling a boolean, and resetting updated both preview
+props and generated source. This did not render the styled documentation page
+or test every demo.
+
 ## Remaining differences from the upstream site
 
 - Chinese routes intentionally reuse English content and demos, as requested.
