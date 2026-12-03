@@ -92,6 +92,10 @@ the package notices record the original adapted version and revision.
 - In an isolated Chromium component harness, the Sign In preview moved social
   options above the email field when selected and displayed the changed prop in
   generated code. This is not a server-backed sign-in or a styled route test.
+- A Chromium in-memory router test also mounts the Sign In documentation page
+  at the document root and verifies the social-position control against the
+  rendered form and generated source. It does not exercise server authentication
+  or an HTTP navigation.
 - The developers test suite passed all 1,651 tests on 2026-12-03; the
   typecheck also passed after the auth controls were added. A registry test checks that newly registered auth examples also have
   controls; the control tests check documented props and generated code.
