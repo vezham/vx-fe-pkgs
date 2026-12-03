@@ -6,10 +6,18 @@ import { VideoPlayer } from '@vezham/react/components/video-player'
 
 import '../src/app/global.css'
 
-const pages = import.meta.glob<string>(
+const proPages = import.meta.glob<string>(
   '../content/docs-react-pro-v3/native/**/*.mdx',
   { eager: true, import: 'default', query: '?raw' }
 )
+const nativePages = import.meta.glob<string>(
+  '../content/docs-react-v3/native/**/*.mdx',
+  { eager: true, import: 'default', query: '?raw' }
+)
+const library = import.meta.env.VITE_NATIVE_MEDIA_LIBRARY ?? 'pro'
+if (library !== 'pro' && library !== 'v3')
+  throw new Error(`Unknown Native media library: ${library}`)
+const pages = library === 'v3' ? nativePages : proPages
 const urls = [
   ...new Set(
     Object.values(pages).flatMap(page =>
@@ -22,8 +30,8 @@ const urls = [
 const offset = Number(import.meta.env.VITE_MEDIA_OFFSET ?? 0)
 const limit = Number(import.meta.env.VITE_MEDIA_LIMIT ?? urls.length)
 
-describe('Native Pro recording playback', () => {
-  it('finds the Native Pro recordings', () => {
+describe(`Native ${library} recording playback`, () => {
+  it('finds the Native recordings', () => {
     expect(urls.length).toBeGreaterThan(0)
   })
 
