@@ -83,6 +83,14 @@ for (const file of files) {
       }
     }
   }
+  for (const [, anchor] of source.matchAll(/\]\(#([A-Za-z0-9_-]+)\)/g)) {
+    checked++
+    anchors++
+    if (!(await getHeadingIds(file)).has(anchor)) {
+      console.error(`${path.relative(content, file)}: unresolved #${anchor}`)
+      missing++
+    }
+  }
 }
 if (!checked) throw new Error('No UI documentation links found')
 console.log(

@@ -13,12 +13,12 @@ the package notices record the original adapted version and revision.
   support, and SIWE wallet-manager behavior. These are now documented and
   checked against the local implementation; the comparison was not a complete
   semantic review of every paragraph.
-- `node apps-docs/developers/scripts/audit-ui-doc-links.mjs` checked 843
+- `node apps-docs/developers/scripts/audit-ui-doc-links.mjs` checked 910
   local UI documentation links across the React and Auth libraries, including
-  59 cross-page heading anchors. It caught the account-deletion redirect path
-  and two Native Radio heading anchors. The heading scan handles standard MDX
-  heading lines; same-page anchors, external URLs, and paths outside those
-  collections are not checked.
+  126 cross-page and same-page heading anchors. It caught the account-deletion
+  redirect path, two Native Radio anchors, and eleven same-page anchors. The
+  heading scan handles standard MDX heading lines; external URLs, paths outside
+  those collections, and same-page HTML links are not checked.
 - Upstream's core and React test files are represented locally, except the
   declaration-extension test, which is covered by the shared declaration
   rewrite tests. A test-name comparison identified the upstream malformed
