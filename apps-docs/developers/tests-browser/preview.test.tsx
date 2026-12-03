@@ -2,12 +2,12 @@ import { act, render, screen, waitFor } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { userEvent } from 'vitest/browser'
 
+import '../src/app/global.css'
 import { ComponentPreview } from '../src/components/docs/component-preview'
 
 const activate = async (element: HTMLElement) => {
   await act(async () => {
-    element.focus()
-    await userEvent.keyboard('{Enter}')
+    await userEvent.click(element)
   })
 }
 
@@ -101,6 +101,10 @@ describe('documentation preview controls', () => {
     await screen.findAllByText('Sign In', {}, { timeout: 20_000 })
     await activate(screen.getByRole('button', { name: 'Show controls' }))
     await activate(screen.getByRole('radio', { name: 'top' }))
+    const segmented = screen.getByRole('radiogroup', { name: 'socialPosition' })
+    const selected = screen.getByRole('radio', { name: 'top' })
+    expect(getComputedStyle(segmented).borderRadius).toBe('16px')
+    expect(getComputedStyle(selected).boxShadow).not.toBe('none')
     const email = screen.getByRole('textbox', { name: /email/i })
     const social = screen.getByRole('button', { name: /google/i })
     await waitFor(() =>
