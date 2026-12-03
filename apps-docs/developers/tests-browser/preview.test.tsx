@@ -32,6 +32,29 @@ describe('documentation preview controls', () => {
     )
   }, 30_000)
 
+  it('preserves the meter comparison until changed and restores it on reset', async () => {
+    render(<ComponentPreview name="meter-sizes" />)
+    const meters = await screen.findAllByRole('meter', {}, { timeout: 20_000 })
+    const values = () =>
+      meters.map(meter => meter.getAttribute('aria-valuenow'))
+    expect(values()).toEqual(['40', '60', '80'])
+    await activate(screen.getByRole('button', { name: 'Show controls' }))
+    await act(async () => {
+      screen.getByRole('slider', { name: 'value' }).focus()
+      await userEvent.keyboard('{ArrowRight}')
+    })
+    await waitFor(() => expect(values()).toEqual(['61', '61', '61']))
+    await activate(screen.getByRole('tab', { name: 'Code' }))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('value={61}')
+    )
+    await activate(screen.getByRole('tab', { name: 'Preview' }))
+    await activate(screen.getByRole('button', { name: 'Reset' }))
+    await waitFor(() => expect(values()).toEqual(['40', '60', '80']))
+  }, 30_000)
+
   it('changes and resets a Pro attachment name', async () => {
     render(<ComponentPreview name="pro-chat-attachment-default" />)
     await screen.findByText('screenshot.png', {}, { timeout: 20_000 })
@@ -49,6 +72,28 @@ describe('documentation preview controls', () => {
     await activate(screen.getByRole('tab', { name: 'Preview' }))
     await activate(screen.getByRole('button', { name: 'Reset' }))
     await screen.findByText('screenshot.png')
+  }, 30_000)
+
+  it('updates Pro data-grid selection controls and source', async () => {
+    render(<ComponentPreview name="pro-data-grid-default" />)
+    await waitFor(
+      () => expect(screen.getAllByRole('checkbox').length).toBeGreaterThan(0),
+      { timeout: 20_000 }
+    )
+    await activate(screen.getByRole('button', { name: 'Show controls' }))
+    await act(async () => {
+      screen.getByRole('switch', { name: 'showSelectionCheckboxes' }).focus()
+      await userEvent.keyboard(' ')
+    })
+    await waitFor(() =>
+      expect(screen.queryAllByRole('checkbox')).toHaveLength(0)
+    )
+    await activate(screen.getByRole('tab', { name: 'Code' }))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('showSelectionCheckboxes={false}')
+    )
   }, 30_000)
 
   it('moves Auth social sign-in options and updates the source', async () => {

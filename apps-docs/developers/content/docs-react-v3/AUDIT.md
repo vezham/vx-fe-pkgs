@@ -115,10 +115,10 @@ props and generated source. This did not render the styled documentation page
 or test every demo.
 
 The repeatable `pnpm exec nx run developers:test-browser` Chromium component
-suite loads the actual Button, Pro Chat Attachment, and Auth Sign In previews.
-It checks control changes against the rendered examples and generated source,
-including resetting the attachment. It does not exercise full documentation
-routes or their styling.
+suite loads the actual Button, Meter comparison, Pro Chat Attachment, Pro Data
+Grid, and Auth Sign In previews. It checks control changes against the rendered
+examples and generated source, including resetting mixed meter values and the
+attachment. It does not exercise full documentation routes or their styling.
 
 ## Remaining differences from the upstream site
 
