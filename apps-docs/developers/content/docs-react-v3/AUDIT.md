@@ -109,10 +109,10 @@ They check registration, documented prop names and options, and generated
 source syntax across the React demo collections; they do not test every
 interaction or establish visual parity.
 
-The source audit also checks that each documented control with static options
-has at least one tested value that changes the generated example code. The
-1,265 tests passed; controls with dynamically generated enum options and the
-effect on the rendered component are outside this particular assertion.
+The source audit also checks that each documented control has at least one
+tested value that changes the generated example code, including dependent
+color-channel options for each color space. The 1,265 tests passed; this
+assertion does not verify the effect on every rendered component.
 
 An isolated Chromium harness also exercised the shared control panel: entering
 an unset numeric value, toggling a boolean, and resetting updated both preview
@@ -128,6 +128,9 @@ contrast and highlighted-code theme colors in light and dark themes. At a
 375-pixel viewport, it also checks the Button, Pro attachment, and Auth Sign In
 panels and code views for usability and page overflow. It does not exercise
 full documentation routes or every screen size.
+
+The Chromium suite also changes the Color Slider's color space and confirms
+that its dependent channel, rendered slider, and generated code update together.
 
 The same suite smoke-tests one non-isolated preview per HeroUI, Pro, and Auth
 demo group. At this revision all 157 representatives loaded and their control

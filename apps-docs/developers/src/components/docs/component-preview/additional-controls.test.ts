@@ -2771,6 +2771,37 @@ describe('preview controls', () => {
       for (const [prop, control] of Object.entries(
         additionalControls[demo].controls
       )) {
+        if (control.type === 'enum' && 'by' in control.options) {
+          for (const [dependency, options] of Object.entries(
+            control.options.options
+          )) {
+            const base = { [control.options.by]: dependency }
+            const unchanged = renderDemoSource(
+              source.default,
+              additionalControls[demo].controls,
+              base
+            )
+            const alternatives = options.map(value =>
+              renderDemoSource(
+                source.default,
+                additionalControls[demo].controls,
+                {
+                  ...base,
+                  [prop]: value
+                }
+              )
+            )
+            for (const changed of alternatives)
+              expect(syntaxErrors(changed, demo), `${demo}: ${prop}`).toEqual(
+                []
+              )
+            expect(
+              alternatives.some(changed => changed !== unchanged),
+              `${demo}: ${prop} must update the source for ${dependency}`
+            ).toBe(true)
+          }
+          continue
+        }
         const values =
           control.type === 'boolean'
             ? [!(control.default ?? false)]

@@ -57,6 +57,20 @@ const contrastRatio = (control: HTMLElement, group: HTMLElement) => {
 }
 
 describe('documentation preview controls', () => {
+  it('updates dependent color channels when the color space changes', async () => {
+    render(<ComponentPreview name="color-slider-basic" />)
+    await screen.findByRole('slider', { name: /hue/i }, { timeout: 20_000 })
+    await activate(screen.getByRole('button', { name: 'Show controls' }))
+    await activate(screen.getByRole('radio', { name: 'rgb' }))
+    await screen.findByRole('slider', { name: /red/i })
+    await activate(screen.getByRole('tab', { name: 'Code' }))
+    await waitFor(() => {
+      const source = screen.getByRole('region', { name: 'Example source code' })
+      expect(source).toHaveTextContent('colorSpace="rgb"')
+      expect(source).toHaveTextContent('channel="red"')
+    })
+  }, 30_000)
+
   it.each([
     ['button-basic', 'Click me'],
     ['pro-chat-attachment-default', 'screenshot.png'],
