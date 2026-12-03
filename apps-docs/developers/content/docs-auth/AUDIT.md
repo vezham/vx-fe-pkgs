@@ -35,6 +35,9 @@ the package notices record the original adapted version and revision.
   upstream, with tests for server messages and fallback errors. The Auth core
   and Vezham React package suites passed 440 and 495 tests respectively, with
   both package typechecks passing.
+- A function signature review also restored the upstream generic client type on
+  passkey autofill options. The Auth React typecheck covers a client-specific
+  mutation-variable regression case.
 - NodeNext consumers exposed missing extensions in the built core and React
   declarations, plus a missing direct Query Core dependency in React. The
   builds now rewrite relative declaration imports using the upstream approach;

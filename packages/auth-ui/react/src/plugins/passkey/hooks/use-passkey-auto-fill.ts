@@ -14,8 +14,8 @@ import type { BetterFetchOption } from '@vezham/auth/client'
 
 import { useAuth } from '../../../components/auth/auth-provider'
 
-export type UsePasskeyAutoFillOptions =
-  SignInPasskeyOptions<PasskeyAuthClient> & {
+export type UsePasskeyAutoFillOptions<TAuthClient extends PasskeyAuthClient> =
+  SignInPasskeyOptions<TAuthClient> & {
     /**
      * Skip the conditional request on views where passkey sign-in doesn't
      * apply, such as sign-up.
@@ -43,9 +43,9 @@ export type UsePasskeyAutoFillOptions =
  * @param authClient - The Better Auth client with the passkey plugin.
  * @param options - React Query options forwarded to the sign-in mutation.
  */
-export const usePasskeyAutoFill = (
-  authClient: PasskeyAuthClient,
-  options?: UsePasskeyAutoFillOptions
+export const usePasskeyAutoFill = <TAuthClient extends PasskeyAuthClient>(
+  authClient: TAuthClient,
+  options?: UsePasskeyAutoFillOptions<TAuthClient>
 ) => {
   const { plugins } = useAuth()
   const { enabled = true, fetchOptions, ...mutationOptions } = options ?? {}
@@ -66,7 +66,12 @@ export const usePasskeyAutoFill = (
       if (!available || cancelled) return
 
       started.current = true
-      signInPasskey({ autoFill: true, fetchOptions })
+      // vx-bot/NOTE: TypeScript cannot reduce the generic mutation's conditional rest tuple here.
+      signInPasskey(
+        ...([{ autoFill: true, fetchOptions }] as unknown as Parameters<
+          typeof signInPasskey
+        >)
+      )
     })
 
     return () => {
