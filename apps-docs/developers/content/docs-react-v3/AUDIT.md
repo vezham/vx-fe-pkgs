@@ -1,5 +1,7 @@
 # HeroUI source audit
 
+[Sync history](../../../../vx/TODO/ui-library-sync.md#heroui)
+
 Verified on 2026-12-03 against [HeroUI’s live React docs](https://heroui.com/en/docs/react/getting-started/quick-start)
 and [Native docs](https://heroui.com/en/docs/native/components/button). The React site lists
 v3.2.8. All 73 Web and 39 Native component routes linked from their respective

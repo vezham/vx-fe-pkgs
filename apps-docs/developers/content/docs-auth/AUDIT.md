@@ -1,5 +1,7 @@
 # Better Auth UI synchronization
 
+[Sync history](../../../../vx/TODO/ui-library-sync.md#better-auth-ui)
+
 On 2026-12-03 the reference checkout matched the
 [current Better Auth UI main revision](https://github.com/better-auth-ui/better-auth-ui/commit/1690f0d666b3702eaa180d63c0e937096e8d6b9a).
 All 59 HeroUI pages in the [live documentation index](https://better-auth-ui.com/llms.txt)

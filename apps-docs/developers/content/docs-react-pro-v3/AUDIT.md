@@ -1,5 +1,7 @@
 # HeroUI Pro synchronization
 
+[Sync history](../../../../vx/TODO/ui-library-sync.md#heroui-pro)
+
 Compared on 2026-12-03 against the [Web component catalog](https://heroui.pro/docs/react/components),
 [Native component catalog](https://heroui.pro/docs/native/components), public
 [documentation export](https://heroui.pro/llms-full.txt), and the authenticated
