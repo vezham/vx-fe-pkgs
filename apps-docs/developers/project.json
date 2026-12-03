@@ -26,6 +26,14 @@
     "dev": {
       "dependsOn": ["metadata:watch", "og:generate"]
     },
+    "test-browser": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["^build"],
+      "options": {
+        "cwd": "apps-docs/developers",
+        "command": "vitest run --config vitest.browser.config.ts"
+      }
+    },
     "hosts:setup": {},
     "deploy:generate": {},
     "openapi:generate": {},

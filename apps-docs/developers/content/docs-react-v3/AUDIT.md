@@ -114,10 +114,11 @@ an unset numeric value, toggling a boolean, and resetting updated both preview
 props and generated source. This did not render the styled documentation page
 or test every demo.
 
-A Chromium component harness loaded the actual Button preview, opened its
-controls, disabled the button, and verified the generated source. It also
-loaded representative Pro attachment and Auth sign-in previews and opened their
-controls. This did not exercise full documentation routes or their styling.
+The repeatable `pnpm exec nx run developers:test-browser` Chromium component
+suite loads the actual Button, Pro Chat Attachment, and Auth Sign In previews.
+It checks control changes against the rendered examples and generated source,
+including resetting the attachment. It does not exercise full documentation
+routes or their styling.
 
 ## Remaining differences from the upstream site
 
