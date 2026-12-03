@@ -26,10 +26,10 @@ the package notices record the original adapted version and revision.
   basenames under upstream's HeroUI auth components are also represented in the
   reorganized Vezham Auth UI tree. These checks establish file coverage only;
   they do not establish identical exports or behavior.
-- A separate source comparison resolved relative wildcard barrels and found
-  every named export from those 306 core and 224 React paths locally. It does
-  not compare type signatures, default exports, external wildcard exports, or
-  runtime behavior.
+- `node apps-docs/developers/scripts/audit-auth-source-exports.mjs /path/to/better-auth-ui`
+  resolves relative wildcard barrels and found every named export from those
+  306 core and 224 React paths locally. It does not compare type signatures,
+  default exports, external wildcard exports, or runtime behavior.
 - An index-barrel export comparison found the upstream error-body message helper
   missing from core. It is now shared by the API-key and passkey dialogs, as in
   upstream, with tests for server messages and fallback errors. The Auth core

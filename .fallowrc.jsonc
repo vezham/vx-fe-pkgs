@@ -73,6 +73,7 @@
     "apps-docs/developers/scripts/audit-auth-declarations.mjs",
     "apps-docs/developers/scripts/audit-auth-doc-imports.mjs",
     "apps-docs/developers/scripts/audit-auth-pure-behavior.mjs",
+    "apps-docs/developers/scripts/audit-auth-source-exports.mjs",
     // vx-bot/NOTE: Referenced by MDX through an alias Fallow 3.37 cannot resolve outside src.
     "apps-internals/playground-docs/src/components/callout/index.story.tsx",
     // vx-bot/NOTE: Public package CSS is copied to dist and consumed through package exports.
