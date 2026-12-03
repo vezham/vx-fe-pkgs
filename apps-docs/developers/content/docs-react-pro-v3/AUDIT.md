@@ -35,6 +35,13 @@ of the Developer Settings example receive the selected Item Card Group layout.
 The generated source reflects those selections. These tests do not establish
 visual parity.
 
+A targeted comparison of the exported examples checked 215 literal controlled
+props, including seven mixed-value cases, against the imported Pro snapshot.
+The three reported differences are Resizable examples that omit the explicit
+horizontal orientation: horizontal is the documented default, and the nested
+example retains its inner vertical orientation. Nonliteral props and helper
+components were outside this comparison.
+
 The current shared control-registry and default checks pass (1,265 tests),
 including Pro demo registration and documented prop/source checks. They do not
 establish visual parity or exercise every interactive state.
