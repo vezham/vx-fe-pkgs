@@ -119,8 +119,10 @@ suite loads the actual Button, Meter comparison, Pro Chat Attachment, Pro Data
 Grid, and Auth Sign In previews. It checks control changes against the rendered
 examples and generated source, including resetting mixed meter values and the
 attachment. The harness loads the app's styles and checks selected-control
-contrast and highlighted-code theme colors in light and dark themes. It does not
-exercise full documentation routes or every screen size.
+contrast and highlighted-code theme colors in light and dark themes. At a
+375-pixel viewport, it also checks the Button, Pro attachment, and Auth Sign In
+panels and code views for usability and page overflow. It does not exercise
+full documentation routes or every screen size.
 
 ## Remaining differences from the upstream site
 

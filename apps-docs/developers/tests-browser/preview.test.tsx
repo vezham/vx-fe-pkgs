@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { userEvent } from 'vitest/browser'
+import { page, userEvent } from 'vitest/browser'
 
 import '../src/app/global.css'
 import { ComponentPreview } from '../src/components/docs/component-preview'
@@ -55,6 +55,44 @@ const contrastRatio = (control: HTMLElement, group: HTMLElement) => {
 }
 
 describe('documentation preview controls', () => {
+  it.each([
+    ['button-basic', 'Click me'],
+    ['pro-chat-attachment-default', 'screenshot.png'],
+    ['react-auth-sign-in', 'Sign In']
+  ])(
+    'keeps %s controls and code usable at a narrow viewport',
+    async (name, text) => {
+      const width = window.innerWidth
+      const height = window.innerHeight
+      try {
+        await page.viewport(375, 812)
+        render(<ComponentPreview name={name} />)
+        await screen.findAllByText(text, {}, { timeout: 20_000 })
+        await activate(screen.getByRole('button', { name: 'Show controls' }))
+        const controls = screen.getByRole('group', { name: 'Example controls' })
+        expect(controls).toBeVisible()
+        expect(getComputedStyle(controls.parentElement!).flexDirection).toBe(
+          'column'
+        )
+        expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
+          document.documentElement.clientWidth
+        )
+        await activate(screen.getByRole('tab', { name: 'Code' }))
+        await waitFor(() =>
+          expect(
+            screen.getByRole('region', { name: 'Example source code' })
+          ).not.toBeEmptyDOMElement()
+        )
+        expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
+          document.documentElement.clientWidth
+        )
+      } finally {
+        await page.viewport(width, height)
+      }
+    },
+    30_000
+  )
+
   it('updates the HeroUI button and generated source', async () => {
     render(<ComponentPreview name="button-basic" />)
     await screen.findByRole('button', { name: 'Click me' }, { timeout: 20_000 })
