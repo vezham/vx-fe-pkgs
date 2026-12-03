@@ -80,7 +80,10 @@ the package notices record the original adapted version and revision.
   against workspace exports with `node apps-docs/developers/scripts/audit-auth-doc-imports.mjs`.
   The same audit checks all 31 documented Auth props tables and 60 plugin
   type declarations against their exports for missing and unknown property
-  names and requiredness. It does not compare property types or descriptions.
+  names and requiredness. It also checks the displayed type text in the 30
+  typed props tables against source declarations, resolving the email
+  localization aliases. A deliberately incorrect type was rejected. Plugin
+  declaration types and prose descriptions are not compared by this check.
 - The 30 component props tables that display type names were also compared
   with their current source declarations. Four email localization types use
   concrete aliases of the shared template's generic localization parameter.

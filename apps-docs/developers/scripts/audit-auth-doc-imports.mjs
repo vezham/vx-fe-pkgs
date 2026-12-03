@@ -17,6 +17,20 @@ for (const file of files) {
   if (propsSection) {
     const tableRows = [...propsSection.matchAll(/^\|\s*`([^`]+)`\s*\|.*$/gm)]
     const rows = tableRows.map(match => match[1])
+    const hasTypes = /^\|\s*Prop\s*\|\s*Type\s*\|/m.test(propsSection)
+    const typesByProp = hasTypes
+      ? Object.fromEntries(
+          tableRows.map(match => {
+            const columns = match[0].split(/(?<!\\)\|/)
+            const type = columns[2]
+              ?.trim()
+              .replace(/^`|`$/g, '')
+              .replace(/\\\|/g, '|')
+            if (!type) throw new Error(`${file}: missing type for ${match[1]}`)
+            return [match[1], type.replace(/\s+/g, '')]
+          })
+        )
+      : undefined
     const optional = Object.fromEntries(
       tableRows.map(match => {
         const required = match[0].match(/\|\s*(Yes|No)\s*\|/)
@@ -34,7 +48,13 @@ for (const file of files) {
       throw new Error(`${file}: expected one imported props type for its table`)
     if (rows.length) {
       const [, symbol, module] = types[0]
-      propTables.push({ file, key: `${module}\0${symbol}`, rows, optional })
+      propTables.push({
+        file,
+        key: `${module}\0${symbol}`,
+        rows,
+        optional,
+        typesByProp
+      })
     }
   }
   for (const match of markdown.matchAll(
@@ -155,7 +175,9 @@ let propErrors = 0
 for (const statement of virtualSource.statements) {
   if (!ts.isTypeAliasDeclaration(statement)) continue
   const index = Number(statement.name.text.replace('AuthDocProps', ''))
-  const { file, rows, optional } = [...propTables, ...pluginTypes][index]
+  const { file, rows, optional, typesByProp } = [...propTables, ...pluginTypes][
+    index
+  ]
   const type = checker.getTypeAtLocation(statement.name)
   const properties = checker.getPropertiesOfType(type)
   const actual = properties.map(property => property.name)
@@ -168,9 +190,34 @@ for (const statement of virtualSource.statements) {
         !!(property.flags & ts.SymbolFlags.Optional) !== optional[property.name]
     )
     .map(property => property.name)
-  if (unknown.length || missing.length || requiredness.length) {
+  const mismatchedTypes = []
+  if (typesByProp) {
+    const localization = type.symbol?.declarations
+      ?.flatMap(declaration => declaration.heritageClauses ?? [])
+      .flatMap(clause => clause.types)
+      .find(base => base.expression.getText() === 'EmailTemplateProps')
+      ?.typeArguments?.[0]?.getText()
+    for (const property of properties.filter(property =>
+      rows.includes(property.name)
+    )) {
+      const declaration = property.getDeclarations()?.find(item => item.type)
+      let expected = declaration?.type?.getText().replace(/\s+/g, '')
+      if (expected === 'Partial<Localization>' && localization)
+        expected = `Partial<${localization}>`
+      if (!expected || expected !== typesByProp[property.name])
+        mismatchedTypes.push(
+          `${property.name} (documented ${typesByProp[property.name]}, source ${expected ?? 'unknown'})`
+        )
+    }
+  }
+  if (
+    unknown.length ||
+    missing.length ||
+    requiredness.length ||
+    mismatchedTypes.length
+  ) {
     console.error(
-      `${file}: unknown props [${unknown.join(', ')}]; missing props [${missing.join(', ')}]; incorrect requiredness [${requiredness.join(', ')}]`
+      `${file}: unknown props [${unknown.join(', ')}]; missing props [${missing.join(', ')}]; incorrect requiredness [${requiredness.join(', ')}]; incorrect types [${mismatchedTypes.join(', ')}]`
     )
     propErrors++
   }
