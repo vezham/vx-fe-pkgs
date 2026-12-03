@@ -128,8 +128,10 @@ The same suite smoke-tests one non-isolated preview per HeroUI, Pro, and Auth
 demo group. At this revision all 157 representatives loaded and their control
 panels opened; this check does not exercise every example or each control value.
 Set `VITE_PREVIEW_SMOKE_ALL=1` and optional `VITE_PREVIEW_SMOKE_OFFSET` and
-`VITE_PREVIEW_SMOKE_LIMIT` to run individual examples in batches. The first
-800 non-isolated examples passed this load-and-open check; later batches remain.
+`VITE_PREVIEW_SMOKE_LIMIT` to run individual examples in batches. All 1,259
+non-isolated HeroUI, Pro, Auth, and Vezham React examples passed this
+load-and-open check. Isolated-frame examples and individual control values are
+outside its scope.
 
 ## Remaining differences from the upstream site
 

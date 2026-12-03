@@ -1,3 +1,9 @@
+import {
+  RouterContextProvider,
+  createMemoryHistory,
+  createRootRoute,
+  createRouter
+} from '@tanstack/react-router'
 import { act, cleanup, render, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { userEvent } from 'vitest/browser'
@@ -6,6 +12,7 @@ import '../src/app/global.css'
 import { ComponentPreview } from '../src/components/docs/component-preview'
 import { demos as heroDemos } from '../src/demos/heroui'
 import { proDemos } from '../src/demos/heroui-pro'
+import { reactDemos } from '../src/demos/react'
 import { authDemos } from '../src/demos/react/auth'
 import { isolatedDemos } from '../src/demos/react/isolated'
 
@@ -25,7 +32,7 @@ const representativeExamples = [
 const allExamples = [
   ...Object.keys(heroDemos),
   ...Object.keys(proDemos),
-  ...Object.keys(authDemos)
+  ...Object.keys(reactDemos)
 ].filter(name => !isolatedDemos[name])
 const offset = Number(import.meta.env.VITE_PREVIEW_SMOKE_OFFSET ?? 0)
 const limit = Number(
@@ -35,6 +42,10 @@ const examples =
   import.meta.env.VITE_PREVIEW_SMOKE_ALL === '1'
     ? allExamples.slice(offset, offset + limit)
     : representativeExamples
+const router = createRouter({
+  routeTree: createRootRoute(),
+  history: createMemoryHistory({ initialEntries: ['/'] })
+})
 
 afterEach(() => cleanup())
 
@@ -43,7 +54,16 @@ describe('representative documentation previews', () => {
     'loads %s and exposes controls',
     async name => {
       window.scrollTo(0, 0)
-      const { container } = render(<ComponentPreview name={name} />)
+      const example = <ComponentPreview name={name} />
+      const { container } = render(
+        name === 'react-brand-link' ? (
+          <RouterContextProvider router={router}>
+            {example}
+          </RouterContextProvider>
+        ) : (
+          example
+        )
+      )
       const element = container.querySelector<HTMLElement>(
         '[data-component-preview]'
       )
