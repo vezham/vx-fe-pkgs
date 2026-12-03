@@ -1,0 +1,92 @@
+{
+  "name": "@vezham/react-email",
+  "version": "27.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vezham/vx-fe-pkgs.git",
+    "directory": "packages/email/react"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "@vx/fe-kit": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./render": {
+      "@vx/fe-kit": "./src/render/index.ts",
+      "types": "./dist/render/index.d.ts",
+      "import": "./dist/render/index.js",
+      "default": "./dist/render/index.js"
+    },
+    "./editor": {
+      "@vx/fe-kit": "./src/editor/index.ts",
+      "types": "./dist/editor/index.d.ts",
+      "import": "./dist/editor/index.js",
+      "default": "./dist/editor/index.js"
+    },
+    "./preview": {
+      "@vx/fe-kit": "./src/preview/index.ts",
+      "types": "./dist/preview/index.d.ts",
+      "import": "./dist/preview/index.js",
+      "default": "./dist/preview/index.js"
+    },
+    "./editor/extensions": {
+      "@vx/fe-kit": "./src/editor/extensions.ts",
+      "types": "./dist/editor/extensions.d.ts",
+      "import": "./dist/editor/extensions.js",
+      "default": "./dist/editor/extensions.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "!**/*.tsbuildinfo",
+    "dist",
+    "LICENSE.react-email",
+    "LICENSE.prism"
+  ],
+  "dependencies": {
+    "@tiptap/core": "^3.35.0",
+    "@tiptap/extension-blockquote": "^3.35.0",
+    "@tiptap/extension-bold": "^3.35.0",
+    "@tiptap/extension-bullet-list": "^3.35.0",
+    "@tiptap/extension-code": "^3.35.0",
+    "@tiptap/extension-code-block": "^3.35.0",
+    "@tiptap/extension-hard-break": "^3.35.0",
+    "@tiptap/extension-heading": "^3.35.0",
+    "@tiptap/extension-horizontal-rule": "^3.35.0",
+    "@tiptap/extension-italic": "^3.35.0",
+    "@tiptap/extension-link": "^3.35.0",
+    "@tiptap/extension-list-item": "^3.35.0",
+    "@tiptap/extension-ordered-list": "^3.35.0",
+    "@tiptap/extension-paragraph": "^3.35.0",
+    "@tiptap/extension-strike": "^3.35.0",
+    "@tiptap/extension-superscript": "^3.35.0",
+    "@tiptap/extension-text": "^3.35.0",
+    "@tiptap/extension-underline": "^3.35.0",
+    "@tiptap/extensions": "^3.35.0",
+    "@tiptap/html": "^3.35.0",
+    "@tiptap/pm": "^3.35.0",
+    "@tiptap/react": "^3.35.0",
+    "@tiptap/starter-kit": "^3.35.0",
+    "@types/css-tree": "2.3.11",
+    "@types/prismjs": "1.26.6",
+    "css-tree": "3.2.1",
+    "entities": "4.5.0",
+    "hast-util-from-html": "^2.1.0",
+    "html5parser": "3.0.0",
+    "marked": "15.0.12",
+    "prettier": "3.9.10",
+    "prismjs": "^1.30.0",
+    "tailwindcss": "4.3.3"
+  },
+  "peerDependencies": {
+    "@vezham/react-v3": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  }
+}

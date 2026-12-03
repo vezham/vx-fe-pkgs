@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+
 import {
   Body,
   Container,
@@ -7,8 +8,7 @@ import {
   Section,
   Tailwind,
   pixelBasedPreset
-} from 'react-email'
-
+} from '@vezham/react-email'
 import { cn } from '@vezham/styles-v3'
 
 import { EmailHead } from './email-head'

@@ -109,6 +109,9 @@
     },
     {
       "path": "./packages/auth-ui/core"
+    },
+    {
+      "path": "./packages/email/react"
     }
   ],
   "compilerOptions": {

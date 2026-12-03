@@ -1,5 +1,4 @@
-import { Button, Section, Text } from 'react-email'
-
+import { Button, Section, Text } from '@vezham/react-email'
 import { cn } from '@vezham/styles-v3'
 
 import { EmailSecurityNotice } from './email-security-notice'

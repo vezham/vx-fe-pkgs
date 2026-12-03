@@ -8,6 +8,10 @@ open items so the next sync can pick them up.
 After updating UI content, run `node apps-docs/developers/scripts/audit-ui-doc-links.mjs`
 from the workspace root to check local documentation routes and heading anchors.
 
+## React Email
+
+- **2026-12-04 · Initial baseline** from [React Email at `02cbb444`](https://github.com/resend/react-email/commit/02cbb444c3a8ba1d338ea20ad82fdfada0852b46). The Vezham package adapts the email components and rendering utilities. Its editor and preview use Vezham React v3. [Package usage](../../packages/email/react/README.md)
+
 ## HeroUI
 
 - **2026-12-04 · Verified** against [`v3` at `1779d146`](https://github.com/heroui-inc/heroui/commit/1779d14600e21bb7a2bcffe18f847fe00cd6f8b0). The Web docs still list **3.2.8**. Synced the Drawer, Modal, and Sheet form demos and their displayed code so the footer action submits the form. The source comparison returned to the previous baseline across 259 pages and 707 demos. All three affected preview controls passed in Chromium.

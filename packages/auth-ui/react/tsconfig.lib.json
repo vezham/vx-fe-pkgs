@@ -47,6 +47,9 @@
     },
     {
       "path": "../core/tsconfig.lib.json"
+    },
+    {
+      "path": "../../email/react/tsconfig.lib.json"
     }
   ]
 }

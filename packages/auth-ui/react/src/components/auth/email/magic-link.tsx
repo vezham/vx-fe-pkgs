@@ -1,5 +1,4 @@
-import { Heading, Link, Text } from 'react-email'
-
+import { Heading, Link, Text } from '@vezham/react-email'
 import { cn } from '@vezham/styles-v3'
 
 import { EmailActionLink } from './email-action-link'

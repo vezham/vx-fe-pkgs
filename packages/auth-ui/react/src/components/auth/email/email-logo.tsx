@@ -1,5 +1,4 @@
-import { Img } from 'react-email'
-
+import { Img } from '@vezham/react-email'
 import { cn } from '@vezham/styles-v3'
 
 type Props = {

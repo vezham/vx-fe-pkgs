@@ -161,23 +161,23 @@
   "devDependencies": {
     "@vezham/auth": "catalog:",
     "@vezham/auth-api-key": "catalog:",
+    "@vezham/react-email": "workspace:*",
     "@vitest/browser-playwright": "5.0.5",
     "react": "catalog:",
-    "react-dom": "catalog:",
-    "react-email": "6.11.11"
+    "react-dom": "catalog:"
   },
   "peerDependencies": {
     "@vezham/auth": "catalog:",
     "@vezham/auth-api-key": "catalog:",
+    "@vezham/react-email": "workspace:*",
     "react": "catalog:",
-    "react-dom": "catalog:",
-    "react-email": "6.11.11"
+    "react-dom": "catalog:"
   },
   "peerDependenciesMeta": {
     "@vezham/auth-api-key": {
       "optional": true
     },
-    "react-email": {
+    "@vezham/react-email": {
       "optional": true
     }
   }

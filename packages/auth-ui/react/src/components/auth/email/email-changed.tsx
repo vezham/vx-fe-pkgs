@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { Heading, Section, Text } from 'react-email'
 
+import { Heading, Section, Text } from '@vezham/react-email'
 import { cn } from '@vezham/styles-v3'
 
 import { EmailLogo } from './email-logo'

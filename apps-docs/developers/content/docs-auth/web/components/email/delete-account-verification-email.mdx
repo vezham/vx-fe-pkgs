@@ -76,10 +76,10 @@ export const EmailPreview = ({ children, title }: Props) => {
 
 ## Better Auth setup
 
-Render this template from `user.deleteUser.sendDeleteAccountVerification`. Install `@react-email/render` in the server application and replace `sendEmail` with your email transport.
+Render this template from `user.deleteUser.sendDeleteAccountVerification`. Install `@vezham/react-email` in the server application and replace `sendEmail` with your email transport.
 
 ```tsx
-import { render } from '@react-email/render'
+import { render } from '@vezham/react-email/render'
 import { AuthEmail } from '@vezham/react/auth/email'
 
 sendDeleteAccountVerification: async ({ user, url }) => {

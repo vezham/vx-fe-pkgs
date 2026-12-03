@@ -1,5 +1,4 @@
-import { Heading, Hr, Section, Text } from 'react-email'
-
+import { Heading, Hr, Section, Text } from '@vezham/react-email'
 import { cn } from '@vezham/styles-v3'
 
 import { EmailAddressText } from './email-address-text'
