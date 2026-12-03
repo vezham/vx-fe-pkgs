@@ -1,8 +1,8 @@
 # Vezham Pro v3 documentation
 
 Documentation and usage examples adapted from the authenticated HeroUI Pro MCP.
-Every page links to its upstream source. Content uses the current internal
-package aliases and shares the UI documentation layout and preview viewer.
+Every page links to its upstream source. Content uses the workspace
+package names and shares the UI documentation layout and preview viewer.
 
 The collection contains separate `web` and `native` folders, each with independent
 `getting-started` and `components` sections. Web uses `/docs/ui/react-pro-v3/web/*`;

@@ -12,11 +12,7 @@ The Agent Auth plugin adds the application-owned UI that the protocol does not r
 
 ## Installation
 
-Install the Agent Auth engine alias alongside the packages in [Quick Start](/docs/ui/auth/web/getting-started). The alias matches the current workspace catalog and can later point to the Vezham fork.
-
-```bash
-pnpm add '@vezham/auth-agent-auth@npm:@better-auth/agent-auth@^0.6.2'
-```
+Add `@vezham/auth-agent-auth` to your application alongside the packages in [Quick Start](/docs/ui/auth/web/getting-started).
 
 The examples below import the adapter directly from `@vezham/auth-ui-core`; declare that package as a direct dependency of your application as well. The Agent Auth engine is an optional peer for applications that do not use this plugin, but its client types are required when importing the Agent Auth adapter.
 

@@ -7,7 +7,7 @@ Compared on 2026-12-03 against the [Web component catalog](https://heroui.pro/do
 [documentation export](https://heroui.pro/llms-full.txt), and the authenticated
 HeroUI Pro React documentation service.
 
-- The Web package alias is `@heroui-pro/react@1.0.0`, matching the stable
+- The Web guides target HeroUI Pro React 1.0.0, matching the stable
   release advertised by the documentation site, rechecked on 2026-12-03.
 - All 69 Web component pages and 488 registered demos exist locally. A fresh
   import into a temporary directory identified six page differences; these are
@@ -18,8 +18,8 @@ HeroUI Pro React documentation service.
   reference the same 138 Web images and 142 Native videos as the local data.
 - The Web Getting Started sidebar now includes all 17 guides. The ten added
   pages cover CI caching, licensing, SSO, Figma, design systems, client-side
-  routing, and the four Building with AI topics. They use local React package
-  aliases and local guide and component links. Licensed Figma downloads,
+  routing, and the four Building with AI topics. They use Vezham React package
+  names and local guide and component links. Licensed Figma downloads,
   team configuration, and the hosted MCP service link to HeroUI Pro.
   All 17 guide routes returned HTTP 200 and rendered their expected page
   headings when served from the production build.

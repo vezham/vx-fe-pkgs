@@ -24,6 +24,9 @@ libraries, including Pro and the in-house Vezham library. Reuse
 sidebar drawer components. Use `getting-started` for the introductory page.
 Change this layout only when the user explicitly requests it.
 
+Use the public `@vezham/*` names in dependency instructions and examples.
+Keep npm alias targets in the workspace package configuration.
+
 Each library has its own sub-navigation and MDX content collection. Derive
 section order, visibility, and labels from that collection's content tree and
 metadata through `platform-sections.ts`. Share layout components, not section

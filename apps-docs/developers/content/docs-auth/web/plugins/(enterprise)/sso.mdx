@@ -21,10 +21,6 @@ Magic-link and email-OTP views reuse the submitted email. Users do not need to e
 
 Install `@vezham/auth-sso`, add `sso()` to Better Auth, and apply the plugin schema to your database. Configure providers with Better Auth or Better Auth Dash.
 
-```bash
-pnpm add '@vezham/auth-sso@npm:@better-auth/sso@1.7.2'
-```
-
 ```ts title="lib/auth.ts"
 import { betterAuth } from '@vezham/auth'
 import { sso } from '@vezham/auth-sso'

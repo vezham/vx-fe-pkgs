@@ -28,7 +28,7 @@ The package notices record the original adapted version and revision.
   rewrite tests. A test-name comparison identified the upstream malformed
   error-body case, now covered locally; the other unmatched tests concern the
   differently configured typecheck output and Agent Auth peer dependency.
-  Upstream marks that peer required while Vezham marks its engine alias optional;
+  Upstream marks that peer required while Vezham marks the engine package optional;
   the Agent Auth subpath's declarations still reference the engine package.
 - `node apps-docs/developers/scripts/audit-auth-pure-behavior.mjs /path/to/better-auth-ui`
   compares redirect handling, callback result classification, password

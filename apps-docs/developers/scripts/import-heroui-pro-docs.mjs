@@ -396,7 +396,7 @@ for (const name of guides) {
       'The unified [HeroUI Pro MCP server](/docs/ui/react-pro-v3/web/getting-started/mcp-server) provides documentation for both the base and Pro React libraries.'
     )
   if (name === 'index.mdx' || name === 'installation.mdx')
-    body = `This workspace exposes HeroUI Pro ${packageMetadata.version} through the \`@vezham/react-pro-v3\` npm alias. Use this alias in workspace imports; the upstream CLI instructions apply when setting up a separate licensed project.\n\n${body.trim()}`
+    body = `Import HeroUI Pro ${packageMetadata.version} components from \`@vezham/react-pro-v3\` in this workspace. The upstream CLI instructions apply when setting up a separate licensed project.\n\n${body.trim()}`
   const file = path.join(content, 'getting-started', name)
   const imports = path
     .relative(

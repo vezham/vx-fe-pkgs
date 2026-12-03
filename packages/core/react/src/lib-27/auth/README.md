@@ -32,4 +32,4 @@ The full reference UI is included. Better Auth supplies the backend and typed cl
 
 Use the developers app's Authentication docs for setup, public parts, examples, and feature guides. The ported behavior suite and public-entry tests run with `pnpm nx run react:test src/lib-27/auth`.
 
-`@vezham/auth-ui-core` and `@vezham/auth-ui-react` contain the headless implementation locally in `packages/auth-ui/{core,react}` and use workspace links. No `@better-auth-ui/*` dependency is used. The `@vezham/auth` engine and plugin SDK dependencies remain npm aliases declared in `pnpm-workspace.yaml`; update their catalog targets and upstream peer overrides together when the engine forks are published.
+`@vezham/auth-ui-core` and `@vezham/auth-ui-react` contain the headless implementation locally in `packages/auth-ui/{core,react}` and use workspace links. No `@better-auth-ui/*` dependency is used.

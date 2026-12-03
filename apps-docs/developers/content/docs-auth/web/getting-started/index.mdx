@@ -9,7 +9,7 @@ import { AuthCatalog } from '../../../../src/components/docs/auth-catalog.tsx'
 
 ## Installation
 
-The Auth UI is currently available from this workspace. The published `@vezham/react` 27.0.1 package does not yet include the `@vezham/react/auth` exports, and the Auth UI helper packages are not available on the public npm registry. Use the workspace packages until an Auth-enabled release is published.
+Use the Auth packages from this workspace.
 
 `@vezham/react` contains the Vezham UI. Better Auth owns the server, session cookies, database, email delivery, permissions, and provider credentials. [Configure a Better Auth server](https://better-auth.com/docs/installation) and mount its handler before using these components.
 
@@ -17,7 +17,7 @@ The Auth UI is currently available from this workspace. The published `@vezham/r
 pnpm add '@vezham/react@workspace:^' '@vezham/auth-ui-core@workspace:^' '@vezham/auth@catalog:' '@vezham/auth-passkey@catalog:'
 ```
 
-Run this command from the application package in the workspace. `@vezham/auth-ui-core` provides the headless APIs used directly by several examples; `@vezham/auth-ui-react` is used by the UI. Neither depends on the Better Auth UI package. The catalog maps `@vezham/auth` and the optional engine plugin SDKs to npm aliases, which can switch to Vezham OSS forks without changing application imports.
+Run this command from the application package in the workspace. `@vezham/auth-ui-core` provides the headless APIs used directly by several examples; `@vezham/auth-ui-react` is used by the UI. Neither depends on the Better Auth UI package.
 
 Load the workspace's normal Vezham styles, including Tailwind v4, Vezham v3 styles, and `@vezham/react` styles. Auth uses the existing package stylesheet and requires no additional styling provider.
 

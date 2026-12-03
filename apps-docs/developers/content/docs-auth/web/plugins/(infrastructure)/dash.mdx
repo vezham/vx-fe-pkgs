@@ -21,10 +21,6 @@ Organization owners and admins see organization-wide activity. Other members see
 
 Install `@vezham/auth-infra`, then add `dash()` to Better Auth. Dash records supported authentication and organization events automatically.
 
-```bash
-pnpm add '@vezham/auth-infra@npm:@better-auth/infra@^0.4.28'
-```
-
 ```ts title="lib/auth.ts"
 import { betterAuth } from '@vezham/auth'
 import { dash } from '@vezham/auth-infra'
