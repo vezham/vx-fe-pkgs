@@ -15,6 +15,18 @@ import { createPlatformDocsLoader } from './platform-loader'
 const loader = createPlatformDocsLoader('react-v3')
 
 describe('UI documentation', () => {
+  it('opens Email React at its Web quick start with the composer in its sidebar', async () => {
+    const page = getPlatformPage('web', '', 'email')
+    const data = await createPlatformDocsLoader('email')({
+      params: { platform: 'web', _splat: page }
+    })
+    expect(data.routePath).toBe('/docs/ui/email/web/getting-started')
+    expect(data.platforms).toEqual(['web'])
+    expect(
+      JSON.stringify(deserializePageTree(data.pageTree).children)
+    ).toContain('/docs/ui/email/web/getting-started/editor-and-preview')
+  })
+
   it('defaults to the in-house React library', async () => {
     const data = await createPlatformDocsLoader()({
       params: { platform: 'web', _splat: 'getting-started' }

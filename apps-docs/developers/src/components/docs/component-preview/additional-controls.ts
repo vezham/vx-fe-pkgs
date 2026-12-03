@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react'
 
+import type { EmailComposer } from '@vezham/email-react/editor'
 import type {
   ChartTooltip,
   ChatAttachmentProps,
@@ -6118,6 +6119,12 @@ const registeredControls: Record<
   'tooltip-basic': {
     controls: tooltipControls,
     source: () => import('@src/demos/heroui/tooltip/basic.tsx?raw')
+  },
+  'email-composer': {
+    controls: defineControls<ComponentProps<typeof EmailComposer>>()({
+      editable: { type: 'boolean', default: true }
+    }),
+    source: () => import('@src/demos/react/email/composer.tsx?raw')
   },
   'react-brand-default': {
     controls: brandControls,

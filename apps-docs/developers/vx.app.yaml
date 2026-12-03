@@ -71,6 +71,8 @@ routes:
     source: routes
   - path: /docs/ui/react-pro-v3/web/getting-started
   - path: /cn/docs/ui/react-pro-v3/web/getting-started
+  - path: /docs/ui/email/web/getting-started
+  - path: /cn/docs/ui/email/web/getting-started
   - path: /docs/ui/react/web/getting-started
   - path: /docs/ui/react/native/getting-started
   - path: /cn/docs/ui/react/web/getting-started

@@ -1,0 +1,46 @@
+---
+title: Editor and Preview
+description: Edit a newsletter in the browser and inspect its rendered email.
+links:
+  source: https://github.com/vezham/vx-fe-pkgs/tree/HEAD/packages/email/react/src/editor
+---
+
+import { ComponentPreview } from '../../../../src/components/docs/component-preview/index.tsx'
+
+## Rich-text editor
+
+Load the Vezham React v3 stylesheet in the host application. Edit the newsletter below, then open the composer's HTML or Text tab to see the result.
+
+<ComponentPreview name="email-composer" align="start">
+
+```tsx
+import { EmailComposer } from '@vezham/email-react/editor'
+
+export const Newsletter = () => (
+  <EmailComposer initialContent="<h2>Newsletter</h2><p>Write your first issue.</p>" />
+)
+```
+
+</ComponentPreview>
+
+Use `onChange` to store the document as JSON. Pass the saved JSON as `initialContent` to reopen a draft.
+
+## Preview a rendered template
+
+Pass the HTML returned by `render` to `EmailPreview` to inspect desktop and mobile layouts, emulate dark mode, or download the email.
+
+```tsx
+import { EmailPreview } from '@vezham/email-react/preview'
+
+export const WelcomePreview = ({ html }: { html: string }) => (
+  <EmailPreview html={html} title="Welcome email" />
+)
+```
+
+## API Reference
+
+| Composer prop    | Type                | Default | Description                                                          |
+| ---------------- | ------------------- | ------- | -------------------------------------------------------------------- |
+| `editable`       | `boolean`           | `true`  | Allows the reader to edit the document and use the formatting tools. |
+| `initialContent` | HTML or Tiptap JSON | —       | The document to load when the editor opens.                          |
+| `onChange`       | Callback            | —       | Receives the updated document as JSON.                               |

@@ -47,6 +47,11 @@ export const createPlatformDocsRouteOptions = (library: UiLibrary) => ({
     loaderData?: PlatformDocsData
     params: { platform?: string }
   }) => {
+    if (
+      params.platform === 'native' &&
+      !getAvailablePlatforms(library).includes('native')
+    )
+      return {}
     const head = docsPageHead(
       loaderData,
       getPlatformDocsRuntime(

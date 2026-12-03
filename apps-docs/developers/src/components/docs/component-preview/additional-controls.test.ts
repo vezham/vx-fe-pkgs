@@ -2181,6 +2181,7 @@ const pages = {
   'fieldset-basic': 'docs-react-v3/web/components/(forms)/fieldset.mdx',
   'input-otp-basic': 'docs-react-v3/web/components/(forms)/input-otp.mdx',
   'tooltip-basic': 'docs-react-v3/web/components/(overlays)/tooltip.mdx',
+  'email-composer': 'docs-email/web/getting-started/editor-and-preview.mdx',
   'react-brand-default': 'docs-react/web/components/(navigation)/brand.mdx',
   'react-install-tabs-default':
     'docs-react/web/components/(utilities)/install-tabs.mdx',

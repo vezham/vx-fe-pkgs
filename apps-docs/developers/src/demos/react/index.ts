@@ -8,6 +8,10 @@ export const reactDemos: Record<
   { loader: () => Promise<ComponentType>; file: string }
 > = {
   ...authDemos,
+  'email-composer': {
+    file: 'email/composer.tsx',
+    loader: () => import('./email/composer').then(module => module.Newsletter)
+  },
   'react-install-tabs-default': {
     file: 'install-tabs/default.tsx',
     loader: () =>

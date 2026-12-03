@@ -22,6 +22,11 @@ export const uiLibraries = {
     description: 'Authentication components, plugins, and integrations',
     routeBase: '/docs/ui/auth'
   },
+  email: {
+    title: 'Vezham Email React',
+    description: 'Email templates, rendering, editing, and previews',
+    routeBase: '/docs/ui/email'
+  },
   'react-v3': {
     title: 'Vezham v3',
     description: 'Open source components and patterns',
@@ -44,7 +49,7 @@ export const uiLibrarySections: {
   {
     id: 'packages',
     title: authReactPackage.version,
-    items: ['react', 'auth']
+    items: ['react', 'auth', 'email']
   },
   { id: 'v3', title: 'v3', items: ['react-v3', 'react-pro-v3'] }
 ]

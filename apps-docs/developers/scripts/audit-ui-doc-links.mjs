@@ -6,6 +6,7 @@ import { remarkHeading } from '@vezham/docs-core/mdx-plugins/remark-heading'
 const content = path.resolve(import.meta.dirname, '../content')
 const libraries = {
   auth: 'docs-auth',
+  email: 'docs-email',
   react: 'docs-react',
   'react-v3': 'docs-react-v3',
   'react-pro-v3': 'docs-react-pro-v3'
@@ -66,7 +67,7 @@ const getHeadingIds = async file => {
 for (const file of files) {
   const source = await readFile(file, 'utf8')
   for (const [, match, anchor] of source.matchAll(
-    /(\/docs\/ui\/(?:auth|react|react-v3|react-pro-v3)\/(?:web|native)\/[A-Za-z0-9_./-]+)(?:#([A-Za-z0-9_-]+))?/g
+    /(\/docs\/ui\/(?:auth|email|react|react-v3|react-pro-v3)\/(?:web|native)\/[A-Za-z0-9_./-]+)(?:#([A-Za-z0-9_-]+))?/g
   )) {
     checked++
     const target = routes.get(match.replace(/\/$/, ''))

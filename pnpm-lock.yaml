@@ -732,6 +732,9 @@ importers:
       '@vezham/auth-ui-react':
         specifier: workspace:^
         version: link:../../packages/auth-ui/react
+      '@vezham/email-react':
+        specifier: workspace:^
+        version: link:../../packages/email/react
       '@vezham/hooks':
         specifier: 'catalog:'
         version: link:../../packages/core/hooks

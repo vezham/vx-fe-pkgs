@@ -79,6 +79,16 @@ const reactPlatformDocs = defineDocs({
   meta: { schema: docsMetaSchema }
 })
 
+const emailPlatformDocs = defineDocs({
+  dir: 'content/docs-email/web',
+  docs: {
+    async: true,
+    postprocess: { includeProcessedMarkdown: true },
+    schema: platformDocsPageSchema
+  },
+  meta: { schema: docsMetaSchema }
+})
+
 const authPlatformDocs = defineDocs({
   dir: 'content/docs-auth/web',
   docs: {
@@ -174,33 +184,27 @@ const libraryRuntimes = {
       docsRoute: `${uiLibraries['react'].routeBase}/native`
     })
   },
+  email: {
+    web: createStaticDocsRuntime({
+      ...runtimeOptions,
+      docs: emailPlatformDocs,
+      docsRoute: `${uiLibraries.email.routeBase}/web`
+    }),
+    native: undefined
+  },
   auth: {
     web: authWebRuntime,
     native: authNativeRuntime
   }
 }
 
-const getLibraryPlatformRuntime = (
-  library: UiLibrary,
-  platform: UiPlatform
-) => {
-  if (library === 'auth') return libraryRuntimes.auth[platform]
-  if (library === 'react') return libraryRuntimes.react[platform]
-  if (library === 'react-pro-v3')
-    return libraryRuntimes['react-pro-v3'][platform]
-  return libraryRuntimes['react-v3'][platform]
-}
+const getLibraryPlatformRuntime = (library: UiLibrary, platform: UiPlatform) =>
+  libraryRuntimes[library][platform]
 
-export const getPlatformDocsRuntimes = () => [
-  libraryRuntimes['react-v3'].web,
-  libraryRuntimes['react-v3'].native,
-  libraryRuntimes['react-pro-v3'].web,
-  libraryRuntimes['react-pro-v3'].native,
-  libraryRuntimes.react.web,
-  libraryRuntimes.react.native,
-  libraryRuntimes.auth.web,
-  libraryRuntimes.auth.native
-]
+export const getPlatformDocsRuntimes = () =>
+  Object.values(libraryRuntimes).flatMap(({ web, native }) =>
+    native ? [web, native] : [web]
+  )
 
 export const getAvailablePlatforms = (library: UiLibrary) =>
   (['web', 'native'] as UiPlatform[]).filter(
@@ -224,6 +228,10 @@ export const getPlatformDocs = (
   platform: 'web' | 'native',
   library: UiLibrary = 'react'
 ) => {
+  if (library === 'email') {
+    if (platform === 'web') return emailPlatformDocs
+    throw new Error('Email React documentation is available on Web.')
+  }
   if (library === 'auth')
     return platform === 'native' ? authNativePlatformDocs : authPlatformDocs
   if (library === 'react-pro-v3')

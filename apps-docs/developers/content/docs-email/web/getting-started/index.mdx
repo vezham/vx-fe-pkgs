@@ -1,0 +1,51 @@
+---
+title: Quick Start
+description: Build an email with React and render HTML and plain-text versions for delivery.
+links:
+  source: https://github.com/vezham/vx-fe-pkgs/tree/HEAD/packages/email/react
+---
+
+## Installation
+
+Add the package to your application in the Vezham workspace.
+
+```bash
+pnpm add '@vezham/email-react@workspace:^'
+```
+
+## Create a template
+
+Use `Email.*` components to build the document. The preview text appears beside the subject in supporting inboxes.
+
+```tsx
+import { Email } from '@vezham/email-react'
+
+export const WelcomeEmail = ({ name }: { name: string }) => (
+  <Email.Html>
+    <Email.Head />
+    <Email.Body>
+      <Email.Preview>Welcome to the team</Email.Preview>
+      <Email.Container>
+        <Email.Heading>Welcome, {name}!</Email.Heading>
+        <Email.Text>Your workspace is ready.</Email.Text>
+      </Email.Container>
+    </Email.Body>
+  </Email.Html>
+)
+```
+
+## Render for delivery
+
+Render the same template twice on the server and pass the results as the HTML and text bodies to your application's email transport.
+
+```tsx
+import { render } from '@vezham/email-react/render'
+
+import { WelcomeEmail } from './welcome-email'
+
+const message = <WelcomeEmail name="Ada" />
+const html = await render(message)
+const text = await render(message, { plainText: true })
+```
+
+[Try the editor and preview](/docs/ui/email/web/getting-started/editor-and-preview) or see how the [Auth verification email](/docs/ui/auth/web/components/email/email-verification-email) uses these components.
