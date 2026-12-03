@@ -1,0 +1,71 @@
+---
+title: "Design Taste"
+description: "Teach your AI assistant how to build polished, production-quality UIs with HeroUI"
+sourceUrl: https://heroui.pro/docs/react/getting-started/design-taste
+---
+
+import { Callout, Tab, Tabs } from '../../../../src/components/docs/heroui-mdx.tsx'
+
+The Design Taste skill teaches AI agents how to properly use the HeroUI design system to produce polished, production-quality interfaces. It encodes 78 design principles across 10 categories - learned from iterative human feedback - so your AI generates UIs you'd actually ship.
+
+These principles apply across the full HeroUI ecosystem: `@vezham/react-v3`, `@vezham/react-pro-v3`, `heroui-native`, `heroui-native-pro`.
+
+## Installation
+
+```bash
+curl -fsSL https://heroui.pro/docs/install | HEROUI_PERSONAL_TOKEN=your_token bash -s -- heroui-pro-design-taste
+
+```
+
+Replace `your_token` with your token from the [Pro dashboard](https://heroui.pro/dashboard). The installer places the skill into the correct directory for your tools.
+
+## What It Teaches Your AI
+
+Without design taste, AI assistants produce functional but generic UIs. This skill fixes that across 10 categories:
+
+* **Spacing**: consistent padding, margins, and gaps using the design token scale
+* **Typography**: proper font weights, sizes, and line heights for hierarchy
+* **Color**: semantic token usage (`bg-surface`, `text-muted`, `bg-accent`) instead of arbitrary values
+* **Cards**: correct anatomy with proper slot composition and shadow usage
+* **Forms**: field grouping, label patterns, and validation styling
+* **Buttons**: variant hierarchy (primary > secondary > tertiary > ghost)
+* **Icons**: consistent sizing, semantic colors, and proper placement
+* **Navigation**: sidebar, tabs, and segment patterns that feel native
+* **Accessibility**: focus rings, ARIA attributes, and keyboard navigation
+* **General**: minimalism, no duplicate representations, prefer built-in components
+
+## Better Together
+
+| Tool                                                                              | What it does                                                                  | When to use                                                   |
+| --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| **Design Taste**                                                                  | Teaches *how* to design: spacing, color, typography, polish                   | "Build a settings page": gets the design right                |
+| **[React Pro Skill](/docs/ui/react-pro-v3/web/getting-started/agent-skills)** | Teaches *what* components exist and their APIs                                | "Use a Sheet with snap points": gets the implementation right |
+| **[MCP Server](/docs/ui/react-pro-v3/web/getting-started/mcp-server)**        | Real-time access to `@vezham/react-pro-v3` docs, CSS system, and theme variables | "What props does Command accept?": gets the details right     |
+
+Together they produce UIs that are **correctly implemented**, **beautifully designed**, and **accurately documented**.
+
+## Start Prompting
+
+```
+
+Review this page and improve the spacing, typography, and color usage
+
+```
+
+```
+
+Build a pricing page with three plan cards, a feature comparison, and a FAQ section
+
+```
+
+```
+
+Audit this page for design consistency: check color token usage, spacing scale, and typography hierarchy
+
+```
+
+## Related
+
+* [Skills](/docs/ui/react-pro-v3/web/getting-started/agent-skills): Install guide and full skills reference
+* [MCP Server](/docs/ui/react-pro-v3/web/getting-started/mcp-server): Live access to `@vezham/react-pro-v3` documentation and CSS system
+* [Building with AI](/docs/ui/react-pro-v3/web/getting-started/overview): Overview of all AI tools

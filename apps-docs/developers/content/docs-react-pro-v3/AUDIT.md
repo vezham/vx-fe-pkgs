@@ -1,13 +1,26 @@
 # HeroUI Pro synchronization
 
-Comparison on 2026-12-02 against the public Native documentation and the
-authenticated HeroUI React documentation service:
+Compared on 2026-12-03 against the [Web component catalog](https://heroui.pro/docs/react/components),
+[Native component catalog](https://heroui.pro/docs/native/components), public
+[documentation export](https://heroui.pro/llms-full.txt), and the authenticated
+HeroUI Pro React documentation service.
 
 - The Web package alias is `@heroui-pro/react@1.0.0`, matching the stable
   release advertised by the documentation site, rechecked on 2026-12-03.
 - All 69 Web component pages and 488 registered demos exist locally. A fresh
   import into a temporary directory identified six page differences; these are
   local API-table additions and clarifications, including typed controls.
+- The 69 current authenticated component documents, including their example
+  code, matched the snapshot used for that import. All 488 demo names appear
+  in both the local registry and the component pages. The live galleries
+  reference the same 138 Web images and 142 Native videos as the local data.
+- The Web Getting Started sidebar now includes all 17 guides. The ten added
+  pages cover CI caching, licensing, SSO, Figma, design systems, client-side
+  routing, and the four Building with AI topics. They use local React package
+  aliases and local guide and component links. Licensed Figma downloads,
+  team configuration, and the hosted MCP service link to HeroUI Pro.
+  All 17 guide routes returned HTTP 200 and rendered their expected page
+  headings when served from the production build.
 - The Native catalog contains all 71 components listed on the public site,
   including the 18 AI components. The existing 17 guides and component pages
   were refreshed from the public machine-readable export, and all 89 Native
@@ -69,12 +82,9 @@ The developers test and typecheck targets passed (1,651 tests). The final
 picker control and registry audit passed their focused tests. The production app
 and its dependencies were rebuilt without the Nx cache on 2026-12-03. The
 production preview returned HTTP 200 for Web Context Menu and Native Chat
-Attachment pages. Browser interaction verification remains outstanding: the browser
-access host was unavailable during this review.
+Attachment pages.
 
 A Chromium in-memory router test mounts the app at the document root and
-checks the Chat Attachment page: editing the attachment name updates the
-rendered preview and generated source. The earlier route-test stall was
-resolved by mounting at the document root instead of nesting the app's HTML
-document inside a div. This test does not cover an HTTP or server-rendered
-visit to the route.
+checks that editing the attachment name updates the rendered preview and
+generated source. The [shared browser audit](../docs-react-v3/AUDIT.md)
+records the cross-library demo interaction results.

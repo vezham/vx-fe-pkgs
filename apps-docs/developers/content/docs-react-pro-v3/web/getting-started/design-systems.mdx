@@ -1,0 +1,95 @@
+---
+title: "Design Systems"
+description: "Create and maintain your brand, customize HeroUI themes, and use your design system in AI Chat or export it to your project."
+sourceUrl: https://heroui.pro/docs/react/getting-started/design-systems
+---
+
+import { Callout, Tab, Tabs } from '../../../../src/components/docs/heroui-mdx.tsx'
+
+A Design System keeps your HeroUI theme, component styles, brand guidance, fonts, and assets together. Create one from an existing website or build it from scratch, then use it in AI Chat or export it to a React or HeroUI Native project.
+
+[Open Design Systems](https://heroui.pro/dashboard/pro/ds) to manage your saved systems, or [create a Design System](https://heroui.pro/ds/new).
+
+## Create a Design System
+
+Sign in to save a Design System. The setup offers two starting points:
+
+* **Import a website**: Enter your website URL and select **Set up brand**. Review the extracted identity, colors, typography, and assets, then choose the UI direction and finish creating the system.
+* **Start from scratch**: Select **Or start from scratch**, add your name and logo, and choose your colors and typography. Continue to the style setup, choose the theme, radius, and spacing, then select **Create design system**.
+
+Review imported content before using it. You can refine the theme and brand details in the editor after creation.
+
+## Customize the Theme
+
+Open a saved system and use the **Style** and **Variables** controls to adjust colors, typography, radius, spacing, borders, shadows, and other theme settings. If the settings are hidden, select **Show panel**.
+
+* Switch between light and dark mode to check both appearances.
+* Use the **Web** preview to see the theme across components and example interfaces. Select a component to adjust its styles; **Inspect** helps target components in the component preview.
+* Use the **Native** preview to check supported HeroUI Native tokens. In **Overview**, scan the QR code to [preview a base theme on your device](https://heroui.pro/docs/native/getting-started/design-systems#check-on-a-device). Unsupported web settings are unavailable in Native mode.
+
+Component CSS affects web previews and the Web CSS export. Native CSS includes supported theme tokens, not web component overrides.
+
+For CSS import order and theme variants, see [Theming](/docs/ui/react-pro-v3/web/getting-started/theming). For token usage in code, see [Colors](/docs/ui/react-pro-v3/web/getting-started/colors) and [Styling](/docs/ui/react-pro-v3/web/getting-started/styling).
+
+## Manage Your Brand
+
+Open the **Brand** preview to maintain the context that accompanies your theme:
+
+* **General**: Edit your brand identity, logo, website, description, audience, and tone.
+* **Guides**: Review guidance for colors, typography, spacing, radius, shadows, and iconography.
+* **Assets**: Add and manage reusable logos, product images, illustrations, and other brand files.
+
+These details stay attached to the saved system and provide context for AI Chat and the documentation exports.
+
+## Edit with the Agent
+
+Use **Ask the agent for changes…** in the editor to describe an update to the current system. For example:
+
+* “Make this theme warmer.”
+* “Use more compact spacing and softer corners.”
+* “Rewrite the brand voice to feel more playful.”
+
+The agent can read the current draft, update theme tokens and component styles, edit brand details and assets, and import branding from a website. Review the result in the preview. Locked settings remain protected.
+
+The editor agent requires HeroUI Pro access and ownership of the saved Design System. Its usage is sponsored; you do not need a separate HeroUI Agents subscription or personal Agents credits.
+
+### Saving and Undo
+
+Editable saved systems autosave changes, including agent edits. Use **Undo** to restore an earlier edit or **Redo** to reapply it. If saving fails, resolve the displayed error before relying on the saved version in another tool.
+
+## Use in AI Chat
+
+Select a saved Design System when starting an [AI Chat](https://heroui.pro/dashboard/chat), or apply one from the chat's design system picker. The chat uses its theme, component styling, brand guidance, fonts, and assets.
+
+When you update the source system, use **Sync** in the chat to bring in the latest saved version. The chat may also offer **Sync latest updates** when changes are available.
+
+Editing the theme inside a linked chat detaches that chat from the saved Design System. To keep the link, edit the source system and sync it into the chat instead. Chat-specific edits do not update the original system.
+
+## Export to Your Project
+
+Select **Code** in the editor, choose an output, and copy or download it:
+
+| Output         | Download      | Use                                                               |
+| -------------- | ------------- | ----------------------------------------------------------------- |
+| **Web CSS**    | `globals.css` | HeroUI variables, fonts, and component overrides for web projects |
+| **Native CSS** | `global.css`  | Supported Uniwind-ready variables for HeroUI Native               |
+| **DESIGN.md**  | `DESIGN.md`   | Visual language and implementation guidance                       |
+| **PRODUCT.md** | `PRODUCT.md`  | Product context, audience, voice, and brand direction             |
+
+For web projects, integrate the exported CSS into your existing stylesheet, preserving the [required import order](/docs/ui/react-pro-v3/web/getting-started/theming#css-import-order). For Native projects, follow the [Native Design Systems guide](https://heroui.pro/docs/native/getting-started/design-systems#export-native-css). Keep the Markdown outputs with your project when you want designers or coding agents to use the saved guidance.
+
+In **Native CSS**, select **View preview** to inspect the supported theme before exporting.
+
+### Sync Through MCP
+
+1. Connect the [HeroUI Pro MCP server](/docs/ui/react-pro-v3/web/getting-started/mcp-server) using your Personal Token. Design System imports require a Personal Token; CI/CD tokens do not support them.
+2. Open **Code** in your saved Design System and select **Copy sync prompt**. If the draft has unsaved changes, **Save & copy prompt** saves them before copying.
+3. Paste the prompt into your coding agent. It inspects the project, reads the saved manifest, and fetches the outputs needed for that project.
+
+If saving fails, the editor displays an error instead of copying a prompt for stale data. If clipboard access fails, copy the displayed prompt manually.
+
+See [Import a Design System](/docs/ui/react-pro-v3/web/getting-started/mcp-server#import-a-design-system) for the `get_design_system_manifest` and `get_design_system_export` tool contracts and examples.
+
+## Availability
+
+You can create one Design System for free. An active HeroUI Pro license or active team workspace unlocks unlimited Design Systems. The editor agent has the additional Pro access and ownership requirements described above.

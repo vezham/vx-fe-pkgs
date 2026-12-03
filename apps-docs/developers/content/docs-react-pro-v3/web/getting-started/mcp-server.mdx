@@ -1,0 +1,399 @@
+---
+title: "MCP Server"
+description: "Access HeroUI Pro and OSS documentation from a single AI assistant connection"
+sourceUrl: https://heroui.pro/docs/react/getting-started/mcp-server
+---
+
+import { Callout, Tab, Tabs } from '../../../../src/components/docs/heroui-mdx.tsx'
+import { Accordion } from '@vezham/react-v3'
+
+The HeroUI Pro MCP server gives your AI agent access to **both** `@vezham/react-pro-v3` (Pro) and `@vezham/react-v3` (OSS) - component docs, CSS styles, theme variables, source code, and setup guides - all from a single connection. It can also import generated [AI Chat](https://heroui.pro/dashboard/chat) UIs and saved [Design Systems](https://heroui.pro/dashboard/pro/ds) into your local project.
+
+<Callout>
+  You do NOT need the separate `@heroui/react-mcp` (OSS MCP) installed. This Pro MCP covers both
+  packages.
+</Callout>
+
+## Setup
+
+Add the Pro MCP to your editor:
+
+<Tabs items={["Cursor", "Claude Code", "VS Code", "Windsurf", "Zed", "Codex"]}>
+  <Tab value="Cursor">
+    Add to `.cursor/mcp.json` or **Settings > Tools > MCP Servers**:
+
+    ```json title=".cursor/mcp.json"
+    {
+      "mcpServers": {
+        "heroui-pro": {
+          "url": "https://mcp.heroui.pro/mcp",
+          "headers": {
+            "x-heroui-personal-token": "HEROUI_PERSONAL_TOKEN"
+          }
+        }
+      }
+    }
+    ```
+
+    Make sure the `heroui-pro` connection is **enabled** in **Settings > Tools & MCPs**.
+  </Tab>
+
+  <Tab value="Claude Code">
+    ```bash
+    claude mcp add --transport http heroui-pro https://mcp.heroui.pro/mcp --header "x-heroui-personal-token: HEROUI_PERSONAL_TOKEN"
+    ```
+
+    Or add to `.mcp.json`:
+
+    ```json title=".mcp.json"
+    {
+      "mcpServers": {
+        "heroui-pro": {
+          "type": "http",
+          "url": "https://mcp.heroui.pro/mcp",
+          "headers": {
+            "x-heroui-personal-token": "HEROUI_PERSONAL_TOKEN"
+          }
+        }
+      }
+    }
+    ```
+
+    Restart and run `/mcp` to verify.
+  </Tab>
+
+  <Tab value="VS Code">
+    Add to `.vscode/mcp.json`:
+
+    ```json title=".vscode/mcp.json"
+    {
+      "servers": {
+        "heroui-pro": {
+          "url": "https://mcp.heroui.pro/mcp",
+          "headers": {
+            "x-heroui-personal-token": "HEROUI_PERSONAL_TOKEN"
+          }
+        }
+      }
+    }
+    ```
+
+    Open the file and click **Start** next to `heroui-pro`.
+  </Tab>
+
+  <Tab value="Windsurf">
+    Add to `.windsurf/mcp.json`:
+
+    ```json title=".windsurf/mcp.json"
+    {
+      "mcpServers": {
+        "heroui-pro": {
+          "url": "https://mcp.heroui.pro/mcp",
+          "headers": {
+            "x-heroui-personal-token": "HEROUI_PERSONAL_TOKEN"
+          }
+        }
+      }
+    }
+    ```
+
+    Restart Windsurf to activate.
+  </Tab>
+
+  <Tab value="Zed">
+    Add to `settings.json` (Cmd-,):
+
+    ```json title="settings.json"
+    {
+      "context_servers": {
+        "heroui-pro": {
+          "url": "https://mcp.heroui.pro/mcp",
+          "headers": {
+            "x-heroui-personal-token": "HEROUI_PERSONAL_TOKEN"
+          }
+        }
+      }
+    }
+    ```
+
+    Restart and check the Agent Panel for a green indicator.
+  </Tab>
+
+  <Tab value="Codex">
+    Add to your `~/.codex/config.toml` (or a project-scoped `.codex/config.toml`):
+
+    ```toml title="config.toml"
+    [mcp_servers.heroui-pro]
+    url = "https://mcp.heroui.pro/mcp"
+    http_headers = { "x-heroui-personal-token" = "HEROUI_PERSONAL_TOKEN" }
+    ```
+
+    Restart Codex and run `/mcp` to verify.
+  </Tab>
+</Tabs>
+
+Get your `HEROUI_PERSONAL_TOKEN` from the [Pro dashboard](https://heroui.pro/dashboard).
+
+## CI and Automation
+
+Headless clients - a PR-review bot, a docs linter, a scheduled agent - authenticate with the CI/CD Token instead, through the `x-heroui-cicd-token` header:
+
+```json title="mcp.json"
+{
+  "mcpServers": {
+    "heroui-pro": {
+      "type": "http",
+      "url": "https://mcp.heroui.pro/mcp",
+      "headers": {
+        "x-heroui-cicd-token": "HEROUI_AUTH_TOKEN"
+      }
+    }
+  }
+}
+
+```
+
+Use the same `HEROUI_AUTH_TOKEN` secret your pipeline already uses for installs. Only the license owner can view or rotate it: see [Licensing](/docs/ui/react-pro-v3/web/getting-started/licensing#cicd-token). The token must travel in `x-heroui-cicd-token`: the `Authorization: Bearer` fallback accepts Personal Tokens only.
+
+Why this matters for teams: the CI/CD Token belongs to the license, not to a person. Usage is attributed to the license instead of an individual teammate, and the pipeline keeps working when whoever set it up leaves.
+
+<Callout>
+  The CI/CD Token carries no user identity, so `get_chat_export_*` and `get_design_system_*` are
+  unavailable to it. Those tools need a Personal Token. Every other tool - component docs, CSS,
+  themes, guides, source - works the same for both tokens.
+</Callout>
+
+## Available Tools
+
+| Tool                         | Description                                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------------- |
+| `list_components`            | List all components from both `@vezham/react-pro-v3` (Pro) and `@vezham/react-v3` (OSS)     |
+| `get_component_docs`         | Full component documentation for any Pro or OSS component                             |
+| `get_css`                    | Component BEM CSS for both Pro and OSS components                                     |
+| `get_docs`                   | Guides from both Pro and OSS documentation                                            |
+| `get_component_source_code`  | View OSS component source code (Pro source not exposed)                               |
+| `get_theme_variables`        | Theme tokens and Pro theme variants (default, brutalism, glass, mouve)                |
+| `get_chat_export_manifest`   | Get file metadata and recommended paths for a HeroUI AI Chat generation               |
+| `get_chat_export_files`      | Fetch selected file contents from a chat export commit                                |
+| `get_design_system_manifest` | Get saved tokens, brand metadata, assets, and recommended outputs for a Design System |
+| `get_design_system_export`   | Generate CSS, `DESIGN.md`, `PRODUCT.md`, or Native CSS from a saved Design System     |
+
+### `get_css`
+
+* `get_css()`: list available Pro + OSS component names
+* `get_css({ components: ["command", "sidebar"] })`: Pro BEM CSS
+* `get_css({ components: ["button", "card"] })`: OSS BEM CSS
+
+### `get_theme_variables`
+
+* `get_theme_variables()`: list available themes
+* `get_theme_variables({ theme: "default" })`: Pro base tokens + OSS default tokens
+* `get_theme_variables({ theme: "brutalism" })`: full Pro theme variant CSS
+
+### `get_docs`
+
+Pro and OSS docs use distinct path prefixes so there's no ambiguity:
+
+* Pro: `/pro/docs/react/getting-started/theming`
+* OSS: `/docs/react/getting-started/theming`
+
+### Import an AI Chat
+
+Use these tools when you want to bring a generated UI from [HeroUI AI Chat](https://heroui.pro/dashboard/chat) into a local project.
+
+**Workflow:**
+
+1. Call `get_chat_export_manifest({ chatId })`: returns `commitSha`, file metadata, `recommendedPaths`, `previewUrl`, and agent instructions
+2. Inspect the target project and decide which paths to fetch (start with `recommendedPaths`)
+3. Call `get_chat_export_files({ chatId, commitSha, paths })`: fetch file contents in chunks of at most 25 paths
+4. Adapt the returned files into the project: do not overwrite unrelated local files without asking
+
+```
+
+get_chat_export_manifest({ chatId: "YOUR_CHAT_ID" })
+
+```
+
+```
+
+get_chat_export_files({
+  chatId: "YOUR_CHAT_ID",
+  commitSha: "abc1234",
+  paths: ["package.json", "src/App.tsx", "src/main.tsx"]
+})
+
+```
+
+You can copy a ready-made MCP prompt from the chat export menu in the dashboard.
+
+### Import a Design System
+
+Use these tools when you want to apply a saved [Design System](https://heroui.pro/dashboard/pro/ds) to a local project.
+
+For creation, editing, and the editor's sync prompt workflow, see the [Design Systems guide](/docs/ui/react-pro-v3/web/getting-started/design-systems).
+
+**Workflow:**
+
+1. Call `get_design_system_manifest({ designSystemId })`: returns name, variables, overrides, brand metadata, asset URLs, custom fonts, available outputs, and recommended outputs
+2. Inspect the target project
+3. Call `get_design_system_export({ designSystemId, outputs })` for the outputs you need
+4. Adapt the returned files into the project: do not overwrite unrelated local files without asking
+
+| Output       | File          | Purpose                                                   |
+| ------------ | ------------- | --------------------------------------------------------- |
+| `css`        | `globals.css` | Web CSS: HeroUI variables, fonts, and component overrides |
+| `design`     | `DESIGN.md`   | Visual language and implementation guidance               |
+| `product`    | `PRODUCT.md`  | Product context, audience, and brand voice                |
+| `native-css` | `global.css`  | Uniwind-ready variables for HeroUI Native                 |
+
+Recommended outputs for most React projects: `css`, `design`, and `product`. Add `native-css` for HeroUI Native projects.
+
+```
+
+get_design_system_manifest({ designSystemId: "YOUR_DESIGN_SYSTEM_ID" })
+
+```
+
+```
+
+get_design_system_export({
+  designSystemId: "YOUR_DESIGN_SYSTEM_ID",
+  outputs: ["css", "design", "product"]
+})
+
+```
+
+You can copy a ready-made MCP prompt from the Design System code panel in the dashboard.
+
+## Start Prompting
+
+```
+
+Build a settings page with a Sidebar, CellSwitch toggles, CellSelect dropdowns, and a CellSlider for font size
+
+```
+
+```
+
+Create a dashboard with KPI cards, TrendChips, and an AreaChart for weekly revenue
+
+```
+
+```
+
+Show me the BEM classes for the Sheet component: I want to customize the overlay and content styles
+
+```
+
+```
+
+What props does the Command component accept? Show me an example with keyboard shortcuts
+
+```
+
+```
+
+Use the HeroUI Pro MCP to import the generated UI from chat YOUR_CHAT_ID. Start with get_chat_export_manifest, inspect this project, then fetch and adapt the recommended files. Do not overwrite unrelated local files without asking.
+
+```
+
+```
+
+Use the HeroUI Pro MCP to import design system YOUR_DESIGN_SYSTEM_ID. Start with get_design_system_manifest, inspect this project, then fetch and adapt the recommended outputs with get_design_system_export. Use its saved tokens, brand guidance, fonts, and assets as the source of truth. Do not overwrite unrelated local files without asking.
+
+```
+
+## Troubleshooting
+
+<Accordion>
+  <Accordion.Item>
+    <Accordion.Heading>
+      <Accordion.Trigger>
+        Not connecting
+
+        <Accordion.Indicator />
+      </Accordion.Trigger>
+    </Accordion.Heading>
+
+    <Accordion.Panel>
+      <Accordion.Body>
+        The Pro MCP uses HTTP transport: no Node.js required. Verify `https://mcp.heroui.pro/mcp` is
+        reachable and the MCP is enabled in your editor settings.
+      </Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+
+  <Accordion.Item>
+    <Accordion.Heading>
+      <Accordion.Trigger>
+        Authentication errors
+
+        <Accordion.Indicator />
+      </Accordion.Trigger>
+    </Accordion.Heading>
+
+    <Accordion.Panel>
+      <Accordion.Body>
+        Check your `HEROUI_PERSONAL_TOKEN` in the `headers` field of your config. Verify the token
+        at [heroui.pro/dashboard](https://heroui.pro/dashboard). Each token has its own header: a
+        Personal Token goes in `x-heroui-personal-token`, and a CI/CD Token (`HEROUI_AUTH_TOKEN`)
+        goes in `x-heroui-cicd-token`. Swapping them returns an invalid-token error. If your client
+        only supports `Authorization: Bearer`, it can send a Personal Token that way; a CI/CD Token
+        must use `x-heroui-cicd-token`.
+      </Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+
+  <Accordion.Item>
+    <Accordion.Heading>
+      <Accordion.Trigger>
+        Tools not being called
+
+        <Accordion.Indicator />
+      </Accordion.Trigger>
+    </Accordion.Heading>
+
+    <Accordion.Panel>
+      <Accordion.Body>
+        Be explicit in your prompts: "Use the HeroUI Pro MCP to look up the Sheet component API" or
+        "Check `@vezham/react-pro-v3` docs for the Command anatomy."
+      </Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+
+  <Accordion.Item>
+    <Accordion.Heading>
+      <Accordion.Trigger>
+        Chat or Design System import errors
+
+        <Accordion.Indicator />
+      </Accordion.Trigger>
+    </Accordion.Heading>
+
+    <Accordion.Panel>
+      <Accordion.Body>
+        Import tools require a Personal Token linked to your HeroUI account, and you must own (or
+        have access to) the chat or Design System. If a chat has no exportable snapshot yet, wait
+        for a successful generation to finish, then retry `get_chat_export_manifest`. For Design
+        Systems, confirm the id from the dashboard URL or the copied MCP prompt.
+      </Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+
+  <Accordion.Item>
+    <Accordion.Heading>
+      <Accordion.Trigger>
+        Need help?
+
+        <Accordion.Indicator />
+      </Accordion.Trigger>
+    </Accordion.Heading>
+
+    <Accordion.Panel>
+      <Accordion.Body>
+        Contact [support@heroui.pro](mailto:support@heroui.pro) or use the live chat at
+        [heroui.pro/dashboard](https://heroui.pro/dashboard).
+      </Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+</Accordion>

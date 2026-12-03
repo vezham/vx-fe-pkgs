@@ -5,11 +5,22 @@
     "---Overview---",
     "index",
     "installation",
+    "ci-caching",
+    "licensing",
+    "sso",
+    "figma",
     "---Handbook---",
     "colors",
     "theming",
+    "design-systems",
     "styling",
     "animation",
-    "composition"
+    "composition",
+    "client-side-routing",
+    "---Building with AI---",
+    "overview",
+    "mcp-server",
+    "agent-skills",
+    "design-taste"
   ]
 }

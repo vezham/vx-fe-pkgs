@@ -2,7 +2,7 @@
 "use client";
 
 import {Avatar, Card} from "@vezham/react-v3";
-import {useEffect, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 
 import {Map} from "@vezham/react-pro-v3/map";
 import type {MapRootProps} from "@vezham/react-pro-v3/map";
@@ -11,6 +11,7 @@ import {mapStyles, mapWorkerUrl} from "./map-styles";
 
 const TRIP_DURATION_MS = 45000;
 const TRIP_MINUTES = 9;
+const UPDATE_INTERVAL_MS = 1000 / 30;
 
 const route: [number, number][] = [
   [-122.3937, 37.7955],
@@ -59,21 +60,39 @@ function locateAlongRoute(progress: number): {index: number; point: [number, num
 }
 
 export function LiveTracking(props: Partial<Pick<MapRootProps, "theme" | "isLoading">>) {
+  const container = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    let frame: number;
-    let start: number | null = null;
+    const element = container.current;
+    if (!element) return;
 
-    const step = (timestamp: number) => {
-      if (start === null) start = timestamp;
-      setProgress(((timestamp - start) % TRIP_DURATION_MS) / TRIP_DURATION_MS);
-      frame = requestAnimationFrame(step);
+    const start = performance.now();
+    let interval: number | undefined;
+    let visible = typeof IntersectionObserver === "undefined";
+    const update = () => {
+      setProgress(((performance.now() - start) % TRIP_DURATION_MS) / TRIP_DURATION_MS);
     };
-
-    frame = requestAnimationFrame(step);
-
-    return () => cancelAnimationFrame(frame);
+    const updatePlayback = () => {
+      window.clearInterval(interval);
+      if (visible && !document.hidden) {
+        update();
+        interval = window.setInterval(update, UPDATE_INTERVAL_MS);
+      }
+    };
+    const observer = typeof IntersectionObserver === "undefined" ? undefined :
+      new IntersectionObserver(([entry]) => {
+        visible = entry?.isIntersecting ?? false;
+        updatePlayback();
+      });
+    observer?.observe(element);
+    document.addEventListener("visibilitychange", updatePlayback);
+    updatePlayback();
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", updatePlayback);
+      window.clearInterval(interval);
+    };
   }, []);
 
   const {index, point} = locateAlongRoute(progress);
@@ -81,7 +100,7 @@ export function LiveTracking(props: Partial<Pick<MapRootProps, "theme" | "isLoad
   const etaMinutes = Math.max(1, Math.ceil((1 - progress) * TRIP_MINUTES));
 
   return (
-    <div className="relative h-[420px] w-full overflow-hidden rounded-lg border">
+    <div ref={container} className="relative h-[420px] w-full overflow-hidden rounded-lg border">
       <Map
         center={[-122.4085, 37.776]}
         pitch={30}

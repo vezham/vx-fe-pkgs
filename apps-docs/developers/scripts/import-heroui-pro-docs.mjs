@@ -18,12 +18,44 @@ const packageMetadata = JSON.parse(
 const categories = JSON.parse(
   await readFile(path.join(snapshot, 'categories.json'), 'utf8')
 )
+const guideSections = {
+  Overview: [
+    'index',
+    'installation',
+    'ci-caching',
+    'licensing',
+    'sso',
+    'figma'
+  ],
+  Handbook: [
+    'colors',
+    'theming',
+    'design-systems',
+    'styling',
+    'animation',
+    'composition',
+    'client-side-routing'
+  ],
+  'Building with AI': ['overview', 'mcp-server', 'agent-skills', 'design-taste']
+}
+const guideSlugs = Object.values(guideSections).flat()
+const guidePaths = new Set([
+  ...guideSlugs.map(slug =>
+    slug === 'index' ? 'getting-started' : `getting-started/${slug}`
+  ),
+  'components',
+  ...Object.values(categories)
+    .flat()
+    .map(slug => `components/${slug}`)
+])
 // vx-bot/NOTE: Verify the entire snapshot before replacing any generated demos.
 await Promise.all([
   ...Object.values(categories)
     .flat()
     .map(slug => readFile(path.join(snapshot, 'components', `${slug}.mdx`))),
-  readdir(path.join(snapshot, 'guides'))
+  ...guideSlugs.map(slug =>
+    readFile(path.join(snapshot, 'guides', `${slug}.mdx`))
+  )
 ])
 const gallery = JSON.parse(
   await readFile(
@@ -63,7 +95,7 @@ const slugify = value =>
 const adapt = value =>
   value
     .replaceAll('@heroui-pro/react', '@vezham/react-pro-v3')
-    .replaceAll('@heroui/react', '@vezham/react-v3')
+    .replace(/@heroui\/react(?![\w-])/g, '@vezham/react-v3')
     .replaceAll('from "../index"', 'from "@vezham/react-pro-v3/kanban"')
     .replaceAll('from "../use-kanban"', 'from "@vezham/react-pro-v3/kanban"')
     .replace(
@@ -333,9 +365,7 @@ await write(
     .join('\n\n')}\n`
 )
 
-const guides = (await readdir(path.join(snapshot, 'guides'))).filter(name =>
-  name.endsWith('.mdx')
-)
+const guides = guideSlugs.map(slug => `${slug}.mdx`)
 for (const name of guides) {
   const raw = await readFile(path.join(snapshot, 'guides', name), 'utf8')
   const title = /^# (.+)$/m.exec(raw)?.[1] ?? name.replace('.mdx', '')
@@ -347,8 +377,24 @@ for (const name of guides) {
       .replace(/^\*\*(?:Category|URL|Source)\*\*:.*\n/gm, '')
       .replace(/^> .+\n/m, '')
   )
+    .replace(
+      /\]\(https:\/\/heroui\.pro\/docs\/react\/([^\s)#]+)(#[^\s)]*)?\)/g,
+      (original, route, anchor = '') =>
+        guidePaths.has(route)
+          ? `](/docs/ui/react-pro-v3/web/${route}${anchor})`
+          : original
+    )
+    .replace(
+      '<FigmaShowcase />',
+      '[Download the licensed Figma files on HeroUI Pro](https://heroui.pro/docs/react/getting-started/figma#download)'
+    )
     .replace(/<ComponentCount\s*\/>/g, String(pages.length))
     .replace(/<ExampleCount\s*\/>/g, String(Object.keys(registry).length))
+  if (name === 'overview.mdx')
+    body = body.replace(
+      /^The Pro tools cover .+Both run side by side\.$/m,
+      'The unified [HeroUI Pro MCP server](/docs/ui/react-pro-v3/web/getting-started/mcp-server) provides documentation for both the base and Pro React libraries.'
+    )
   if (name === 'index.mdx' || name === 'installation.mdx')
     body = `This workspace exposes HeroUI Pro ${packageMetadata.version} through the \`@vezham/react-pro-v3\` npm alias. Use this alias in workspace imports; the upstream CLI instructions apply when setting up a separate licensed project.\n\n${body.trim()}`
   const file = path.join(content, 'getting-started', name)
@@ -361,7 +407,7 @@ for (const name of guides) {
     .join('/')
   await write(
     file,
-    `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\nsourceUrl: https://heroui.pro/docs/react/getting-started${name === 'index.mdx' ? '' : '/' + name.replace('.mdx', '')}\n---\n\nimport { Callout, Tab, Tabs } from '${imports}'\n\n${body.trim()}\n`
+    `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\nsourceUrl: https://heroui.pro/docs/react/getting-started${name === 'index.mdx' ? '' : '/' + name.replace('.mdx', '')}\n---\n\nimport { Callout, Tab, Tabs } from '${imports}'\n${body.includes('<Accordion>') ? "import { Accordion } from '@vezham/react-v3'\n" : ''}\n${body.trim()}\n`
   )
 }
 await write(
@@ -370,17 +416,10 @@ await write(
     {
       title: 'Getting Started',
       root: true,
-      pages: [
-        '---Overview---',
-        'index',
-        'installation',
-        '---Handbook---',
-        'colors',
-        'theming',
-        'styling',
-        'animation',
-        'composition'
-      ]
+      pages: Object.entries(guideSections).flatMap(([heading, slugs]) => [
+        `---${heading}---`,
+        ...slugs
+      ])
     },
     null,
     2

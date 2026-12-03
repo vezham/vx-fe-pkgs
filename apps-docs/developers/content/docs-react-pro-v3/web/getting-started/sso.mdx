@@ -1,0 +1,150 @@
+---
+title: "SSO"
+description: "Let your Enterprise team sign in to HeroUI Pro with SAML 2.0 or OpenID Connect."
+sourceUrl: https://heroui.pro/docs/react/getting-started/sso
+---
+
+import { Callout, Tab, Tabs } from '../../../../src/components/docs/heroui-mdx.tsx'
+
+Single Sign-On (SSO) lets people on your company email domain sign in to HeroUI Pro through your identity provider. It is included with the Enterprise plan.
+
+SSO authenticates the person. Team invitations and roles still decide who belongs on the team and what they can do. Email, Google, and GitHub stay available.
+
+## Requirements
+
+* An active Enterprise plan
+* You must be the team owner
+* Open [Settings → SSO](https://heroui.pro/dashboard/settings/sso)
+
+If SSO is not on your plan, contact [sales@heroui.pro](mailto:sales@heroui.pro) to get Enterprise.
+
+## Set up SSO
+
+### Create a company
+
+On the SSO page, enter a company name and create the company. The company holds the identity-provider connection and the domains you verify.
+
+### Connect your identity provider
+
+Choose **OpenID Connect** or **SAML 2.0**.
+
+For SAML:
+
+1. Enter the email domains people use to sign in, such as `acme.com`.
+2. Paste the metadata XML from your identity provider.
+3. Confirm the email and name attributes. The defaults are `email` and `displayName`.
+4. Save the connection.
+
+HeroUI then shows the ACS URL and service-provider metadata. Register those values with your identity provider so it can send signed SAML assertions back.
+
+For OpenID Connect, save the issuer URL, client ID, and client secret instead. Register the redirect URI that HeroUI shows after you save.
+
+Saving replaces the callback URLs. You will need to verify the domains and run a new test.
+
+### Verify your domains
+
+HeroUI issues a `TXT` record for each domain. Add it in DNS, wait a few minutes, then click **Verify domains**.
+
+| Type | Name                   | Value                                   |
+| ---- | ---------------------- | --------------------------------------- |
+| TXT  | `_heroui-sso.acme.com` | The unique token shown in the dashboard |
+
+Copy the name and value from the dashboard rather than typing them. Each exact domain is verified on its own. A subdomain such as `eng.acme.com` needs its own record.
+
+### Test and activate
+
+1. Click **Test connection** and sign in with the same owner account, using an email on a verified domain.
+2. Complete HeroUI two-factor authentication if it is enabled.
+3. Confirm the test if the dashboard asks you to.
+4. Click **Activate SSO**.
+
+Activate stays disabled until that test succeeds for the current connection.
+
+After activation, share the company sign-in link from the same section.
+
+## Automatic joining
+
+Automatic joining stays unavailable until SSO is active. When you enable it, new users join the Pro team as members after SSO and two-factor authentication, without an invitation. An available seat is required.
+
+Existing members keep their role. To release seats when people leave your identity provider, set up [directory sync](#directory-sync-scim).
+
+## Directory sync (SCIM)
+
+Directory sync lets your identity provider remove people from HeroUI. When you unassign someone from the HeroUI app, or remove them from a group assigned to it, HeroUI:
+
+* Removes them from the Pro team and releases their seat
+* Revokes their personal license key, so package installs stop working
+* Removes them from the Agents workspaces they joined automatically
+* Records the removal in the Pro team's [audit log](https://heroui.pro/dashboard/pro/audit-logs)
+
+Only people who joined through automatic joining, with an email on a verified domain, are removed. Invited members keep their access. Product owners are never removed: your identity provider shows an error until you transfer ownership.
+
+Directory sync does not add anyone. A new person joins the first time they sign in with SSO, as described in [Automatic joining](#automatic-joining). A person your identity provider has deactivated cannot sign in with SSO again until you reassign them.
+
+### Create a SCIM token
+
+1. Open [Settings → SSO](https://heroui.pro/dashboard/settings/sso).
+2. In **Directory sync (SCIM)**, click **Create token**.
+3. Copy the **SCIM base URL** and the token. The token is shown once.
+
+**Rotate token** replaces the token right away. Paste the new one into your identity provider, or provisioning stops.
+
+### Okta
+
+1. In the Okta Admin Console, open the HeroUI app integration you use for SSO.
+2. On the **General** tab, edit **App Settings**, set **Provisioning** to **SCIM**, and save.
+3. On the **Provisioning** tab, open **Integration** and click **Edit**:
+   * **SCIM connector base URL**: the SCIM base URL from HeroUI
+   * **Unique identifier field for users**: `userName`
+   * **Supported provisioning actions**: **Push New Users** and **Push Profile Updates**
+   * **Authentication Mode**: **HTTP Header**, then paste the token as the **Bearer** token
+4. Click **Test Connector Configuration**, then **Save**.
+5. Open **To App**, click **Edit**, enable **Create Users**, **Update User Attributes**, and **Deactivate Users**, and save.
+
+Okta deactivates a person in HeroUI when you unassign them or remove them from the assigned group.
+
+### Microsoft Entra ID
+
+1. In the Microsoft Entra admin center, go to **Enterprise applications** and open the HeroUI app you use for SSO.
+2. Open **Provisioning** and set **Provisioning Mode** to **Automatic**.
+3. Under **Admin Credentials**, enter the SCIM base URL as the **Tenant URL** and the token as the **Secret Token**. Click **Test Connection**, then **Save**.
+4. Under **Mappings**, turn off **Provision Microsoft Entra ID Groups**. HeroUI syncs users only.
+5. In the user mappings, check that `emails[type eq "work"].value` is the address people sign in with. The default `mail` mapping usually is.
+6. Under **Settings**, set **Scope** to **Sync only assigned users and groups**.
+7. Set **Provisioning Status** to **On** and save.
+
+Entra ID runs provisioning about every 40 minutes, so removals are not instant. Unassigning someone deactivates them in HeroUI. Entra ID deletes them later, which has the same effect.
+
+## Sign in with SSO
+
+On the [login page](https://heroui.pro/login):
+
+1. Choose **Continue with SSO**.
+2. Enter a work email on a verified company domain.
+3. Authenticate with your identity provider.
+
+SSO does not change an existing member's role. If automatic joining is off, it also does not create a team seat: invite people from [Members](https://heroui.pro/dashboard/pro/members). If it is on, new users join when a seat is available.
+
+## Changing or turning off SSO
+
+Disable the connection before you replace metadata, rotate a secret, or change domains. Other sign-in methods stay available.
+
+Delete company SSO if you want to remove the connection. You can set it up again later.
+
+## Troubleshooting
+
+**Verify domains does not succeed.** Confirm each TXT name is `_heroui-sso.` plus the exact domain, and that the value matches the dashboard. DNS can take a few minutes.
+
+**Activate SSO is disabled.** Finish a successful test with the owner account after the latest save. Saving the connection invalidates the previous test.
+
+**Continue with SSO does not work for a teammate.** Their email domain must match a verified company domain, and the connection must be active.
+
+**You cannot open SSO settings.** Only the team owner can create and manage the connection, and Enterprise must be active.
+
+**Your identity provider shows a 401 error.** The SCIM token was rotated or mistyped. Create a new token and paste it again.
+
+**Your identity provider says a user owns a product.** HeroUI never removes a product owner through SCIM. Transfer ownership in HeroUI, then retry the provisioning task.
+
+**Someone was unassigned but kept their seat.** Directory sync removes only people who joined through automatic joining. Remove invited members from [Members](https://heroui.pro/dashboard/pro/members).
+
+If you are still stuck, contact [support@heroui.pro](mailto:support@heroui.pro).

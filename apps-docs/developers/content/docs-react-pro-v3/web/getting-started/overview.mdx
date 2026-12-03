@@ -1,0 +1,79 @@
+---
+title: "Overview"
+description: "Tools and resources for building HeroUI Pro projects with AI coding assistants"
+sourceUrl: https://heroui.pro/docs/react/getting-started/overview
+---
+
+import { Callout, Tab, Tabs } from '../../../../src/components/docs/heroui-mdx.tsx'
+
+HeroUI Pro provides three tools to help AI assistants build better UIs with `@vezham/react-pro-v3`. Use them together for the best results.
+
+## Quick Setup
+
+Get your `HEROUI_PERSONAL_TOKEN` from the [Pro dashboard](https://heroui.pro/dashboard), then:
+
+### 1. MCP Server
+
+Gives your agent live access to docs, CSS, theme variables, AI Chat exports, and Design System imports at runtime. Add to your editor's MCP config:
+
+```json
+{
+  "mcpServers": {
+    "heroui-pro": {
+      "url": "https://mcp.heroui.pro/mcp",
+      "headers": {
+        "x-heroui-personal-token": "HEROUI_PERSONAL_TOKEN"
+      }
+    }
+  }
+}
+
+```
+
+[Full MCP setup guide](/docs/ui/react-pro-v3/web/getting-started/mcp-server)
+
+### 2. React Pro Skill
+
+Teaches your agent `@vezham/react-pro-v3` conventions, compound patterns, and common mistakes.
+
+```bash
+curl -fsSL https://heroui.pro/docs/install | HEROUI_PERSONAL_TOKEN=your_token bash -s -- heroui-react-pro
+
+```
+
+[Full skills guide](/docs/ui/react-pro-v3/web/getting-started/agent-skills)
+
+### 3. Design Taste Skill
+
+Helps your agent better use the HeroUI design system and produce polished UIs.
+
+```bash
+curl -fsSL https://heroui.pro/docs/install | HEROUI_PERSONAL_TOKEN=your_token bash -s -- heroui-pro-design-taste
+
+```
+
+[Full design taste guide](/docs/ui/react-pro-v3/web/getting-started/design-taste)
+
+## What Each Tool Does
+
+|                  | MCP Server                                                                | React Pro Skill                               | Design Taste Skill                                 |
+| ---------------- | ------------------------------------------------------------------------- | --------------------------------------------- | -------------------------------------------------- |
+| **Purpose**      | Live access to docs, CSS, themes, AI Chat exports, and Design Systems     | Teaches component patterns and v3 conventions | Teaches design system principles and visual polish |
+| **How it works** | Remote tools your agent calls at runtime                                  | Static instructions loaded into agent context | Static instructions loaded into agent context      |
+| **Install**      | Add URL to editor MCP config                                              | One-line `curl` install                       | One-line `curl` install                            |
+| **Offline**      | No (requires network)                                                     | Yes                                           | Yes                                                |
+| **Best for**     | "Look up the Sheet API" / "Import this chat" / "Apply this Design System" | "Build a dashboard with KPI cards"            | "Make this look production-quality"                |
+
+**Skills teach, MCP does.** Skills give your agent knowledge of patterns and conventions. The MCP server gives it live access to component documentation, CSS files, theme variables, AI Chat exports, and saved Design Systems.
+
+## Recommended Stack
+
+For best results, install all three:
+
+1. **MCP Server**: your agent can look up any component API, browse the CSS system, read guides, and import AI Chats or Design Systems in real time
+2. **React Pro Skill**: your agent knows `@vezham/react-pro-v3` conventions, compound patterns, and common mistakes without needing to look them up
+3. **Design Taste Skill**: your agent produces polished, well-designed UIs instead of generic layouts
+
+## Using with `@vezham/react-v3`
+
+The unified [HeroUI Pro MCP server](/docs/ui/react-pro-v3/web/getting-started/mcp-server) provides documentation for both the base and Pro React libraries.

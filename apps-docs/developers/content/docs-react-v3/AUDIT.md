@@ -1,10 +1,14 @@
 # HeroUI source audit
 
-Compared with the HeroUI `v3` checkout at revision
-`9adb9c89305ed814ff160a7368b7e8575a50f790`. On 2026-12-03, the remote
-`v3` branch was at `34fcb9d4071196c56ae8891e959d67173590a867`; its only
-subsequent commit changes the docs package dependency and lockfile, not the
-documentation or demo sources being compared.
+Verified on 2026-12-03 against [HeroUI’s live React docs](https://heroui.com/en/docs/react/getting-started/quick-start)
+and [Native docs](https://heroui.com/en/docs/native/components/button). The React site lists
+v3.2.8. All 73 Web and 39 Native component routes linked from their respective
+Button pages have local MDX pages.
+
+The source comparison uses commit `9adb9c89305ed814ff160a7368b7e8575a50f790`.
+The [two commits through the current v3 head](https://github.com/heroui-inc/heroui/compare/9adb9c89305ed814ff160a7368b7e8575a50f790...da6ff3be2c9086fc44aad5921daa304bc1b00ab3)
+change dependency declarations and the lockfile. The documentation and demo
+sources are identical at both revisions.
 
 Run the repeatable content audit from the workspace root:
 
@@ -33,10 +37,10 @@ route rewrites and the conversion of upstream status icons to status metadata.
 | Custom MDX component names                 |                       23 |
 | Gallery tiles                              |  112 (73 Web, 39 Native) |
 
-The current audit reports one heading difference and 61 demo-source differences
+The current audit reports one heading difference and 65 demo-source differences
 after normalizing control injection. The heading difference includes the local
-`Typography.Prose` API table; demo differences include control-specific
-adaptations. A separate initial-source comparison covered all 707 registered
+`Typography.Prose` API table. Demo differences include four date examples
+adapted for the granularity control. An earlier initial-source comparison covered all 707 registered
 examples: 670 matched after normalizing source and controls, and 37 retained
 differences. Those include renamed render callback props, text expressed through
 `children`, message-slot text adapters, and release examples. These source
@@ -46,9 +50,8 @@ does not establish visual or behavioral parity. The developers test and
 typecheck targets passed (1,651 tests), and the latest error-message demo
 adjustment passed its focused behavior tests. The production app and its
 dependencies were rebuilt without the Nx cache on 2026-12-03. The production
-preview returned HTTP 200 for the Web Button page. Browser
-interaction verification remains outstanding because the browser access host
-was unavailable during this review.
+preview returned HTTP 200 for the Web Button page. The Chromium checks below
+cover preview interactions, generated code, and selected documentation routes.
 
 The initial-source comparison was repeated on 2026-12-03: all 707 registered
 examples were present, with the same 37 differences. Review of those differences
@@ -159,9 +162,19 @@ effect. Run it with
 `VITE_CONTROLS_PROBE=1 pnpm exec nx run developers:test-browser --skip-nx-cache`;
 `VITE_CONTROLS_OFFSET` and `VITE_CONTROLS_LIMIT` select a batch. Set
 `VITE_CONTROLS_ALL=1` to check individual non-isolated demos instead of one
-per group. The first 300 individual demos passed this check; the rest have not
-yet been checked by this probe. This uncovered and fixed four date examples
-that could not switch from day to hour granularity.
+per group. On 2026-12-03 all 1,259 non-isolated demos passed this individual
+check across the initial batches and focused reruns. The final 959-demo batch
+passed 956 cases on the first run. The virtualized Data Grid, Live Tracking
+map, and default Chat Conversation passed their focused reruns. Chromium uses
+React Aria's virtualization test flag so real layout measurements limit the
+number of mounted rows. The Live Tracking map now suspends updates while
+hidden. Four date examples found in an earlier batch now support switching
+from day to hour granularity. The three isolated examples have separate
+Chromium coverage in `tests-browser/isolated.test.tsx`.
+
+After the sync, the developers typecheck, 1,655 unit tests, and 184 default
+Chromium tests passed. This includes the isolated frames, route tests, and
+regressions for the four date examples.
 
 ## Remaining differences from the upstream site
 

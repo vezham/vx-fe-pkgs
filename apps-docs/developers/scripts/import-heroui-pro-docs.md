@@ -25,5 +25,15 @@ for browser previews. Source-page links provide the upstream device preview and
 licensed Figma downloads. Native media and page paths are stored in
 `src/lib/docs/heroui-pro-native-presentation.json`.
 
-See `scripts/import-heroui-pro-docs.mjs` for snapshot import and
-`src/demos/heroui-pro/README.md` for demo maintenance and license information.
+For Web, export the authenticated component documents to
+`components/<slug>.mdx` and their category order to `categories.json`.
+Copy the 17 React Getting Started guides from
+[the public export](https://heroui.pro/llms-full.txt) into
+`guides/<slug>.mdx`. Use `guides/index.mdx` for the introduction.
+Each file starts at the page heading, inside the export's `<page>` wrapper.
+
+Run `scripts/import-heroui-pro-docs.mjs` in a scratch checkout and compare
+its output with the working tree before copying changes. The script regenerates
+the example sources, while the working demos also contain Vezham preview
+controls. See `src/demos/heroui-pro/README.md` for demo maintenance and license
+information.

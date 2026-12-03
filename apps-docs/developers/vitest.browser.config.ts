@@ -8,7 +8,11 @@ export default defineConfig({
   root: import.meta.dirname,
   envPrefix: ['V_', 'VITE_'],
   resolve: { tsconfigPaths: true },
-  define: { 'process.env.NODE_ENV': JSON.stringify('test') },
+  define: {
+    'process.env.NODE_ENV': JSON.stringify('test'),
+    // vx-bot/NOTE: Chromium provides layout measurements for React Aria's virtualized collections.
+    'process.env.VIRT_ON': JSON.stringify('1')
+  },
   plugins: [tailwindcss(), react()],
   test: {
     globals: true,
