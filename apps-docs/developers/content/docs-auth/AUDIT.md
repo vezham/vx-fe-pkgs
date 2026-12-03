@@ -16,10 +16,11 @@ the package notices record the original adapted version and revision.
   Upstream marks that peer required while Vezham marks its engine alias optional;
   the Agent Auth subpath's declarations still reference the engine package.
 - `node apps-docs/developers/scripts/audit-auth-pure-behavior.mjs /path/to/better-auth-ui`
-  compares redirect handling, callback result classification, and password
-  strength against upstream. On Node 24, 35,007 deterministic edge and generated
-  cases matched; a deliberately changed redirect result caused the audit to fail.
-  These samples do not cover server-backed authentication flows.
+  compares redirect handling, callback result classification, password
+  strength, form validation, table-state parsing, and backup-code text against
+  upstream. On Node 24, 50,007 deterministic edge and generated cases matched;
+  a deliberately changed redirect result caused the audit to fail. These samples
+  do not cover server-backed authentication flows.
 - All 306 upstream core and 224 upstream React TypeScript source paths exist
   in the corresponding local headless packages. The 170 distinct source
   basenames under upstream's HeroUI auth components are also represented in the
@@ -77,6 +78,8 @@ the package notices record the original adapted version and revision.
 - The developers test suite passed all 1,649 tests on 2026-12-03; the
   typecheck also passed after the auth controls were added. A registry test checks that newly registered auth examples also have
   controls; the control tests check documented props and generated code.
+- A fresh Nx run of the Auth core and React suites passed 443 and 88 tests
+  respectively, including the React package's Chromium tests.
 - The production app and dependencies were rebuilt without the Nx cache on
   2026-12-03. The Quick Start and Agent Auth documentation routes returned
   HTTP 200 from the production preview.

@@ -14,7 +14,15 @@ const upstream = path.resolve(upstreamRepository, 'packages/core/src/lib')
 const local = path.join(workspace, 'packages/auth-ui/core/src/lib')
 const modules = new Map()
 
-for (const name of ['auth-redirect', 'auth-result', 'password-strength']) {
+for (const name of [
+  'auth-redirect',
+  'auth-result',
+  'password-strength',
+  'form-validation',
+  'table-state',
+  'backup-codes',
+  'object-record'
+]) {
   modules.set(
     name,
     await Promise.all(
@@ -146,6 +154,66 @@ for (const error of [
   compare('password-strength', 'isPasswordCompromisedError', error)
 }
 
+for (let index = 0; index < 1000; index++) {
+  const value = index < cases.length ? (cases[index] ?? '') : randomString()
+  const other = randomString()
+  const lengthOptions = {
+    minLength: index % 8,
+    maxLength: 8 + (index % 16),
+    requiredMessage: 'Required',
+    minLengthMessage: 'Too short',
+    maxLengthMessage: 'Too long',
+    trim: index % 2 === 0
+  }
+  const urlOptions = {
+    allowedProtocols: ['https:', 'http:'],
+    invalidMessage: 'Invalid URL',
+    requiredMessage: 'Required'
+  }
+  compare('form-validation', 'validateStringLength', value, lengthOptions)
+  compare('form-validation', 'validateEmailAddress', value, {
+    invalidMessage: 'Invalid email',
+    requiredMessage: 'Required'
+  })
+  compare('form-validation', 'validateMatchingValue', value, other, 'Mismatch')
+  compare('form-validation', 'validateAbsoluteUrl', value, urlOptions)
+  compare('form-validation', 'validateAbsoluteUrlList', value, urlOptions)
+  compare(
+    'form-validation',
+    'validateMinimumItems',
+    [value, other],
+    index % 4,
+    'Too few'
+  )
+  compare('table-state', 'parseTablePage', value, 1, 100)
+  compare('table-state', 'parseTablePageSize', value, 10, [10, 20, 50])
+  compare('table-state', 'parseTableSorting', value, ['name', 'createdAt'])
+  compare('table-state', 'parseTableColumnVisibility', value, [
+    'name',
+    'createdAt'
+  ])
+  compare('table-state', 'parseTableFilterValue', value)
+  compare('table-state', 'getLookaheadPage', [value, other], index % 5)
+  compare(
+    'table-state',
+    'getClampedTablePageIndex',
+    index % 8,
+    index % 5,
+    index % 17
+  )
+  compare('object-record', 'isObjectRecord', index % 2 ? value : { value })
+  compare(
+    'backup-codes',
+    'formatBackupCodesText',
+    [value, other],
+    {
+      backupCodesForWebsite: 'Codes for {{website}}',
+      backupCodesDescription: 'Keep these safe'
+    },
+    'https://example.com'
+  )
+}
+
 console.log(
-  `Matched ${count} upstream cases for redirects, callback results and password strength`
+  `Matched ${count} upstream cases for Auth redirects, results, validation, table state and backup codes`
 )
