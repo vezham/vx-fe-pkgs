@@ -13,6 +13,10 @@ the package notices record the original adapted version and revision.
   support, and SIWE wallet-manager behavior. These are now documented and
   checked against the local implementation; the comparison was not a complete
   semantic review of every paragraph.
+- `node apps-docs/developers/scripts/audit-ui-doc-links.mjs` checked 843
+  local UI documentation paths across the React and Auth libraries. It caught
+  and verified the corrected account-deletion redirect link. The check does
+  not validate anchors, external URLs, or paths outside those collections.
 - Upstream's core and React test files are represented locally, except the
   declaration-extension test, which is covered by the shared declaration
   rewrite tests. A test-name comparison identified the upstream malformed
