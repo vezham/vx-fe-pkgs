@@ -2188,6 +2188,9 @@ const emojiReactionButtonExtraControls =
   defineControls<EmojiReactionButtonProps>()({
     size: { type: 'enum', options: ['sm', 'md', 'lg'], default: 'md' }
   })
+const emojiSizeComparisonControls = defineControls<EmojiPickerProps>()({
+  size: { type: 'enum', options: ['sm', 'md', 'lg'] }
+})
 
 const cellColorPickerExtraControls = defineControls<CellColorPickerProps>()({
   variant: {
@@ -3034,7 +3037,7 @@ const registeredControls: Record<
     source: () => import('@src/demos/heroui-pro/emoji-picker/inline.tsx?raw')
   },
   'pro-emoji-picker-sizes': {
-    controls: emojiPickerExtraControls,
+    controls: emojiSizeComparisonControls,
     source: () => import('@src/demos/heroui-pro/emoji-picker/sizes.tsx?raw')
   },
   'pro-emoji-reaction-button-disabled': {
@@ -3048,7 +3051,7 @@ const registeredControls: Record<
       import('@src/demos/heroui-pro/emoji-reaction-button/read-only.tsx?raw')
   },
   'pro-emoji-reaction-button-sizes': {
-    controls: emojiReactionButtonExtraControls,
+    controls: emojiSizeComparisonControls,
     source: () =>
       import('@src/demos/heroui-pro/emoji-reaction-button/sizes.tsx?raw')
   },

@@ -39,6 +39,10 @@ The Kanban size comparison now starts with an unset control, reflecting the
 three different example sizes. A Chromium test verifies that selecting `md`
 applies it to all three boards, updates the source, and reset restores the
 original comparison.
+The Emoji Picker and Emoji Reaction Button size comparisons use the same
+unset-control behavior; Chromium tests cover selection, generated source, and
+reset. The other Pro size-comparison control definitions were reviewed for
+the same default-selection mismatch.
 
 A targeted comparison of the exported examples checked 215 literal controlled
 props, including seven mixed-value cases, against the imported Pro snapshot.

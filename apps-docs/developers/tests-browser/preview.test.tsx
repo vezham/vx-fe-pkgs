@@ -232,6 +232,108 @@ describe('documentation preview controls', () => {
     await waitFor(() => expect(sizes()).toEqual(['sm', 'md', 'lg']))
   }, 30_000)
 
+  it('preserves and resets the Pro emoji reaction size comparison', async () => {
+    const { container } = render(
+      <ComponentPreview name="pro-emoji-reaction-button-sizes" />
+    )
+    await waitFor(
+      () =>
+        expect(
+          container.querySelectorAll('[data-slot="emoji-reaction-button"]')
+        ).toHaveLength(9),
+      { timeout: 20_000 }
+    )
+    const sizes = () =>
+      [
+        ...container.querySelectorAll('[data-slot="emoji-reaction-button"]')
+      ].map(button =>
+        ['sm', 'md', 'lg'].find(size =>
+          button.classList.contains(`emoji-reaction-button--${size}`)
+        )
+      )
+    expect(sizes()).toEqual([
+      'sm',
+      'sm',
+      'sm',
+      'md',
+      'md',
+      'md',
+      'lg',
+      'lg',
+      'lg'
+    ])
+    await activate(screen.getByRole('button', { name: 'Show controls' }))
+    await activate(screen.getByRole('button', { name: /default size/i }))
+    await activate(await screen.findByRole('option', { name: 'md' }))
+    await waitFor(() => expect(sizes()).toEqual(Array(9).fill('md')))
+    await activate(screen.getByRole('tab', { name: 'Code' }))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('size="md"')
+    )
+    await activate(screen.getByRole('tab', { name: 'Preview' }))
+    await activate(screen.getByRole('button', { name: 'Reset' }))
+    await waitFor(() =>
+      expect(sizes()).toEqual([
+        'sm',
+        'sm',
+        'sm',
+        'md',
+        'md',
+        'md',
+        'lg',
+        'lg',
+        'lg'
+      ])
+    )
+  }, 30_000)
+
+  it('lets the Pro emoji picker comparison select the middle size', async () => {
+    const { container } = render(
+      <ComponentPreview name="pro-emoji-picker-sizes" />
+    )
+    await waitFor(
+      () =>
+        expect(
+          container.querySelectorAll('[data-slot="emoji-picker-trigger"]')
+        ).toHaveLength(3),
+      { timeout: 20_000 }
+    )
+    const trigger = container.querySelector<HTMLElement>(
+      '[data-slot="emoji-picker-trigger"]'
+    )!
+    await activate(trigger)
+    await waitFor(() =>
+      expect(document.querySelector('.emoji-picker__popover--sm')).toBeVisible()
+    )
+    await act(async () => {
+      await userEvent.keyboard('{Escape}')
+    })
+    await activate(screen.getByRole('button', { name: 'Show controls' }))
+    await activate(screen.getByRole('button', { name: /default size/i }))
+    await activate(await screen.findByRole('option', { name: 'md' }))
+    await activate(trigger)
+    await waitFor(() =>
+      expect(document.querySelector('.emoji-picker__popover--md')).toBeVisible()
+    )
+    await act(async () => {
+      await userEvent.keyboard('{Escape}')
+    })
+    await activate(screen.getByRole('tab', { name: 'Code' }))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('region', { name: 'Example source code' })
+      ).toHaveTextContent('size="md"')
+    )
+    await activate(screen.getByRole('tab', { name: 'Preview' }))
+    await activate(screen.getByRole('button', { name: 'Reset' }))
+    await activate(trigger)
+    await waitFor(() =>
+      expect(document.querySelector('.emoji-picker__popover--sm')).toBeVisible()
+    )
+  }, 30_000)
+
   it('updates Pro data-grid selection controls and source', async () => {
     render(<ComponentPreview name="pro-data-grid-default" />)
     await waitFor(
