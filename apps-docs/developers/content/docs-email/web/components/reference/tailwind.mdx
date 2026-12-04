@@ -1,16 +1,18 @@
 ---
 title: "Tailwind"
-description: "A React component to wrap emails with Tailwind CSS."
+description: "Opt in to Tailwind utility classes for a template."
 ---
+
+Use `Email.Tailwind` when a template uses utility classes. It loads the compiler during rendering and converts those classes into email CSS before delivery. Templates built with the component defaults can render directly.
 
 ## Usage
 
 ```tsx
-import { Tailwind, pixelBasedPreset, Button } from '@vezham/email-react';
+import { Email, pixelBasedPreset } from '@vezham/email-react';
 
 export const Example = () => {
   return (
-    <Tailwind
+    <Email.Tailwind
       config={{
         presets: [pixelBasedPreset],
         theme: {
@@ -22,13 +24,13 @@ export const Example = () => {
         },
       }}
     >
-      <Button
+      <Email.Button
         href="https://example.com"
         className="bg-brand px-3 py-2 font-medium leading-4 text-white"
       >
         Click me
-      </Button>
-    </Tailwind>
+      </Email.Button>
+    </Email.Tailwind>
   );
 };
 ```

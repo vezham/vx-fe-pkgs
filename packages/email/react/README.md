@@ -2,7 +2,9 @@
 
 Compose an email with `Email.*` and render it to HTML or plain text.
 The email components emit inline styles and table-based layout for inboxes.
-The browser editor and preview use `@vezham/react-v3`; load the Vezham v3
+Templates that use utility classes can opt in with `Email.Tailwind`. The
+compiler loads when rendering that wrapper.
+The browser editor and preview use `@vezham/react-v3`. Load the Vezham v3
 stylesheet and import `@vezham/email-react/styles.css` in the host Tailwind stylesheet.
 
 ```tsx

@@ -1,11 +1,14 @@
 import * as React from 'react';
+import { emailTheme } from '../../../theme.js';
 import { markAsElement } from '../element-marker.js';
 import { marginProperties, paddingProperties } from './margin-properties.js';
 
 export type BodyProps = Readonly<React.HtmlHTMLAttributes<HTMLBodyElement>>;
 
 export const Body = React.forwardRef<HTMLBodyElement, BodyProps>(
-  ({ children, style, ...props }, ref) => {
+  ({ children, style: customStyle, ...props }, ref) => {
+    const style: React.CSSProperties | undefined =
+      customStyle ?? (props.className ? undefined : emailTheme.styles.body);
     const bodyStyle: Record<string, string | number | undefined> = {
       background: style?.background,
       backgroundColor: style?.backgroundColor,

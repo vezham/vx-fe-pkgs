@@ -1,4 +1,3 @@
-import { emailTheme } from '../theme.js'
 import {
   Body,
   Button,
@@ -49,12 +48,7 @@ export const EmailTemplate = ({ document }: { document: EmailDocument }) => {
         <title>{document.title}</title>
       </Head>
       <Preview useTitleTag={false}>{document.preview}</Preview>
-      <Body
-        style={{
-          fontFamily: 'Arial, sans-serif',
-          color: emailTheme.styles.body.color,
-          backgroundColor: '#fff'
-        }}>
+      <Body>
         <Container style={{ maxWidth: 600, margin: '0 auto' }}>
           {document.blocks.map(block => (
             <Section key={block.id}>

@@ -1,10 +1,5 @@
 import { parse, type StyleSheet } from 'css-tree';
-import { compile } from 'tailwindcss';
 import type { TailwindConfig } from '../../tailwind.js';
-import indexCss from './tailwind-stylesheets/index.js';
-import preflightCss from './tailwind-stylesheets/preflight.js';
-import themeCss from './tailwind-stylesheets/theme.js';
-import utilitiesCss from './tailwind-stylesheets/utilities.js';
 
 export type TailwindSetup = Awaited<ReturnType<typeof setupTailwind>>;
 
@@ -38,6 +33,7 @@ ${cssConfigs?.utility ? '@import "custom-utilities.css" layer(utilities);' : ''}
 @config;
 `;
 
+  const { compile } = await import('tailwindcss');
   const compiler = await compile(baseCss, {
     async loadModule(id, base, resourceHint) {
       if (resourceHint === 'config') {
@@ -58,7 +54,7 @@ ${cssConfigs?.utility ? '@import "custom-utilities.css" layer(utilities);' : ''}
         return {
           base,
           path: 'tailwindcss/index.css',
-          content: indexCss,
+          content: (await import('./tailwind-stylesheets/index.js')).default,
         };
       }
 
@@ -66,7 +62,7 @@ ${cssConfigs?.utility ? '@import "custom-utilities.css" layer(utilities);' : ''}
         return {
           base,
           path: id,
-          content: preflightCss,
+          content: (await import('./tailwind-stylesheets/preflight.js')).default,
         };
       }
 
@@ -74,7 +70,7 @@ ${cssConfigs?.utility ? '@import "custom-utilities.css" layer(utilities);' : ''}
         return {
           base,
           path: id,
-          content: themeCss,
+          content: (await import('./tailwind-stylesheets/theme.js')).default,
         };
       }
 
@@ -82,7 +78,7 @@ ${cssConfigs?.utility ? '@import "custom-utilities.css" layer(utilities);' : ''}
         return {
           base,
           path: id,
-          content: utilitiesCss,
+          content: (await import('./tailwind-stylesheets/utilities.js')).default,
         };
       }
 

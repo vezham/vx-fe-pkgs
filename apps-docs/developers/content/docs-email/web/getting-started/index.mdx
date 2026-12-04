@@ -5,6 +5,8 @@ links:
   source: https://github.com/vezham/vx-fe-pkgs/tree/HEAD/packages/email/react
 ---
 
+import { ComponentPreview } from '../../../../src/components/docs/component-preview/index.tsx'
+
 ## Installation
 
 Add the package to your application in the Vezham workspace.
@@ -15,24 +17,13 @@ pnpm add '@vezham/email-react@workspace:^'
 
 ## Create a template
 
-Use `Email.*` components to build the document. The preview text appears beside the subject in supporting inboxes.
+Build the message with `Email.*` components. The body, links, and buttons use inline Vezham styles. Edit the sample props in Preview or open Code to copy the template.
 
-```tsx
-import { Email } from '@vezham/email-react'
+<ComponentPreview name="email-template-welcome-workspace-welcome" align="start">
 
-export const WelcomeEmail = ({ name }: { name: string }) => (
-  <Email.Html>
-    <Email.Head />
-    <Email.Body>
-      <Email.Preview>Welcome to the team</Email.Preview>
-      <Email.Container>
-        <Email.Heading>Welcome, {name}!</Email.Heading>
-        <Email.Text>Your workspace is ready.</Email.Text>
-      </Email.Container>
-    </Email.Body>
-  </Email.Html>
-)
-```
+<include meta='title="workspace-welcome.tsx"'>../../../../src/demos/react/email/templates/welcome/workspace-welcome.tsx</include>
+
+</ComponentPreview>
 
 ## Render for delivery
 
@@ -41,9 +32,9 @@ Render the same template twice on the server and pass the results as the HTML an
 ```tsx
 import { render } from '@vezham/email-react/render'
 
-import { WelcomeEmail } from './welcome-email'
+import { Example as WorkspaceWelcome } from './workspace-welcome'
 
-const message = <WelcomeEmail name="Ada" />
+const message = <WorkspaceWelcome name="Ada" />
 const html = await render(message)
 const text = await render(message, { plainText: true })
 ```

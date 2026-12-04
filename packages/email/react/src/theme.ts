@@ -4,7 +4,11 @@ import type { ThemeConfig } from './vendor/editor/plugins/email-theming/types.js
 export const emailTheme = {
   extends: 'basic',
   styles: {
-    body: { color: '#18181b' },
+    body: {
+      backgroundColor: '#ffffff',
+      color: '#18181b',
+      fontFamily: 'Arial, sans-serif'
+    },
     link: { color: '#0485f7' },
     button: {
       backgroundColor: '#0485f7',
