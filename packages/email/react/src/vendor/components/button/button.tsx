@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { emailTheme } from '../../../theme.js';
 import { markAsElement } from '../element-marker.js';
 import { parsePadding } from './utils/parse-padding.js';
 import { pxToPt } from './utils/px-to-pt.js';
@@ -39,7 +40,8 @@ declare module 'react' {
 }
 
 export const Button = React.forwardRef<HTMLAnchorElement, ButtonProps>(
-  ({ children, style, target = '_blank', ...props }, ref) => {
+  ({ children, style: customStyle, target = '_blank', ...props }, ref) => {
+    const style = customStyle ?? (props.className ? undefined : emailTheme.styles.button);
     const { paddingTop, paddingRight, paddingBottom, paddingLeft } =
       parsePadding(style ?? {});
     // An unparsed length stays on the author's declaration. Writing 0 here

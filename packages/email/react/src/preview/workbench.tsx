@@ -2,9 +2,18 @@
 
 import { type ReactElement, useEffect, useState } from 'react'
 
-import { Button, Input, Label, TextArea, TextField } from '@vezham/react-v3'
+import {
+  Button,
+  Form,
+  Input,
+  Label,
+  TextArea,
+  TextField
+} from '@vezham/react-v3'
 
 import { render } from '../render/index.js'
+import { ChoiceField } from '../ui/choice-field.js'
+import { PanelDisclosure } from '../ui/disclosure.js'
 import { toPlainText } from '../vendor/render/to-plain-text.js'
 import { EmailPreview } from './preview.js'
 
@@ -67,7 +76,7 @@ const TemplatePreview = ({
   const html =
     result?.json === json && 'html' in result ? result.html : undefined
   return (
-    <section className="grid gap-4" aria-label={template.title}>
+    <section className="grid w-full min-w-0 gap-4" aria-label={template.title}>
       <TextField value={json} onChange={setJson}>
         <Label>Template props (JSON)</Label>
         <TextArea />
@@ -79,13 +88,13 @@ const TemplatePreview = ({
         <EmailPreview html={html} title={template.title} />
       )}
       {template.source && (
-        <details>
-          <summary>Template source</summary>
-          <pre>{template.source}</pre>
-        </details>
+        <PanelDisclosure title="Template source">
+          <pre className="max-h-96 overflow-auto">{template.source}</pre>
+        </PanelDisclosure>
       )}
       {sendTest && (
-        <form
+        <Form
+          className="grid gap-3"
           onSubmit={async event => {
             event.preventDefault()
             if (!html || sending) return
@@ -107,7 +116,7 @@ const TemplatePreview = ({
             Send test email
           </Button>
           <p role="status">{status}</p>
-        </form>
+        </Form>
       )}
     </section>
   )
@@ -119,17 +128,15 @@ export const EmailWorkbench = ({ templates, sendTest }: Props) => {
     templates.find(entry => entry.title === selected) ?? templates[0]
   if (!template) return <p>No email templates available.</p>
   return (
-    <div className="grid gap-4">
-      <label>
-        Template{' '}
-        <select
+    <div className="grid w-full min-w-0 gap-4">
+      {templates.length > 1 && (
+        <ChoiceField
+          label="Template"
           value={template.title}
-          onChange={event => setSelected(event.target.value)}>
-          {templates.map(entry => (
-            <option key={entry.title}>{entry.title}</option>
-          ))}
-        </select>
-      </label>
+          options={templates.map(entry => [entry.title, entry.title])}
+          onChange={setSelected}
+        />
+      )}
       <TemplatePreview
         key={template.title}
         template={template}

@@ -3,11 +3,20 @@
 import type { Content, Editor, Extensions, JSONContent } from '@tiptap/core'
 import { EditorContent, useEditor } from '@tiptap/react'
 import { BubbleMenu } from '@tiptap/react/menus'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
-import { Button, Input, Label, TextField } from '@vezham/react-v3'
+import {
+  Button,
+  Dropdown,
+  Input,
+  Label,
+  TextField,
+  Toolbar
+} from '@vezham/react-v3'
 
 import { EmailPreview } from '../preview/index.js'
+import { emailTheme } from '../theme.js'
+import { PanelDisclosure } from '../ui/disclosure.js'
 import { createPasteHandler } from '../vendor/editor/core/create-paste-handler.js'
 import { composeEmail } from '../vendor/editor/core/serializer/compose-email.js'
 import { StarterKit } from '../vendor/editor/extensions/index.js'
@@ -31,98 +40,129 @@ const tools = [
   ['Italic', 'toggleItalic'],
   ['Underline', 'toggleUnderline'],
   ['Strike', 'toggleStrike'],
-  ['Inline code', 'toggleCode'],
-  ['Code block', 'toggleCodeBlock'],
-  ['Bullets', 'toggleBulletList'],
-  ['Numbered list', 'toggleOrderedList'],
-  ['Quote', 'toggleBlockquote'],
-  ['Divider', 'setHorizontalRule'],
-  ['Button', 'setButton'],
-  ['Section', 'insertSection'],
-  ['Undo', 'undo'],
-  ['Redo', 'redo']
+  ['Inline code', 'toggleCode']
 ] as const
 
-const Toolbar = ({ editor, upload }: { editor: Editor; upload: boolean }) => {
+const ComposerToolbar = ({
+  editor,
+  upload,
+  inserting,
+  setInserting
+}: {
+  editor: Editor
+  upload: boolean
+  inserting: boolean
+  setInserting: (open: boolean) => void
+}) => {
   const [url, setUrl] = useState('')
+  const blocks = [
+    ['Heading', () => editor.chain().focus().toggleHeading({ level: 2 }).run()],
+    ['Bullets', () => editor.chain().focus().toggleBulletList().run()],
+    ['Numbered list', () => editor.chain().focus().toggleOrderedList().run()],
+    ['Quote', () => editor.chain().focus().toggleBlockquote().run()],
+    ['Code block', () => editor.chain().focus().toggleCodeBlock().run()],
+    ['Section', () => editor.chain().focus().insertSection().run()],
+    ['Button', () => editor.chain().focus().setButton().run()],
+    ['Divider', () => editor.chain().focus().setHorizontalRule().run()],
+    ...([2, 3, 4] as const).map(
+      count =>
+        [
+          count + ' columns',
+          () => editor.chain().focus().insertColumns(count).run()
+        ] as const
+    ),
+    [
+      'Table',
+      () =>
+        editor
+          .chain()
+          .focus()
+          .insertContent(
+            '<table><tbody><tr><td>Cell 1</td><td>Cell 2</td></tr></tbody></table>'
+          )
+          .run()
+    ]
+  ] as const
   return (
-    <div
-      role="group"
-      aria-label="Email formatting"
-      className="flex flex-wrap items-center gap-2">
-      {tools.map(([label, command]) => (
-        <Button
-          preventFocusOnPress
-          key={command}
-          size="sm"
-          variant="secondary"
-          onPress={() => editor.chain().focus()[command]().run()}>
-          {label}
-        </Button>
-      ))}
-      <Button
-        preventFocusOnPress
-        size="sm"
-        onPress={() =>
-          editor.chain().focus().toggleHeading({ level: 2 }).run()
-        }>
-        Heading
-      </Button>
-      {([2, 3, 4] as const).map(count => (
-        <Button
-          preventFocusOnPress
-          key={count}
-          size="sm"
-          onPress={() => editor.chain().focus().insertColumns(count).run()}>
-          {count} columns
-        </Button>
-      ))}
-      <Button
-        preventFocusOnPress
-        size="sm"
-        onPress={() =>
-          editor
-            .chain()
-            .focus()
-            .insertContent(
-              '<table><tbody><tr><td>Cell 1</td><td>Cell 2</td></tr></tbody></table>'
-            )
-            .run()
-        }>
-        Table
-      </Button>
-      <TextField value={url} onChange={setUrl}>
-        <Label>Destination URL</Label>
-        <Input type="url" />
-      </TextField>
-      <Button
-        preventFocusOnPress
-        size="sm"
-        isDisabled={!url}
-        onPress={() => {
-          const chain = editor.chain().focus()
-          if (editor.isActive('button'))
-            chain.updateAttributes('button', { href: url }).run()
-          else chain.extendMarkRange('link').setLink({ href: url }).run()
-        }}>
-        Apply link
-      </Button>
-      <Button
-        size="sm"
-        preventFocusOnPress
-        isDisabled={!url}
-        onPress={() => editor.chain().focus().setImage({ src: url }).run()}>
-        Insert image URL
-      </Button>
-      {upload && (
+    <>
+      <Toolbar
+        aria-label="Email formatting"
+        className="flex w-full flex-wrap items-center gap-1">
+        {tools.map(([label, command]) => (
+          <Button
+            preventFocusOnPress
+            key={command}
+            size="sm"
+            variant="ghost"
+            onPress={() => editor.chain().focus()[command]().run()}>
+            {label}
+          </Button>
+        ))}
+        <Dropdown isOpen={inserting} onOpenChange={setInserting}>
+          <Button size="sm" variant="secondary">
+            Insert block
+          </Button>
+          <Dropdown.Popover>
+            <Dropdown.Menu
+              aria-label="Insert block"
+              onAction={key => blocks.find(([label]) => label === key)?.[1]()}>
+              {blocks.map(([label]) => (
+                <Dropdown.Item key={label} id={label} textValue={label}>
+                  <Label>{label}</Label>
+                </Dropdown.Item>
+              ))}
+            </Dropdown.Menu>
+          </Dropdown.Popover>
+        </Dropdown>
         <Button
           preventFocusOnPress
           size="sm"
-          onPress={() => editor.commands.uploadImage()}>
-          Upload image
+          variant="ghost"
+          onPress={() => editor.chain().focus().undo().run()}>
+          Undo
         </Button>
-      )}
-    </div>
+        <Button
+          preventFocusOnPress
+          size="sm"
+          variant="ghost"
+          onPress={() => editor.chain().focus().redo().run()}>
+          Redo
+        </Button>
+      </Toolbar>
+      <PanelDisclosure title="Links and images">
+        <TextField value={url} onChange={setUrl}>
+          <Label>Destination URL</Label>
+          <Input type="url" />
+        </TextField>
+        <Button
+          preventFocusOnPress
+          size="sm"
+          isDisabled={!url}
+          onPress={() => {
+            const chain = editor.chain().focus()
+            if (editor.isActive('button'))
+              chain.updateAttributes('button', { href: url }).run()
+            else chain.extendMarkRange('link').setLink({ href: url }).run()
+          }}>
+          Apply link
+        </Button>
+        <Button
+          size="sm"
+          preventFocusOnPress
+          isDisabled={!url}
+          onPress={() => editor.chain().focus().setImage({ src: url }).run()}>
+          Insert image URL
+        </Button>
+        {upload && (
+          <Button
+            preventFocusOnPress
+            size="sm"
+            onPress={() => editor.commands.uploadImage()}>
+            Upload image
+          </Button>
+        )}
+      </PanelDisclosure>
+    </>
   )
 }
 
@@ -131,16 +171,12 @@ export const EmailComposer = ({
   onReady,
   editable = true,
   extensions,
-  theme = 'basic',
+  theme = emailTheme,
   onChange,
   uploadImage
 }: Props) => {
   const [inserting, setInserting] = useState(false)
   const [draft, setDraft] = useState(initialContent)
-  const picker = useRef<HTMLSelectElement>(null)
-  useEffect(() => {
-    if (inserting) picker.current?.focus()
-  }, [inserting])
   const kit = useMemo(
     () => [
       StarterKit.configure(),
@@ -162,10 +198,11 @@ export const EmailComposer = ({
           role: 'textbox',
           'aria-label': 'Email content',
           'aria-multiline': 'true',
-          class: 'min-h-48 rounded-lg border p-4'
+          class: 'min-h-48 p-4 outline-offset-[-2px]'
         },
         handleKeyDown: (view, event) => {
           if (
+            !view.editable ||
             event.key !== '/' ||
             event.altKey ||
             event.metaKey ||
@@ -216,54 +253,14 @@ export const EmailComposer = ({
     }
   }, [editor])
   return (
-    <div className="grid gap-4">
+    <div className="grid w-full min-w-0 gap-3">
       {editor && editable && (
-        <Toolbar editor={editor} upload={Boolean(uploadImage)} />
-      )}
-      {inserting && editor && (
-        <label>
-          Insert block{' '}
-          <select
-            aria-label="Insert block"
-            defaultValue=""
-            ref={picker}
-            onKeyDown={event => {
-              if (event.key === 'Escape') {
-                setInserting(false)
-                editor.commands.focus()
-              }
-            }}
-            onBlur={() => setInserting(false)}
-            onChange={event => {
-              const choice = tools.find(
-                ([label]) => label === event.target.value
-              )
-              if (choice) editor.chain().focus()[choice[1]]().run()
-              else if (event.target.value === 'Columns')
-                editor.chain().focus().insertColumns(2).run()
-              else if (event.target.value === 'Heading')
-                editor.chain().focus().toggleHeading({ level: 2 }).run()
-              editor.view.focus()
-              setInserting(false)
-            }}>
-            <option value="" disabled>
-              Choose a block
-            </option>
-            {[
-              'Heading',
-              'Bullets',
-              'Numbered list',
-              'Quote',
-              'Code block',
-              'Section',
-              'Button',
-              'Divider',
-              'Columns'
-            ].map(label => (
-              <option key={label}>{label}</option>
-            ))}
-          </select>
-        </label>
+        <ComposerToolbar
+          editor={editor}
+          upload={Boolean(uploadImage)}
+          inserting={inserting}
+          setInserting={setInserting}
+        />
       )}
       {editor && editable && (
         <BubbleMenu editor={editor}>
@@ -285,7 +282,10 @@ export const EmailComposer = ({
           </div>
         </BubbleMenu>
       )}
-      <EditorContent editor={editor} />
+      <EditorContent
+        className="border-border min-w-0 overflow-x-auto rounded-lg border"
+        editor={editor}
+      />
       {editor && editable && <ThemeInspector editor={editor} />}
       {preview &&
         ('html' in preview ? (

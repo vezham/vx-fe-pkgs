@@ -4,6 +4,8 @@ import type { Editor } from '@tiptap/core'
 
 import { Input, Label, TextArea, TextField } from '@vezham/react-v3'
 
+import { ChoiceField } from '../ui/choice-field.js'
+import { PanelDisclosure } from '../ui/disclosure.js'
 import {
   setGlobalCssInjected,
   setGlobalStyles,
@@ -15,11 +17,11 @@ export const ThemeInspector = ({ editor }: { editor: Editor }) => {
   const theme = useEmailTheming(editor)
   if (!theme) return null
   return (
-    <details>
-      <summary>Email styles</summary>
+    <PanelDisclosure title="Email styles">
       {theme.styles.map((group, gi) => (
-        <details key={group.id ?? group.title}>
-          <summary>{getPanelTitle(group)}</summary>
+        <PanelDisclosure
+          key={group.id ?? group.title}
+          title={getPanelTitle(group)}>
           {group.inputs.map((input, ii) => {
             const change = (value: string) =>
               setGlobalStyles(
@@ -50,19 +52,16 @@ export const ThemeInspector = ({ editor }: { editor: Editor }) => {
               : input.label
             if (input.options)
               return (
-                <label key={ii}>
-                  {label}
-                  <select
-                    value={input.value ?? ''}
-                    onChange={event => change(event.target.value)}>
-                    <option value="">Default</option>
-                    {Object.entries(input.options).map(([key, value]) => (
-                      <option key={key} value={key}>
-                        {value}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <ChoiceField
+                  key={ii}
+                  label={label}
+                  value={String(input.value ?? 'default')}
+                  onChange={value => change(value === 'default' ? '' : value)}
+                  options={[
+                    ['default', 'Default'],
+                    ...Object.entries(input.options)
+                  ]}
+                />
               )
             return (
               <TextField
@@ -75,7 +74,7 @@ export const ThemeInspector = ({ editor }: { editor: Editor }) => {
               </TextField>
             )
           })}
-        </details>
+        </PanelDisclosure>
       ))}
       <TextField
         value={theme.css ?? ''}
@@ -83,6 +82,6 @@ export const ThemeInspector = ({ editor }: { editor: Editor }) => {
         <Label>Custom email CSS</Label>
         <TextArea />
       </TextField>
-    </details>
+    </PanelDisclosure>
   )
 }

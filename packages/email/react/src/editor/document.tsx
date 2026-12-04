@@ -1,3 +1,4 @@
+import { emailTheme } from '../theme.js'
 import {
   Body,
   Button,
@@ -31,18 +32,7 @@ const Block = ({ block }: { block: EmailBlock }) => {
     case 'text':
       return <Text style={{ whiteSpace: 'pre-line' }}>{block.text}</Text>
     case 'button':
-      return (
-        <Button
-          href={block.href}
-          style={{
-            backgroundColor: '#006fee',
-            color: '#fff',
-            padding: '10px 18px',
-            borderRadius: 8
-          }}>
-          {block.text}
-        </Button>
-      )
+      return <Button href={block.href}>{block.text}</Button>
     case 'image':
       return (
         <Img src={block.src} alt={block.alt} style={{ maxWidth: '100%' }} />
@@ -62,7 +52,7 @@ export const EmailTemplate = ({ document }: { document: EmailDocument }) => {
       <Body
         style={{
           fontFamily: 'Arial, sans-serif',
-          color: '#18181b',
+          color: emailTheme.styles.body.color,
           backgroundColor: '#fff'
         }}>
         <Container style={{ maxWidth: 600, margin: '0 auto' }}>

@@ -7,7 +7,9 @@ import { type EmailBlock, type EmailDocument } from './document.js'
 type Kind = EmailBlock['type']
 
 const createBlock = (type: Kind): EmailBlock => {
-  const id = crypto.randomUUID()
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte =>
+    byte.toString(16).padStart(2, '0')
+  ).join('')
   if (type === 'button')
     return { id, type, text: 'Open link', href: 'https://' }
   if (type === 'image') return { id, type, alt: '', src: '' }
@@ -51,7 +53,7 @@ export const EmailEditor = ({
   }
   const kinds: Kind[] = ['heading', 'text', 'button', 'image', 'divider']
   return (
-    <section aria-label="Email editor" className="grid gap-4">
+    <section aria-label="Email editor" className="grid w-full min-w-0 gap-4">
       <Field
         label="Title"
         value={value.title}
@@ -63,7 +65,9 @@ export const EmailEditor = ({
         onChange={preview => onChange({ ...value, preview })}
       />
       {value.blocks.map((block, i) => (
-        <fieldset key={block.id} className="grid gap-2">
+        <fieldset
+          key={block.id}
+          className="border-border grid min-w-0 gap-3 rounded-xl border p-4">
           <legend>
             {i + 1}. {block.type}
           </legend>
@@ -96,7 +100,7 @@ export const EmailEditor = ({
               />
             </>
           )}
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button
               variant="secondary"
               isDisabled={i === 0}

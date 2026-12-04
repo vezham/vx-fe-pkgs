@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import { Button, Tabs } from '@vezham/react-v3'
+import { Label, Link, Slider, Switch, Tabs } from '@vezham/react-v3'
 
 import { applyColorInversion } from '../vendor/preview/invert-colors.js'
 import { toPlainText } from '../vendor/render/to-plain-text.js'
@@ -19,7 +19,7 @@ export const EmailPreview = ({
   const [dark, setDark] = useState(false)
   const [width, setWidth] = useState(375)
   return (
-    <Tabs defaultSelectedKey="preview">
+    <Tabs className="w-full min-w-0" defaultSelectedKey="preview">
       <Tabs.ListContainer>
         <Tabs.List aria-label={title}>
           {['Preview', 'Mobile', 'HTML', 'Text'].map(label => (
@@ -32,27 +32,33 @@ export const EmailPreview = ({
       </Tabs.ListContainer>
       {['preview', 'mobile'].map(view => (
         <Tabs.Panel key={view} id={view}>
-          <div className="mb-2 flex items-center gap-2">
-            <Button
-              size="sm"
-              variant="secondary"
-              aria-pressed={dark}
-              onPress={() => setDark(!dark)}>
-              Emulate dark mode
-            </Button>
+          <div className="mb-3 flex flex-wrap items-center gap-4">
+            <Switch size="sm" isSelected={dark} onChange={setDark}>
+              <Switch.Content>
+                <Switch.Control>
+                  <Switch.Thumb />
+                </Switch.Control>
+                Emulate dark mode
+              </Switch.Content>
+            </Switch>
             {view === 'mobile' && (
-              <label>
-                Viewport width{' '}
-                <input
-                  aria-label="Viewport width"
-                  type="range"
-                  min="280"
-                  max="768"
-                  value={width}
-                  onChange={event => setWidth(Number(event.target.value))}
-                />{' '}
-                {width}px
-              </label>
+              <Slider
+                className="w-full max-w-xs"
+                minValue={280}
+                maxValue={768}
+                value={width}
+                onChange={value => {
+                  if (typeof value === 'number') setWidth(value)
+                }}>
+                <Label>Viewport width</Label>
+                <Slider.Output>
+                  {({ state }) => state.values[0] + 'px'}
+                </Slider.Output>
+                <Slider.Track>
+                  <Slider.Fill />
+                  <Slider.Thumb />
+                </Slider.Track>
+              </Slider>
             )}
           </div>
           <iframe
@@ -60,6 +66,7 @@ export const EmailPreview = ({
             onLoad={event => {
               if (dark) applyColorInversion(event.currentTarget)
             }}
+            className="mx-auto rounded-lg bg-white"
             title={title}
             sandbox="allow-same-origin"
             srcDoc={html}
@@ -74,17 +81,22 @@ export const EmailPreview = ({
         </Tabs.Panel>
       ))}
       <Tabs.Panel id="html">
-        <pre className="overflow-auto">{html}</pre>
+        <pre className="bg-surface-secondary max-h-96 overflow-auto rounded-lg p-4 text-sm">
+          {html}
+        </pre>
       </Tabs.Panel>
       <Tabs.Panel id="text">
-        <pre className="whitespace-pre-wrap">{toPlainText(html)}</pre>
+        <pre className="bg-surface-secondary max-h-96 overflow-auto rounded-lg p-4 text-sm whitespace-pre-wrap">
+          {toPlainText(html)}
+        </pre>
       </Tabs.Panel>
       {download && (
-        <a
+        <Link
+          className="w-fit text-sm"
           download="email.html"
           href={'data:text/html;charset=utf-8,' + encodeURIComponent(html)}>
           Download HTML
-        </a>
+        </Link>
       )}
     </Tabs>
   )

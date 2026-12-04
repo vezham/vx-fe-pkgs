@@ -5,19 +5,14 @@ description: "A link that is styled to look like a button."
 
 ## Usage
 
-```tsx
-import { Button } from '@vezham/email-react';
+The default button uses the Vezham v3 primary colors, spacing, and radius as inline email styles. Pass `style` or `className` to supply your template's button design.
 
-export const Example = () => {
-  return (
-    <Button
-      href="https://example.com"
-      style={{ color: "#61dafb", padding: "10px 20px" }}
-    >
-      Click me
-    </Button>
-  );
-};
+```tsx
+import { Email } from '@vezham/email-react'
+
+export const Example = () => (
+  <Email.Button href="https://example.com/account">Open account</Email.Button>
+)
 ```
 
 ## API Reference

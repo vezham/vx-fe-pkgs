@@ -39,9 +39,10 @@ export const EmailStudio = ({ value, onChange }: Props) => {
     }
   }, [value])
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid w-full min-w-0 gap-6 lg:grid-cols-2">
       <EmailEditor value={value} onChange={onChange} />
       <section
+        className="min-w-0"
         aria-label="Rendered email"
         aria-busy={result?.document !== value}>
         {result && 'error' in result && <p role="alert">{result.error}</p>}

@@ -920,6 +920,7 @@ export const SUPPORTED_CSS_PROPERTIES: SupportedCssProperties = {
     options: {
       300: 'Light',
       400: 'Normal',
+      500: 'Medium',
       600: 'Semi Bold',
       700: 'Bold',
       800: 'Extra Bold',

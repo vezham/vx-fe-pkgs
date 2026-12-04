@@ -1,0 +1,3 @@
+@source './dist/editor/**/*.js';
+@source './dist/preview/**/*.js';
+@source './dist/ui/**/*.js';
