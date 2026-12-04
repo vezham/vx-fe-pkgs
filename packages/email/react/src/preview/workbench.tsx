@@ -43,9 +43,11 @@ const TemplatePreview = ({
   const [json, setJson] = useState(() =>
     JSON.stringify(template.initialProps, null, 2)
   )
-  const [result, setResult] = useState<
-    { json: string; html: string } | { json: string; error: string }
-  >()
+  const [result, setResult] = useState<{
+    json: string
+    html?: string
+    error?: string
+  }>()
   const [to, setTo] = useState('')
   const [status, setStatus] = useState('')
   const [sending, setSending] = useState(false)
@@ -62,10 +64,11 @@ const TemplatePreview = ({
         if (active) setResult({ json, html })
       } catch (error) {
         if (active)
-          setResult({
+          setResult(previous => ({
+            html: previous?.html,
             json,
             error: error instanceof Error ? error.message : 'Unable to render.'
-          })
+          }))
       }
     }, 150)
     return () => {
@@ -73,20 +76,25 @@ const TemplatePreview = ({
       clearTimeout(timer)
     }
   }, [template, json])
-  const html =
-    result?.json === json && 'html' in result ? result.html : undefined
+  const html = result?.json === json && !result.error ? result.html : undefined
   return (
     <section className="grid w-full min-w-0 gap-4" aria-label={template.title}>
-      <TextField value={json} onChange={setJson}>
-        <Label>Template props (JSON)</Label>
-        <TextArea />
-      </TextField>
-      {result?.json === json && 'error' in result && (
-        <p role="alert">{result.error}</p>
+      {result?.html !== undefined && (
+        <EmailPreview
+          html={result.html}
+          title={template.title}
+          download={html !== undefined}
+        />
       )}
-      {html !== undefined && (
-        <EmailPreview html={html} title={template.title} />
-      )}
+      <PanelDisclosure title="Template props">
+        <TextField value={json} onChange={setJson}>
+          <Label>Template props (JSON)</Label>
+          <TextArea rows={5} className="font-mono text-sm" />
+        </TextField>
+        {result?.json === json && result.error && (
+          <p role="alert">{result.error}</p>
+        )}
+      </PanelDisclosure>
       {template.source && (
         <PanelDisclosure title="Template source">
           <pre className="max-h-96 overflow-auto">{template.source}</pre>
